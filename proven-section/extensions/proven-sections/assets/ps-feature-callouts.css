@@ -1,0 +1,185 @@
+/* Layout follows the width of the place the section is put in, not the
+   screen (a narrow column on desktop gets the compact layout too). */
+.ps-callouts {
+  container-type: inline-size;
+}
+.ps-callouts__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  max-width: var(--ps-max, none);
+  margin-inline: auto;
+}
+.ps-callouts--right .ps-callouts__stage {
+  order: 2;
+}
+.ps-callouts__stage {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--ps-radius);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.ps-callouts__img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.ps-callouts__spot {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+}
+.ps-callouts__spot.is-open {
+  z-index: 3;
+}
+.ps-callouts__dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease;
+}
+.ps-callouts__dot::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ps-accent) 35%, transparent);
+  animation: ps-callouts-ping 2.4s ease-out infinite;
+  z-index: -1;
+}
+.ps-callouts__dot:hover,
+.ps-callouts__spot.is-open .ps-callouts__dot {
+  transform: scale(1.1);
+}
+@keyframes ps-callouts-ping {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.ps-callouts__tip {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 12px);
+  display: grid;
+  gap: 3px;
+  width: max-content;
+  max-width: 220px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: #fff;
+  color: #1c1b1f;
+  font-size: 0.82em;
+  line-height: 1.4;
+  box-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%) translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+.ps-callouts__spot.is-flip .ps-callouts__tip {
+  right: calc(100% + 12px);
+  left: auto;
+  transform: translateY(-50%) translateX(4px);
+}
+.ps-callouts__tip span {
+  color: #5c5866;
+}
+.ps-callouts__spot.is-open .ps-callouts__tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%);
+}
+.ps-callouts__copy {
+  display: grid;
+  gap: 12px;
+  max-width: 480px;
+}
+.ps-callouts__eyebrow {
+  color: var(--ps-accent);
+  font-size: 0.78em;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ps-callouts__heading {
+  font-size: clamp(1.5em, 1.1em + 1.5vw, 2.1em);
+}
+.ps-callouts__list {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  counter-reset: none;
+}
+.ps-callouts__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: default;
+  transition: background 0.2s ease;
+}
+.ps-callouts__item.is-active {
+  background: var(--ps-soft);
+}
+.ps-callouts__item > span:last-child {
+  display: grid;
+  gap: 1px;
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+.ps-callouts__item strong {
+  font-weight: 650;
+}
+.ps-callouts__num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+  font-size: 0.8em;
+  font-weight: 700;
+}
+.ps-callouts__item.is-active .ps-callouts__num {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+@container (max-width: 749px) {
+  .ps-callouts__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ps-callouts--right .ps-callouts__stage {
+    order: 0;
+  }
+  /* Phones: numbered dots on the image, the details in the list below. */
+  .ps-callouts__tip {
+    display: none;
+  }
+  .ps-callouts__dot {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+}

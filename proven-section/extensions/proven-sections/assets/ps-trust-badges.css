@@ -1,0 +1,64 @@
+.ps-trust__box {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 15px 16px;
+  text-align: center;
+}
+.ps-trust__heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86em;
+  font-weight: 650;
+}
+.ps-trust__heading .ps-icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+.ps-trust__pay {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.ps-trust__pay-item svg {
+  display: block;
+  width: 38px;
+  height: 24px;
+}
+.ps-trust__points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid var(--ps-line);
+  font-size: 0.8em;
+}
+.ps-trust__point {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ps-muted);
+}
+.ps-trust__point .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ps-trust--compact .ps-trust__box {
+  justify-items: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.ps-trust--compact .ps-trust__pay,
+.ps-trust--compact .ps-trust__points {
+  justify-content: flex-start;
+}
+.ps-trust--compact .ps-trust__points {
+  padding-top: 0;
+  border-top: 0;
+}

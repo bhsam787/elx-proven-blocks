@@ -1,0 +1,12 @@
+import { chromium } from "playwright";
+const browser = await chromium.connectOverCDP("http://localhost:9333");
+const context = browser.contexts()[0];
+for (const p of context.pages()) if (p.url().includes("/themes/")) await p.close();
+const page = await context.newPage();
+await page.setViewportSize({ width: 1440, height: 900 });
+await page.goto("https://admin.shopify.com/store/shiam-dev-05/themes/current/editor?template=product", { waitUntil: "domcontentloaded", timeout: 90000 });
+await page.waitForTimeout(15000);
+for (const f of page.frames()) console.log("frame:", f.name().slice(0, 30), "|", f.url().slice(0, 110));
+const counts = await Promise.all(page.frames().map(async (f) => ({ url: f.url().slice(0, 60), addBlock: await f.getByText("Add block").count().catch(() => -1), addSection: await f.getByText("Add section").count().catch(() => -1) })));
+console.log(counts);
+process.exit(0);

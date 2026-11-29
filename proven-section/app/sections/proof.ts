@@ -1,0 +1,97 @@
+import proofData from "../data/proof.json";
+import { SECTIONS, type SectionDef } from "./catalog";
+
+export interface ProofExample {
+  title: string;
+  industry: string;
+  lift: number;
+  device: string;
+  days: number | null;
+  year: number | null;
+}
+
+export interface Proof {
+  wins: number;
+  fullWins: number;
+  brands: number;
+  industries: string[];
+  recentWins: number;
+  measured: number;
+  medianLift: number | null;
+  bestLift: number | null;
+  medianDays: number | null;
+  /** Start date of the most recent winning test (YYYY-MM-DD). */
+  latest: string | null;
+  pages: Record<string, number>;
+  liftSeries: number[];
+  examples: ProofExample[];
+  hypotheses: string[];
+}
+
+export interface Summary {
+  winningTests: number;
+  brands: number;
+  industries: number;
+  testsRun: number;
+  medianLift: number;
+  measured: number;
+  since: number;
+  generatedAt: string;
+}
+
+const data = proofData as unknown as {
+  summary: Summary;
+  sections: Record<string, Proof>;
+};
+
+export const SUMMARY = data.summary;
+
+const EMPTY: Proof = {
+  wins: 0,
+  fullWins: 0,
+  brands: 0,
+  industries: [],
+  recentWins: 0,
+  measured: 0,
+  medianLift: null,
+  bestLift: null,
+  medianDays: null,
+  latest: null,
+  pages: {},
+  liftSeries: [],
+  examples: [],
+  hypotheses: [],
+};
+
+export function proofFor(id: string): Proof {
+  return data.sections[id] ?? EMPTY;
+}
+
+export interface LibraryEntry extends SectionDef {
+  proof: Proof;
+  /** Ranks "trending": recent wins weigh most, then breadth and lift. */
+  trendScore: number;
+  trending: boolean;
+}
+
+/** Every section with its proof, trending ones flagged (top 4). */
+export function libraryEntries(): LibraryEntry[] {
+  const scored = SECTIONS.map((section) => {
+    const proof = proofFor(section.id);
+    const trendScore =
+      proof.recentWins * 3 + proof.brands * 1.5 + (proof.medianLift ?? 0) * 100;
+    return { ...section, proof, trendScore, trending: false };
+  });
+  const top = [...scored]
+    .sort((a, b) => b.trendScore - a.trendScore)
+    .slice(0, 4)
+    .map((entry) => entry.id);
+  return scored.map((entry) => ({ ...entry, trending: top.includes(entry.id) }));
+}
+
+/** 0.0287 → "+2.9%" */
+export function pct(value: number | null | undefined, digits = 1) {
+  if (value === null || value === undefined) return "–";
+  const sign = value > 0 ? "+" : value < 0 ? "−" : "";
+  return `${sign}${Math.abs(value * 100).toFixed(digits)}%`;
+}

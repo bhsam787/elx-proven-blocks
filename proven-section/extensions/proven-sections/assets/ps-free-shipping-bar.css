@@ -1,0 +1,89 @@
+.ps-ship__box {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+.ps-ship__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ps-ship__badge {
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.ps-ship.is-unlocked .ps-ship__badge {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  animation: ps-ship-pop 0.6s cubic-bezier(0.34, 1.6, 0.5, 1);
+}
+.ps-ship.is-unlocked .ps-ship__badge .ps-icon {
+  color: var(--ps-accent-ink);
+}
+.ps-ship__copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  font-size: 0.93em;
+  line-height: 1.4;
+}
+.ps-ship__msg strong {
+  font-weight: 650;
+}
+.ps-ship__msg--progress strong {
+  color: var(--ps-accent);
+}
+.ps-ship__msg--success,
+.ps-ship__msg--empty,
+.ps-ship__cheer,
+.ps-ship.is-unlocked .ps-ship__msg--progress,
+.ps-ship.is-empty .ps-ship__msg--progress {
+  display: none;
+}
+.ps-ship.is-unlocked .ps-ship__msg--success,
+.ps-ship.is-unlocked .ps-ship__cheer,
+.ps-ship.is-empty:not(.is-unlocked) .ps-ship__msg--empty {
+  display: block;
+}
+.ps-ship__cheer {
+  font-size: 0.9em;
+}
+.ps-ship__track {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ps-soft);
+}
+.ps-ship__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  max-width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ps-accent) 70%, #fff), var(--ps-accent));
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* A soft shine travelling along the bar. */
+.ps-ship__fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+  background-size: 200% 100%;
+  animation: ps-ship-shine 2.4s ease-in-out infinite;
+}
+@keyframes ps-ship-shine {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@keyframes ps-ship-pop {
+  0% {
+    transform: scale(0.7);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

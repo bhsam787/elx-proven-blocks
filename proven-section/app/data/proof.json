@@ -1,0 +1,1844 @@
+{
+ "summary": {
+  "winningTests": 682,
+  "brands": 27,
+  "industries": 22,
+  "testsRun": 1242,
+  "medianLift": 0.0287,
+  "measured": 465,
+  "since": 2020,
+  "generatedAt": "2026-11-29"
+ },
+ "sections": {
+  "stock-urgency": {
+   "wins": 26,
+   "fullWins": 26,
+   "brands": 13,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Fitness equipment",
+    "Home & garden",
+    "Jewelry",
+    "Lifestyle",
+    "Nutrition",
+    "Oral care",
+    "Pet health",
+    "Sports apparel",
+    "Supplements"
+   ],
+   "recentWins": 13,
+   "measured": 18,
+   "medianLift": 0.0278,
+   "bestLift": 0.217,
+   "medianDays": 49,
+   "latest": "2026-05-19",
+   "pages": {
+    "Product page": 11,
+    "Cart": 9,
+    "Checkout": 3,
+    "Sitewide": 2,
+    "Collection page": 1
+   },
+   "liftSeries": [
+    0.0083,
+    0.011,
+    0.0139,
+    0.0162,
+    0.0167,
+    0.0201,
+    0.0202,
+    0.0214,
+    0.0245,
+    0.031,
+    0.0321,
+    0.0333,
+    0.0391,
+    0.0393,
+    0.0423,
+    0.0557,
+    0.0569,
+    0.217
+   ],
+   "examples": [
+    {
+     "title": "Display alternative product suggestion for sold out products",
+     "industry": "Activewear",
+     "lift": 0.217,
+     "device": "All devices",
+     "days": 160,
+     "year": 2025
+    },
+    {
+     "title": "Add scarcity messaging to cart drawer",
+     "industry": "Jewelry",
+     "lift": 0.0569,
+     "device": "All devices",
+     "days": 31,
+     "year": 2023
+    },
+    {
+     "title": "Display products suggestions if a product is sold out - product page",
+     "industry": "Apparel basics",
+     "lift": 0.0333,
+     "device": "All devices",
+     "days": 29,
+     "year": 2023
+    },
+    {
+     "title": "Add cart not reserved message in cart drawer",
+     "industry": "Home & garden",
+     "lift": 0.031,
+     "device": "All devices",
+     "days": 53,
+     "year": 2025
+    },
+    {
+     "title": "Add No Reservation Notice (Cart)",
+     "industry": "Sports apparel",
+     "lift": 0.0202,
+     "device": "All devices",
+     "days": 103,
+     "year": 2024
+    },
+    {
+     "title": "Add same day shipping timer on product page",
+     "industry": "Supplements",
+     "lift": 0.0167,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "IF alternative product suggestions are displayed for sold-out products, THEN the ARPU will increase, BECAUSE it reduces the frustration of unavailability and leverages the principle of choice architecture, guiding users to make a purchase decision without leaving the site.",
+    "IF we show available options when a size is sold out on the PDP, THEN the ARPU will increase, BECAUSE it reduces the frustration and decision paralysis that users experience when their preferred option is unavailable, encouraging them to make an alternative purchase (Choice Architecture).",
+    "IF urgency messaging is added to the cart drawer, THEN the ARPU will increase, BECAUSE it leverages the scarcity principle, prompting users to make quicker purchasing decisions to avoid missing out."
+   ]
+  },
+  "fit-confidence": {
+   "wins": 13,
+   "fullWins": 12,
+   "brands": 5,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Footwear",
+    "Home & living",
+    "Sports apparel"
+   ],
+   "recentWins": 7,
+   "measured": 6,
+   "medianLift": 0.1253,
+   "bestLift": 0.2161,
+   "medianDays": 36,
+   "latest": "2025-10-06",
+   "pages": {
+    "Product page": 10,
+    "Sitewide": 2,
+    "Collection page": 1
+   },
+   "liftSeries": [
+    -0.0454,
+    -0.0129,
+    0.0553,
+    0.1,
+    0.1505,
+    0.2161
+   ],
+   "examples": [
+    {
+     "title": "Add Videos about Fit of Products (product page)",
+     "industry": "Sports apparel",
+     "lift": 0.2161,
+     "device": "All devices",
+     "days": 34,
+     "year": 2024
+    },
+    {
+     "title": "Display size kick size guide tool instead of size table when clicking on Meine Größe finden on product page",
+     "industry": "Activewear",
+     "lift": 0.1,
+     "device": "All devices",
+     "days": 42,
+     "year": 2025
+    },
+    {
+     "title": "Add kostenloser Versand & Retouren next to price on product page",
+     "industry": "Apparel basics",
+     "lift": 0.0553,
+     "device": "All devices",
+     "days": 8,
+     "year": 2021
+    }
+   ],
+   "hypotheses": [
+    "IF we integrate dynamic sizing input in the image in the configurator, THEN the ARPU will increase, BECAUSE it creates a more interactive and engaging experience, leading to higher user satisfaction and a greater likelihood of completing a purchase (Engagement Effect).",
+    "IF we display images highlighting the product fit for different body types in the image slider on PDP THEN the ARPU will increase BECAUSE users can better visualize how the product will look on them, reducing uncertainty and enhancing purchase confidence.",
+    "IF we add a filter option for the shape/fit of leggings on PLPs, THEN the ARPU will increase, BECAUSE it enhances user experience by allowing customers to find products that match their preferences more efficiently, reducing decision fatigue (Choice Overload Effect)."
+   ]
+  },
+  "delivery-promise": {
+   "wins": 11,
+   "fullWins": 11,
+   "brands": 8,
+   "industries": [
+    "Apparel basics",
+    "Fitness equipment",
+    "Food & snacks",
+    "Home & garden",
+    "Lifestyle",
+    "Retail",
+    "Sports apparel",
+    "Supplements"
+   ],
+   "recentWins": 4,
+   "measured": 8,
+   "medianLift": 0.0349,
+   "bestLift": 0.0518,
+   "medianDays": 49,
+   "latest": "2026-07-13",
+   "pages": {
+    "Checkout": 5,
+    "Product page": 3,
+    "Sitewide": 2,
+    "Cart": 1
+   },
+   "liftSeries": [
+    -0.0022,
+    0.0153,
+    0.0167,
+    0.0298,
+    0.0349,
+    0.0405,
+    0.0469,
+    0.0518
+   ],
+   "examples": [
+    {
+     "title": "Update shipping information in cart and checkout",
+     "industry": "Lifestyle",
+     "lift": 0.0518,
+     "device": "All devices",
+     "days": 111,
+     "year": 2023
+    },
+    {
+     "title": "Show expected Delivery Date (product page)",
+     "industry": "Sports apparel",
+     "lift": 0.0469,
+     "device": "All devices",
+     "days": 67,
+     "year": 2025
+    },
+    {
+     "title": "Add Delivery Time in Checkout",
+     "industry": "Fitness equipment",
+     "lift": 0.0405,
+     "device": "All devices",
+     "days": 14,
+     "year": 2022
+    },
+    {
+     "title": "Alter communication of shipping information on contact information page in checkout",
+     "industry": "Home & garden",
+     "lift": 0.0349,
+     "device": "All devices",
+     "days": 61,
+     "year": 2022
+    },
+    {
+     "title": "Add same day shipping timer on product page",
+     "industry": "Supplements",
+     "lift": 0.0167,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Optimize Shipping Information Form Fields and Login Section in Checkout",
+     "industry": "Food & snacks",
+     "lift": 0.0153,
+     "device": "All devices",
+     "days": 33,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "IF we communicate shipping and return costs more prominently THEN the ARPU increases BECAUSE customers tend to avoid (purchase) decisions when the end result (price) is unclear (ambiguity).",
+    "IF we add payment icons, delivery, and return info to the cart drawer, THEN the ARPU will increase, BECAUSE it enhances user trust and reduces uncertainty, leading to a smoother decision-making process.",
+    "IF we add a same day shipping timer on the PDP THEN the ARPU will increase, BECAUSE it creates a sense of urgency, leveraging the scarcity principle, which encourages quicker purchase decisions."
+   ]
+  },
+  "benefit-checklist": {
+   "wins": 35,
+   "fullWins": 34,
+   "brands": 16,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Fashion accessories",
+    "Fitness equipment",
+    "Food & drink",
+    "Food & recipes",
+    "Food & snacks",
+    "Home & garden",
+    "Jewelry",
+    "Lifestyle",
+    "Nutrition",
+    "Office supplies",
+    "Oral care",
+    "Retail",
+    "Supplements",
+    "Toys & hobby"
+   ],
+   "recentWins": 13,
+   "measured": 23,
+   "medianLift": 0.0283,
+   "bestLift": 0.1253,
+   "medianDays": 49,
+   "latest": "2026-04-24",
+   "pages": {
+    "Product page": 19,
+    "Checkout": 7,
+    "Sitewide": 5,
+    "Navigation": 2,
+    "Cart": 1,
+    "Collection page": 1
+   },
+   "liftSeries": [
+    0.0018,
+    0.0078,
+    0.0139,
+    0.0151,
+    0.0154,
+    0.0181,
+    0.0187,
+    0.0222,
+    0.023,
+    0.0246,
+    0.0276,
+    0.0283,
+    0.0381,
+    0.0413,
+    0.045,
+    0.0552,
+    0.0568,
+    0.0574,
+    0.0591,
+    0.0664,
+    0.0718,
+    0.0809,
+    0.1253
+   ],
+   "examples": [
+    {
+     "title": "Add benefits of purchasing a product in checkout",
+     "industry": "Lifestyle",
+     "lift": 0.1253,
+     "device": "All devices",
+     "days": 49,
+     "year": 2023
+    },
+    {
+     "title": "Change the key benefits in the header bar - sitewide desktop only, A/B/C test",
+     "industry": "Retail",
+     "lift": 0.0809,
+     "device": "Desktop",
+     "days": 51,
+     "year": 2024
+    },
+    {
+     "title": "Add key benefits below add to cart on product page",
+     "industry": "Food & snacks",
+     "lift": 0.0718,
+     "device": "Mobile",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Show key benefits in checkout - Desktop",
+     "industry": "Home & garden",
+     "lift": 0.0664,
+     "device": "Desktop",
+     "days": 89,
+     "year": 2022
+    },
+    {
+     "title": "Add key benefit image to foodclense pdp",
+     "industry": "Food & drink",
+     "lift": 0.0591,
+     "device": "All devices",
+     "days": 91,
+     "year": 2024
+    },
+    {
+     "title": "Change subheadline to benefits above the fold on landing page",
+     "industry": "Nutrition",
+     "lift": 0.0574,
+     "device": "All devices",
+     "days": 36,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "IF we show users the benefits of buying a product during checkout THEN the average revenue per visitor increases BECAUSE users experience a higher perceived value of the product by showing the benefits, which increases their willingness to buy. (Principle of Perceived Value)",
+    "IF we add USPs below the ATC on PDPs, THEN the ARPU will increase, BECAUSE it provides immediate reassurance and justification for the purchase, leveraging the Principle of Authority and Trust, which can lead to higher conversion rates.",
+    "IF we restructure the top section of the PDP to highlight the brand’s top benefits (ingredients, scientific support, value per serving) before showing pricing, THEN CR will increase, BECAUSE this format aligns better with the audience’s decision-making process by clarifying value, reducing hesitation, and…"
+   ]
+  },
+  "review-highlights": {
+   "wins": 26,
+   "fullWins": 23,
+   "brands": 14,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Fashion accessories",
+    "Food & drink",
+    "Food & snacks",
+    "Footwear",
+    "Home & garden",
+    "Jewelry",
+    "Nutrition",
+    "Office supplies",
+    "Oral care",
+    "Pet health",
+    "Retail",
+    "Toys & hobby"
+   ],
+   "recentWins": 13,
+   "measured": 15,
+   "medianLift": 0.0324,
+   "bestLift": 0.1255,
+   "medianDays": 48,
+   "latest": "2026-09-30",
+   "pages": {
+    "Product page": 14,
+    "Collection page": 4,
+    "Sitewide": 4,
+    "Home page": 2,
+    "Navigation": 1,
+    "Cart": 1
+   },
+   "liftSeries": [
+    -0.0004,
+    0.0148,
+    0.0149,
+    0.0203,
+    0.0225,
+    0.0227,
+    0.0254,
+    0.0273,
+    0.0376,
+    0.0393,
+    0.0448,
+    0.0456,
+    0.0938,
+    0.0995,
+    0.1255
+   ],
+   "examples": [
+    {
+     "title": "Homepage Redesign: Reposition and redesign Review Section",
+     "industry": "Home & garden",
+     "lift": 0.1255,
+     "device": "All devices",
+     "days": 38,
+     "year": 2023
+    },
+    {
+     "title": "Add social proof badge on printer product page (share of users choosing compatible products)",
+     "industry": "Office supplies",
+     "lift": 0.0995,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Add social proof below the cart button on landing page",
+     "industry": "Nutrition",
+     "lift": 0.0938,
+     "device": "All devices",
+     "days": 21,
+     "year": 2025
+    },
+    {
+     "title": "Remove reviews if no reviews are available",
+     "industry": "Retail",
+     "lift": 0.0456,
+     "device": "All devices",
+     "days": 49,
+     "year": 2026
+    },
+    {
+     "title": "Show Review Stars on collection page",
+     "industry": "Food & snacks",
+     "lift": 0.0448,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Add social proof nudge to product page",
+     "industry": "Jewelry",
+     "lift": 0.0393,
+     "device": "All devices",
+     "days": 48,
+     "year": 2023
+    }
+   ],
+   "hypotheses": [
+    "IF we add a social proof badge to the printer PDPs, THEN ARPU will increase BECAUSE the bandwagon effect makes customers feel more confident in their purchase decision when they see that others have chosen similar products.",
+    "IF we display rating stars on the product listing page THEN the average revenue per user increases BECAUSE the rating stars serve as social proof and strengthen users' trust in the quality of the products (social proof).",
+    "IF the size of preview thumbnails on mobile is decreased, THEN the ARPU will increase BECAUSE users will experience less cognitive overload, allowing them to focus more on the main product image and details, enhancing their decision-making process."
+   ]
+  },
+  "savings-price": {
+   "wins": 36,
+   "fullWins": 31,
+   "brands": 9,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Fashion accessories",
+    "Fitness equipment",
+    "Food & snacks",
+    "Jewelry",
+    "Lifestyle",
+    "Pet health",
+    "Sports apparel"
+   ],
+   "recentWins": 14,
+   "measured": 29,
+   "medianLift": 0.0285,
+   "bestLift": 0.1433,
+   "medianDays": 42,
+   "latest": "2026-04-01",
+   "pages": {
+    "Product page": 14,
+    "Sitewide": 10,
+    "Cart": 9,
+    "Collection page": 3
+   },
+   "liftSeries": [
+    0.0,
+    0.0018,
+    0.0041,
+    0.0133,
+    0.0162,
+    0.0173,
+    0.0183,
+    0.0196,
+    0.0201,
+    0.0214,
+    0.0245,
+    0.0254,
+    0.0267,
+    0.0267,
+    0.0268,
+    0.0302,
+    0.0324,
+    0.0332,
+    0.0356,
+    0.0385,
+    0.0408,
+    0.0451,
+    0.0617,
+    0.0625,
+    0.0625,
+    0.0786,
+    0.0864,
+    0.1062,
+    0.1433
+   ],
+   "examples": [
+    {
+     "title": "Display success message & apply discount code when sovendus discount code has been activated",
+     "industry": "Apparel basics",
+     "lift": 0.1433,
+     "device": "All devices",
+     "days": 43,
+     "year": 2023
+    },
+    {
+     "title": "Change Display of Discounted Prices on collection page",
+     "industry": "Food & snacks",
+     "lift": 0.0864,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Add Strike Prices (Cart)",
+     "industry": "Sports apparel",
+     "lift": 0.0786,
+     "device": "All devices",
+     "days": 74,
+     "year": 2024
+    },
+    {
+     "title": "Highlight add to cart button and savings inside add to cart button on product page - Sales Event Test",
+     "industry": "Activewear",
+     "lift": 0.0625,
+     "device": "All devices",
+     "days": 5,
+     "year": 2025
+    },
+    {
+     "title": "Show success message when discount code was applied sitewide",
+     "industry": "Jewelry",
+     "lift": 0.0408,
+     "device": "All devices",
+     "days": 45,
+     "year": 2024
+    },
+    {
+     "title": "Show Discount Badge Near Color Swatches on product page",
+     "industry": "Lifestyle",
+     "lift": 0.0332,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "IF we swap the position of prices on PLPs to show the original price before the discounted price, THEN the ARPU will increase, BECAUSE it employs the anchoring effect, where users perceive the discount as more significant, thus increasing the likelihood of purchase.",
+    "IF we highlight the add to cart button and display savings inside the ATC button on the PDP during a sales event, THEN the ARPU will increase, BECAUSE the increased visibility and perceived value enhance the urgency and attractiveness of the purchase, leveraging the scarcity and urgency principles.",
+    "IF we communicate bulk discounts in the cart, THEN the ARPU will increase, BECAUSE it motivates users to add more products to their cart and it reduces the perceived cost per unit, making the purchase seem more economical and increasing the likelihood of larger purchases (Price Perception)."
+   ]
+  },
+  "trust-badges": {
+   "wins": 48,
+   "fullWins": 40,
+   "brands": 17,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Fashion accessories",
+    "Fitness equipment",
+    "Food & drink",
+    "Home & garden",
+    "Home & living",
+    "Jewelry",
+    "Lifestyle",
+    "Luxury fashion",
+    "Nutrition",
+    "Office supplies",
+    "Pet health",
+    "Retail",
+    "Sports apparel",
+    "Travel"
+   ],
+   "recentWins": 24,
+   "measured": 35,
+   "medianLift": 0.0251,
+   "bestLift": 0.1117,
+   "medianDays": 42,
+   "latest": "2026-07-02",
+   "pages": {
+    "Product page": 17,
+    "Sitewide": 15,
+    "Checkout": 13,
+    "Collection page": 2,
+    "Navigation": 1
+   },
+   "liftSeries": [
+    -0.0128,
+    -0.0034,
+    -0.0034,
+    -0.003,
+    0.0046,
+    0.0086,
+    0.009,
+    0.0092,
+    0.0099,
+    0.0107,
+    0.0115,
+    0.0133,
+    0.0142,
+    0.0151,
+    0.0153,
+    0.0175,
+    0.0195,
+    0.0241,
+    0.0243,
+    0.0251,
+    0.0254,
+    0.026,
+    0.0272,
+    0.0276,
+    0.0298,
+    0.0332,
+    0.0355,
+    0.0357,
+    0.0381,
+    0.0454,
+    0.0544,
+    0.0559,
+    0.0694,
+    0.0995,
+    0.1117
+   ],
+   "examples": [
+    {
+     "title": "Hide influencer andrew huberman in authority trust slider sitewide",
+     "industry": "Nutrition",
+     "lift": 0.1117,
+     "device": "All devices",
+     "days": 23,
+     "year": 2026
+    },
+    {
+     "title": "Add social proof badge on printer product page (share of users choosing compatible products)",
+     "industry": "Office supplies",
+     "lift": 0.0995,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Remove trusted shops badge on product page",
+     "industry": "Lifestyle",
+     "lift": 0.0694,
+     "device": "All devices",
+     "days": 54,
+     "year": 2025
+    },
+    {
+     "title": "Remove PayPal as Payment Option Sitewide",
+     "industry": "Luxury fashion",
+     "lift": 0.0454,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Replace payment badge with key benefit badges product page",
+     "industry": "Apparel basics",
+     "lift": 0.0381,
+     "device": "All devices",
+     "days": 28,
+     "year": 2022
+    },
+    {
+     "title": "Add badges to collection page and product page",
+     "industry": "Jewelry",
+     "lift": 0.0357,
+     "device": "All devices",
+     "days": 72,
+     "year": 2023
+    }
+   ],
+   "hypotheses": [
+    "IF we hide influencer Andrew Huberman in the authority trust slider sitewide THEN the ARPU will increase BECAUSE users might rely more on their own judgment and experience, leading to a stronger personal connection with the product (Self-Determination Theory).",
+    "IF we add a social proof badge to the printer PDPs, THEN ARPU will increase BECAUSE the bandwagon effect makes customers feel more confident in their purchase decision when they see that others have chosen similar products.",
+    "IF we remove the Trusted Shops badge from the product detail page THEN ARPU increases BECAUSE trust in the brand is strengthened by other elements such as customer reviews and detailed product descriptions, which reduces the need for an external trust seal."
+   ]
+  },
+  "comparison-table": {
+   "wins": 15,
+   "fullWins": 13,
+   "brands": 7,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Fitness equipment",
+    "Food & snacks",
+    "Home & living",
+    "Luxury fashion",
+    "Pet health"
+   ],
+   "recentWins": 6,
+   "measured": 9,
+   "medianLift": 0.0461,
+   "bestLift": 0.1153,
+   "medianDays": 48,
+   "latest": "2026-02-20",
+   "pages": {
+    "Product page": 6,
+    "Sitewide": 5,
+    "Collection page": 4
+   },
+   "liftSeries": [
+    -0.0187,
+    0.0242,
+    0.0248,
+    0.0287,
+    0.0402,
+    0.0521,
+    0.0599,
+    0.0834,
+    0.1153
+   ],
+   "examples": [
+    {
+     "title": "Re-test: add to cart Pupups V1 vs V2",
+     "industry": "Luxury fashion",
+     "lift": 0.1153,
+     "device": "All devices",
+     "days": 64,
+     "year": 2025
+    },
+    {
+     "title": "Add Comparison Section(table) on Faszienrollen product page",
+     "industry": "Fitness equipment",
+     "lift": 0.0834,
+     "device": "All devices",
+     "days": 49,
+     "year": 2024
+    },
+    {
+     "title": "Show Whatsapp Newsletter versus Email Newsletter in Popup Sitewide",
+     "industry": "Food & snacks",
+     "lift": 0.0599,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Manual vs automatic sorting on UNISEX collection page",
+     "industry": "Apparel basics",
+     "lift": 0.0521,
+     "device": "All devices",
+     "days": 49,
+     "year": 2026
+    }
+   ],
+   "hypotheses": [
+    "IF we optimize the Add-to-Cart notification on PDPs, THEN the ARPU will increase, BECAUSE a clearer and more engaging notification can reduce decision-making friction, making it easier for users to proceed with their purchase, thus enhancing the user experience and increasing conversion rates.",
+    "IF we give equal visibility to both the email and WhatsApp newsletter in the popup on mobile and highlight the distinct benefits of each, THEN the newsletter sign-up rate will increase, BECAUSE making both options equally visible and clearly communicating their value (e.g., hot deals via WhatsApp vs. seasonal…",
+    "IF we display product comparison tables on PDPs THEN ARPU will increase, BECAUSE it simplifies the decision-making process for users by providing a clear and direct comparison of features and prices, reducing cognitive load and enhancing perceived value."
+   ]
+  },
+  "announcement-bar": {
+   "wins": 11,
+   "fullWins": 11,
+   "brands": 8,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Fashion accessories",
+    "Fitness equipment",
+    "Lifestyle",
+    "Office supplies",
+    "Oral care",
+    "Retail"
+   ],
+   "recentWins": 6,
+   "measured": 5,
+   "medianLift": 0.0346,
+   "bestLift": 0.0809,
+   "medianDays": 49,
+   "latest": "2026-04-01",
+   "pages": {
+    "Sitewide": 5,
+    "Navigation": 3,
+    "Checkout": 2,
+    "Collection page": 1
+   },
+   "liftSeries": [
+    0.0018,
+    0.0258,
+    0.0346,
+    0.0559,
+    0.0809
+   ],
+   "examples": [
+    {
+     "title": "Change the key benefits in the header bar - sitewide desktop only, A/B/C test",
+     "industry": "Retail",
+     "lift": 0.0809,
+     "device": "Desktop",
+     "days": 51,
+     "year": 2024
+    },
+    {
+     "title": "Trust-Infused Top Banner (Sitewide)",
+     "industry": "Lifestyle",
+     "lift": 0.0559,
+     "device": "All devices",
+     "days": 28,
+     "year": 2025
+    },
+    {
+     "title": "Header Bar Test",
+     "industry": "Apparel basics",
+     "lift": 0.0346,
+     "device": "All devices",
+     "days": 16,
+     "year": 2020
+    },
+    {
+     "title": "DRP - Show key benefit Bar Above Progress Bar in druckerpatronen Checkout",
+     "industry": "Office supplies",
+     "lift": 0.0018,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "IF the global header replaces discount-only rotations with trust-driven claims. THEN ARPU and ATC CTR will increas BECAUSE these cues activate Trust Bias and Cognitive Ease, reducing uncertainty and reframing the brand as a reliable, premium multi-category retailer rather than a discount shop.",
+    "IF we hide the mail collection announcement bar, THEN the ARPU will increase, BECAUSE users experience less distraction and can focus more on the purchasing process",
+    "IF we show shop USPs above the progress bar in the checkout THEN the ARPU increases BECAUSE feelings of trust, safety and security are created, leading to a higher chance of completing the checkout and converting. (Uncertainty Reduction Theory)"
+   ]
+  },
+  "bestseller-badge": {
+   "wins": 18,
+   "fullWins": 15,
+   "brands": 6,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Food & drink",
+    "Jewelry",
+    "Luxury fashion",
+    "Sports apparel"
+   ],
+   "recentWins": 5,
+   "measured": 16,
+   "medianLift": 0.0256,
+   "bestLift": 0.1159,
+   "medianDays": 41,
+   "latest": "2025-12-15",
+   "pages": {
+    "Product page": 7,
+    "Sitewide": 6,
+    "Collection page": 4,
+    "Home page": 1
+   },
+   "liftSeries": [
+    -0.0699,
+    0.0044,
+    0.0074,
+    0.011,
+    0.015,
+    0.0153,
+    0.0238,
+    0.0241,
+    0.0256,
+    0.0272,
+    0.0285,
+    0.042,
+    0.042,
+    0.042,
+    0.0675,
+    0.1159
+   ],
+   "examples": [
+    {
+     "title": "Change default sorting to bestseller on collection page",
+     "industry": "Jewelry",
+     "lift": 0.1159,
+     "device": "All devices",
+     "days": 11,
+     "year": 2023
+    },
+    {
+     "title": "Add exit intent pop up featuring bestseller products on unisex product page&collection page",
+     "industry": "Apparel basics",
+     "lift": 0.0675,
+     "device": "All devices",
+     "days": 35,
+     "year": 2025
+    },
+    {
+     "title": "Move bestseller slider below product category section on home page - FR",
+     "industry": "Activewear",
+     "lift": 0.042,
+     "device": "All devices",
+     "days": 86,
+     "year": 2024
+    },
+    {
+     "title": "Add \"Bestseller\" to runtime of cleanse on pdp",
+     "industry": "Food & drink",
+     "lift": 0.0285,
+     "device": "All devices",
+     "days": 73,
+     "year": 2024
+    },
+    {
+     "title": "Add Liking Badge (product page)",
+     "industry": "Sports apparel",
+     "lift": 0.0241,
+     "device": "All devices",
+     "days": 76,
+     "year": 2024
+    },
+    {
+     "title": "Change Hero button from Discover Lookbook to Discover Best Sellers on Homepage",
+     "industry": "Luxury fashion",
+     "lift": 0.0044,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "IF we add a \"shop the look\" section highlighting bundle products on bestseller PDPs THEN ARPU will increase, BECAUSE it reduces decision fatigue by providing curated options, making it easier for users to make purchasing decisions, thus increasing the likelihood of higher spending.",
+    "IF we change the Hero CTA from Discover Lookbook to Discover Best Sellers on the Homepage THEN the ARPU will increase BECAUSE users are more likely to be drawn to popular and trending products, leveraging the Personal Relevance Effect, which can increase their likelihood of making a purchase."
+   ]
+  },
+  "bundle-picker": {
+   "wins": 30,
+   "fullWins": 24,
+   "brands": 7,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Fashion accessories",
+    "Food & drink",
+    "Pet health",
+    "Sports apparel",
+    "Supplements"
+   ],
+   "recentWins": 15,
+   "measured": 19,
+   "medianLift": 0.0146,
+   "bestLift": 0.0985,
+   "medianDays": 42,
+   "latest": "2026-07-27",
+   "pages": {
+    "Product page": 18,
+    "Collection page": 6,
+    "Sitewide": 5,
+    "Cart": 1
+   },
+   "liftSeries": [
+    -0.0699,
+    -0.0101,
+    0.0021,
+    0.0091,
+    0.0103,
+    0.0109,
+    0.011,
+    0.0116,
+    0.0121,
+    0.0143,
+    0.0146,
+    0.016,
+    0.018,
+    0.0193,
+    0.0278,
+    0.0367,
+    0.042,
+    0.0713,
+    0.0985
+   ],
+   "examples": [
+    {
+     "title": "Bundle collection page - Select Men/Women and hide Bundles",
+     "industry": "Sports apparel",
+     "lift": 0.0985,
+     "device": "All devices",
+     "days": 40,
+     "year": 2025
+    },
+    {
+     "title": "Clarify quantity selection in food cleanse configurator via button text",
+     "industry": "Food & drink",
+     "lift": 0.0713,
+     "device": "All devices",
+     "days": 113,
+     "year": 2024
+    },
+    {
+     "title": "Expose color, size and quantity options on product page",
+     "industry": "Apparel basics",
+     "lift": 0.0367,
+     "device": "All devices",
+     "days": 57,
+     "year": 2023
+    },
+    {
+     "title": "Hide bundle selector on product page",
+     "industry": "Fashion accessories",
+     "lift": 0.0193,
+     "device": "All devices",
+     "days": 20,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "IF we display \"get x%\" off a second product on the PDP THEN ARPU will increase, BECAUSE the offer leverages the principle of reciprocity, encouraging users to make an additional purchase to gain a perceived benefit.",
+    "IF the entire bundle selector is hidden and only the main 16pcs bundle is shown as the default purchase path, THEN ARPU will increase, BECAUSE reducing visible options removes comparison friction via Paradox of Choice, activates Hick’s Law simplicity gains, and strengthens decisiveness through Cognitive Ease.",
+    "IF we indicate that selecting a higher quantity qualifies for free shipping on the PDP, THEN ARPU will increase, BECAUSE it utilizes the principle of goal gradient effect, where users are more likely to increase their purchase quantity to reach the goal of free shipping."
+   ]
+  },
+  "free-shipping-bar": {
+   "wins": 19,
+   "fullWins": 18,
+   "brands": 11,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Food & snacks",
+    "Home & garden",
+    "Jewelry",
+    "Lifestyle",
+    "Office supplies",
+    "Retail",
+    "Supplements",
+    "Toys & hobby"
+   ],
+   "recentWins": 2,
+   "measured": 18,
+   "medianLift": 0.0191,
+   "bestLift": 0.1275,
+   "medianDays": 42,
+   "latest": "2026-02-05",
+   "pages": {
+    "Product page": 8,
+    "Cart": 5,
+    "Sitewide": 4,
+    "Checkout": 2
+   },
+   "liftSeries": [
+    -0.0048,
+    0.0112,
+    0.0127,
+    0.0132,
+    0.0137,
+    0.0143,
+    0.0176,
+    0.0176,
+    0.018,
+    0.0191,
+    0.0354,
+    0.0355,
+    0.0366,
+    0.0553,
+    0.0672,
+    0.0854,
+    0.0997,
+    0.1275
+   ],
+   "examples": [
+    {
+     "title": "Add cheering to cart drawer",
+     "industry": "Lifestyle",
+     "lift": 0.1275,
+     "device": "All devices",
+     "days": 46,
+     "year": 2023
+    },
+    {
+     "title": "Offer Free Shipping Sitewide on HD-Toner",
+     "industry": "Office supplies",
+     "lift": 0.0854,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Highlight free shipping in cart drawer and checkout contact information",
+     "industry": "Jewelry",
+     "lift": 0.0672,
+     "device": "All devices",
+     "days": 45,
+     "year": 2022
+    },
+    {
+     "title": "Add kostenloser Versand & Retouren next to price on product page",
+     "industry": "Apparel basics",
+     "lift": 0.0553,
+     "device": "All devices",
+     "days": 8,
+     "year": 2021
+    },
+    {
+     "title": "Make the communication regarding paying shipping costs with \"Superpunkten\" more prominent - Checkout Payment Page",
+     "industry": "Retail",
+     "lift": 0.0355,
+     "device": "Desktop",
+     "days": 40,
+     "year": 2024
+    },
+    {
+     "title": "Add personalized cheering message",
+     "industry": "Home & garden",
+     "lift": 0.0354,
+     "device": "All devices",
+     "days": 48,
+     "year": 2024
+    }
+   ],
+   "hypotheses": [
+    "IF the user reads a behavior-enhancing sentence in the cart emphazising on the lifetime use of the products THEN the ARPU increases BECAUSE the user is positively reinforced in his decision and the quality and longevity of the products (Confirmation bias).",
+    "IF we display free shipping directly with the price on the PDP THEN the ARPU increases BECAUSE the free shipping is directly linked to the price, which increases the perceived attractiveness of the offer and increases the willingness to buy (perceived value).",
+    "IF we offer free shipping sitewide on HD-Toner, THEN the ARPU will increase, BECAUSE it reduces the perceived risk and uncertainty associated with additional costs, leading to a higher likelihood of purchase (Risk Aversion)."
+   ]
+  },
+  "video-spotlight": {
+   "wins": 13,
+   "fullWins": 11,
+   "brands": 8,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Fitness equipment",
+    "Footwear",
+    "Home & living",
+    "Pet health",
+    "Sports apparel",
+    "Travel"
+   ],
+   "recentWins": 6,
+   "measured": 7,
+   "medianLift": 0.0229,
+   "bestLift": 0.2161,
+   "medianDays": 42,
+   "latest": "2026-06-26",
+   "pages": {
+    "Product page": 6,
+    "Home page": 4,
+    "Collection page": 2,
+    "Sitewide": 1
+   },
+   "liftSeries": [
+    -0.0153,
+    -0.0049,
+    0.019,
+    0.0221,
+    0.0229,
+    0.0664,
+    0.2161
+   ],
+   "examples": [
+    {
+     "title": "Add Videos about Fit of Products (product page)",
+     "industry": "Sports apparel",
+     "lift": 0.2161,
+     "device": "All devices",
+     "days": 34,
+     "year": 2024
+    },
+    {
+     "title": "Add CEO video on BASE product page",
+     "industry": "Fitness equipment",
+     "lift": 0.0664,
+     "device": "All devices",
+     "days": 21,
+     "year": 2024
+    },
+    {
+     "title": "Highlight video of shoe on product page",
+     "industry": "Footwear",
+     "lift": 0.0229,
+     "device": "All devices",
+     "days": 49,
+     "year": 2024
+    },
+    {
+     "title": "Add product videos to MEN collection page",
+     "industry": "Apparel basics",
+     "lift": 0.0221,
+     "device": "All devices",
+     "days": 42,
+     "year": 2026
+    },
+    {
+     "title": "Add video to hero section / hero banner on home page",
+     "industry": "Activewear",
+     "lift": 0.019,
+     "device": "All devices",
+     "days": 55,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "IF we display a high-quality video in the hero banner on the homepage instead of a static image, THEN the ARPU will increase, BECAUSE dynamic content like videos can create a more immersive experience, fostering emotional connections with the brand and increasing purchase intent (Emotional Engagement).",
+    "IF we add videos above the product on selected PDPs, THEN the ARPU will increase, BECAUSE videos can create a more immersive shopping experience, triggering emotional responses and increasing the perceived value of the product (Emotional Engagement Theory).",
+    "IF we integrate a short, informative video into the image slider on the test kit PDP that visually explains the entire process (ordering → sample collection → laboratory analysis → results), THEN Conversion Rate and ARPU will increase, BECAUSE the video reduces uncertainty, lowers perceived effort, and builds trust…"
+   ]
+  },
+  "category-cards": {
+   "wins": 14,
+   "fullWins": 11,
+   "brands": 9,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Fitness equipment",
+    "Food & snacks",
+    "Home & garden",
+    "Jewelry",
+    "Luxury fashion",
+    "Pet health",
+    "Toys & hobby"
+   ],
+   "recentWins": 3,
+   "measured": 9,
+   "medianLift": 0.0225,
+   "bestLift": 0.1577,
+   "medianDays": 42,
+   "latest": "2026-09-30",
+   "pages": {
+    "Collection page": 10,
+    "Sitewide": 3,
+    "Product page": 1
+   },
+   "liftSeries": [
+    -0.0088,
+    0.0008,
+    0.0051,
+    0.015,
+    0.0198,
+    0.0251,
+    0.0287,
+    0.0488,
+    0.1577
+   ],
+   "examples": [
+    {
+     "title": "Add story menu and remove category tiles on cast-aluminium collection page - mobile only",
+     "industry": "Home & garden",
+     "lift": 0.1577,
+     "device": "Mobile",
+     "days": 43,
+     "year": 2023
+    },
+    {
+     "title": "Show Category Cards on collection page",
+     "industry": "Luxury fashion",
+     "lift": 0.0488,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Make Category Overview on collection page Smaller",
+     "industry": "Food & snacks",
+     "lift": 0.0287,
+     "device": "All devices",
+     "days": 40,
+     "year": 2024
+    },
+    {
+     "title": "Alter design of category tiles on Homepage",
+     "industry": "Jewelry",
+     "lift": 0.0251,
+     "device": "All devices",
+     "days": 103,
+     "year": 2022
+    },
+    {
+     "title": "Add category icons to collection page (story menu)",
+     "industry": "Activewear",
+     "lift": 0.0198,
+     "device": "All devices",
+     "days": 42,
+     "year": 2025
+    },
+    {
+     "title": "Change order of \"Trending Kategorien\" and \"Bestselling Produkte\" on home page",
+     "industry": "Apparel basics",
+     "lift": 0.015,
+     "device": "All devices",
+     "days": 35,
+     "year": 2024
+    }
+   ],
+   "hypotheses": [
+    "IF we display category cards on PLPs THEN the ARPU will increase BECAUSE it enhances the user's ability to navigate and find desired products quickly, reducing decision fatigue (Cognitive Load Theory).",
+    "IF we change the category overview display from boxed images to a container with smaller height THEN the APRU will increase BECAUSE users will have access to the products earlier, which reduces friction and decreases choice paralysis.",
+    "IF we add category icons to the PLP (story menu) THEN the ARPU will increase BECAUSE users can more easily identify and navigate to their desired categories, enhancing their shopping experience (Cognitive Ease)."
+   ]
+  },
+  "feature-callouts": {
+   "wins": 5,
+   "fullWins": 5,
+   "brands": 5,
+   "industries": [
+    "Activewear",
+    "Fashion accessories",
+    "Fitness equipment",
+    "Food & drink",
+    "Footwear"
+   ],
+   "recentWins": 2,
+   "measured": 3,
+   "medianLift": 0.0391,
+   "bestLift": 0.0574,
+   "medianDays": 49,
+   "latest": "2025-10-16",
+   "pages": {
+    "Product page": 5
+   },
+   "liftSeries": [
+    0.0091,
+    0.0391,
+    0.0574
+   ],
+   "examples": [
+    {
+     "title": "Feature callout in images on product page (Mobile)",
+     "industry": "Fashion accessories",
+     "lift": 0.0574,
+     "device": "Mobile",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Add feature callouts to images on product page",
+     "industry": "Activewear",
+     "lift": 0.0391,
+     "device": "All devices",
+     "days": 42,
+     "year": 2025
+    },
+    {
+     "title": "Add Feature Callouts for Product Images on product page",
+     "industry": "Food & drink",
+     "lift": 0.0091,
+     "device": "All devices",
+     "days": 92,
+     "year": 2024
+    }
+   ],
+   "hypotheses": [
+    "IF feature callouts are added to PDP images (highlighting luxury attributes and quality differentiators), THEN Conversion Rate and ARPU will increase, BECAUSE high-visibility benefits reduce friction, build trust instantly, and ensure that key product value drivers are understood by all users (Behavioral Triggers:…",
+    "IF we add feature callouts to images on the PDP THEN ARPU will increase BECAUSE it leverages the principle of visual salience, drawing attention to key product features and facilitating quicker decision-making.",
+    "IF we add clickable feature callouts to the image slider on the PDP THEN the ARPU will increase BECAUSE users can quickly access detailed information about product features, reducing cognitive load and enhancing decision-making efficiency."
+   ]
+  },
+  "complete-the-look": {
+   "wins": 25,
+   "fullWins": 18,
+   "brands": 12,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Fashion accessories",
+    "Fitness equipment",
+    "Food & recipes",
+    "Food & snacks",
+    "Home & garden",
+    "Jewelry",
+    "Lifestyle",
+    "Office supplies",
+    "Pet health",
+    "Sports apparel"
+   ],
+   "recentWins": 16,
+   "measured": 23,
+   "medianLift": 0.0254,
+   "bestLift": 0.217,
+   "medianDays": 45,
+   "latest": "2026-02-23",
+   "pages": {
+    "Product page": 13,
+    "Cart": 11,
+    "Sitewide": 1
+   },
+   "liftSeries": [
+    -0.0445,
+    -0.0262,
+    -0.0262,
+    -0.0162,
+    -0.0155,
+    -0.0006,
+    0.0021,
+    0.0091,
+    0.0116,
+    0.0117,
+    0.0164,
+    0.0204,
+    0.0206,
+    0.0252,
+    0.0254,
+    0.0302,
+    0.0405,
+    0.0478,
+    0.0512,
+    0.0557,
+    0.0716,
+    0.0839,
+    0.217
+   ],
+   "examples": [
+    {
+     "title": "Display alternative product suggestion for sold out products",
+     "industry": "Activewear",
+     "lift": 0.217,
+     "device": "All devices",
+     "days": 160,
+     "year": 2025
+    },
+    {
+     "title": "Mini Cart - Remove Upsell",
+     "industry": "Sports apparel",
+     "lift": 0.0839,
+     "device": "All devices",
+     "days": 81,
+     "year": 2023
+    },
+    {
+     "title": "Add upsell for small product packages in cart drawer",
+     "industry": "Food & snacks",
+     "lift": 0.0716,
+     "device": "All devices",
+     "days": 49,
+     "year": 2026
+    },
+    {
+     "title": "Display items of other collections as cross-sells in a separate section on WOMEN product page",
+     "industry": "Apparel basics",
+     "lift": 0.0512,
+     "device": "All devices",
+     "days": 35,
+     "year": 2026
+    },
+    {
+     "title": "Add complete the look option to product page",
+     "industry": "Jewelry",
+     "lift": 0.0478,
+     "device": "All devices",
+     "days": 72,
+     "year": 2023
+    },
+    {
+     "title": "Remove upsell section in Cart drawer",
+     "industry": "Home & garden",
+     "lift": 0.0405,
+     "device": "All devices",
+     "days": 56,
+     "year": 2023
+    }
+   ],
+   "hypotheses": [
+    "IF alternative product suggestions are displayed for sold-out products, THEN the ARPU will increase, BECAUSE it reduces the frustration of unavailability and leverages the principle of choice architecture, guiding users to make a purchase decision without leaving the site.",
+    "IF we introduce an upsell for small product packages in the cart drawer THEN the ARPU will increase, BECAUSE it leverages the principle of impulse buying by presenting additional options at the point of purchase, reducing decision fatigue and encouraging spontaneous purchases.",
+    "IF we show available options when a size is sold out on the PDP, THEN the ARPU will increase, BECAUSE it reduces the frustration and decision paralysis that users experience when their preferred option is unavailable, encouraging them to make an alternative purchase (Choice Architecture)."
+   ]
+  },
+  "details-accordion": {
+   "wins": 25,
+   "fullWins": 23,
+   "brands": 14,
+   "industries": [
+    "Apparel basics",
+    "Fitness equipment",
+    "Food & snacks",
+    "Home & garden",
+    "Home & living",
+    "Jewelry",
+    "Lifestyle",
+    "Luxury fashion",
+    "Nutrition",
+    "Pet health",
+    "Retail",
+    "Supplements",
+    "Toys & hobby",
+    "Travel"
+   ],
+   "recentWins": 14,
+   "measured": 14,
+   "medianLift": 0.0314,
+   "bestLift": 0.0764,
+   "medianDays": 39,
+   "latest": "2026-07-13",
+   "pages": {
+    "Product page": 19,
+    "Sitewide": 4,
+    "Cart": 2
+   },
+   "liftSeries": [
+    0.0025,
+    0.0088,
+    0.0097,
+    0.0101,
+    0.0237,
+    0.0265,
+    0.0293,
+    0.0336,
+    0.0424,
+    0.0458,
+    0.0531,
+    0.0582,
+    0.0688,
+    0.0764
+   ],
+   "examples": [
+    {
+     "title": "Shorter product description on product page",
+     "industry": "Luxury fashion",
+     "lift": 0.0764,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Change display of content below guarantee section by displaying it in dropdowns on MEN product page",
+     "industry": "Apparel basics",
+     "lift": 0.0688,
+     "device": "All devices",
+     "days": 30,
+     "year": 2025
+    },
+    {
+     "title": "Hide or collapse bullet points on product page",
+     "industry": "Lifestyle",
+     "lift": 0.0582,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Collapse bullet points on pdp",
+     "industry": "Toys & hobby",
+     "lift": 0.0531,
+     "device": "Mobile",
+     "days": 49,
+     "year": 2026
+    },
+    {
+     "title": "Add product description on product page",
+     "industry": "Nutrition",
+     "lift": 0.0458,
+     "device": "All devices",
+     "days": 14,
+     "year": 2026
+    },
+    {
+     "title": "Reduce and compromise content of accordions on cast-aluminium product page",
+     "industry": "Home & garden",
+     "lift": 0.0424,
+     "device": "All devices",
+     "days": 46,
+     "year": 2023
+    }
+   ],
+   "hypotheses": [
+    "IF we provide shorter product descriptions on the PDP THEN ARPU will increase, BECAUSE reducing information overload allows users to process key details more efficiently, enhancing decision-making and reducing choice paralysis.",
+    "IF we hide or collapse bullet points on the PDP THEN the ARPU will increase BECAUSE reducing visual clutter can enhance user focus on key product information, leading to a more streamlined decision-making process (Cognitive Load Theory).",
+    "IF we collapse bullet points on the PDP, THEN the ARPU will increase, BECAUSE reducing visual clutter enhances user focus and decision-making efficiency, leading to quicker purchase decisions (Cognitive Load Theory)."
+   ]
+  },
+  "guarantee-seal": {
+   "wins": 7,
+   "fullWins": 6,
+   "brands": 4,
+   "industries": [
+    "Apparel basics",
+    "Fashion accessories",
+    "Home & garden",
+    "Lifestyle"
+   ],
+   "recentWins": 3,
+   "measured": 6,
+   "medianLift": 0.0184,
+   "bestLift": 0.0743,
+   "medianDays": 43,
+   "latest": "2025-12-23",
+   "pages": {
+    "Product page": 6,
+    "Cart": 1
+   },
+   "liftSeries": [
+    0.0065,
+    0.0097,
+    0.0118,
+    0.025,
+    0.0688,
+    0.0743
+   ],
+   "examples": [
+    {
+     "title": "Highlight lifetime warranty on luggage product page",
+     "industry": "Lifestyle",
+     "lift": 0.0743,
+     "device": "All devices",
+     "days": 43,
+     "year": 2024
+    },
+    {
+     "title": "Change display of content below guarantee section by displaying it in dropdowns on MEN product page",
+     "industry": "Apparel basics",
+     "lift": 0.0688,
+     "device": "All devices",
+     "days": 30,
+     "year": 2025
+    },
+    {
+     "title": "Highlight 30-day money back guarantee in cart drawer and shopping cart",
+     "industry": "Fashion accessories",
+     "lift": 0.025,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Highlight warranty on cast-aluminium pdp",
+     "industry": "Home & garden",
+     "lift": 0.0118,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "IF we include a warranty element that explains the warranty on the products in more detail THEN the ARPU increases BECAUSE the risk of the purchase decision is minimized by the guarantee promise.",
+    "IF we replace the small guarantee badge with a high-salience reassurance block (e.g., light-colored panel with icon, bold headline, and two micro-benefits) positioned directly below the product or subtotal, THEN ARPU will increase, BECAUSE stronger framing, clearer trust cues, and reduced ambiguity decrease…"
+   ]
+  },
+  "sticky-atc": {
+   "wins": 5,
+   "fullWins": 5,
+   "brands": 5,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Jewelry",
+    "Retail",
+    "Supplements"
+   ],
+   "recentWins": 3,
+   "measured": 4,
+   "medianLift": 0.0218,
+   "bestLift": 0.027,
+   "medianDays": 42,
+   "latest": "2026-02-03",
+   "pages": {
+    "Product page": 3,
+    "Cart": 2
+   },
+   "liftSeries": [
+    0.0115,
+    0.02,
+    0.0236,
+    0.027
+   ],
+   "examples": [
+    {
+     "title": "Show sticky add to cart button on cart page - mobile only",
+     "industry": "Retail",
+     "lift": 0.027,
+     "device": "Mobile",
+     "days": 56,
+     "year": 2024
+    },
+    {
+     "title": "Display sticky add to cart only after user scrolls past the static add to cart on product page - ABC test - mobile only",
+     "industry": "Activewear",
+     "lift": 0.0236,
+     "device": "Mobile",
+     "days": 42,
+     "year": 2025
+    },
+    {
+     "title": "Display buy box content on UNISEX product page sticky - Desktop only",
+     "industry": "Apparel basics",
+     "lift": 0.02,
+     "device": "Desktop",
+     "days": 42,
+     "year": 2025
+    },
+    {
+     "title": "Add sticky add to cart button on product page",
+     "industry": "Jewelry",
+     "lift": 0.0115,
+     "device": "Mobile",
+     "days": 90,
+     "year": 2024
+    }
+   ],
+   "hypotheses": [
+    "IF the sticky ATC is displayed only after the user scrolls past the static ATC, THEN the ARPU will increase BECAUSE it reduces visual clutter initially, allowing users to focus on product details first (Cognitive Load Reduction).",
+    "IF we make the buy box content sticky on desktop devices, THEN the ARPU will increase, BECAUSE it provides a constant reminder of the product's value proposition, reinforcing the user's intent to purchase and utilizing the Consistency Principle, which posits that people are more likely to follow through with…"
+   ]
+  },
+  "sale-countdown": {
+   "wins": 29,
+   "fullWins": 23,
+   "brands": 9,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Jewelry",
+    "Lifestyle",
+    "Nutrition",
+    "Office supplies",
+    "Pet health",
+    "Supplements"
+   ],
+   "recentWins": 12,
+   "measured": 21,
+   "medianLift": 0.0207,
+   "bestLift": 0.1062,
+   "medianDays": 8,
+   "latest": "2026-05-19",
+   "pages": {
+    "Product page": 11,
+    "Cart": 7,
+    "Sitewide": 5,
+    "Collection page": 4,
+    "Checkout": 2
+   },
+   "liftSeries": [
+    -0.0505,
+    -0.0034,
+    0.0,
+    0.0018,
+    0.0041,
+    0.0083,
+    0.011,
+    0.0115,
+    0.0133,
+    0.0167,
+    0.0195,
+    0.0201,
+    0.0214,
+    0.0214,
+    0.0267,
+    0.0268,
+    0.0332,
+    0.0393,
+    0.0544,
+    0.0625,
+    0.1062
+   ],
+   "examples": [
+    {
+     "title": "MAB - Add Black Friday-Discount Section to home page and collection page",
+     "industry": "Apparel basics",
+     "lift": 0.1062,
+     "device": "All devices",
+     "days": 3,
+     "year": 2021
+    },
+    {
+     "title": "Highlight add to cart button and savings inside add to cart button on product page - Sales Event Test",
+     "industry": "Activewear",
+     "lift": 0.0625,
+     "device": "All devices",
+     "days": 5,
+     "year": 2025
+    },
+    {
+     "title": "TON - Optimize Black Friday sales badge sitewide",
+     "industry": "Office supplies",
+     "lift": 0.0544,
+     "device": "All devices",
+     "days": 13,
+     "year": 2025
+    },
+    {
+     "title": "Add same day shipping timer on product page",
+     "industry": "Supplements",
+     "lift": 0.0167,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "IF we highlight the add to cart button and display savings inside the ATC button on the PDP during a sales event, THEN the ARPU will increase, BECAUSE the increased visibility and perceived value enhance the urgency and attractiveness of the purchase, leveraging the scarcity and urgency principles.",
+    "IF we add a prominent Black Friday sales badge across the entire website, THEN the average revenue per user will increase, BECAUSE the badge emphasizes urgency and scarcity, which encourages impulse buying (Scarcity Principle).",
+    "IF urgency messaging is added to the cart drawer, THEN the ARPU will increase, BECAUSE it leverages the scarcity principle, prompting users to make quicker purchasing decisions to avoid missing out."
+   ]
+  }
+ }
+}

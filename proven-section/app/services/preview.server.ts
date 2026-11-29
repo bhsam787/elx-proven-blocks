@@ -1,0 +1,218 @@
+import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
+import {
+  previewDocument,
+  sampleContext,
+  SAMPLE_STORES,
+} from "../preview/renderer.server.js";
+import stages from "../sections/stages.json";
+
+/**
+ * Previews render the real theme blocks with the merchant's own store: their
+ * name, currency, a product with a photo, matching products and their
+ * collections. Anything missing falls back to sample data.
+ */
+const STORE_QUERY = `#graphql
+  query PreviewStore {
+    shop { name currencyCode }
+    products(first: 12, sortKey: UPDATED_AT, reverse: true, query: "status:active") {
+      nodes {
+        title
+        vendor
+        featuredMedia { preview { image { url altText } } }
+        images(first: 4) { nodes { url altText } }
+        priceRangeV2 { minVariantPrice { amount } }
+        compareAtPriceRange { maxVariantCompareAtPrice { amount } }
+      }
+    }
+    collections(first: 6, sortKey: UPDATED_AT, query: "collection_type:smart OR collection_type:custom") {
+      nodes { title productsCount { count } image { url altText } }
+    }
+  }
+`;
+
+interface StoreData {
+  shop: { name: string; currencyCode: string };
+  products: {
+    nodes: {
+      title: string;
+      vendor: string;
+      featuredMedia: { preview: { image: { url: string } | null } | null } | null;
+      images: { nodes: { url: string; altText: string | null }[] };
+      priceRangeV2: { minVariantPrice: { amount: string } };
+      compareAtPriceRange: { maxVariantCompareAtPrice: { amount: string } | null } | null;
+    }[];
+  };
+  collections: {
+    nodes: {
+      title: string;
+      productsCount: { count: number } | null;
+      image: { url: string; altText: string | null } | null;
+    }[];
+  };
+}
+
+type Context = ReturnType<typeof sampleContext>;
+
+const cache = new Map<string, { at: number; context: Context }>();
+const errors = new Map<string, string>();
+
+/** Why the store's own data couldn't load (development diagnostics). */
+export function previewError(shop: string) {
+  return errors.get(shop) ?? null;
+}
+const TTL = 10 * 60 * 1000;
+
+const cents = (amount?: string | null) =>
+  amount ? Math.round(Number(amount) * 100) : null;
+
+function image(url: string, alt = "") {
+  return { src: url, alt, width: 800, height: 800 };
+}
+
+/** The preview context for this shop (cached for a few minutes). */
+export async function storeContext(
+  admin: AdminApiContext,
+  shop: string,
+): Promise<Context> {
+  const hit = cache.get(shop);
+  if (hit && Date.now() - hit.at < TTL) return hit.context;
+
+  let context = sampleContext();
+  try {
+    const response = await admin.graphql(STORE_QUERY);
+    const { data } = (await response.json()) as { data?: StoreData };
+    if (data) context = contextFrom(data);
+    errors.delete(shop);
+  } catch (error) {
+    console.error(`Preview store data failed for ${shop}`, error);
+    const detail = (error as { body?: { errors?: unknown }; message?: string });
+    errors.set(shop, JSON.stringify(detail.body?.errors ?? detail.message ?? String(error)).slice(0, 600));
+  }
+  cache.set(shop, { at: Date.now(), context });
+  return context;
+}
+
+function contextFrom(data: StoreData): Context {
+  const withImages = data.products.nodes.filter(
+    (product) => product.images.nodes.length > 0,
+  );
+  const main = withImages[0];
+  const base = sampleContext({
+    shopName: data.shop.name,
+    currency: data.shop.currencyCode,
+  });
+  if (main) {
+    const price = cents(main.priceRangeV2.minVariantPrice.amount) ?? 0;
+    const compare = cents(main.compareAtPriceRange?.maxVariantCompareAtPrice?.amount);
+    const images = main.images.nodes.map((node) => image(node.url, node.altText ?? main.title));
+    // Without a real compare-at price, the sample keeps a 25% saving so
+    // price-based sections still show something.
+    const compareAt = compare && compare > price ? compare : Math.round(price / 0.75 / 100) * 100;
+    Object.assign(base.product, {
+      title: main.title,
+      vendor: main.vendor,
+      price,
+      compare_at_price: compareAt,
+      compare_at_price_max: compareAt,
+      featured_image: images[0],
+      // Four thumbnails from the product's own photos (repeated if fewer).
+      images: Array.from({ length: 4 }, (_, index) => images[index % images.length]),
+      media: images,
+    });
+    Object.assign(base.product.selected_or_first_available_variant, {
+      price,
+      compare_at_price: compareAt,
+    });
+    base.cart.items[0] = {
+      ...base.cart.items[0],
+      title: main.title,
+      final_line_price: price,
+      image: images[0],
+    };
+  }
+  const others = withImages.slice(1, 5);
+  others.forEach((product, index) => {
+    const target = base.recommendations.products[index];
+    if (!target) return;
+    Object.assign(target, {
+      title: product.title,
+      price: cents(product.priceRangeV2.minVariantPrice.amount) ?? target.price,
+      compare_at_price: cents(product.compareAtPriceRange?.maxVariantCompareAtPrice?.amount),
+      featured_image: image(product.images.nodes[0].url, product.title),
+    });
+  });
+  if (others[0]) {
+    base.cart.items[1] = {
+      ...base.cart.items[1],
+      title: others[0].title,
+      final_line_price: cents(others[0].priceRangeV2.minVariantPrice.amount) ?? 0,
+      image: image(others[0].images.nodes[0].url),
+    };
+  }
+  base.cart.total_price = base.cart.items.reduce((sum, item) => sum + item.final_line_price, 0);
+  const collections = data.collections.nodes.filter((collection) => collection.image);
+  collections.forEach((collection, index) => {
+    const target = base.collections[index];
+    if (!target) return;
+    const picture = image(collection.image!.url, collection.title);
+    Object.assign(target, {
+      title: collection.title,
+      products_count: collection.productsCount?.count ?? target.products_count,
+      featured_image: picture,
+      image: picture,
+    });
+  });
+  return base;
+}
+
+export type SampleStore = "fashion" | "beauty" | "home";
+export const SAMPLE_STORE_LIST = Object.entries(SAMPLE_STORES).map(([id, store]) => ({
+  id: id as SampleStore,
+  label: (store as { label: string }).label,
+}));
+
+/** A sample store id from a URL parameter (fashion when unknown). */
+export function storeParam(value: string | null | undefined): SampleStore {
+  return value && value in SAMPLE_STORES ? (value as SampleStore) : "fashion";
+}
+
+/** A curated sample store (photos in public/samples): marketing previews. */
+export function showcaseContext(store: SampleStore = "fashion"): Context {
+  return sampleContext({ store });
+}
+
+export type Stage = "product" | "cart" | "section" | "header" | "bare" | "mini";
+
+/** Library cards: product-page blocks show in a compact buy box. */
+export function thumbStage(id: string): Stage {
+  return stageFor(id) === "product" ? "mini" : "bare";
+}
+
+export function stageFor(id: string): Stage {
+  return ((stages as Record<string, string>)[id] ?? "bare") as Stage;
+}
+
+/** The iframe document for one section. */
+export async function sectionPreview(
+  id: string,
+  context: Context,
+  {
+    highlight = true,
+    stage,
+    settings,
+    css,
+  }: { highlight?: boolean; stage?: Stage; settings?: Record<string, unknown>; css?: string } = {},
+) {
+  try {
+    return await previewDocument(id, {
+      context,
+      stage: stage ?? stageFor(id),
+      highlight,
+      settings,
+      css,
+    });
+  } catch (error) {
+    console.error(`Preview failed for ${id}`, error);
+    return null;
+  }
+}

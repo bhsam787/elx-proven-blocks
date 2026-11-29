@@ -1,0 +1,431 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="file:///Users/shiam/Experiment/Proven Section/proven-section/public/"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1c1b1f;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+.stage{padding:28px 32px}
+.stage--bare{padding:20px}
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;max-width:1040px;margin:0 auto;align-items:start}
+.pdp__media{border-radius:14px;overflow:hidden;background:#f3f3f1;aspect-ratio:1}
+.pdp__media img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp__thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pdp__thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.pdp__info{display:flex;flex-direction:column;gap:10px}
+.pdp__vendor{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#77737f}
+.pdp__title{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:650}
+.pdp__stars{display:flex;align-items:center;gap:6px;font-size:13px;color:#56525e}
+.pdp__stars b{color:#e0a100;letter-spacing:1px}
+.pdp__price{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:600}
+.pdp__price s{font-size:15px;color:#8d8994;font-weight:400}
+.pdp__label{font-size:13px;font-weight:600;margin-top:4px}
+.pdp__pills{display:flex;gap:8px;flex-wrap:wrap}
+.pdp__pills span{padding:7px 14px;border:1px solid #d8d6dc;border-radius:999px;font-size:13px}
+.pdp__pills span.on{border-color:#1c1b1f;background:#1c1b1f;color:#fff}
+.pdp__atc{margin-top:6px;padding:14px;border-radius:10px;background:#1c1b1f;color:#fff;text-align:center;font-weight:600;font-size:15px}
+.pdp__desc{color:#6a6672;font-size:13.5px}
+.page-head{display:flex;justify-content:space-between;align-items:center;padding:14px 32px;border-bottom:1px solid #eeedf0;font-weight:700;letter-spacing:-.01em}
+.page-head span{display:flex;gap:18px;font-weight:500;font-size:13px;color:#6a6672}
+.cart{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.cart h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.cart__line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
+.cart__line img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.cart__total{display:flex;justify-content:space-between;font-weight:650;font-size:16px}
+.ps-highlight{position:relative;outline:2px dashed color-mix(in srgb,#7c5cff 55%,transparent);outline-offset:6px;border-radius:10px}
+.section-page{max-width:1120px;margin:0 auto}
+.mini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.mini__img{width:150px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.mini .pdp__info{gap:8px}
+.mini__block{position:relative;margin-top:4px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #fc4c02,0 12px 26px -14px rgba(252,76,2,.55)}
+@media (max-width:700px){.stage{padding:16px}.pdp{grid-template-columns:1fr;gap:18px}.page-head{padding:12px 16px}.page-head span{display:none}.pdp__title{font-size:22px}}
+</style><style>/* Proven Section: shared tokens for every block. Each block's own look is
+   in ps-<block>.css. Blocks inherit the theme's font and text color, so
+   they sit in any theme without looking pasted in. */
+.ps {
+  --ps-accent: #2f6b4f;
+  --ps-accent-ink: #ffffff;
+  --ps-radius: 12px;
+  --ps-line: color-mix(in srgb, currentColor 13%, transparent);
+  --ps-soft: color-mix(in srgb, var(--ps-accent) 9%, transparent);
+  --ps-softer: color-mix(in srgb, var(--ps-accent) 5%, transparent);
+  --ps-muted: color-mix(in srgb, currentColor 66%, transparent);
+  --ps-heading-font: var(--font-heading-family, inherit);
+  position: relative;
+  display: block;
+  color: var(--ps-text, inherit);
+  font: inherit;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.ps *,
+.ps *::before,
+.ps *::after {
+  box-sizing: border-box;
+}
+.ps :where(h2, h3, h4, p, ul, ol, figure, blockquote) {
+  margin: 0;
+}
+.ps :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.ps :where(img, svg, video) {
+  display: block;
+  max-width: 100%;
+}
+.ps :where(a) {
+  color: inherit;
+}
+.ps-heading {
+  font-family: var(--ps-heading-font);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ps-surface {
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+}
+.ps-surface--bordered {
+  border: 1px solid var(--ps-line);
+}
+.ps-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--ps-accent);
+}
+.ps-icon-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25em;
+  height: 2.25em;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-icon-badge .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ps-muted {
+  color: var(--ps-muted);
+}
+.ps-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps *,
+  .ps *::before,
+  .ps *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Some themes (Horizon) lay app blocks out in a flex column aligned to the
+   start, which would shrink a section to its content: always take the full
+   width of the place it's put in. */
+.shopify-app-block:has(> .ps) {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+.ps {
+  width: 100%;
+}
+
+.ps-ctl[hidden] {
+  display: none;
+}
+.ps-ctl__box {
+  display: grid;
+  gap: 12px;
+  padding: 15px 16px;
+}
+.ps-ctl__heading {
+  font-size: 0.98em;
+}
+.ps-ctl__list {
+  display: grid;
+  gap: 10px;
+}
+.ps-ctl__item {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+.ps-ctl--list .ps-ctl__item + .ps-ctl__item {
+  padding-top: 10px;
+  border-top: 1px solid var(--ps-line);
+}
+.ps-ctl__media {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: calc(var(--ps-radius) * 0.7);
+  background: var(--ps-softer);
+}
+.ps-ctl__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ps-ctl__info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ps-ctl__title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.88em;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.ps-ctl__title:hover {
+  text-decoration: underline;
+}
+.ps-ctl__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.84em;
+}
+.ps-ctl__price strong {
+  font-weight: 650;
+}
+.ps-ctl__price s {
+  font-size: 0.92em;
+}
+.ps-ctl__add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1.5px solid var(--ps-accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ps-accent);
+  font: inherit;
+  font-size: 0.82em;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.ps-ctl__add:hover,
+.ps-ctl__add.is-added {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-ctl__add:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.ps-ctl__add:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+.ps-ctl__plus {
+  font-size: 1.15em;
+  line-height: 1;
+}
+.ps-ctl__add.is-added .ps-ctl__plus {
+  display: none;
+}
+/* Cards: a row of small product cards (scrolls sideways on phones). */
+.ps-ctl--cards .ps-ctl__list {
+  grid-auto-columns: minmax(124px, 1fr);
+  grid-auto-flow: column;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.ps-ctl--cards .ps-ctl__list::-webkit-scrollbar {
+  display: none;
+}
+.ps-ctl--cards .ps-ctl__item {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 8px;
+  scroll-snap-align: start;
+}
+.ps-ctl--cards .ps-ctl__add {
+  width: 100%;
+}
+/* Loading */
+.ps-ctl__item--skeleton .ps-ctl__media,
+.ps-ctl__bone {
+  background: linear-gradient(90deg, var(--ps-softer), var(--ps-soft), var(--ps-softer));
+  background-size: 200% 100%;
+  animation: ps-ctl-shimmer 1.3s ease-in-out infinite;
+}
+.ps-ctl__bone {
+  display: block;
+  height: 10px;
+  width: 80%;
+  border-radius: 6px;
+}
+.ps-ctl__bone--short {
+  width: 40%;
+  margin-top: 6px;
+}
+@keyframes ps-ctl-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+</style></head><body><div class="stage"><div class="pdp">
+  <div><div class="pdp__media"><img src="samples/product-1.jpg" alt=""></div><div class="pdp__thumbs"><img src="samples/product-1.jpg" alt=""><img src="samples/product-2.jpg" alt=""><img src="samples/product-3.jpg" alt=""><img src="samples/product-4.jpg" alt=""></div></div>
+  <div class="pdp__info">
+    <div class="pdp__vendor">Northwind</div>
+    <h1 class="pdp__title">Everyday Merino Hoodie</h1>
+    <div class="pdp__stars"><b>★★★★★</b> 4.8 · 1,284 reviews</div>
+    <div class="pdp__price">59,00 € <s>79,00 €</s></div>
+    <div class="pdp__label">Size</div>
+    <div class="pdp__pills"><span>S</span><span class="on">M</span><span>L</span><span>XL</span></div>
+    <div class="pdp__atc">Add to cart</div>
+    <div class=""><div
+  class="ps ps-ctl ps-ctl--list"
+  id="ps-preview-complete-the-look"
+  data-ps-widget="PREVIEW"
+  data-ps-ctl
+  data-product-id="1"
+  data-limit="3"
+  data-intent="related"
+  data-currency="EUR"
+  data-add="Add"
+  data-added="Added"
+  data-show-add="true"
+  data-fetch
+  style="--ps-accent: #2f6b4f; --ps-radius: 12px; margin-top: 12px; margin-bottom: 12px;"
+  
+>
+  <div class="ps-ctl__box ps-surface ps-surface--bordered"><p class="ps-ctl__heading ps-heading">Complete the look</p><ul class="ps-ctl__list" data-ps-ctl-list><li class="ps-ctl__item ps-ctl__item--skeleton" aria-hidden="true">
+            <span class="ps-ctl__media"></span>
+            <span class="ps-ctl__info"><span class="ps-ctl__bone"></span><span class="ps-ctl__bone ps-ctl__bone--short"></span></span>
+          </li><li class="ps-ctl__item ps-ctl__item--skeleton" aria-hidden="true">
+            <span class="ps-ctl__media"></span>
+            <span class="ps-ctl__info"><span class="ps-ctl__bone"></span><span class="ps-ctl__bone ps-ctl__bone--short"></span></span>
+          </li><li class="ps-ctl__item ps-ctl__item--skeleton" aria-hidden="true">
+            <span class="ps-ctl__media"></span>
+            <span class="ps-ctl__info"><span class="ps-ctl__bone"></span><span class="ps-ctl__bone ps-ctl__bone--short"></span></span>
+          </li></ul>
+    <p class="ps-ctl__status ps-visually-hidden" role="status" aria-live="polite"></p>
+  </div>
+</div>
+</div>
+    <p class="pdp__desc">Soft, breathable merino you can wear every day. Free shipping over €50 and free 30-day returns.</p>
+  </div>
+</div></div><script>window.PS_PREVIEW_DATA={"currency":"EUR","recommendations":[{"id":100,"title":"Merino Beanie","url":"#","price":2900,"compare_at_price":null,"image":"samples/rec-beanie.jpg","variant_id":200},{"id":101,"title":"Trail Joggers","url":"#","price":6900,"compare_at_price":8900,"image":"samples/rec-joggers.jpg","variant_id":201},{"id":102,"title":"Organic Tee","url":"#","price":3500,"compare_at_price":null,"image":"samples/rec-tee.jpg","variant_id":202},{"id":103,"title":"Wool Socks 3-pack","url":"#","price":1900,"compare_at_price":2400,"image":"samples/rec-socks.jpg","variant_id":203}],"cart":{"item_count":2,"total_price":8800}};</script><script>(() => {
+  const root = () => window.Shopify?.routes?.root || "/";
+  const escape = (text) => String(text ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  function money(cents, currency) {
+    try {
+      return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: "currency", currency }).format(cents / 100);
+    } catch (error) {
+      return (cents / 100).toFixed(2);
+    }
+  }
+
+  /** Recommendations: sample data in previews, else the store's endpoint. */
+  async function load(block) {
+    const preview = window.PS_PREVIEW_DATA?.recommendations;
+    if (preview) return preview;
+    const url = `${root()}recommendations/products.json?product_id=${encodeURIComponent(block.dataset.productId)}&limit=${block.dataset.limit || 3}&intent=${block.dataset.intent || "related"}`;
+    const response = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!response.ok) return [];
+    const data = await response.json();
+    // Prices from this endpoint are in cents.
+    return (data.products || []).map((product) => ({
+      id: product.id,
+      title: product.title,
+      url: product.url,
+      price: product.price,
+      compare_at_price: product.compare_at_price,
+      image: product.featured_image ? `${product.featured_image}${product.featured_image.includes("?") ? "&" : "?"}width=320` : "",
+      variant_id: (product.variants || []).find((variant) => variant.available)?.id,
+    }));
+  }
+
+  function card(block, item) {
+    const currency = block.dataset.currency || "USD";
+    const add = block.dataset.add || "Add";
+    const button =
+      block.dataset.showAdd === "true" && item.variant_id
+        ? `<button type="button" class="ps-ctl__add" data-variant-id="${escape(item.variant_id)}" aria-label="${escape(add)}: ${escape(item.title)}"><span class="ps-ctl__plus" aria-hidden="true">+</span><span class="ps-ctl__add-text">${escape(add)}</span></button>`
+        : "";
+    const compare = item.compare_at_price > item.price ? `<s class="ps-muted">${escape(money(item.compare_at_price, currency))}</s>` : "";
+    return `<li class="ps-ctl__item"><a class="ps-ctl__media" href="${escape(item.url)}" tabindex="-1" aria-hidden="true">${item.image ? `<img src="${escape(item.image)}" alt="" loading="lazy" width="160" height="160">` : ""}</a><span class="ps-ctl__info"><a class="ps-ctl__title" href="${escape(item.url)}">${escape(item.title)}</a><span class="ps-ctl__price"><strong>${escape(money(item.price, currency))}</strong>${compare}</span></span>${button}</li>`;
+  }
+
+  async function fill(block) {
+    const list = block.querySelector("[data-ps-ctl-list]");
+    try {
+      const productId = Number(block.dataset.productId);
+      const items = (await load(block)).filter((item) => Number(item.id) !== productId).slice(0, Number(block.dataset.limit || 3));
+      if (!items.length) {
+        block.hidden = true;
+        return;
+      }
+      list.innerHTML = items.map((item) => card(block, item)).join("");
+    } catch (error) {
+      block.hidden = true;
+    }
+  }
+
+  async function add(button) {
+    const block = button.closest("[data-ps-ctl]");
+    const status = block.querySelector(".ps-ctl__status");
+    const label = button.querySelector(".ps-ctl__add-text");
+    button.disabled = true;
+    try {
+      if (!window.PS_PREVIEW_DATA) {
+        const response = await fetch(`${root()}cart/add.js`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ items: [{ id: Number(button.dataset.variantId), quantity: 1 }] }),
+        });
+        if (!response.ok) throw new Error("add failed");
+      }
+      button.classList.add("is-added");
+      if (label) label.textContent = block.dataset.added || "Added";
+      if (status) status.textContent = `${block.dataset.added || "Added"}`;
+      document.dispatchEvent(new CustomEvent("cart:refresh", { bubbles: true }));
+      document.documentElement.dispatchEvent(new CustomEvent("cart:refresh", { bubbles: true }));
+    } catch (error) {
+      button.disabled = false;
+    }
+  }
+
+  function init() {
+    document.querySelectorAll("[data-ps-ctl]").forEach((block) => {
+      if (block.dataset.psReady) return;
+      block.dataset.psReady = "1";
+      block.addEventListener("click", (event) => {
+        const button = event.target.closest(".ps-ctl__add");
+        if (button && !button.classList.contains("is-added")) add(button);
+      });
+      if (block.hasAttribute("data-fetch")) fill(block);
+      else if (!block.querySelector(".ps-ctl__item")) block.hidden = true;
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  document.addEventListener("shopify:section:load", init);
+})();
+</script></body></html>

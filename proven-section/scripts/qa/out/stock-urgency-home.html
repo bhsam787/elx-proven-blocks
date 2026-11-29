@@ -1,0 +1,309 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="file:///Users/shiam/Experiment/Proven Section/proven-section/public/"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1c1b1f;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+.stage{padding:28px 32px}
+.stage--bare{padding:20px}
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;max-width:1040px;margin:0 auto;align-items:start}
+.pdp__media{border-radius:14px;overflow:hidden;background:#f3f3f1;aspect-ratio:1}
+.pdp__media img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp__thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pdp__thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.pdp__info{display:flex;flex-direction:column;gap:10px}
+.pdp__vendor{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#77737f}
+.pdp__title{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:650}
+.pdp__stars{display:flex;align-items:center;gap:6px;font-size:13px;color:#56525e}
+.pdp__stars b{color:#e0a100;letter-spacing:1px}
+.pdp__price{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:600}
+.pdp__price s{font-size:15px;color:#8d8994;font-weight:400}
+.pdp__label{font-size:13px;font-weight:600;margin-top:4px}
+.pdp__pills{display:flex;gap:8px;flex-wrap:wrap}
+.pdp__pills span{padding:7px 14px;border:1px solid #d8d6dc;border-radius:999px;font-size:13px}
+.pdp__pills span.on{border-color:#1c1b1f;background:#1c1b1f;color:#fff}
+.pdp__atc{margin-top:6px;padding:14px;border-radius:10px;background:#1c1b1f;color:#fff;text-align:center;font-weight:600;font-size:15px}
+.pdp__desc{color:#6a6672;font-size:13.5px}
+.page-head{display:flex;justify-content:space-between;align-items:center;padding:14px 32px;border-bottom:1px solid #eeedf0;font-weight:700;letter-spacing:-.01em}
+.page-head span{display:flex;gap:18px;font-weight:500;font-size:13px;color:#6a6672}
+.cart{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.cart h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.cart__line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
+.cart__line img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.cart__total{display:flex;justify-content:space-between;font-weight:650;font-size:16px}
+.ps-highlight{position:relative;outline:2px dashed color-mix(in srgb,#7c5cff 55%,transparent);outline-offset:6px;border-radius:10px}
+.section-page{max-width:1120px;margin:0 auto}
+.mini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.mini__img{width:150px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.mini .pdp__info{gap:8px}
+.mini__block{position:relative;margin-top:4px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #fc4c02,0 12px 26px -14px rgba(252,76,2,.55)}
+@media (max-width:700px){.stage{padding:16px}.pdp{grid-template-columns:1fr;gap:18px}.page-head{padding:12px 16px}.page-head span{display:none}.pdp__title{font-size:22px}}
+</style><style>/* Proven Section: shared tokens for every block. Each block's own look is
+   in ps-<block>.css. Blocks inherit the theme's font and text color, so
+   they sit in any theme without looking pasted in. */
+.ps {
+  --ps-accent: #2f6b4f;
+  --ps-accent-ink: #ffffff;
+  --ps-radius: 12px;
+  --ps-line: color-mix(in srgb, currentColor 13%, transparent);
+  --ps-soft: color-mix(in srgb, var(--ps-accent) 9%, transparent);
+  --ps-softer: color-mix(in srgb, var(--ps-accent) 5%, transparent);
+  --ps-muted: color-mix(in srgb, currentColor 66%, transparent);
+  --ps-heading-font: var(--font-heading-family, inherit);
+  position: relative;
+  display: block;
+  color: var(--ps-text, inherit);
+  font: inherit;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.ps *,
+.ps *::before,
+.ps *::after {
+  box-sizing: border-box;
+}
+.ps :where(h2, h3, h4, p, ul, ol, figure, blockquote) {
+  margin: 0;
+}
+.ps :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.ps :where(img, svg, video) {
+  display: block;
+  max-width: 100%;
+}
+.ps :where(a) {
+  color: inherit;
+}
+.ps-heading {
+  font-family: var(--ps-heading-font);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ps-surface {
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+}
+.ps-surface--bordered {
+  border: 1px solid var(--ps-line);
+}
+.ps-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--ps-accent);
+}
+.ps-icon-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25em;
+  height: 2.25em;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-icon-badge .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ps-muted {
+  color: var(--ps-muted);
+}
+.ps-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps *,
+  .ps *::before,
+  .ps *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Some themes (Horizon) lay app blocks out in a flex column aligned to the
+   start, which would shrink a section to its content: always take the full
+   width of the place it's put in. */
+.shopify-app-block:has(> .ps) {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+.ps {
+  width: 100%;
+}
+
+.ps-stock[data-state="hidden"] {
+  display: none;
+}
+.ps-stock__box {
+  display: grid;
+  gap: 10px;
+  padding: 13px 16px;
+}
+.ps-stock--inline .ps-stock__box {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.ps-stock__line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.93em;
+  line-height: 1.4;
+}
+.ps-stock__line strong {
+  color: var(--ps-accent);
+  font-weight: 700;
+}
+.ps-stock__generic {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.ps-stock[data-state="generic"] .ps-stock__low,
+.ps-stock[data-state="generic"] .ps-stock__bar,
+.ps-stock[data-state="generic"] .ps-stock__dot {
+  display: none;
+}
+.ps-stock[data-state="generic"] .ps-stock__generic {
+  display: inline-flex;
+}
+.ps-stock__dot {
+  position: relative;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ps-accent);
+}
+.ps-stock__dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: var(--ps-accent);
+  opacity: 0.35;
+  animation: ps-stock-pulse 1.8s ease-out infinite;
+}
+@keyframes ps-stock-pulse {
+  0% { transform: scale(0.5); opacity: 0.45; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.ps-stock__bar {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--ps-soft);
+}
+.ps-stock__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--ps-accent), color-mix(in srgb, var(--ps-accent) 70%, #f5b400));
+  transition: width 0.4s ease;
+}
+.ps-stock__note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82em;
+}
+.ps-stock__note .ps-icon {
+  width: 1.1em;
+  height: 1.1em;
+  color: currentColor;
+}
+</style></head><body><div class="stage"><div class="pdp">
+  <div><div class="pdp__media"><img src="samples/home/product-1.jpg" alt=""></div><div class="pdp__thumbs"><img src="samples/home/product-1.jpg" alt=""><img src="samples/home/product-2.jpg" alt=""><img src="samples/home/product-3.jpg" alt=""><img src="samples/home/product-4.jpg" alt=""></div></div>
+  <div class="pdp__info">
+    <div class="pdp__vendor">Haven</div>
+    <h1 class="pdp__title">Sage Ceramic Table Lamp</h1>
+    <div class="pdp__stars"><b>★★★★★</b> 4.8 · 1,284 reviews</div>
+    <div class="pdp__price">89,00 € <s>119,00 €</s></div>
+    <div class="pdp__label">Colour</div>
+    <div class="pdp__pills"><span class="on">Sage</span><span>Oat</span><span>Terracotta</span></div>
+    <div class="pdp__atc">Add to cart</div>
+    <div class=""><div
+  class="ps ps-stock ps-stock--card"
+  id="ps-preview-stock-urgency"
+  data-ps-widget="PREVIEW"
+  data-ps-stock
+  data-threshold="10"
+  data-fallback="hidden"
+  data-state="low"
+  style="--ps-accent: #c2410c; --ps-radius: 12px; margin-top: 12px; margin-bottom: 12px;"
+  
+>
+  <div class="ps-stock__box ps-surface ps-surface--bordered">
+    <p class="ps-stock__line" role="status"><span class="ps-stock__dot" aria-hidden="true"></span><span class="ps-stock__low" data-template="Only {count} left in stock – order soon">Only <strong data-ps-stock-count>7</strong> left in stock – order soon</span>
+      <span class="ps-stock__generic"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.4 3.5-8.3.4 2 1.4 3 2.4 3.6C11.3 7 12.6 4.6 15 3c-.3 2.9.9 4.9 2.2 6.6 1 1.4 1.8 3 1.8 5.1 0 3.7-3.1 6.3-7 6.3Z"/><path d="M12 21c-1.7 0-2.8-1.2-2.8-2.8 0-1.8 1.6-2.7 2.3-4.3.9 1 3.3 2.4 3.3 4.4 0 1.5-1.1 2.7-2.8 2.7Z"/></svg>
+<span>Selling fast – popular this week</span></span>
+    </p><div class="ps-stock__bar" aria-hidden="true"><span style="width: 70%"></span></div><p class="ps-stock__note ps-muted"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+<span>Items in your cart aren't reserved</span></p></div>
+  <script type="application/json" data-ps-stock-data>
+    {}
+  </script>
+</div>
+</div>
+    <p class="pdp__desc">Hand-thrown stoneware with a speckled sage glaze and a natural linen shade. Each one is unique.</p>
+  </div>
+</div></div><script>window.PS_PREVIEW_DATA={"currency":"EUR","recommendations":[{"id":100,"title":"Linen Cushion","url":"#","price":3900,"compare_at_price":null,"image":"samples/home/rec-1.jpg","variant_id":200},{"id":101,"title":"Terracotta Vase","url":"#","price":4500,"compare_at_price":5900,"image":"samples/home/rec-2.jpg","variant_id":201},{"id":102,"title":"Amber Soy Candle","url":"#","price":2800,"compare_at_price":null,"image":"samples/home/rec-3.jpg","variant_id":202},{"id":103,"title":"Chunky Knit Throw","url":"#","price":7900,"compare_at_price":null,"image":"samples/home/rec-4.jpg","variant_id":203}],"cart":{"item_count":2,"total_price":8800}};</script><script>(() => {
+  const escape = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  function variantId() {
+    const url = new URL(window.location.href).searchParams.get("variant");
+    const input = document.querySelector('form[action*="/cart/add"] [name="id"]');
+    return (input && input.value) || url || null;
+  }
+
+  function update(root) {
+    let data = {};
+    try {
+      data = JSON.parse(root.querySelector("[data-ps-stock-data]")?.textContent || "{}");
+    } catch (error) {
+      return;
+    }
+    const id = variantId();
+    const variant = id && data[id];
+    if (!variant) return;
+    const threshold = Number(root.dataset.threshold || 10);
+    const low = variant.t && variant.q > 0 && variant.q <= threshold;
+    root.dataset.state = low ? "low" : root.dataset.fallback === "generic" ? "generic" : "hidden";
+    if (!low) return;
+    const text = root.querySelector(".ps-stock__low");
+    if (text?.dataset.template) {
+      text.innerHTML = escape(text.dataset.template).replace("{count}", `<strong data-ps-stock-count>${variant.q}</strong>`);
+    }
+    const bar = root.querySelector(".ps-stock__bar span");
+    if (bar) bar.style.width = `${Math.min(100, Math.max(8, Math.round((variant.q / threshold) * 100)))}%`;
+  }
+
+  const updateAll = () => document.querySelectorAll("[data-ps-stock]").forEach(update);
+  // Themes update the variant input right after the picker changes.
+  const later = () => setTimeout(updateAll, 80);
+
+  function init() {
+    updateAll();
+    if (document.documentElement.dataset.psStockBound) return;
+    document.documentElement.dataset.psStockBound = "1";
+    document.addEventListener("change", (event) => {
+      if (event.target.closest?.('form[action*="/cart/add"], variant-selects, variant-radios, [data-variant-picker]')) later();
+    });
+    document.addEventListener("variant:change", later);
+    window.addEventListener("popstate", later);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  document.addEventListener("shopify:section:load", init);
+})();
+</script></body></html>

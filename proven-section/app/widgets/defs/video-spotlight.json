@@ -1,0 +1,171 @@
+{
+  "name": "Product video spotlight",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Video"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video (uploaded to Shopify)"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "…or a YouTube / Vimeo link",
+      "accept": [
+        "youtube",
+        "vimeo"
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Cover image"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay muted on loop (uploaded videos)",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "aspect",
+      "label": "Video shape",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "Landscape 16:9"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait 4:5"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "left",
+          "label": "Video left"
+        },
+        {
+          "value": "right",
+          "label": "Video right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label above heading",
+      "default": "See it in action"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "See how it fits, moves and feels"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>A 30-second look at the details photos can't show: the fabric, the fit and how it moves when you do.</p>"
+    },
+    {
+      "type": "text",
+      "id": "bullet_1",
+      "label": "Point 1 (blank: hidden)",
+      "default": "Filmed on real customers, unedited"
+    },
+    {
+      "type": "text",
+      "id": "bullet_2",
+      "label": "Point 2",
+      "default": "Size M on 1.80 m, regular fit"
+    },
+    {
+      "type": "text",
+      "id": "bullet_3",
+      "label": "Point 3",
+      "default": "Soft merino that keeps its shape"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text (blank: hidden)",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+﻿Winning tests - tickets NOT included in this zip
+Source: Winning_Tests.xlsx (all 29 tabs; 'All Winners' combines every client tab).
+
+A) Ticket ID in the sheet, but no such issue in Jira (driperium.atlassian.net) - 17 rows:
+Client	ID in sheet	Test name	Result
+Ryzon	RYZ-74	PDP - Show Image Slider Indicators on Mobile	Winner
+Ryzon	RYZ-68	Homepage - Place Button of Hero in the Middle	Winner
+Ryzon	RYZ-66	PDP - Show expected Delivery Date	Winner
+Ryzon	RYZ-67	Bundle PLP - Select Men/Women and hide Bundles	Winner
+Ryzon	RYZ-61	PLP - Remove/Resize price in Product Boxes	Winner
+Ryzon	RYZ-51	PDP - Add Liking Badge	Winner
+Ryzon	RYZ-49	PDP - Add Videos about Fit of Products	Winner
+Ryzon	RYZ-50	Sitewide / Change Navigation (Follow-up Test to RYZ_27)	Winner
+Ryzon	RYZ-52	PDP - Make Thumbnails Bigger (Follow-up RYZ-40)	Winner
+Ryzon	RYZ_40	PDP - Replace Color Swatches With Thumbnails (Follow-up RYZ_20)	Winner
+Ryzon	RYZ_33	PDP - Add AddtoCart Micro Interaction with Absolute Discount Amount	Winner
+Ryzon	RYZ_25	Cart - Add No Reservation Notice	Winner
+Ryzon	RYZ_09	Cart - Add Strike Prices	Winner
+Ryzon	RYZ_05	Mini Cart - Remove Upsell	Winner
+Ryzon	RYZ_07	PDP - Change Naming of Size Guide	Winner
+Ryzon	RYZ_02	PDP - Jump To Top Image on Color Change	Winner
+Jumbo	JUM-9	Develop new Jumbo Cart Page	winner
+
+Note: the Ryzon IDs (RYZ_02, RYZ-74, ...) do not exist in Jira - there is no RYZ project visible to this account. JUM-9 does not exist either.
+
+B) Rows with no ticket ID in the sheet - 20 rows (not searchable reliably by name):
+Client	ID	Test name	Result
+Snocks	(no ID)	Display sustainable shopping notification message if user adds two different sizes of one product to his cart copy	winner
+Snocks	(no ID)	Display size kick when clicking onto Nicht sicher welche Größe instead of size table on WOMEN PDP - Follow Up of SNO-1221	winner
+Snocks	(no ID)	Change price presentation in cart drawer (nach BFCM)	winner
+Snocks	(no ID)	Update founders guarantee section on UNISEX PDP - ABC test: Remove section in variant 1 and update image + copy of the section in variant 2	winner
+Snocks	(no ID)	Add Product is almost never returned note to PDP (Re-Test  SNO-268) UNISEX	winner
+Snocks	(no ID)	Bandwagon Effekt	winner
+Snocks	(no ID)	Test 21 (copy of PDP Out-of-Stock Redirect (sneakersocken))	winner
+Snocks	(no ID)	PDP mit Tooltipps	winner
+Snocks	(no ID)	Bestseller/ Lieblingsprodukt Badge	winner
+Snocks	(no ID)	Cheering V2 + trustbadge	winner
+Snocks	(no ID)	Homepage E-Mail Opt-In	winner
+Snocks	(no ID)	Passt wie erwartet in %	winner
+Snocks	(no ID)	Lieferung bis - Sneaker Socken	winner
+Snocks	(no ID)	Lieferung bis - Boxershorts	winner
+Snocks	(no ID)	Display bundle products on regular PLPs - ABC test [Frauen]	segment winner (mobile devices)
+Snocks	(no ID)	Display bundle products on regular PLPs - ABC test [Socken]	segment winner (desktop devices)
+Ryzon	(no ID)	Sitewide - Add Animation for Search	Winner
+BettyBossi	(no ID)	Add the most important product features and unique selling points (USPs) on the PDP	Winner
+BettyBossi	(no ID)	Place the Reco-Container in a more prominent position within the Buy Box	Winner
+BettyBossi	(no ID)	Frontnow B	Winner

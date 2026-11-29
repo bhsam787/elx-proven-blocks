@@ -1,0 +1,79 @@
+{%- comment -%}
+  Product Details Accordion. Proven pattern: product information in short,
+  scannable dropdowns right below the buy box instead of a wall of text.
+{%- endcomment -%}
+{%- liquid
+  assign ps_store = app.metafields.proven.widgets.value
+  assign ps_code = block.settings.widget_id | strip | upcase
+  if ps_code == blank
+    assign ps_code = ps_store.defaults['details-accordion']
+  endif
+  assign ps_widget = ps_store.widgets[ps_code]
+  assign s = nil
+  if ps_widget.type == 'details-accordion'
+    assign s = ps_widget.l[request.locale.iso_code] | default: ps_widget.s
+  endif
+-%}
+{%- if s -%}
+{{ 'ps-base.css' | asset_url | stylesheet_tag }}
+{%- if ps_widget.css != blank -%}<style>{{ ps_widget.css }}</style>{%- endif -%}
+<div
+  class="ps ps-acc{% if s.show_border %} ps-acc--boxed{% endif %}"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  data-ps-acc{% if s.single_open %} data-single{% endif %}
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="ps-acc__box ps-surface{% if s.show_border %} ps-surface--bordered{% endif %}">
+    {%- if s.heading != blank -%}<h3 class="ps-acc__heading ps-heading">{{ s.heading }}</h3>{%- endif -%}
+    {%- assign ps_first = true -%}
+    {%- if s.use_description and product.description != blank -%}
+      <details class="ps-acc__row"{% if s.first_open %} open{% endif %}>
+        <summary class="ps-acc__summary">
+          {%- if s.show_icons -%}{% render 'ps-icon', name: 'box' %}{%- endif -%}
+          <span class="ps-acc__title">{{ s.description_title }}</span>
+          <span class="ps-acc__chev" aria-hidden="true"></span>
+        </summary>
+        <div class="ps-acc__content">{{ product.description }}</div>
+      </details>
+      {%- assign ps_first = false -%}
+    {%- endif -%}
+    {%- for i in (1..5) -%}
+      {%- capture t_key -%}title_{{ i }}{%- endcapture -%}
+      {%- capture c_key -%}content_{{ i }}{%- endcapture -%}
+      {%- capture i_key -%}icon_{{ i }}{%- endcapture -%}
+      {%- if s[t_key] != blank -%}
+        <details class="ps-acc__row"{% if ps_first and s.first_open %} open{% endif %}>
+          <summary class="ps-acc__summary">
+            {%- if s.show_icons -%}{% render 'ps-icon', name: s[i_key] %}{%- endif -%}
+            <span class="ps-acc__title">{{ s[t_key] }}</span>
+            <span class="ps-acc__chev" aria-hidden="true"></span>
+          </summary>
+          <div class="ps-acc__content">{{ s[c_key] }}</div>
+        </details>
+        {%- assign ps_first = false -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+{%- elsif request.design_mode -%}
+  {%- render 'ps-missing', name: "Product details accordion", code: ps_code -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product details accordion",
+  "target": "section",
+  "stylesheet": "ps-details-accordion.css",
+  "javascript": "ps-details-accordion.js",
+  "settings": [
+    {
+      "type": "text",
+      "id": "widget_id",
+      "label": "Widget ID",
+      "info": "Leave blank to show your default product details accordion. To show a different one, paste its ID from the ELX - Proven Section app."
+    }
+  ]
+}
+{% endschema %}

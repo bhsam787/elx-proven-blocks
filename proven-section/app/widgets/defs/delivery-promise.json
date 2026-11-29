@@ -1,0 +1,176 @@
+{
+  "name": "Delivery date promise",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Message"
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Message",
+      "default": "Order within {countdown} and get it {date}",
+      "info": "{countdown}: time left to order today. {date}: the delivery date range."
+    },
+    {
+      "type": "text",
+      "id": "fallback_message",
+      "label": "Message while dates load",
+      "default": "Fast delivery, shipped from our warehouse"
+    },
+    {
+      "type": "text",
+      "id": "secondary_text",
+      "label": "Second line",
+      "default": "Free returns within 30 days"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "card",
+          "label": "Card"
+        },
+        {
+          "value": "inline",
+          "label": "Inline"
+        }
+      ],
+      "default": "card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_progress",
+      "label": "Show order → shipped → delivered timeline",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "step_ordered",
+      "label": "Timeline: ordered",
+      "default": "Ordered"
+    },
+    {
+      "type": "text",
+      "id": "step_shipped",
+      "label": "Timeline: shipped",
+      "default": "Shipped"
+    },
+    {
+      "type": "text",
+      "id": "step_delivered",
+      "label": "Timeline: delivered",
+      "default": "Delivered"
+    },
+    {
+      "type": "text",
+      "id": "steps_label",
+      "label": "Timeline name for screen readers",
+      "default": "Delivery timeline"
+    },
+    {
+      "type": "header",
+      "content": "Shipping times"
+    },
+    {
+      "type": "range",
+      "id": "cutoff_hour",
+      "label": "Same-day dispatch cutoff (hour, shopper's time)",
+      "min": 0,
+      "max": 23,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "processing_days",
+      "label": "Processing days",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "transit_min",
+      "label": "Delivery takes at least (business days)",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "transit_max",
+      "label": "Delivery takes at most (business days)",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "ship_weekends",
+      "label": "Ship and deliver on weekends",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

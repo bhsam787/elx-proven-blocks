@@ -1,0 +1,51 @@
+.ps-save[hidden] {
+  display: none;
+}
+.ps-save {
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+}
+.ps-save__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px 6px 10px;
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, var(--ps-soft));
+  color: var(--ps-accent);
+  font-size: 0.88em;
+  line-height: 1.3;
+}
+.ps-save__badge strong {
+  font-weight: 700;
+}
+.ps-save__badge .ps-icon {
+  width: 1.1em;
+  height: 1.1em;
+  color: currentColor;
+}
+.ps-save--ribbon .ps-save__badge {
+  padding: 7px 16px 7px 12px;
+  border-radius: min(var(--ps-radius), 8px);
+  background: var(--ps-bg, var(--ps-accent));
+  color: var(--ps-accent-ink);
+  box-shadow: 0 6px 16px -10px var(--ps-accent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%);
+  padding-right: 22px;
+}
+.ps-save--text .ps-save__badge {
+  padding: 0;
+  background: none;
+}
+.ps-save__note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8em;
+}
+.ps-save__note .ps-icon {
+  width: 1.05em;
+  height: 1.05em;
+  color: currentColor;
+}

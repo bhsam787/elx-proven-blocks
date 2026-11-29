@@ -1,0 +1,114 @@
+.ps-sticky {
+  margin: 0 !important;
+}
+.ps-sticky__bar {
+  position: fixed;
+  z-index: 90;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(760px, calc(100% - 24px));
+  padding: 10px 10px 10px 12px;
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, #fff);
+  color: var(--ps-text, #111);
+  box-shadow: 0 14px 40px -12px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.06);
+  transform: translate(-50%, calc(100% + 40px));
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s, visibility 0s 0.35s;
+}
+.ps-sticky.is-shown .ps-sticky__bar {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s;
+}
+@media (min-width: 750px) {
+  .ps-sticky--desk-top .ps-sticky__bar {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    transform: translate(-50%, calc(-100% - 40px));
+  }
+  .ps-sticky--desk-hidden .ps-sticky__bar {
+    display: none;
+  }
+}
+.ps-sticky__img {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: calc(var(--ps-radius) * 0.6);
+  object-fit: cover;
+}
+.ps-sticky__info {
+  display: grid;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+.ps-sticky__title {
+  overflow: hidden;
+  font-size: 0.9em;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ps-sticky__price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+.ps-sticky__price small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ps-sticky__btn {
+  flex: none;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: calc(var(--ps-radius) * 0.8);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink, #fff);
+  font: inherit;
+  font-size: 0.9em;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.ps-sticky__btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.ps-sticky__btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.ps-sticky__btn:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 3px;
+}
+@media (max-width: 420px) {
+  .ps-sticky__img {
+    display: none;
+  }
+  .ps-sticky__btn {
+    padding: 0 16px;
+  }
+}
+/* Previews: the bar sits in the page so it can be seen. */
+.ps-sticky.is-preview .ps-sticky__bar {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  top: auto;
+  width: 100%;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+}

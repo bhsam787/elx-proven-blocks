@@ -1,0 +1,111 @@
+.ps-bar {
+  background: var(--ps-bg, transparent);
+  border-radius: var(--ps-radius);
+  overflow: hidden;
+}
+.ps-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+.ps-bar--sm {
+  font-size: 0.8rem;
+}
+.ps-bar--md {
+  font-size: 0.92rem;
+}
+.ps-bar__track {
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.ps-bar__msg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-area: 1 / 1;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+}
+.ps-bar__msg.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.ps-bar__msg a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.ps-bar__msg a span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.ps-bar__msg .ps-icon {
+  width: 1.2em;
+  height: 1.2em;
+}
+.ps-bar__arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.75;
+}
+.ps-bar__arrow:hover,
+.ps-bar__arrow:focus-visible {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.ps-bar__arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Large screens: every message side by side, dot-separated. */
+@media (min-width: 990px) {
+  .ps-bar--inline .ps-bar__track {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+  }
+  .ps-bar--inline .ps-bar__msg {
+    grid-area: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    padding-inline: 22px;
+  }
+  .ps-bar--inline .ps-bar__msg + .ps-bar__msg {
+    border-left: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  }
+  .ps-bar--inline .ps-bar__arrow {
+    display: none;
+  }
+}

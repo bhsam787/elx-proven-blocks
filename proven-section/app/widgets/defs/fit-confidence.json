@@ -1,0 +1,165 @@
+{
+  "name": "Fit confidence meter",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Fit"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How does it fit?"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "This product",
+      "options": [
+        {
+          "value": "1",
+          "label": "Runs small"
+        },
+        {
+          "value": "2",
+          "label": "Slightly small"
+        },
+        {
+          "value": "3",
+          "label": "True to size"
+        },
+        {
+          "value": "4",
+          "label": "Slightly large"
+        },
+        {
+          "value": "5",
+          "label": "Runs large"
+        }
+      ],
+      "default": "3",
+      "info": "Per product: set the metafield custom.fit_score (1–5) and it's used instead."
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "Scale: small end",
+      "default": "Runs small"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Scale: slightly small",
+      "default": "Slightly small"
+    },
+    {
+      "type": "text",
+      "id": "label_3",
+      "label": "Scale: middle",
+      "default": "True to size"
+    },
+    {
+      "type": "text",
+      "id": "label_4",
+      "label": "Scale: slightly large",
+      "default": "Slightly large"
+    },
+    {
+      "type": "text",
+      "id": "label_5",
+      "label": "Scale: large end",
+      "default": "Runs large"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stat",
+      "label": "Show customer fit score",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "percent",
+      "label": "Customers who say it fits",
+      "min": 50,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 92,
+      "info": "Use your real review or survey data. Per product: metafield custom.fit_percent."
+    },
+    {
+      "type": "text",
+      "id": "stat_text",
+      "label": "Fit score text",
+      "default": "of customers say the fit is just right"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_returns",
+      "label": "Show returns note",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "returns_text",
+      "label": "Returns note",
+      "default": "Rarely returned – and if it doesn't fit, returns are free"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

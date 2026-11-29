@@ -1,0 +1,340 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="file:///Users/shiam/Experiment/Proven Section/proven-section/public/"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1c1b1f;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+.stage{padding:28px 32px}
+.stage--bare{padding:20px}
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;max-width:1040px;margin:0 auto;align-items:start}
+.pdp__media{border-radius:14px;overflow:hidden;background:#f3f3f1;aspect-ratio:1}
+.pdp__media img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp__thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pdp__thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.pdp__info{display:flex;flex-direction:column;gap:10px}
+.pdp__vendor{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#77737f}
+.pdp__title{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:650}
+.pdp__stars{display:flex;align-items:center;gap:6px;font-size:13px;color:#56525e}
+.pdp__stars b{color:#e0a100;letter-spacing:1px}
+.pdp__price{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:600}
+.pdp__price s{font-size:15px;color:#8d8994;font-weight:400}
+.pdp__label{font-size:13px;font-weight:600;margin-top:4px}
+.pdp__pills{display:flex;gap:8px;flex-wrap:wrap}
+.pdp__pills span{padding:7px 14px;border:1px solid #d8d6dc;border-radius:999px;font-size:13px}
+.pdp__pills span.on{border-color:#1c1b1f;background:#1c1b1f;color:#fff}
+.pdp__atc{margin-top:6px;padding:14px;border-radius:10px;background:#1c1b1f;color:#fff;text-align:center;font-weight:600;font-size:15px}
+.pdp__desc{color:#6a6672;font-size:13.5px}
+.page-head{display:flex;justify-content:space-between;align-items:center;padding:14px 32px;border-bottom:1px solid #eeedf0;font-weight:700;letter-spacing:-.01em}
+.page-head span{display:flex;gap:18px;font-weight:500;font-size:13px;color:#6a6672}
+.cart{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.cart h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.cart__line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
+.cart__line img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.cart__total{display:flex;justify-content:space-between;font-weight:650;font-size:16px}
+.ps-highlight{position:relative;outline:2px dashed color-mix(in srgb,#7c5cff 55%,transparent);outline-offset:6px;border-radius:10px}
+.section-page{max-width:1120px;margin:0 auto}
+.mini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.mini__img{width:150px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.mini .pdp__info{gap:8px}
+.mini__block{position:relative;margin-top:4px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #fc4c02,0 12px 26px -14px rgba(252,76,2,.55)}
+@media (max-width:700px){.stage{padding:16px}.pdp{grid-template-columns:1fr;gap:18px}.page-head{padding:12px 16px}.page-head span{display:none}.pdp__title{font-size:22px}}
+</style><style>/* Proven Section: shared tokens for every block. Each block's own look is
+   in ps-<block>.css. Blocks inherit the theme's font and text color, so
+   they sit in any theme without looking pasted in. */
+.ps {
+  --ps-accent: #2f6b4f;
+  --ps-accent-ink: #ffffff;
+  --ps-radius: 12px;
+  --ps-line: color-mix(in srgb, currentColor 13%, transparent);
+  --ps-soft: color-mix(in srgb, var(--ps-accent) 9%, transparent);
+  --ps-softer: color-mix(in srgb, var(--ps-accent) 5%, transparent);
+  --ps-muted: color-mix(in srgb, currentColor 66%, transparent);
+  --ps-heading-font: var(--font-heading-family, inherit);
+  position: relative;
+  display: block;
+  color: var(--ps-text, inherit);
+  font: inherit;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.ps *,
+.ps *::before,
+.ps *::after {
+  box-sizing: border-box;
+}
+.ps :where(h2, h3, h4, p, ul, ol, figure, blockquote) {
+  margin: 0;
+}
+.ps :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.ps :where(img, svg, video) {
+  display: block;
+  max-width: 100%;
+}
+.ps :where(a) {
+  color: inherit;
+}
+.ps-heading {
+  font-family: var(--ps-heading-font);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ps-surface {
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+}
+.ps-surface--bordered {
+  border: 1px solid var(--ps-line);
+}
+.ps-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--ps-accent);
+}
+.ps-icon-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25em;
+  height: 2.25em;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-icon-badge .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ps-muted {
+  color: var(--ps-muted);
+}
+.ps-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps *,
+  .ps *::before,
+  .ps *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Some themes (Horizon) lay app blocks out in a flex column aligned to the
+   start, which would shrink a section to its content: always take the full
+   width of the place it's put in. */
+.shopify-app-block:has(> .ps) {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+.ps {
+  width: 100%;
+}
+
+.ps-bar {
+  background: var(--ps-bg, transparent);
+  border-radius: var(--ps-radius);
+  overflow: hidden;
+}
+.ps-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+.ps-bar--sm {
+  font-size: 0.8rem;
+}
+.ps-bar--md {
+  font-size: 0.92rem;
+}
+.ps-bar__track {
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.ps-bar__msg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-area: 1 / 1;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+}
+.ps-bar__msg.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.ps-bar__msg a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.ps-bar__msg a span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.ps-bar__msg .ps-icon {
+  width: 1.2em;
+  height: 1.2em;
+}
+.ps-bar__arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.75;
+}
+.ps-bar__arrow:hover,
+.ps-bar__arrow:focus-visible {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.ps-bar__arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Large screens: every message side by side, dot-separated. */
+@media (min-width: 990px) {
+  .ps-bar--inline .ps-bar__track {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+  }
+  .ps-bar--inline .ps-bar__msg {
+    grid-area: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    padding-inline: 22px;
+  }
+  .ps-bar--inline .ps-bar__msg + .ps-bar__msg {
+    border-left: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  }
+  .ps-bar--inline .ps-bar__arrow {
+    display: none;
+  }
+}
+</style></head><body><div
+  class="ps ps-bar ps-bar--inline ps-bar--sm"
+  id="ps-preview-announcement-bar"
+  data-ps-widget="PREVIEW"
+  data-ps-bar
+  data-interval="4"
+  style="--ps-accent: #9be3b8; --ps-text: #ffffff; --ps-bg: #17322a; --ps-radius: 0px; padding-top: 10px; padding-bottom: 10px;"
+  
+>
+  <div class="ps-bar__inner"><ul class="ps-bar__track" aria-live="polite" role="list"><li class="ps-bar__msg is-active" data-ps-bar-msg><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6.5h11v9H3zM14 9.5h3.6l3.4 3.6v2.4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+<span>Free shipping on orders over €50</span></li><li class="ps-bar__msg" data-ps-bar-msg><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+<span>30-day free returns</span></li><li class="ps-bar__msg" data-ps-bar-msg><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>
+<span>Rated 4.8/5 by 2,400+ customers</span></li></ul></div>
+</div>
+<div class="page-head">Northwind<span><a>Hoodies</a><a>T-shirts</a><a>Joggers</a><a>Accessories</a></span></div><div class="stage"><div class="pdp">
+  <div><div class="pdp__media"><img src="samples/product-1.jpg" alt=""></div><div class="pdp__thumbs"><img src="samples/product-1.jpg" alt=""><img src="samples/product-2.jpg" alt=""><img src="samples/product-3.jpg" alt=""><img src="samples/product-4.jpg" alt=""></div></div>
+  <div class="pdp__info">
+    <div class="pdp__vendor">Northwind</div>
+    <h1 class="pdp__title">Everyday Merino Hoodie</h1>
+    <div class="pdp__stars"><b>★★★★★</b> 4.8 · 1,284 reviews</div>
+    <div class="pdp__price">59,00 € <s>79,00 €</s></div>
+    <div class="pdp__label">Size</div>
+    <div class="pdp__pills"><span>S</span><span class="on">M</span><span>L</span><span>XL</span></div>
+    <div class="pdp__atc">Add to cart</div>
+    <div class=""></div>
+    <p class="pdp__desc">Soft, breathable merino you can wear every day. Free shipping over €50 and free 30-day returns.</p>
+  </div>
+</div></div><script>window.PS_PREVIEW_DATA={"currency":"EUR","recommendations":[{"id":100,"title":"Merino Beanie","url":"#","price":2900,"compare_at_price":null,"image":"samples/rec-beanie.jpg","variant_id":200},{"id":101,"title":"Trail Joggers","url":"#","price":6900,"compare_at_price":8900,"image":"samples/rec-joggers.jpg","variant_id":201},{"id":102,"title":"Organic Tee","url":"#","price":3500,"compare_at_price":null,"image":"samples/rec-tee.jpg","variant_id":202},{"id":103,"title":"Wool Socks 3-pack","url":"#","price":1900,"compare_at_price":2400,"image":"samples/rec-socks.jpg","variant_id":203}],"cart":{"item_count":2,"total_price":8800}};</script><script>(() => {
+  const inline = window.matchMedia("(min-width: 990px)");
+
+  function setup(root) {
+    if (root.dataset.psReady) return;
+    root.dataset.psReady = "1";
+    const messages = [...root.querySelectorAll("[data-ps-bar-msg]")];
+    if (messages.length < 2) return;
+    let index = 0;
+    let timer = null;
+    let paused = false;
+    const seconds = Math.max(2, Number(root.dataset.interval || 4));
+    const allShown = () => root.classList.contains("ps-bar--inline") && inline.matches;
+
+    const show = (next) => {
+      index = (next + messages.length) % messages.length;
+      messages.forEach((msg, i) => msg.classList.toggle("is-active", i === index));
+    };
+    const stop = () => {
+      clearInterval(timer);
+      timer = null;
+    };
+    const start = () => {
+      stop();
+      if (paused || allShown()) return;
+      timer = setInterval(() => show(index + 1), seconds * 1000);
+    };
+
+    root.querySelector("[data-ps-bar-prev]")?.addEventListener("click", () => {
+      show(index - 1);
+      start();
+    });
+    root.querySelector("[data-ps-bar-next]")?.addEventListener("click", () => {
+      show(index + 1);
+      start();
+    });
+    const pause = () => {
+      paused = true;
+      stop();
+    };
+    const resume = () => {
+      paused = false;
+      start();
+    };
+    root.addEventListener("mouseenter", pause);
+    root.addEventListener("mouseleave", resume);
+    root.addEventListener("focusin", pause);
+    root.addEventListener("focusout", resume);
+    inline.addEventListener?.("change", start);
+    start();
+  }
+
+  function init() {
+    document.querySelectorAll("[data-ps-bar]").forEach(setup);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  document.addEventListener("shopify:section:load", init);
+})();
+</script></body></html>

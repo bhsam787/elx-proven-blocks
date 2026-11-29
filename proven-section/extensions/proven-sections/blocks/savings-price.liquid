@@ -1,0 +1,82 @@
+{%- comment -%}
+  Savings Price Display. Proven pattern: showing the saving as an amount
+  and a percentage (not just a struck-through price) next to the price.
+  Hidden when the chosen variant has no compare-at price.
+{%- endcomment -%}
+{%- liquid
+  assign ps_store = app.metafields.proven.widgets.value
+  assign ps_code = block.settings.widget_id | strip | upcase
+  if ps_code == blank
+    assign ps_code = ps_store.defaults['savings-price']
+  endif
+  assign ps_widget = ps_store.widgets[ps_code]
+  assign s = nil
+  if ps_widget.type == 'savings-price'
+    assign s = ps_widget.l[request.locale.iso_code] | default: ps_widget.s
+  endif
+  assign v = product.selected_or_first_available_variant
+  assign price = v.price | default: product.price
+  assign compare = v.compare_at_price | default: 0
+  assign saving = 0
+  assign percent = 0
+  if compare > price
+    assign saving = compare | minus: price
+    assign percent = saving | times: 100.0 | divided_by: compare | round
+  endif
+  assign saving_money = saving | money_without_trailing_zeros
+  capture amount_html
+    echo '<strong data-ps-save-amount>' | append: saving_money | append: '</strong>'
+  endcapture
+  capture percent_html
+    echo '<strong data-ps-save-percent>' | append: percent | append: '%</strong>'
+  endcapture
+  assign message = s.message | replace: '{amount}', amount_html | replace: '{percent}', percent_html
+-%}
+{%- if s -%}
+{{ 'ps-base.css' | asset_url | stylesheet_tag }}
+{%- if ps_widget.css != blank -%}<style>{{ ps_widget.css }}</style>{%- endif -%}
+<div
+  class="ps ps-save ps-save--{{ s.layout }}"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  data-ps-save
+  data-currency="{{ cart.currency.iso_code | default: shop.currency }}"
+  {% if saving <= 0 %}hidden{% endif %}
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <p class="ps-save__badge" data-template="{{ s.message | escape }}">
+    {%- render 'ps-icon', name: 'tag' -%}
+    <span class="ps-save__text">{{ message }}</span>
+  </p>
+  {%- if s.show_note and s.note != blank -%}
+    <p class="ps-save__note ps-muted">{% render 'ps-icon', name: 'check-circle' %}<span>{{ s.note }}</span></p>
+  {%- endif -%}
+  <script type="application/json" data-ps-save-data>
+    {
+      {%- for variant in product.variants -%}
+        "{{ variant.id }}": { "p": {{ variant.price }}, "c": {{ variant.compare_at_price | default: 0 }} }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    }
+  </script>
+</div>
+{%- elsif request.design_mode -%}
+  {%- render 'ps-missing', name: "Savings price display", code: ps_code -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Savings price display",
+  "target": "section",
+  "stylesheet": "ps-savings-price.css",
+  "javascript": "ps-savings-price.js",
+  "settings": [
+    {
+      "type": "text",
+      "id": "widget_id",
+      "label": "Widget ID",
+      "info": "Leave blank to show your default savings price display. To show a different one, paste its ID from the ELX - Proven Section app."
+    }
+  ]
+}
+{% endschema %}

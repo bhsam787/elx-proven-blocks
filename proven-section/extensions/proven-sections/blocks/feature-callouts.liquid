@@ -1,0 +1,99 @@
+{%- comment -%}
+  Feature Callouts. Proven pattern: point out the product's key features
+  right on the image, with numbered hotspots and a matching list.
+{%- endcomment -%}
+{%- liquid
+  assign ps_store = app.metafields.proven.widgets.value
+  assign ps_code = block.settings.widget_id | strip | upcase
+  if ps_code == blank
+    assign ps_code = ps_store.defaults['feature-callouts']
+  endif
+  assign ps_widget = ps_store.widgets[ps_code]
+  assign s = nil
+  if ps_widget.type == 'feature-callouts'
+    assign s = ps_widget.l[request.locale.iso_code] | default: ps_widget.s
+  endif
+-%}
+{%- if s -%}
+{{ 'ps-base.css' | asset_url | stylesheet_tag }}
+{%- if ps_widget.css != blank -%}<style>{{ ps_widget.css }}</style>{%- endif -%}
+<div
+  class="ps ps-callouts ps-callouts--{{ s.layout }}"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  data-ps-callouts
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="ps-callouts__inner">
+    <div class="ps-callouts__stage ps-surface">
+      {%- if s.image.src != blank -%}
+        {{ s.image | image_url: width: 1400 | image_tag: class: 'ps-callouts__img', alt: s.heading }}
+      {%- elsif s.image != blank -%}
+        <img class="ps-callouts__img" src="{{ s.image }}" width="1200" height="900" alt="{{ s.heading | escape }}" loading="lazy">
+      {%- elsif product.featured_image != blank -%}
+        {{ product.featured_image | image_url: width: 1400 | image_tag: class: 'ps-callouts__img', alt: product.title }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'ps-callouts__img ps-callouts__img--placeholder' }}
+      {%- endif -%}
+      {%- assign n = 0 -%}
+      {%- for i in (1..4) -%}
+        {%- capture t_key -%}title_{{ i }}{%- endcapture -%}
+        {%- capture x_key -%}x_{{ i }}{%- endcapture -%}
+        {%- capture y_key -%}y_{{ i }}{%- endcapture -%}
+        {%- capture d_key -%}text_{{ i }}{%- endcapture -%}
+        {%- if s[t_key] != blank -%}
+          {%- assign n = n | plus: 1 -%}
+          <div class="ps-callouts__spot{% if s[x_key] > 55 %} is-flip{% endif %}" style="left: {{ s[x_key] }}%; top: {{ s[y_key] }}%;" data-ps-spot>
+            <button type="button" class="ps-callouts__dot" aria-expanded="false" data-ps-dot>
+              <span class="ps-visually-hidden">{{ s[t_key] }}</span><span aria-hidden="true">{{ n }}</span>
+            </button>
+            <div class="ps-callouts__tip" role="tooltip">
+              <strong>{{ s[t_key] }}</strong>
+              {%- if s[d_key] != blank -%}<span>{{ s[d_key] }}</span>{%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="ps-callouts__copy">
+      {%- if s.eyebrow != blank -%}<p class="ps-callouts__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="ps-callouts__heading ps-heading">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.subheading != blank -%}<p class="ps-muted ps-callouts__sub">{{ s.subheading }}</p>{%- endif -%}
+      <ol class="ps-callouts__list" role="list">
+        {%- assign n = 0 -%}
+        {%- for i in (1..4) -%}
+          {%- capture t_key -%}title_{{ i }}{%- endcapture -%}
+          {%- capture d_key -%}text_{{ i }}{%- endcapture -%}
+          {%- if s[t_key] != blank -%}
+            {%- assign n = n | plus: 1 -%}
+            <li class="ps-callouts__item" data-ps-item="{{ i }}">
+              <span class="ps-callouts__num" aria-hidden="true">{{ n }}</span>
+              <span><strong>{{ s[t_key] }}</strong>{%- if s[d_key] != blank -%}<span class="ps-muted">{{ s[d_key] }}</span>{%- endif -%}</span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</div>
+{%- elsif request.design_mode -%}
+  {%- render 'ps-missing', name: "Feature callouts", code: ps_code -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Feature callouts",
+  "target": "section",
+  "stylesheet": "ps-feature-callouts.css",
+  "javascript": "ps-feature-callouts.js",
+  "settings": [
+    {
+      "type": "text",
+      "id": "widget_id",
+      "label": "Widget ID",
+      "info": "Leave blank to show your default feature callouts. To show a different one, paste its ID from the ELX - Proven Section app."
+    }
+  ]
+}
+{% endschema %}

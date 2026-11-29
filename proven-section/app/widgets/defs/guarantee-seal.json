@@ -1,0 +1,129 @@
+{
+  "name": "Guarantee seal",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "range",
+      "id": "days",
+      "label": "Days",
+      "min": 7,
+      "max": 365,
+      "step": 1,
+      "default": 30
+    },
+    {
+      "type": "text",
+      "id": "ring_text",
+      "label": "Seal ring text",
+      "default": "Money-back guarantee"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "30-day money-back guarantee",
+      "info": "Use the same number of days as the seal."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Try it at home. If you don't love it, send it back within 30 days for a full refund. No questions asked."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link text (optional)",
+      "default": "Read our return policy"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link",
+      "default": "/policies/refund-policy"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "card",
+          "label": "Card"
+        },
+        {
+          "value": "inline",
+          "label": "Inline"
+        },
+        {
+          "value": "compact",
+          "label": "Compact"
+        }
+      ],
+      "default": "card"
+    },
+    {
+      "type": "paragraph",
+      "content": "Only promise what your return policy really offers."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

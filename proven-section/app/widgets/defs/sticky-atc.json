@@ -1,0 +1,130 @@
+{
+  "name": "Sticky add-to-cart bar",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Button text when sold out",
+      "default": "Sold out"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show product image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_compare",
+      "label": "Show the compare-at price",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "desktop_position",
+      "label": "Position on desktop",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "hidden",
+          "label": "Don't show on desktop"
+        }
+      ],
+      "default": "bottom"
+    },
+    {
+      "type": "select",
+      "id": "theme_bar",
+      "label": "If your theme has its own sticky bar",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Hide this one (recommended)"
+        },
+        {
+          "value": "show",
+          "label": "Show this one anyway"
+        }
+      ],
+      "default": "auto",
+      "info": "Horizon and many themes have a sticky add-to-cart bar of their own. Two bars on top of each other look broken."
+    },
+    {
+      "type": "paragraph",
+      "content": "Appears only after shoppers scroll past your theme's Add to cart button, and hides again when it's back in view. The button uses your theme's own Add to cart, so your cart drawer keeps working."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    }
+  ]
+}

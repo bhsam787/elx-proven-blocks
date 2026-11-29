@@ -1,0 +1,64 @@
+(() => {
+  const pad = (n) => String(n).padStart(2, "0");
+
+  /** "2026-12-31 23:59" in the shopper's time, or the next midnight. */
+  function deadline(root) {
+    if (root.dataset.mode === "midnight") {
+      const end = new Date();
+      end.setHours(24, 0, 0, 0);
+      return end;
+    }
+    const match = (root.dataset.end || "").trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);
+    if (!match) return null;
+    const [, y, m, d, h = "23", min = "59"] = match;
+    return new Date(Number(y), Number(m) - 1, Number(d), Number(h), Number(min), 0);
+  }
+
+  function tick(root) {
+    const end = deadline(root);
+    if (!end) return;
+    const left = Math.max(0, end.getTime() - Date.now());
+    if (left === 0) {
+      const ended = root.dataset.ended;
+      if (!ended) {
+        root.hidden = true;
+        return false;
+      }
+      root.classList.add("is-ended");
+      const msg = root.querySelector("[data-ps-count-msg]");
+      if (msg) msg.textContent = ended;
+      return false;
+    }
+    const s = Math.floor(left / 1000);
+    const parts = { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 };
+    root.querySelectorAll("[data-u]").forEach((el) => {
+      el.textContent = pad(parts[el.dataset.u]);
+    });
+    const inline = root.querySelector("[data-ps-count-inline]");
+    if (inline) {
+      const hours = parts.d * 24 + parts.h;
+      inline.textContent = parts.d > 1
+        ? `${parts.d}d ${pad(parts.h)}h ${pad(parts.m)}m`
+        : `${pad(hours)}:${pad(parts.m)}${root.dataset.seconds === "true" ? `:${pad(parts.s)}` : ""}`;
+    }
+    // Screen readers get a calm, minute-level label (not every tick).
+    const label = root.querySelector("[data-ps-count-label]");
+    const text = `Ends in ${parts.d ? `${parts.d} days, ` : ""}${parts.h} hours and ${parts.m} minutes`;
+    if (label && label.textContent !== text) label.textContent = text;
+    return true;
+  }
+
+  function init() {
+    document.querySelectorAll("[data-ps-count]").forEach((root) => {
+      if (root.dataset.psReady) return;
+      root.dataset.psReady = "1";
+      if (tick(root) === false) return;
+      const timer = setInterval(() => {
+        if (!document.body.contains(root) || tick(root) === false) clearInterval(timer);
+      }, 1000);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  document.addEventListener("shopify:section:load", init);
+})();

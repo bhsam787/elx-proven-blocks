@@ -1,0 +1,343 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="file:///Users/shiam/Experiment/Proven Section/proven-section/public/"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1c1b1f;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+.stage{padding:28px 32px}
+.stage--bare{padding:20px}
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;max-width:1040px;margin:0 auto;align-items:start}
+.pdp__media{border-radius:14px;overflow:hidden;background:#f3f3f1;aspect-ratio:1}
+.pdp__media img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp__thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pdp__thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.pdp__info{display:flex;flex-direction:column;gap:10px}
+.pdp__vendor{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#77737f}
+.pdp__title{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:650}
+.pdp__stars{display:flex;align-items:center;gap:6px;font-size:13px;color:#56525e}
+.pdp__stars b{color:#e0a100;letter-spacing:1px}
+.pdp__price{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:600}
+.pdp__price s{font-size:15px;color:#8d8994;font-weight:400}
+.pdp__label{font-size:13px;font-weight:600;margin-top:4px}
+.pdp__pills{display:flex;gap:8px;flex-wrap:wrap}
+.pdp__pills span{padding:7px 14px;border:1px solid #d8d6dc;border-radius:999px;font-size:13px}
+.pdp__pills span.on{border-color:#1c1b1f;background:#1c1b1f;color:#fff}
+.pdp__atc{margin-top:6px;padding:14px;border-radius:10px;background:#1c1b1f;color:#fff;text-align:center;font-weight:600;font-size:15px}
+.pdp__desc{color:#6a6672;font-size:13.5px}
+.page-head{display:flex;justify-content:space-between;align-items:center;padding:14px 32px;border-bottom:1px solid #eeedf0;font-weight:700;letter-spacing:-.01em}
+.page-head span{display:flex;gap:18px;font-weight:500;font-size:13px;color:#6a6672}
+.cart{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.cart h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.cart__line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
+.cart__line img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.cart__total{display:flex;justify-content:space-between;font-weight:650;font-size:16px}
+.ps-highlight{position:relative;outline:2px dashed color-mix(in srgb,#7c5cff 55%,transparent);outline-offset:6px;border-radius:10px}
+.section-page{max-width:1120px;margin:0 auto}
+.mini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.mini__img{width:150px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.mini .pdp__info{gap:8px}
+.mini__block{position:relative;margin-top:4px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #fc4c02,0 12px 26px -14px rgba(252,76,2,.55)}
+@media (max-width:700px){.stage{padding:16px}.pdp{grid-template-columns:1fr;gap:18px}.page-head{padding:12px 16px}.page-head span{display:none}.pdp__title{font-size:22px}}
+</style><style>/* Proven Section: shared tokens for every block. Each block's own look is
+   in ps-<block>.css. Blocks inherit the theme's font and text color, so
+   they sit in any theme without looking pasted in. */
+.ps {
+  --ps-accent: #2f6b4f;
+  --ps-accent-ink: #ffffff;
+  --ps-radius: 12px;
+  --ps-line: color-mix(in srgb, currentColor 13%, transparent);
+  --ps-soft: color-mix(in srgb, var(--ps-accent) 9%, transparent);
+  --ps-softer: color-mix(in srgb, var(--ps-accent) 5%, transparent);
+  --ps-muted: color-mix(in srgb, currentColor 66%, transparent);
+  --ps-heading-font: var(--font-heading-family, inherit);
+  position: relative;
+  display: block;
+  color: var(--ps-text, inherit);
+  font: inherit;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.ps *,
+.ps *::before,
+.ps *::after {
+  box-sizing: border-box;
+}
+.ps :where(h2, h3, h4, p, ul, ol, figure, blockquote) {
+  margin: 0;
+}
+.ps :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.ps :where(img, svg, video) {
+  display: block;
+  max-width: 100%;
+}
+.ps :where(a) {
+  color: inherit;
+}
+.ps-heading {
+  font-family: var(--ps-heading-font);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ps-surface {
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+}
+.ps-surface--bordered {
+  border: 1px solid var(--ps-line);
+}
+.ps-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--ps-accent);
+}
+.ps-icon-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25em;
+  height: 2.25em;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-icon-badge .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ps-muted {
+  color: var(--ps-muted);
+}
+.ps-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps *,
+  .ps *::before,
+  .ps *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Some themes (Horizon) lay app blocks out in a flex column aligned to the
+   start, which would shrink a section to its content: always take the full
+   width of the place it's put in. */
+.shopify-app-block:has(> .ps) {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+.ps {
+  width: 100%;
+}
+
+.ps-delivery__box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+}
+.ps-delivery--inline .ps-delivery__box {
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.ps-delivery__copy {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.ps-delivery__main {
+  font-size: 0.95em;
+  line-height: 1.45;
+}
+.ps-delivery__main strong {
+  font-weight: 650;
+  color: var(--ps-accent);
+}
+.ps-delivery__note {
+  font-size: 0.85em;
+}
+.ps-delivery__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  font-size: 0.78em;
+}
+.ps-delivery__steps li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding-top: 16px;
+}
+.ps-delivery__steps li::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ps-line);
+}
+.ps-delivery__steps li:last-child::before {
+  right: 0;
+}
+.ps-delivery__steps li.is-done::before {
+  background: linear-gradient(90deg, var(--ps-accent), var(--ps-line));
+}
+.ps-delivery__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--ps-accent);
+  border-radius: 50%;
+  background: var(--ps-bg, #fff);
+}
+.ps-delivery__steps li.is-done .ps-delivery__dot {
+  background: var(--ps-accent);
+  box-shadow: 0 0 0 4px var(--ps-soft);
+}
+.ps-delivery__steps span:not(.ps-delivery__dot) {
+  font-weight: 600;
+}
+.ps-delivery__steps small {
+  color: var(--ps-muted);
+  font-size: 1em;
+}
+.ps-delivery--inline .ps-delivery__steps {
+  display: none;
+}
+</style></head><body><div class="stage"><div class="pdp">
+  <div><div class="pdp__media"><img src="samples/product-1.jpg" alt=""></div><div class="pdp__thumbs"><img src="samples/product-1.jpg" alt=""><img src="samples/product-2.jpg" alt=""><img src="samples/product-3.jpg" alt=""><img src="samples/product-4.jpg" alt=""></div></div>
+  <div class="pdp__info">
+    <div class="pdp__vendor">Northwind</div>
+    <h1 class="pdp__title">Everyday Merino Hoodie</h1>
+    <div class="pdp__stars"><b>★★★★★</b> 4.8 · 1,284 reviews</div>
+    <div class="pdp__price">59,00 € <s>79,00 €</s></div>
+    <div class="pdp__label">Size</div>
+    <div class="pdp__pills"><span>S</span><span class="on">M</span><span>L</span><span>XL</span></div>
+    <div class="pdp__atc">Add to cart</div>
+    <div class=""><div
+  class="ps ps-delivery ps-delivery--card"
+  id="ps-preview-delivery-promise"
+  data-ps-widget="PREVIEW"
+  data-ps-delivery
+  data-cutoff="14"
+  data-processing="0"
+  data-min="2"
+  data-max="4"
+  data-weekends="false"
+  style="--ps-accent: #2f6b4f; --ps-radius: 12px; margin-top: 12px; margin-bottom: 12px;"
+  
+>
+  <div class="ps-delivery__box ps-surface ps-surface--bordered">
+    <span class="ps-icon-badge"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6.5h11v9H3zM14 9.5h3.6l3.4 3.6v2.4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+</span>
+    <div class="ps-delivery__copy">
+      <p class="ps-delivery__main" data-ps-delivery-text data-template="Order within {countdown} and get it {date}">
+        Fast delivery, shipped from our warehouse
+      </p><ol class="ps-delivery__steps" aria-label="Delivery timeline">
+          <li class="is-done"><span class="ps-delivery__dot"></span><span>Ordered</span><small data-ps-step="ordered"></small></li>
+          <li><span class="ps-delivery__dot"></span><span>Shipped</span><small data-ps-step="shipped"></small></li>
+          <li><span class="ps-delivery__dot"></span><span>Delivered</span><small data-ps-step="delivered"></small></li>
+        </ol><p class="ps-delivery__note ps-muted">Free returns within 30 days</p></div>
+  </div>
+</div>
+</div>
+    <p class="pdp__desc">Soft, breathable merino you can wear every day. Free shipping over €50 and free 30-day returns.</p>
+  </div>
+</div></div><script>window.PS_PREVIEW_DATA={"currency":"EUR","recommendations":[{"id":100,"title":"Merino Beanie","url":"#","price":2900,"compare_at_price":null,"image":"samples/rec-beanie.jpg","variant_id":200},{"id":101,"title":"Trail Joggers","url":"#","price":6900,"compare_at_price":8900,"image":"samples/rec-joggers.jpg","variant_id":201},{"id":102,"title":"Organic Tee","url":"#","price":3500,"compare_at_price":null,"image":"samples/rec-tee.jpg","variant_id":202},{"id":103,"title":"Wool Socks 3-pack","url":"#","price":1900,"compare_at_price":2400,"image":"samples/rec-socks.jpg","variant_id":203}],"cart":{"item_count":2,"total_price":8800}};</script><script>(() => {
+  const DAY = 864e5;
+  const lang = document.documentElement.lang || navigator.language || "en";
+  const fmt = new Intl.DateTimeFormat(lang, { weekday: "short", month: "short", day: "numeric" });
+  const escape = (text) => text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  /** Moves `days` business days forward (every day counts with weekends on). */
+  function addDays(date, days, weekends) {
+    const next = new Date(date);
+    let left = days;
+    while (left > 0) {
+      next.setTime(next.getTime() + DAY);
+      const day = next.getDay();
+      if (weekends || (day !== 0 && day !== 6)) left -= 1;
+    }
+    return next;
+  }
+
+  function nextWorkday(date, weekends) {
+    const next = new Date(date);
+    while (!weekends && (next.getDay() === 0 || next.getDay() === 6)) next.setTime(next.getTime() + DAY);
+    return next;
+  }
+
+  function render(root) {
+    const now = new Date();
+    const cutoff = Number(root.dataset.cutoff || 14);
+    const weekends = root.dataset.weekends === "true";
+    const processing = Number(root.dataset.processing || 0);
+    const min = Number(root.dataset.min || 2);
+    const max = Math.max(min, Number(root.dataset.max || min));
+
+    const cutoffToday = new Date(now);
+    cutoffToday.setHours(cutoff, 0, 0, 0);
+    const todayShips = (weekends || (now.getDay() !== 0 && now.getDay() !== 6)) && now < cutoffToday;
+    let ship = todayShips ? new Date(now) : nextWorkday(addDays(now, 1, true), weekends);
+    if (!todayShips) ship.setHours(cutoff, 0, 0, 0);
+    ship = processing ? addDays(ship, processing, weekends) : ship;
+    const first = addDays(ship, min, weekends);
+    const last = addDays(ship, max, weekends);
+
+    // Time left until the next dispatch cutoff.
+    const deadline = todayShips ? cutoffToday : ship;
+    const left = Math.max(0, deadline.getTime() - now.getTime());
+    const hours = Math.floor(left / 36e5);
+    const minutes = Math.floor((left % 36e5) / 6e4);
+    const countdown = hours >= 24 ? `${Math.floor(hours / 24)}d ${hours % 24}h` : `${hours}h ${minutes}m`;
+    const range = min === max ? fmt.format(first) : `${fmt.format(first)} – ${fmt.format(last)}`;
+
+    const text = root.querySelector("[data-ps-delivery-text]");
+    const template = text?.dataset.template || "";
+    if (text && template) {
+      text.innerHTML = escape(template)
+        .replace("{countdown}", `<strong>${countdown}</strong>`)
+        .replace("{date}", `<strong>${escape(range)}</strong>`);
+    }
+    const set = (step, date) => {
+      const el = root.querySelector(`[data-ps-step="${step}"]`);
+      if (el) el.textContent = fmt.format(date);
+    };
+    set("ordered", now);
+    set("shipped", ship);
+    set("delivered", last);
+  }
+
+  function init() {
+    document.querySelectorAll("[data-ps-delivery]").forEach((root) => {
+      render(root);
+      if (!root.dataset.psTicking) {
+        root.dataset.psTicking = "1";
+        setInterval(() => render(root), 30000);
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  // Theme editor: re-run when the merchant changes a setting.
+  document.addEventListener("shopify:section:load", init);
+  document.addEventListener("shopify:block:select", init);
+})();
+</script></body></html>

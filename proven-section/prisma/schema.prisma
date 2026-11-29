@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+/// FREE: the starter sections. GROWTH: the whole library. SCALE: plus
+/// analytics and testing (coming). Billing isn't wired up yet.
+enum Plan {
+  FREE
+  GROWTH
+  SCALE
+}
+
+/// One row per installed shop. Every app-owned row hangs off this.
+model Shop {
+  id            String         @id @default(cuid())
+  shop          String         @unique /// myshopify domain
+  plan          Plan           @default(FREE)
+  isDevStore    Boolean        @default(false)
+  installedAt   DateTime       @default(now())
+  uninstalledAt DateTime?
+  updatedAt     DateTime       @updatedAt
+  saved         SavedSection[]
+  activity      SectionEvent[]
+  widgets       Widget[]
+}
+
+/// A configured section the merchant made in the app. The theme block shows
+/// it by `code` (blank block setting: the shop's default widget of its type).
+/// Saving rewrites the storefront metafield with every widget.
+model Widget {
+  id           String   @id @default(cuid())
+  shopId       String
+  shop         Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  /// What merchants paste into the theme block, e.g. "DLV-4K2P".
+  code         String
+  /// The theme block handle (section type), e.g. "delivery-promise".
+  type         String
+  name         String
+  settings     Json
+  /// Per-language overrides: { "de": { "message": "…" } }.
+  translations Json     @default("{}")
+  /// The merchant's own CSS for this widget (scoped to it on the storefront).
+  customCss    String   @default("")
+  /// Shown by blocks that have no widget ID set.
+  isDefault    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([shopId, code])
+  @@index([shopId, type])
+}
+
+/// A section the merchant bookmarked in the library.
+model SavedSection {
+  id        String   @id @default(cuid())
+  shopId    String
+  shop      Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  sectionId String
+  createdAt DateTime @default(now())
+
+  @@unique([shopId, sectionId])
+}
+
+/// What the merchant did with a section (opened the theme editor to add it).
+model SectionEvent {
+  id        String   @id @default(cuid())
+  shopId    String
+  shop      Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  sectionId String
+  kind      String /// "add_click"
+  createdAt DateTime @default(now())
+
+  @@index([shopId, createdAt])
+}

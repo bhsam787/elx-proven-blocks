@@ -1,0 +1,170 @@
+{
+  "name": "Bestseller badge",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Badge"
+    },
+    {
+      "type": "paragraph",
+      "content": "Only show claims and numbers that are true for your store: false scarcity or popularity claims break consumer law and Shopify's terms."
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "fire",
+          "label": "Fire"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        }
+      ],
+      "default": "fire"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Bestseller"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "1,240 bought this month"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Style",
+      "options": [
+        {
+          "value": "pill",
+          "label": "Pill"
+        },
+        {
+          "value": "banner",
+          "label": "Banner"
+        },
+        {
+          "value": "subtle",
+          "label": "Subtle"
+        }
+      ],
+      "default": "pill"
+    },
+    {
+      "type": "header",
+      "content": "People viewing"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_viewers",
+      "label": "Show how many people are viewing",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "viewers_text",
+      "label": "Text",
+      "default": "{count} people are looking at this right now"
+    },
+    {
+      "type": "range",
+      "id": "viewers_min",
+      "label": "Lowest number",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "default": 4,
+      "info": "A number in this range is shown, the same for the whole visit. Match it to your real traffic."
+    },
+    {
+      "type": "range",
+      "id": "viewers_max",
+      "label": "Highest number",
+      "min": 2,
+      "max": 100,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#c2410c"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 999
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    }
+  ]
+}

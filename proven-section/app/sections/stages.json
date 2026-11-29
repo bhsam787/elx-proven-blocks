@@ -1,0 +1,22 @@
+{
+  "delivery-promise": "product",
+  "benefit-checklist": "product",
+  "stock-urgency": "product",
+  "fit-confidence": "product",
+  "review-highlights": "section",
+  "savings-price": "product",
+  "trust-badges": "product",
+  "comparison-table": "section",
+  "announcement-bar": "header",
+  "bestseller-badge": "product",
+  "bundle-picker": "product",
+  "free-shipping-bar": "cart",
+  "video-spotlight": "section",
+  "category-cards": "section",
+  "feature-callouts": "section",
+  "complete-the-look": "product",
+  "details-accordion": "product",
+  "guarantee-seal": "product",
+  "sticky-atc": "product",
+  "sale-countdown": "product"
+}

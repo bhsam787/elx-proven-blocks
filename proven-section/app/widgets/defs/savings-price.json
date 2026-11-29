@@ -1,0 +1,103 @@
+{
+  "name": "Savings price display",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Message"
+    },
+    {
+      "type": "paragraph",
+      "content": "Shows only when the chosen variant has a compare-at price. Add it in Products → variant → Compare-at price."
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Saving message",
+      "default": "You save {amount} ({percent})",
+      "info": "{amount}: money saved. {percent}: saving in percent."
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Style",
+      "options": [
+        {
+          "value": "pill",
+          "label": "Soft pill"
+        },
+        {
+          "value": "ribbon",
+          "label": "Solid ribbon"
+        },
+        {
+          "value": "text",
+          "label": "Text only"
+        }
+      ],
+      "default": "pill"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "label": "Show note below",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note",
+      "default": "Lowest price in the last 30 days",
+      "info": "Only use this if it's true: in the EU, sale prices must reference the lowest price of the last 30 days."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#b42318"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 999
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

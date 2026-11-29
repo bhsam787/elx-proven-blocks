@@ -1,0 +1,68 @@
+import "@shopify/shopify-app-react-router/adapters/node";
+import {
+  ApiVersion,
+  AppDistribution,
+  shopifyApp,
+} from "@shopify/shopify-app-react-router/server";
+import { PrismaSessionStorage } from "@shopify/shopify-app-session-storage-prisma";
+import prisma from "./db.server";
+import { syncShop } from "./models/shop.server";
+import { publishWidgets } from "./services/widgets.server";
+
+const shopify = shopifyApp({
+  apiKey: process.env.SHOPIFY_API_KEY,
+  apiSecretKey: process.env.SHOPIFY_API_SECRET || "",
+  apiVersion: ApiVersion.October26,
+  scopes: process.env.SCOPES?.split(","),
+  appUrl: process.env.SHOPIFY_APP_URL || "",
+  authPathPrefix: "/auth",
+  sessionStorage: new PrismaSessionStorage(prisma),
+  distribution: AppDistribution.AppStore,
+  future: {
+    expiringOfflineAccessTokens: true,
+  },
+  hooks: {
+    afterAuth: async ({ session, admin }) => {
+      await syncShop(session.shop, admin);
+      // A reinstall starts with an empty app metafield (Shopify deletes it on
+      // uninstall): put the merchant's saved sections back on the store.
+      try {
+        const shop = await prisma.shop.findUnique({
+          where: { shop: session.shop },
+          select: { id: true, _count: { select: { widgets: true } } },
+        });
+        if (shop?._count.widgets) await publishWidgets(admin, shop.id);
+      } catch (error) {
+        console.error(`Republishing sections failed for ${session.shop}`, error);
+      }
+    },
+  },
+  ...(process.env.SHOP_CUSTOM_DOMAIN
+    ? { customShopDomains: [process.env.SHOP_CUSTOM_DOMAIN] }
+    : {}),
+});
+
+export const addDocumentResponseHeaders = shopify.addDocumentResponseHeaders;
+
+/** A malformed `host` parameter (scanners send garbage) is a 400, not a 500. */
+const authenticateAdmin: typeof shopify.authenticate.admin = async (
+  request,
+) => {
+  try {
+    return await shopify.authenticate.admin(request);
+  } catch (error) {
+    if (
+      error instanceof TypeError &&
+      (error as { code?: string }).code === "ERR_INVALID_URL"
+    ) {
+      throw new Response("Bad request", { status: 400 });
+    }
+    throw error;
+  }
+};
+
+export const authenticate = {
+  ...shopify.authenticate,
+  admin: authenticateAdmin,
+};
+export const login = shopify.login;

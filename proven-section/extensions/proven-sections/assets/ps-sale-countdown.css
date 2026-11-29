@@ -1,0 +1,120 @@
+.ps-count__box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+.ps-count__copy {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.ps-count__eyebrow {
+  color: var(--ps-accent);
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ps-count__msg {
+  font-size: 0.95em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ps-count__inline {
+  color: var(--ps-accent);
+  font-variant-numeric: tabular-nums;
+}
+.ps-count__timer {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+.ps-count__unit {
+  display: grid;
+  justify-items: center;
+  min-width: 48px;
+  padding: 7px 4px 5px;
+  border-radius: calc(var(--ps-radius) * 0.7);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink, #fff);
+  line-height: 1;
+}
+.ps-count__unit b {
+  font-size: 1.25em;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.ps-count__unit small {
+  margin-top: 4px;
+  font-size: 0.66em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* Banner: a full-width accent strip. */
+.ps-count--banner .ps-count__box {
+  border: 0;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink, #fff);
+  justify-content: center;
+  text-align: center;
+}
+.ps-count--banner .ps-count__icon {
+  display: none;
+}
+.ps-count--banner .ps-count__copy {
+  flex: 0 1 auto;
+}
+.ps-count--banner .ps-count__eyebrow,
+.ps-count--banner .ps-count__inline {
+  color: inherit;
+}
+.ps-count--banner .ps-count__unit {
+  background: color-mix(in srgb, #fff 18%, transparent);
+}
+/* Inline: one quiet line. */
+.ps-count--inline .ps-count__box {
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.ps-count--inline .ps-count__icon {
+  width: 1.9em;
+  height: 1.9em;
+}
+.ps-count--inline .ps-count__unit {
+  min-width: 36px;
+  padding: 5px 3px 4px;
+}
+.ps-count--inline .ps-count__unit b {
+  font-size: 1em;
+}
+.ps-count.is-ended .ps-count__timer,
+.ps-count.is-ended .ps-count__inline {
+  display: none;
+}
+.ps-count {
+  container-type: inline-size;
+}
+/* Narrow places (a buy-box column, a phone): the timer goes under the text. */
+@container (max-width: 560px) {
+  .ps-count--boxes .ps-count__box,
+  .ps-count--banner .ps-count__box {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .ps-count--boxes .ps-count__timer,
+  .ps-count--banner .ps-count__timer {
+    width: 100%;
+  }
+  .ps-count--boxes .ps-count__unit,
+  .ps-count--banner .ps-count__unit {
+    flex: 1;
+  }
+  .ps-count--banner .ps-count__box {
+    justify-content: center;
+  }
+}

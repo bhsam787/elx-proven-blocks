@@ -1,0 +1,562 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[LIV-88] Challenge Juice clense timeline on juice clense plp and pdp</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/LIV-88">LIV-88</a>] Challenge Juice clense timeline on juice clense plp and pdp</h2><p>Created: 17/Nov/22 1:21 PM &nbsp; Updated: 22/Jul/25 1:27 PM &nbsp; Resolved: 24/Jul/23 1:32 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Livefresh</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Karima Zafar</td></tr><tr><td class="lbl">Reporter:</td><td>Service Account Jira &amp; Airtable</td></tr><tr><td class="lbl">Creator:</td><td>Service Account Jira &amp; Airtable</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer, user-story-update</td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><p><b>You can use the timeline feature on Foodkur PLP as example on how it should work</b> <a href="https://livefresh.de/pages/foodkur">https://livefresh.de/pages/foodkur</a>  <b>→ I am trying to provide you with the code for it too</b></p><p>‌</p><h5>User-oriented acceptance criteria</h5><p>‌</p><table border="1" cellspacing="0" cellpadding="4"><tr><td>GIVEN</td><td>User is on juice clense pdp</td></tr><tr><td>WHEN</td><td>he scrolls down</td></tr><tr><td>THEN</td><td>he sees a new version of the juice clense timeline</td></tr></table><p>‌</p><h5>Business-oriented acceptance criteria</h5><p>Mobile</p><table border="1" cellspacing="0" cellpadding="4"><tr><td>GIVEN</td><td>User is on juice clense pdp on mobile</td></tr><tr><td>WHEN</td><td>he reaches the juice clense timeline and swipes down within the timeline frame or clicks a specific time in the timeline</td></tr><tr><td>THEN</td><td>the according juice clense timeline card is being displayed</td></tr><tr><td>AND</td><td></td></tr><tr><td>THEN</td><td>the timeline progressbar is progressing to the next time stamp by changing the line color into green, the selected time stamp in green and the time stamp before in light green</td></tr><tr><td>AND</td><td></td></tr><tr><td>THEN</td><td>the next card is indicated on the bottom of the feature</td></tr><tr><td>THEN</td><td>the number of cards which were already been shown are indicated by layering</td></tr><tr><td>AND</td><td></td></tr><tr><td>WHEN</td><td>the User looks at card 4</td></tr><tr><td>THEN</td><td>no more cards are being layered</td></tr><tr><td>AND</td><td></td></tr><tr><td>WHEN</td><td>the user reaches 20h</td></tr><tr><td>THEN</td><td>no card is being indicated at the bottom</td></tr><tr><td>AND</td><td></td></tr><tr><td>WHEN</td><td>the user clicks anywhere on a card</td></tr><tr><td>THEN</td><td>the according popup of this card is being opened</td></tr><tr><td>AND</td><td></td></tr><tr><td>WHEN</td><td>he scrolls down</td></tr><tr><td>THEN</td><td>the header with title and x is being sticky</td></tr><tr><td>AND</td><td></td></tr><tr><td>THEN</td><td>a navigation is being displayed to navigate to the card before or after in the juice clense timeline</td></tr><tr><td>AND</td><td></td></tr><tr><td>WHEN</td><td>he clicks the x or outside the popup</td></tr><tr><td>THEN</td><td>the popup closes</td></tr></table><p>Desktop</p><table border="1" cellspacing="0" cellpadding="4"><tr><td>GIVEN</td><td>User is on juice clense pdp on desktop</td></tr><tr><td>WHEN</td><td>he reaches the juice clense timeline</td></tr><tr><td>THEN</td><td>the first juice clense card is being displayed on the left side with the next cards on the right side</td></tr><tr><td>AND</td><td></td></tr><tr><td>WHEN</td><td>he clicks on the time in the progressbar or swipes to the left</td></tr><tr><td>THEN</td><td>the timeline progressbar is progressing to the next time stamp by changing the line color into green, the selected time stamp in green and the time stamp before in light green</td></tr><tr><td>AND</td><td></td></tr><tr><td>THEN</td><td>the selected time card is being displayed on the left</td></tr><tr><td>AND</td><td></td></tr><tr><td>THEN</td><td>the next cards on the right are listed accordingly to the timeline</td></tr><tr><td>AND</td><td></td></tr><tr><td>WHEN</td><td>the user reaches 20h</td></tr><tr><td>THEN</td><td>no card is being indicated at the right</td></tr><tr><td>AND</td><td></td></tr><tr><td>WHEN</td><td>the user clicks anywhere on a card</td></tr><tr><td>THEN</td><td>the according popup of this card is being opened</td></tr><tr><td>AND</td><td></td></tr><tr><td>THEN</td><td>a navigation is being displayed to navigate to the card before or after in the juice clense timeline</td></tr><tr><td>AND</td><td></td></tr><tr><td>WHEN</td><td>he clicks the x or outside the popup</td></tr><tr><td>THEN</td><td>the popup closes</td></tr></table></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><ul><li>Locales: de</li><li>Devices: All Devices</li><li>Pages: Product Listing Page <a href="https://livefresh.de/pages/saftkur-von-livefresh">https://livefresh.de/pages/saftkur-von-livefresh</a> , Product Detail Page <a href="https://livefresh.de/products/livefresh-saftkur-3-tage">https://livefresh.de/products/livefresh-saftkur-3-tage</a>  <a href="https://livefresh.de/products/klassische-saftkur-5-tage">https://livefresh.de/products/klassische-saftkur-5-tage</a>  <a href="https://livefresh.de/products/livefresh-wellness-saftkur-7-tage">https://livefresh.de/products/livefresh-wellness-saftkur-7-tage</a></li></ul></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p><a href="https://www.figma.com/file/gR5D6J9Kej07CJJFBjsZ7a/LIV-88?node-id=8%3A1866&amp;t=frJt1kyPa7CArE79-1">https://www.figma.com/file/gR5D6J9Kej07CJJFBjsZ7a/LIV-88?node-id=8%3A1866&amp;t=frJt1kyPa7CArE79-1</a></p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>‌</p><ul><li>This Experiment has to be developed to be compatible with <a href="https://driperium.atlassian.net/browse/LIV-127">https://driperium.atlassian.net/browse/LIV-127</a> AND <a href="https://driperium.atlassian.net/browse/LIV-130">https://driperium.atlassian.net/browse/LIV-130</a> AND <a href="https://driperium.atlassian.net/browse/LIV-137">https://driperium.atlassian.net/browse/LIV-137</a></li></ul></td></tr><tr><td class="lbl">Scenario:</td><td><ol><li></li></ol><p>‌</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1A3x14urE3vyaTWoKWt_POYaFvMIrKR92/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1A3x14urE3vyaTWoKWt_POYaFvMIrKR92/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true</a></p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul><li>Nothing happens - the price still displays &quot;€19.99&quot;</li></ul></td></tr><tr><td class="lbl">Assets 2: Content:</td><td><p>Assets: <a href="https://drive.google.com/drive/folders/14Wzpg4at-kRR4ehc8HSIFEhSYtHOzWvh?usp=sharing">https://drive.google.com/drive/folders/14Wzpg4at-kRR4ehc8HSIFEhSYtHOzWvh?usp=sharing</a></p><p>Content-Sheet: <a href="https://docs.google.com/spreadsheets/d/1IbkZ1QuwHXvolWs2BCK3cT-lnoR1cAnJ_0enTVHRiP4/edit?usp=sharing">https://docs.google.com/spreadsheets/d/1IbkZ1QuwHXvolWs2BCK3cT-lnoR1cAnJ_0enTVHRiP4/edit?usp=sharing</a></p></td></tr><tr><td class="lbl">Concept Review Notes:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1C588RwwMuubkSU3BVD67Rgnu_tVtUZTUWDhjEZmQDNg/edit?usp=sharing">https://docs.google.com/spreadsheets/d/1C588RwwMuubkSU3BVD67Rgnu_tVtUZTUWDhjEZmQDNg/edit?usp=sharing</a></p></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0</a></p></td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Das Konzept stammt von Blicksolution.</p><p>Anbei findet ihr ein Erkl&#228;rungsloom und das Design</p><p>Wir m&#252;ssen hier bitte alle States und alle Popups designen, wobei bitte alles von ihm &#252;bernommen wird aber eben um alles wichtige f&#252;r Dev erg&#228;nzt wird.</p><p>Design von Blicksolution: &lt;<a href="https://www.figma.com/file/N6hasXjDtxJw0EhdjC7H70/LiveFresh?node-id=1307%3A6434&amp;t=uNKdMJHoWi8cD2U7-0">https://www.figma.com/file/N6hasXjDtxJw0EhdjC7H70/LiveFresh?node-id=1307%3A6434&amp;t=uNKdMJHoWi8cD2U7-0</a>&gt;</p><p>Hier ne echt echt nice Solution von Blick Solution: &lt;<a href="https://www.loom.com/share/1b0eb47bfcc6422fbfc2a938b939857a">https://www.loom.com/share/1b0eb47bfcc6422fbfc2a938b939857a</a>&gt;</p></td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 4.0</td></tr><tr><td class="lbl">Designer:</td><td>Marie Schneega&#223;</td></tr><tr><td class="lbl">Developer:</td><td>Karima Zafar</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2023-06-30</td></tr><tr><td class="lbl">Due date (Design):</td><td>2023-07-10</td></tr><tr><td class="lbl">End date (test):</td><td>2023-07-31</td></tr><tr><td class="lbl">Environment / System information:</td><td><table border="1" cellspacing="0" cellpadding="4"><tr><td>Device</td><td>iPhone 12 in Portrait mode</td></tr><tr><td>Browser</td><td>Chrome (v90)</td></tr></table></td></tr><tr><td class="lbl">Expected Result:</td><td><ul><li>The price text should now display &quot;€24.99&quot;</li></ul></td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>4</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://livefresh.de/?ablyft_preview=39160638_68330141">https://livefresh.de/?ablyft_preview=39160638_68330141</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Pascal Dietz</td></tr><tr><td class="lbl">Start date (test):</td><td>2023-07-24</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol><li></li><li></li><li></li></ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>307800</td></tr><tr><td class="lbl">Sub-tasks:</td><td>LIV-116 Validate LIV-88</td></tr></table><h3>Attachments:</h3><ul><li>Screenshot 2022-12-23 at 11.48.24.png (Pascal Dietz, 23/Dec/22 4:51 PM)</li><li>Screenshot 2023-01-20 at 15.28.22.png (Pascal Dietz, 20/Jan/23 8:29 PM)</li><li>Screenshot 2023-07-10 at 11.46.22.png (Pascal Dietz, 10/Jul/23 5:00 PM)</li><li>Screenshot 2023-07-10 at 11.46.56.png (Pascal Dietz, 10/Jul/23 4:59 PM)</li></ul><h3>Comments (35):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 23/Dec/22 4:51 PM<br>[embedded image]<p>Mobile und Desktop passt die Popup Ansicht nicht, da fehlt die 10h Uhrzeit im Slider unten und es wird 10h angezeigt obwohl unten 12h angeklickt wurde </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 12/Jan/23 9:58 PM<br><p>Siehe comment in figma, hier passt die uhrzeit bei desktop ebenfalls noch nicht so wie bei mobile zuvor</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marissa Roloff</b> - 12/Jan/23 11:01 PM<br><p>@Pascal Dietz au&#223;er die Uhrzeit Desktop war nichts mehr offen?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 20/Jan/23 4:56 PM<br><p>@Pascal Dietz Proofreading completed</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 20/Jan/23 8:29 PM<br>[embedded image]<p>@Marissa Roloff kannst du bitte eine Variante Desktop entfernen aus dem handoff und die assets bereit stellen? </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 20/Jan/23 8:29 PM<br><p>ich seh den unterschied zwischen den varianten nicht</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marissa Roloff</b> - 20/Jan/23 8:51 PM<br><p>@Pascal Dietz handoff war von marie angelegt, bin davon ausgegangen die varianten sind schon ordentlich angelegt. Assets sind abgelegt</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 20/Jan/23 8:54 PM<br><p>Danke @Marissa Roloff, hab ticket wieder durchgeschoben</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 23/Jan/23 6:10 PM (edited 23/Jan/23 6:10 PM)<br><p>@Tasmi Tamanna Maybe the code for the existing timeline on <a href="https://livefresh.de/pages/foodkur">https://livefresh.de/pages/foodkur</a>  is reusable. Our feature should be similiar to this one but on the juice clense pages.</p><p>JS Code:</p><pre>                }
+            });
+        });
+        // timeline slider inside popup to switch views (clickable)
+        popupSliderTimeline = new Swiper(sliderPopupTimeline, {
+            allowTouchMove: false,
+            slideToClickedSlide: true,
+            slidesPerView: 3,
+            centeredSlides: true,
+        });
+        // let timeline buttons in popup control popup main view slider
+        popupSliderTimeline.controller.control = popupSliderMain;
+        cardDetailButtons.forEach((cardDetailButton) =&gt; {
+            cardDetailButton.addEventListener(&#39;click&#39;, () =&gt; {
+                showPopup(popup, popupSliderTimeline, cardDetailButton.parentElement.dataset.cardId, pageContainer);
+            });
+        });
+        popupClose.addEventListener(&#39;click&#39;, () =&gt; {
+            pageContainer.classList.remove(&#39;shadow&#39;);
+            popup.classList.remove(&#39;active&#39;);
+            setTimeout(() =&gt; {
+                popupSliderTimeline.slideTo(cardSliderMobile.activeIndex);
+            }, 250);
+        });
+        /** MISC **/
+        // show after building finished
+        foodkurTagesablauf.style.opacity = 1;
+        window.addEventListener(&#39;resize&#39;, () =&gt; {
+            // ugly but works: destroy popupsliders and rebuild to avoid miscalculation in width
+            popupSliderMain.destroy();
+            popupSliderTimeline.destroy();
+            popupSliderMain = new Swiper(sliderPopupMain, {
+                allowTouchMove: false
+            });
+            popupSliderTimeline = new Swiper(sliderPopupTimeline, {
+                allowTouchMove: false,
+                slideToClickedSlide: true,
+                slidesPerView: 3,
+                centeredSlides: true,
+            });
+            popupSliderTimeline.controller.control = popupSliderMain;
+            // close popup
+            pageContainer.classList.remove(&#39;shadow&#39;);
+            popup.classList.remove(&#39;active&#39;);
+            setTimeout(() =&gt; {
+                popupSliderTimeline.slideTo(cardSliderMobile.activeIndex);
+            }, 250);
+        });
+    });
+}
+initTagesablauf();</pre><p>CSS Code</p><pre>#main {
+    overflow: hidden;
+}
+.foodkur-tagesablauf {
+    background-color: #FFFFFF;
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+    padding: 20px 20px 0;
+    max-width: 1380px;
+    margin: 0 auto;
+}
+.foodkur-tagesablauf__title {
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 35px;
+    color: #181818;
+    margin-bottom: 10px;
+}
+.foodkur-tagesablauf__card {
+    background-color: #FFFFFF;
+    border: 1px solid #F2F2F2;
+    border-radius: 7px;
+    width: 305px;
+    max-width: 305px;
+}
+.foodkur-tagesablauf__animateContent {
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+.foodkur-tagesablauf__cardWrapper .swiper-slide {
+    padding: 6px;
+    border: 1px solid #F2F2F2;
+    box-shadow: 0 4px 25px 0 rgba(0, 0, 0, 0.01);
+    user-select: none;
+    cursor: grab;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+}
+.foodkur-tagesablauf__cardWrapper .swiper-slide:active {
+    cursor: grabbing;
+}
+.foodkur-tagesablauf__cardWrapper .swiper-slide img {
+    border-radius: 3px;
+}
+.foodkur-tagesablauf__cardWrapper .swiper-slide-next {
+    margin-top: 10px;
+}
+.foodkur-tagesablauf__cardWrapper .swiper {
+    padding: 10px 0 40px;
+}
+.foodkur-tagesablauf__card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 5px 0;
+}
+.foodkur-tagesablauf__card__title {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    color: #181818;
+    margin: 0;
+}
+.foodkur-tagesablauf__card__image {
+    max-height: 290px;
+    object-fit: cover;
+    object-position: center;
+}
+.foodkur-tagesablauf__card__tag {
+    color: #6B6B6B;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22px;
+}
+.foodkur-tagesablauf__card__previewText p {
+    font-size: 16px;
+    font-weight: 390;
+    line-height: 22px;
+    color: #181818;
+    margin: 10px 5px 0;
+    max-height: 88px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.foodkur-tagesablauf__card__button {
+    margin: 10px 5px 5px;
+    border: 1px solid #F9F9F9;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 25px;
+    color: #6B6B6B;
+    background-repeat: no-repeat;
+    width: calc(100% - 10px);
+    height: 45px;
+    text-align: left;
+    padding-left: 20px;
+    background-position: 95% center;
+    border-radius: 3px;
+    transition: background-color 0.2s ease-out, background-color 0.2s ease-out;
+    position: relative;
+}
+.foodkur-tagesablauf__card__buttonArrow {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transition: fill 0.2s ease-out;
+    fill: #6B6B6B;
+    transform: translateY(-50%);
+}
+.foodkur-tagesablauf__card__button:hover {
+    background-color: #0c5c46;
+    color: #FFFFFF;
+}
+.foodkur-tagesablauf__card__button:hover .foodkur-tagesablauf__card__buttonArrow {
+    fill: #FFFFFF;
+}
+.foodkur-tagesablauf__timeline {
+    display: flex;
+    flex-direction: column;
+    margin: 20px 20px 0 0;
+}
+.foodkur-tagesablauf__timeline__item {
+    position: relative;
+    border-radius: 50%;
+    background-color: #F2F7F6;
+    color: #006750;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 35px;
+    transition: border-color 0.2s ease-out, background-color 0.2s ease-out, color 0.2s ease-out;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 31px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+.foodkur-tagesablauf__timeline__item:not(.active):hover {
+    background-color: #d9e8e4;
+}
+.foodkur-tagesablauf__timeline__item:last-of-type:after, .foodkur-tagesablauf__timeline__item:last-of-type:before {
+    content: none;
+}
+.foodkur-tagesablauf__timeline__item.active {
+    background-color: #006750;
+    color: #FFFFFF;
+    transition: border-color 0.2s ease-out 0.2s, background-color 0.2s ease-out 0.2s, color 0.2s ease-out 0.2s;
+    cursor: auto;
+}
+.foodkur-tagesablauf__timeline__item.visited {
+    border-color: #006750;
+}
+.foodkur-tagesablauf__timeline__item:after, .foodkur-tagesablauf__timeline__item:before {
+    content: &#39;&#39;;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 53px;
+}
+.foodkur-tagesablauf__timeline__item:before {
+    border: 1px dashed #F2F7F6;
+    width: 0;
+    transition: border-color 0.1s ease-out;
+    height: 35px;
+}
+.foodkur-tagesablauf__timeline__item:after {
+    width: 1px;
+    height: 0px;
+    background-color: #006750;
+    transition: height 0.2s ease 0.1s;
+}
+.foodkur-tagesablauf__timeline__item.visited:before {
+    border-color: transparent;
+}
+.foodkur-tagesablauf__timeline__item.visited:after {
+    transition: height 0.2s ease-out;
+    height: 35px;
+}
+.swiper {
+    user-select: none;
+}
+.swiper--mobile {
+    display: none;
+}
+.swiper--desktop .foodkur-tagesablauf__card {
+    max-width: 380px;
+    width: 100vw !important;
+}
+.swiper--desktop {
+    overflow: visible !important;
+    width: 100%;
+}
+.swiper--cards-left {
+    margin-left: -2vw !important;
+}
+.PageContainer::before {
+    content: &#39;&#39;;
+    width: 100vw;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    position: fixed;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    background-color: transparent;
+    transition: background-color 0.2s ease-out, opacity 0s 0.3s;
+}
+.PageContainer.shadow::before {
+    transition: background-color 0.2s ease-out;
+    background-color: #00000040;
+    opacity: 1;
+    pointer-events: auto;
+}
+.swiper--desktop .swiper-slide-next {
+    margin-top: 0;
+}
+.swiper--desktop .foodkur-tagesablauf__card {
+    margin-top: 0;
+    height: 611px;
+    display: flex;
+}
+.swiper--desktop {
+    padding: 0 0 0 20px !important;
+}
+.foodkur-tagesablauf__popupWrapper {
+    position: fixed;
+    z-index: 500;
+    pointer-events: none;
+    width: 100%;
+    top: 0;
+    left: 0;
+}
+.foodkur-tagesablauf__popup {
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    width: 100%;
+    height: 100%;
+    padding: 30px 10px;
+    position: relative;
+    margin: 0 auto;
+}
+.swiper--popup-timeline {
+    width: 215px;
+    margin-top: 20px;
+}
+.foodkur-tagesablauf__popup__timeline__item {
+    width: 55px !important;
+    height: 55px !important;
+    margin-right: 20px;
+    border-radius: 50%;
+    background-color: #F2F7F6;
+    color: #006750;
+    transition: border-color 0.2s ease-out, background-color 0.2s ease-out, color 0.2s ease-out;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 31px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+.foodkur-tagesablauf__popup__timeline__item:hover {
+    background-color: #F2F7F6;
+}
+.foodkur-tagesablauf__popup__timeline__item.swiper-slide-active {
+    background-color: #006750;
+    color: #F2F7F6;
+    user-select: none;
+}
+.foodkur-tagesablauf__popup__timeline__item:last-of-type {
+    margin-right: 0;
+}
+.swiper--popup-details {
+    width: 100vw;
+    max-width: 422px;
+    border: 1px solid #F2F2F2;
+    border-radius: 3px;
+    cursor: grab;
+}
+.swiper--popup-details:active {
+    cursor: grabbing;
+}
+.swiper--popup-details__swiper-pagination {
+    margin: 5px auto 0;
+    width: fit-content !important;
+}
+.swiper--popup-details__swiper-pagination .swiper-pagination-bullet {
+    background-color: #FFFFFF;
+    border: 1px solid #C0C0C0;
+    transition: border-color 0.2s ease-out, background-color 0.2s ease-out;
+    opacity: 1;
+}
+.swiper--popup-details__swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
+    background-color: #9A9A9A;
+}
+.foodkur-tagesablauf__popup__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    color: #6B6B6B;
+}
+.foodkur-tagesablauf__popup__title {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1;
+    color: #000000;
+    margin-bottom: 10px;
+}
+.foodkur-tagesablauf__popup__title--desktop {
+    display: none;
+}
+.foodkur-tagesablauf__popup__text {
+    font-size: 18px;
+    font-weight: 390;
+    line-height: 25px;
+}
+.foodkur-tagesablauf__popup__ingredients, .foodkur-tagesablauf__popup__effect {
+    border: 1px solid #F2F2F2;
+    background-color: #FDFDFD;
+    padding: 10px 20px;
+    font-size: 18px;
+    font-weight: 390;
+    line-height: 25px;
+    border-radius: 3px;
+}
+.foodkur-tagesablauf__popup__ingredients {
+    margin: 20px 0;
+}
+.foodkur-tagesablauf__popup__infoTitle {
+    color: #000000;
+    font-size: 18px;
+    font-weight: 390;
+    line-height: 25px;
+    margin-bottom: 5px;
+}
+.foodkur-tagesablauf__popup__close {
+    position: absolute;
+    top: 30px;
+    right: 10px;
+    cursor: pointer;
+    z-index: 600;
+}
+.foodkur-tagesablauf__popup__title--mobile {
+    margin-bottom: 30px;
+}
+@media (max-width: 767px) {
+    .swiper--desktop {
+        display: none;
+    }
+    .swiper--mobile {
+        display: block;
+    }
+    .foodkur-tagesablauf__timeline__item {
+        width: 42px;
+        height: 42px;
+        margin-bottom: 30px;
+        font-size: 11px;
+    }
+    .foodkur-tagesablauf__timeline__item.visited:after {
+        height: 30px;
+    }
+    .foodkur-tagesablauf__timeline__item:after, .foodkur-tagesablauf__timeline__item:before {
+        top: 41px;
+    }
+    .foodkur-tagesablauf__timeline__item:before {
+        height: 30px;
+    }
+    .foodkur-tagesablauf__cardWrapper .swiper-wrapper {
+        height: 500px !important;
+    }
+}
+@media (max-width: 999px) {
+    .foodkur-tagesablauf__popupWrapper {
+        transform: translateY(100%);
+        transition: transform 0.35s ease-out, opacity 0s 0.4s;
+        opacity: 0;
+    }
+    .foodkur-tagesablauf__popupWrapper.active {
+        transition: transform 0.35s ease-out, opacity 0s 0s;
+        transform: translateY(0);
+        pointer-events: auto;
+        opacity: 1;
+    }
+    .foodkur-tagesablauf__popup {
+        height: 100vh;
+        overflow: auto;
+    }
+}
+/* min width */
+@media (min-width: 641px) {
+    .foodkur-tagesablauf__title {
+        margin-bottom: 45px;
+    }
+    .foodkur-tagesablauf__timeline {
+        margin: 20px 50px 0 0;
+    }
+    .foodkur-tagesablauf__popup {
+        padding: 25px;
+    }
+    .foodkur-tagesablauf__popup__close {
+        right: 25px;
+    }
+}
+.swiper--popup-main {
+    /*width: 100vw !important;*/
+}
+@media (min-width: 768px) {
+    .foodkur-tagesablauf__timeline {
+        position: absolute;
+        left: 0;
+        top: 0;
+        margin-top: 0;
+        z-index: 2;
+    }
+    .foodkur-tagesablauf {
+        padding: 50px 30px;
+    }
+    .foodkur-tagesablauf__title {
+        margin-bottom: 65px;
+    }
+    .foodkur-tagesablauf__cardWrapper .swiper-slide {
+        padding: 20px;
+    }
+    .foodkur-tagesablauf__card__title {
+        font-size: 22px;
+        line-height: 31px;
+    }
+    .foodkur-tagesablauf__card__previewText p {
+        font-size: 18px;
+        line-height: 25px;
+        margin: 20px 0 0;
+    }
+    .foodkur-tagesablauf__card__tag {
+        font-size: 18px;
+        line-height: 25px;
+    }
+    .foodkur-tagesablauf__card__head {
+        margin: 20px 0 0;
+    }
+    .foodkur-tagesablauf__card__button {
+        margin: 10px 0 8px;
+        width: 100%;
+    }
+    .swiper--cards-left {
+        margin-left: 0vw !important;
+    }
+}
+@media (min-width: 1000px) {
+    .foodkur-tagesablauf__popup__inner {
+        flex-direction: row;
+    }
+    .foodkur-tagesablauf__popup__title--mobile {
+        display: none;
+    }
+    .foodkur-tagesablauf__popup__title--desktop {
+        display: block;
+    }
+    .swiper--cards-left {
+        margin-left: -8vw !important;
+    }
+    .foodkur-tagesablauf__popupWrapper {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        opacity: 0;
+        width: 100%;
+        padding: 0 40px;
+        transition: opacity 0.2s ease-out;
+    }
+
+.foodkur-tagesablauf__popupWrapper.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .foodkur-tagesablauf__popup {
+        border-radius: 10px;
+        background-color: #FFFFFF;
+        width: 100%;
+        max-width: 960px;
+        max-height: 960px;
+        padding: 50px;
+        position: relative;
+        margin: 0 auto;
+    }
+    .foodkur-tagesablauf__popup__close {
+        right: 50px;
+        top: 50px;
+    }
+}
+@media (min-width: 1008px) {
+    .foodkur-tagesablauf {
+        padding-left: 90px;
+        padding-right: 90px;
+    }
+    .foodkur-tagesablauf__card__image {
+        max-height: 300px;
+    }
+}
+@media (min-width: 1400px) {
+    .swiper--cards-left {
+        margin-left: -220px !important;
+    }
+}</pre></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 23/Jan/23 9:39 PM<br><p>Hi @Pascal Dietz Just to confirm are you going to provide the contents of the pop up later stage? </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 23/Jan/23 9:51 PM<br><p>Hi @Tasmi Tamanna, yes, I am currently waiting for the content </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 24/Jan/23 3:19 PM<br><p>@Marissa Roloff pls 10 Uhr entsprechend content im Sheet in den assets anpassen und 8 uhr designen (da 2 S&#228;fte enthalten sind → Die Variante muss Dev auch vorliegen) </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marissa Roloff</b> - 24/Jan/23 4:01 PM<br><p>@Marie Schneega&#223; @Pascal Dietz Marie &#252;bernehm mal bitte du, ich hab an den Ticket nicht gearbeitet, ich hab es nur von den Assets weitergeschoben. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Karima Zafar</b> - 14/Jun/23 2:46 PM<br><p>Hi @Pascal Dietz, we needed a confirmation regarding the height of the contents of the popup in mobile. Here’s a video to help you understand the actual problem: <a href="https://www.loom.com/share/0420cce2bc654cdf9e0c0c14cadb80ba?sid=708e9803-cdd3-41f7-99bd-f38cb812ef1d">https://www.loom.com/share/0420cce2bc654cdf9e0c0c14cadb80ba?sid=708e9803-cdd3-41f7-99bd-f38cb812ef1d</a> <br>Let me know what you think. Thanks! 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 15/Jun/23 9:54 PM<br><p>Hello @Karima Zafar sorry for the late reply. I agree, the space is too much and I would like you to try the scrollbar option please </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 20/Jun/23 2:26 PM<br><p>Hi @Marie Schneega&#223;, I left comments in figma. Can you please kindly share your feedback.</p><p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 20/Jun/23 6:10 PM<br><p>@Salma Fariha regarding one of the figma comments, please don’t change anything with the product images. They should remain the same as in the control </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 20/Jun/23 6:12 PM<br><p>Sure @Pascal Dietz </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 20/Jun/23 9:07 PM<br><p>Hi @Pascal Dietz; hope you are doing well.</p><p>The majority of the overlapping experiments have been paused. Is there any chance of starting over?</p><p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 20/Jun/23 10:19 PM<br><p>@Salma Fariha can you clarify your question please? Should I update the overlapping experiments section? </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 21/Jun/23 2:05 PM<br><p>@Pascal Dietz , As I can see in the Ablyft  <a href="https://driperium.atlassian.net/browse/LIV-85">https://driperium.atlassian.net/browse/LIV-85</a> is paused. Is there any possibility to live it again? </p><p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 21/Jun/23 2:47 PM<br><p>Ah now, I got it. I will update the overlapping experiments, since this experiment was originally scheduled for a way different day. All the overlapping experiments are outdated @Salma Fariha </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 21/Jun/23 2:50 PM<br><p>now it is updated @Salma Fariha </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 21/Jun/23 5:49 PM (edited 21/Jun/23 5:50 PM)<br><p>Hi @Pascal Dietz Unfortunately, we have to reschedule the deadline of this test as only 4 working days left before we leave for vacation for 3 days next week. Also, I observed the QA has found a couple of bugs which need the developer’s attention, but @Karima Zafar is occupied with snocks tasks, and we are prioritizing COOP test from the QA side so that we can launch them before vacation. <br>But we can release <a href="https://driperium.atlassian.net/jira/software/c/projects/ECH/boards/121?modal=detail&amp;selectedIssue=LIV-158">https://driperium.atlassian.net/jira/software/c/projects/ECH/boards/121?modal=detail&amp;selectedIssue=LIV-158</a> before vacation. Is that okay for you to push the release date to next month , preferably week 2?<br><br>In addition I needed two confirmations from the QA doc for the issue no #11 and #24.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 21/Jun/23 8:04 PM<br><p>@Tasmi Tamanna i adjusted the start date amd both issues can be ignored </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Karima Zafar</b> - 10/Jul/23 2:27 PM<br><p>Hi @Pascal Dietz, unfortunately, we would have to reschedule the test again as I was occupied with snocks tests. Let us know if it is possible.<br>Apologies and thanks! 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 10/Jul/23 2:29 PM<br><p>No worries @Karima Zafar , i have rescheduled </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Karima Zafar</b> - 10/Jul/23 4:04 PM<br><p>Hi @Pascal Dietz,<br>according to the note on figma: <i>After the user scrolls through a product card a small part of it is still visible.  The cards stack up to a maximum of 3 (When the user scrolls past the fourth  card no cards will be added in the stack). </i><br>Could you let us know or add a design on figma of how we want the cards to look when the user has scrolled past the 4th slide? <br>Also, according to the acceptance criteria, the requirement is only stated for mobile, do we want it for desktop as well?<br>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 10/Jul/23 5:00 PM<br><p>Hi @Karima Zafar unfortunately we are very low on design capacity right now, so it is not possible to work on the design soon. We can try to figure it out without design adjustments if possible. </p><p>The stacking limit of 4 is only applicable to mobile </p><p>here you can see the screen how it should look like for the 4th+ card on mobile → The number of cards doesnt change </p>[embedded image]<p>And here you can see that the cards just get added up on desktop </p>[embedded image]<p>Does this make it more clear? </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Karima Zafar</b> - 10/Jul/23 5:03 PM<br><p>Hi @Pascal Dietz, yes, this helps. Thanks! </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 17/Jul/23 2:51 PM (edited 17/Jul/23 3:16 PM)<br><p>Hi @Enzo Tietze ,hope you are doing great.</p><p>Just to reconfirm that:</p><p>According to figma,</p><p><b>For desktop</b> , when the user scrolls past the 5th card, no cards will be added to the stack; that means the cards will stack up to a maximum 5. </p><p><b>For mobile</b>, when the user scrolls past the 3rd card, no cards will be added to the stack; that means the cards stack up to a maximum 3.</p><p><a href="https://screenrec.com/share/c37oCVg2Ra">https://screenrec.com/share/c37oCVg2Ra</a> </p><p>Is that okay for you?</p><p>Thanks</p><p>cc @Pascal Dietz </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Enzo Tietze</b> - 18/Jul/23 12:15 PM<br><p>Hi @Salma Fariha yes that is fine. Thank you!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Karima Zafar</b> - 18/Jul/23 4:48 PM<br><p>Hi @Enzo Tietze, we found some issues in the mobile version, and we’re fixing them. Along with re-QA, we believe we can release this on the 20th of July (midday). <br>Is it possible to reschedule this test for the 20th?<br>Thanks! </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Enzo Tietze</b> - 19/Jul/23 12:29 PM<br><p>Hi @Karima Zafar yes, I changed the start date. Thank you!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 20/Jul/23 10:00 PM<br><p>Hi, @Enzo Tietze Unfortunately, the QA found two new issues, and some previous issues are also not fixed. Karima was on leave today, so we could not fix the bugs. I kindly request you give us some more time and reschedule the start date to Monday. I sincerely apologise for this inconvenience. </p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 29/Nov/26. Source: https://driperium.atlassian.net/browse/LIV-88</p></body></html>

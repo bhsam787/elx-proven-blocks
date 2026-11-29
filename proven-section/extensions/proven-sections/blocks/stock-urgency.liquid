@@ -1,0 +1,92 @@
+{%- comment -%}
+  Stock & Urgency Nudge. Proven pattern: an honest low-stock message near the
+  buy button, and a reminder that carts don't reserve items. The count comes
+  from the variant's real inventory and follows the shopper's variant choice.
+{%- endcomment -%}
+{%- liquid
+  assign ps_store = app.metafields.proven.widgets.value
+  assign ps_code = block.settings.widget_id | strip | upcase
+  if ps_code == blank
+    assign ps_code = ps_store.defaults['stock-urgency']
+  endif
+  assign ps_widget = ps_store.widgets[ps_code]
+  assign s = nil
+  if ps_widget.type == 'stock-urgency'
+    assign s = ps_widget.l[request.locale.iso_code] | default: ps_widget.s
+  endif
+  assign v = product.selected_or_first_available_variant
+  assign qty = v.inventory_quantity | default: 0
+  assign tracked = false
+  if v.inventory_management == 'shopify'
+    assign tracked = true
+  endif
+  assign low = false
+  if tracked and qty > 0 and qty <= s.threshold
+    assign low = true
+  endif
+  assign fill = qty | times: 100.0 | divided_by: s.threshold | round
+  if fill < 8
+    assign fill = 8
+  endif
+  if fill > 100
+    assign fill = 100
+  endif
+  capture count_html
+    echo '<strong data-ps-stock-count>' | append: qty | append: '</strong>'
+  endcapture
+-%}
+{%- if s -%}
+{{ 'ps-base.css' | asset_url | stylesheet_tag }}
+{%- if ps_widget.css != blank -%}<style>{{ ps_widget.css }}</style>{%- endif -%}
+<div
+  class="ps ps-stock ps-stock--{{ s.layout }}"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  data-ps-stock
+  data-threshold="{{ s.threshold }}"
+  data-fallback="{{ s.fallback }}"
+  data-state="{% if low %}low{% elsif s.fallback == 'generic' %}generic{% else %}hidden{% endif %}"
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="ps-stock__box ps-surface{% if s.show_border %} ps-surface--bordered{% endif %}">
+    <p class="ps-stock__line" role="status">
+      {%- if s.show_dot -%}<span class="ps-stock__dot" aria-hidden="true"></span>{%- endif -%}
+      <span class="ps-stock__low" data-template="{{ s.message | escape }}">{%- assign ps_tok = '{count}' -%}{{ s.message | replace: ps_tok, count_html }}</span>
+      <span class="ps-stock__generic">{% render 'ps-icon', name: 'fire' %}<span>{{ s.generic_message }}</span></span>
+    </p>
+    {%- if s.show_bar -%}
+      <div class="ps-stock__bar" aria-hidden="true"><span style="width: {{ fill }}%"></span></div>
+    {%- endif -%}
+    {%- if s.show_reserve_note and s.reserve_note != blank -%}
+      <p class="ps-stock__note ps-muted">{% render 'ps-icon', name: 'clock' %}<span>{{ s.reserve_note }}</span></p>
+    {%- endif -%}
+  </div>
+  <script type="application/json" data-ps-stock-data>
+    {
+      {%- for variant in product.variants -%}
+        "{{ variant.id }}": { "q": {{ variant.inventory_quantity | default: 0 }}, "t": {% if variant.inventory_management == 'shopify' %}true{% else %}false{% endif %} }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    }
+  </script>
+</div>
+{%- elsif request.design_mode -%}
+  {%- render 'ps-missing', name: "Stock & urgency nudge", code: ps_code -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Stock & urgency nudge",
+  "target": "section",
+  "stylesheet": "ps-stock-urgency.css",
+  "javascript": "ps-stock-urgency.js",
+  "settings": [
+    {
+      "type": "text",
+      "id": "widget_id",
+      "label": "Widget ID",
+      "info": "Leave blank to show your default stock & urgency nudge. To show a different one, paste its ID from the ELX - Proven Section app."
+    }
+  ]
+}
+{% endschema %}

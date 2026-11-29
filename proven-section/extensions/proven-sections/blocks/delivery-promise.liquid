@@ -1,0 +1,73 @@
+{%- comment -%}
+  Delivery Date Promise. Proven pattern: showing when the order arrives
+  (and how long is left to order for that date) near the buy button.
+  The dates are worked out in the shopper's browser from the settings.
+{%- endcomment -%}
+{%- liquid
+  assign ps_store = app.metafields.proven.widgets.value
+  assign ps_code = block.settings.widget_id | strip | upcase
+  if ps_code == blank
+    assign ps_code = ps_store.defaults['delivery-promise']
+  endif
+  assign ps_widget = ps_store.widgets[ps_code]
+  assign s = nil
+  if ps_widget.type == 'delivery-promise'
+    assign s = ps_widget.l[request.locale.iso_code] | default: ps_widget.s
+  endif
+  assign style = s.layout
+-%}
+{%- if s -%}
+{{ 'ps-base.css' | asset_url | stylesheet_tag }}
+{%- if ps_widget.css != blank -%}<style>{{ ps_widget.css }}</style>{%- endif -%}
+<div
+  class="ps ps-delivery ps-delivery--{{ style }}"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  data-ps-delivery
+  data-cutoff="{{ s.cutoff_hour }}"
+  data-processing="{{ s.processing_days }}"
+  data-min="{{ s.transit_min }}"
+  data-max="{{ s.transit_max }}"
+  data-weekends="{{ s.ship_weekends }}"
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="ps-delivery__box ps-surface{% if s.show_border %} ps-surface--bordered{% endif %}">
+    <span class="ps-icon-badge">{% render 'ps-icon', name: 'truck' %}</span>
+    <div class="ps-delivery__copy">
+      <p class="ps-delivery__main" data-ps-delivery-text data-template="{{ s.message | escape }}">
+        {{ s.fallback_message }}
+      </p>
+      {%- if s.show_progress -%}
+        <ol class="ps-delivery__steps" aria-label="{{ s.steps_label | escape }}">
+          <li class="is-done"><span class="ps-delivery__dot"></span><span>{{ s.step_ordered }}</span><small data-ps-step="ordered"></small></li>
+          <li><span class="ps-delivery__dot"></span><span>{{ s.step_shipped }}</span><small data-ps-step="shipped"></small></li>
+          <li><span class="ps-delivery__dot"></span><span>{{ s.step_delivered }}</span><small data-ps-step="delivered"></small></li>
+        </ol>
+      {%- endif -%}
+      {%- if s.secondary_text != blank -%}
+        <p class="ps-delivery__note ps-muted">{{ s.secondary_text }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{%- elsif request.design_mode -%}
+  {%- render 'ps-missing', name: "Delivery date promise", code: ps_code -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Delivery date promise",
+  "target": "section",
+  "stylesheet": "ps-delivery-promise.css",
+  "javascript": "ps-delivery-promise.js",
+  "settings": [
+    {
+      "type": "text",
+      "id": "widget_id",
+      "label": "Widget ID",
+      "info": "Leave blank to show your default delivery date promise. To show a different one, paste its ID from the ELX - Proven Section app."
+    }
+  ]
+}
+{% endschema %}

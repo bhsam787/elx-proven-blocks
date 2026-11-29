@@ -1,0 +1,268 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[JUM-10] Simplify Login Page| Login/Checkout Page - A/B/C Test</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/JUM-10">JUM-10</a>] Simplify Login Page| Login/Checkout Page - A/B/C Test</h2><p>Created: 19/Dec/23 8:22 PM &nbsp; Updated: 03/Apr/25 2:59 PM &nbsp; Resolved: 26/Mar/24 2:29 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Jumbo</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Tasmi Tamanna</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer</td></tr><tr><td class="lbl">Experiment Type:</td><td>A/B/N</td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h5>User-oriented acceptance criteria</h5><pre>GIVEN (variation B) the user accesses the login page (in control: https://www.jumbo.ch/de/login)
+WHEN the user looks at the initial viewport
+THEN he can not see the login page from the control anymore
+AND
+THEN he can see a login pop-up with two CTAs
+AND
+WHEN he clicks on the CTA &quot;Anmelden&quot;
+THEN the user gets shown two other CTAs via which he can log in
+AND
+WHEN he clicks on the &quot;Zur&#252;ck&quot;-Button
+THEN the inital state of the pop-up with the two CTAs &quot;Anmelden&quot; and &quot;Registrieren&quot; is shown
+AND
+WHEN the user clicks on the CTA &quot;Anmelden mit Supercard ID&quot;
+THEN he is redirected to the Supercard ID Login page (same page as in the control) and the same functionalities should be triggered as in the control
+AND
+WHEN he clicks on the button &quot;Zur&#252;ck zu jumbo.ch&quot;
+THEN he should be redirected back and should see the pop-up with the previous state (State with CTAs &quot;Anmelden mit Supercard ID&quot; and &quot;Anmelden mit Jumbo-Konto&quot;) again
+AND
+WHEN the user clicks on the CTA &quot;Anmelden mit Jumbo-Konto&quot;
+THEN a state is shown where the user can login into his jumbo account via the form fields &quot;E-Mail Adresse&quot; and &quot;Passwort&quot; (Same form fields as in the control with same fuctionalities)
+AND
+WHEN he clicks on the &quot;Zur&#252;ck&quot;-Button 
+THEN the previous state of the pop-up will be shown
+AND
+WHEN the user clicks on the eye-icon inside the form fiel &quot;Passwort&quot;
+THEN then the icon is crossed out and the password is shown (same functionalities as in the control)
+AND
+WHEN the user clicks on &quot;Ich habe mein Passwort vergessen&quot;
+THEN a new state is shown where the user can insert his mail address (same form field as in the control with same fuctionalities)
+AND
+WHEN he inserts invalid informations and clicks on the CTA &quot;Absenden&quot;
+THEN the same error messages are displayed as in the control
+AND
+WHEN he inserts valid informations and clicks on the CTA &quot;Absenden&quot;
+THEN the same confirmation message is shown as in the control
+AND
+WHEN the user clicks on the CTA &quot;Anmelden&quot; in the previous state with an invalid informations
+THEN the same functionalities should be triggered as in the control
+AND
+THEN a new wording in the error message is displayed (for the corresponding wording please look at the design) 
+AND
+WHEN he clicks on the CTA &quot;Anmelden&quot; with valid login details
+THEN the user is redirected to the same page as in the control
+AND
+WHEN the user has clicked on the button &quot;Registrieren&quot; in the first state of the pop-up
+THEN a state is shown where the user can register via two ways
+AND
+WHEN he clicks on the CTA &quot;Supercard ID erstellen&quot;
+THEN he will be redirected to the Supercard ID register page (https://www.supercard.ch/de/register.info.html?destinationAddress=https%3A%2F%2Fwww.jumbo.ch%2Fde%2Fscid%2Flogin%2Fsuccess)
+AND 
+WHEN he clicks on the button &quot;Zur&#252;ck zu jumbo.ch&quot;
+THEN he should be redirected back and should see the pop-up with the previous state (State with CTAs &quot;Supercard ID erstellen&quot; and &quot;Jumbo-Konto ohne Supercard Vorteile erstellen&quot;) again
+AND
+WHEN he clicks on the CTA &quot;Jumbo-Konto ohne Supercard Vorteile erstellen&quot;
+THEN he will be redirected to the register page (https://www.jumbo.ch/de/register)
+AND
+WHEN he looks at the register page
+THEN he can not see the title &quot;Wie m&#246;chtest du dich registrieren?&quot; anymore
+AND
+THEN he can not see the section &quot;Ich habe eine Supercard ID&quot; with CTA above the title &quot;Neuregistrierung bei Jumbo&quot; anymore
+AND
+THEN he can see the button &quot;Zur&#252;ck&quot; above the title &quot;Neuregistrierung bei Jumbo&quot;
+AND
+WHEN he clicks on the button &quot;Zur&#252;ck&quot;
+THEN he should be redirected back and should see the pop-up with the previous state (State with CTAs &quot;Supercard ID erstellen&quot; and &quot;Jumbo-Konto ohne Supercard Vorteile erstellen&quot;) again
+AND
+WHEN he clicks on the &quot;X&quot; of the pop-up
+THEN the pop-up disappears
+AND
+WHEN the user accesses the login page again
+THEN he can see the login pop-up in the first state again
+AND
+GIVEN (variation B) the user accesses the checkout login page (in control: https://www.jumbo.ch/de/login/checkout)
+WHEN the user looks at the initial viewport
+THEN he can not see the login page from the control anymore
+AND
+THEN he can see a login pop-up with three CTAs
+AND
+WHEN he clicks on the CTA &quot;Anmelden&quot;
+THEN the user gets shown two other CTAs via which he can log in
+AND
+WHEN he clicks on the &quot;Zur&#252;ck&quot;-Button
+THEN the inital state of the pop-up with the three CTAs &quot;Anmelden&quot; and &quot;Als Gast bestellen&quot; and Registrieren&quot; is shown
+AND
+WHEN the user clicks on the CTA &quot;Anmelden mit Supercard ID&quot;
+THEN he is redirected to the Supercard ID Login page (same page as in the control) and the same functionalities should be triggered as in the control
+AND
+WHEN he clicks on the button &quot;Zur&#252;ck zu jumbo.ch&quot;
+THEN he should be redirected back and should see the pop-up with the previous state (State with CTAs &quot;Anmelden mit Supercard ID&quot; and &quot;Anmelden mit Jumbo-Konto&quot;) again
+AND
+WHEN the user clicks on the CTA &quot;Anmelden mit Jumbo-Konto&quot;
+THEN a state is shown where the user can login into his jumbo account via the form fields &quot;E-Mail Adresse&quot; and &quot;Passwort&quot; (Same form fields as in the control with same fuctionalities)
+AND
+WHEN he clicks on the &quot;Zur&#252;ck&quot;-Button 
+THEN the previous state of the pop-up will be shown
+AND
+WHEN the user clicks on the eye-icon inside the form fiel &quot;Passwort&quot;
+THEN then the icon is crossed out and the password is shown (same functionalities as in the control)
+AND
+WHEN the user clicks on &quot;Ich habe mein Passwort vergessen&quot;
+THEN a new state is shown where the user can insert his mail address (same form field as in the control with same fuctionalities)
+AND
+WHEN he inserts invalid informations and clicks on the CTA &quot;Absenden&quot;
+THEN the same error messages are displayed as in the control
+AND
+WHEN he inserts valid informations and clicks on the CTA &quot;Absenden&quot;
+THEN the same confirmation message is shown as in the control
+AND
+WHEN the user clicks on the CTA &quot;Anmelden&quot; in the previous state with an invalid informations
+THEN the same functionalities should be triggered as in the control
+AND
+THEN a new wording in the error message is displayed (for the corresponding wording please look at the design) 
+AND
+WHEN he clicks on the CTA &quot;Anmelden&quot; with valid login details
+THEN the user is redirected to the same page as in the control
+AND 
+WHEN the user has clicked on the button &quot;Als Gast bestellen&quot; in the first state of the pop-up
+THEN the user is redirected to the same page as in the control (https://www.jumbo.ch/de/login/checkout/guest)
+AND
+WHEN he looks at the guest checkout page
+THEN he can see the button &quot;Zur&#252;ck&quot; above the title &quot;Pers&#246;nliche Daten&quot;
+AND
+WHEN he clicks on the button &quot;Zur&#252;ck&quot;
+THEN he should be redirected back and should see the pop-up with the previous state (State with three CTAs) again
+AND
+WHEN the user has clicked on the button &quot;Registrieren&quot; in the first state of the pop-up
+THEN a state is shown where the user can register via two ways
+AND
+WHEN he clicks on the CTA &quot;Supercard ID erstellen&quot;
+THEN he will be redirected to the Supercard ID register page (https://www.supercard.ch/de/register.info.html?destinationAddress=https%3A%2F%2Fwww.jumbo.ch%2Fde%2Fscid%2Flogin%2Fsuccess)
+AND 
+WHEN he clicks on the button &quot;Zur&#252;ck zu jumbo.ch&quot;
+THEN he should be redirected back and should see the pop-up with the previous state (State with CTAs &quot;Supercard ID erstellen&quot; and &quot;Jumbo-Konto ohne Supercard Vorteile erstellen&quot;) again
+AND
+WHEN he clicks on the CTA &quot;Jumbo-Konto ohne Supercard Vorteile erstellen&quot;
+THEN he will be redirected to the register page (https://www.jumbo.ch/de/login/checkout/register) (same page as in the control) 
+AND
+WHEN he looks at the register page
+THEN he can not see the title &quot;Wie m&#246;chtest du dich registrieren?&quot; anymore
+AND
+THEN he can not see the section &quot;Ich habe eine Supercard ID&quot; with CTA above the title &quot;Neuregistrierung bei Jumbo&quot; anymore
+AND
+THEN he can see the button &quot;Zur&#252;ck&quot; above the title &quot;Neuregistrierung bei Jumbo&quot;
+AND
+WHEN he clicks on the button &quot;Zur&#252;ck&quot;
+THEN he should be redirected back and should see the pop-up with the previous state (State with CTAs &quot;Supercard ID erstellen&quot; and &quot;Jumbo-Konto ohne Supercard Vorteile erstellen&quot;) again
+AND
+WHEN he clicks on the &quot;X&quot; of the pop-up
+THEN the pop-up disappears
+AND
+WHEN the user accesses the checkout login page again
+THEN he can see the checkout login pop-up in the first state again
+AND
+GIVEN (variation C) the user accesses the login page (in control: https://www.jumbo.ch/de/login)
+WHEN the user looks at the initial viewport
+THEN he can not see the login page from the control anymore
+AND
+THEN he can see a login pop-up
+AND
+WHEN the user clicks on the CTA &quot;Supercard ID login&quot;
+THEN he is redirected to the Supercard ID Login page (same page as in the control) and the same functionalities should be triggered as in the control
+AND
+WHEN he clicks on the button &quot;Zur&#252;ck zu jumbo.ch&quot;
+THEN he should be redirected back and should see the pop-up with the previous state again
+AND
+WHEN the user clicks on the CTA &quot;jumbo.ch Login&quot;
+THEN a state is shown where the user can login into his jumbo account via the form fields &quot;E-Mail Adresse&quot; and &quot;Passwort&quot; (Same form fields as in the control with same fuctionalities)
+AND
+WHEN he clicks on the &quot;Zur&#252;ck&quot;-Button 
+THEN the previous state of the pop-up will be shown
+AND
+WHEN the user clicks on the eye-icon inside the form fiel &quot;Passwort&quot;
+THEN then the icon is crossed out and the password is shown (same functionalities as in the control)
+AND
+WHEN the user clicks on &quot;Ich habe mein Passwort vergessen&quot;
+THEN a new state is shown where the user can insert his mail address (same form field as in the control with same fuctionalities)
+AND
+WHEN he inserts invalid informations and clicks on the CTA &quot;Absenden&quot;
+THEN the same error messages are displayed as in the control
+AND
+WHEN he inserts valid informations and clicks on the CTA &quot;Absenden&quot;
+THEN the same confirmation message is shown as in the control
+AND
+WHEN the user clicks on the CTA &quot;Anmelden&quot; in the previous state with an invalid informations
+THEN the same functionalities should be triggered as in the control
+AND
+THEN a new wording in the error message is displayed (for the corresponding wording please look at the design) 
+AND
+WHEN he clicks on the CTA &quot;Anmelden&quot; with valid login details
+THEN the user is redirected to the same page as in the control
+AND
+WHEN the user has clicked on the wording &quot;jumbo.ch Login mit Supercard verkn&#252;pfen&quot; in the first state of the pop-up
+THEN the user is redirected to the Supercard ID Login page (same redirection as if the user would click on the CTA &quot;Supercard ID Login&quot;)
+AND
+WHEN the user clicks on the section &quot;Neu hier?&quot; in the tab system of the first state in the pop-up
+THEN he has the possibility to register via two ways
+AND
+WHEN he clicks on the CTA &quot;Supercard ID Login&quot;
+THEN the user is redirected to the Supercard ID Login page
+AND 
+WHEN the user clicks on the wording &quot;jumbo.ch Login ohne Supercard Vorteile erstellen&quot; 
+THEN he will be redirected to the page https://www.jumbo.ch/de/register (same page as in the control)
+AND
+WHEN the user clicks on the &quot;X&quot; of the pop-up
+THEN the pop-up disappears
+AND
+WHEN the user accesses the login page again
+THEN he can see the login pop-up in the first state again
+AND
+GIVEN (variation C) the user accesses the checkout login page (in control: https://www.jumbo.ch/de/login/checkout)
+WHEN the user looks at the initial viewport
+THEN he can not see the login page from the control anymore
+AND
+THEN he can see a login pop-up
+AND
+WHEN the user clicks on the CTA &quot;Supercard ID login&quot;
+THEN he is redirected to the Supercard ID Login page (same page as in the control) and the same functionalities should be triggered as in the control
+AND
+WHEN he clicks on the button &quot;Zur&#252;ck zu jumbo.ch&quot;
+THEN he should be redirected back and should see the pop-up with the previous state again
+AND
+WHEN the user clicks on the CTA &quot;jumbo.ch Login&quot;
+THEN a state is shown where the user can login into his jumbo account via the form fields &quot;E-Mail Adresse&quot; and &quot;Passwort&quot; (Same form fields as in the control with same fuctionalities)
+AND
+WHEN he clicks on the &quot;Zur&#252;ck&quot;-Button 
+THEN the previous state of the pop-up will be shown
+AND
+WHEN the user clicks on the eye-icon inside the form fiel &quot;Passwort&quot;
+THEN then the icon is crossed out and the password is shown (same functionalities as in the control)
+AND
+WHEN the user clicks on &quot;Ich habe mein Passwort vergessen&quot;
+THEN a new state is shown where the user can insert his mail address (same form field as in the control with same fuctionalities)
+AND
+WHEN he inserts invalid informations and clicks on the CTA &quot;Absenden&quot;
+THEN the same error messages are displayed as in the control
+AND
+WHEN he inserts valid informations and clicks on the CTA &quot;Absenden&quot;
+THEN the same confirmation message is shown as in the control
+AND
+WHEN the user clicks on the CTA &quot;Anmelden&quot; in the previous state with an invalid informations
+THEN the same functionalities should be triggered as in the control
+AND
+THEN a new wording in the error message is displayed (for the corresponding wording please look at the design) 
+AND
+WHEN he clicks on the CTA &quot;Anmelden&quot; with valid login details
+THEN the user is redirected to the same page as in the control
+AND
+WHEN the user has clicked on the wording &quot;jumbo.ch Login mit Supercard verkn&#252;pfen&quot; in the first state of the pop-up
+THEN the user is redirected to the Supercard ID Login page (same redirection as if the user would click on the CTA &quot;Supercard ID Login&quot;)
+AND
+WHEN the user has clicked on the wording &quot;Als Gast bestellen&quot;
+THEN the user is redirected to the same page as in the control (https://www.jumbo.ch/de/login/checkout/guest)
+AND
+WHEN the user clicks on the section &quot;Neu hier?&quot; in the tab system of the first state in the pop-up
+THEN he has the possibility to register via two ways
+AND
+WHEN he clicks on the CTA &quot;Supercard ID Login&quot;
+THEN the user is redirected to the Supercard ID Login page
+AND 
+WHEN the user clicks on the wording &quot;jumbo.ch Login ohne Supercard Vorteile erstellen&quot; 
+THEN he will be redirected to the page https://www.jumbo.ch/de/login/checkout/register (same page as in the control)
+AND
+WHEN the user clicks on the &quot;X&quot; of the pop-up
+THEN the pop-up disappears
+AND
+WHEN the user accesses the login page again
+THEN he can see the login pop-up in the first state again
+</pre></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: \<a href="https://www.jumbo.ch/de/login/checkout">&#39;<a href="https://www.jumbo.ch/de/login&#39;,">https://www.jumbo.ch/de/login&#39;,</a> &#39;[<a href="https://www.jumbo.ch/de/login/checkout">https://www.jumbo.ch/de/login/checkout</a></a>&#39;]<br>Shop Country: [&#39;Switzerland&#39;]<br>Language: [&#39;German&#39;]<br>Page: [&#39;All Users&#39;],<br>Device: [&#39;All Devices&#39;]</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>Wenn wir dem Kunden die Login/Checkout M&#246;glichkeiten einfacher aufzeigen,dann wird sich der ARPU verbessern,weil die Bestellung schneller/einfacher zu t&#228;tigen ist.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Design: <a href="https://www.figma.com/design/Ysqu00XRGBHsAKBCA5aFqP/JUM-10?node-id=8%3A1866&amp;t=zF2Rbt5AXhRRaXc5-1">https://www.figma.com/design/Ysqu00XRGBHsAKBCA5aFqP/JUM-10?node-id=8%3A1866&amp;t=zF2Rbt5AXhRRaXc5-1</a></p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul><li>This Experiment has to be compatible with <a href="https://driperium.atlassian.net/browse/JUM-35">https://driperium.atlassian.net/browse/JUM-35</a> AND <a href="https://driperium.atlassian.net/browse/JUM-34">https://driperium.atlassian.net/browse/JUM-34</a></li></ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td>Login, Login Checkout</td></tr><tr><td class="lbl">Scenario:</td><td><p>\<i>_<b>Szenario 1 (Customer is not logged in yet)</b>_\</i><br>1. Navigate to &quot;My account&quot;<br>2. You are on the login page: &lt;<a href="https://www.jumbo.ch/de/login">https://www.jumbo.ch/de/login</a>&gt;</p><p>\<i>_<b>Szenario 2</b>_\</i><br>1. Add a product to the shopping cart<br>2. Navigate to the shopping cart<br>3. Navigate to checkout<br>4. You are on the login checkout page &lt;<a href="https://www.jumbo.ch/de/login/checkout">https://www.jumbo.ch/de/login/checkout</a>&gt;</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/18HD35f8O5QdhopzAuMdoE0vd9P9S8N5F/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/18HD35f8O5QdhopzAuMdoE0vd9P9S8N5F/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true</a></p></td></tr><tr><td class="lbl">Accounting Notes:</td><td><p>No specific Accounting Information was provided regarding Billing.</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul><li>Nothing happens - the price still displays &quot;€19.99&quot;</li></ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0</a></p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>One Version of the design should also be a pop up Login window like the actual version of <a href="http://www.coop.ch">www.coop.ch</a> this is a restriction we got from coop.</p></td></tr><tr><td class="lbl">Design Estimation:</td><td>59.5</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 2.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>59.5</td></tr><tr><td class="lbl">Designer:</td><td>Orpon Chowdhury</td></tr><tr><td class="lbl">Dev Estimation:</td><td>54</td></tr><tr><td class="lbl">Developer:</td><td>Rubayat Imran</td></tr><tr><td class="lbl">Development Time Spent:</td><td>75.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2024-03-01</td></tr><tr><td class="lbl">Due date (Design):</td><td>2024-03-11</td></tr><tr><td class="lbl">End date (test):</td><td>2024-04-22</td></tr><tr><td class="lbl">Environment / System information:</td><td><table border="1" cellspacing="0" cellpadding="4"><tr><td>Device</td><td>iPhone 12 in Portrait mode</td></tr><tr><td>Browser</td><td>Chrome (v90)</td></tr></table></td></tr><tr><td class="lbl">Expected Result:</td><td><ul><li>The price text should now display &quot;€24.99&quot;</li></ul></td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>2</td></tr><tr><td class="lbl">Plan Month:</td><td>2024-03-19</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.jumbo.ch/de?kameleoon-experiment-id=239317&amp;kameleoon-simulation=true&amp;kameleoon-language=en">https://www.jumbo.ch/de?kameleoon-experiment-id=239317&amp;kameleoon-simulation=true&amp;kameleoon-language=en</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Enzo Tietze</td></tr><tr><td class="lbl">QA Engineer:</td><td>Salma Fariha</td></tr><tr><td class="lbl">QA Estimation:</td><td>38.5</td></tr><tr><td class="lbl">QA Time Spent:</td><td>38.5</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2024-03-25</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol><li></li><li></li><li></li></ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>624600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/HFA-198">HFA-198</a> Create Invoice Position for JUM-10<br>relates to <a href="https://driperium.atlassian.net/browse/JUM-52">JUM-52</a> JUM-10 Set-Up on qual.jumbo.ch<br>relates to <a href="https://driperium.atlassian.net/browse/JUM-53">JUM-53</a> Bug in Jum-10<br>relates to <a href="https://driperium.atlassian.net/browse/JUM-55">JUM-55</a> JUM-10 Login measurements does not work<br>relates to <a href="https://driperium.atlassian.net/browse/JUM-58">JUM-58</a> Estimation Set-Up Events Jum-10<br>relates to <a href="https://driperium.atlassian.net/browse/JUM-59">JUM-59</a> Set Up Events JUM-10<br>relates to <a href="https://driperium.atlassian.net/browse/JUM-62">JUM-62</a> Change Font Stylings JUM-10<br>relates to <a href="https://driperium.atlassian.net/browse/JUM-71">JUM-71</a> Adjustment in Jum-10</td></tr><tr><td class="lbl">Sub-tasks:</td><td>JUM-42 Validate JUM-10</td></tr></table><h3>Attachments:</h3><ul><li>Control_Desktop_Checkout.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>Control_Desktop_Guest Checkout.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>Control_Desktop_Login.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>Control_Desktop_Registration.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>Control_Desktop Create Account.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>Control_Mobile_Checkout.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>Control_Mobile_Guest Checkout.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>Control_Mobile_Login.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>Control_Mobile_Registration.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>Control_Mobile Create Account.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>Desktop Reference Checkout.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Desktop Reference Login.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Desktop VARIANTS B  Address With check _Create ccount with Jumbo _.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Desktop VARIANTS B  Address Without check _Create ccount with Jumbo _.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Desktop VARIANTS B  Checkout page.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Desktop VARIANTS B  Jumbo.ch Login.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Desktop VARIANTS B  Login home page.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Desktop VARIANTS C  Address With check _Create ccount with Jumbo _.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Desktop VARIANTS C  Address Without check _Create ccount with Jumbo _.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Desktop VARIANTS C  Checkout page.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Desktop VARIANTS C  Jumbo.ch Login.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Desktop VARIANTS C  Login home page.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>image-20240111-094411.png (Arja Hercegovac, 11/Jan/24 3:48 PM)</li><li>image-20240111-094624.png (Arja Hercegovac, 11/Jan/24 3:48 PM)</li><li>image-20240112-104832.png (Arja Hercegovac, 12/Jan/24 4:55 PM)</li><li>image-20240112-104913.png (Arja Hercegovac, 12/Jan/24 4:55 PM)</li><li>image-20240112-105009.png (Arja Hercegovac, 12/Jan/24 4:55 PM)</li><li>image-20240112-105039.png (Arja Hercegovac, 12/Jan/24 4:55 PM)</li><li>image-20240112-105315.png (Arja Hercegovac, 12/Jan/24 4:55 PM)</li><li>image-20240118-144321.png (Arja Hercegovac, 18/Jan/24 8:43 PM)</li><li>image-20240118-144334.png (Arja Hercegovac, 18/Jan/24 8:43 PM)</li><li>image-20240322-085240.png (Salma Fariha, 22/Mar/24 2:53 PM)</li><li>Mobile_VARIANTS B  Address With check _Create ccount with Jumbo _.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Mobile_VARIANTS B  Address Without check _Create ccount with Jumbo _.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Mobile_VARIANTS B  Checkout page.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Mobile_VARIANTS B  Jumbo.ch Login.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Mobile_VARIANTS B  Login home page.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Mobile_VARIANTS C  Address With check _Create ccount with Jumbo _.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Mobile_VARIANTS C  Address Without check _Create ccount with Jumbo _.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Mobile_VARIANTS C  Checkout page.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Mobile_VARIANTS C  Jumbo.ch Login.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Mobile_VARIANTS C  Login home page.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Mobile Reference Checkout.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>Mobile Reference Login.jpg (Orpon Chowdhury, 22/Jan/24 2:22 PM)</li><li>VariantB_Desktop_Anmelden.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Desktop_ Anmelden mit Supercard ID.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Desktop_Jumbo-Konto erstellen.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Desktop_Jumbo-Konto ohne Supercard Vorteile erstellen.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Desktop_Login.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Desktop_Login Checkout.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Desktop_Supercard ID kostenlos erstellen.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Desktop Als Gast bestellen.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Desktop Anmelden.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Desktop Anmelden mit Jumbo-Konto.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Desktop Anmelden mit Jumbo-Konto-1.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Desktop Anmelden mit Supercard ID.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Desktop Jumbo-Konto erstellen.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Desktop Jumbo-Kontoohne Supercard Vorteile erstellen.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Desktop Supercard ID kostenlos erstellen.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Als Gast bestellen.jpg (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Als Gast bestellen.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Anmelden.jpg (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_ Anmelden.jpg (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Anmelden.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_ Anmelden.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_ Anmelden mit Jumbo-Konto.jpg (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_ Anmelden mit Jumbo-Konto.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_ Anmelden mit Jumbo-Konto-1.jpg (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_ Anmelden mit Jumbo-Konto-1.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Anmelden mit Supercard ID.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_ Anmelden mit Supercard ID.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Jumbo-Konto erstellen.jpg (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Jumbo-Konto erstellen.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Jumbo-Konto erstellen-1.jpg (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Jumbo-Konto erstellen-1.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Jumbo-Konto ohne Supercard Vorteile erstellen.jpg (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB _Mobile_Jumbo-Konto ohne Supercard Vorteile erstellen.jpg (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Jumbo-Konto ohne Supercard Vorteile erstellen.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB _Mobile_Jumbo-Konto ohne Supercard Vorteile erstellen.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Login.jpg (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Login.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Login Checkout.jpg (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Login Checkout.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Supercard ID kostenlos erstellen.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantB_Mobile_Supercard ID kostenlos erstellen-1.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantC_Desktop_ Bereits Kunde.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantC_Desktop_Login.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantC_Desktop_ Neu hier_.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantC_Mobile_Bereits Kunde.jpg (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantC_Mobile_Bereits Kunde.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantC_Mobile_ Checkout_Bereits Kunde.jpg (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantC_Mobile_ Checkout_Bereits Kunde.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantC_Mobile_ Checkout_Neu hier_.jpg (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantC_Mobile_ Checkout_Neu hier_.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantC_Mobile_Login.jpg (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantC_Mobile_Login.png (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantC_Mobile_Neu hier_.jpg (Ariful Islam, 07/Mar/24 2:25 PM)</li><li>VariantC_Mobile_Neu hier_.png (Ariful Islam, 07/Mar/24 2:25 PM)</li></ul><h3>Comments (31):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Orpon Chowdhury</b> - 02/Jan/24 3:52 PM<br><p>@Arja Hercegovac Hi hope you are doing good. As mention in the Acceptance Criteria, to optimize the checkout process. CanI remove some field ? or I will just redesign this in optimal way? Thank you</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Arja Hercegovac</b> - 04/Jan/24 1:22 PM<br><p>@Orpon Chowdhury Hi <br>No there should not be removed fields in the register form. We already checked it and unfortunately we need all of those because our system doesn&#39;t work otherwise (first we have to change some things in our system). It should &quot;just&quot; be redesigned.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Orpon Chowdhury</b> - 04/Jan/24 1:48 PM<br><p>Thank you @Arja Hercegovac  I will design accordingly. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Orpon Chowdhury</b> - 11/Jan/24 2:17 PM<br><p>Hi @Arja Hercegovac I have created few versions for Login page and create a Checkout page (without remove any field). Please let me know your feedback. I have commented on the Figma file regarding my changes. <br>Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Arja Hercegovac</b> - 11/Jan/24 3:48 PM<br><p>Hi @Orpon Chowdhury I’ve taken a look at the design but what I am Missing is a new design for the checkout when the customer is not logged in. Meaning this one here: </p>[embedded image]<p>  Here we have the options: Supercard-ID Login, Jumbo-Login, Guest and Create a Login<br>You have designed a new Register Form that combinates the Create Login &amp; Guest in a step later with this here: </p>[embedded image]<p>But could you add a screen for the Checkout Step 1 “Warenkorb” in the first screenshot with the Options: Supercard-ID Login, Jumbo Login and Register/Guest Checkout? </p><p></p><p>I will take a look at your other designs for the “normal” Login page and give feeedback.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Orpon Chowdhury</b> - 11/Jan/24 3:55 PM<br><p>Thanks for your feedback @Arja Hercegovac I will add that screen and let you know here. Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Orpon Chowdhury</b> - 11/Jan/24 5:20 PM<br><p>Hi @Arja Hercegovac  I have added 3 variation for that page. Can you please check and let me know your feedback? Thank you</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Arja Hercegovac</b> - 12/Jan/24 4:55 PM<br><p>@Orpon Chowdhury  we discussed your variation in the team and decides we want to go for two variants but i’ve added one could you to 1 version like this. Feel free to optimize it’s just a draft from me: <br>Login outside checkout</p>[embedded image]<p>Login Checkout:<br></p>[embedded image]<p>Pop Up Version in Checkout:</p>[embedded image]<p>Pop-Up version outside checkout:<br></p>[embedded image]<p>so this screen we would need for the guest checkout, but maybe you could also draw 1 version where you just add the “creat a account with jumbo” and the other like your screen below but do not change the order of adressfields thank you : <br></p>[embedded image]</div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Orpon Chowdhury</b> - 15/Jan/24 4:01 PM<br><p>Thanks @Arja Hercegovac  I will work on that and share the design soon. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Orpon Chowdhury</b> - 15/Jan/24 9:52 PM<br><p>hi @Arja Hercegovac I have updated the design &amp; create a new version for login page that will optimize 1click for user. Please let me know if I missed someting or you need any kind of changes. Thank you</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Arja Hercegovac</b> - 18/Jan/24 12:33 PM<br><p>Hi @Orpon Chowdhury  can you finalize the screens for both variants. Version 6 and Version 8 for Login and Checkout. Checkout only the version 9 adress. <br>i really like the variant 6 with checkout steps 4-6 but i think this Idea I would like to test seperate and not with the login part. So we can use this Screens again but for this I will open a new Ticket. </p><p>Thank you.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Orpon Chowdhury</b> - 18/Jan/24 7:25 PM<br><p>Hi @Arja Hercegovac  I have finalise the screens &amp; also create a screen when user click on “Jumbo ch Login“. Please let me know if you need any changes. After that I will start mobile responsive design.  Thanks 😊 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Arja Hercegovac</b> - 18/Jan/24 8:43 PM<br><p>@Orpon Chowdhury  here my feedback </p>[embedded image][embedded image]<p>Thank you </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Orpon Chowdhury</b> - 18/Jan/24 8:46 PM<br><p>Thanks @Arja Hercegovac  I will update accordingly and start the mobile design. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Milen Bonev</b> - 19/Jan/24 2:31 PM<br><p>hi @Orpon Chowdhury what is the current status?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Orpon Chowdhury</b> - 19/Jan/24 2:36 PM<br><p>Hi @Milen Bonev We have finalised Desktop design. Now I am working on the Mobile design.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Orpon Chowdhury</b> - 19/Jan/24 2:40 PM<br><p>@Milen Bonev  Right now we are mostly focusing on optimising Login page in this ticket. Arja will create another ticket for optimising Checkout process. Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Orpon Chowdhury</b> - 19/Jan/24 9:38 PM<br><p>Hi @Arja Hercegovac  I have changed the design accordingly &amp; created Mobile design also. You can see the updated design in the “Handoff Mobile“ “Handoff Desktop“ pages.  Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Arja Hercegovac</b> - 22/Jan/24 12:10 PM<br><p>@Orpon Chowdhury  mobile and desktop are good. thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Milen Bonev</b> - 22/Jan/24 3:28 PM<br><p>@Moinul Islam pls estimate this test but dont develop yet because 1 variation from coop is missing</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 08/Mar/24 6:09 PM (edited 08/Mar/24 6:23 PM)<br><p>Hi @Milen Bonev <br>According to the QA and development estimation, the expected release date of this test is 25th March(excluding unavoidable scenarios like sick leaves and casual leaves). We would need 86 hours to Develop and QA this test. Also, we took an additional 6.5 hours to investigate, explore the scenarios and estimate.<br>Let us know your thoughts on this.<br>Thanks!<br>cc: @Rubayat Imran @Tamanna Zubairi Sana @Moinul Islam </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rubayat Imran</b> - 19/Mar/24 2:57 PM<br><p>Dev is done. This test is ready for QA.<br>@Salma Fariha @Tasmi Tamanna </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rubayat Imran</b> - 19/Mar/24 3:35 PM<br><p>Hi @Milen Bonev,</p><p>We need some extra development hours for this test. Initially, we estimated 54 hours, and so far, we&#39;ve used 47 hours, leaving us with 7 hours remaining. However,<b> we anticipate needing an additional 8-12 hours to wrap up the test, including bug fixes.</b> Despite this adjustment, <b>we remain on track to meet the deadline of March 25th.</b></p><p>The reason is that we underestimated the development estimation. Features such as state management, restoring state, email login, error validation, and handling forgotten emails are quite time-consuming to implement. They require some investigation time before implementation. Also, the design patterns of the two variations are quite different, which has added to the complexity and time required. These factors could not have been foreseen before actual test development.</p><p>Please let us know your decision regarding the additional hours. Feel free to reach out if you have any questions. Thanks.</p><p>cc @Tasmi Tamanna @Moinul Islam @Salma Fariha </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 20/Mar/24 4:21 PM (edited 20/Mar/24 6:55 PM)<br><p>Hi @Enzo Tietze ,hope you are doing well.</p><p>I need some confirmations:</p><ol><li><p>After updating the password in this <a href="https://www.jumbo.ch/de/login/pw/change?token=KdlSTg9xHVW8s2PxEN0oOsryJKu63%2BCIJ%2BN1mYJagn580nHbp9MOiVf5SRgB4aSZPbGFZhmKXIQLtHRHVp2%2F3yFvDeG7chlMebMkEhg88FBHyOiWOQNbVtvEAI12oCSoHjUG3HjfyAkXITKuJFLVcSxrZs%2BISHY2Wc4mCcWd0OgbdEHwg%2FLRl9E%3D">https://www.jumbo.ch/de/login/pw/change?token=KdlSTg9xHVW8s2PxEN0oOsryJKu63%2BCIJ%2BN1mYJagn580nHbp9MOiVf5SRgB4aSZPbGFZhmKXIQLtHRHVp2%2F3yFvDeG7chlMebMkEhg88FBHyOiWOQNbVtvEAI12oCSoHjUG3HjfyAkXITKuJFLVcSxrZs%2BISHY2Wc4mCcWd0OgbdEHwg%2FLRl9E%3D</a>  URL, the user is redirected to the Home page in our variation, and when the user opens the pop up he views that the password is  updated there. In control , user is redirected to the login page where a success message is shown that password has been updated. For your better understanding I am adding the video: <a href="https://screenrec.com/share/83v1JwSDcr">https://screenrec.com/share/83v1JwSDcr</a> </p></li></ol><p>     Var video:   <a href="https://screenrec.com/share/ezjxIsgv4E">https://screenrec.com/share/ezjxIsgv4E</a> </p><p><a href="https://screenrec.com/share/1qmVbe0hna">https://screenrec.com/share/1qmVbe0hna</a> <br>Is this okay for you or should we show toast success message like control? If so , we need design for that. </p><p>2.Another scenario: When the login account is linked with the supercard ID , the error message for invalid email and password is showing. But in control , it shows a different message that the email ID is already linked with the supercard ID.  Here is the SS:<a href="https://app.screencast.com/K94nJoA2jWRWG">https://app.screencast.com/K94nJoA2jWRWG</a> </p><p>Should we show the message like control in that case?</p><p>3.When the user clicks on the login from the navbar, the user is redirected to the home page. But in control, user is redirected to the login page. Here is the video: <a href="https://screenrec.com/share/7X5iQCJdnb">https://screenrec.com/share/7X5iQCJdnb</a> . In this case we need design, how it looks like when we click on the login button from the nav bar.</p><ol><li><p> In var C figma, different font family have been used . We keep <code>Helvetica</code> for the text similar to the control ; as a result the text looks slightly different than figma.  But if we use the same font family like figma, the text mightn’t get the exact font family in different browsers. For your better understanding: <a href="https://screenrec.com/share/l63wQIgkLD">https://screenrec.com/share/l63wQIgkLD</a> </p></li></ol><p>Please let us share your feedback regarding these.</p><p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Enzo Tietze</b> - 20/Mar/24 6:31 PM<br><p>Hi @Salma Fariha <br>regarding issue 1: Can you please provide me a screen recording how it looks in the variation? I think a the provided screen recordings are the same and I can not really see how it looks like in the variation.<br>regarding issue 2: In this scenario please show the same message as in the control.<br>regarding issue 3: Can we please show the same login pop-up as if the user would click on the login icon in the header. In this case we would not need any new design. <br>regarding issue 4: Please use the same font family as in the control.<br><br>Thank you!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 20/Mar/24 6:57 PM<br><p>Hi @Enzo Tietze , </p><ol><li><p>In the previous comment, I added variation video as well , maybe some reason there are showing same URL. Now it is all okay. Still  I am adding new one. Here is the variation video how it looks right now: <a href="https://screenrec.com/share/r0NZLEjY39">https://screenrec.com/share/r0NZLEjY39</a> </p></li><li><p>Regarding issue 3---&gt;Should the menu bar remain open behind the login pop up?</p></li></ol><p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Enzo Tietze</b> - 20/Mar/24 8:31 PM<br><p>Hi @Salma Fariha regarding issue 1: I am talking to orpon regarding a corresponding design.<br>regarding issue 3: The Menu bar behind the login pop-up should be closed.<br>Thank you!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 22/Mar/24 2:53 PM<br><p>Hi @Enzo Tietze , </p><p>Unfortunately the site is not responding, so we couldn’t continue our work.</p>[embedded image]<p>Can you please look into it?</p><p>Thanks.</p><p>CC @Rubayat Imran </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Enzo Tietze</b> - 22/Mar/24 2:54 PM<br><p>@Salma Fariha same for me. I think we have to wait until it is responding again.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Enzo Tietze</b> - 22/Mar/24 3:19 PM<br><p>@Salma Fariha it is working again 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Arja Hercegovac</b> - 15/Oct/24 5:35 PM<br><p>@Tasmi Tamanna  could you please check the “Handoff Mobile” and the “Mobile” page because somethings is off. <br>On the Handoff the barcode scanner is not shown but in the AB Test we have everything like in the “mobile” page. Could you check it?</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 29/Nov/26. Source: https://driperium.atlassian.net/browse/JUM-10</p></body></html>

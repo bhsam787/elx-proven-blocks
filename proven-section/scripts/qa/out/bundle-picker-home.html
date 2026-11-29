@@ -1,0 +1,409 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="file:///Users/shiam/Experiment/Proven Section/proven-section/public/"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1c1b1f;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+.stage{padding:28px 32px}
+.stage--bare{padding:20px}
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;max-width:1040px;margin:0 auto;align-items:start}
+.pdp__media{border-radius:14px;overflow:hidden;background:#f3f3f1;aspect-ratio:1}
+.pdp__media img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp__thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pdp__thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.pdp__info{display:flex;flex-direction:column;gap:10px}
+.pdp__vendor{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#77737f}
+.pdp__title{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:650}
+.pdp__stars{display:flex;align-items:center;gap:6px;font-size:13px;color:#56525e}
+.pdp__stars b{color:#e0a100;letter-spacing:1px}
+.pdp__price{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:600}
+.pdp__price s{font-size:15px;color:#8d8994;font-weight:400}
+.pdp__label{font-size:13px;font-weight:600;margin-top:4px}
+.pdp__pills{display:flex;gap:8px;flex-wrap:wrap}
+.pdp__pills span{padding:7px 14px;border:1px solid #d8d6dc;border-radius:999px;font-size:13px}
+.pdp__pills span.on{border-color:#1c1b1f;background:#1c1b1f;color:#fff}
+.pdp__atc{margin-top:6px;padding:14px;border-radius:10px;background:#1c1b1f;color:#fff;text-align:center;font-weight:600;font-size:15px}
+.pdp__desc{color:#6a6672;font-size:13.5px}
+.page-head{display:flex;justify-content:space-between;align-items:center;padding:14px 32px;border-bottom:1px solid #eeedf0;font-weight:700;letter-spacing:-.01em}
+.page-head span{display:flex;gap:18px;font-weight:500;font-size:13px;color:#6a6672}
+.cart{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.cart h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.cart__line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
+.cart__line img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.cart__total{display:flex;justify-content:space-between;font-weight:650;font-size:16px}
+.ps-highlight{position:relative;outline:2px dashed color-mix(in srgb,#7c5cff 55%,transparent);outline-offset:6px;border-radius:10px}
+.section-page{max-width:1120px;margin:0 auto}
+.mini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.mini__img{width:150px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.mini .pdp__info{gap:8px}
+.mini__block{position:relative;margin-top:4px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #fc4c02,0 12px 26px -14px rgba(252,76,2,.55)}
+@media (max-width:700px){.stage{padding:16px}.pdp{grid-template-columns:1fr;gap:18px}.page-head{padding:12px 16px}.page-head span{display:none}.pdp__title{font-size:22px}}
+</style><style>/* Proven Section: shared tokens for every block. Each block's own look is
+   in ps-<block>.css. Blocks inherit the theme's font and text color, so
+   they sit in any theme without looking pasted in. */
+.ps {
+  --ps-accent: #2f6b4f;
+  --ps-accent-ink: #ffffff;
+  --ps-radius: 12px;
+  --ps-line: color-mix(in srgb, currentColor 13%, transparent);
+  --ps-soft: color-mix(in srgb, var(--ps-accent) 9%, transparent);
+  --ps-softer: color-mix(in srgb, var(--ps-accent) 5%, transparent);
+  --ps-muted: color-mix(in srgb, currentColor 66%, transparent);
+  --ps-heading-font: var(--font-heading-family, inherit);
+  position: relative;
+  display: block;
+  color: var(--ps-text, inherit);
+  font: inherit;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.ps *,
+.ps *::before,
+.ps *::after {
+  box-sizing: border-box;
+}
+.ps :where(h2, h3, h4, p, ul, ol, figure, blockquote) {
+  margin: 0;
+}
+.ps :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.ps :where(img, svg, video) {
+  display: block;
+  max-width: 100%;
+}
+.ps :where(a) {
+  color: inherit;
+}
+.ps-heading {
+  font-family: var(--ps-heading-font);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ps-surface {
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+}
+.ps-surface--bordered {
+  border: 1px solid var(--ps-line);
+}
+.ps-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--ps-accent);
+}
+.ps-icon-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25em;
+  height: 2.25em;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-icon-badge .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ps-muted {
+  color: var(--ps-muted);
+}
+.ps-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps *,
+  .ps *::before,
+  .ps *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Some themes (Horizon) lay app blocks out in a flex column aligned to the
+   start, which would shrink a section to its content: always take the full
+   width of the place it's put in. */
+.shopify-app-block:has(> .ps) {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+.ps {
+  width: 100%;
+}
+
+.ps-bundle {
+  display: grid;
+  gap: 10px;
+}
+.ps-bundle__heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82em;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ps-bundle__rule {
+  flex: 1;
+  height: 1px;
+  background: var(--ps-line);
+}
+.ps-bundle__tiers {
+  display: grid;
+  gap: 9px;
+}
+.ps-bundle__tier {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1.5px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.ps-bundle__tier.has-badge {
+  margin-top: 6px;
+}
+.ps-bundle__tier:hover {
+  border-color: color-mix(in srgb, var(--ps-accent) 45%, transparent);
+}
+.ps-bundle__tier:has(input:checked) {
+  border-color: var(--ps-accent);
+  background: var(--ps-bg, var(--ps-softer));
+  box-shadow: 0 0 0 3px var(--ps-soft);
+}
+.ps-bundle__tier:has(input:focus-visible) {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+.ps-bundle__radio {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 50%;
+}
+.ps-bundle__tier:has(input:checked) .ps-bundle__radio {
+  border-color: var(--ps-accent);
+}
+.ps-bundle__tier:has(input:checked) .ps-bundle__radio::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ps-accent);
+}
+.ps-bundle__main {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.ps-bundle__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.ps-bundle__label {
+  font-size: 0.95em;
+  font-weight: 650;
+}
+.ps-bundle__each {
+  font-size: 0.8em;
+}
+.ps-bundle__price {
+  display: grid;
+  justify-items: end;
+  gap: 1px;
+  text-align: right;
+}
+.ps-bundle__price strong {
+  font-size: 0.98em;
+  font-weight: 700;
+}
+.ps-bundle__price s {
+  font-size: 0.78em;
+}
+.ps-bundle__save {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+  font-size: 0.72em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ps-bundle__badge {
+  position: absolute;
+  top: 0;
+  right: 14px;
+  transform: translateY(-55%);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 0.7em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+</style></head><body><div class="stage"><div class="pdp">
+  <div><div class="pdp__media"><img src="samples/home/product-1.jpg" alt=""></div><div class="pdp__thumbs"><img src="samples/home/product-1.jpg" alt=""><img src="samples/home/product-2.jpg" alt=""><img src="samples/home/product-3.jpg" alt=""><img src="samples/home/product-4.jpg" alt=""></div></div>
+  <div class="pdp__info">
+    <div class="pdp__vendor">Haven</div>
+    <h1 class="pdp__title">Sage Ceramic Table Lamp</h1>
+    <div class="pdp__stars"><b>★★★★★</b> 4.8 · 1,284 reviews</div>
+    <div class="pdp__price">89,00 € <s>119,00 €</s></div>
+    <div class="pdp__label">Colour</div>
+    <div class="pdp__pills"><span class="on">Sage</span><span>Oat</span><span>Terracotta</span></div>
+    <div class="pdp__atc">Add to cart</div>
+    <div class=""><div
+  class="ps ps-bundle"
+  id="ps-preview-bundle-picker"
+  data-ps-widget="PREVIEW"
+  data-ps-bundle
+  data-price="8900"
+  data-currency="EUR"
+  style="--ps-accent: #2f6b4f; --ps-radius: 12px; margin-top: 12px; margin-bottom: 12px;"
+  
+><p class="ps-bundle__heading">
+      <span class="ps-bundle__rule" aria-hidden="true"></span><span>Bundle & save</span><span class="ps-bundle__rule" aria-hidden="true"></span>
+    </p><div class="ps-bundle__tiers" role="radiogroup" aria-label="Bundle &amp; save"><label class="ps-bundle__tier" data-qty="1" data-discount="0">
+          <input class="ps-visually-hidden" type="radio" name="ps-bundle-tier" value="1" ><span class="ps-bundle__radio" aria-hidden="true"></span>
+          <span class="ps-bundle__main">
+            <span class="ps-bundle__title"><strong class="ps-bundle__label">Buy 1</strong></span>
+            <span class="ps-bundle__each ps-muted"><span data-ps-each>89,00 €</span> each</span>
+          </span>
+          <span class="ps-bundle__price">
+            <strong data-ps-total>89,00 €</strong></span>
+        </label><label class="ps-bundle__tier has-badge" data-qty="2" data-discount="10">
+          <input class="ps-visually-hidden" type="radio" name="ps-bundle-tier" value="2" checked><span class="ps-bundle__badge">Most popular</span><span class="ps-bundle__radio" aria-hidden="true"></span>
+          <span class="ps-bundle__main">
+            <span class="ps-bundle__title"><strong class="ps-bundle__label">Buy 2</strong><span class="ps-bundle__save">Save 10%</span></span>
+            <span class="ps-bundle__each ps-muted"><span data-ps-each>80,10 €</span> each</span>
+          </span>
+          <span class="ps-bundle__price">
+            <strong data-ps-total>160,20 €</strong><s class="ps-muted" data-ps-full>178,00 €</s></span>
+        </label><label class="ps-bundle__tier has-badge" data-qty="3" data-discount="15">
+          <input class="ps-visually-hidden" type="radio" name="ps-bundle-tier" value="3" ><span class="ps-bundle__badge">Best value</span><span class="ps-bundle__radio" aria-hidden="true"></span>
+          <span class="ps-bundle__main">
+            <span class="ps-bundle__title"><strong class="ps-bundle__label">Buy 3</strong><span class="ps-bundle__save">Save 15%</span></span>
+            <span class="ps-bundle__each ps-muted"><span data-ps-each>75,65 €</span> each</span>
+          </span>
+          <span class="ps-bundle__price">
+            <strong data-ps-total>226,95 €</strong><s class="ps-muted" data-ps-full>267,00 €</s></span>
+        </label></div>
+  <script type="application/json" data-ps-bundle-data>
+    {}
+  </script>
+</div>
+</div>
+    <p class="pdp__desc">Hand-thrown stoneware with a speckled sage glaze and a natural linen shade. Each one is unique.</p>
+  </div>
+</div></div><script>window.PS_PREVIEW_DATA={"currency":"EUR","recommendations":[{"id":100,"title":"Linen Cushion","url":"#","price":3900,"compare_at_price":null,"image":"samples/home/rec-1.jpg","variant_id":200},{"id":101,"title":"Terracotta Vase","url":"#","price":4500,"compare_at_price":5900,"image":"samples/home/rec-2.jpg","variant_id":201},{"id":102,"title":"Amber Soy Candle","url":"#","price":2800,"compare_at_price":null,"image":"samples/home/rec-3.jpg","variant_id":202},{"id":103,"title":"Chunky Knit Throw","url":"#","price":7900,"compare_at_price":null,"image":"samples/home/rec-4.jpg","variant_id":203}],"cart":{"item_count":2,"total_price":8800}};</script><script>(() => {
+  function money(cents, currency) {
+    const amount = cents / 100;
+    try {
+      return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: "currency", currency }).format(amount);
+    } catch (error) {
+      return amount.toFixed(2);
+    }
+  }
+
+  function productForm() {
+    const forms = [...document.querySelectorAll('form[action*="/cart/add"]')];
+    return forms.find((form) => form.querySelector('[name="id"]') && !form.closest(".ps")) || forms[0] || null;
+  }
+
+  /** The theme's quantity input: inside the form, or linked with form="…" (Dawn). */
+  function quantityInputs(form) {
+    const inputs = [...form.querySelectorAll('[name="quantity"]')];
+    if (form.id) inputs.push(...document.querySelectorAll(`[name="quantity"][form="${CSS.escape(form.id)}"]`));
+    if (!inputs.length) {
+      const hidden = document.createElement("input");
+      hidden.type = "hidden";
+      hidden.name = "quantity";
+      hidden.dataset.psBundle = "1";
+      form.appendChild(hidden);
+      inputs.push(hidden);
+    }
+    return inputs;
+  }
+
+  function apply(root) {
+    const checked = root.querySelector("input:checked");
+    const form = productForm();
+    if (!checked || !form) return;
+    quantityInputs(form).forEach((input) => {
+      input.value = checked.value;
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  }
+
+  function reprice(root, price) {
+    const currency = root.dataset.currency || "USD";
+    root.querySelectorAll(".ps-bundle__tier").forEach((tier) => {
+      const qty = Number(tier.dataset.qty);
+      const discount = Number(tier.dataset.discount);
+      const full = price * qty;
+      const total = Math.round((full * (100 - discount)) / 100);
+      const set = (selector, value) => {
+        const el = tier.querySelector(selector);
+        if (el) el.textContent = money(value, currency);
+      };
+      set("[data-ps-total]", total);
+      set("[data-ps-full]", full);
+      set("[data-ps-each]", Math.round(total / qty));
+    });
+  }
+
+  function onVariant() {
+    const id = productForm()?.querySelector('[name="id"]')?.value;
+    document.querySelectorAll("[data-ps-bundle]").forEach((root) => {
+      let prices = {};
+      try {
+        prices = JSON.parse(root.querySelector("[data-ps-bundle-data]")?.textContent || "{}");
+      } catch (error) {}
+      if (id && prices[id]) reprice(root, prices[id]);
+    });
+  }
+
+  function init() {
+    document.querySelectorAll("[data-ps-bundle]").forEach((root) => {
+      if (root.dataset.psReady) return;
+      root.dataset.psReady = "1";
+      // One radio group per block, even with several on a page.
+      root.querySelectorAll('input[type="radio"]').forEach((input) => (input.name = `${root.id}-tier`));
+      root.addEventListener("change", (event) => {
+        if (event.target.matches('input[type="radio"]')) apply(root);
+      });
+      apply(root);
+    });
+    if (document.documentElement.dataset.psBundleBound) return;
+    document.documentElement.dataset.psBundleBound = "1";
+    document.addEventListener("change", (event) => {
+      if (event.target.closest?.(".ps")) return;
+      if (event.target.closest?.('form[action*="/cart/add"], variant-selects, variant-radios, [data-variant-picker]')) setTimeout(onVariant, 80);
+    });
+    document.addEventListener("variant:change", () => setTimeout(onVariant, 80));
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  document.addEventListener("shopify:section:load", init);
+})();
+</script></body></html>

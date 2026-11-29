@@ -1,0 +1,44 @@
+import type {
+  HeadersFunction,
+  LinksFunction,
+  LoaderFunctionArgs,
+} from "react-router";
+import { Outlet, useLoaderData, useRouteError } from "react-router";
+import { boundary } from "@shopify/shopify-app-react-router/server";
+import { AppProvider } from "@shopify/shopify-app-react-router/react";
+import { authenticate } from "../shopify.server";
+import { ensureShop } from "../models/shop.server";
+import appStyles from "../styles/app.css?url";
+
+export const links: LinksFunction = () => [{ rel: "stylesheet", href: appStyles }];
+
+export const loader = async ({ request }: LoaderFunctionArgs) => {
+  const { session, admin } = await authenticate.admin(request);
+  await ensureShop(session.shop, admin);
+  return { apiKey: process.env.SHOPIFY_API_KEY || "" };
+};
+
+export default function App() {
+  const { apiKey } = useLoaderData<typeof loader>();
+  return (
+    <AppProvider apiKey={apiKey}>
+      <s-app-nav>
+        <s-link href="/app" {...({ rel: "home" } as object)}>
+          Home
+        </s-link>
+        <s-link href="/app/library">Section library</s-link>
+        <s-link href="/app/widgets">My sections</s-link>
+        <s-link href="/app/tests">Winning tests</s-link>
+        <s-link href="/app/pricing">Pricing</s-link>
+        <s-link href="/app/help">Help</s-link>
+      </s-app-nav>
+      <Outlet />
+    </AppProvider>
+  );
+}
+
+export function ErrorBoundary() {
+  return boundary.error(useRouteError());
+}
+
+export const headers: HeadersFunction = (headersArgs) => boundary.headers(headersArgs);

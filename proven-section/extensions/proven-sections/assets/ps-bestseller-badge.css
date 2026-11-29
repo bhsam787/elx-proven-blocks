@@ -1,0 +1,91 @@
+.ps-best {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.ps-best__box {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  max-width: 100%;
+  font-size: 0.86em;
+  line-height: 1.35;
+}
+.ps-best__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ps-accent);
+}
+.ps-best__badge strong {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.ps-best__badge .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+  color: currentColor;
+}
+.ps-best--pill .ps-best__box {
+  padding: 6px 14px 6px 10px;
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, var(--ps-soft));
+}
+.ps-best--pill .ps-best__text {
+  padding-left: 10px;
+  border-left: 1px solid color-mix(in srgb, var(--ps-accent) 25%, transparent);
+}
+.ps-best--banner .ps-best__box {
+  display: flex;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid color-mix(in srgb, var(--ps-accent) 22%, transparent);
+  border-radius: min(var(--ps-radius), 14px);
+  background: var(--ps-bg, linear-gradient(100deg, var(--ps-soft), var(--ps-softer)));
+}
+.ps-best--banner .ps-best__badge {
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-best--subtle .ps-best__box {
+  gap: 6px;
+}
+.ps-best--subtle .ps-best__text::before {
+  content: "·";
+  margin-right: 6px;
+  color: var(--ps-muted);
+}
+.ps-best__viewers {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8em;
+}
+.ps-best__viewers[hidden] {
+  display: none;
+}
+.ps-best__live {
+  position: relative;
+  flex: none;
+  margin-left: 3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+.ps-best__live::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: #16a34a;
+  opacity: 0.3;
+  animation: ps-best-pulse 1.8s ease-out infinite;
+}
+@keyframes ps-best-pulse {
+  0% { transform: scale(0.5); opacity: 0.45; }
+  100% { transform: scale(1.7); opacity: 0; }
+}

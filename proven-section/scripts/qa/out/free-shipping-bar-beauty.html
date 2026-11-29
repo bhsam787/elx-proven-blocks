@@ -1,0 +1,329 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="file:///Users/shiam/Experiment/Proven Section/proven-section/public/"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1c1b1f;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+.stage{padding:28px 32px}
+.stage--bare{padding:20px}
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;max-width:1040px;margin:0 auto;align-items:start}
+.pdp__media{border-radius:14px;overflow:hidden;background:#f3f3f1;aspect-ratio:1}
+.pdp__media img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp__thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pdp__thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.pdp__info{display:flex;flex-direction:column;gap:10px}
+.pdp__vendor{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#77737f}
+.pdp__title{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:650}
+.pdp__stars{display:flex;align-items:center;gap:6px;font-size:13px;color:#56525e}
+.pdp__stars b{color:#e0a100;letter-spacing:1px}
+.pdp__price{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:600}
+.pdp__price s{font-size:15px;color:#8d8994;font-weight:400}
+.pdp__label{font-size:13px;font-weight:600;margin-top:4px}
+.pdp__pills{display:flex;gap:8px;flex-wrap:wrap}
+.pdp__pills span{padding:7px 14px;border:1px solid #d8d6dc;border-radius:999px;font-size:13px}
+.pdp__pills span.on{border-color:#1c1b1f;background:#1c1b1f;color:#fff}
+.pdp__atc{margin-top:6px;padding:14px;border-radius:10px;background:#1c1b1f;color:#fff;text-align:center;font-weight:600;font-size:15px}
+.pdp__desc{color:#6a6672;font-size:13.5px}
+.page-head{display:flex;justify-content:space-between;align-items:center;padding:14px 32px;border-bottom:1px solid #eeedf0;font-weight:700;letter-spacing:-.01em}
+.page-head span{display:flex;gap:18px;font-weight:500;font-size:13px;color:#6a6672}
+.cart{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.cart h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.cart__line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
+.cart__line img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.cart__total{display:flex;justify-content:space-between;font-weight:650;font-size:16px}
+.ps-highlight{position:relative;outline:2px dashed color-mix(in srgb,#7c5cff 55%,transparent);outline-offset:6px;border-radius:10px}
+.section-page{max-width:1120px;margin:0 auto}
+.mini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.mini__img{width:150px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.mini .pdp__info{gap:8px}
+.mini__block{position:relative;margin-top:4px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #fc4c02,0 12px 26px -14px rgba(252,76,2,.55)}
+@media (max-width:700px){.stage{padding:16px}.pdp{grid-template-columns:1fr;gap:18px}.page-head{padding:12px 16px}.page-head span{display:none}.pdp__title{font-size:22px}}
+</style><style>/* Proven Section: shared tokens for every block. Each block's own look is
+   in ps-<block>.css. Blocks inherit the theme's font and text color, so
+   they sit in any theme without looking pasted in. */
+.ps {
+  --ps-accent: #2f6b4f;
+  --ps-accent-ink: #ffffff;
+  --ps-radius: 12px;
+  --ps-line: color-mix(in srgb, currentColor 13%, transparent);
+  --ps-soft: color-mix(in srgb, var(--ps-accent) 9%, transparent);
+  --ps-softer: color-mix(in srgb, var(--ps-accent) 5%, transparent);
+  --ps-muted: color-mix(in srgb, currentColor 66%, transparent);
+  --ps-heading-font: var(--font-heading-family, inherit);
+  position: relative;
+  display: block;
+  color: var(--ps-text, inherit);
+  font: inherit;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.ps *,
+.ps *::before,
+.ps *::after {
+  box-sizing: border-box;
+}
+.ps :where(h2, h3, h4, p, ul, ol, figure, blockquote) {
+  margin: 0;
+}
+.ps :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.ps :where(img, svg, video) {
+  display: block;
+  max-width: 100%;
+}
+.ps :where(a) {
+  color: inherit;
+}
+.ps-heading {
+  font-family: var(--ps-heading-font);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ps-surface {
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+}
+.ps-surface--bordered {
+  border: 1px solid var(--ps-line);
+}
+.ps-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--ps-accent);
+}
+.ps-icon-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25em;
+  height: 2.25em;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-icon-badge .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ps-muted {
+  color: var(--ps-muted);
+}
+.ps-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps *,
+  .ps *::before,
+  .ps *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Some themes (Horizon) lay app blocks out in a flex column aligned to the
+   start, which would shrink a section to its content: always take the full
+   width of the place it's put in. */
+.shopify-app-block:has(> .ps) {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+.ps {
+  width: 100%;
+}
+
+.ps-ship__box {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+.ps-ship__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ps-ship__badge {
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.ps-ship.is-unlocked .ps-ship__badge {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  animation: ps-ship-pop 0.6s cubic-bezier(0.34, 1.6, 0.5, 1);
+}
+.ps-ship.is-unlocked .ps-ship__badge .ps-icon {
+  color: var(--ps-accent-ink);
+}
+.ps-ship__copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  font-size: 0.93em;
+  line-height: 1.4;
+}
+.ps-ship__msg strong {
+  font-weight: 650;
+}
+.ps-ship__msg--progress strong {
+  color: var(--ps-accent);
+}
+.ps-ship__msg--success,
+.ps-ship__msg--empty,
+.ps-ship__cheer,
+.ps-ship.is-unlocked .ps-ship__msg--progress,
+.ps-ship.is-empty .ps-ship__msg--progress {
+  display: none;
+}
+.ps-ship.is-unlocked .ps-ship__msg--success,
+.ps-ship.is-unlocked .ps-ship__cheer,
+.ps-ship.is-empty:not(.is-unlocked) .ps-ship__msg--empty {
+  display: block;
+}
+.ps-ship__cheer {
+  font-size: 0.9em;
+}
+.ps-ship__track {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ps-soft);
+}
+.ps-ship__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  max-width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ps-accent) 70%, #fff), var(--ps-accent));
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* A soft shine travelling along the bar. */
+.ps-ship__fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+  background-size: 200% 100%;
+  animation: ps-ship-shine 2.4s ease-in-out infinite;
+}
+@keyframes ps-ship-shine {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@keyframes ps-ship-pop {
+  0% {
+    transform: scale(0.7);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+</style></head><body><div class="stage"><div class="cart"><h1>Your cart</h1><div class="cart__line"><img src="samples/beauty/product-1.jpg" alt=""><span>Glow Renewal Serum<br><small style="color:#77737f">Qty 1</small></span><b>42,00 €</b></div><div class="cart__line"><img src="samples/beauty/rec-1.jpg" alt=""><span>Merino Beanie<br><small style="color:#77737f">Qty 1</small></span><b>29,00 €</b></div><div class=""><div
+  class="ps ps-ship"
+  id="ps-preview-free-shipping-bar"
+  data-ps-widget="PREVIEW"
+  data-ps-ship
+  data-threshold="10000"
+  data-total="8800"
+  data-currency="EUR"
+  style="--ps-accent: #2f6b4f; --ps-radius: 12px; margin-top: 12px; margin-bottom: 12px;"
+  
+>
+  <div class="ps-ship__box ps-surface ps-surface--bordered">
+    <div class="ps-ship__top"><span class="ps-icon-badge ps-ship__badge"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6.5h11v9H3zM14 9.5h3.6l3.4 3.6v2.4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+</span><div class="ps-ship__copy" aria-live="polite">
+        <p class="ps-ship__msg ps-ship__msg--progress" data-template="You&#39;re {amount} away from free shipping">You&#39;re <strong data-ps-ship-amount>12,00 €</strong> away from free shipping</p>
+        <p class="ps-ship__msg ps-ship__msg--empty">Free shipping on orders over <strong>100,00 €</strong></p>
+        <p class="ps-ship__msg ps-ship__msg--success"><strong>You've unlocked free shipping 🎉</strong></p><p class="ps-ship__cheer ps-muted">Nice choice! Your order ships free.</p></div>
+    </div>
+    <div class="ps-ship__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88" aria-label="Progress to free shipping">
+      <span class="ps-ship__fill" data-ps-ship-fill style="width: 88%;"></span>
+    </div>
+  </div>
+</div>
+</div><div class="cart__total"><span>Subtotal</span><span>88,00 €</span></div><div class="pdp__atc">Check out</div></div></div><script>window.PS_PREVIEW_DATA={"currency":"EUR","recommendations":[{"id":100,"title":"Barrier Repair Cream","url":"#","price":3800,"compare_at_price":null,"image":"samples/beauty/rec-1.jpg","variant_id":200},{"id":101,"title":"Pink Clay Mask","url":"#","price":2600,"compare_at_price":3200,"image":"samples/beauty/rec-2.jpg","variant_id":201},{"id":102,"title":"Tinted Lip Balm Duo","url":"#","price":1800,"compare_at_price":null,"image":"samples/beauty/rec-3.jpg","variant_id":202},{"id":103,"title":"Jade Facial Roller","url":"#","price":2400,"compare_at_price":null,"image":"samples/beauty/rec-4.jpg","variant_id":203}],"cart":{"item_count":2,"total_price":8800}};</script><script>(() => {
+  const roots = () => [...document.querySelectorAll("[data-ps-ship]")];
+  const escape = (text) => text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  function format(cents, currency) {
+    try {
+      return new Intl.NumberFormat(document.documentElement.lang || "en", { style: "currency", currency }).format(cents / 100);
+    } catch {
+      return (cents / 100).toFixed(2);
+    }
+  }
+
+  /** The threshold is set in the store's currency; convert for other markets. */
+  function threshold(root) {
+    const rate = Number(window.Shopify?.currency?.rate || 1);
+    return Math.round(Number(root.dataset.threshold || 0) * rate);
+  }
+
+  function update(root, total, currency) {
+    const goal = threshold(root);
+    const left = Math.max(0, goal - total);
+    const percent = goal > 0 ? Math.min(100, (total / goal) * 100) : 100;
+    root.classList.toggle("is-unlocked", goal <= 0 || left === 0);
+    root.classList.toggle("is-empty", total === 0);
+    const fill = root.querySelector("[data-ps-ship-fill]");
+    if (fill) fill.style.width = `${percent}%`;
+    root.querySelector('[role="progressbar"]')?.setAttribute("aria-valuenow", String(Math.round(percent)));
+    const message = root.querySelector(".ps-ship__msg--progress");
+    const template = message?.dataset.template;
+    if (message && template) {
+      message.innerHTML = escape(template).replace("{amount}", `<strong data-ps-ship-amount>${escape(format(left, currency))}</strong>`);
+    }
+  }
+
+  let pending = null;
+  function refresh() {
+    if (window.PS_PREVIEW_DATA) return;
+    clearTimeout(pending);
+    pending = setTimeout(() => {
+      fetch(`${window.Shopify?.routes?.root || "/"}cart.js`, { headers: { Accept: "application/json" } })
+        .then((response) => response.json())
+        .then((cart) => roots().forEach((root) => update(root, cart.total_price, cart.currency || root.dataset.currency)))
+        .catch(() => {});
+    }, 150);
+  }
+
+  function init() {
+    roots().forEach((root) => {
+      if (root.dataset.psReady) return;
+      root.dataset.psReady = "1";
+      // Markets: the Liquid amount is in the store currency; fix it up.
+      if (Number(window.Shopify?.currency?.rate || 1) !== 1) refresh();
+    });
+  }
+
+  // Themes announce cart changes in different ways: listen to the common
+  // events, and watch the theme's own requests to the cart endpoints.
+  ["cart:updated", "cart:refresh", "cart:change", "cart-drawer:open", "ajaxProduct:added"].forEach((name) =>
+    document.addEventListener(name, refresh),
+  );
+  if (!window.__psShipFetch && window.fetch) {
+    window.__psShipFetch = true;
+    const original = window.fetch;
+    window.fetch = function (...args) {
+      const result = original.apply(this, args);
+      const url = String(args[0]?.url || args[0] || "");
+      if (/\/cart\/(add|change|update|clear)/.test(url)) result.then(refresh, () => {});
+      return result;
+    };
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  document.addEventListener("shopify:section:load", init);
+})();
+</script></body></html>

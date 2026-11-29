@@ -1,0 +1,72 @@
+{%- comment -%}
+  Smart Sticky Add-to-Cart. Proven pattern: a sticky buy bar that shows only
+  once the shopper scrolls past the page's own Add to cart button.
+{%- endcomment -%}
+{%- liquid
+  assign ps_store = app.metafields.proven.widgets.value
+  assign ps_code = block.settings.widget_id | strip | upcase
+  if ps_code == blank
+    assign ps_code = ps_store.defaults['sticky-atc']
+  endif
+  assign ps_widget = ps_store.widgets[ps_code]
+  assign s = nil
+  if ps_widget.type == 'sticky-atc'
+    assign s = ps_widget.l[request.locale.iso_code] | default: ps_widget.s
+  endif
+  assign ps_v = product.selected_or_first_available_variant
+-%}
+{%- if s -%}
+{{ 'ps-base.css' | asset_url | stylesheet_tag }}
+{%- if ps_widget.css != blank -%}<style>{{ ps_widget.css }}</style>{%- endif -%}
+{%- if product != blank -%}
+<div
+  class="ps ps-sticky ps-sticky--desk-{{ s.desktop_position }}"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  data-ps-sticky
+  data-theme-bar="{{ s.theme_bar | default: 'auto' }}"
+  data-currency="{{ cart.currency.iso_code | default: shop.currency }}"
+  data-sold-out="{{ s.sold_out_label | escape }}"
+  data-label="{{ s.button_label | escape }}"
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <script type="application/json" data-ps-sticky-variants>[{%- for v in product.variants -%}{"id":{{ v.id }},"price":{{ v.price }},"compare":{{ v.compare_at_price | default: 0 }},"available":{{ v.available }},"title":{{ v.title | json }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]</script>
+  <div class="ps-sticky__bar ps-surface{% if s.show_border %} ps-surface--bordered{% endif %}" role="region" aria-label="{{ product.title | escape }}" aria-hidden="true">
+    {%- if s.show_image and product.featured_image != blank -%}
+      <img class="ps-sticky__img" src="{{ product.featured_image | image_url: width: 120 }}" width="44" height="44" alt="" loading="lazy">
+    {%- endif -%}
+    <span class="ps-sticky__info">
+      <span class="ps-sticky__title">{{ product.title }}</span>
+      <span class="ps-sticky__price">
+        <strong data-ps-sticky-price>{{ ps_v.price | money }}</strong>
+        {%- if s.show_compare -%}<s class="ps-muted" data-ps-sticky-compare{% unless ps_v.compare_at_price > ps_v.price %} hidden{% endunless %}>{{ ps_v.compare_at_price | money }}</s>{%- endif -%}
+        <small class="ps-muted" data-ps-sticky-variant>{% unless product.has_only_default_variant %}{{ ps_v.title }}{% endunless %}</small>
+      </span>
+    </span>
+    <button type="button" class="ps-sticky__btn" data-ps-sticky-btn{% unless ps_v.available %} disabled{% endunless %}>
+      {%- if ps_v.available -%}{{ s.button_label }}{%- else -%}{{ s.sold_out_label }}{%- endif -%}
+    </button>
+  </div>
+</div>
+{%- endif -%}
+{%- elsif request.design_mode -%}
+  {%- render 'ps-missing', name: "Sticky add-to-cart bar", code: ps_code -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Sticky add-to-cart bar",
+  "target": "section",
+  "stylesheet": "ps-sticky-atc.css",
+  "javascript": "ps-sticky-atc.js",
+  "settings": [
+    {
+      "type": "text",
+      "id": "widget_id",
+      "label": "Widget ID",
+      "info": "Leave blank to show your default sticky add-to-cart bar. To show a different one, paste its ID from the ELX - Proven Section app."
+    }
+  ]
+}
+{% endschema %}

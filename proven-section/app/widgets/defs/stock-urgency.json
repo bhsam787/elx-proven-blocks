@@ -1,0 +1,143 @@
+{
+  "name": "Stock & urgency nudge",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Message"
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Low-stock message",
+      "default": "Only {count} left in stock – order soon",
+      "info": "{count}: the units left of the chosen variant (from your real inventory)."
+    },
+    {
+      "type": "range",
+      "id": "threshold",
+      "label": "Show when stock is at or below",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "select",
+      "id": "fallback",
+      "label": "When stock is higher (or not tracked)",
+      "options": [
+        {
+          "value": "hidden",
+          "label": "Hide the nudge"
+        },
+        {
+          "value": "generic",
+          "label": "Show the general message"
+        }
+      ],
+      "default": "hidden"
+    },
+    {
+      "type": "text",
+      "id": "generic_message",
+      "label": "General message",
+      "default": "Selling fast – popular this week"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "card",
+          "label": "Card"
+        },
+        {
+          "value": "inline",
+          "label": "Inline"
+        }
+      ],
+      "default": "card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dot",
+      "label": "Show pulsing dot",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bar",
+      "label": "Show stock bar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reserve_note",
+      "label": "Show cart reminder",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "reserve_note",
+      "label": "Cart reminder",
+      "default": "Items in your cart aren't reserved"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#c2410c"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

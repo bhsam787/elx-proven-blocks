@@ -1,0 +1,103 @@
+{
+  "name": "Free shipping progress",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "number",
+      "id": "threshold",
+      "label": "Free shipping from (in your store currency)",
+      "default": 100,
+      "info": "Use the same amount as your free-shipping rate in Shipping settings."
+    },
+    {
+      "type": "text",
+      "id": "progress_message",
+      "label": "Message before free shipping",
+      "default": "You're {amount} away from free shipping",
+      "info": "{amount}: what's left to spend."
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Message once unlocked",
+      "default": "You've unlocked free shipping 🎉"
+    },
+    {
+      "type": "text",
+      "id": "cheer_message",
+      "label": "Cheering line once unlocked (blank: hidden)",
+      "default": "Nice choice! Your order ships free."
+    },
+    {
+      "type": "text",
+      "id": "empty_message",
+      "label": "Message for an empty cart",
+      "default": "Free shipping on orders over {threshold}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "Show truck icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

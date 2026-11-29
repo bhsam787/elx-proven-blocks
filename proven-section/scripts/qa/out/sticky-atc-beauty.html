@@ -1,0 +1,396 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="file:///Users/shiam/Experiment/Proven Section/proven-section/public/"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1c1b1f;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+.stage{padding:28px 32px}
+.stage--bare{padding:20px}
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;max-width:1040px;margin:0 auto;align-items:start}
+.pdp__media{border-radius:14px;overflow:hidden;background:#f3f3f1;aspect-ratio:1}
+.pdp__media img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp__thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pdp__thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.pdp__info{display:flex;flex-direction:column;gap:10px}
+.pdp__vendor{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#77737f}
+.pdp__title{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:650}
+.pdp__stars{display:flex;align-items:center;gap:6px;font-size:13px;color:#56525e}
+.pdp__stars b{color:#e0a100;letter-spacing:1px}
+.pdp__price{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:600}
+.pdp__price s{font-size:15px;color:#8d8994;font-weight:400}
+.pdp__label{font-size:13px;font-weight:600;margin-top:4px}
+.pdp__pills{display:flex;gap:8px;flex-wrap:wrap}
+.pdp__pills span{padding:7px 14px;border:1px solid #d8d6dc;border-radius:999px;font-size:13px}
+.pdp__pills span.on{border-color:#1c1b1f;background:#1c1b1f;color:#fff}
+.pdp__atc{margin-top:6px;padding:14px;border-radius:10px;background:#1c1b1f;color:#fff;text-align:center;font-weight:600;font-size:15px}
+.pdp__desc{color:#6a6672;font-size:13.5px}
+.page-head{display:flex;justify-content:space-between;align-items:center;padding:14px 32px;border-bottom:1px solid #eeedf0;font-weight:700;letter-spacing:-.01em}
+.page-head span{display:flex;gap:18px;font-weight:500;font-size:13px;color:#6a6672}
+.cart{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.cart h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.cart__line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
+.cart__line img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.cart__total{display:flex;justify-content:space-between;font-weight:650;font-size:16px}
+.ps-highlight{position:relative;outline:2px dashed color-mix(in srgb,#7c5cff 55%,transparent);outline-offset:6px;border-radius:10px}
+.section-page{max-width:1120px;margin:0 auto}
+.mini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.mini__img{width:150px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.mini .pdp__info{gap:8px}
+.mini__block{position:relative;margin-top:4px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #fc4c02,0 12px 26px -14px rgba(252,76,2,.55)}
+@media (max-width:700px){.stage{padding:16px}.pdp{grid-template-columns:1fr;gap:18px}.page-head{padding:12px 16px}.page-head span{display:none}.pdp__title{font-size:22px}}
+</style><style>/* Proven Section: shared tokens for every block. Each block's own look is
+   in ps-<block>.css. Blocks inherit the theme's font and text color, so
+   they sit in any theme without looking pasted in. */
+.ps {
+  --ps-accent: #2f6b4f;
+  --ps-accent-ink: #ffffff;
+  --ps-radius: 12px;
+  --ps-line: color-mix(in srgb, currentColor 13%, transparent);
+  --ps-soft: color-mix(in srgb, var(--ps-accent) 9%, transparent);
+  --ps-softer: color-mix(in srgb, var(--ps-accent) 5%, transparent);
+  --ps-muted: color-mix(in srgb, currentColor 66%, transparent);
+  --ps-heading-font: var(--font-heading-family, inherit);
+  position: relative;
+  display: block;
+  color: var(--ps-text, inherit);
+  font: inherit;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.ps *,
+.ps *::before,
+.ps *::after {
+  box-sizing: border-box;
+}
+.ps :where(h2, h3, h4, p, ul, ol, figure, blockquote) {
+  margin: 0;
+}
+.ps :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.ps :where(img, svg, video) {
+  display: block;
+  max-width: 100%;
+}
+.ps :where(a) {
+  color: inherit;
+}
+.ps-heading {
+  font-family: var(--ps-heading-font);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ps-surface {
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+}
+.ps-surface--bordered {
+  border: 1px solid var(--ps-line);
+}
+.ps-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--ps-accent);
+}
+.ps-icon-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25em;
+  height: 2.25em;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-icon-badge .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ps-muted {
+  color: var(--ps-muted);
+}
+.ps-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps *,
+  .ps *::before,
+  .ps *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Some themes (Horizon) lay app blocks out in a flex column aligned to the
+   start, which would shrink a section to its content: always take the full
+   width of the place it's put in. */
+.shopify-app-block:has(> .ps) {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+.ps {
+  width: 100%;
+}
+
+.ps-sticky {
+  margin: 0 !important;
+}
+.ps-sticky__bar {
+  position: fixed;
+  z-index: 90;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(760px, calc(100% - 24px));
+  padding: 10px 10px 10px 12px;
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, #fff);
+  color: var(--ps-text, #111);
+  box-shadow: 0 14px 40px -12px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.06);
+  transform: translate(-50%, calc(100% + 40px));
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s, visibility 0s 0.35s;
+}
+.ps-sticky.is-shown .ps-sticky__bar {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s;
+}
+@media (min-width: 750px) {
+  .ps-sticky--desk-top .ps-sticky__bar {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    transform: translate(-50%, calc(-100% - 40px));
+  }
+  .ps-sticky--desk-hidden .ps-sticky__bar {
+    display: none;
+  }
+}
+.ps-sticky__img {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: calc(var(--ps-radius) * 0.6);
+  object-fit: cover;
+}
+.ps-sticky__info {
+  display: grid;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+.ps-sticky__title {
+  overflow: hidden;
+  font-size: 0.9em;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ps-sticky__price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+.ps-sticky__price small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ps-sticky__btn {
+  flex: none;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: calc(var(--ps-radius) * 0.8);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink, #fff);
+  font: inherit;
+  font-size: 0.9em;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.ps-sticky__btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.ps-sticky__btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.ps-sticky__btn:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 3px;
+}
+@media (max-width: 420px) {
+  .ps-sticky__img {
+    display: none;
+  }
+  .ps-sticky__btn {
+    padding: 0 16px;
+  }
+}
+/* Previews: the bar sits in the page so it can be seen. */
+.ps-sticky.is-preview .ps-sticky__bar {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  top: auto;
+  width: 100%;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+}
+</style></head><body><div class="stage"><div class="pdp">
+  <div><div class="pdp__media"><img src="samples/beauty/product-1.jpg" alt=""></div><div class="pdp__thumbs"><img src="samples/beauty/product-1.jpg" alt=""><img src="samples/beauty/product-2.jpg" alt=""><img src="samples/beauty/product-3.jpg" alt=""><img src="samples/beauty/product-4.jpg" alt=""></div></div>
+  <div class="pdp__info">
+    <div class="pdp__vendor">Lumea</div>
+    <h1 class="pdp__title">Glow Renewal Serum</h1>
+    <div class="pdp__stars"><b>★★★★★</b> 4.8 · 1,284 reviews</div>
+    <div class="pdp__price">42,00 € <s>56,00 €</s></div>
+    <div class="pdp__label">Size</div>
+    <div class="pdp__pills"><span>15 ml</span><span class="on">30 ml</span><span>50 ml</span></div>
+    <div class="pdp__atc">Add to cart</div>
+    <div class=""><div
+  class="ps ps-sticky ps-sticky--desk-bottom"
+  id="ps-preview-sticky-atc"
+  data-ps-widget="PREVIEW"
+  data-ps-sticky
+  data-theme-bar="auto"
+  data-currency="EUR"
+  data-sold-out="Sold out"
+  data-label="Add to cart"
+  style="--ps-accent: #111111; --ps-radius: 10px; margin-top: 0px; margin-bottom: 0px;"
+  
+>
+  <script type="application/json" data-ps-sticky-variants>[]</script>
+  <div class="ps-sticky__bar ps-surface ps-surface--bordered" role="region" aria-label="Glow Renewal Serum" aria-hidden="true"><img class="ps-sticky__img" src="samples/beauty/product-1.jpg?width=120" width="44" height="44" alt="" loading="lazy"><span class="ps-sticky__info">
+      <span class="ps-sticky__title">Glow Renewal Serum</span>
+      <span class="ps-sticky__price">
+        <strong data-ps-sticky-price>42,00 €</strong><s class="ps-muted" data-ps-sticky-compare>56,00 €</s><small class="ps-muted" data-ps-sticky-variant>30 ml</small>
+      </span>
+    </span>
+    <button type="button" class="ps-sticky__btn" data-ps-sticky-btn>Add to cart</button>
+  </div>
+</div>
+</div>
+    <p class="pdp__desc">15% vitamin C with hyaluronic acid for brighter, plumper skin in four weeks. Vegan and cruelty-free.</p>
+  </div>
+</div></div><script>window.PS_PREVIEW_DATA={"currency":"EUR","recommendations":[{"id":100,"title":"Barrier Repair Cream","url":"#","price":3800,"compare_at_price":null,"image":"samples/beauty/rec-1.jpg","variant_id":200},{"id":101,"title":"Pink Clay Mask","url":"#","price":2600,"compare_at_price":3200,"image":"samples/beauty/rec-2.jpg","variant_id":201},{"id":102,"title":"Tinted Lip Balm Duo","url":"#","price":1800,"compare_at_price":null,"image":"samples/beauty/rec-3.jpg","variant_id":202},{"id":103,"title":"Jade Facial Roller","url":"#","price":2400,"compare_at_price":null,"image":"samples/beauty/rec-4.jpg","variant_id":203}],"cart":{"item_count":2,"total_price":8800}};</script><script>(() => {
+  const formatMoney = (cents, currency) => {
+    try {
+      return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: "currency", currency }).format(cents / 100);
+    } catch {
+      return (cents / 100).toFixed(2);
+    }
+  };
+
+  /** The theme's own Add to cart button for this product. */
+  const THEME_BARS =
+    "sticky-add-to-cart, .sticky-add-to-cart, sticky-atc, .sticky-atc, .product-sticky-atc, .product__sticky, [data-sticky-atc], .sticky-cart, .sticky-cart-bar, .product-sticky-form";
+
+  function mainButton() {
+    const forms = [...document.querySelectorAll('form[action*="/cart/add"]')].filter((form) => !form.closest(".ps"));
+    for (const form of forms) {
+      const button = form.querySelector('[type="submit"], [name="add"]');
+      if (button && button.offsetParent !== null) return { form, button };
+    }
+    const form = forms[0];
+    return form ? { form, button: form.querySelector('[type="submit"], [name="add"]') } : null;
+  }
+
+  function currentVariantId(form) {
+    const field = form?.querySelector('[name="id"]');
+    const fromUrl = new URLSearchParams(location.search).get("variant");
+    return Number(field?.value || fromUrl || 0);
+  }
+
+  function init() {
+    document.querySelectorAll("[data-ps-sticky]").forEach((root) => {
+      if (root.dataset.psReady) return;
+      root.dataset.psReady = "1";
+      const bar = root.querySelector(".ps-sticky__bar");
+      const button = root.querySelector("[data-ps-sticky-btn]");
+      let variants = [];
+      try {
+        variants = JSON.parse(root.querySelector("[data-ps-sticky-variants]")?.textContent || "[]");
+      } catch {
+        variants = [];
+      }
+
+      // Previews show the bar in place.
+      if (window.PS_PREVIEW_DATA || window.Shopify?.designMode) {
+        root.classList.add("is-preview", "is-shown");
+        bar.setAttribute("aria-hidden", "false");
+        if (window.PS_PREVIEW_DATA) return;
+      }
+
+      // Two sticky bars would stack: when the theme brings its own (Horizon,
+      // many paid themes), ours steps aside unless told to always show.
+      const themeBar = [...document.querySelectorAll(THEME_BARS)].find((el) => !el.closest(".ps"));
+      if (themeBar && root.dataset.themeBar !== "show" && !window.Shopify?.designMode) {
+        root.hidden = true;
+        return;
+      }
+
+      const target = mainButton();
+      const update = () => {
+        const id = currentVariantId(target?.form);
+        const variant = variants.find((item) => item.id === id) || variants[0];
+        if (!variant) return;
+        const currency = root.dataset.currency || "USD";
+        const price = root.querySelector("[data-ps-sticky-price]");
+        const compare = root.querySelector("[data-ps-sticky-compare]");
+        const label = root.querySelector("[data-ps-sticky-variant]");
+        if (price) price.textContent = formatMoney(variant.price, currency);
+        if (compare) {
+          compare.hidden = !(variant.compare > variant.price);
+          compare.textContent = formatMoney(variant.compare, currency);
+        }
+        if (label && variants.length > 1) label.textContent = variant.title;
+        button.disabled = !variant.available;
+        button.textContent = variant.available ? root.dataset.label : root.dataset.soldOut;
+      };
+      update();
+      document.addEventListener("change", (event) => {
+        if (event.target.closest?.('form[action*="/cart/add"], variant-selects, variant-picker, [data-variant-picker]')) setTimeout(update, 50);
+      });
+      document.addEventListener("variant:change", update);
+      window.addEventListener("popstate", update);
+
+      button.addEventListener("click", () => {
+        const fresh = mainButton();
+        if (fresh?.button && !fresh.button.disabled) fresh.button.click();
+        else if (fresh?.form) fresh.form.requestSubmit ? fresh.form.requestSubmit() : fresh.form.submit();
+      });
+
+      if (window.Shopify?.designMode || !target?.button || !("IntersectionObserver" in window)) return;
+      const show = (visible) => {
+        root.classList.toggle("is-shown", visible);
+        bar.setAttribute("aria-hidden", visible ? "false" : "true");
+      };
+      // Shown only once the real button has scrolled up out of view.
+      new IntersectionObserver(
+        ([entry]) => show(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+        { threshold: 0 },
+      ).observe(target.button);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  document.addEventListener("shopify:section:load", init);
+})();
+</script></body></html>

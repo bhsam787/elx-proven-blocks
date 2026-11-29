@@ -1,0 +1,360 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="file:///Users/shiam/Experiment/Proven Section/proven-section/public/"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1c1b1f;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+.stage{padding:28px 32px}
+.stage--bare{padding:20px}
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;max-width:1040px;margin:0 auto;align-items:start}
+.pdp__media{border-radius:14px;overflow:hidden;background:#f3f3f1;aspect-ratio:1}
+.pdp__media img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp__thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pdp__thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.pdp__info{display:flex;flex-direction:column;gap:10px}
+.pdp__vendor{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#77737f}
+.pdp__title{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:650}
+.pdp__stars{display:flex;align-items:center;gap:6px;font-size:13px;color:#56525e}
+.pdp__stars b{color:#e0a100;letter-spacing:1px}
+.pdp__price{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:600}
+.pdp__price s{font-size:15px;color:#8d8994;font-weight:400}
+.pdp__label{font-size:13px;font-weight:600;margin-top:4px}
+.pdp__pills{display:flex;gap:8px;flex-wrap:wrap}
+.pdp__pills span{padding:7px 14px;border:1px solid #d8d6dc;border-radius:999px;font-size:13px}
+.pdp__pills span.on{border-color:#1c1b1f;background:#1c1b1f;color:#fff}
+.pdp__atc{margin-top:6px;padding:14px;border-radius:10px;background:#1c1b1f;color:#fff;text-align:center;font-weight:600;font-size:15px}
+.pdp__desc{color:#6a6672;font-size:13.5px}
+.page-head{display:flex;justify-content:space-between;align-items:center;padding:14px 32px;border-bottom:1px solid #eeedf0;font-weight:700;letter-spacing:-.01em}
+.page-head span{display:flex;gap:18px;font-weight:500;font-size:13px;color:#6a6672}
+.cart{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.cart h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.cart__line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
+.cart__line img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.cart__total{display:flex;justify-content:space-between;font-weight:650;font-size:16px}
+.ps-highlight{position:relative;outline:2px dashed color-mix(in srgb,#7c5cff 55%,transparent);outline-offset:6px;border-radius:10px}
+.section-page{max-width:1120px;margin:0 auto}
+.mini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.mini__img{width:150px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.mini .pdp__info{gap:8px}
+.mini__block{position:relative;margin-top:4px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #fc4c02,0 12px 26px -14px rgba(252,76,2,.55)}
+@media (max-width:700px){.stage{padding:16px}.pdp{grid-template-columns:1fr;gap:18px}.page-head{padding:12px 16px}.page-head span{display:none}.pdp__title{font-size:22px}}
+</style><style>/* Proven Section: shared tokens for every block. Each block's own look is
+   in ps-<block>.css. Blocks inherit the theme's font and text color, so
+   they sit in any theme without looking pasted in. */
+.ps {
+  --ps-accent: #2f6b4f;
+  --ps-accent-ink: #ffffff;
+  --ps-radius: 12px;
+  --ps-line: color-mix(in srgb, currentColor 13%, transparent);
+  --ps-soft: color-mix(in srgb, var(--ps-accent) 9%, transparent);
+  --ps-softer: color-mix(in srgb, var(--ps-accent) 5%, transparent);
+  --ps-muted: color-mix(in srgb, currentColor 66%, transparent);
+  --ps-heading-font: var(--font-heading-family, inherit);
+  position: relative;
+  display: block;
+  color: var(--ps-text, inherit);
+  font: inherit;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.ps *,
+.ps *::before,
+.ps *::after {
+  box-sizing: border-box;
+}
+.ps :where(h2, h3, h4, p, ul, ol, figure, blockquote) {
+  margin: 0;
+}
+.ps :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.ps :where(img, svg, video) {
+  display: block;
+  max-width: 100%;
+}
+.ps :where(a) {
+  color: inherit;
+}
+.ps-heading {
+  font-family: var(--ps-heading-font);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ps-surface {
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+}
+.ps-surface--bordered {
+  border: 1px solid var(--ps-line);
+}
+.ps-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--ps-accent);
+}
+.ps-icon-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25em;
+  height: 2.25em;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-icon-badge .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ps-muted {
+  color: var(--ps-muted);
+}
+.ps-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps *,
+  .ps *::before,
+  .ps *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Some themes (Horizon) lay app blocks out in a flex column aligned to the
+   start, which would shrink a section to its content: always take the full
+   width of the place it's put in. */
+.shopify-app-block:has(> .ps) {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+.ps {
+  width: 100%;
+}
+
+/* Layout follows the width of the place the section is put in, not the
+   screen (a narrow column on desktop gets the compact layout too). */
+.ps-compare {
+  container-type: inline-size;
+}
+.ps-compare__inner {
+  display: grid;
+  gap: 22px;
+  max-width: 820px;
+  margin-inline: auto;
+}
+.ps-compare__head {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+  justify-items: center;
+}
+.ps-compare__eyebrow {
+  color: var(--ps-accent);
+  font-size: 0.78em;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ps-compare__heading {
+  font-size: clamp(1.45em, 1.1em + 1.4vw, 2em);
+}
+.ps-compare__sub {
+  max-width: 520px;
+  font-size: 0.95em;
+}
+.ps-compare__table {
+  --ps-col: 150px;
+  position: relative;
+  padding: 6px 18px 10px;
+  background: var(--ps-bg, transparent);
+}
+/* The highlighted brand column, drawn behind the rows. */
+.ps-compare__table::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  right: calc(18px + var(--ps-col));
+  width: var(--ps-col);
+  border: 1.5px solid color-mix(in srgb, var(--ps-accent) 45%, transparent);
+  border-radius: calc(var(--ps-radius) + 2px);
+  background: var(--ps-softer);
+  box-shadow: 0 18px 36px -26px color-mix(in srgb, var(--ps-accent) 80%, transparent);
+  pointer-events: none;
+}
+.ps-compare__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--ps-col) var(--ps-col);
+  align-items: center;
+  min-height: 56px;
+  border-bottom: 1px solid var(--ps-line);
+}
+.ps-compare__row:last-child {
+  border-bottom: 0;
+}
+.ps-compare__row--head {
+  min-height: 74px;
+  border-bottom-color: transparent;
+}
+.ps-compare__feature {
+  padding: 12px 16px 12px 0;
+  font-size: 0.93em;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.ps-compare__col {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  text-align: center;
+  font-size: 0.9em;
+}
+.ps-compare__row--head .ps-compare__col--them {
+  color: var(--ps-muted);
+  font-weight: 600;
+}
+.ps-compare__row--head .ps-compare__col--us strong {
+  font-family: var(--ps-heading-font);
+  font-size: 1.08em;
+  font-weight: 700;
+}
+.ps-compare__badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ps-compare__mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.ps-compare__mark .ps-icon {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.4;
+}
+.ps-compare__mark--yes {
+  background: var(--ps-accent);
+}
+.ps-compare__mark--yes .ps-icon {
+  color: var(--ps-accent-ink);
+}
+.ps-compare__mark--partial {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.ps-compare__mark--partial .ps-icon {
+  color: var(--ps-muted);
+}
+.ps-compare__mark--no {
+  background: color-mix(in srgb, #c2410c 9%, transparent);
+}
+.ps-compare__mark--no .ps-icon {
+  color: #c2410c;
+}
+.ps-compare__col--them .ps-compare__mark--yes {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.ps-compare__col--them .ps-compare__mark--yes .ps-icon {
+  color: currentColor;
+}
+@container (max-width: 749px) {
+  .ps-compare__table {
+    --ps-col: 76px;
+    padding: 4px 10px 8px 14px;
+  }
+  .ps-compare__table::before {
+    right: calc(10px + var(--ps-col));
+  }
+  .ps-compare__feature {
+    padding-right: 10px;
+    font-size: 0.86em;
+  }
+  .ps-compare__col {
+    font-size: 0.8em;
+    padding-inline: 2px;
+  }
+  .ps-compare__badge {
+    font-size: 0.68em;
+    padding: 2px 7px;
+    letter-spacing: 0.02em;
+  }
+  .ps-compare__row--head .ps-compare__col--us strong {
+    font-size: 1em;
+    overflow-wrap: anywhere;
+  }
+  .ps-compare__mark {
+    width: 26px;
+    height: 26px;
+  }
+}
+</style></head><body><div class="page-head">Northwind<span><a>Hoodies</a><a>T-shirts</a><a>Joggers</a><a>Accessories</a></span></div><div class="stage"><div class="section-page"><div
+  class="ps ps-compare"
+  id="ps-preview-comparison-table"
+  data-ps-widget="PREVIEW"
+  style="--ps-accent: #2f6b4f; --ps-radius: 16px; margin-top: 24px; margin-bottom: 24px;"
+  
+>
+  <div class="ps-compare__inner">
+    <div class="ps-compare__head"><p class="ps-compare__eyebrow">The difference</p><h2 class="ps-compare__heading ps-heading">Why shoppers choose us</h2><p class="ps-compare__sub ps-muted">Compared with typical alternatives, side by side.</p></div>
+    <div class="ps-compare__table ps-surface ps-surface--bordered" role="table" aria-label="Why shoppers choose us">
+      <div class="ps-compare__row ps-compare__row--head" role="row">
+        <span class="ps-compare__feature" role="columnheader"><span class="ps-visually-hidden">Feature</span></span>
+        <span class="ps-compare__col ps-compare__col--us" role="columnheader"><span class="ps-compare__badge">Best choice</span><strong>Northwind</strong>
+        </span>
+        <span class="ps-compare__col ps-compare__col--them" role="columnheader">Others</span>
+      </div><div class="ps-compare__row" role="row">
+            <span class="ps-compare__feature" role="rowheader">Premium materials, tested for 100+ washes</span>
+            <span class="ps-compare__col ps-compare__col--us" role="cell"><span class="ps-compare__mark ps-compare__mark--yes"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+<span class="ps-visually-hidden">Yes</span></span></span>
+            <span class="ps-compare__col ps-compare__col--them" role="cell"><span class="ps-compare__mark ps-compare__mark--partial"><svg class="ps-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="ps-visually-hidden">Partly</span></span></span>
+          </div><div class="ps-compare__row" role="row">
+            <span class="ps-compare__feature" role="rowheader">Free shipping & 30-day free returns</span>
+            <span class="ps-compare__col ps-compare__col--us" role="cell"><span class="ps-compare__mark ps-compare__mark--yes"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+<span class="ps-visually-hidden">Yes</span></span></span>
+            <span class="ps-compare__col ps-compare__col--them" role="cell"><span class="ps-compare__mark ps-compare__mark--no"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+<span class="ps-visually-hidden">No</span></span></span>
+          </div><div class="ps-compare__row" role="row">
+            <span class="ps-compare__feature" role="rowheader">Fits true to size</span>
+            <span class="ps-compare__col ps-compare__col--us" role="cell"><span class="ps-compare__mark ps-compare__mark--yes"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+<span class="ps-visually-hidden">Yes</span></span></span>
+            <span class="ps-compare__col ps-compare__col--them" role="cell"><span class="ps-compare__mark ps-compare__mark--partial"><svg class="ps-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="ps-visually-hidden">Partly</span></span></span>
+          </div><div class="ps-compare__row" role="row">
+            <span class="ps-compare__feature" role="rowheader">Ethically made in Europe</span>
+            <span class="ps-compare__col ps-compare__col--us" role="cell"><span class="ps-compare__mark ps-compare__mark--yes"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+<span class="ps-visually-hidden">Yes</span></span></span>
+            <span class="ps-compare__col ps-compare__col--them" role="cell"><span class="ps-compare__mark ps-compare__mark--no"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+<span class="ps-visually-hidden">No</span></span></span>
+          </div><div class="ps-compare__row" role="row">
+            <span class="ps-compare__feature" role="rowheader">2-year warranty</span>
+            <span class="ps-compare__col ps-compare__col--us" role="cell"><span class="ps-compare__mark ps-compare__mark--yes"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+<span class="ps-visually-hidden">Yes</span></span></span>
+            <span class="ps-compare__col ps-compare__col--them" role="cell"><span class="ps-compare__mark ps-compare__mark--no"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+<span class="ps-visually-hidden">No</span></span></span>
+          </div><div class="ps-compare__row" role="row">
+            <span class="ps-compare__feature" role="rowheader">Customer support 7 days a week</span>
+            <span class="ps-compare__col ps-compare__col--us" role="cell"><span class="ps-compare__mark ps-compare__mark--yes"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+<span class="ps-visually-hidden">Yes</span></span></span>
+            <span class="ps-compare__col ps-compare__col--them" role="cell"><span class="ps-compare__mark ps-compare__mark--partial"><svg class="ps-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="ps-visually-hidden">Partly</span></span></span>
+          </div></div>
+  </div>
+</div>
+</div></div><script>window.PS_PREVIEW_DATA={"currency":"EUR","recommendations":[{"id":100,"title":"Merino Beanie","url":"#","price":2900,"compare_at_price":null,"image":"samples/rec-beanie.jpg","variant_id":200},{"id":101,"title":"Trail Joggers","url":"#","price":6900,"compare_at_price":8900,"image":"samples/rec-joggers.jpg","variant_id":201},{"id":102,"title":"Organic Tee","url":"#","price":3500,"compare_at_price":null,"image":"samples/rec-tee.jpg","variant_id":202},{"id":103,"title":"Wool Socks 3-pack","url":"#","price":1900,"compare_at_price":2400,"image":"samples/rec-socks.jpg","variant_id":203}],"cart":{"item_count":2,"total_price":8800}};</script><script></script></body></html>

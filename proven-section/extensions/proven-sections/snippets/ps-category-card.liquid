@@ -1,0 +1,22 @@
+{%- comment -%}
+  One card of the Category cards block. Params: collection, index,
+  show_count, count_label.
+{%- endcomment -%}
+{%- assign image = collection.featured_image | default: collection.image -%}
+<li class="ps-cats__item">
+  <a class="ps-cats__card" href="{{ collection.url }}">
+    <span class="ps-cats__media">
+      {%- if image != blank -%}
+        {{ image | image_url: width: 600 | image_tag: alt: collection.title, class: 'ps-cats__img', loading: 'lazy' }}
+      {%- else -%}
+        {%- capture placeholder -%}collection-{{ index | modulo: 6 | plus: 1 }}{%- endcapture -%}
+        {{ placeholder | placeholder_svg_tag: 'ps-cats__img' }}
+      {%- endif -%}
+    </span>
+    <span class="ps-cats__label">
+      <span class="ps-cats__title">{{ collection.title }}</span>
+      {%- if show_count -%}<span class="ps-cats__count">{{ collection.products_count }} {{ count_label }}</span>{%- endif -%}
+    </span>
+    <span class="ps-cats__go" aria-hidden="true">{% render 'ps-icon', name: 'arrow-right' %}</span>
+  </a>
+</li>

@@ -1,0 +1,9 @@
+{%- comment -%} Shown only in the theme editor when a block has no widget to show. {%- endcomment -%}
+<div class="ps ps-missing" style="padding:14px 16px;border:1px dashed rgba(98,72,255,.45);border-radius:12px;background:rgba(98,72,255,.05);font-size:13px;line-height:1.5;">
+  <strong>{{ name }}</strong><br>
+  {%- if code != blank -%}
+    No section with the ID “{{ code }}” was found. Check the ID in the ELX - Proven Section app.
+  {%- else -%}
+    Create this section in the ELX - Proven Section app, then save it. It shows up here automatically.
+  {%- endif -%}
+</div>
