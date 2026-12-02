@@ -65,6 +65,63 @@ python scripts/proof-data/build.py "../Winning_Tests.xlsx" "../Winning_Tests_Tic
 
 `build.py` matches tests to sections with keyword rules (`SECTION_RULES`), anonymizes clients via `industries.json`, scrubs Jira keys and product-line names, replaces jargon, and writes `app/data/proof.json` and `app/data/tests.json`.
 
+## Code map (proven-section/)
+
+| Area | Files |
+|---|---|
+| Server setup | `app/shopify.server.ts`: after auth it syncs the shop and republishes widgets, because a reinstall wipes the metafield. `app/models/shop.server.ts` |
+| DB | `prisma/schema.prisma`: Session, Shop (plan FREE/GROWTH/SCALE), SavedSection, SectionEvent, Widget (code unique per shop, settings, translations, customCss, isDefault) |
+| Widgets | `app/services/widgets.server.ts`: create, update, duplicate, make default, delete, `publishWidgets` (metafieldsSet). Custom CSS is read and written with raw SQL (`customCssOf`, `setCustomCss`) because the running dev server had a stale Prisma client |
+| Section defs | `app/widgets/registry.ts`, `app/widgets/defs/*.json`, `app/widgets/SettingsForm.tsx` (all form controls), `app/widgets/presets.ts` (quick styles: Clean, Bold, Soft, Dark, Sharp) |
+| Catalog + proof | `app/sections/catalog.ts` (includes `addToThemeUrl` deep link), `app/sections/proof.ts` (trend score, `pct`), `app/sections/ui.tsx` (SectionCard, ProofPanel, LiftBars), `app/sections/stages.json` |
+| Preview | `app/preview/renderer.server.js` (liquidjs and Shopify filters, SAMPLE_STORES fashion/beauty/home), `app/services/preview.server.ts`, `app/components/PreviewFrame.tsx` (iframe srcdoc, auto height, live update) |
+| CSS studio | `app/css/*` (CssCodeEditor, cssTools, scope.server.ts, vocabulary, CustomCssPanel), route `app_.css.$widgetId.tsx` |
+| Routes | `app._index` (home), `app.library._index`, `app.library.$id`, `app.widgets._index`, `app.widgets.$id` (editor), `app.tests`, `app.pricing`, `app.help`, `app.api.preview` |
+| Styles | `app/styles/app.css` (ELX tokens, all `pv-*` classes) |
+| Brand | `brand/` (app icon 1200, logo and mark SVG, `listing/LISTING.md` App Store copy, feature image) |
+
+## Theme block pattern
+
+Every block in `extensions/proven-sections/blocks/` starts like this:
+
+```liquid
+{%- liquid
+  assign ps_store = app.metafields.proven.widgets.value
+  assign ps_code = block.settings.widget_id | strip | upcase
+  if ps_code == blank
+    assign ps_code = ps_store.defaults['<handle>']
+  endif
+  assign ps_widget = ps_store.widgets[ps_code]
+  assign s = nil
+  if ps_widget.type == '<handle>'
+    assign s = ps_widget.l[request.locale.iso_code] | default: ps_widget.s
+  endif
+-%}
+{%- if s -%}  ...render with data-ps-widget="{{ ps_code }}"...
+{%- elsif request.design_mode -%}{%- render 'ps-missing' -%}{%- endif -%}
+```
+
+- Blocks use `"target": "section"`.
+- Layouts use **container queries**, so they adapt to the column they sit in.
+- `ps-base.css` has a `.shopify-app-block:has(> .ps)` stretch fix for Horizon.
+- The sticky ATC hides itself when the theme already has a sticky bar.
+- The bundle picker only presets the quantity when it sits near the buy button.
+
+"Add to theme" deep link format:
+
+```
+https://{shop}/admin/themes/current/editor?template=…&addAppBlockId={apiKey}/{handle}&target=mainSection|newAppsSection|sectionGroup:header
+```
+
+## Lessons learned (don't repeat)
+
+- Liquid output tags `{{ }}` can't contain a string with `{` or `}`; assign it in `{% %}` first.
+- Images need `width` and `height` attributes (theme check rule).
+- The Admin API product `sortKey` BEST_SELLING is invalid there; use UPDATED_AT.
+- Grids need `minmax(0,1fr)` and `box-sizing`, or panels overflow.
+- CodeMirror styles break inside the main app layout, which is why the CSS studio is a separate route.
+- Never let QA scripts edit real merchant-facing widgets. Pin test widgets: one test once overwrote a countdown's text.
+
 ## Current state
 
 - Built, type-checks and builds. `shopify theme check` reports 0 offenses.
