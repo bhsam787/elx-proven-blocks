@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Dependencies and editor junk
+node_modules/
+.vscode/
+*.log
+
+# Office lock files
+~$*

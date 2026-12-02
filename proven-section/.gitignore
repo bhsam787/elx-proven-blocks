@@ -34,3 +34,6 @@ database.sqlite
 extensions/chopi-menu/assets/chopi-menu.js
 extensions/chopi-menu/assets/chopi-menu-app.js
 extensions/chopi-menu/assets/chopi-picker.js
+
+# QA screenshots and rendered pages (made by scripts/qa/*.mjs, regenerate any time)
+/scripts/qa/out/
