@@ -215,9 +215,9 @@ function EmptyState() {
           Once shoppers see your ELX sections, you&apos;ll see how many saw them, how many clicked and the orders
           they placed.
         </p>
-        <Link to="/app/widgets" className="pv-pill pv-pill--primary">
-          Open my sections <Icon name="arrow" size={15} />
-        </Link>
+        <s-button variant="primary" href="/app/widgets" icon="arrow-right">
+          Open my sections
+        </s-button>
       </div>
     </section>
   );
@@ -610,9 +610,9 @@ function SectionTable({
               ? "You haven't created a section yet."
               : "None of your sections has been seen by a shopper in this period."}
           </p>
-          <Link to={widgetCount === 0 ? "/app/library" : "/app/widgets"} className="pv-pill pv-pill--secondary">
+          <s-button href={widgetCount === 0 ? "/app/library" : "/app/widgets"}>
             {widgetCount === 0 ? "Browse sections" : "Open my sections"}
-          </Link>
+          </s-button>
         </div>
       ) : (
         <div className="pv-ap" role="table" aria-label={`Results by section, last ${days} days`}>

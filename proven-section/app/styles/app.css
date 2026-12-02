@@ -8509,3 +8509,139 @@ a.pv-ap__row:hover .pv-ap__name b {
   outline: 2px solid #005bd3;
   outline-offset: 1px;
 }
+.pv-bot__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 20px;
+  text-decoration: none;
+  transform: none;
+}
+.pv-bot__btn--secondary,
+.pv-bot__btn--secondary:hover {
+  border: 0;
+  background: #fff;
+  color: #303030;
+  box-shadow: var(--p-btn-secondary-shadow);
+  transform: none;
+}
+.pv-bot__btn--secondary:hover {
+  background: #fafafa;
+}
+.pv-bot__btn--secondary:active {
+  background: #f7f7f7;
+  box-shadow: var(--p-btn-secondary-shadow-active);
+}
+/* Support hub + review card buttons: Polaris secondary / primary. */
+.pv-hub__btn,
+.pv-review__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 20px;
+  text-decoration: none;
+  transform: none;
+}
+.pv-hub__btn,
+.pv-hub__btn:hover {
+  background: #fff;
+  color: #303030;
+  box-shadow: var(--p-btn-secondary-shadow);
+  transform: none;
+}
+.pv-hub__btn:hover {
+  background: #fafafa;
+}
+.pv-hub__btn:active {
+  background: #f7f7f7;
+  box-shadow: var(--p-btn-secondary-shadow-active);
+}
+.pv-review__btn,
+.pv-review__btn:hover {
+  background: var(--p-btn-primary-bg);
+  color: #fff;
+  box-shadow: var(--p-btn-primary-shadow);
+}
+.pv-review__btn:hover {
+  background: var(--p-btn-primary-bg-hover);
+}
+.pv-review__btn:active {
+  background: #1a1a1a;
+  box-shadow: var(--p-btn-primary-shadow-active);
+}
+
+/* ---------- Shopify admin's own buttons (copied from the admin top bar, 2026-12-02) ---------- */
+:root {
+  --p-btn-primary-bg: radial-gradient(50% 50% at 50% 0%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(49.59% 37.11% at 50.41% 101.56%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 66.46%), #101010;
+  --p-btn-primary-bg-hover: radial-gradient(50% 50% at 50% 0%, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(49.59% 37.11% at 50.41% 101.56%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 66.46%), #262626;
+  --p-btn-primary-shadow: 0 1px 0.5px -0.5px rgba(0, 0, 0, 0.13), 0 1px 2px -0.5px rgba(0, 0, 0, 0.13), 0 4px 6px -2px rgba(0, 0, 0, 0.13),
+    0 2px 3px -1.5px rgba(0, 0, 0, 0.13), inset 0 0 4px 1px #101010, inset 0 0 4px 2px rgba(255, 255, 255, 0.1),
+    inset 0 0 12px -6px rgba(255, 255, 255, 0.75);
+  --p-btn-primary-shadow-active: inset 0 0 4px 1px #000, inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  --p-btn-secondary-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 2px 20px rgba(0, 0, 0, 0.03), 0 5px 20px rgba(0, 0, 0, 0.03),
+    0 8px 60px rgba(0, 0, 0, 0.03);
+  --p-btn-secondary-shadow-active: 0 0 0 1px rgba(0, 0, 0, 0.12), inset 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.pv-btn,
+.pv-pill--primary,
+.pv-pill--secondary,
+.pv-csspage__btn,
+.pv-plan__btn,
+.pv-bot__btn,
+.pv-hub__btn,
+.pv-review__btn {
+  min-height: 28px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.13px;
+  line-height: 16px;
+}
+.pv-pill--primary,
+.pv-pill--secondary,
+.pv-bot__btn {
+  min-height: 32px;
+  padding: 8px 14px;
+}
+.pv-btn:not(.pv-btn--primary):not(.pv-btn--dark),
+.pv-pill--secondary,
+.pv-csspage__btn:not(.pv-csspage__btn--primary),
+.pv-plan__btn:not(.pv-plan__btn--primary),
+.pv-bot__btn--secondary,
+.pv-hub__btn {
+  color: #101010;
+}
+.pv-btn--primary:disabled,
+.pv-csspage__btn--primary:disabled {
+  background: #d4d4d4;
+  box-shadow: none;
+}
+/* Custom CSS button with its "has CSS" dot. */
+.pv-ed__cssbtn {
+  position: relative;
+  display: inline-flex;
+}
+.pv-ed__cssbtn .pv-editor__tabdot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  pointer-events: none;
+}
+.pv-addtheme {
+  display: inline-flex;
+}

@@ -599,9 +599,9 @@ export default function WidgetEditor() {
               View store <Icon name="external" size={13} />
             </a>
             {addUrl && <AddToThemeLink code={widget.code} href={addUrl} />}
-            <button type="button" className="pv-btn pv-btn--primary" disabled={!dirty || saving} onClick={doSave} title="Save (⌘S)">
-              {saving ? "Saving…" : "Save"}
-            </button>
+            <s-button variant="primary" disabled={!dirty || saving || undefined} loading={saving || undefined} onClick={doSave} accessibilityLabel="Save (⌘S)">
+              Save
+            </s-button>
           </div>
         </header>
 
@@ -626,10 +626,12 @@ export default function WidgetEditor() {
               <button type="button" className="pv-icon-btn" onClick={redo} disabled={!history.current.future.length} title="Redo (⇧⌘Z)" aria-label="Redo">
                 ↷
               </button>
-              <button type="button" className="pv-btn pv-btn--sm" onClick={openCss} title="Opens the CSS studio">
-                <span aria-hidden="true">{"{ }"}</span> Custom CSS
+              <span className="pv-ed__cssbtn">
+                <s-button icon="code" onClick={openCss} accessibilityLabel="Custom CSS: opens the CSS studio">
+                  Custom CSS
+                </s-button>
                 {customCss.trim() && <span className="pv-editor__tabdot" aria-label="has custom CSS" />}
-              </button>
+              </span>
             </div>
 
             {tab === "design" ? (

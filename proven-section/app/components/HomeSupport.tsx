@@ -37,12 +37,12 @@ export function SupportHub() {
               much faster.
             </p>
             <div className="pv-hub__actions">
-              <Link to="/app/help#contact" className="pv-hub__btn">
-                <Icon name="chat" size={15} /> Write to us
-              </Link>
-              <a href={ECHOLOGYX_URL} target="_blank" rel="noreferrer" className="pv-hub__btn">
-                <Icon name="globe" size={15} /> Meet Echologyx
-              </a>
+              <s-button href="/app/help#contact" icon="chat">
+                Write to us
+              </s-button>
+              <s-button href={ECHOLOGYX_URL} target="_blank" icon="globe">
+                Meet Echologyx
+              </s-button>
             </div>
           </div>
           <div className="pv-hub__bot" aria-hidden="true">
@@ -131,9 +131,9 @@ export function ReviewCard() {
       <div className="pv-review__copy">
         <b id="pv-review-title">Enjoying ELX - Proven Section?</b>
         <p>We&apos;d love to hear what you think. A quick review helps us improve and helps other stores find proven sections.</p>
-        <a href={REVIEW_URL} target="_blank" rel="noreferrer" className="pv-review__btn" onClick={() => snooze(60)}>
-          <Icon name="star" size={15} /> Leave a review
-        </a>
+        <s-button variant="primary" href={REVIEW_URL} target="_blank" icon="star" onClick={() => snooze(60)}>
+          Leave a review
+        </s-button>
       </div>
       <StarsBubble />
       <button type="button" className="pv-review__close" aria-label="Hide for a week" title="Hide for a week" onClick={() => snooze(7)}>

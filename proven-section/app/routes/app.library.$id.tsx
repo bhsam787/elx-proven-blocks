@@ -80,15 +80,17 @@ export default function SectionDetail() {
               <p className="pv-intro__pitch">{section.pitch}</p>
               <div className="pv-hero__actions">
                 <Form method="post">
-                  <button type="submit" className="pv-btn pv-btn--primary" disabled={creating}>
-                    <Icon name="wand" size={16} />
-                    {creating ? "Creating…" : widgets.length ? "Create another one" : "Customize & add to my store"}
-                  </button>
+                  <s-button
+                    variant="primary"
+                    icon="wand"
+                    loading={creating || undefined}
+                    onClick={(event) => (event.currentTarget as HTMLElement).closest("form")?.requestSubmit()}
+                  >
+                    {widgets.length ? "Create another one" : "Customize & add to my store"}
+                  </s-button>
                 </Form>
                 {widgets[0] && (
-                  <Link to={`/app/widgets/${widgets[0].id}`} className="pv-btn">
-                    Edit “{widgets[0].name}”
-                  </Link>
+                  <s-button href={`/app/widgets/${widgets[0].id}`}>Edit “{widgets[0].name}”</s-button>
                 )}
               </div>
               <div className="pv-intro__bot">
@@ -201,9 +203,14 @@ export default function SectionDetail() {
                 <li>Click Add to theme: we copy its ID, you paste it into the ELX Proven Section block and save</li>
               </ol>
               <Form method="post">
-                <button type="submit" className="pv-btn pv-btn--dark pv-btn--block" disabled={creating}>
-                  {creating ? "Creating…" : "Customize & add to my store"}
-                </button>
+                <s-button
+                  variant="primary"
+                  inlineSize="fill"
+                  loading={creating || undefined}
+                  onClick={(event) => (event.currentTarget as HTMLElement).closest("form")?.requestSubmit()}
+                >
+                  Customize & add to my store
+                </s-button>
               </Form>
             </section>
             {proof.industries.length > 0 && (

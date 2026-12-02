@@ -158,14 +158,15 @@ export default function Pricing() {
                   ))}
                 </ul>
                 <div className="pv-plan__action">
-                  <button
+                  <s-button
                     type="button"
-                    className={`pv-plan__btn${card.featured ? " pv-plan__btn--primary" : ""}`}
-                    disabled={current}
+                    variant={card.featured ? "primary" : "secondary"}
+                    inlineSize="fill"
+                    disabled={current || undefined}
                     onClick={() => shopify.toast.show("Paid plans launch soon. During early access everything is unlocked.")}
                   >
                     {current ? "Your current plan" : card.key === "FREE" ? "Switch to Starter" : `Start ${TRIAL_DAYS}-day free trial`}
-                  </button>
+                  </s-button>
                   {!current && card.key !== "FREE" && <p className="pv-plan__soon">Billing opens soon. No charge today.</p>}
                 </div>
               </div>

@@ -138,9 +138,9 @@ export default function Widgets() {
               { text: "Not sure where to start? Trust badges and delivery dates win almost everywhere.", pose: "point" },
             ]}
           >
-            <Link to="/app/library" className="pv-pill pv-pill--primary">
-              Browse the library <Icon name="arrow" size={16} />
-            </Link>
+            <s-button variant="primary" href="/app/library" icon="arrow-right">
+              Browse the library
+            </s-button>
           </PageHero>
         ) : (
           <>
@@ -159,12 +159,10 @@ export default function Widgets() {
                 { text: "Curious how they do? The Analytics page shows views, orders and revenue.", pose: "flip" },
               ]}
             >
-              <Link to="/app/library" className="pv-pill pv-pill--primary">
-                Add a section <Icon name="plus" size={15} />
-              </Link>
-              <Link to="/app/analytics" className="pv-pill pv-pill--secondary">
-                See analytics
-              </Link>
+              <s-button variant="primary" href="/app/library" icon="plus">
+                Add a section
+              </s-button>
+              <s-button href="/app/analytics">See analytics</s-button>
             </PageHero>
             <s-banner tone={blocks.state === "ready" && !blocks.onTheme ? "warning" : "info"}>
               {blocks.state === "ready" &&
@@ -208,11 +206,11 @@ export default function Widgets() {
                       </div>
                     </div>
                     <div className="pv-witem__actions">
-                      <Link to={`/app/widgets/${widget.id}`} className="pv-btn pv-btn--sm pv-btn--dark">
+                      <s-button variant="primary" href={`/app/widgets/${widget.id}`}>
                         Edit
-                      </Link>
+                      </s-button>
                       {widget.addUrl && (
-                        <AddToThemeLink code={widget.code} href={widget.addUrl} className="pv-btn pv-btn--sm" />
+                        <AddToThemeLink code={widget.code} href={widget.addUrl} />
                       )}
                       <s-button variant="tertiary" icon="menu-horizontal" commandFor={`more-${widget.id}`} accessibilityLabel="More actions" />
                       <s-popover id={`more-${widget.id}`}>

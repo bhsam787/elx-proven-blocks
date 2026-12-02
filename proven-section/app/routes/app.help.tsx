@@ -109,12 +109,10 @@ export default function Help() {
             { text: "Got an idea for a new section? Tell us, we read them all!", pose: "love" },
           ]}
         >
-          <a href="#contact" className="pv-pill pv-pill--primary">
-            Write to us <Icon name="chat" size={15} />
-          </a>
-          <Link to="/app/widgets" className="pv-pill pv-pill--secondary">
-            My sections
-          </Link>
+          <s-button variant="primary" href="#contact" icon="chat">
+            Write to us
+          </s-button>
+          <s-button href="/app/widgets">My sections</s-button>
         </PageHero>
         <section className="pv-panel">
           <h2 className="pv-panel__title">Add a section to your theme</h2>
@@ -136,12 +134,10 @@ export default function Help() {
             ))}
           </ul>
           <div className="pv-hero__actions">
-            <Link to="/app/widgets" className="pv-btn">
-              My sections and their IDs
-            </Link>
-            <Link to="/app/library" className="pv-btn pv-btn--primary">
-              Open the library <Icon name="arrow" size={15} />
-            </Link>
+            <s-button href="/app/widgets">My sections and their IDs</s-button>
+            <s-button variant="primary" href="/app/library" icon="arrow-right">
+              Open the library
+            </s-button>
           </div>
         </section>
         <s-section heading="Common questions" id="faq">
@@ -236,13 +232,9 @@ function SupportForm({ email, shopName, inbox, widgets }: ReturnType<typeof useL
             We&apos;ll reply to <strong>{done.email}</strong> within one business day. Your reference is{" "}
             <strong>#{done.ref}</strong>.
           </p>
-          <button
-            type="button"
-            className="pv-btn pv-btn--sm"
-            onClick={() => setDone(null)}
-          >
+          <s-button onClick={() => setDone(null)}>
             Send another message
-          </button>
+          </s-button>
         </div>
       ) : (
         <fetcher.Form method="post" className="pv-sup__card" noValidate>
@@ -310,9 +302,14 @@ function SupportForm({ email, shopName, inbox, widgets }: ReturnType<typeof useL
             <small>
               We include your store{shopName ? ` (${shopName})` : ""} so we can help faster.
             </small>
-            <button type="submit" className="pv-pill pv-pill--primary pv-sup__send" disabled={sending}>
-              {sending ? "Sending…" : "Send message"} <Icon name="arrow-right" size={16} />
-            </button>
+            <s-button
+              variant="primary"
+              icon="send"
+              loading={sending || undefined}
+              onClick={(event) => (event.currentTarget as HTMLElement).closest("form")?.requestSubmit()}
+            >
+              Send message
+            </s-button>
           </div>
         </fetcher.Form>
       )}

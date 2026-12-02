@@ -93,35 +93,36 @@ function markPending(code: string, force = false) {
 export function AddToThemeLink({
   code,
   href,
-  className = "pv-btn",
+  variant = "secondary",
   children,
 }: {
   code: string;
   href: string;
-  className?: string;
+  variant?: "primary" | "secondary";
   children?: ReactNode;
 }) {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className={className}
+    // The wrapper hears hover/focus (a Polaris button is a web component).
+    <span
+      className="pv-addtheme"
       // Tells the theme editor which section is coming (see setPendingWidget), as
       // early as hover, so the metafield is written before the editor loads.
       onPointerEnter={() => markPending(code)}
       onFocus={() => markPending(code)}
-      onClick={() => {
-        void copyText(code);
-        copiedToast(code);
-        markPending(code, true);
-      }}
     >
-      {children ?? (
-        <>
-          Add to theme <Icon name="external" size={14} />
-        </>
-      )}
-    </a>
+      <s-button
+        variant={variant}
+        href={href}
+        target="_blank"
+        icon="external"
+        onClick={() => {
+          void copyText(code);
+          copiedToast(code);
+          markPending(code, true);
+        }}
+      >
+        {children ?? "Add to theme"}
+      </s-button>
+    </span>
   );
 }

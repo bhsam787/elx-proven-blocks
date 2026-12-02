@@ -316,9 +316,7 @@ export default function AbTests() {
           {widgets.length === 0 ? (
             <div className="pv-an-none">
               <p>Create a section first, then test it here.</p>
-              <Link to="/app/library" className="pv-pill pv-pill--secondary">
-                Browse sections
-              </Link>
+              <s-button href="/app/library">Browse sections</s-button>
             </div>
           ) : (
             <>

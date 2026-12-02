@@ -153,12 +153,12 @@ function CssStudio() {
               ))}
             </select>
           </label>
-          <button type="button" className="pv-csspage__btn" disabled={!dirty || busy} onClick={save}>
-            {busy && !closing ? "Saving…" : "Save"}
-          </button>
-          <button type="button" className="pv-csspage__btn pv-csspage__btn--primary" disabled={busy && closing} onClick={done}>
-            {busy && closing ? "Saving…" : "Done"}
-          </button>
+          <s-button disabled={!dirty || busy || undefined} loading={(busy && !closing) || undefined} onClick={save}>
+            Save
+          </s-button>
+          <s-button variant="primary" loading={(busy && closing) || undefined} onClick={done}>
+            Done
+          </s-button>
         </div>
       </header>
       <main className="pv-csspage__body">

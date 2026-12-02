@@ -275,16 +275,14 @@ export default function Library() {
           <div className="pv-empty">
             <Icon name="search" size={26} />
             <strong>No sections match these filters</strong>
-            <button
-              type="button"
-              className="pv-btn pv-btn--sm"
+            <s-button
               onClick={() => {
                 setQuery("");
                 setParams(new URLSearchParams(), { replace: true });
               }}
             >
               Clear filters
-            </button>
+            </s-button>
           </div>
         )}
       </div>

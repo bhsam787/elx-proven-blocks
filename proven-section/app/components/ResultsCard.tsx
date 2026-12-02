@@ -57,9 +57,9 @@ export function ResultsCard({ results }: { results: HomeResults | null }) {
           </p>
         )}
       </div>
-      <Link to="/app/analytics" className="pv-pill pv-pill--secondary">
-        {results ? "Open analytics" : "See an example"} <Icon name="arrow" size={15} />
-      </Link>
+      <s-button href="/app/analytics" icon="arrow-right">
+        {results ? "Open analytics" : "See an example"}
+      </s-button>
     </section>
   );
 }

@@ -616,10 +616,9 @@ function ResourceField({
           ))}
         </div>
       )}
-      <button type="button" className="pv-btn pv-btn--sm" onClick={pick}>
-        <Icon name="plus" size={14} />
+      <s-button icon={handles.length ? "edit" : "plus"} onClick={pick}>
         {handles.length ? "Change" : `Choose ${kind}${multiple ? "s" : ""}`}
-      </button>
+      </s-button>
       {setting.info && <p className="pv-field__info">{setting.info}</p>}
     </div>
   );

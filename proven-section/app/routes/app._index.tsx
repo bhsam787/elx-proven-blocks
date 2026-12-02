@@ -178,12 +178,10 @@ export default function Home() {
                 brands. Make it yours with a live preview, then add it to your theme in minutes.
               </p>
               <div className="pv-hero2__actions">
-                <Link to="/app/library" className="pv-pill pv-pill--primary">
-                  Explore proven sections <Icon name="arrow" size={15} />
-                </Link>
-                <Link to="/app/widgets" className="pv-pill pv-pill--secondary">
-                  My sections{widgets.length ? ` (${widgets.length})` : ""}
-                </Link>
+                <s-button variant="primary" href="/app/library" icon="arrow-right">
+                  Explore proven sections
+                </s-button>
+                <s-button href="/app/widgets">My sections{widgets.length ? ` (${widgets.length})` : ""}</s-button>
               </div>
               <ul className="pv-hero2__trust">
                 <li>
@@ -449,22 +447,12 @@ export default function Home() {
               ))}
             </ul>
             <div className="pv-bot__actions">
-              <a
-                href="https://app.elxchatbot.ai/register/"
-                target="_blank"
-                rel="noreferrer"
-                className="pv-bot__btn pv-bot__btn--primary"
-              >
-                Try it free <Icon name="arrow" size={15} />
-              </a>
-              <a
-                href="https://apps.shopify.com/elx-chatbot"
-                target="_blank"
-                rel="noreferrer"
-                className="pv-bot__btn pv-bot__btn--secondary"
-              >
-                View on Shopify App Store <Icon name="external" size={13} />
-              </a>
+              <s-button variant="primary" href="https://app.elxchatbot.ai/register/" target="_blank" icon="arrow-right">
+                Try it free
+              </s-button>
+              <s-button href="https://apps.shopify.com/elx-chatbot" target="_blank" icon="external">
+                View on Shopify App Store
+              </s-button>
             </div>
             <span className="pv-bot__note">No credit card required · Cancel anytime</span>
           </div>
