@@ -1,4 +1,3 @@
-import { Link } from "react-router";
 import { Icon } from "./Icon";
 import { CountUp } from "./HeroMotion";
 

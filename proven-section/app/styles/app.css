@@ -1271,32 +1271,6 @@ a.pv-board__row:hover {
 .pv-plan__action {
   margin-top: auto;
 }
-.pv-plan__btn {
-  width: 100%;
-  padding: 12px 16px;
-  border: 1px solid var(--pv-line-2);
-  border-radius: 12px;
-  background: #fff;
-  color: var(--pv-ink);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 650;
-  cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s;
-}
-.pv-plan__btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 20px -14px rgba(15, 23, 42, 0.6);
-}
-.pv-plan__btn:disabled {
-  cursor: default;
-  opacity: 0.6;
-}
-.pv-plan__btn--primary {
-  border: 0;
-  background: linear-gradient(120deg, #ff6f43, #fc4c02 60%, #f4501e);
-  color: #fff;
-}
 .pv-plan__soon {
   margin-top: 8px;
   color: var(--pv-muted);
@@ -1364,48 +1338,6 @@ a.pv-board__row:hover {
   border-radius: var(--pv-radius);
   color: var(--pv-muted);
   text-align: center;
-}
-
-/* Buttons we draw ourselves (for places Polaris buttons don't fit). */
-.pv-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 9px 15px;
-  border: 1px solid var(--pv-line-2);
-  border-radius: 11px;
-  background: #fff;
-  color: var(--pv-ink);
-  font: inherit;
-  font-size: 13.5px;
-  font-weight: 650;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
-}
-.pv-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 20px -14px rgba(15, 23, 42, 0.6);
-}
-.pv-btn--primary {
-  border-color: transparent;
-  background: linear-gradient(120deg, #ff6f43, #fc4c02 60%, #f4501e);
-  color: #fff;
-  box-shadow: 0 8px 20px -12px rgba(252, 76, 2, 0.9);
-}
-.pv-btn--dark {
-  border-color: transparent;
-  background: var(--pv-ink);
-  color: #fff;
-}
-.pv-btn--sm {
-  padding: 7px 12px;
-  border-radius: 10px;
-  font-size: 13px;
-}
-.pv-btn--block {
-  width: 100%;
 }
 
 @keyframes pv-float {
@@ -1682,12 +1614,6 @@ a.pv-board__row:hover {
   height: 7px;
   border-radius: 50%;
   background: currentColor;
-}
-.pv-btn:disabled {
-  cursor: default;
-  opacity: 0.5;
-  transform: none;
-  box-shadow: none;
 }
 .pv-editor__body {
   display: grid;
@@ -2064,7 +1990,6 @@ select.pv-input {
     padding: 12px 22px;
   }
 }
-
 
 /* Editor panel: fields always fit the column (no sideways overflow). */
 .pv-editor__panel {
@@ -2479,37 +2404,6 @@ select.pv-input {
   gap: 10px;
   margin-top: 6px;
 }
-.pv-bot__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 22px;
-  border-radius: 24px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 0.15s, color 0.15s;
-}
-.pv-bot__btn--primary {
-  background: #fc4c02;
-  color: #fff;
-}
-.pv-bot__btn--primary:hover {
-  background: #f4501e;
-}
-.pv-bot__btn--secondary {
-  border: 1px solid #0f172a;
-  color: #0f172a;
-}
-.pv-bot__btn--secondary:hover {
-  background: #0f172a;
-  color: #fff;
-}
-.pv-bot__btn:focus-visible {
-  outline: 2px solid #fc4c02;
-  outline-offset: 2px;
-}
 .pv-bot__note {
   color: #64748b;
   font-size: 12.5px;
@@ -2721,22 +2615,6 @@ select.pv-input {
   text-decoration: none;
   white-space: nowrap;
   transition: background 0.15s, color 0.15s, box-shadow 0.15s;
-}
-.pv-pill--primary {
-  background: #fc4c02;
-  color: #fff;
-  box-shadow: 0 8px 20px -10px rgba(252, 76, 2, 0.7);
-}
-.pv-pill--primary:hover {
-  background: #f4501e;
-}
-.pv-pill--secondary {
-  border: 1px solid #0f172a;
-  color: #0f172a;
-}
-.pv-pill--secondary:hover {
-  background: #0f172a;
-  color: #fff;
 }
 .pv-pill:focus-visible,
 .pv-hero2 a:focus-visible {
@@ -7037,25 +6915,6 @@ a.pv-ap__row:hover .pv-ap__name b {
   gap: 8px;
   margin-top: 6px;
 }
-.pv-hub__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border: 1px solid #f1dcd3;
-  border-radius: 999px;
-  background: #fff;
-  color: #0f172a;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color 0.15s, color 0.15s, transform 0.15s;
-}
-.pv-hub__btn:hover {
-  border-color: #fc4c02;
-  color: #fc4c02;
-  transform: translateY(-1px);
-}
 .pv-hub__bot {
   flex: none;
 }
@@ -7154,27 +7013,6 @@ a.pv-ap__row:hover .pv-ap__name b {
   color: #475569;
   font-size: 13.5px;
   line-height: 1.5;
-}
-.pv-review__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 6px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: #0f172a;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 0.15s, transform 0.15s;
-}
-.pv-review__btn:hover {
-  background: #fc4c02;
-  transform: translateY(-1px);
-}
-.pv-review__btn svg {
-  color: #fbbf24;
 }
 .pv-review__art {
   flex: none;
@@ -7457,10 +7295,6 @@ a.pv-ap__row:hover .pv-ap__name b {
   opacity: 0.4;
   cursor: default;
 }
-.pv-ed__tools .pv-btn--sm {
-  position: relative;
-  gap: 6px;
-}
 .pv-ed__tools .pv-editor__tabdot {
   position: absolute;
   top: -3px;
@@ -7648,48 +7482,6 @@ a.pv-ap__row:hover .pv-ap__name b {
 .pv-dz {
   display: grid;
   gap: 8px;
-}
-.pv-dz__intro {
-  display: grid;
-  gap: 8px;
-  padding: 14px;
-  border: 1px solid var(--pv-line);
-  border-radius: 14px;
-  background: linear-gradient(135deg, #fff7f2, #fff);
-}
-.pv-dz__intro p {
-  margin: 0;
-  color: var(--pv-muted);
-  font-size: 12.5px;
-  line-height: 1.5;
-}
-.pv-dz__intro p b {
-  color: #c2410c;
-}
-.pv-dz__pick {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 9px 14px;
-  border: 1px dashed rgba(252, 76, 2, 0.55);
-  border-radius: 11px;
-  background: #fff;
-  color: #c2410c;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s;
-}
-.pv-dz__pick:hover {
-  background: #fff1ea;
-}
-.pv-dz__pick.is-on {
-  border-style: solid;
-  background: #fc4c02;
-  color: #fff;
-  animation: pv-dz-pulse 1.4s ease-in-out infinite;
 }
 @keyframes pv-dz-pulse {
   50% {
@@ -8157,29 +7949,6 @@ a.pv-ap__row:hover .pv-ap__name b {
   --pv-cta-shadow:
     inset 0 -1px 0 1px rgba(0, 0, 0, 0.8), inset 0 0 0 1px #303030, inset 0 0.5px 0 1.5px rgba(255, 255, 255, 0.25);
 }
-.pv-btn--primary,
-.pv-pill--primary,
-.pv-csspage__btn--primary {
-  border-color: transparent;
-  background: var(--pv-cta);
-  color: #fff;
-  box-shadow: var(--pv-cta-shadow);
-}
-.pv-btn--primary:hover:not(:disabled),
-.pv-pill--primary:hover,
-.pv-csspage__btn--primary:hover:not(:disabled) {
-  background: var(--pv-cta-hover);
-  color: #fff;
-}
-.pv-btn--primary:active:not(:disabled),
-.pv-pill--primary:active {
-  box-shadow: inset 0 3px 0 0 #000;
-}
-.pv-btn--primary:disabled {
-  background: #b5b5b5;
-  box-shadow: none;
-  color: #fff;
-}
 .pv-css__modes::before {
   background: var(--pv-cta);
   box-shadow: var(--pv-cta-shadow);
@@ -8198,9 +7967,6 @@ a.pv-ap__row:hover .pv-ap__name b {
   border-color: var(--pv-cta);
   color: var(--pv-cta);
 }
-.pv-bot__btn--primary,
-.pv-plan__btn--primary,
-.pv-review__btn:hover,
 .pv-tres__chip button,
 .pv-mx__tabs button.is-on,
 .pv-home .pv-picker__option.is-on {
@@ -8209,8 +7975,6 @@ a.pv-ap__row:hover .pv-ap__name b {
   color: #fff;
   box-shadow: var(--pv-cta-shadow);
 }
-.pv-bot__btn--primary:hover,
-.pv-plan__btn--primary:hover,
 .pv-tres__chip button:hover {
   background: var(--pv-cta-hover);
 }
@@ -8397,239 +8161,6 @@ a.pv-ap__row:hover .pv-ap__name b {
   margin: 2px 0;
   border-color: #e3e3e3;
   background: #fff;
-}
-
-/* ---------- Polaris buttons, exact tokens (primary = black, secondary = white) ---------- */
-:root {
-  --p-btn-primary-bg: linear-gradient(180deg, rgba(48, 48, 48, 0) 63.53%, rgba(255, 255, 255, 0.15) 100%), #303030;
-  --p-btn-primary-bg-hover: linear-gradient(180deg, rgba(48, 48, 48, 0) 63.53%, rgba(255, 255, 255, 0.15) 100%), #1a1a1a;
-  --p-btn-primary-shadow: 0 -1px 0 1px rgba(0, 0, 0, 0.8) inset, 0 0 0 1px #303030 inset, 0 0.5px 0 1.5px rgba(255, 255, 255, 0.25) inset;
-  --p-btn-primary-shadow-active: 0 3px 0 0 #000 inset;
-  --p-btn-secondary-shadow: 0 -1px 0 0 #b5b5b5 inset, 0 0 0 1px rgba(0, 0, 0, 0.1) inset, 0 0.5px 0 1.5px #fff inset;
-  --p-btn-secondary-shadow-active: -1px 0 1px 0 rgba(26, 26, 26, 0.122) inset, 1px 0 1px 0 rgba(26, 26, 26, 0.122) inset, 0 2px 1px 0 rgba(26, 26, 26, 0.2) inset;
-}
-.pv-btn,
-.pv-pill--primary,
-.pv-pill--secondary,
-.pv-csspage__btn,
-.pv-plan__btn,
-.pv-bot__btn--primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 6px 12px;
-  border: 0;
-  border-radius: 8px;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 650;
-  line-height: 20px;
-  letter-spacing: 0;
-  text-decoration: none;
-  transform: none;
-  transition: background 0.1s, box-shadow 0.1s;
-}
-.pv-pill--primary,
-.pv-pill--secondary {
-  min-height: 36px;
-  padding: 8px 16px;
-}
-/* Primary */
-.pv-btn--primary,
-.pv-btn--dark,
-.pv-pill--primary,
-.pv-csspage__btn--primary,
-.pv-plan__btn--primary,
-.pv-bot__btn--primary {
-  background: var(--p-btn-primary-bg);
-  color: #fff;
-  box-shadow: var(--p-btn-primary-shadow);
-}
-.pv-btn--primary:hover:not(:disabled),
-.pv-btn--dark:hover:not(:disabled),
-.pv-pill--primary:hover,
-.pv-csspage__btn--primary:hover:not(:disabled),
-.pv-plan__btn--primary:hover,
-.pv-bot__btn--primary:hover {
-  background: var(--p-btn-primary-bg-hover);
-  color: #fff;
-  box-shadow: var(--p-btn-primary-shadow);
-  transform: none;
-}
-.pv-btn--primary:active:not(:disabled),
-.pv-btn--dark:active:not(:disabled),
-.pv-pill--primary:active,
-.pv-csspage__btn--primary:active:not(:disabled),
-.pv-plan__btn--primary:active,
-.pv-bot__btn--primary:active {
-  background: #1a1a1a;
-  box-shadow: var(--p-btn-primary-shadow-active);
-}
-.pv-btn--primary:disabled,
-.pv-csspage__btn--primary:disabled {
-  background: rgba(0, 0, 0, 0.17);
-  color: #fff;
-  box-shadow: none;
-}
-/* Secondary */
-.pv-btn:not(.pv-btn--primary):not(.pv-btn--dark),
-.pv-pill--secondary,
-.pv-csspage__btn:not(.pv-csspage__btn--primary),
-.pv-plan__btn:not(.pv-plan__btn--primary) {
-  background: #fff;
-  color: #303030;
-  box-shadow: var(--p-btn-secondary-shadow);
-}
-.pv-btn:not(.pv-btn--primary):not(.pv-btn--dark):hover:not(:disabled),
-.pv-pill--secondary:hover,
-.pv-csspage__btn:not(.pv-csspage__btn--primary):hover:not(:disabled),
-.pv-plan__btn:not(.pv-plan__btn--primary):hover {
-  background: #fafafa;
-  color: #303030;
-  box-shadow: var(--p-btn-secondary-shadow);
-  transform: none;
-}
-.pv-btn:not(.pv-btn--primary):not(.pv-btn--dark):active:not(:disabled),
-.pv-pill--secondary:active {
-  background: #f7f7f7;
-  box-shadow: var(--p-btn-secondary-shadow-active);
-}
-.pv-btn:not(.pv-btn--primary):disabled,
-.pv-csspage__btn:not(.pv-csspage__btn--primary):disabled {
-  background: transparent;
-  color: #b5b5b5;
-  box-shadow: none;
-}
-.pv-btn:focus-visible,
-.pv-pill--primary:focus-visible,
-.pv-pill--secondary:focus-visible,
-.pv-csspage__btn:focus-visible {
-  outline: 2px solid #005bd3;
-  outline-offset: 1px;
-}
-.pv-bot__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 8px 16px;
-  border: 0;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 650;
-  line-height: 20px;
-  text-decoration: none;
-  transform: none;
-}
-.pv-bot__btn--secondary,
-.pv-bot__btn--secondary:hover {
-  border: 0;
-  background: #fff;
-  color: #303030;
-  box-shadow: var(--p-btn-secondary-shadow);
-  transform: none;
-}
-.pv-bot__btn--secondary:hover {
-  background: #fafafa;
-}
-.pv-bot__btn--secondary:active {
-  background: #f7f7f7;
-  box-shadow: var(--p-btn-secondary-shadow-active);
-}
-/* Support hub + review card buttons: Polaris secondary / primary. */
-.pv-hub__btn,
-.pv-review__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 6px 12px;
-  border: 0;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 650;
-  line-height: 20px;
-  text-decoration: none;
-  transform: none;
-}
-.pv-hub__btn,
-.pv-hub__btn:hover {
-  background: #fff;
-  color: #303030;
-  box-shadow: var(--p-btn-secondary-shadow);
-  transform: none;
-}
-.pv-hub__btn:hover {
-  background: #fafafa;
-}
-.pv-hub__btn:active {
-  background: #f7f7f7;
-  box-shadow: var(--p-btn-secondary-shadow-active);
-}
-.pv-review__btn,
-.pv-review__btn:hover {
-  background: var(--p-btn-primary-bg);
-  color: #fff;
-  box-shadow: var(--p-btn-primary-shadow);
-}
-.pv-review__btn:hover {
-  background: var(--p-btn-primary-bg-hover);
-}
-.pv-review__btn:active {
-  background: #1a1a1a;
-  box-shadow: var(--p-btn-primary-shadow-active);
-}
-
-/* ---------- Shopify admin's own buttons (copied from the admin top bar, 2026-12-02) ---------- */
-:root {
-  --p-btn-primary-bg: radial-gradient(50% 50% at 50% 0%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%),
-    radial-gradient(49.59% 37.11% at 50.41% 101.56%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 66.46%), #101010;
-  --p-btn-primary-bg-hover: radial-gradient(50% 50% at 50% 0%, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 100%),
-    radial-gradient(49.59% 37.11% at 50.41% 101.56%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 66.46%), #262626;
-  --p-btn-primary-shadow: 0 1px 0.5px -0.5px rgba(0, 0, 0, 0.13), 0 1px 2px -0.5px rgba(0, 0, 0, 0.13), 0 4px 6px -2px rgba(0, 0, 0, 0.13),
-    0 2px 3px -1.5px rgba(0, 0, 0, 0.13), inset 0 0 4px 1px #101010, inset 0 0 4px 2px rgba(255, 255, 255, 0.1),
-    inset 0 0 12px -6px rgba(255, 255, 255, 0.75);
-  --p-btn-primary-shadow-active: inset 0 0 4px 1px #000, inset 0 2px 4px rgba(0, 0, 0, 0.6);
-  --p-btn-secondary-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 2px 20px rgba(0, 0, 0, 0.03), 0 5px 20px rgba(0, 0, 0, 0.03),
-    0 8px 60px rgba(0, 0, 0, 0.03);
-  --p-btn-secondary-shadow-active: 0 0 0 1px rgba(0, 0, 0, 0.12), inset 0 1px 2px rgba(0, 0, 0, 0.08);
-}
-.pv-btn,
-.pv-pill--primary,
-.pv-pill--secondary,
-.pv-csspage__btn,
-.pv-plan__btn,
-.pv-bot__btn,
-.pv-hub__btn,
-.pv-review__btn {
-  min-height: 28px;
-  padding: 6px 12px;
-  border-radius: 9999px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.13px;
-  line-height: 16px;
-}
-.pv-pill--primary,
-.pv-pill--secondary,
-.pv-bot__btn {
-  min-height: 32px;
-  padding: 8px 14px;
-}
-.pv-btn:not(.pv-btn--primary):not(.pv-btn--dark),
-.pv-pill--secondary,
-.pv-csspage__btn:not(.pv-csspage__btn--primary),
-.pv-plan__btn:not(.pv-plan__btn--primary),
-.pv-bot__btn--secondary,
-.pv-hub__btn {
-  color: #101010;
-}
-.pv-btn--primary:disabled,
-.pv-csspage__btn--primary:disabled {
-  background: #d4d4d4;
-  box-shadow: none;
 }
 /* Custom CSS button with its "has CSS" dot. */
 .pv-ed__cssbtn {

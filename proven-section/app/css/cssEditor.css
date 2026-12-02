@@ -696,49 +696,6 @@
   border-color: var(--studio-accent);
   outline: none;
 }
-.pv-csspage__btn {
-  height: 34px;
-  padding: 0 14px;
-  border: 1px solid var(--studio-border);
-  border-radius: 10px;
-  background: var(--studio-card);
-  color: var(--studio-text);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    border-color 0.15s ease,
-    opacity 0.15s ease,
-    transform 0.15s ease;
-}
-.pv-csspage__btn:hover:not(:disabled) {
-  border-color: var(--studio-accent);
-}
-.pv-csspage__btn:active:not(:disabled) {
-  transform: scale(0.97);
-}
-.pv-csspage__btn:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-.pv-csspage__btn:focus-visible {
-  outline: 2px solid var(--studio-accent);
-  outline-offset: 2px;
-}
-/* Shopify's native primary button. */
-.pv-csspage__btn--primary {
-  border: 0;
-  color: #ffffff;
-  background: #303030;
-  box-shadow:
-    inset 0 -1px 0 1px rgba(0, 0, 0, 0.8),
-    inset 0 0 0 1px #303030,
-    inset 0 0.5px 0 1.5px rgba(255, 255, 255, 0.25);
-}
-.pv-csspage__btn--primary:hover:not(:disabled) {
-  background: #1a1a1a;
-}
 
 /* The phone keeps a visible frame on the dark canvas. */
 .pv-csspage:has(.pv-css--dark) .chm-phone-frame {
