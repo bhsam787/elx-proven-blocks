@@ -153,3 +153,4 @@ https://{shop}/admin/themes/current/editor?template=…&addAppBlockId={apiKey}/{
 - Keep the Neon credentials and the user's email private.
 - When images are needed, write prompts for the user to generate in Cursor.
 - zsh gotcha: don't name a variable `path`, and use bash for loops that word-split.
+- **Keep this file current:** when a task finishes or a decision changes, update "Current state" and "Open issues" here.
