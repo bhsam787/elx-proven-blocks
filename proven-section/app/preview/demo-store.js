@@ -30,7 +30,7 @@
   try {
     const saved = JSON.parse(sessionStorage.getItem(KEY) || "null");
     if (Array.isArray(saved) && saved.every((line) => byVariant.has(line.id))) lines = saved;
-  } catch {}
+  } catch { /* ignore: no saved cart or storage blocked */ }
   lines = lines || D.cart.map((line) => ({ ...line }));
 
   function lineJson(line, index) {
@@ -84,7 +84,7 @@
   function commit() {
     try {
       sessionStorage.setItem(KEY, JSON.stringify(lines));
-    } catch {}
+    } catch { /* ignore: storage blocked, the cart stays in memory */ }
     const cart = cartJson();
     // Sections that read the preview cart see the live one.
     if (window.PS_PREVIEW_DATA) window.PS_PREVIEW_DATA.cart = cart;
@@ -383,7 +383,7 @@
         if (window.PS_PREVIEW_DATA) window.PS_PREVIEW_DATA.cart = cart;
         paint(cart);
       }
-    } catch {}
+    } catch { /* ignore: unreadable cart from the other frame */ }
   });
 
   commit();

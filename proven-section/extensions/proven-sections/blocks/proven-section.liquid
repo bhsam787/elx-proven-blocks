@@ -86,7 +86,7 @@ render 'ps-js', t: t, s: s, ps_code: ps_code, block: block, product: product, co
 endcase
 -%}
 <script src="{{ 'ps-core.js' | asset_url }}" defer></script>
-{%- unless ' benefit-checklist category-cards comparison-table fit-confidence guarantee-seal quality-highlights review-highlights trust-badges ' contains ps_key -%}<script src="{{ ps_asset | append: '.js' | asset_url }}" defer></script>{%- endunless -%}
+{%- unless ' benefit-checklist bestseller-badge category-cards comparison-table fit-confidence guarantee-seal quality-highlights review-highlights trust-badges ' contains ps_key -%}<script src="{{ ps_asset | append: '.js' | asset_url }}" defer></script>{%- endunless -%}
 {%- elsif request.design_mode -%}
 {%- render 'ps-missing', code: ps_code -%}
 {%- endif -%}

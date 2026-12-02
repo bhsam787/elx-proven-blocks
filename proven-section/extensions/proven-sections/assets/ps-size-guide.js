@@ -123,7 +123,7 @@
       const match =
         product.variants.find((v) => low(v[optKey]) === want && ["option1", "option2", "option3"].every((k) => k === optKey || v[k] === now[k])) ||
         product.variants.find((v) => low(v[optKey]) === want);
-      const field = [...document.querySelectorAll('form[action*="/cart/add"] [name="id"]')].find((f) => !f.closest(".ps"));
+      const field = PS.productForm()?.querySelector('[name="id"]');
       if (!match || !field) return false;
       field.value = match.id;
       field.dispatchEvent(new Event("change", { bubbles: true }));

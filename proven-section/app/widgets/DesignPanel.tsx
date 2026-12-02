@@ -24,7 +24,7 @@ export interface DesignPart {
   count: number;
 }
 
-export const ROOT = ":root";
+const ROOT = ":root";
 
 const KIND_ICON: Record<PartKind, string> = {
   section: "layers",

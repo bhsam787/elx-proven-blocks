@@ -17,7 +17,7 @@ click.
 | Widgets | Prisma `Widget` | A configured section a merchant made (settings, translations, custom CSS, a code like `DLV-4K2P`). |
 | Storefront data | app metafield `proven.widgets` | Saving any widget rewrites one JSON metafield with every widget. The block reads it by Widget ID (blank: nothing is shown). Per-language copies live under `l`, scoped custom CSS under `css`. |
 | Previews | `app/preview/renderer.server.js` | Renders the real app block (and JS section types, with ps-core.js) with liquidjs (Shopify filters imitated), on a sample store (Fashion, Beauty, Home, photos in `public/samples`) or the merchant's own products. |
-| Custom CSS studio | `app/routes/app_.css.$widgetId.tsx` | Chopi-style: a CodeMirror editor with live preview and "Select" picking, opened in an App Bridge max modal. CSS is scoped to the widget on the storefront (`app/css/scope.server.ts`). |
+| Custom CSS studio | `app/routes/app_.css.$widgetId.tsx` | Chopi-style: a CodeMirror editor with live preview and "Select" picking, opened in an App Bridge max modal. CSS is scoped to the widget on the storefront (`app/css/scope.ts`, shared by the server and the browser). |
 | Analytics | `extensions/proven-pixel`, `app/routes/api.events.ts`, `app/services/analytics*.ts`, `app/services/pixel.server.ts` | Sections publish `elx_section` events; the app's web pixel sends them (and completed orders) to `/api/events`, which keeps daily counters per widget. The app creates/updates the pixel itself. Details: `docs/ANALYTICS.md`. |
 
 ## Admin pages
@@ -47,13 +47,13 @@ python scripts/proof-data/build.py "../Winning_Tests.xlsx" "../Winning_Tests_Tic
 |---|---|
 | `render-blocks.mjs [types]` | Renders every section type through the app block at 1280 and 390 px: screenshots, console errors, overflow, unmounted JS sections. `INTERACTIVE=0` (static page instead of the interactive demo store), `CHROMIUM=<chrome-headless-shell path>`, `PS_EXTRA_DIRS=<folder>` (types not in the extension yet). |
 | `admin.mjs <path> <name>` | Opens an app page in the logged-in Chromium (`--remote-debugging-port=9333`), screenshots it in viewport chunks, reports overflow and banners. `APP_WIDTH=390` narrows the app, `--click`, `--eval`. |
-| `editor-flow.mjs`, `css-flow.mjs` | Edit → live preview → save; CSS studio pick → type → preview → save. |
+| `editor-flow.mjs`, `css-flow.mjs` | Edit → live preview → save; CSS studio pick → type → preview → save. They only touch widgets named "QA…" (`WIDGET=<id>` for editor-flow). Selectors predate the Polaris `s-button` switch: update them before relying on these. |
 | `deeplink.mjs <handle> <template> <target>` | Opens the "Add to theme" deep link in the theme editor (`SAVE=1` saves the theme). |
-| `theme-add.mjs "<Section name>"` | Adds a section from the theme editor's Apps picker. |
+| `theme-add.mjs "<Section name>" <template> <draftThemeId>` | Adds a section from the theme editor's Apps picker and saves a draft theme (refuses `current`). |
 | `storefront.mjs [path] [label] [themeId]` | The live store (password `sam`) at desktop, laptop, tablet and phone sizes. |
-| `theme-all.sh <themeId>` | Adds every section to a theme with the deep links and saves it. |
+| `theme-all.sh <draftThemeId>` | Adds every section to a theme with the deep links and saves it. |
 | `widget-id-test.mjs` | The storefront widget lookup in the real Liquid (blank ID, explicit ID, case/spaces, translation, unknown ID, theme-editor notes). |
-| `a11y.mjs` | axe-core audit of every rendered block (serious/critical issues). |
+| `a11y.mjs` | axe-core audit of every rendered block (serious/critical issues). Takes `CHROMIUM=` like render-blocks. |
 
 ## Limits to keep in mind
 

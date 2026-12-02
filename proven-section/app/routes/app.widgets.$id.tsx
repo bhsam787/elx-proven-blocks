@@ -28,7 +28,8 @@ const DZ_STYLE = `[data-pv-dz-hover]{outline:2px solid #fc4c02!important;outline
 html.pv-dz-picking [data-ps-widget],html.pv-dz-picking [data-ps-widget] *{cursor:crosshair!important}`;
 /** Settings without the Design tab's styles (those are painted live, not rendered). */
 const withoutDesign = (settings: Settings) => {
-  const { [DESIGN_KEY]: _design, ...rest } = settings;
+  const rest = { ...settings };
+  delete rest[DESIGN_KEY];
   return rest;
 };
 
@@ -311,7 +312,7 @@ export default function WidgetEditor() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [device, split, stage, html]);
 
-  // ---- Design tab: parts from the preview, live styles, pick a part ----
+  // ---- Design tab: parts from the preview, live styles, Select mode ----
   const [parts, setParts] = useState<DesignPart[]>([]);
   const [part, setPart] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
@@ -749,6 +750,8 @@ export default function WidgetEditor() {
             )}
           </div>
 
+          {/* A focusable separator is an interactive ARIA widget (keyboard resize); the a11y lint rules treat every separator as static. */}
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
           <div
             className="pv-ed__split"
             role="separator"
@@ -757,6 +760,7 @@ export default function WidgetEditor() {
             aria-valuenow={Math.round(split)}
             aria-valuemin={30}
             aria-valuemax={66}
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
             tabIndex={0}
             title="Drag to resize · double-click to reset"
             onPointerDown={startDrag}

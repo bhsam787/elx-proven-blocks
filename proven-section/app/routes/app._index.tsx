@@ -349,7 +349,7 @@ export default function Home() {
           <div>
             <span className="pv-head__eyebrow">Your goal</span>
             <h2 className="pv-head__title">What do you want to improve?</h2>
-            <p className="pv-head__sub">Start from your goal. We'll show the sections that moved it.</p>
+            <p className="pv-head__sub">Start from your goal. We&apos;ll show the sections that moved it.</p>
           </div>
         </div>
         <div className="pv-goals">

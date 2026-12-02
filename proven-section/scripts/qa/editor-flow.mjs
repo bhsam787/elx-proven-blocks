@@ -1,6 +1,7 @@
 // QA: edit a widget's first text setting, confirm the live preview follows,
 // save, and confirm the save went through (toast + Save disabled again).
 import { chromium } from "playwright";
+import { PrismaClient } from "@prisma/client";
 const store = process.env.STORE ?? "shiam-dev-05";
 const browser = await chromium.connectOverCDP("http://localhost:9333");
 const context = browser.contexts()[0];
@@ -8,6 +9,14 @@ const page = context.pages().find((p) => p.url().includes("admin.shopify.com"));
 const log = (...a) => console.log(...a);
 // Always the same widget (the first in the list changes as widgets are saved).
 const widgetId = process.env.WIDGET ?? "cmx1qkepo00027fyjd95ccxxd";
+// It saves the widget: only a QA test widget (named "QA …"), never a merchant-facing one.
+const prisma = new PrismaClient();
+const pinned = await prisma.widget.findUnique({ where: { id: widgetId }, select: { name: true } });
+await prisma.$disconnect();
+if (!pinned?.name?.startsWith("QA")) {
+  console.error(`Widget ${widgetId} is not a QA widget (name must start with "QA"): set WIDGET=<id of a QA widget>.`);
+  process.exit(1);
+}
 await page.goto(`https://admin.shopify.com/store/${store}/apps/elx-proven-section/app/widgets`, { waitUntil: "domcontentloaded" });
 const appFrame = async () => (await page.waitForSelector('iframe[name="app-iframe"]')).contentFrame();
 let frame = await appFrame();

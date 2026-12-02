@@ -1,6 +1,7 @@
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import prisma from "../db.server";
 import { ensurePixelSoon } from "../services/pixel.server";
+import { forgetShop } from "../services/analytics-ingest.server";
 
 const SHOP_SYNC_QUERY = `#graphql
   query ShopSync {
@@ -48,6 +49,7 @@ export async function markShopUninstalled(shop: string) {
       data: { uninstalledAt: new Date(), plan: "FREE" },
     }),
   ]);
+  forgetShop(shop);
 }
 
 /** Called from `shop/redact`: removes everything we store for the shop. */
@@ -56,4 +58,5 @@ export async function deleteShopData(shop: string) {
     prisma.session.deleteMany({ where: { shop } }),
     prisma.shop.deleteMany({ where: { shop } }),
   ]);
+  forgetShop(shop);
 }

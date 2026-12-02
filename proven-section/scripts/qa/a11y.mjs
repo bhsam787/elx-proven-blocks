@@ -10,7 +10,7 @@ const axeSource = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8"
 const here = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(here, "out");
 const files = fs.readdirSync(out).filter((f) => /^[a-z-]+\.html$/.test(f));
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 let total = 0;
 for (const file of files) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });

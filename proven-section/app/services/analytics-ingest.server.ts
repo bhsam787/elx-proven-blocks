@@ -67,7 +67,7 @@ async function shopFor(domain: string, codes: string[]): Promise<ShopEntry> {
   return loadShop(domain);
 }
 
-/** For tests and after widget changes. */
+/** Drops the cached shop row (called on uninstall and `shop/redact`). */
 export function forgetShop(domain?: string) {
   if (domain) shops.delete(domain);
   else shops.clear();

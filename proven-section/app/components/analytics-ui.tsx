@@ -48,7 +48,7 @@ export function change(now: number, before: number) {
 
 /* ---------- Pieces ---------- */
 
-export function Delta({ now, before, days }: { now: number; before: number; days: number }) {
+function Delta({ now, before, days }: { now: number; before: number; days: number }) {
   const delta = change(now, before);
   if (delta === null)
     return now > 0 ? <span className="pv-an-delta is-new">New this period</span> : null;
@@ -131,7 +131,7 @@ export function Sparkline({ series, label }: { series: DailyPoint[]; label: stri
 /* ---------- The chart ---------- */
 
 /** Nice round top for an axis. */
-export function niceMax(value: number) {
+function niceMax(value: number) {
   if (value <= 0) return 1;
   const power = Math.pow(10, Math.floor(Math.log10(value)));
   const unit = [1, 2, 2.5, 5, 10].find((n) => n * power >= value) ?? 10;
@@ -385,7 +385,7 @@ export function TrendChart({
 
 export type Verdict = { tone: "win" | "wait" | "even" | "lose" | "off"; label: string; text: string };
 
-export const ordersIn = (test: TestResult) =>
+const ordersIn = (test: TestResult) =>
   Math.round(test.showVisitors * test.showConversion + test.holdVisitors * test.holdConversion);
 
 /** Never claims a result before the minimum sample, whatever the service says. */
@@ -442,22 +442,6 @@ export function verdictOf(test: TestResult): Verdict {
       };
   }
 }
-
-
-export const STATUS_SHORT: Record<TestResult["status"], string> = {
-  off: "No test",
-  too_early: "Too early",
-  winning: "Winning",
-  losing: "Not helping",
-  no_difference: "No difference",
-};
-export const TONE: Record<TestResult["status"], Verdict["tone"]> = {
-  off: "off",
-  too_early: "wait",
-  winning: "win",
-  losing: "lose",
-  no_difference: "even",
-};
 
 /* ---------- Glossary tooltip ---------- */
 
@@ -568,7 +552,7 @@ export function metricsOf(widget: WidgetStats, unseenConv: number | null): Secti
 }
 
 /** Fewer shoppers than this: too new to judge. */
-export const MIN_JUDGE = 100;
+const MIN_JUDGE = 100;
 
 export type Health = { tone: "win" | "good" | "wait" | "warn" | "off"; label: string; tip: string; icon: string };
 

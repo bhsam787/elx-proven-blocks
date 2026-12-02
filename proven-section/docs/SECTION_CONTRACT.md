@@ -11,7 +11,7 @@ finds the widget by its code and renders the widget's **type**:
 | **JS type (every new one)** | `assets/ps-<type>.js`, on top of `assets/ps-core.js` | **0 bytes** |
 
 The extension's Liquid is capped at 100 KB (blocks + snippets). It is about
-**76 KB** now, so roughly **24 KB is left**. Keep it for real needs: **new
+**74.5 KB** now, so roughly **25 KB is left**. Keep it for real needs: **new
 sections are JS types.**
 
 Storefront rules of the block (already done, don't re-implement):

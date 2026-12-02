@@ -14,7 +14,7 @@ const VARIABLES: { name: string; info: string }[] = [
 ];
 
 /** ".ps-delivery__main-text" → "Main text", the root → "Whole section". */
-export function labelForClass(selector: string, root: string): string {
+function labelForClass(selector: string, root: string): string {
   if (selector === root) return "Whole section";
   const words = selector.replace(/^\.ps-[a-z0-9-]+?__/, "").replace(/^\.ps-/, "").replace(/[-_]+/g, " ");
   return words.charAt(0).toUpperCase() + words.slice(1);

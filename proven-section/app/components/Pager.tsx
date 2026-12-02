@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 
 /** Page numbers to show: first, last and the ones around the current page; null is a gap. */
-export function pageList(page: number, pages: number) {
+function pageList(page: number, pages: number) {
   const keep = new Set([1, pages, page - 1, page, page + 1]);
   const list: (number | null)[] = [];
   for (let n = 1; n <= pages; n++) {

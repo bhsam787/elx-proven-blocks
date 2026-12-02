@@ -29,7 +29,7 @@ export interface TestVerdict {
 }
 
 /** Standard normal CDF (Abramowitz–Stegun 7.1.26 via erf, error < 1.5e-7). */
-export function normalCdf(z: number): number {
+function normalCdf(z: number): number {
   const sign = z < 0 ? -1 : 1;
   const x = Math.abs(z) / Math.SQRT2;
   const t = 1 / (1 + 0.3275911 * x);
@@ -48,7 +48,7 @@ const rate = (orders: number, visitors: number) =>
  * Two-proportion z-test, one-sided: confidence = P(show converts better).
  * Pooled standard error; equal rates (or no orders at all) give 0.5.
  */
-export function probabilityShowBeatsHoldout(
+function probabilityShowBeatsHoldout(
   showOrders: number,
   showVisitors: number,
   holdOrders: number,

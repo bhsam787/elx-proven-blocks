@@ -40,8 +40,6 @@ const assetDirs = () => [ASSETS_DIR, ...EXTRA_DIRS.map((dir) => path.join(dir, "
 const snippetDirs = () => [SNIPPETS_DIR, ...EXTRA_DIRS.map((dir) => path.join(dir, "snippets"))];
 const findFile = (dirs, name) => dirs.map((dir) => path.join(dir, name)).find((file) => fs.existsSync(file)) ?? null;
 
-const SCHEMA_RE = /{%-?\s*schema\s*-?%}([\s\S]*?){%-?\s*endschema\s*-?%}/;
-
 const engine = new Liquid({
   root: snippetDirs(),
   extname: ".liquid",
@@ -155,7 +153,7 @@ function placeholderSvg(name, className) {
 }
 
 /** A soft illustrated product image (data URI), for stores without photos. */
-export function sampleImage(seed = "product", label = "") {
+function sampleImage(seed = "product", label = "") {
   const hue = [...seed].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 360;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue},38%,93%)"/><stop offset="1" stop-color="hsl(${(hue + 30) % 360},34%,84%)"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${hue},30%,46%)"/><stop offset="1" stop-color="hsl(${hue},34%,34%)"/></linearGradient></defs><rect width="600" height="600" fill="url(#a)"/><ellipse cx="300" cy="500" rx="170" ry="22" fill="hsl(${hue},25%,60%)" opacity=".25"/><path d="M215 165c20-22 50-32 85-32s65 10 85 32l70 62-38 52-32-24v210H215V255l-32 24-38-52z" fill="url(#b)"/><path d="M262 140c8 26 22 38 38 38s30-12 38-38" fill="none" stroke="hsl(${hue},30%,80%)" stroke-width="9" stroke-linecap="round"/>${label ? `<text x="300" y="560" text-anchor="middle" font-family="Arial" font-size="26" fill="hsl(${hue},20%,30%)">${label}</text>` : ""}</svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -172,12 +170,12 @@ function snippetFile(type) {
 }
 
 /** True when the type renders in the browser (assets/ps-<type>.js on ps-core.js). */
-export function isJsType(type) {
+function isJsType(type) {
   return !snippetFile(type) && !!findFile(assetDirs(), `ps-${type}.js`);
 }
 
 /** Every section type that can render: a defs file plus a snippet or a JS renderer. */
-export function listTypes() {
+function listTypes() {
   const types = new Set();
   for (const dir of defsDirs()) {
     if (!fs.existsSync(dir)) continue;
@@ -213,7 +211,7 @@ export function readBlock(handle) {
 }
 
 /** The block's settings with every default filled in. */
-export function defaultSettings(schema) {
+function defaultSettings(schema) {
   const settings = {};
   for (const setting of schema.settings ?? []) {
     if (!setting.id) continue;
@@ -238,7 +236,7 @@ const SAMPLES_DIR = [path.resolve(here, "../../public/samples"), path.resolve(pr
  * public/samples/IMAGE_PROMPTS.md); until they exist, previews fall back to
  * the product photos.
  */
-export const DEMO_STORE = {
+const DEMO_STORE = {
   shop: "Northwind",
   product: { title: "Everyday Merino Hoodie", type: "Hoodie", price: 5900, compare: 7900, variant: "M", option: ["Size", ["S", "M", "L", "XL"], 1], soldOut: [3] },
   recs: [
@@ -439,7 +437,7 @@ function withSampleMedia(handle, settings, context) {
 }
 
 /** The block's markup with the given settings (as saved in the app). */
-export async function renderBlockHtml(handle, { settings = {}, context = sampleContext(), css = "" } = {}) {
+async function renderBlockHtml(handle, { settings = {}, context = sampleContext(), css = "" } = {}) {
   const { schema, defs } = readBlock(handle);
   currentCurrency = context.shop?.currency ?? "EUR";
   const code = "PREVIEW";
@@ -475,7 +473,7 @@ export async function renderBlockHtml(handle, { settings = {}, context = sampleC
 }
 
 /** CSS and JS a block needs: base CSS, ps-core.js and the type's own files. */
-export function blockAssets(schema) {
+function blockAssets(schema) {
   const css = readAsset("ps-base.css") + "\n" + (schema.stylesheet ? readAsset(schema.stylesheet) : "");
   const own = schema.javascript ? readAsset(schema.javascript) : "";
   // The storefront block always loads ps-core.js (analytics, PS helpers), Liquid types too.
@@ -729,8 +727,8 @@ export async function previewDocument(handle, { settings = {}, context = sampleC
   const absolute = (text) => text.replace(/(["'(\s,])samples\//g, `$1${assetBase}samples/`);
   body = absolute(body);
   const previewJson = absolute(data);
-  const demo = interactive ? `<script>window.PS_DEMO=${absolute(JSON.stringify(demoData(context)).replace(/</g, "\\u003c"))};<\/script><script>${readDemoRuntime()}<\/script>` : "";
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${STAGE_CSS}</style><style>${assetCss}</style></head><body class="${interactive ? "is-demo" : ""}">${body}<script>window.PS_PREVIEW_DATA=${previewJson};<\/script>${demo}<script>${js}<\/script></body></html>`;
+  const demo = interactive ? `<script>window.PS_DEMO=${absolute(JSON.stringify(demoData(context)).replace(/</g, "\\u003c"))};</script><script>${readDemoRuntime()}</script>` : "";
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${STAGE_CSS}</style><style>${assetCss}</style></head><body class="${interactive ? "is-demo" : ""}">${body}<script>window.PS_PREVIEW_DATA=${previewJson};</script>${demo}<script>${js}</script></body></html>`;
 }
 
 /** The demo store's catalog and cart for the runtime (app/preview/demo-store.js). */

@@ -52,7 +52,7 @@ const inFlight = new Map<string, Promise<PixelStatus>>();
 /** shopId -> when this process last saw the pixel active (skips the DB read). */
 const okAt = new Map<string, number>();
 
-export function appEndpoint() {
+function appEndpoint() {
   return (process.env.SHOPIFY_APP_URL || "").replace(/\/+$/, "");
 }
 

@@ -10,7 +10,7 @@ interface Group {
 }
 
 /** Splits the definition at its "header" entries into groups. */
-export function groupSettings(defs: SettingDef[]): Group[] {
+function groupSettings(defs: SettingDef[]): Group[] {
   const groups: Group[] = [];
   for (const setting of defs) {
     if (setting.type === "header") groups.push({ title: setting.content ?? "", settings: [] });
@@ -51,7 +51,7 @@ const plural = (noun: string) =>
   /[^aeiou]y$/i.test(noun) ? `${noun.slice(0, -1)}ies` : /(s|x|ch|sh)$/i.test(noun) ? `${noun}es` : `${noun}s`;
 
 /** The section's own "Style" group: shown in the Design tab, not with the content. */
-export const isStyleGroup = (title: string) => /^(style|design|look)$/i.test(title.trim());
+const isStyleGroup = (title: string) => /^(style|design|look)$/i.test(title.trim());
 export function styleDefs(defs: SettingDef[]): SettingDef[] {
   return groupSettings(defs)
     .filter((group) => isStyleGroup(group.title))
@@ -351,7 +351,7 @@ const toHtml = (text: string) =>
     .map((part) => `<p>${part.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "<br>")}</p>`)
     .join("");
 
-export function Field({
+function Field({
   setting,
   value,
   onChange,

@@ -28,7 +28,7 @@ export function copyText(text: string): Promise<boolean> {
   );
 }
 
-export function copiedToast(code: string) {
+function copiedToast(code: string) {
   shopify.toast.show(`Section ID ${code} copied — paste it into the ${THEME_BLOCK_NAME} block`, { duration: 8000 });
 }
 

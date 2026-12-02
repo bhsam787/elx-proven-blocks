@@ -34,7 +34,7 @@ export interface GuideSpot {
   bubble: "left" | "right";
 }
 
-export const GUIDE_BOT = { size: 64, width: 64, height: 76 };
+const GUIDE_BOT = { size: 64, width: 64, height: 76 };
 const SHOW_MS = 3800;
 const FLIGHT_MS = 900;
 

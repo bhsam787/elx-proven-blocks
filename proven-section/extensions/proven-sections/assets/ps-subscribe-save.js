@@ -67,8 +67,7 @@
 
     // The theme's product form (not ours), and its selling_plan field.
     function apply() {
-      const forms = [...document.querySelectorAll('form[action*="/cart/add"]')].filter((f) => f.querySelector('[name="id"]') && !f.closest(".ps"));
-      const form = window.PS?.productForm?.() || forms.find((f) => f.querySelector('[type="submit"], button:not([type]), [name="add"]')) || forms[0];
+      const form = PS.productForm();
       if (!form) return;
       const value = mode === "sub" ? String(planId) : "";
       const fields = [...form.querySelectorAll('[name="selling_plan"]')];

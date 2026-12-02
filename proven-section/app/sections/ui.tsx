@@ -107,7 +107,7 @@ export function SectionCard({
 }
 
 /** One bar per measured winning test, sorted from lowest to highest lift. */
-export function LiftBars({ series }: { series: number[] }) {
+function LiftBars({ series }: { series: number[] }) {
   if (!series.length) return null;
   const max = Math.max(...series.map((value) => Math.abs(value)), 0.01);
   return (

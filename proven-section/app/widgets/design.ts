@@ -71,7 +71,7 @@ export type StyleKey =
 
 /** What can differ on phones: sizes, spacing, alignment. Colors and fonts are shared. */
 export const MOBILE_KEYS = new Set<StyleKey>(["size", "ls", "lh", "align", "padY", "padX", "gap", "radius", "bw", "w", "h", "mt", "mb", "maxw", "place"]);
-export const PHONE_MEDIA = "(max-width: 749px)";
+const PHONE_MEDIA = "(max-width: 749px)";
 
 export type PartKind = "section" | "text" | "button" | "media" | "box" | "layout";
 
@@ -165,7 +165,7 @@ const LAYOUT_SUFFIX = new Set(
 );
 
 /** ".ps-alt__add-text" → "add-text". */
-export function partSuffix(selector: string) {
+function partSuffix(selector: string) {
   return selector.replace(/^\.ps-[a-z0-9-]+?__/, "");
 }
 

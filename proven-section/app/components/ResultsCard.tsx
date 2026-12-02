@@ -1,5 +1,6 @@
 import { Icon } from "./Icon";
 import { CountUp } from "./HeroMotion";
+import { money, num } from "./analytics-ui";
 
 /** The last 30 days, in a few numbers (home page). Null: nothing to show yet. */
 export interface HomeResults {
@@ -8,15 +9,6 @@ export interface HomeResults {
   views: number;
   currency: string;
 }
-
-function money(value: number, currency: string) {
-  try {
-    return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: 0 }).format(value);
-  } catch {
-    return `${Math.round(value).toLocaleString("en-US")} ${currency}`;
-  }
-}
-const num = (value: number) => Math.round(value).toLocaleString("en-US");
 
 /** Home: "Your results", last 30 days, with a link to the analytics page. */
 export function ResultsCard({ results }: { results: HomeResults | null }) {

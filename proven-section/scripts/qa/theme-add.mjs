@@ -1,6 +1,6 @@
 // QA: theme editor → "Add section" (template) → search our section by name →
 // add it → save the theme. Reports what the picker shows.
-//   node scripts/qa/theme-add.mjs "Delivery date promise" [template]
+//   node scripts/qa/theme-add.mjs "Delivery date promise" <template> <draftThemeId>
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,6 +9,10 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(here, "out", "theme");
 fs.mkdirSync(out, { recursive: true });
 const [name = "Delivery date promise", template = "product", themeId = "current"] = process.argv.slice(2);
+if (themeId === "current") {
+  console.error("This script saves the theme: pass a draft theme id (never the live theme).");
+  process.exit(1);
+}
 const slug = name.toLowerCase().replace(/\W+/g, "-");
 const browser = await chromium.connectOverCDP("http://localhost:9333");
 const context = browser.contexts()[0];

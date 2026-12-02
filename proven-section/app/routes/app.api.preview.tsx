@@ -2,7 +2,7 @@ import type { ActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
 import { sectionPreview, showcaseContext, storeContext, type Stage } from "../services/preview.server";
 import { cleanSettings, WIDGET_DEFS, type Settings } from "../widgets/registry";
-import { scopeCss } from "../css/scope.server";
+import { scopeCss } from "../css/scope";
 
 /** The editor's live preview: renders the block with unsaved settings. */
 export const action = async ({ request }: ActionFunctionArgs) => {

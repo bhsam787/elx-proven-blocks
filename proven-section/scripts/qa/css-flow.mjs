@@ -8,7 +8,13 @@ import { PrismaClient } from "@prisma/client";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(here, "out", "admin");
 const prisma = new PrismaClient();
-const widget = await prisma.widget.findFirst({ where: { type: process.argv[2] ?? "delivery-promise" } });
+// Only a QA test widget (named "QA …"): this script saves CSS, never into a merchant-facing widget.
+const widget = await prisma.widget.findFirst({ where: { type: process.argv[2] ?? "delivery-promise", name: { startsWith: "QA" } } });
+if (!widget) {
+  console.error("No QA widget (name starting with \"QA\") of this type: create one first.");
+  await prisma.$disconnect();
+  process.exit(1);
+}
 const browser = await chromium.connectOverCDP("http://localhost:9333");
 const context = browser.contexts()[0];
 const page = context.pages().find((p) => p.url().includes("admin.shopify.com"));

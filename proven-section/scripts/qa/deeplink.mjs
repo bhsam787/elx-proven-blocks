@@ -10,6 +10,10 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(here, "out", "theme");
 fs.mkdirSync(out, { recursive: true });
 const [handle = "delivery-promise", template = "product", target = "mainSection", themeId = "current"] = process.argv.slice(2);
+if (process.env.SAVE && (!themeId || themeId === "current")) {
+  console.error("SAVE=1 needs a draft theme id (never the live theme).");
+  process.exit(1);
+}
 const apiKey = fs.readFileSync(path.join(here, "../../shopify.app.toml"), "utf8").match(/client_id = "([^"]+)"/)[1];
 
 const browser = await chromium.connectOverCDP("http://localhost:9333");

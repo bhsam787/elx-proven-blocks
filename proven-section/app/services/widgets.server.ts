@@ -10,7 +10,7 @@ import {
   type Settings,
 } from "../widgets/registry";
 import { findSection } from "../sections/catalog";
-import { scopeCss } from "../css/scope.server";
+import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss } from "../widgets/design";
 import { CUSTOM_CSS_MAX } from "../css/cssTools";
 
@@ -39,31 +39,24 @@ export async function customCssOf(ids: string[]): Promise<Record<string, string>
   return Object.fromEntries(rows.map((row) => [row.id, row.customCss ?? ""]));
 }
 
-export async function setCustomCss(id: string, css: string) {
+async function setCustomCss(id: string, css: string) {
   await prisma.$executeRaw`UPDATE "Widget" SET "customCss" = ${css.slice(0, CUSTOM_CSS_MAX)} WHERE "id" = ${id}`;
-}
-
-export async function listWidgets(shopId: string) {
-  return prisma.widget.findMany({
-    where: { shopId },
-    orderBy: [{ updatedAt: "desc" }],
-  });
 }
 
 export async function getWidget(shopId: string, id: string) {
   return prisma.widget.findFirst({ where: { shopId, id } });
 }
 
-/** A new widget of this type with its default settings. */
-/**
- * Default settings for a new widget. A fixed date default would expire (a
- * countdown made next year would hide itself), so date settings start 7 days out.
- */
+/** Example discount-code settings (type, setting id) that a new widget starts blank. */
 const EXAMPLE_CODES: [string, string][] = [
   ["promo-code-box", "code"],
   ["discount-applied", "offers"],
 ];
 
+/**
+ * Default settings for a new widget. A fixed date default would expire (a
+ * countdown made next year would hide itself), so date settings start 7 days out.
+ */
 function freshDefaults(type: string) {
   const settings = defaultSettings(type);
   if (typeof settings.end_at === "string" && /^\d{4}-\d{2}-\d{2}/.test(settings.end_at)) {
@@ -167,7 +160,7 @@ export async function duplicateWidget(shopId: string, id: string) {
  * The storefront copy of every widget: settings per widget, plus a full copy
  * per translated language (Liquid can't merge objects).
  */
-export function compileWidgets(
+function compileWidgets(
   widgets: Widget[],
   cssById: Record<string, string> = {},
   /** Widgets in an on-store A/B test: id -> % of visitors who see it (`t`). */
@@ -220,6 +213,16 @@ async function installationId(admin: AdminApiContext, shopId: string) {
   return id as string;
 }
 
+/** Writes one app-data JSON metafield (namespace "proven"); throws on user errors. */
+async function setAppMetafield(admin: AdminApiContext, ownerId: string, key: string, value: string) {
+  const response = await admin.graphql(SET, {
+    variables: { metafields: [{ ownerId, namespace: NAMESPACE, key, type: "json", value }] },
+  });
+  const result = await response.json();
+  const errors = result.data?.metafieldsSet?.userErrors ?? [];
+  if (errors.length) throw new Error(errors.map((e: { message: string }) => e.message).join("; "));
+}
+
 /** Writes every widget to the storefront (app-data metafield). */
 export async function publishWidgets(admin: AdminApiContext, shopId: string) {
   const [widgets, cssRows, ownerId] = await Promise.all([
@@ -232,15 +235,7 @@ export async function publishWidgets(admin: AdminApiContext, shopId: string) {
   const testSplitById = Object.fromEntries(
     cssRows.filter((row) => row.testMode).map((row) => [row.id, row.testSplit || 50]),
   );
-  const value = JSON.stringify(compileWidgets(widgets, cssById, testSplitById));
-  const response = await admin.graphql(SET, {
-    variables: {
-      metafields: [{ ownerId, namespace: NAMESPACE, key: KEY, type: "json", value }],
-    },
-  });
-  const result = await response.json();
-  const errors = result.data?.metafieldsSet?.userErrors ?? [];
-  if (errors.length) throw new Error(errors.map((e: { message: string }) => e.message).join("; "));
+  await setAppMetafield(admin, ownerId, KEY, JSON.stringify(compileWidgets(widgets, cssById, testSplitById)));
 }
 
 /**
@@ -251,11 +246,5 @@ export async function publishWidgets(admin: AdminApiContext, shopId: string) {
  */
 export async function setPendingWidget(admin: AdminApiContext, shopId: string, code: string) {
   const ownerId = await installationId(admin, shopId);
-  const value = JSON.stringify({ c: code, at: Math.floor(Date.now() / 1000) });
-  const response = await admin.graphql(SET, {
-    variables: { metafields: [{ ownerId, namespace: NAMESPACE, key: "pending", type: "json", value }] },
-  });
-  const result = await response.json();
-  const errors = result.data?.metafieldsSet?.userErrors ?? [];
-  if (errors.length) throw new Error(errors.map((e: { message: string }) => e.message).join("; "));
+  await setAppMetafield(admin, ownerId, "pending", JSON.stringify({ c: code, at: Math.floor(Date.now() / 1000) }));
 }

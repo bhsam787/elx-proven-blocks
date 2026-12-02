@@ -720,7 +720,7 @@ function SectionTable({
                 <Icon name="eye" size={14} />
                 <span>
                   <b>{unseen.length} not seen yet</b> · no shopper saw {unseen.length === 1 ? "it" : "them"} in this
-                  period. Check they're on your theme with the right section ID.
+                  period. Check they&apos;re on your theme with the right section ID.
                 </span>
               </summary>
               <div className="pv-ap-unseen__list">

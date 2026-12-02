@@ -30,7 +30,7 @@ export const PREVIEW_DEVICES: PreviewDevice[] = [
 export const DEFAULT_DEVICE = PREVIEW_DEVICES[1];
 export const deviceLabel = (device: PreviewDevice) => `${device.label} (${device.width} × ${device.height})`;
 
-export const starterCss = (root: string) => `/* Custom CSS for this section only. It never touches your theme.
+const starterCss = (root: string) => `/* Custom CSS for this section only. It never touches your theme.
    Type "." to see the section's parts, or "var(--" for its colors.
    Tip: switch the preview to Select and click any part.
    Example:

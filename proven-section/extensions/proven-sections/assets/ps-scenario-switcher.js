@@ -58,7 +58,7 @@
         }
       }
       const match = variantFor(value);
-      const field = [...document.querySelectorAll('form[action*="/cart/add"] [name="id"]')].find((f) => !f.closest(".ps"));
+      const field = PS.productForm()?.querySelector('[name="id"]');
       if (match && field) {
         field.value = match.id;
         field.dispatchEvent(new Event("change", { bubbles: true }));
