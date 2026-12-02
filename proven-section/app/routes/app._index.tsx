@@ -42,7 +42,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     await Promise.all(
       trending.map(async (entry) => [
         entry.id,
-        await sectionPreview(entry.id, showcaseContext(), { stage: thumbStage(entry.id), highlight: false }),
+        await sectionPreview(entry.id, showcaseContext(), { stage: thumbStage(), highlight: false, interactive: true }),
       ]),
     ),
   );

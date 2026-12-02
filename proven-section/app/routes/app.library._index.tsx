@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { useFetcher, useLoaderData, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
@@ -20,7 +20,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     await Promise.all(
       entries.map(async (entry) => [
         entry.id,
-        await sectionPreview(entry.id, context, { stage: thumbStage(entry.id), highlight: false }),
+        await sectionPreview(entry.id, context, { stage: thumbStage(), highlight: false, interactive: true }),
       ]),
     ),
   );
@@ -66,6 +66,23 @@ export default function Library() {
   const [params, setParams] = useSearchParams();
   const fetcher = useFetcher<typeof action>();
   const [query, setQuery] = useState("");
+  // Desktop: the section alone. Mobile: the whole demo page in a phone. Remembered per browser.
+  const [view, setView] = useState<"desktop" | "mobile">("desktop");
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("elx:library-view") === "mobile") setView("mobile");
+    } catch {
+      /* storage blocked: keep desktop */
+    }
+  }, []);
+  const chooseView = (next: "desktop" | "mobile") => {
+    setView(next);
+    try {
+      localStorage.setItem("elx:library-view", next);
+    } catch {
+      /* storage blocked */
+    }
+  };
   const goal = params.get("goal");
   const page = params.get("page");
   const onlySaved = params.get("saved") === "1";
@@ -152,6 +169,20 @@ export default function Library() {
               )}
             </label>
             <div className="pv-lf__tools">
+              <div className="pv-seg pv-seg--sm" role="group" aria-label="Preview on">
+                {(["desktop", "mobile"] as const).map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    className={view === item ? "is-on" : undefined}
+                    aria-pressed={view === item}
+                    onClick={() => chooseView(item)}
+                  >
+                    <Icon name={item === "desktop" ? "desktop" : "phone"} size={15} />
+                    {item === "desktop" ? "Desktop" : "Mobile"}
+                  </button>
+                ))}
+              </div>
               <label className="pv-lf__sort">
                 <span>Sort</span>
                 <select
@@ -256,7 +287,7 @@ export default function Library() {
         </div>
 
         {shown.length ? (
-          <div className="pv-grid">
+          <div className={`pv-grid${view === "desktop" ? " pv-grid--desk" : ""}`}>
             {shown.map((entry, index) => (
               <SectionCard
                 key={entry.id}
@@ -264,6 +295,7 @@ export default function Library() {
                 thumb={thumbs[entry.id] ?? null}
                 index={index}
                 inUse={inUse[entry.id] ?? 0}
+                device={view}
                 saved={savedSet.has(entry.id)}
                 onToggleSave={() =>
                   fetcher.submit({ intent: "toggle-save", sectionId: entry.id }, { method: "post" })

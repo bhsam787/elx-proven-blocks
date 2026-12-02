@@ -17,6 +17,7 @@ export function PreviewFrame({
   fit = true,
   minHeight = 120,
   maxHeight,
+  contain,
   live = false,
   title = "Preview",
   className = "",
@@ -27,6 +28,8 @@ export function PreviewFrame({
   fit?: boolean;
   minHeight?: number;
   maxHeight?: number;
+  /** Thumbnails: shrink further so the whole page fits this height, centered. */
+  contain?: number;
   live?: boolean;
   title?: string;
   className?: string;
@@ -36,6 +39,7 @@ export function PreviewFrame({
   const wrap = useRef<HTMLDivElement>(null);
   const frames = [useRef<HTMLIFrameElement>(null), useRef<HTMLIFrameElement>(null)];
   const [scale, setScale] = useState(1);
+  const [boxWidth, setBoxWidth] = useState(0);
   const [height, setHeight] = useState(minHeight);
   // Two slots: the shown page and the one loading behind it.
   const [docs, setDocs] = useState<[string, string | null]>([html, null]);
@@ -50,7 +54,10 @@ export function PreviewFrame({
   useIsoLayoutEffect(() => {
     if (!fit || !wrap.current) return;
     const element = wrap.current;
-    const update = () => setScale(Math.min(1, element.clientWidth / width));
+    const update = () => {
+      setScale(Math.min(1, element.clientWidth / width));
+      setBoxWidth(element.clientWidth);
+    };
     update();
     const observer = new ResizeObserver(update);
     observer.observe(element);
@@ -61,7 +68,9 @@ export function PreviewFrame({
     if (index !== activeRef.current) return;
     const doc = frames[index].current?.contentDocument;
     if (!doc?.documentElement) return;
-    setHeight(Math.max(minHeight, Math.ceil(doc.documentElement.scrollHeight)));
+    // contain: the body's own height (the page's can't shrink below the frame's).
+    const content = contain ? doc.body.scrollHeight : doc.documentElement.scrollHeight;
+    setHeight(Math.max(contain ? 40 : minHeight, Math.ceil(content)));
   };
 
   /** A frame finished loading: make it the shown one and follow its height. */
@@ -112,11 +121,14 @@ export function PreviewFrame({
     shown(index);
   };
 
-  const visibleHeight = maxHeight ? Math.min(height * scale, maxHeight) : height * scale;
+  // contain: the smaller of "fit the width" and "fit the whole page in the box".
+  const fitScale = contain ? Math.min(scale, contain / height) : scale;
+  const offset = contain && boxWidth ? Math.max(0, (boxWidth - width * fitScale) / 2) : 0;
+  const visibleHeight = maxHeight ? Math.min(height * fitScale, maxHeight) : height * fitScale;
   const style = (index: number): React.CSSProperties => ({
     width,
     height,
-    transform: scale === 1 ? undefined : `scale(${scale})`,
+    transform: fitScale === 1 && !offset ? undefined : `translateX(${offset}px) scale(${fitScale})`,
     ...(index === active ? {} : { position: "absolute", inset: "0 auto auto 0", visibility: "hidden", pointerEvents: "none" }),
   });
   return (

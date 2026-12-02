@@ -133,9 +133,8 @@
 }
 .pv-chip--trending {
   border-color: transparent;
-  background: linear-gradient(100deg, #fc4c02, #ff9800);
-  color: #fff;
-  box-shadow: 0 4px 12px -6px rgba(252, 76, 2, 0.8);
+  background: #ffd6a4;
+  color: #5e4200;
 }
 .pv-chip--free {
   border-color: transparent;
@@ -149,8 +148,8 @@
 }
 .pv-chip--live {
   border-color: transparent;
-  background: var(--pv-green);
-  color: #fff;
+  background: #cdfee1;
+  color: #0c5132;
 }
 .pv-chip--winner {
   border-color: transparent;
@@ -178,58 +177,126 @@
 }
 
 /* ---------- Section cards ---------- */
+/* Four tiles per row (user), so the previews are big enough to read. */
 .pv-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
 }
+@media (max-width: 1000px) {
+  .pv-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .pv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 500px) {
+  .pv-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Desktop view: 3 per row, so the page inside the browser window stays readable. */
+.pv-grid.pv-grid--desk {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1000px) {
+  .pv-grid.pv-grid--desk {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .pv-grid.pv-grid--desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Section tiles, the way Chopi shows templates: a stage with the live
+   section (or a phone with the whole page), then name, proof and actions. */
 .pv-card {
-  position: relative;
   display: flex;
   flex-direction: column;
+  height: 100%;
   overflow: hidden;
-  border: 1px solid var(--pv-line);
-  border-radius: var(--pv-radius);
-  background: var(--pv-card);
-  box-shadow: var(--pv-shadow);
-  color: var(--pv-ink);
-  text-decoration: none;
-  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s;
-  animation: pv-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  border: 1px solid #ebebeb;
+  border-radius: 16px;
+  background: #fff;
+  color: #1a1a1a;
+  animation: pv-rise 0.4s ease both;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
-.pv-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--pv-shadow-lift);
+@media (hover: hover) {
+  .pv-card:hover {
+    border-color: #dcdcdc;
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.3);
+    transform: translateY(-3px);
+  }
 }
-.pv-card__thumb {
+/* Chopi's stage: a soft backdrop tinted with the section's accent color,
+   room for the ribbon above and air all around the phone. */
+.pv-card__stage {
+  --pv-stage-tint: #8a8a8a;
   position: relative;
-  height: 220px;
-  overflow: hidden;
-  border-bottom: 1px solid var(--pv-line);
+  padding: 58px 20px 44px;
   background:
-    radial-gradient(70% 70% at 50% 0%, rgba(252, 76, 2, 0.12), transparent 70%),
-    linear-gradient(180deg, #f8fafc, #f4f6f8);
-  cursor: pointer;
+    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--pv-stage-tint) 22%, transparent), transparent 70%),
+    color-mix(in srgb, var(--pv-stage-tint) 7%, #f7f7f7);
 }
-.pv-card__thumb .pv-frame {
-  position: absolute;
-  inset: 48px 18px auto;
+.pv-card__stage.is-page {
+  display: grid;
+  place-items: center;
 }
-.pv-card__thumb::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 44px;
-  background: linear-gradient(180deg, rgba(244, 242, 250, 0), #f4f6f8);
-  pointer-events: none;
+.pv-card__stage.is-desktop {
+  padding: 56px 14px 34px;
 }
-.pv-card__badges {
+.pv-thumbstage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.pv-thumbframe {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 10px 24px -14px rgba(0, 0, 0, 0.3);
+  transition: height 0.25s ease;
+}
+.pv-thumbframe iframe {
+  display: block;
+  border: 0;
+  background: #fff;
+  transform-origin: 0 0;
+}
+.pv-card__ribbons {
   position: absolute;
+  z-index: 1;
   top: 12px;
   left: 12px;
-  z-index: 2;
   display: flex;
   gap: 6px;
+  max-width: calc(100% - 64px);
+}
+/* Card badges keep their original loud look: they sit on a tinted stage. */
+.pv-card__ribbons .pv-chip {
+  font-size: 11.5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.pv-card__ribbons .pv-chip--trending {
+  background: linear-gradient(100deg, #fc4c02, #ff9800);
+  color: #fff;
+  box-shadow: 0 4px 12px -6px rgba(252, 76, 2, 0.8);
+}
+.pv-card__ribbons .pv-chip--live {
+  background: var(--pv-green, #43a047);
+  color: #fff;
 }
 .pv-card__save {
   position: absolute;
@@ -238,78 +305,416 @@
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--pv-line);
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--pv-muted);
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #616161;
   cursor: pointer;
-  transition: transform 0.15s, color 0.15s;
+  transition:
+    color 0.15s,
+    transform 0.15s;
 }
 .pv-card__save:hover {
+  color: #303030;
   transform: scale(1.08);
-  color: var(--pv-flame);
 }
 .pv-card__save.is-on {
-  color: #ff3d6e;
+  color: #e51c00;
 }
 .pv-card__save.is-on svg {
   fill: currentColor;
+  animation: pv-pop 0.3s ease;
 }
-.pv-card__body {
+@keyframes pv-pop {
+  50% {
+    transform: scale(1.25);
+  }
+}
+.pv-card__info {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 10px;
-  padding: 16px 18px 18px;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  border-top: 1px solid #f1f1f1;
 }
 .pv-card__name {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 720;
-  letter-spacing: -0.015em;
+  color: #1a1a1a;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.pv-card__name:hover {
+  text-decoration: underline;
 }
 .pv-card__tagline {
-  margin: -4px 0 0;
-  color: var(--pv-muted);
+  display: -webkit-box;
+  overflow: hidden;
+  color: #616161;
   font-size: 13px;
   line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  /* Always two lines tall, so proof, chips and buttons line up across a row. */
+  min-height: calc(2 * 1.45em);
 }
+/* The proof: the reason to pick a section. A clean KPI tile, the card's focal point. */
 .pv-card__proof {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
-  margin-top: 2px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #f8fafc, #f4f6f8);
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: 4px 12px;
+  margin: 6px 0 4px;
+  padding: 12px 14px 0;
+  overflow: hidden;
+  border: 1px solid #e6e8eb;
+  border-radius: 14px;
+  background:
+    radial-gradient(90% 120% at 0% 0%, rgba(22, 163, 74, 0.07), transparent 60%),
+    #fff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
-.pv-card__proof div {
+.pv-card:hover .pv-card__proof {
+  border-color: #bfe5cd;
+  box-shadow: 0 6px 18px -10px rgba(22, 163, 74, 0.45);
+}
+.pv-card__proofEyebrow {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #6b7280;
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pv-card__proofEyebrow em {
+  font-size: 13px;
+  font-style: normal;
+  line-height: 1;
+}
+.pv-card__liftMain {
   display: grid;
-  gap: 1px;
+  min-width: 0;
+  padding-top: 2px;
 }
-.pv-card__proof b {
-  font-size: 15px;
-  font-weight: 750;
-  letter-spacing: -0.01em;
+.pv-card__liftMain b {
+  width: fit-content;
+  background: linear-gradient(120deg, #15803d, #22c55e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
 }
-.pv-card__proof b.is-green {
-  color: var(--pv-green);
+.pv-card__liftMain > span {
+  margin-top: 2px;
+  color: #4b5563;
+  font-size: 12px;
+  font-weight: 550;
 }
-.pv-card__proof span {
-  color: var(--pv-muted);
+/* A small rising area chart in its own column, right of the lift. */
+.pv-card__proofGraph {
+  position: relative;
+  align-self: stretch;
+  min-width: 48px;
+  margin: 6px 4px 2px 6px;
+}
+.pv-card__proofGraph svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* The end point: where the lift lands. */
+.pv-card__proofGraph i {
+  position: absolute;
+  top: calc(4 / 60 * 100%);
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18);
+  transform: translate(50%, -50%);
+}
+.pv-card__proofStats {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 10px -14px 0;
+  border-top: 1px solid #eef0f2;
+  background: #fff;
+}
+.pv-card__proofStats > span {
+  padding: 8px 14px 9px;
+  color: #6b7280;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.pv-card__proofStats > span + span {
+  border-left: 1px solid #eef0f2;
+}
+.pv-card__proofStats b {
+  color: #111827;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pv-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+.pv-card__chip,
+.pv-card__chips .pv-chip {
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: #f1f1f1;
+  color: #4a4a4a;
   font-size: 11px;
-  line-height: 1.3;
+  font-weight: 550;
 }
-.pv-card__foot {
+.pv-card__chips .pv-chip--free {
+  background: #cdfee1;
+  color: #0c5132;
+}
+.pv-card__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+/* Mobile view: a phone with the whole demo page, the section highlighted. */
+.pv-cardphone {
+  width: fit-content;
+  padding: 7px;
+  border-radius: 32px;
+  background: #1a1a1a;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.2),
+    0 24px 40px -22px rgba(0, 0, 0, 0.55);
+}
+.pv-cardphone__screen {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  contain: paint;
+  border-radius: 24px;
+  background: #fff;
+}
+.pv-cardphone__screen .pv-thumbframe {
+  border-radius: 0;
+  box-shadow: none;
+}
+/* Desktop view: the whole demo page in a browser window, the section highlighted. */
+.pv-carddesk {
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.45);
+}
+.pv-carddesk__bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-bottom: 1px solid #ececec;
+  background: #f6f6f6;
+}
+.pv-carddesk__bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.pv-carddesk__bar i:nth-child(2) {
+  background: #febc2e;
+}
+.pv-carddesk__bar i:nth-child(3) {
+  background: #28c840;
+}
+.pv-carddesk__bar span {
+  flex: 1;
+  max-width: 60%;
+  margin: 0 auto;
+  padding: 2px 10px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+  color: #8a8a8a;
+  font-size: 10px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pv-carddesk__screen {
+  position: relative;
+  overflow: hidden;
+  contain: paint;
+}
+.pv-carddesk__screen .pv-thumbframe {
+  border-radius: 0;
+  box-shadow: none;
+}
+.pv-cardphone__loading {
+  height: 100%;
+  background: linear-gradient(100deg, #f4f4f4 30%, #ebebeb 50%, #f4f4f4 70%);
+  background-size: 200% 100%;
+  animation: pv-shimmer 1.2s linear infinite;
+}
+@keyframes pv-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv-card {
+    transition: none;
+  }
+  .pv-card:hover {
+    transform: none;
+  }
+}
+
+/* Full preview dialog: the live section on desktop, tablet or phone. */
+.pv-fullpreview {
+  width: calc(100vw - 48px);
+  max-width: 1320px;
+  height: calc(100vh - 48px);
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+.pv-fullpreview[open] {
+  display: flex;
+  flex-direction: column;
+  animation: pv-dialog-in 0.22s ease;
+}
+.pv-fullpreview::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+@keyframes pv-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+.pv-fullpreview__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px 14px 22px;
+  border-bottom: 1px solid #ebebeb;
+}
+.pv-fullpreview__title {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+.pv-fullpreview__title strong {
+  font-size: 16px;
+  font-weight: 650;
+}
+.pv-fullpreview__what {
+  overflow: hidden;
+  color: #616161;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pv-seg--sm button {
+  padding: 5px 10px;
+  font-size: 12.5px;
+}
+.pv-fullpreview__close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #616161;
+  cursor: pointer;
+}
+.pv-fullpreview__close:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #303030;
+}
+.pv-fullpreview__stage {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 24px;
+  overflow: hidden;
+  background: #f1f1f1;
+}
+.pv-fullpreview__device {
+  max-width: 100%;
+  transition: width 0.3s ease;
+}
+.pv-fullpreview__device .pv-thumbframe {
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 12px 32px -16px rgba(0, 0, 0, 0.3);
+}
+.pv-fullpreview__foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 4px;
+  gap: 16px;
+  padding: 12px 16px 12px 22px;
+  border-top: 1px solid #ebebeb;
+}
+.pv-fullpreview__proof {
+  color: #616161;
+  font-size: 13px;
+}
+.pv-fullpreview__proof b {
+  color: #0c5132;
+  font-size: 15px;
+}
+@media (max-width: 700px) {
+  .pv-fullpreview__head {
+    flex-wrap: wrap;
+  }
+  .pv-fullpreview__what {
+    display: none;
+  }
+  .pv-fullpreview__stage {
+    padding: 12px;
+  }
 }
 
 /* ---------- Preview frames ---------- */
@@ -6054,31 +6459,6 @@ a.pv-ap__row:hover .pv-ap__name b {
   .pv-grid--trio {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-/* Three cards in a row: compact chips, stats sized to their labels. */
-.pv-grid--trio .pv-card__body .pv-chips {
-  flex-wrap: nowrap;
-  gap: 5px;
-  overflow: hidden;
-}
-.pv-grid--trio .pv-card__body .pv-chip {
-  flex: none;
-  padding: 3px 9px;
-  font-size: 11.5px;
-}
-.pv-grid--trio .pv-card__proof {
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 4px 14px;
-}
-.pv-grid--trio .pv-card__proof span {
-  white-space: nowrap;
-}
-.pv-grid--trio .pv-card__body .pv-chip {
-  padding: 3px 8px;
-  font-size: 11px;
-}
-.pv-grid--trio .pv-card__body .pv-chips {
-  gap: 4px;
 }
 
 /* ---------- Home: support hub + review ---------- */

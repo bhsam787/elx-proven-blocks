@@ -43,7 +43,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
         updatedAt: widget.updatedAt.toISOString(),
         addUrl: section ? addToThemeUrl(session.shop, process.env.SHOPIFY_API_KEY || "", section) : null,
         thumb: await sectionPreview(widget.type, context, {
-          stage: thumbStage(widget.type),
+          stage: thumbStage(),
           highlight: false,
           settings: widget.settings as Settings,
         }),

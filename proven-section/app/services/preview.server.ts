@@ -170,9 +170,15 @@ export function showcaseContext(): Context {
 
 export type Stage = "product" | "cart" | "section" | "header" | "bare" | "mini";
 
-/** Library cards: product-page blocks show in a compact buy box. */
-export function thumbStage(id: string): Stage {
-  return stageFor(id) === "product" ? "mini" : "bare";
+/** Cards show the section alone, with no product page around it (user, 2026-12-03). */
+export function thumbStage(): Stage {
+  return "bare";
+}
+
+/** Library cards in Mobile view: the whole demo page around the section (a page section if it has none). */
+export function phoneStage(id: string): Stage {
+  const stage = stageFor(id);
+  return stage === "bare" || stage === "mini" ? "section" : stage;
 }
 
 export function stageFor(id: string): Stage {
