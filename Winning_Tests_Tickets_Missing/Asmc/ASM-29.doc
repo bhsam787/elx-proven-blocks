@@ -1,0 +1,126 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[ASM-29] Collapse and re-design discount code field in cart drawer (v1) / hide discount code field in cart drawer (v2) - ABC test</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/ASM-29">ASM-29</a>] Collapse and re-design discount code field in cart drawer (v1) / hide discount code field in cart drawer (v2) - ABC test</h2><p>Created: 30/Jun/25 1:37 AM &nbsp; Updated: 08/Dec/25 2:17 PM &nbsp; Resolved: 10/Sep/25 4:24 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Asmc</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Rafiul Shan</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<p>Variation B</p>
+<pre>GIVEN the user navigates to any page and adds a product to the cart
+WHEN the cart drawer opens
+THEN the discount code field remains collapsed on default and the layout of the discount field (both in closed and open state) is updated as per the prototype
+AND
+WHEN the user clicks on the field
+THEN the field exposes. The functionality of entering a discount code and checking its validation must be same as in control.
+AND
+WHEN the user opens the discount field, closes the cart drawer, and then reopens the cart drawer or the page gets loaded
+THEN the discount field appears to be opened, i.e., the discount field should retain the state from the users last interaction. For example, if the user opens the field, enters a discount code, and leaves it open, it should remain open when the cart drawer is reopened. However, if the user enters a discount code, then manually closes the field, it should remain closed when the cart drawer is re-opened
+AND
+WHEN the user enters an invalid code
+THEN the error message "Code gilt nicht für Artikel im Warenkorb." should appear as per the prototype</pre>
+<p>Variation C</p>
+<pre>GIVEN the user navigates to any page and adds a product to the cart
+WHEN the cart drawer opens
+THEN the discount code field is completely removed</pre>
+<p><b>NOTE:</b> </p>
+<ul>
+	<li>Through the Cart drawer, only 1 discount code can be applied in the Control. Multiple discount code doesn’t get applied when the user applies multiple codes on the Cart drawer. Only 1 code gets applied replacing the other one. Multiple discount codes only appears when the user applies multiple combinable discount codes in the Checkout and reverts back to the Cart drawer on the Control: <a href="https://screenrec.com/share/yNW8n4Lk2P">https://screenrec.com/share/yNW8n4Lk2P</a> . Check the scenarios accordingly</li>
+	<li>In the Control, if we apply multiple combinable code in the Checkout and then revert back to the Cart drawer and delete any one of them, both gets deleted: <a href="https://screenrec.com/share/yNW8n4Lk2P">https://screenrec.com/share/yNW8n4Lk2P</a> , so it will remain as it is in the Control.</li>
+	<li>Some discount codes doesn’t get applied when the user has entered an address as you can see here: <a href="https://screenrec.com/share/jVpZD7quGv">https://screenrec.com/share/jVpZD7quGv</a> . In case of wrong input also, the discount code disappears. So for both the cases, we will show the text “Code gilt nicht für Artikel im Warenkorb.“ as given on the figma design.</li>
+	<li>For Variation C, we won’t show the discount code field, but if a user applies a discount code in the Checkout and reverts back to the Cart drawer, we will display the discounted amount in the product price and the ATC button, same as in the Control along with the applied discount code on the product, which appears for some specific discount codes (Commander10). But we won’t show the applied discount code present below the discount field section as in Variation C, we are removing the discount field section: <a href="http://screenrec.com/share/YyE6zvrQLc">http://screenrec.com/share/YyE6zvrQLc</a>. For some codes, if we revert back to the Cart drawer by applying discount code in the Checkout, only the discounted amount appears on ATC button, no discount code appears on the product or discounted amount shows over the product (BW15TACTICAL2). So, we will keep all these as it is, just remove the discount field section, along with the applied code: <a href="https://screenrec.com/share/uvSX2Rix4K">https://screenrec.com/share/uvSX2Rix4K</a></li>
+	<li>The dropdown should open and close by clicking on the entire marked area: <a href="https://screenrec.com/share/QJsBSOHZYg">https://screenrec.com/share/QJsBSOHZYg</a></li>
+	<li>A prototype link is attached in the design regarding the opening and closing of the dropdown, provide the animation both in Desktop and Mobile</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.asmc.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;, &#39;Austria&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Cart Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>When at least one product remains added to the Cart and the Cart drawer gets opened</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p>Add the following goals in ABlyft:</p>
+<ul>
+	<li>enter a discount code (control + v1)</li>
+	<li>click the jetzt sicher zur kasse cta (control, v1 + v2)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF the discount code field is collapsed or hidden in the cart drawer,  <br/>
+THEN the ARPU will increase,  <br/>
+BECAUSE it reduces decision fatigue by simplifying the checkout process, leading to a smoother user experience and less distraction from completing the purchase.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/GvAowX5uPnoKuOtcygmQTu/ASM-29-%7C-Collapse-discount-code-field-in-cart-drawer--v1----hide-discount-code-field-in-cart-drawer?node-id=8-1866">https://www.figma.com/design/GvAowX5uPnoKuOtcygmQTu/ASM-29-%7C-Collapse-discount-code-field-in-cart-drawer--v1----hide-discount-code-field-in-cart-drawer?node-id=8-1866</a> </p>
+<p>Desktop: <a href="https://www.figma.com/design/GvAowX5uPnoKuOtcygmQTu/ASM-29-%7C-Collapse-discount-code-field-in-cart-drawer--v1----hide-discount-code-field-in-cart-drawer?node-id=103-111">https://www.figma.com/design/GvAowX5uPnoKuOtcygmQTu/ASM-29-%7C-Collapse-discount-code-field-in-cart-drawer--v1----hide-discount-code-field-in-cart-drawer?node-id=103-111</a>  </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-2">https://driperium.atlassian.net/browse/ASM-2</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-27">https://driperium.atlassian.net/browse/ASM-27</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-28">https://driperium.atlassian.net/browse/ASM-28</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-26">https://driperium.atlassian.net/browse/ASM-26</a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://www.asmc.de/">https://www.asmc.de/</a><br/>
+2. add a product to your cart<br/>
+3. look at the cart drawer</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1GTWqZV-BXXaKIUhQOQnip4sKOVw2PENm/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1GTWqZV-BXXaKIUhQOQnip4sKOVw2PENm/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Assets 3: Discount Code:</td><td><p>Order : </p>
+<p>JanSeidel713</p>
+<p>WA19MWST</p>
+<p>BW15TACTICAL2</p>
+<p>BW15TACTICAL1</p>
+<p>drip-order</p>
+<p> Product :</p>
+<p>Commander10</p>
+<p>General15</p>
+<p>drip-product</p>
+<p>shipping:</p>
+<p>FreeShip Schiffweiler</p>
+<p>Versandkostenfrei Filiale Schiffweiler</p></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>8</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 4.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>7.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Tasneem Qureshi</td></tr><tr><td class="lbl">Dev Estimation:</td><td>15</td></tr><tr><td class="lbl">Developer:</td><td>Miraz Khan</td></tr><tr><td class="lbl">Development Time Spent:</td><td>15</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-07-11</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-09-04</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>0</td></tr><tr><td class="lbl">End date (test):</td><td>2025-12-08</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>4</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>4</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-08-04</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p>V-01 → <a href="https://www.asmc.de/?ablyft_preview=20896337_22282110">https://www.asmc.de/?ablyft_preview=20896337_22282110</a> <br/>
+V-02 → <a href="https://www.asmc.de/?ablyft_preview=20896337_89960108">https://www.asmc.de/?ablyft_preview=20896337_89960108</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Rafiul Shan</td></tr><tr><td class="lbl">QA Estimation:</td><td>13</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>13</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-09-18</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>127800</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/ASM-59">ASM-59</a> Resolve a new Comment in ASM-29 | Collapse discount code field in cart drawer (v1) / hide discount code field in cart drawer (v2) - ABC test<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-100">ASM-100</a> Resolve a new Comment in ASM-29 | Collapse and re-design discount code field in cart drawer (v1) / hide discount code field in cart drawer (v2) - ABC test<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-137">ASM-137</a> Resolve a new Comment in ASM-29 | Collapse and re-design discount code field in cart drawer (v1) / hide discount code field in cart drawer (v2) - ABC test<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-139">ASM-139</a> ASM-29 | Collapse and re-design discount code field in cart drawer (v1) / hide discount code field in cart drawer (v2) - ABC test is ready for Launch.</td></tr><tr><td class="lbl">Sub-tasks:</td><td>ASM-57 Validate ASM-29</td></tr></table><h3>Attachments:</h3><ul><li>2025-08-06_20-22-20.png (Tamanna Zubairi Sana, 06/Aug/25 4:43 PM)</li><li>2025-08-06_20-36-08.png (Tamanna Zubairi Sana, 06/Aug/25 4:43 PM)</li><li>Desktop_reference.png (Tasneem Qureshi, 06/Aug/25 10:21 AM)</li><li>Desktop_variant.png (Tasneem Qureshi, 06/Aug/25 10:21 AM)</li><li>image-20250806-115600.png (Tamanna Zubairi Sana, 06/Aug/25 4:43 PM)</li><li>image-20250806-115623.png (Tamanna Zubairi Sana, 06/Aug/25 4:43 PM)</li><li>Mobile_reference.png (Tasneem Qureshi, 06/Aug/25 10:21 AM)</li><li>Mobile_Variant.png (Tasneem Qureshi, 06/Aug/25 10:21 AM)</li></ul><h3>Comments (9):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Drip Information</b> - 05/Aug/25 3:05 PM<br><p>Design Review Rejected by &lt;U08T9J1QBBN&gt;</p>
+<p>Feedback from Slack thread:<br/>
+• &lt;@U08T9J1QBBN&gt; fyi<br/>
+--&gt; ABC Test:<br/>
+Variante 1: aktuelles Discount Code Feld dezenter darstellen, wir haben hierfür 3 verschiedene Varianten erstellt.<br/>
+Variante 2: Discount code Feld komplett entfernen</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 05/Aug/25 3:41 PM<br><p>hey Tasneem Qureshi </p>
+<p>I took care of the design changes as it was only wording changes and I moved all final screens to the handoff files. however I notes that for desktop, the screens for the state “Variant if a user can apply only one Code” are missing - can you pls add them and complete the assets?</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 06/Aug/25 4:43 PM<br><p>Hi Melina Hess , hope you are doing well. I need few confirmations:</p>
+<ol>
+	<li>Through the Cart drawer, only 1 discount code can be applied. Multiple discount code doesn’t get applied when the user applies multiple codes on the Cart drawer. Only 1 code gets applied replacing the other one. Multiple discount codes only appears when the user applies multiple combinable discount codes in the Checkout and reverts back to the Cart drawer (kind of an edge case). So, in that case, wouldn’t it better if we only follow 1 design? In the design two designs are provided: The first one when only 1 discount code can be applied and another when multiple codes can be applied. I think it would be better, if we follow only the design related to the multiple codes applied for both single and multiple code applied scenario: <a href="https://prnt.sc/a54io566PtT4">Screenshot by Lightshot</a>. For multiple codes, just the codes will be present side-to side, and for single code, only 1 will be shown below the discount code field section. Kindly let me know.</li>
+</ol>
+<p><b>Only 1 code applied:</b></p>
+<p>[embedded image]</p>
+<p><b>Multiple codes applied:</b></p>
+<p>[embedded image]</p>
+<ol>
+	<li>In the Control, if we apply multiple combinable code in the Checkout and then revert back to the Cart drawer and delete any one of them, both gets deleted: <a href="https://screenrec.com/share/yNW8n4Lk2P">https://screenrec.com/share/yNW8n4Lk2P</a> , so it will remain as it is in the Control.</li>
+	<li>Some discount codes doesn’t get applied when the user has entered an address as you can see here: <a href="https://screenrec.com/share/jVpZD7quGv">https://screenrec.com/share/jVpZD7quGv</a> . In case of wrong input also, the discount code disappears. So for both the cases, we will show the text “Code gilt nicht für Artikel im Warenkorb.“ as given on the figma design.</li>
+	<li>The dropdown of the discount code should remain closed on default. Suppose, the user opens the dropdown and then closes the Cart drawer and again re-opens it, should the dropdown appear to be opened? Should it only get closed when the page gets loaded?</li>
+	<li>If a discount code is applied, then should the dropdown always remain open, even though the page gets loaded and the Cart drawer is re-opened? And another thing, if the user applies a discount code and then closes the dropdown manually, and then after re-opening the Cart drawer, should the dropdown appear to be closed or open?</li>
+	<li>For Variation C, we won’t show the discount code field, but if a user applies a discount code in the Checkout and reverts back to the Cart drawer, we will display the discounted amount in the product price and the ATC button, same as in the Control along with the applied discount code on the product, which appears for some specific discount codes (Commander10). But we won’t show the applied discount code present below the discount field section as in Variation C, we are removing the discount field section.<br/>
+[embedded image]<br/>
+For some codes, if we revert back to the Cart drawer by applying discount code in the Checkout, only the discounted amount appears on ATC button, no discount code appears on the product or discounted amount shows over the product (BW15TACTICAL2). So, we will keep all these as it is, just remove the discount field section, along with the applied code<br/>
+[embedded image]</li>
+</ol>
+<p>Kindly provide your feedback. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Aug/25 5:38 PM<br><p>Tamanna Zubairi Sana </p>
+<ol>
+	<li>good point. then lets follow only the design related to the multiple codes applied for both single and multiple code applied scenario</li>
+	<li>yea thats ok</li>
+	<li>yep</li>
+	<li>good question. how about this: on default the discount code field is closed. when the user opens it, closes the cart drawer and then re-opens the cart drawer → discount field remains open. so if possible we follow the last user interaction with the discount code field and keep the last interacted state</li>
+	<li>well I think this is answered by #4. we always keep the last user interaction preselected. so if the user enters a discount and leaves the field open → then when the user reopens the cart drawer the field is open. however if the user enters a discount code, then manually closes the field and reopens the cart drawer → field is closed</li>
+	<li>ok</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Sep/25 11:59 AM<br><p>hey Rafiul Shan </p>
+<p>do we have an update on the estimated release date of this test?</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 01/Sep/25 12:19 PM<br><p>Melina Hess currently I’m doing QA. If everything works perfectly, then we’ll try to release the test soon. But if any issues are found, we’ll need some time to fix them.<br/>
+Thanks </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Sep/25 3:51 PM<br><p>Rafiul Shan ok thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 09/Sep/25 5:47 PM<br><p>Hi  Melina Hess Hope you are doing well.<br/>
+Just to let you know that we encountered some complex scenarios after the bug fix, where the test did not work properly. To identify all issues, fix the new bugs and re-check after fixing them, it took 1 hour for dev and 2 hours for Re-QA. </p>
+<p>Hope this is okay with you.<br/>
+Thanks<br/>
+CC: Miraz Khan </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 10/Sep/25 4:13 PM<br><p>AC review is done.<br/>
+CC:  Myeen Uddin Miraz Khan</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/ASM-29</p></body></html>

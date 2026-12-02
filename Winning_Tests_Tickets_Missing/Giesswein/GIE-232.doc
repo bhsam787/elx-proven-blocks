@@ -1,0 +1,108 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[GIE-232] Alter Entdecke Produktkategorien section on HP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/GIE-232">GIE-232</a>] Alter Entdecke Produktkategorien section on HP</h2><p>Created: 14/May/23 11:05 PM &nbsp; Updated: 22/Jul/25 9:38 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Giesswein</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Service Account Jira & Airtable</td></tr><tr><td class="lbl">Creator:</td><td>Service Account Jira & Airtable</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer</td></tr><tr><td class="lbl">Experiment Type:</td><td>A/B</td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria</h3>
+<table>
+<tr>
+<td>GIVEN</td>
+<td>the user navigates to the homepage</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user looks at the “Entdecke Produktkategorien” section</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>the content and design of this section is updated:</td>
+</tr>
+</table>
+<ul>
+	<li>below the Damen / Herren toggle the main categories are exposed featuring 3-5 products each</li>
+	<li>the user is able to click through the main categories which are currently displayed in the mood images. In each category the user can view several products. The last product tile is the mood image. When the user clicks on the mood image then the user is redirected to the corresponding PLP.<br/>
+Bitte Sheet in den Assets anschauen, welche Produkte je Kategorie angezeigt werden sollen.|</li>
+</ul>
+<ul>
+	<li>All content changes are to be taken from the prototype and implemented accordingly.</li>
+</ul>
+<h3><a name="Businessorientedacceptancecriteria"></a>Business-oriented acceptance criteria</h3>
+<table>
+<tr>
+<td>GIVEN</td>
+<td>the user navigates to the homepage</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user reaches the “Entdecke Produktkategorien” section</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>targeting must be triggered</td>
+</tr>
+</table></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><ul>
+	<li>Locales: de</li>
+	<li>Devices: All Devices</li>
+	<li>Pages: Homepage</li>
+</ul></td></tr><tr><td class="lbl">Assets Prototype:</td><td><ul>
+	<li>Prototype: <a href="https://www.figma.com/file/BAtCotdA4bZKM5tR0pYTua/GIE-232?type=design&amp;node-id=0%3A1&amp;t=ozWzmPSKZ98rkWga-1">https://www.figma.com/file/BAtCotdA4bZKM5tR0pYTua/GIE-232?type=design&amp;node-id=0%3A1&amp;t=ozWzmPSKZ98rkWga-1</a></li>
+</ul>
+<ul>
+	<li>Liste mit Produkten, die angezeigt werden sollen: <a href="https://docs.google.com/spreadsheets/d/1l3KjZee_LX8ZZnnWmgqXm3U8OAood1sqfiP0vXC_7GM/edit#gid=603770929">https://docs.google.com/spreadsheets/d/1l3KjZee_LX8ZZnnWmgqXm3U8OAood1sqfiP0vXC_7GM/edit#gid=603770929</a></li>
+</ul></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed <b>standalone</b></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><ol>
+	<li>navigate to the homepage</li>
+	<li>look at the "Entdecke Produktkategorien" section</li>
+</ol></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Airtable Base ID:</td><td>app9BAbLX0AvqHHKE</td></tr><tr><td class="lbl">Airtable Record ID:</td><td>rec87Wmbpnj4KrmDg</td></tr><tr><td class="lbl">Assets 2: Content:</td><td><ul>
+	<li>Liste mit Produkten, die angezeigt werden sollen: <a href="https://docs.google.com/spreadsheets/d/1l3KjZee_LX8ZZnnWmgqXm3U8OAood1sqfiP0vXC_7GM/edit#gid=603770929">https://docs.google.com/spreadsheets/d/1l3KjZee_LX8ZZnnWmgqXm3U8OAood1sqfiP0vXC_7GM/edit#gid=603770929</a></li>
+	<li>Design Assets: <a href="https://drive.google.com/drive/folders/1Vg3x9zTJUvOcRvSpIG7V84dxx45qX2r4?usp=sharing">https://drive.google.com/drive/folders/1Vg3x9zTJUvOcRvSpIG7V84dxx45qX2r4?usp=sharing</a></li>
+</ul></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0</a></p></td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Die entdecke Produktkategorien section auf der HP soll überarbeitet werden. </p>
+<p>Neue Überschrift: Entdecke die beliebtesten Produkte je Kategorie</p>
+<p>Dann sollen jeweils unter dem Damen - Herren Toggle folgende Produktkategorien angezeigt werden: Merinoschuhe, Sportschuhe, Hausschuhe, Sportbekleidung, Mützen und Zubehör.</p>
+<p>Für jede dieser Oberkategorien werden 5 Produkte angezeigt, Mit klick auf eine Produktkachel kommt der Nutzer direkt auf die PDP. Nach dem 5ten Produkt wird eine Kachel angezeigt (mit Mood Image aus Control?) -  Schrift der Kachel: Alle &#91;Produktkategorie&#93; entdecken. Mit Klick auf diese letzte Kachel kommt der Nutzer dann zur jeweiligen PLP (=PLP wie aktuell in Control). </p>
+<p>Weitere Infos: &lt;<a href="https://miro.com/app/board/uXjVPpwMt40=/">https://miro.com/app/board/uXjVPpwMt40=/</a>&gt; </p></td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 5.0</td></tr><tr><td class="lbl">Designer:</td><td>Marie Schneegaß</td></tr><tr><td class="lbl">Developer:</td><td>Oliver Schönbett</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2023-07-12</td></tr><tr><td class="lbl">Due date (Design):</td><td>2023-07-20</td></tr><tr><td class="lbl">End date (test):</td><td>2023-08-10</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>5</td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2023-08-03</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/GIE-301">GIE-301</a> GIE-232 | revert: Alter entdecke Produkategorien section on HP</td></tr><tr><td class="lbl">Sub-tasks:</td><td>GIE-242 Validate GIE-232</td></tr></table><h3>Attachments:</h3><ul><li>D_GIE-232_Reference.png (Marie Schneegaß, 14/Jun/23 9:52 AM)</li><li>D_GIE-232_Variant_1.png (Marie Schneegaß, 14/Jun/23 9:52 AM)</li><li>D_GIE-232_Variant_2.png (Marie Schneegaß, 14/Jun/23 9:52 AM)</li><li>image-20230721-115813.png (Melina Hess, 21/Jul/23 2:00 PM)</li><li>image-20230721-115912.png (Melina Hess, 21/Jul/23 2:00 PM)</li><li>image-20230802-143656.png (Melina Hess, 02/Aug/23 4:38 PM)</li><li>M_GIE-232_Reference.png (Marie Schneegaß, 14/Jun/23 9:52 AM)</li><li>M_GIE-232_Variant_1.png (Marie Schneegaß, 14/Jun/23 9:52 AM)</li><li>M_GIE-232_Variant_2.png (Marie Schneegaß, 14/Jun/23 9:52 AM)</li><li>RPReplay_Final1689942976.MP4 (Melina Hess, 21/Jul/23 2:38 PM)</li><li>Screenshot 2023-07-21 at 14.37.46.png (Melina Hess, 21/Jul/23 2:38 PM)</li></ul><h3>Comments (15):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/May/23 7:16 PM<br><p>Marie Schneegaß </p>
+<p>hab comments in figma hinterlassen, danke </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/May/23 12:42 PM<br><p>Marie Schneegaß habe im figma kommentiert danke </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/May/23 5:22 PM<br><p>Hi Marie Schneegaß </p>
+<p>hab noch eine kleine anpassung im figma kommentiert</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Jun/23 8:38 PM<br><p>Hi Marie Schneegaß </p>
+<p>hier können wir bitte das dekstop design gemäß dem mobilen design finalisieren, Giesswein hat das mobile design approved [embedded image]) </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Jun/23 6:58 PM<br><p>Hi Marie Schneegaß hab dir in figma komemntiert, bitte finalisieren, danke</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>denise</b> - 04/Jul/23 7:54 PM<br><p>Oliver Schönbett <a href="https://www.giesswein.com/?ablyft_preview=83913713_27340252">https://www.giesswein.com/?ablyft_preview=83913713_27340252</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Oliver Schönbett</b> - 21/Jul/23 1:44 PM<br><p>Melina Hess optisch passt der Test denke ich, schaust du mal drüber?<br/>
+Meine Frage: Wer konfiguriert die Inhalte?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Jul/23 1:53 PM<br><p>Hi Oliver Schönbett </p>
+<p>könnt ihr genau diese Schuhe, die in folgender Excel sind, hinterlegen: <a href="https://docs.google.com/spreadsheets/d/1l3KjZee_LX8ZZnnWmgqXm3U8OAood1sqfiP0vXC_7GM/edit#gid=603770929">https://docs.google.com/spreadsheets/d/1l3KjZee_LX8ZZnnWmgqXm3U8OAood1sqfiP0vXC_7GM/edit#gid=603770929</a> </p>
+<p>Ich hatte die mit Markus abgesprochen, dass je Kategorie dann die entsprechenden Produkte angezeigt werden 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Jul/23 2:00 PM<br><p>Oliver Schönbett denise </p>
+<p>folgendes ist mir aufgefallen:</p>
+<ul>
+	<li>Die Kacheln “Bekleidung” und “Zubehör” fehlen jeweils unterhalb Damen bzw Herren</li>
+</ul>
+<p>[embedded image]</p>
+<ul>
+	<li>die Pfeile im Slider sollten die gleiche Größe &amp; Farben haben wie oben im “Bestseller Slider”:<br/>
+[embedded image]</li>
+</ul>
+<ul>
+	<li>bitte je Kategorie die Produkte laut Excel-Liste (<a href="https://docs.google.com/spreadsheets/d/1l3KjZee_LX8ZZnnWmgqXm3U8OAood1sqfiP0vXC_7GM/edit#gid=603770929">https://docs.google.com/spreadsheets/d/1l3KjZee_LX8ZZnnWmgqXm3U8OAood1sqfiP0vXC_7GM/edit#gid=603770929</a>  ) hinterlegen und verlinken - danke 🙂</li>
+</ul></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Oliver Schönbett</b> - 21/Jul/23 2:04 PM<br><p>ok machen wir - aber optisch hattest du sonst nichts auszusetzen?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Jul/23 2:38 PM<br><p>Hi Oliver Schönbett </p>
+<p>2 Sachen habe ich noch auf mobile Devices:</p>
+<ul>
+	<li>die Bilder in der neuen Sektion sollten genauso groß sein, wie die in der “Bestseller Sektion” - aktuell sind sie größer. Könnt ihr das bitte auch noch fixen</li>
+</ul>
+<p><a href="/rest/api/3/attachment/content/17721">RPReplay_Final1689942976.MP4<sup>[embedded image]</sup></a></p>
+<ul>
+	<li>der Slider sollte der gleiche sein wie bei bestseller slider, ist aktuell ein anderer
+	<ul>
+		<li>so sollte er aussehen:<br/>
+[embedded image]</li>
+	</ul>
+	</li>
+</ul>
+<p>Danke</p>
+<p>cc denise </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 31/Jul/23 1:06 PM (edited 01/Aug/23 10:40 AM)<br><p>Melina Hess Oliver Schönbett ist angepasst, Änderungen müssen vor Livegang des Tests gemerged werden.</p>
+<p>Test: <a href="https://app.ablyft.com/experiments/83913713">https://app.ablyft.com/experiments/83913713</a></p>
+<p>Preview: <a href="https://www.giesswein.com/?preview_theme_id=151585816907&amp;ablyft_preview=83913713_27340252">https://www.giesswein.com/?preview_theme_id=151585816907&amp;ablyft_preview=83913713_27340252</a> </p>
+<p>PR: <a href="https://github.com/eshopguide/giesswein-relaunch-theme/pull/294">https://github.com/eshopguide/giesswein-relaunch-theme/pull/294</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 31/Jul/23 5:51 PM<br><p>Hi Marie Mattick </p>
+<p>ich gehe drüber, sobald Oliver Schönbett  das abgenommen hat, danke dir 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Aug/23 4:38 PM<br><p>Hi Marie Mattick Oliver Schönbett </p>
+<p>mir wird die Sektion doppelt angezeigt. Es sollte nur die obere Sektion eingeblendet werden (s. Screenshot)</p>
+<p>Könntet ihr euch das bitte nochmal ansehen? Danke. </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Oliver Schönbett</b> - 03/Aug/23 10:41 AM<br><p>Melina Hess ist ein Konfig Thema im Live Theme - muss dann von Markus gemacht werden</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/GIE-232</p></body></html>

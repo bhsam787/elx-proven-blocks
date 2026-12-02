@@ -1,0 +1,126 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[NEW-117] Follow up: Show 8 vs 10 Plissees on Sitewide</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/NEW-117">NEW-117</a>] Follow up: Show 8 vs 10 Plissees on Sitewide</h2><p>Created: 11/Jun/25 11:59 AM &nbsp; Updated: 22/Jul/25 9:28 AM &nbsp; Resolved: 12/Jun/25 4:56 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>New Shades</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Rafiul Shan</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>high-priority-unit</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>Control: Control of this test will be the Control of NEW-102(which is now running at 100% Control), where 8 products are shown only, there is no "weitere Produkte anzeigen" CTA at the bottom
+GIVEN the user lands on the site and visits the targeted PLP
+WHEN he looks at the products being listed 
+THEN he sees that only EIGHT products are being listed in the PLP (see design for products, the order is the same as control)
+AND when he interacts with the products in the PLP
+THEN the control functionality is maintained
+GIVEN the user lands on the site and searches "plissee"
+WHEN he looks at the search results
+THEN he sees that only EIGHT products are being listed in the search page (see design for products, the order is the same as control)
+AND when he interacts with the products in the search page
+THEN the control functionality is maintained
+Variant:
+GIVEN the user lands on the site and visits the targeted PLP
+WHEN he looks at the products being listed 
+THEN he sees that only TEN products are being listed in the PLP (see design for products, the order is the same as control)
+AND when he interacts with the products in the PLP
+THEN the control functionality is maintained
+GIVEN the user lands on the site and searches "plissee"
+WHEN he looks at the search results
+THEN he sees that only TEN products are being listed in the search page (see design for products, the order is the same as control)
+AND when he interacts with the products in the search page
+THEN the control functionality is maintained</pre>
+<p><b>Please note:</b></p>
+<ul>
+	<li>2 more products can be found in the comments (Stockholm and Fanö) that we will show for the variation (total 10 products in Variation).<br/>
+In control, show the 8 products only.</li>
+	<li>There will be no "weitere Produkte anzeigen" CTA at the bottom for both Control and Variation.</li>
+	<li>This test in brief - show 8 products for Control and show 10 products for Variation.</li>
+	<li>For further clarification, please see Pascal’s loom video - <a href="https://www.tella.tv/video/drips-video-aqau">https://www.tella.tv/video/drips-video-aqau</a></li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://newshades.de/&#39;, &#39;https://newshades.at/&#39;, &#39;https://newshades.ch/de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Listing Page&#39;, &#39;Search Result page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: None</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p><a href="https://newshades.de/search?search=plissee">https://newshades.de/search?search=plissee</a>   <br/>
+<a href="https://newshades.de/plissee-nach-mass">https://newshades.de/plissee-nach-mass</a>   </p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we display 8 Plissees instead of 10 sitewide, THEN the ARPU will increase, BECAUSE reducing the number of options can decrease decision fatigue and make it easier for users to make a purchase decision (Paradox of Choice).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>No Prototype needed</p>
+<p><b>Assets from (
+    
+                <a href="https://driperium.atlassian.net/browse/NEW-102">
+            [embedded image]
+            NEW-102
+        </a>
+                                                    Done
+            
+):</b><br/>
+Design: &lt;<a href="https://www.figma.com/design/gXWYlzBN8bkwZPkaIawR8Y/Ticket-Template--Do-Not-Change--New-Shades--Copy-?node-id=1905-29&amp;p=f&amp;t=7lc5T8NbcQa6UHcA-0">https://www.figma.com/design/gXWYlzBN8bkwZPkaIawR8Y/Ticket-Template-<del>Do-Not-Change</del><del>New-Shades</del><del>Copy</del>?node-id=1905-29&amp;p=f&amp;t=7lc5T8NbcQa6UHcA-0</a> &gt; <br/>
+Sheets: Sheet from test new-88: <a href="https://docs.google.com/spreadsheets/d/1GCsHYCz9JH-So228q6y6R-Gyxhv1nEINnKjT2DO6UsI/edit?usp=sharing">https://docs.google.com/spreadsheets/d/1GCsHYCz9JH-So228q6y6R-Gyxhv1nEINnKjT2DO6UsI/edit?usp=sharing</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/NEW-108">https://driperium.atlassian.net/browse/NEW-108</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/NEW-99">https://driperium.atlassian.net/browse/NEW-99</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/NEW-79">https://driperium.atlassian.net/browse/NEW-79</a></li>
+</ul>
+<p>100% personalization tests:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/NEW-62">https://driperium.atlassian.net/browse/NEW-62</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/NEW-73">https://driperium.atlassian.net/browse/NEW-73</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/NEW-102">https://driperium.atlassian.net/browse/NEW-102</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="https://newshades.de/search?search=plissee">https://newshades.de/search?search=plissee</a>  <br/>
+<a href="https://newshades.de/plissee-nach-mass">https://newshades.de/plissee-nach-mass</a>   </p></td></tr><tr><td class="lbl">Scenario:</td><td><ol>
+	<li>navigate to <a href="https://newshades.de/">https://newshades.de/</a></li>
+</ol></td></tr><tr><td class="lbl">Accounting Notes:</td><td><p>No specific Accounting Information was provided regarding Billing.</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>0</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Pascal Dietz</td></tr><tr><td class="lbl">Dev Estimation:</td><td>14</td></tr><tr><td class="lbl">Developer:</td><td>Juhair Islam</td></tr><tr><td class="lbl">Development Time Spent:</td><td>5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-05-23</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-05-29</td></tr><tr><td class="lbl">End date (test):</td><td>2025-07-30</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-06-16</td></tr><tr><td class="lbl">Preview Link:</td><td><p>Reference: <a href="https://newshades.de/plissee-nach-mass?ablyft_preview=26560957_27524792">https://newshades.de/plissee-nach-mass?ablyft_preview=26560957_27524792</a><br/>
+Variation 1: <a href="https://newshades.de/plissee-nach-mass?ablyft_preview=26560957_10736209">https://newshades.de/plissee-nach-mass?ablyft_preview=26560957_10736209</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Pascal Dietz</td></tr><tr><td class="lbl">QA Engineer:</td><td>Rafiul Shan</td></tr><tr><td class="lbl">QA Estimation:</td><td>3</td></tr><tr><td class="lbl">QA Time Spent:</td><td>3</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-06-12</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>28800</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/HFA-1179">HFA-1179</a> Create Invoice Position for NEW-117</td></tr><tr><td class="lbl">Sub-tasks:</td><td>NEW-118 Validate NEW-117</td></tr></table><h3>Comments (8):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 11/Jun/25 12:00 PM<br><p>10: </p>
+<table>
+<tr>
+<td>Bilbao</td>
+<td><a href="https://newshades.de/plissee-nach-mass/bilbao/quarzgrau">https://newshades.de/plissee-nach-mass/bilbao/quarzgrau</a></td>
+</tr>
+<tr>
+<td>Santiago</td>
+<td><a href="https://newshades.de/plissee-nach-mass/santiago/weiss">https://newshades.de/plissee-nach-mass/santiago/weiss</a></td>
+</tr>
+<tr>
+<td>Nairobi</td>
+<td><a href="https://newshades.de/plissee-nach-mass/nairobi/anthrazit">https://newshades.de/plissee-nach-mass/nairobi/anthrazit</a></td>
+</tr>
+<tr>
+<td>Tallin</td>
+<td><a href="https://newshades.de/plissee-nach-mass/tallin/silbergrau">https://newshades.de/plissee-nach-mass/tallin/silbergrau</a></td>
+</tr>
+<tr>
+<td>Cambridge</td>
+<td><a href="https://newshades.de/plissee-nach-mass/cambridge/signalweiss">https://newshades.de/plissee-nach-mass/cambridge/signalweiss</a></td>
+</tr>
+<tr>
+<td>Heidelberg</td>
+<td><a href="https://newshades.de/plissee-nach-mass/heidelberg/greige">https://newshades.de/plissee-nach-mass/heidelberg/greige</a></td>
+</tr>
+<tr>
+<td>Gent</td>
+<td><a href="https://newshades.de/plissee-nach-mass/gent/reinweiss">https://newshades.de/plissee-nach-mass/gent/reinweiss</a></td>
+</tr>
+<tr>
+<td>Oslo</td>
+<td><a href="https://newshades.de/plissee-nach-mass/oslo/quarzgrau">https://newshades.de/plissee-nach-mass/oslo/quarzgrau</a></td>
+</tr>
+<tr>
+<td>Stockholm</td>
+<td><a href="https://newshades.de/plissee-nach-mass/stockholm/braungrau">https://newshades.de/plissee-nach-mass/stockholm/braungrau</a></td>
+</tr>
+<tr>
+<td>Fanö</td>
+<td><a href="https://newshades.de/plissee-nach-mass/fanoe/cremeweiss">https://newshades.de/plissee-nach-mass/fanoe/cremeweiss</a></td>
+</tr>
+</table></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 11/Jun/25 12:04 PM<br><p>Tamanna Zubairi Sana and Shahan Ali Pranto loom with explanation, no button needed and i would love if we can handle this experiment with high priority. Should be minimal dev and qa time needed <a href="https://www.tella.tv/video/drips-video-aqau">https://www.tella.tv/video/drips-video-aqau</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 11/Jun/25 12:54 PM (edited 11/Jun/25 4:12 PM)<br><p>This is a very high priority test as the Client wants to launch this experiment as soon as possible.<br/>
+Should be minimal dev and qa time needed.<br/>
+I am updating the assets for the additional 2 products concurrently, please start the development, thanks!<br/>
+<b>Update:</b> I have updated the datasheet for the additional 2 products(Stockholm and Fanö) for all the filter options and color options, thanks!</p>
+<p>c.c Myeen Uddin , Juhair Islam , Rafiul Shan </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 12/Jun/25 4:34 PM<br><p>AC review is done.<br/>
+CC: Myeen Uddin Juhair Islam </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 12/Jun/25 4:56 PM<br><p>Hi Pascal Dietz  Just to let you know that do not run <a href="https://driperium.atlassian.net/browse/NEW-102">https://driperium.atlassian.net/browse/NEW-102</a> test with this experiment together. Otherwise, both will conflict with each other.</p>
+<p>Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 12/Jun/25 5:52 PM<br><p>Rafiul Shan pausing it now</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 12/Jun/25 5:55 PM<br><p>big shoutout Rafiul Shan Juhair Islam and Shahan Ali Pranto insane Speed!! </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 12/Jun/25 7:07 PM<br><p>Thanks for the appreciation Pascal Dietz!<br/>
+Really appreciate it!</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/NEW-117</p></body></html>

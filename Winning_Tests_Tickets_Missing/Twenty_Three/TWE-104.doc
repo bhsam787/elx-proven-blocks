@@ -1,0 +1,146 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[TWE-104] Rework image gallery on PDP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/TWE-104">TWE-104</a>] Rework image gallery on PDP</h2><p>Created: 27/Aug/25 4:13 PM &nbsp; Updated: 02/Oct/25 12:43 PM &nbsp; Resolved: 01/Oct/25 3:27 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Twentythree</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Mika Gilles</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<p>Variation changes:</p>
+<ul>
+	<li>The image gallery will be resigned per figma according to the number of images present for that product</li>
+	<li>The scroll behaviour of the image gallery will be same as control</li>
+	<li>Zoom icon will appear when hovered over the images for desktop</li>
+	<li>If an image is clicked from the image gallery, a zoom image page will be shown with the image (that we clicked) displayed per figma</li>
+	<li>The zoom image page will also show all the images from the image gallery as shown in figma<br/>
+For reference: <a href="https://parachutehome.com/products/brushed-cotton-fitted-sheet-moss?utm_source=other&amp;utm_medium=organic">https://parachutehome.com/products/brushed-cotton-fitted-sheet-moss?utm_source=other&amp;utm_medium=organic</a></li>
+	<li>The zoom CTA on the zoom image page will have the same functionality as <a href="https://parachutehome.com/products/brushed-cotton-fitted-sheet-moss?utm_source=other&amp;utm_medium=organic#gallery-1">https://parachutehome.com/products/brushed-cotton-fitted-sheet-moss?utm_source=other&amp;utm_medium=organic#gallery-1</a></li>
+	<li>When the color selection of the product is changed, the new image gallery layout should persist</li>
+	<li>The “mehr info“ pop-up should be redesigned as shown in figma</li>
+	<li>On mobile, a zoom icon button will be added at the bottom right of the image. Zoom image page will appear when clicked on the zoom icon button (Same behaviour as desktop but designs will be different and taken from figma)</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://twentythree.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: None<br/>
+Gender Category: []</p>
+<p>Note: </p>
+<p><b>Shopify.country: “DE“</b></p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR, ctr on ATC,</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we enhance the image gallery on the PDP to include high-quality visuals and diverse angles,  <br/>
+THEN ARPU will increase,  <br/>
+BECAUSE it reduces uncertainty and enhances product understanding, leading to more confident purchasing decisions (Visual Information Processing).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/sBkQlcoEKkO0Wmxc4H92kp/TWE-104-%7C-Rework-image-gallery-on-PDP?node-id=8-1866&amp;t=DCcFPd0Lt4D2HIQd-1">https://www.figma.com/design/sBkQlcoEKkO0Wmxc4H92kp/TWE-104-%7C-Rework-image-gallery-on-PDP?node-id=8-1866&amp;t=DCcFPd0Lt4D2HIQd-1</a> <br/>
+Desktop: <a href="https://www.figma.com/design/sBkQlcoEKkO0Wmxc4H92kp/TWE-104-%7C-Rework-image-gallery-on-PDP?node-id=103-111&amp;t=DCcFPd0Lt4D2HIQd-1">https://www.figma.com/design/sBkQlcoEKkO0Wmxc4H92kp/TWE-104-%7C-Rework-image-gallery-on-PDP?node-id=103-111&amp;t=DCcFPd0Lt4D2HIQd-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/TWE-66">https://driperium.atlassian.net/browse/TWE-66</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/TWE-57">https://driperium.atlassian.net/browse/TWE-57</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/TWE-89">https://driperium.atlassian.net/browse/TWE-89</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>All PDPs.<br/>
+Example URLs:</p>
+<ul>
+	<li><a href="https://twentythree.de/products/lyocell-bettwasche-dark-gray">https://twentythree.de/products/lyocell-bettwasche-dark-gray</a></li>
+	<li><a href="https://twentythree.de/products/eukalyptus-spannbettlaken-light-gray">https://twentythree.de/products/eukalyptus-spannbettlaken-light-gray</a></li>
+	<li><a href="https://twentythree.de/products/cloud-bettdecke">https://twentythree.de/products/cloud-bettdecke</a></li>
+	<li><a href="https://twentythree.de/products/eukalyptus-bettwasche-gray-white">https://twentythree.de/products/eukalyptus-bettwasche-gray-white</a></li>
+	<li><a href="https://twentythree.de/products/eukalyptus-kissenbezug-juice-petrol">https://twentythree.de/products/eukalyptus-kissenbezug-juice-petrol</a></li>
+	<li><a href="https://twentythree.de/products/the-everyday-set-ocean-blue">https://twentythree.de/products/the-everyday-set-ocean-blue</a></li>
+	<li><a href="https://twentythree.de/products/lyocell-starter-bundle">https://twentythree.de/products/lyocell-starter-bundle</a></li>
+	<li><a href="https://twentythree.de/products/lyocell-deluxe-bundle">https://twentythree.de/products/lyocell-deluxe-bundle</a></li>
+	<li><a href="https://twentythree.de/products/the-standard-set-ocean-blue">https://twentythree.de/products/the-standard-set-ocean-blue</a></li>
+	<li><a href="https://twentythree.de/products/lyocell-couple-bundle">https://twentythree.de/products/lyocell-couple-bundle</a></li>
+	<li><a href="https://twentythree.de/products/lyocell-bed-bath-bundle">https://twentythree.de/products/lyocell-bed-bath-bundle</a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://twentythree.de/">https://twentythree.de/</a>&gt;<br/>
+2. navigate to any pdp</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p>[
+    
+                <a href="https://driperium.atlassian.net/browse/TWE-104">
+            [embedded image]
+            TWE-104
+        </a>
+                                                    Done
+            
+ Rework image gallery on PDP|https://docs.google.com/spreadsheets/d/1BDQIQi1JIb0KdWXwGjZygU2ZAOlH8Kr7/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true]</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>6</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 2.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>7</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Sadia Zaman Osheen</td></tr><tr><td class="lbl">Dev Estimation:</td><td>28</td></tr><tr><td class="lbl">Developer:</td><td>Juhair Islam</td></tr><tr><td class="lbl">Development Time Spent:</td><td>31</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-08-27</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-09-18</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>2.5</td></tr><tr><td class="lbl">End date (test):</td><td>2025-11-20</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>1</td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>2</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>4</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-09-18</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://twentythree.de/products/eukalyptus-bettwasche-forest-green?ablyft_preview=38256999_40748935">https://twentythree.de/products/eukalyptus-bettwasche-forest-green?ablyft_preview=38256999_40748935</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Mika Gilles</td></tr><tr><td class="lbl">QA Engineer:</td><td>Nihal</td></tr><tr><td class="lbl">QA Estimation:</td><td>12</td></tr><tr><td class="lbl">QA Time Spent:</td><td>12</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-10-02</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>189000</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/TWE-122">TWE-122</a> TWE-104 | Rework image gallery on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/TWE-123">TWE-123</a> Resolve a new Comment in TWE-104 | Rework image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/TWE-134">TWE-134</a> TWE-104 | Rework image gallery on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/TWE-136">TWE-136</a> TWE-104 | Rework image gallery on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/TWE-147">TWE-147</a> Resolve a new Comment in TWE-104 | Rework image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/TWE-149">TWE-149</a> Resolve a new Comment in TWE-104 | Rework image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/TWE-153">TWE-153</a> Resolve a new Comment in TWE-104 | Rework image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/TWE-169">TWE-169</a> Resolve a new Comment in TWE-104 | Rework image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/TWE-170">TWE-170</a> Resolve a new Comment in TWE-104 | Rework image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/TWE-171">TWE-171</a> Resolve a new Comment in TWE-104 | Rework image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/TWE-172">TWE-172</a> Resolve a new Comment in TWE-104 | Rework image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/TWE-174">TWE-174</a> Resolve a new Comment in TWE-104 | Rework image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/TWE-176">TWE-176</a> Resolve a new Comment in TWE-104 | Rework image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/TWE-177">TWE-177</a> Resolve a new Comment in TWE-104 | Rework image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/TWE-180">TWE-180</a> TWE-104 | Rework image gallery on PDP is ready for Client Review</td></tr><tr><td class="lbl">Sub-tasks:</td><td>TWE-140 Validate TWE-104<br>TWE-181 Validate TWE-104</td></tr></table><h3>Attachments:</h3><ul><li>image-20250909-104839.png (Myeen Uddin, 09/Sep/25 12:53 PM)</li><li>image-20250909-105220.png (Myeen Uddin, 09/Sep/25 12:53 PM)</li><li>image-20250909-112409.png (Myeen Uddin, 09/Sep/25 1:27 PM)</li><li>image-20250909-112631.png (Myeen Uddin, 09/Sep/25 1:27 PM)</li><li>Reference_Desktop.png (Sadia Zaman Osheen, 08/Sep/25 1:26 PM)</li><li>Reference_Mobile.png (Sadia Zaman Osheen, 08/Sep/25 1:26 PM)</li><li>Variant_Desktop.png (Sadia Zaman Osheen, 08/Sep/25 1:26 PM)</li><li>Variant_Mobile.png (Sadia Zaman Osheen, 08/Sep/25 1:26 PM)</li></ul><h3>Comments (30):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 27/Aug/25 5:24 PM<br><p>Hi Sadia Zaman Osheen <br/>
+Mika wants to start with this test at first, so that we can work on test <a href="https://driperium.atlassian.net/browse/TWE-105">https://driperium.atlassian.net/browse/TWE-105</a> after this.<br/>
+Can you kindly look into this ticket? Thanks!</p>
+<p>c.c Orpon Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 27/Aug/25 5:26 PM<br><p>Shahan Ali Pranto Sure, looking into it.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 01/Sep/25 6:14 PM<br><p>Sadia Zaman Osheen the mobile designs are missing in the handoff. I quickly added them from your designs.<br/>
+I will discuss with the client and will come back asap</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 01/Sep/25 6:59 PM<br><p>Sadia Zaman Osheen client feedback:</p>
+<p>Mobile: Option 2 is better, but the “zoom” function still needs to be added. However, I would have liked to see a completely new design here. For example, here, where the “second image” is easy to see. <a href="https://parachutehome.com/products/percale-sheet-set-white-f-q?utm_source=other&amp;utm_medium=organic">https://parachutehome.com/products/percale-sheet-set-white-f-q?utm_source=other&amp;utm_medium=organic</a> </p>
+<p>Desktop: Unfortunately, we don't like the design... Please come up with something new here too.</p>
+<p><a href="https://parachutehome.com/products/percale-sheet-set-white-f-q?utm_source=other&amp;utm_medium=organic">https://parachutehome.com/products/percale-sheet-set-white-f-q?utm_source=other&amp;utm_medium=organic</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Drip Information</b> - 02/Sep/25 9:20 AM<br><p>Design Review Rejected by &lt;U05NX3S3GLS&gt;</p>
+<p>Feedback from Slack thread:<br/>
+• &lt;@U01Q9V1NT4Y&gt; Ich bin noch nicht so 100% zufrieden hier, wollte aber gerne schonmal eure Meinung einholen bevor ich das ganze nochmal in den nächsten Design Loop schicke<br/>
+• Yes gebe dir gleich Feedback dazu<br/>
+• Mobile: Variante 2 ist besser, jedoch muss noch die Funktion “Zoom” eingefügt werden.  Hätte mir hier aber noch eine komplett neues Design gewünscht. Wie zum Beispiel hier, wo das “2te Bild” leicht zu sehen ist. &lt;<a href="https://parachutehome.com/products/percale-sheet-set-white-f-q?utm_source=other&amp;utm_medium=organic">https://parachutehome.com/products/percale-sheet-set-white-f-q?utm_source=other&amp;amp;utm_medium=organic</a>&gt;</p>
+<p>Desktop: Geäfllt uns leider vom Design nicht… Hier auch bitte etwas neues überlegen<br/>
+• Geb ich so weiter!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 02/Sep/25 9:55 AM<br><p>Mika Gilles working on it.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Drip Information</b> - 05/Sep/25 11:10 AM<br><p>Design Review Rejected by &lt;U01Q9V1NT4Y&gt;</p>
+<p>No feedback was provided in the Slack thread.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 09/Sep/25 12:53 PM<br><p>hi Mika Gilles <br/>
+we need this confirmation for ticket writing : </p>
+<p>1. would the zoom functionality will work only on the first image? or it will work for all the images ?</p>
+<p>[embedded image]</p>
+<ol>
+	<li>Will this test run on bundle PDPs too?</li>
+	<li>For the products which has more than 8 products , we are assuming, the remaining images will be put like the way i have shown in the screeshot below . are you ok with this ?</li>
+</ol>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 09/Sep/25 1:09 PM<br><p>Myeen Uddin <br/>
+1. all<br/>
+2. yes<br/>
+3. yes</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 09/Sep/25 1:27 PM<br><p>hi Mika Gilles <br/>
+need two more confirmation regarding the zoom functionality . </p>
+<p>1. as per the design- it shows zoom button will appears on hover for the first gallery image. should there be zoom button in rest of the images too on hover? </p>
+<p>[embedded image]</p>
+<ol>
+	<li>what would happen when  user clicks on the zoom button showed in the screenshot ?</li>
+</ol>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 10/Sep/25 8:36 AM<br><p>Myeen Uddin 1. yes<br/>
+2. Sadia Zaman Osheen what was your idea for this icon?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 10/Sep/25 10:46 AM (edited 10/Sep/25 10:54 AM)<br><p>Mika Gilles it is just a title on the zoom popup and no action is applicable here.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 10/Sep/25 11:20 AM<br><p>cc: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 10/Sep/25 4:59 PM<br><p>Please don’t pick this for development yet , need to clarify with zoom functionality with designer </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 11/Sep/25 10:29 AM<br><p>Design and Zoom functionality has been updated with a description in the figma . this is ready to be picked for development  </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nihal</b> - 23/Sep/25 3:45 PM<br><p>Hi Mika Gilles , hope you’re doing fine.</p>
+<p>This experiment needs to be compatible with the following:</p>
+<ul>
+	<li><b>TWE-66: Add availability filter on PDP</b> – <em>Paused</em></li>
+	<li><b>TWE-57: Add price justification on PDP – ABC test</b> – <em>Paused</em></li>
+	<li><b>TWE-89: Optimize color swatches and variant selector on PDP</b> – <em>In Development</em></li>
+</ul>
+<p>Since 
+    
+                <a href="https://driperium.atlassian.net/browse/TWE-66">
+            [embedded image]
+            TWE-66
+        </a>
+                                                    Done
+            
+ and 
+    
+                <a href="https://driperium.atlassian.net/browse/TWE-57">
+            [embedded image]
+            TWE-57
+        </a>
+                                                    Done
+            
+ are paused, and 
+    
+                <a href="https://driperium.atlassian.net/browse/TWE-89">
+            [embedded image]
+            TWE-89
+        </a>
+                                                    Done
+            
+ is still in development, we’re currently not able to check compatibility with any of them.</p>
+<p>Could you please confirm if this is fine for now?</p>
+<p>Thanks,<br/>
+Nihal</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 23/Sep/25 4:48 PM<br><p>Nihal </p>
+<p><a href="https://driperium.atlassian.net/browse/TWE-66">https://driperium.atlassian.net/browse/TWE-66</a> and <a href="https://driperium.atlassian.net/browse/TWE-57">https://driperium.atlassian.net/browse/TWE-57</a> are finished and will not be implemented</p>
+<p>So yes its fine </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juhair Islam</b> - 24/Sep/25 3:54 PM<br><p>Hi Mika Gilles, with the current desktop design is provided for 1440px. This design breaks on the 1025px screen size <a href="https://komododecks.com/recordings/iNhT2CJDnij8AjrTs35R">https://komododecks.com/recordings/iNhT2CJDnij8AjrTs35R</a> , can you please provide a design for that screen size so the desktop version doesn’t break on that particular screen size.<br/>
+Thank you. 🙂</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 24/Sep/25 5:51 PM<br><p>Sadia Zaman Osheen can we do something here? Do you need anything from me for this?</p>
+<p>FYI: Juhair Islam </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 24/Sep/25 5:57 PM<br><p>Mika Gilles Okay, then I am creating a new design for 1025px screen size.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 24/Sep/25 6:24 PM<br><p>Sadia Zaman Osheen i need to shift the ticket into design right?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juhair Islam</b> - 25/Sep/25 10:52 AM<br><p>Hi Mika Gilles,<br/>
+Regarding QA doc issue no 3, if there are only 5 images, the last image will take the whole image gallery width and the height will be the same as image ratio. Figma is provided for 1440px and I followed the exact figma design, can you please check with the preview <a href="https://twentythree.de/products/the-standard-set-ocean-blue?ablyft_preview=38256999_40748935">https://twentythree.de/products/the-standard-set-ocean-blue?ablyft_preview=38256999_40748935</a> if it’s not okay with you. Can you please provide a new design for this.</p>
+<p>Regarding QA doc issue no 4, I followed the exact design with the Figma, the current design doesn't follow the exact scroll behavior like control. Because of the control if you scroll hovering the image gallery then the left part stays still, and If you scroll while hovering the add to cart option then the whole page scroll downward, due to its own design which is different from the Figma. Can you please check <a href="https://twentythree.de/products/the-standard-set-ocean-blue?ablyft_preview=38256999_40748935">https://twentythree.de/products/the-standard-set-ocean-blue?ablyft_preview=38256999_40748935</a> is this okay with you? Otherwise we need to update design for this behavior.</p>
+<p>Thank you. 🙂</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 25/Sep/25 11:20 AM<br><p>Juhair Islam <br/>
+1. Hm I think we need to adjust the design, so only three images on the left of the main image and then something to cycle through them. Because i think they wont confirm this. Maybe just makeing the left side scrollable so you can cycle through the images? Sadia Zaman Osheen we need a design here</p>
+<p>2. I think thats okay</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 26/Sep/25 10:07 AM<br><p>Mika Gilles Yes, please drag it.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 29/Sep/25 10:13 AM<br><p>Hi Mika Gilles , I’ve updated the design. Let me know if you need any further changes, or you can drag the file as needed. Thank you!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 29/Sep/25 10:52 AM<br><p>Sadia Zaman Osheen i will ask the client, hope now its good</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 29/Sep/25 2:26 PM<br><p>Sadia Zaman Osheen Juhair Islam client approved</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 29/Sep/25 2:47 PM<br><p>Mika Gilles great. You can then drag the ticket for development. Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juhair Islam</b> - 30/Sep/25 12:02 PM<br><p>Taking additional 3 hours from the previous estimated time for the new design update.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nihal</b> - 01/Oct/25 3:27 PM<br><p>AC review is completed<br/>
+Thanks!</p>
+<p>&#91;N.B: During the re-QA, we found some new issues and also had to verify changes based on the updated design, which added *2 extra hours* on top of the original estimation.&#93;</p>
+<p>cc: Myeen Uddin , Juhair Islam </p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/TWE-104</p></body></html>

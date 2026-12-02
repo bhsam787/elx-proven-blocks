@@ -1,0 +1,110 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[GIE-315] Collapse filters into one filter button on PLPs - mobile only</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/GIE-315">GIE-315</a>] Collapse filters into one filter button on PLPs - mobile only</h2><p>Created: 08/Nov/23 7:21 AM &nbsp; Updated: 22/Jul/25 9:38 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Giesswein</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Assignee:</td><td>Marvin Loeffler</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to any targeted plp with a mobile device
+WHEN the user scrolls below the hero banner
+THEN all the available filter options are collapsed in only one filter button
+AND
+WHEN the user clicks on that filter button
+THEN all available filters open in a pop up window
+AND
+WHEN the user selects any filter
+THEN the selected filter option is highlighted
+AND
+WHEN the user clicks on the cta filter anwenden
+THEN the selected filters are applied
+AND
+THEN the matching filter results are displayed accordingly
+AND
+THEN the selected filters are exposed as currently in control
+AND 
+THEN the user can remove the set filter by either clicking the x in each exposed filter option or by clicking on the filter button and deselecting any set filters or by clicking on alle löschen</pre>
+<ul>
+	<li>Bitte beachten: Der Filter Button soll nicht sticky sein</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Locales: &#91;&#39;de&#39;&#93; <br/>
+ Device: &#91;&#39;Mobile&#39;&#93; <br/>
+ Page: &#91;&#39;Product Listing Page&#39;&#93;</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir alle Filteroptionen auf den Produktlisten-Seiten (PLPs) in eine einzige Filtertaste zusammenfassen<br/>
+DANN steigt der durchschnittliche Umsatz je Besucher<br/>
+WEIL Nutzer durch die Reduzierung der visuellen Komplexität und die Vereinfachung der Navigation weniger kognitive Ressourcen aufwenden müssen, um die gewünschten Produkte zu finden. Dies kann zu einer erhöhten Benutzerzufriedenheit und einer höheren Kaufbereitschaft führen. (Cognitive Load Theory)</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><ul>
+	<li>Prototype: <a href="https://www.figma.com/file/LfMoAdRpx74VjUXv8d3KK5/GIE-315?type=design&amp;node-id=8-1866&amp;mode=design&amp;t=dgD3YBcSGtu922lY-0">https://www.figma.com/file/LfMoAdRpx74VjUXv8d3KK5/GIE-315?type=design&amp;node-id=8-1866&amp;mode=design&amp;t=dgD3YBcSGtu922lY-0</a></li>
+</ul></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-312">
+            [embedded image]
+            GIE-312
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-309">
+            [embedded image]
+            GIE-309
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-271">
+            [embedded image]
+            GIE-271
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-283">
+            [embedded image]
+            GIE-283
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-280">
+            [embedded image]
+            GIE-280
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-277">
+            [embedded image]
+            GIE-277
+        </a>
+                                                    Done
+            
+</li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to any targeted PLP with a mobile device<br/>
+2. scroll below the hero banner</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Concept Sketch:</td><td><p><a href="https://www.figma.com/file/LfMoAdRpx74VjUXv8d3KK5/GIE-315?type=design&amp;node-id=1905-29&amp;mode=design&amp;t=dgD3YBcSGtu922lY-0">https://www.figma.com/file/LfMoAdRpx74VjUXv8d3KK5/GIE-315?type=design&amp;node-id=1905-29&amp;mode=design&amp;t=dgD3YBcSGtu922lY-0</a>  </p></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0</a></p></td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>&lt;<a href="https://baymard.com/blog/how-to-design-applied-filters">https://baymard.com/blog/how-to-design-applied-filters</a>&gt; </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>6</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 4.0</td></tr><tr><td class="lbl">Designer:</td><td>Mohammad Shoaib</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2023-12-25</td></tr><tr><td class="lbl">Due date (Design):</td><td>2024-01-02</td></tr><tr><td class="lbl">End date (test):</td><td>2024-02-27</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>4</td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2024-01-16</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>21600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/GIE-358">GIE-358</a> GIE-315 | implement: Collapse filters into one filter button on PLPs - mobile only
+</td></tr><tr><td class="lbl">Sub-tasks:</td><td>GIE-332 Validate GIE-315</td></tr></table><h3>Attachments:</h3><ul><li>Merino Schuhe für Damen  Jetzt kaufen.jpeg (Melina Hess, 09/Jan/24 7:39 AM)</li><li>Mobile Reference 01.jpg (Mohammad Shoaib, 30/Nov/23 10:04 AM)</li><li>Mobile Reference 02.jpg (Mohammad Shoaib, 30/Nov/23 10:04 AM)</li><li>Mobile Reference 03.jpg (Mohammad Shoaib, 30/Nov/23 10:04 AM)</li><li>mobile variant filter result.jpg (Mohammad Shoaib, 30/Nov/23 10:04 AM)</li><li>mobile variant filter version.jpg (Mohammad Shoaib, 30/Nov/23 10:04 AM)</li><li>mobile variant plp version.jpg (Mohammad Shoaib, 30/Nov/23 10:04 AM)</li></ul><h3>Comments (12):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 24/Nov/23 10:58 AM<br><p>This ticket will be picked by Mohammad Shoaib </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Nov/23 12:44 PM<br><p>Hi Mohammad Shoaib </p>
+<p>I left a comment in the figma thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Nov/23 4:16 PM<br><p>Hi Mohammad Shoaib </p>
+<p>please create a prototype with font weight 600 and move it to mobile handoff so that I can send it to our client, thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 29/Nov/23 6:26 AM<br><p>Hi Mohammad Shoaib </p>
+<p>I left a comment in the figma, please finalize the prototype accordingly</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 29/Nov/23 4:19 PM<br><p>Hi Mohammad Shoaib </p>
+<p>I think we had a little misunderstanding, I only needed the final prototype with the mobile variant filter version v02.</p>
+<p>please remove the other ones from the handoff</p>
+<p>thanks </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 29/Nov/23 4:49 PM<br><p>Hi Mohammad Shoaib </p>
+<p>pls complete the assets thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marvin Loeffler</b> - 19/Dec/23 10:43 AM<br><p>Preview: <a href="https://www.giesswein.com/collections/merino-schuhe-damen?preview_theme_id=156043379019&amp;ablyft_preview=39090590_90835943">https://www.giesswein.com/collections/merino-schuhe-damen?preview_theme_id=156043379019&amp;ablyft_preview=39090590_90835943</a></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 09/Jan/24 7:39 AM<br><p>Hi Marvin Loeffler </p>
+<p>ich habe mir das schon mal angeschaut:</p>
+<ul>
+	<li>bei mir ist “Filter” auf mobile in blau, nicht in schwarz → bitte font color auf schwarz anpassen</li>
+	<li>dann habe ich ein neues Requirement: ich würde gerne den roten “Filter anwenden” Button sticky am unteren Rand machen, sodass Nutzer den Button immer sehen. So wie es aktuell implementiert ist, befürchte ich, dass Nutzer ggf nicht sofort verstehen, dass sie scrollen und aktive auf den button klicken müssen, um den Filter anzuwenden</li>
+</ul>
+<p>[embedded image]</p>
+<p>danke dir </p>
+<p>cc Oliver Schönbett </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marvin Loeffler</b> - 11/Jan/24 7:55 AM<br><p>Melina Hess Habs dir geupdatet, schau nochmal rein.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Oliver Schönbett</b> - 12/Jan/24 11:48 AM<br><p>good call mit dem Sticky Filter, für mich passt es</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 12/Jan/24 3:18 PM<br><p>Oliver Schönbett Marvin Loeffler </p>
+<p>passt für mich auch.</p>
+<p>Könnt ihr mir nur noch folgendes Event bitte einbauen, sodass wir Clicks auf den Filter button tracken:</p>
+<p>WENN der nutzer auf den Filter button klickt</p>
+<p>DANN wird das folgende GA4 click event ausgelöst: gtag('event', 'plp_mobile_filter_eclick', { });</p>
+<p>dankee</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marvin Loeffler</b> - 15/Jan/24 12:11 PM (edited 15/Jan/24 12:12 PM)<br><p>Habs geupdatet Melina Hess Muss noch gemerged werden.</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/GIE-315</p></body></html>

@@ -1,0 +1,109 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[LUA-28] Expose material filter on desktop devices</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/LUA-28">LUA-28</a>] Expose material filter on desktop devices</h2><p>Created: 20/Oct/22 2:50 PM &nbsp; Updated: 05/Apr/24 2:03 PM &nbsp; Resolved: 26/Nov/22 2:18 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Luamaya</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>MD. Refayet Ullah Siddique</td></tr><tr><td class="lbl">Reporter:</td><td>Melina Hess</td></tr><tr><td class="lbl">Creator:</td><td>Melina Hess</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer, test-successful</td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><p>This ticket is the desktop version of <a href="https://driperium.atlassian.net/browse/LUA-17">https://driperium.atlassian.net/browse/LUA-17</a> . Please set up each ticket as a separate test in ABlyft</p>
+<h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria</h3>
+<table>
+<tr>
+<td>GIVEN</td>
+<td>the user navigates to any PLP with a desktop device which contains the color filter</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user looks at the filters or scrolls through the PLP</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>the options of the “Farbe”-filter are exposed by default - but <ins><b>not</b></ins> yet applied <ins><b>nor</b></ins> active (this means the user has to actively click on the filters in order for them to be applied)</td>
+</tr>
+<tr>
+<td>AND</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user clicks on either “gold”, “silber” or “rosegold”</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>the filter is applied and the corresponding filter results are displayed</td>
+</tr>
+<tr>
+<td>AND</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>the sum of filter results is displayed as well (in the same style as in the control eg: 24 von 50 Produkten)</td>
+</tr>
+<tr>
+<td>AND</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user clicks the “x” in any of the applied Farbe (color) filters gold, silber or rosegold</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>the corresponding Farbe (color) filter is reset but the filter remains exposed</td>
+</tr>
+</table>
+<ul>
+	<li>All content changes are to be taken from the prototype and implemented accordingly.</li>
+</ul>
+<h3><a name="Businessorientedacceptancecriteria"></a>Business-oriented acceptance criteria</h3>
+<table>
+<tr>
+<td>GIVEN</td>
+<td>the user navigates to any PLP</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user sets any of the filters</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>the filter setting is only valid for the PLP the user is on in this moment. This means if the user sets a filter on PLP 1 and then navigates to another PLP → then the filter is reset. <br/>
+Reset in this case means that all previously set filters are reset <ins><b>BUT</b></ins> the Farbe filter is still exposed by default - <b>but not activated.</b></td>
+</tr>
+</table>
+<p> </p>
+<table>
+<tr>
+<td>GIVEN</td>
+<td>the user sets any filter on a PLP</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user clicks “alle entfernen”</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>all filters except from the Farbe (color) filter are removed and reset.<br/>
+If a color filter has been applied, then by clicking “alle entfernen” the color filter is only reset.<br/>
+Again, this setting only applies to the PLP the user is currently on.</td>
+</tr>
+</table></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><ul>
+	<li>Locales: de</li>
+	<li>Devices: Mobile</li>
+	<li>Pages: Product Listing Page</li>
+</ul></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Prototype: <a href="https://www.figma.com/file/16rt48vRQFpwoWSKzX26Ax/LUA-28?node-id=103%3A111">https://www.figma.com/file/16rt48vRQFpwoWSKzX26Ax/LUA-28?node-id=103%3A111</a></p>
+<p>Assets: <a href="https://drive.google.com/drive/folders/1JBlVuyqm8of73PkB4Avhhc7MtDPZzubK?usp=sharing">https://drive.google.com/drive/folders/1JBlVuyqm8of73PkB4Avhhc7MtDPZzubK?usp=sharing</a></p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with <a href="https://driperium.atlassian.net/browse/LUA-9">https://driperium.atlassian.net/browse/LUA-9</a> <b>AND</b> <a href="https://driperium.atlassian.net/browse/LUA-10">https://driperium.atlassian.net/browse/LUA-10</a> <b>AND</b> <a href="https://driperium.atlassian.net/browse/LUA-19">https://driperium.atlassian.net/browse/LUA-19</a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><ol>
+	<li>navigate to any PLP with a desktop device eg: &lt;<a href="https://www.luamaya.com/collections/halsketten">https://www.luamaya.com/collections/halsketten</a>&gt;</li>
+	<li>Look and interact with the filter</li>
+</ol></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1HdCKOPGNP7h0oJPYYUsXA9YLLBJd7Txg/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1HdCKOPGNP7h0oJPYYUsXA9YLLBJd7Txg/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true</a></p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0</a></p></td></tr><tr><td class="lbl">Designer:</td><td>Marie Schneegaß</td></tr><tr><td class="lbl">Developer:</td><td>Karima Zafar</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2022-11-16</td></tr><tr><td class="lbl">Due date (Design):</td><td>2022-11-24</td></tr><tr><td class="lbl">End date (test):</td><td>2023-03-30</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>2</td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 2.0</td></tr><tr><td class="lbl">Start date (test):</td><td>2022-12-08</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>600</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>82200</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/LUA-17">LUA-17</a> Expose material filter on mobile devices<br>relates to <a href="https://driperium.atlassian.net/browse/ANH-389">ANH-389</a> Validate Setup for LUA-28 | Expose material filter on desktop devices<br>relates to <a href="https://driperium.atlassian.net/browse/LUA-33">LUA-33</a> Add second variant to LUA-17 and LUA-28<br>relates to <a href="https://driperium.atlassian.net/browse/LUA-43">LUA-43</a> Variant 2: when clicking through the pages the filter setting the user chose is not re-applied<br>relates to <a href="https://driperium.atlassian.net/browse/LUA-48">LUA-48</a> Exclude 2 PLPs from targeting LUA-17 and LUA-28<br>relates to <a href="https://driperium.atlassian.net/browse/LSD-17">LSD-17</a> Implement LUA-28 <br>relates to <a href="https://driperium.atlassian.net/browse/LSD-16">LSD-16</a> Implement LUA-17</td></tr></table><h3>Attachments:</h3><ul><li>D_LUA-28_Referenz.png (Marie Schneegaß, 20/Oct/22 3:31 PM)</li><li>D_LUA-28_Variante.png (Marie Schneegaß, 20/Oct/22 3:31 PM)</li></ul><h3>Comments (5):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 24/Oct/22 12:39 PM<br><p>Hi , Proofread completed. Thanks </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Karima Zafar</b> - 16/Nov/22 4:26 PM<br><p>For QA purposes: <br/>
+<a href="https://www.loom.com/share/62da1b18ae2848efb897f5149fe46d98">https://www.loom.com/share/62da1b18ae2848efb897f5149fe46d98</a><br/>
+Farbe filter will remain fully clickable for adding/removing filter as control.<br/>
+CC: Melina Hess <br/>
+Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 18/Nov/22 1:47 PM<br><p>Hi Melina Hess we needed a confirmation from you regarding issue #4 in QA doc.Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Nov/22 5:35 PM<br><p>Hi Tasmi Tamanna </p>
+<p>I would like to have the last issue fixed, thank you.</p>
+<p>Further information: I discussed with Karima Zafar that we do not include the search results page in the targeting, thank you 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/Dec/22 12:00 PM<br><p>test is live</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/LUA-28</p></body></html>

@@ -1,0 +1,258 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[POP-10] Optimize navigation (mobile + desktop) - A/B/C test</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/POP-10">POP-10</a>] Optimize navigation (mobile + desktop) - A/B/C test</h2><p>Created: 11/Feb/26 1:30 PM &nbsp; Updated: 02/Oct/26 10:03 AM &nbsp; Resolved: 28/Apr/26 3:29 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Popeia</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>In this test, we are going to update the navigation section on both Mobile and Desktop devices.</li>
+	<li>According to current control site,<br/>
+The desktop navigation can be accessed by hovering on the 'Shop' nav item.<br/>
+The mobile navigation can be accessed by clicking on the hamburger menu, and then clicking on the 'Shop' nav item.</li>
+</ul>
+<p><b>Mobile test variation changes:</b></p>
+<ul>
+	<li>When we click on the hamburger menu, we will see that the following items in the navigation will be removed:
+	<ul>
+		<li>Home</li>
+		<li>Shop</li>
+		<li>Product cards inside the Shop (the entire 'Shop' is removed anyways)</li>
+		<li>Sets</li>
+	</ul>
+	</li>
+	<li>Inside the hamburger navigation in the test variation,<br/>
+We will see newly added product category cards with their respective category names and images.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/lUv5gupq4a">https://screenrec.com/share/lUv5gupq4a</a>  <br/>
+Please refer to the Figma for the image assets.</li>
+	<li>The order of the product category cards will be adjusted according to the order shown in the Figma.</li>
+	<li>At the end of the product category cards, two new nav elements will be placed:
+	<ul>
+		<li>#popeiamission</li>
+		<li>Find my size</li>
+	</ul>
+	</li>
+	<li>When we click on any of the navigation product cards/items, we will redirected to the respective page.<br/>
+The links for all the navigation product cards/items are provided below.</li>
+	<li>When scrolling through the navigation cards, the account and language selection section down below will remain sticky, as per Control behavior,</li>
+</ul>
+<p><b>Desktop Variation 1 changes:</b></p>
+<ul>
+	<li>'Home' and 'Sets' nav items will be removed.</li>
+	<li>The only two nav items that will be kept are: 'Shop' and '#popeiamission'</li>
+	<li>When we hover over the nav item 'Shop', the nav overlay will open similar to the Control. (also the respective nav item will be underlined at the same time)<br/>
+But the nav items inside this nav overlay are now changed.
+	<ul>
+		<li>Similarly, the nav item '#popeiamission' will also get underlined when we hover over it.</li>
+	</ul>
+	</li>
+	<li>Please refer to Figma Desktop variation 1 design screen to see which nav items (product category items) will be shown. Also refer to the Figma for the order of the nav items. Two new product category cards are now added at the right side.</li>
+	<li>When we hover over any of the nav items (including the 2 cards shown at the right side), the respective nav item text will be underlined (showing as highlighted)</li>
+	<li>When we click on any of the navigation product cards/items, we will redirected to the respective page.<br/>
+The links for all the navigation product cards/items are provided below.</li>
+</ul>
+<p><b>Desktop Variation 2 changes:</b></p>
+<ul>
+	<li>'Home' and 'Sets' nav items will be removed.</li>
+	<li>The only two nav items that will be kept are: 'Shop' and '#popeiamission'</li>
+	<li>When we hover over the nav item 'Shop', then unlike V1, the nav items will only be underlined/highlighted.<br/>
+The nav overlay will not open.
+	<ul>
+		<li>Similarly, the nav item '#popeiamission' will also get underlined when we hover over it.</li>
+	</ul>
+	</li>
+	<li>Clicking on the nav item 'Shop', opens the nav overlay.<br/>
+Unlike control, the nav overlay opens from the left side.<br/>
+The product category cards will be shown as one after another, stacked on top of each other (similar to how it is shown in Mobile variation).</li>
+	<li>When the nav overlay is open, clicking on the cross icon or the darker background, closes the nav overlay.</li>
+	<li>When the nav overlay is open, the product category cards can be scrolled down or up, similar to Mobile.</li>
+	<li>At the end of the product category cards, two new nav elements will be placed:
+	<ul>
+		<li>#popeiamission</li>
+		<li>Find my size</li>
+	</ul>
+	</li>
+</ul>
+<p>Nav element url links:</p>
+<ol>
+	<li>Shop - <a href="https://popeia.de/collections/shop"><ins>https://popeia.de/collections/shop</ins></a></li>
+	<li>#popeiamission - <a href="https://popeia.de/pages/ueber-uns"><ins>https://popeia.de/pages/ueber-uns</ins></a></li>
+	<li>Bestseller - <a href="https://popeia.de/collections/bestseller-1">https://popeia.de/collections/bestseller-1</a></li>
+	<li>Alle Produkte - <a href="https://popeia.de/collections/shop"><ins>https://popeia.de/collections/shop</ins></a></li>
+	<li>Find my size - <a href="https://popeia.de/pages/find-my-size"><ins>https://popeia.de/pages/find-my-size</ins></a></li>
+	<li>Sets - <a href="https://popeia.de/collections/sets"><ins>https://popeia.de/collections/sets</ins></a></li>
+	<li>Socken - <a href="https://popeia.de/collections/socken"><ins>https://popeia.de/collections/socken</ins></a></li>
+	<li>Sweater &amp; Hoodies - <a href="https://popeia.de/collections/sweaters-hoodies"><ins>https://popeia.de/collections/sweaters-hoodies</ins></a></li>
+	<li>Hemdblusen - <a href="https://popeia.de/collections/hemdblusen"><ins>https://popeia.de/collections/hemdblusen</ins></a></li>
+	<li>Last Chance - <a href="https://popeia.de/collections/sale"><ins>https://popeia.de/collections/sale</ins></a></li>
+	<li>Langarmshirts - <a href="https://popeia.de/collections/langarmshirts"><ins>https://popeia.de/collections/langarmshirts</ins></a></li>
+	<li>T-Shirts - <a href="https://popeia.de/collections/t-shirts-1"><ins>https://popeia.de/collections/t-shirts-1</ins></a></li>
+	<li>Tops - <a href="https://popeia.de/collections/tops"><ins>https://popeia.de/collections/tops</ins></a></li>
+	<li>Caps - <a href="https://popeia.de/collections/beanies-caps"><ins>https://popeia.de/collections/beanies-caps</ins></a></li>
+	<li>Beanies &amp; Schals - <a href="https://popeia.de/collections/beanies-schals"><ins>https://popeia.de/collections/beanies-schals</ins></a></li>
+</ol>
+<p>We need to create two seperate tests for Mobile and Desktop devices.<br/>
+This is because, there will be two test variations for Desktop and only one test variation for Mobile.</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://popeia.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Sitewide except checkout&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>click on navigation</p>
+<p>E-com note: please set the trigger as stated above only on Mobile. On Desktop, the trigger should be page view.</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p><b>Pls add the following goals in ABlyft:</b></p>
+<ul>
+	<li>One goal for clicking on each menu item (for both variations in desktop and also for mobile variation)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir die Navigation neu strukturieren, sodass Nutzer schneller und klarer in für sie relevante Kategorien einsteigen können, <br/>
+DANN steigt die Conversion Rate, <br/>
+WEIL Nutzer weniger Zeit und mentale Energie für Orientierung aufwenden müssen und schneller von „Wo bin ich richtig?“ zu „Was passt für mich?“ gelangen. Mood Images verstärken dabei diesen Effekt, indem sie die Relevanz der Kategorien intuitiv signalisieren, ohne zusätzliche Erklärung zu erfordern.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/8AdqmeBKqL9eVWS9lm1Ymf/POP-10-%7C-Optimize-navigation--mobile---desktop-?node-id=8-1866&amp;t=ojPyWuTuZny67Ose-1">https://www.figma.com/design/8AdqmeBKqL9eVWS9lm1Ymf/POP-10-%7C-Optimize-navigation-<del>mobile</del>-<del>desktop</del>?node-id=8-1866&amp;t=ojPyWuTuZny67Ose-1</a> <br/>
+Desktop:  <a href="https://www.figma.com/design/8AdqmeBKqL9eVWS9lm1Ymf/POP-10-%7C-Optimize-navigation--mobile---desktop-?node-id=103-111&amp;t=ojPyWuTuZny67Ose-1">https://www.figma.com/design/8AdqmeBKqL9eVWS9lm1Ymf/POP-10-%7C-Optimize-navigation-<del>mobile</del>-<del>desktop</del>?node-id=103-111&amp;t=ojPyWuTuZny67Ose-1</a>  </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed standalone.</p></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Sitewide except checkout.<br/>
+Example URLs:</p>
+<p>Homepage: <a href="https://popeia.de/">https://popeia.de/</a></p>
+<p>PLPs:</p>
+<ul>
+	<li><a href="https://popeia.de/collections/shop">https://popeia.de/collections/shop</a></li>
+	<li><a href="https://popeia.de/collections/sweaters-hoodies">https://popeia.de/collections/sweaters-hoodies</a></li>
+	<li><a href="https://popeia.de/collections/sale">https://popeia.de/collections/sale</a></li>
+</ul>
+<p>PDPs:</p>
+<ul>
+	<li><a href="https://popeia.de/products/beanie-aus-merinowolle-beige">https://popeia.de/products/beanie-aus-merinowolle-beige</a></li>
+	<li><a href="https://popeia.de/products/kindness-sweater-aus-bio-baumwolle-in-eisblau">https://popeia.de/products/kindness-sweater-aus-bio-baumwolle-in-eisblau</a></li>
+	<li><a href="https://popeia.de/products/t-shirt-aus-bio-baumwolle-in-apricot">https://popeia.de/products/t-shirt-aus-bio-baumwolle-in-apricot</a></li>
+</ul>
+<p>Cart page: <a href="https://popeia.de/cart">https://popeia.de/cart</a></p>
+<p>Search results page: <a href="https://popeia.de/search?q=yellow">https://popeia.de/search?q=yellow</a></p>
+<p>Miscellaneous pages:</p>
+<ul>
+	<li><a href="https://popeia.de/pages/find-my-size">https://popeia.de/pages/find-my-size</a></li>
+	<li><a href="https://popeia.de/pages/main-faqs">https://popeia.de/pages/main-faqs</a></li>
+	<li><a href="https://popeia.de/pages/impressum">https://popeia.de/pages/impressum</a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://shop.com/">https://shop.com/</a> </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1-l587m5FHYx-9WLCrEodeD99vi7euGfk/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1-l587m5FHYx-9WLCrEodeD99vi7euGfk/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>1</td></tr><tr><td class="lbl">Design Estimation:</td><td>12</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 2.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>13.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Sadia Zaman Osheen</td></tr><tr><td class="lbl">Dev Estimation:</td><td>32.5</td></tr><tr><td class="lbl">Developer:</td><td>Avishek Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>32.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-02-20</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-04-14</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Shahan Ali Pranto</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>6.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-05-27</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>4</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>1</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>2</td></tr><tr><td class="lbl">New CRO Request:</td><td>2</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-03-16</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p>Desktop:<br/>
+V1: <a href="https://popeia.de/?ablyft_preview=51063411_15417095">https://popeia.de/?ablyft_preview=51063411_15417095</a> <br/>
+V2: <a href="https://popeia.de/?ablyft_preview=51063411_71637607">https://popeia.de/?ablyft_preview=51063411_71637607</a> </p>
+<p>Mobile: <a href="https://popeia.de/?ablyft_preview=48018627_36731273">https://popeia.de/?ablyft_preview=48018627_36731273</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Shihaba Jamal Chowdhury Adiba</td></tr><tr><td class="lbl">QA Estimation:</td><td>19</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>19</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-04-28</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>1800</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>257400</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/POP-21">POP-21</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop)<br>relates to <a href="https://driperium.atlassian.net/browse/POP-67">POP-67</a> POP-10 | Optimize navigation (mobile + desktop) is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-102">POP-102</a> POP-10 | Optimize navigation (mobile + desktop) is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-116">POP-116</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop)<br>relates to <a href="https://driperium.atlassian.net/browse/POP-119">POP-119</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop)<br>relates to <a href="https://driperium.atlassian.net/browse/POP-127">POP-127</a> POP-10 | Optimize navigation (mobile + desktop) is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-135">POP-135</a> POP-10 | Optimize navigation (mobile + desktop) is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-165">POP-165</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop)<br>relates to <a href="https://driperium.atlassian.net/browse/POP-179">POP-179</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop) - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-182">POP-182</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop) - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-186">POP-186</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop) - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-187">POP-187</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop) - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-194">POP-194</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop) - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-226">POP-226</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop) - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-255">POP-255</a> POP-10 | Optimize navigation (mobile + desktop) - A/B/C test is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-262">POP-262</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop) - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-263">POP-263</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop) - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-272">POP-272</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop) - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-274">POP-274</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop) - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-277">POP-277</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop) - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-284">POP-284</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop) - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-287">POP-287</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop) - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-293">POP-293</a> POP-10 | Optimize navigation (mobile + desktop) - A/B/C test is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-295">POP-295</a> Resolve a new Comment in POP-10 | Optimize navigation (mobile + desktop) - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-343">POP-343</a> Add Austria to the target segment in all running tests<br>relates to <a href="https://driperium.atlassian.net/browse/POP-373">POP-373</a> Add tightshirts to navigation - POP-10 mobile + desktop<br>relates to <a href="https://driperium.atlassian.net/browse/POP-410">POP-410</a> Remove beanie + schals from POP-10<br>relates to <a href="https://driperium.atlassian.net/browse/POP-426">POP-426</a> Implement test winner POP-10<br>relates to <a href="https://driperium.atlassian.net/browse/POP-494">POP-494</a> Adjust 100% Persos of POP-10: Add Baby Drop, Neu, Last Chance Icon<br>relates to <a href="https://driperium.atlassian.net/browse/POP-546">POP-546</a> Adjust POP-10 mobile + desktop: Add Summer Special to Menu<br>relates to <a href="https://driperium.atlassian.net/browse/POP-611">POP-611</a> Adjust POP-10 <br>relates to <a href="https://driperium.atlassian.net/browse/POP-974">POP-974</a> adjust implementation of POP-10 </td></tr><tr><td class="lbl">Sub-tasks:</td><td>POP-143 Validate POP-10</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Sadia Zaman Osheen, 18/Mar/26 10:25 AM)</li><li>image-20260406-082043.png (Avishek Chowdhury, 06/Apr/26 10:21 AM)</li><li>image-20260407-110556.png (Avishek Chowdhury, 07/Apr/26 1:06 PM)</li><li>image-20260409-120126.png (Shihaba Jamal Chowdhury Adiba, 08/Apr/26 2:04 PM)</li><li>image-20260427-133217.png (Melina Hess, 27/Apr/26 3:32 PM)</li><li>Mobile_Reference.png (Sadia Zaman Osheen, 18/Mar/26 10:25 AM)</li><li>Variant_Desktop.png (Sadia Zaman Osheen, 18/Mar/26 10:25 AM)</li><li>Variant_Mobile.png (Sadia Zaman Osheen, 18/Mar/26 10:25 AM)</li></ul><h3>Comments (44):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 17/Feb/26 12:07 AM (edited 17/Feb/26 1:13 AM)<br><p>Hi Melina Hess , I need the following confirmations regarding the test:</p>
+<ol>
+	<li>Will we remove “Find Your Size” for this test?</li>
+	<li>For the desktop variant, will we keep “Sets” and “Bestseller” under “Shops” category?</li>
+	<li>Will #popeiamission be added only to the desktop variant?</li>
+</ol>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Feb/26 12:43 PM<br><p>Sadia Zaman Osheen </p>
+<p>as discussed:</p>
+<ol>
+	<li>yes</li>
+	<li>yes</li>
+	<li>no pls leave it on mobile</li>
+</ol>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Feb/26 5:08 PM<br><p>hey Sadia Zaman Osheen </p>
+<p>i left comments in the figma</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 09/Mar/26 10:05 AM<br><p>Sadia Zaman Osheen </p>
+<p>client feedback:</p>
+<p>mobile + desktop:</p>
+<ul>
+	<li>Sets: please use the image of the product <a href="https://popeia.de/products/langarmshirt-gestreift-im-set-in-pink-rot">https://popeia.de/products/langarmshirt-gestreift-im-set-in-pink-rot</a> ; please also make sure the socks are more visible, currently they are cut off</li>
+	<li>Bestseller: use the image of this product: <a href="https://popeia.de/products/gestreiftes-langarmshirt-aus-bio-baumwolle-in-pink-rot">https://popeia.de/products/gestreiftes-langarmshirt-aus-bio-baumwolle-in-pink-rot</a></li>
+	<li>T-Shirts: use this iamge: <a href="https://popeia.de/products/t-shirt-weiss-bio-baumwolle">https://popeia.de/products/t-shirt-weiss-bio-baumwolle</a></li>
+	<li>Beanies + Schal: add a -20% note because the category will be on final sale</li>
+	<li>display the category alle produkte as the first menu item</li>
+</ul></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 10/Mar/26 3:21 AM<br><p>Hi Melina Hess , should I make the updates for all variants on mobile and desktop, or only for Variant 1?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 10/Mar/26 10:26 AM<br><p>Sadia Zaman Osheen for all pls</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 10/Mar/26 11:11 AM<br><p>Melina Hess Sure, thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 10/Mar/26 3:04 PM<br><p>hey Sadia Zaman Osheen </p>
+<p>Desktop:</p>
+<ul>
+	<li>client likes the set up of variant 2 however the position of the menu items as in variant 1 (left aligned).</li>
+	<li>on both devices, please keep Find your size as a menu item</li>
+	<li>on desktop, pls also add a left aligned menu version, as in the inspo screenshot of snocks and with similar styling as the mobile menu is</li>
+	<li>Desktop: In the variant with the current dropdown menu, add 2 versions in which we highlight sets (one version in which sets is visually highlighted as a menu item + in a tile and one more in which we just display Sets in one of the image tiles)</li>
+</ul>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 27/Mar/26 4:20 PM<br><p>Hi Melina Hess <br/>
+Hope you are doing well!</p>
+<p>Since we are updating the navigation in this test, <br/>
+We need to have the list for all URLs of the navigation elements.<br/>
+We have listed the URLs for the navigation elements down below. Can you kindly check if they are ok?</p>
+<p>Also please note that, we couldn’t find the URL for: 'Bestseller' In the Control site. <br/>
+Can you kindly provide the URL for it?</p>
+<ol>
+	<li>Shop - <a href="https://popeia.de/collections/shop">https://popeia.de/collections/shop</a></li>
+	<li>#popeiamission - <a href="https://popeia.de/pages/ueber-uns">https://popeia.de/pages/ueber-uns</a></li>
+	<li>Bestseller - <b>please provide the url.</b></li>
+	<li>Alle Produkte - <a href="https://popeia.de/collections/shop">https://popeia.de/collections/shop</a></li>
+	<li>Find my size - <a href="https://popeia.de/pages/find-my-size">https://popeia.de/pages/find-my-size</a></li>
+	<li>Sets - <a href="https://popeia.de/collections/sets">https://popeia.de/collections/sets</a></li>
+	<li>Socken - <a href="https://popeia.de/collections/socken">https://popeia.de/collections/socken</a></li>
+	<li>Sweater &amp; Hoodies - <a href="https://popeia.de/collections/sweaters-hoodies">https://popeia.de/collections/sweaters-hoodies</a></li>
+	<li>Hemdblusen - <a href="https://popeia.de/collections/hemdblusen">https://popeia.de/collections/hemdblusen</a></li>
+	<li>Last Chance - <a href="https://popeia.de/collections/sale">https://popeia.de/collections/sale</a></li>
+	<li>Langarmshirts - <a href="https://popeia.de/collections/langarmshirts">https://popeia.de/collections/langarmshirts</a></li>
+	<li>T-Shirts - <a href="https://popeia.de/collections/t-shirts-1">https://popeia.de/collections/t-shirts-1</a></li>
+	<li>Tops - <a href="https://popeia.de/collections/tops">https://popeia.de/collections/tops</a></li>
+	<li>Caps - <a href="https://popeia.de/collections/beanies-caps">https://popeia.de/collections/beanies-caps</a></li>
+	<li>Beanies &amp; Schals - <a href="https://popeia.de/collections/beanies-schals">https://popeia.de/collections/beanies-schals</a></li>
+</ol>
+<p>Please let us know, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 30/Mar/26 11:40 AM<br><p>Link to bestseller PLP: <a href="https://popeia.de/collections/bestseller-1">https://popeia.de/collections/bestseller-1</a></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 30/Mar/26 1:11 PM<br><p>Shahan Ali Pranto yes looks good</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 06/Apr/26 10:21 AM<br><p>Hi Melina Hess, hope you’re doing well. I need a confirmation here:</p>
+<p>As we’re running an A/B test on mobile and an A/B/C test on desktop, we’re planning to create two separate experiments with device-specific code.</p>
+<p>However, during development we noticed that the hamburger menu (mobile behavior) is also present on desktop when the viewport is below 1200px.</p>
+<p>[embedded image]</p>
+<p>Because of this, we’ll need to apply the mobile design for viewports under 1200px on desktop as well. This means implementing the mobile design in both desktop variations (B and C) for those viewport sizes.</p>
+<p>Please let us know if you’re okay with this approach. Thank you!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Apr/26 12:58 AM<br><p>Avishek Chowdhury is there a way we can exclude those device sizes from mobile test?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 07/Apr/26 9:55 AM<br><p>Melina Hess The mobile experiment is working fine. The issue is with the desktop experiment, where the mobile hamburger menu appears in the control for viewports below 1200px.</p>
+<p>We can restrict the desktop experiment to only target devices with a width above 1200px. However, in that case, if a user resizes the window across that breakpoint, they would need to reload the page for the targeting to update correctly.</p>
+<p>Please let us know if you’re okay with this approach. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Apr/26 11:14 AM<br><p>Avishek Chowdhury yes</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 07/Apr/26 1:06 PM<br><p>Hi Melina Hess, I want to let you know that as per ac we’ve set the goals for each category only for variation(desktop and mobile). Thanks!</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Apr/26 1:22 PM<br><p>Avishek Chowdhury </p>
+<p>no, pls also for control</p>
+<p>i want to track in the analysis how the difference in clicking on any menu item was therefore i also need the click tracking for the control pls</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 07/Apr/26 1:37 PM<br><p>Melina Hess okay, I’ll add these goals for control also.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Apr/26 3:00 PM<br><p>Avishek Chowdhury great thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shihaba Jamal Chowdhury Adiba</b> - 08/Apr/26 2:04 PM (edited 08/Apr/26 2:26 PM)<br><p>Hi Melina Hess ,</p>
+<p>I needed some confirmations. We have set the goal for the nav item under Shop. </p>
+<ol>
+	<li>Should we set the goal for Shop nav item as well?</li>
+	<li>Should we also set goals for the Sets and Bestseller banners? If so, when a user clicks on a banner, should it trigger the same goal that we’ve already set for the Sets and Bestseller navigation items in the overlay?<br/>
+<a href="https://screenrec.com/share/J2ub3nWRpe">https://screenrec.com/share/J2ub3nWRpe</a></li>
+	<li>In Control when clicked on T-Shirt &amp; Langarmshirts, the goal Click on T-shirts menu will get fired <a href="https://screenrec.com/share/GkHD2n8rEq">https://screenrec.com/share/GkHD2n8rEq</a> .  Hope that’s okay</li>
+</ol>
+<p>[embedded image]</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/Apr/26 6:52 PM<br><p>Shihaba Jamal Chowdhury Adiba </p>
+<ol>
+	<li>yes for both mobile + desktop pls</li>
+	<li>good one, yes pls set clicks on those as well but it should trigger as a separate goal</li>
+	<li>yes</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 17/Apr/26 2:03 PM<br><p>Avishek Chowdhury  is on sick leave for last two days . he will pick this up once he comes back <br/>
+CC: Melina Hess </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 22/Apr/26 5:57 PM<br><p>Myeen Uddin Avishek Chowdhury Shihaba Jamal Chowdhury Adiba </p>
+<p>is there anything we can do to further decrease the loading time of the variant on mobileß right now I feel like this is taking a bit much time</p>
+<p>+cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 22/Apr/26 6:00 PM<br><p>Myeen Uddin Avishek Chowdhury Shihaba Jamal Chowdhury Adiba</p>
+<p>and on desktop, variant 2 can we add a scrollbar or scroll indicator so that users know that they can scroll?</p>
+<p>i feel like we otherwise take on the risk that users dont see all the available categories</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 22/Apr/26 6:13 PM<br><p>Melina Hess, Currently for mobile, the trigger condition is set to activate after the hamburger menu is opened. If we instead set the targeting to page load, it would help reduce the delay.</p>
+<p>Please let us know if you’d like us to switch the targeting to page load.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 22/Apr/26 7:27 PM<br><p>Melina Hess I’ve added an scrollbar. Please check the variation 2 <a href="https://popeia.de/?ablyft_preview=51063411_71637607">https://popeia.de/?ablyft_preview=51063411_71637607</a>  and let me know if that is okay. Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 22/Apr/26 7:38 PM<br><p>Avishek Chowdhury looks great thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Apr/26 4:28 PM<br><p>Avishek Chowdhury Shihaba Jamal Chowdhury Adiba Myeen Uddin </p>
+<p>client feedback for desktop:</p>
+<p>in variant 2:</p>
+<ul>
+	<li>increase the white space a bit more between the last two items, “popeiamission” and “find my size”?</li>
+	<li>can we implement that the menu opens when hovering and clicking over shop?</li>
+</ul></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 23/Apr/26 4:37 PM (edited 23/Apr/26 4:38 PM)<br><p>Melina Hess just to clarify the second point:</p>
+<p>Do you want the menu to open on hover over the shop menu, disappear as soon as the cursor leaves, and then become fixed/open on click of the shop menu?</p>
+<p>Also do we have to adjust the mobile targeting that you mentioned yesterday or leave it as it is now?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Apr/26 4:52 PM<br><p>Avishek Chowdhury i already launched the mobile test and will monitor the data, if it doesnt look good i will reach out to you again so that we can change targeting</p>
+<p>thnaks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Apr/26 4:52 PM<br><p>Avishek Chowdhury </p>
+<p>can the menu open on hover and remain fixed up until the user manually closes it by clicking x or in the background? or is that not possible?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 23/Apr/26 4:59 PM<br><p>Melina Hess I’m rewriting the logic and once finished will let you know to check.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Apr/26 4:59 PM<br><p>Avishek Chowdhury ok thx</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 23/Apr/26 5:45 PM<br><p>Melina Hess I’ve updated the variation 2. You can check it <a href="https://popeia.de/?ablyft_preview=51063411_71637607">https://popeia.de/?ablyft_preview=51063411_71637607</a> and let me know if that is okay.</p>
+<p>QA will do a quick check tomorrow and release it if everthing remains okay.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Apr/26 12:53 AM<br><p>Avishek Chowdhury love it thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shihaba Jamal Chowdhury Adiba</b> - 24/Apr/26 2:05 PM<br><p>Hi Melina Hess ,</p>
+<p>Just to let you know that since now in Variant 2, hovering over “Shop” opens the menu, so the goal on the Shop navigation won’t be triggered. Hope that’s okay.</p>
+<p><a href="https://screenrec.com/share/UyM5I6nt9L">https://screenrec.com/share/UyM5I6nt9L</a> </p>
+<p>CC: Avishek Chowdhury </p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Apr/26 2:21 PM<br><p>Shihaba Jamal Chowdhury Adiba can we track hovers as a goal instead of clikcs?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shihaba Jamal Chowdhury Adiba</b> - 24/Apr/26 3:20 PM<br><p>Melina Hess Only for the shop navigation, the goal will now fire on hover (as shown here: <a href="https://screenrec.com/share/pI2AzRDZK9">https://screenrec.com/share/pI2AzRDZK9</a> ). For the other menu items, it will continue to fire on click as before. Hope that’s okay.</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Apr/26 3:44 PM<br><p>Shihaba Jamal Chowdhury Adiba great thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Apr/26 2:49 PM<br><p>preview link sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Apr/26 3:32 PM<br><p>Avishek Chowdhury Shihaba Jamal Chowdhury Adiba Myeen Uddin </p>
+<p>client feedback:</p>
+<p>Variant 2: But I’d still add more space here so you can scroll further down into more white space. </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 28/Apr/26 9:54 AM<br><p>Melina Hess We’ve changed this space from 28px to 52px. Please let me know if that’s enough. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 28/Apr/26 12:16 PM<br><p>preview sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 28/Apr/26 1:43 PM<br><p>Avishek Chowdhury thanks</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/POP-10</p></body></html>

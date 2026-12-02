@@ -1,0 +1,68 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[LUA-124] Update search sitewide</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/LUA-124">LUA-124</a>] Update search sitewide</h2><p>Created: 02/Jun/23 2:47 PM &nbsp; Updated: 21/May/24 3:00 PM &nbsp; Resolved: 21/May/24 2:59 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Luamaya</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Niclas Rösch</td></tr><tr><td class="lbl">Reporter:</td><td>Service Account Jira & Airtable</td></tr><tr><td class="lbl">Creator:</td><td>Service Account Jira & Airtable</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria</h3>
+<p>Luamaya will develop this test</p>
+<table>
+<tr>
+<td>GIVEN</td>
+<td>the user opened the search and typed in a search term within the search</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>he looks at the search results</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he will see the search results in a new design accordingly to the prototype</td>
+</tr>
+</table>
+<h3><a name="GA4Eventsetup"></a>GA4 Event setup</h3>
+<table>
+<tr>
+<td>GIVEN</td>
+<td>the user opened the search and typed in a search term within the search</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>he clicked on any product within the search results</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>the following click event will be triggered: gtag('event', 'searchresult_productclick, 
+{ 'target_element': 'pdp url', }
+<p>);</p></td>
+</tr>
+</table></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: ['<a href="https://www.luamaya.com/">https://www.luamaya.com/</a> '] <br/>
+Shop Country: &#91;&#39;Germany&#39;&#93; <br/>
+Language: &#91;&#39;de&#39;&#93;  <br/>
+Page: &#91;&#39;Sitewide except checkout&#39;&#93;, <br/>
+Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><pre>GIVEN the user is on any page except checkout and clicked on the search icon
+WHEN he has typed a search term within the search
+THEN targeting must be triggered</pre></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN die Darstellung der Suchergebnisse angepasst wird<br/>
+DANN steigt der ARPU<br/>
+WEIL der Nutzer durch eine übersichtlichere Darstellung die Produkte besser evaluieren und eine Kaufentscheidung treffen kann (Convenience).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Design: <a href="https://www.figma.com/file/d0Gm9Tnr8x5Uq6tZ6izWrK/LUA-124?type=design&amp;node-id=8%3A1866&amp;mode=design&amp;t=icRrTS8Um6c3D5a3-1">https://www.figma.com/file/d0Gm9Tnr8x5Uq6tZ6izWrK/LUA-124?type=design&amp;node-id=8%3A1866&amp;mode=design&amp;t=icRrTS8Um6c3D5a3-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed with all running tests (as well 100% personalizations) expect checkout tests, since the search results can be shown on all pages.</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Sitewide</p></td></tr><tr><td class="lbl">Scenario:</td><td><ol>
+	<li>navigate to &lt;<a href="https://www.luamaya.com/">https://www.luamaya.com/</a>&gt;</li>
+	<li>open the search by clicking on the search icon next to logo</li>
+	<li>type in any product related search key like 'ring'</li>
+	<li>look at the search result window</li>
+</ol></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Airtable Base ID:</td><td>appmXstcf7dKjr1LY</td></tr><tr><td class="lbl">Airtable Record ID:</td><td>reciPQwqho69juSG9</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0</a></p></td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>The search results should be displayed in an optimized way so that users can find their matching piece of jewelry more easily.</p>
+<ul>
+	<li>Larger product images (users decide primarily on the basis of appearance) -&gt; e.g. two columns and larger product images</li>
+	<li>Show the total number of found products</li>
+	<li>Show autocompleted search terms</li>
+	<li>Show link to 'show all' produtcs</li>
+</ul>
+<ul>
+	<li>Show of matching categories</li>
+	<li>Show of filters, e.g. direct selection of color</li>
+</ul>
+<p>Sketch: <a href="https://www.figma.com/file/d0Gm9Tnr8x5Uq6tZ6izWrK/LUA-124?type=design&amp;node-id=1905%3A38&amp;mode=design&amp;t=NHlhvX88LOH1MjR0-1">https://www.figma.com/file/d0Gm9Tnr8x5Uq6tZ6izWrK/LUA-124?type=design&amp;node-id=1905%3A38&amp;mode=design&amp;t=NHlhvX88LOH1MjR0-1</a></p></td></tr><tr><td class="lbl">Design Estimation:</td><td>10.5</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>10.5</td></tr><tr><td class="lbl">Designer:</td><td>Arman Hossain</td></tr><tr><td class="lbl">Developer:</td><td>Niclas Rösch</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2024-04-23</td></tr><tr><td class="lbl">Due date (Design):</td><td>2024-05-06</td></tr><tr><td class="lbl">End date (test):</td><td>2024-07-14</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2024-05-15</td></tr><tr><td class="lbl">Project Owner:</td><td>Lea Heyse</td></tr><tr><td class="lbl">QA Engineer:</td><td>Niclas Rösch</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2024-05-15</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>37800</td></tr><tr><td class="lbl">Issue links:</td><td>Post for <a href="https://driperium.atlassian.net/browse/LUA-128">LUA-128</a> Clarify possibilities and apps for optimizing search results</td></tr><tr><td class="lbl">Sub-tasks:</td><td>LUA-248 Validate LUA-124</td></tr></table><h3>Attachments:</h3><ul><li>Control___Mobile.png (Arman Hossain, 22/Apr/24 5:09 PM)</li><li>Control__Desktop.png (Arman Hossain, 22/Apr/24 5:09 PM)</li><li>Variant___Desktop.png (Arman Hossain, 22/Apr/24 5:09 PM)</li><li>Variant___Desktop__After scroll.png (Arman Hossain, 22/Apr/24 5:09 PM)</li><li>Variant__Mobile__Above the fold.png (Arman Hossain, 22/Apr/24 5:09 PM)</li><li>Variant__Mobile__Full view.png (Arman Hossain, 22/Apr/24 5:09 PM)</li></ul><h3>Comments (5):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 17/Jul/23 1:44 PM<br><p>Flagged bis geklärt, ob Johannes von LUA die Umsetzung im Backend übernehmen kann</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 08/Mar/24 3:48 PM<br><p>This test will be developed by Niclas (Luamaya Developer)</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 22/Apr/24 10:18 AM<br><p>Blocked until LUA checked the app and the technical feasibility before updating the design</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 23/Apr/24 8:14 AM<br><p>Design doesn't need to be updated, test is already in development on Luamayas side</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 07/May/24 11:31 AM<br><p>QA will be covered by LUA</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/LUA-124</p></body></html>

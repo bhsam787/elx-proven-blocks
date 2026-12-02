@@ -1,0 +1,128 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[POP-138] Display story category icons on /shop-all PLP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/POP-138">POP-138</a>] Display story category icons on /shop-all PLP</h2><p>Created: 17/Mar/26 10:57 AM &nbsp; Updated: 24/Jun/26 11:51 AM &nbsp; Resolved: 27/Apr/26 1:20 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Popeia</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to the Shop All PLP (https://popeia.de/collections/shop )
+WHEN the user scrolls below the hero banner
+THEN some story menu items are added. Each item is clickable and represents one of the sub-categories. When the user clicks any items, he is redirected to the respective PLP (see the Content section for the redirection links)
+AND
+WHEN additional items exist on either side
+THEN an arrow appears on the respective side (left, or, right) on Desktop. The user can interact with the arrows to view the next or previous story menu items
+AND
+THEN on Mobile, the user will be able to swipe through the story menu items</pre>
+<p><b>NOTE:</b></p>
+<ol>
+	<li>On the Shop All page, a hero banner along with some text below it is currently visible: <a href="https://screenrec.com/share/k8U9eOz1aJ">https://screenrec.com/share/k8U9eOz1aJ</a>. The designer mentioned that when the task was initially picked up, the hero banner was present, but it was later removed. At the moment, the hero banner has been reintroduced. So I have taken another design from the designer consisting of hero banner and the text section below and the one without it is already present. Please adjust it accordingly, so even if the hero banner along with the text section is removed or added again, the test will function correctly.</li>
+	<li>In the design, the 9th story menu item is partially visible within the viewport on desktop: <a href="https://screenrec.com/share/rNtxAZlWmQ">https://screenrec.com/share/rNtxAZlWmQ</a>, and the 4th story menu item is partially visible on mobile: <a href="https://screenrec.com/share/6DeAGRyn1P">https://screenrec.com/share/6DeAGRyn1P</a>, so that the users can undersatnd there are more story items. So, the size of the story menu items will get adjusted accordingly to maintain this in all viewports.</li>
+	<li>On Mobile, we will keep the entire story menu item image along with the title area clickable (for example: <a href="https://screenrec.com/share/96ybKnzNPD">https://screenrec.com/share/96ybKnzNPD</a> )</li>
+</ol></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://popeia.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Listing Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p>Add the following goals to ABlyft:</p>
+<ul>
+	<li>One goal for each click on a category story</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir auf der „Shop All“-PLP am oberen Rand alle verfügbaren Unterkategorien als visuelle Story-Icons anzeigen,<br/>
+DANN steigt die Conversion Rate,<br/>
+WEIL Nutzer schneller relevante Einstiege erkennen, weniger durch unstrukturierte Produktlisten navigieren müssen und schneller in einen passenden Entscheidungsraum gelangen (Information Scent, Cognitive Load Reduction, Guided Exploration).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/6PSHMvh3I77fWOeH93f7Vn/POP-138-%7C-Display-story-category-icons-on--shop-all-PLP?node-id=8-1866&amp;t=BhfmHYWPT9AtFKdf-1">https://www.figma.com/design/6PSHMvh3I77fWOeH93f7Vn/POP-138-%7C-Display-story-category-icons-on--shop-all-PLP?node-id=8-1866&amp;t=BhfmHYWPT9AtFKdf-1</a> </p>
+<p>Desktop: <a href="https://www.figma.com/design/6PSHMvh3I77fWOeH93f7Vn/POP-138-%7C-Display-story-category-icons-on--shop-all-PLP?node-id=103-111&amp;t=BhfmHYWPT9AtFKdf-1">https://www.figma.com/design/6PSHMvh3I77fWOeH93f7Vn/POP-138-%7C-Display-story-category-icons-on--shop-all-PLP?node-id=103-111&amp;t=BhfmHYWPT9AtFKdf-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/POP-10">https://driperium.atlassian.net/browse/POP-10</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-147">https://driperium.atlassian.net/browse/POP-147</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-4">https://driperium.atlassian.net/browse/POP-4</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-8">https://driperium.atlassian.net/browse/POP-8</a></li>
+</ul>
+<p>100% Personalization:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/POP-6">https://driperium.atlassian.net/browse/POP-6</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="https://popeia.de/collections/shop">https://popeia.de/collections/shop</a> </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://popeia.de/">https://popeia.de/</a> <br/>
+2. navigate to &lt;<a href="https://popeia.de/collections/shop">https://popeia.de/collections/shop</a>&gt;<br/>
+3. look at the initial viewport</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Assets 2: Content:</td><td><ul>
+	<li>Sets: <a href="https://popeia.de/collections/sets"><ins>https://popeia.de/collections/sets</ins></a></li>
+	<li>Langarmshirts: <a href="https://popeia.de/collections/langarmshirts">https://popeia.de/collections/langarmshirts</a></li>
+	<li>T-Shirts: <a href="https://popeia.de/collections/t-shirts-1"><ins>https://popeia.de/collections/t-shirts-1</ins></a></li>
+	<li>Sweater: <a href="https://popeia.de/collections/sweater">https://popeia.de/collections/sweater</a></li>
+	<li>Socken: <a href="https://popeia.de/collections/socken"><ins>https://popeia.de/collections/socken</ins></a></li>
+	<li>Tops: <a href="https://popeia.de/collections/tops"><ins>https://popeia.de/collections/tops</ins></a></li>
+	<li>Hoodies: <a href="https://popeia.de/collections/hoodies">https://popeia.de/collections/hoodies</a></li>
+	<li>Caps: <a href="https://popeia.de/collections/beanies-caps"><ins>https://popeia.de/collections/beanies-caps</ins></a></li>
+	<li>Beanies &amp; Schals: <a href="https://popeia.de/collections/beanies-schals"><ins>https://popeia.de/collections/beanies-schals</ins></a></li>
+	<li>Hemdblusen: <a href="https://popeia.de/collections/hemdblusen"><ins>https://popeia.de/collections/hemdblusen</ins></a></li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>6</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>6</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Tasneem Qureshi</td></tr><tr><td class="lbl">Dev Estimation:</td><td>12</td></tr><tr><td class="lbl">Developer:</td><td>Nabin Krishan Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>6.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-04-15</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-04-14</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Tamanna Zubairi Sana</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>2.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-06-23</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-05-07</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://popeia.de/collections/shop?ablyft_preview=71536474_14131973">https://popeia.de/collections/shop?ablyft_preview=71536474_14131973</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Nihal</td></tr><tr><td class="lbl">QA Estimation:</td><td>6</td></tr><tr><td class="lbl">QA Time Spent:</td><td>4</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-04-28</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>68400</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/POP-162">POP-162</a> POP-138 | Display story category icons on /shop-all PLP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-169">POP-169</a> POP-138 | Display story category icons on /shop-all PLP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-199">POP-199</a> POP-138 | Display story category icons on /shop-all PLP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-204">POP-204</a> POP-138 | Display story category icons on /shop-all PLP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-215">POP-215</a> POP-138 | Display story category icons on /shop-all PLP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-251">POP-251</a> Resolve a new Comment in POP-138 | Display story category icons on /shop-all PLP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-285">POP-285</a> Resolve a new Comment in POP-138 | Display story category icons on /shop-all PLP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-291">POP-291</a> Resolve a new Comment in POP-138 | Display story category icons on /shop-all PLP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-294">POP-294</a> POP-138 | Display story category icons on /shop-all PLP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-297">POP-297</a> Resolve a new Comment in POP-138 | Display story category icons on /shop-all PLP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-343">POP-343</a> Add Austria to the target segment in all running tests<br>relates to <a href="https://driperium.atlassian.net/browse/POP-510">POP-510</a> Implement test winner POP-138</td></tr><tr><td class="lbl">Sub-tasks:</td><td>POP-248 Validate POP-138</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_reference.png (Tasneem Qureshi, 21/Apr/26 3:08 PM)</li><li>Desktop_Variant.png (Tasneem Qureshi, 21/Apr/26 3:08 PM)</li><li>Mobile_reference.png (Tasneem Qureshi, 21/Apr/26 3:08 PM)</li><li>Mobile_variant.png (Tasneem Qureshi, 21/Apr/26 3:08 PM)</li></ul><h3>Comments (13):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/Apr/26 6:29 PM<br><p>Tasneem Qureshi </p>
+<p>pls continue working with the story menu variant, provide 2 more versions:</p>
+<ul>
+	<li>story menu without the frame</li>
+	<li>one version where the headline is decreased in size and centered above the story menu</li>
+</ul></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Apr/26 2:31 PM<br><p>hey Tasneem Qureshi </p>
+<p>I commented the final versions in figma</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 21/Apr/26 4:57 PM (edited 21/Apr/26 5:00 PM)<br><p>Hi Melina Hess , hope you are doing well. I need few confirmations:</p>
+<ol>
+	<li>There are around 10 story menu items provided on the design, for many items I have listed the URLs in which the items are supposed to redirect.</li>
+</ol>
+<ul>
+	<li>Sets: <a href="https://popeia.de/collections/sets">https://popeia.de/collections/sets</a></li>
+	<li>Socken: <a href="https://popeia.de/collections/socken">https://popeia.de/collections/socken</a></li>
+	<li>Tops: <a href="https://popeia.de/collections/tops">https://popeia.de/collections/tops</a></li>
+	<li>Caps: <a href="https://popeia.de/collections/beanies-caps">https://popeia.de/collections/beanies-caps</a></li>
+	<li>Beanies &amp; Schals: <a href="https://popeia.de/collections/beanies-schals">https://popeia.de/collections/beanies-schals</a></li>
+	<li>Hemdblusen: <a href="https://popeia.de/collections/hemdblusen">https://popeia.de/collections/hemdblusen</a></li>
+</ul>
+<p>You can see here, I could not provide the URL for some items: </p>
+<ul>
+	<li>Langarmshirts</li>
+	<li>T-Shirts</li>
+	<li>Sweater</li>
+	<li>Hoodies</li>
+</ul>
+<p>In the Control, the sub-categories <b>“T-Shirts and Langarmshirts”</b> and <b>“Sweater and Hoodies”</b> are grouped together: <a href="https://screenrec.com/share/hl6eQHOMDx">https://screenrec.com/share/hl6eQHOMDx</a> , “T-Shirts and Langarmshirts“ redirects to <a href="https://popeia.de/collections/t-shirts">https://popeia.de/collections/t-shirts</a> and “Sweater and Hoodies“ redirects to <a href="https://popeia.de/collections/sweaters-hoodies">https://popeia.de/collections/sweaters-hoodies</a> . However, in the design, these are split into four separate story menu items. Could you please confirm which URLs each of these individual story menu items should redirect to?</p>
+<ol>
+	<li>On the Shop All page, a hero banner along with some text below it is currently visible: <a href="https://screenrec.com/share/k8U9eOz1aJ">https://screenrec.com/share/k8U9eOz1aJ</a>. The designer mentioned that when the task was initially picked up, the hero banner was present, but it was later removed. At the moment, the hero banner has been reintroduced. So I have taken another design from the designer consisting of hero banner and the text section below and the one without it is already present. I will adjust the AC too including this, so that even if the hero banner along with the text section is removed or added again, the test will function correctly.</li>
+	<li>The test should only get targeted on <a href="https://popeia.de/collections/shop">https://popeia.de/collections/shop</a> , right?</li>
+	<li>In the design, the 9th story menu item is partially visible within the viewport on desktop: <a href="https://screenrec.com/share/rNtxAZlWmQ">https://screenrec.com/share/rNtxAZlWmQ</a> , and the 4th story menu item is partially visible on mobile: <a href="https://screenrec.com/share/6DeAGRyn1P">https://screenrec.com/share/6DeAGRyn1P</a> , so that the users can undersatnd there are more story items. So, the size of the story menu items will get adjusted accordingly to maintain this in all viewports.</li>
+	<li>On Mobile, we will keep the entire story menu item image along with the title area clickable (for example: <a href="https://screenrec.com/share/96ybKnzNPD">https://screenrec.com/share/96ybKnzNPD</a>) , I hope that okay to you.</li>
+</ol>
+<p>Kindly provide your feedback. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Apr/26 8:02 PM<br><p>Tamanna Zubairi Sana </p>
+<ol>
+	<li><p>Langarmshirts - <a href="https://popeia.de/collections/langarmshirts">https://popeia.de/collections/langarmshirts</a> <br/>
+T-Shirts - <a href="https://popeia.de/collections/t-shirts-1">https://popeia.de/collections/t-shirts-1</a><br/>
+Sweater: <a href="https://popeia.de/collections/sweater">https://popeia.de/collections/sweater</a> <br/>
+Hoddies: <a href="https://popeia.de/collections/hoodies">https://popeia.de/collections/hoodies</a>  </p></li>
+	<li>great thanks</li>
+	<li>yes correct</li>
+	<li>ok</li>
+	<li>yes pls thanks</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 24/Apr/26 2:18 PM<br><p>Hi Melina Hess ,</p>
+<p>Regarding the point mentioned in the AC:</p>
+<p><em>“In the design, the 9th story menu item is partially visible within the viewport on desktop:</em> <a href="https://screenrec.com/share/rNtxAZlWmQ">https://screenrec.com/share/rNtxAZlWmQ</a><em>, and the 4th story menu item is partially visible on mobile:</em> <a href="https://screenrec.com/share/6DeAGRyn1P">https://screenrec.com/share/6DeAGRyn1P</a><em>, so that the users can understand there are more story items. So, the size of the story menu items will get adjusted accordingly to maintain this in all viewports.”</em></p>
+<p>When we try to maintain this, then at different viewports, because of the image ratio and font size, the story menu items break. So, we are ignoring this. I hope that’s okay with you.</p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Apr/26 2:21 PM<br><p>Nabin Krishan Chowdhury okay</p>
+<p>cc Tamanna Zubairi Sana </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nihal</b> - 27/Apr/26 10:36 AM<br><p>Hi Melina Hess, hope you’re doing well!</p>
+<p>Although the <b>image size and other styles match the design</b>, the <b>image placement on the menu items may not be pixel-perfect</b>.</p>
+<p>Could you please take a look at the video and let us know if it looks okay from your side?<br/>
+<a href="https://www.boomshare.ai/shared/01KQ70ZPG3CYETN3CW00CAS7T2">https://www.boomshare.ai/shared/01KQ70ZPG3CYETN3CW00CAS7T2</a> </p>
+<p>Thanks a lot!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Apr/26 12:47 PM<br><p>Nihal yea thats ok</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 27/Apr/26 5:43 PM<br><p>Hi Nabin Krishan Chowdhury, I’ve checked all the goals and noticed that they are firing twice on each click. Could you please take a look and fix this?</p>
+<p>Let me know once it’s done so I can verify again. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 28/Apr/26 12:17 PM<br><p>Avishek Chowdhury Nabin Krishan Chowdhury this has been fixed, right?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 28/Apr/26 12:19 PM<br><p>preview link sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 28/Apr/26 12:44 PM<br><p>Melina Hess Yes.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 28/Apr/26 12:50 PM<br><p>Avishek Chowdhury sweet thanks</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/POP-138</p></body></html>

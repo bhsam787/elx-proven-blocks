@@ -1,0 +1,73 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[GIE-391] Add Damen-Herren toggle to bestseller slider and directly link to PDPs when clicking on a product card on HP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/GIE-391">GIE-391</a>] Add Damen-Herren toggle to bestseller slider and directly link to PDPs when clicking on a product card on HP</h2><p>Created: 01/Jun/24 11:15 AM &nbsp; Updated: 22/Jul/25 9:33 AM &nbsp; Resolved: 08/Jul/24 10:22 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Giesswein</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Lea Heyse</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to the hp
+WHEN the user looks at the bestseller slider
+THEN the user can see a toggle which allows him to differ between male and female products
+AND
+WHEN the user looks at the toggle
+THEN Damen is preselected
+AND
+WHEN the user clicks Herren in the toggle
+THEN the products in the besteller slider update to the respective male products/variants.
+AND
+WHEN the user clicks on any product card
+THEN the user is redirected to the corresponding male or female pdp and not the respective landing page/plp
+AND
+GIVEN the user scrolls to the "Entdecke Produktkategorien" Slider on the hP which is displayed below the Bestseller Slider
+WHEN the user looks at the Damen-Herren toggle of this slider
+THEN the design of the toggle is updated so that it matches the toggle design of the bestseller slider</pre>
+<p><b>Bitte noch die folgenden 2 GA4 Events aufsetzen:</b></p>
+<p>Event 1: clicked Herren Toggle Option</p>
+<ul>
+	<li>das Event soll ausgelöst werden, wenn Nutzer auf “Herren” im Bestseller Slider klickt</li>
+</ul>
+<p>Event 2: clicked Damen Toggle Option</p>
+<ul>
+	<li>das Event soll ausgelöst werden, wenn Nutzer auf “Damen” im Bestseller Slider klickt</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.giesswein.com/&#39;&#93; <br/>
+ Shop Country: &#91;&#39;Germany&#39;&#93; <br/>
+ Language: &#91;&#39;de&#39;&#93;  <br/>
+ Page: &#91;&#39;Homepage&#39;&#93;, <br/>
+ Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>```<br/>
+GIVEN the user navigates to the hp<br/>
+WHEN the user scrolls below the hero banner<br/>
+THEN targeting must be triggered<br/>
+```</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir einen Damen-Herren-Toggle zum Bestseller-Slider hinzufügen und direkt zu den PDPs verlinken, wenn man auf eine Produktkarte auf der Homepage klickt<br/>
+DANN steigt der ARPU<br/>
+WEIL die Nutzer dadurch leichter Produkte finden können, die für sie relevant sind, was die kognitive Belastung verringert und die Wahrscheinlichkeit eines Kaufs erhöht (Prinzip der kognitiven Leichtigkeit).</p>
+<p>EN translation:</p>
+<p>IF we add a women's/men's toggle to the bestseller slider and link directly to the PDPs when clicking on a product card on the homepage<br/>
+THEN ARPU will increase<br/>
+BECAUSE it makes it easier for users to find products that are relevant to them, reducing cognitive load and increasing the likelihood of a purchase (principle of cognitive ease).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><ul>
+	<li>Prototype: <a href="https://www.figma.com/design/Vmwbq7pDT15Lyj33SRR4cn/GIE-391?node-id=8-1866&amp;t=42h90us4EXA2zkcb-0">https://www.figma.com/design/Vmwbq7pDT15Lyj33SRR4cn/GIE-391?node-id=8-1866&amp;t=42h90us4EXA2zkcb-0</a></li>
+</ul></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed standalone</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="http://giesswein.com">giesswein.com</a> </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to the homepage &lt;<a href="https://www.giesswein.com/">https://www.giesswein.com/</a>&gt;<br/>
+2. scroll up until you can see the bestseller slider</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>What has to be done in the design:</p>
+<ul>
+	<li>add damen/Herren toggle to bestseller slider</li>
+	<li>Damen is preselected</li>
+	<li>when user clicks on the product card he is directly taken to the respective male / female PDP.</li>
+	<li>change design of damen-herren toggle of entdecke unsere Kategorien section</li>
+	<li>CO handoff: &lt;<a href="https://www.figma.com/design/Vmwbq7pDT15Lyj33SRR4cn/GIE-xxx?node-id=1905-38&amp;t=42h90us4EXA2zkcb-0">https://www.figma.com/design/Vmwbq7pDT15Lyj33SRR4cn/GIE-xxx?node-id=1905-38&amp;t=42h90us4EXA2zkcb-0</a>&gt;</li>
+</ul></td></tr><tr><td class="lbl">Design Estimation:</td><td>6</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>6</td></tr><tr><td class="lbl">Designer:</td><td>Tasneem Qureshi</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2024-06-10</td></tr><tr><td class="lbl">Due date (Design):</td><td>2024-06-24</td></tr><tr><td class="lbl">End date (test):</td><td>2024-09-06</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2024-07-09</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.giesswein.com/?ablyft_preview=77989377_74290187">https://www.giesswein.com/?ablyft_preview=77989377_74290187</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Lea Heyse</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2024-07-08</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>21600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/GIE-418">GIE-418</a> GIE-391 | implement: Add Damen-Herren toggle to bestseller slider and directly link to PDPs when clicking on a product card on HP</td></tr><tr><td class="lbl">Sub-tasks:</td><td>GIE-394 Validate GIE-391</td></tr></table><h3>Attachments:</h3><ul><li>Bildschirmfoto 2024-06-27 um 09.02.04.png (Lea Heyse, 27/Jun/24 9:03 AM)</li><li>Bildschirmfoto 2024-06-27 um 09.02.36.png (Lea Heyse, 27/Jun/24 9:03 AM)</li><li>Control_desktop.png (Tasneem Qureshi, 10/Jun/24 4:17 PM)</li><li>Control_mobile.png (Tasneem Qureshi, 10/Jun/24 4:17 PM)</li><li>image-20240702-102845.png (Lea Heyse, 02/Jul/24 12:29 PM)</li><li>image-20240702-102934.png (Lea Heyse, 02/Jul/24 12:29 PM)</li><li>Variant_Desktop Damen.png (Tasneem Qureshi, 10/Jun/24 4:17 PM)</li><li>Variant_Desktop Herren.png (Tasneem Qureshi, 10/Jun/24 4:17 PM)</li><li>Variant_mobile Damen.png (Tasneem Qureshi, 10/Jun/24 4:17 PM)</li><li>Variant_mobile Herren.png (Tasneem Qureshi, 10/Jun/24 4:17 PM)</li></ul><h3>Comments (7):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 04/Jun/24 5:31 PM<br><p>Hi Tasneem Qureshi </p>
+<p>I left comments in figma, thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 10/Jun/24 11:38 AM<br><p>hi Lea Heyse moved the mobile design to handoff and made the desktop design<br/>
+cc Melina Hess </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 26/Jun/24 10:15 AM<br><p>Test: <a href="https://app.ablyft.com/experiments/77989377">https://app.ablyft.com/experiments/77989377</a></p>
+<p>Preview: <a href="https://www.giesswein.com/?ablyft_preview=77989377_74290187">https://www.giesswein.com/?ablyft_preview=77989377_74290187</a> </p>
+<p>Test ist komplett in Ablyft.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 27/Jun/24 9:03 AM<br><p>Hi Marie Mattick der Hintergrund des inaktiven Parts des Toggles müsste noch weiß gemacht werden. Wie bei den Kategorien.</p>
+<p>Preview:</p>
+<p>[embedded image]</p>
+<p>Design:</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 01/Jul/24 4:39 PM<br><p>Lea Heyse  ist angepasst.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 02/Jul/24 12:29 PM<br><p>Hi Marie Mattick auf dem Handy (iPhone → Chrome und Safari) wird das Toggle noch etwas anders gezeigt. Der Schatten dahinter wird eckig abgeschnitten.</p>
+<p>[embedded image]</p>
+<p>Sollte am besten so sein wie auf der PDP auch:</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 05/Jul/24 9:57 AM<br><p>Lea Heyse ist angepasst</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/GIE-391</p></body></html>

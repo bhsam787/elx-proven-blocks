@@ -1,0 +1,163 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-1459] Display banners sitewide in red color instead of purple - Summer Sale Follow Up Test of SCH-625</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-1459">SCH-1459</a>] Display banners sitewide in red color instead of purple - Summer Sale Follow Up Test of SCH-625</h2><p>Created: 08/Jun/26 4:42 PM &nbsp; Updated: 25/Jun/26 4:00 PM &nbsp; Resolved: 23/Jun/26 11:31 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed, high-priority-unit</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>The announcement bar should be displayed in red on all pages. We’ll keep the copy text dynamic with control.<a href="https://screenrec.com/share/fWShLelAVq">https://screenrec.com/share/fWShLelAVq</a></li>
+	<li>The home banner displayed below the hero banner on the homepage should be displayed in red.</li>
+	<li>The PLP inlay should be displayed in red on all PLPs.</li>
+	<li>The navigation sale item image should be displayed in red where it appears.</li>
+	<li>The newsletter pop-up should be displayed in red whenever it is shown on any page.</li>
+	<li>Hero banner will be changed in <b>Sale</b> category only.</li>
+</ul>
+<p>Add the following goals in ABlyft:</p>
+<ul>
+	<li>Click on PLP Inlay (control, variant)</li>
+	<li>Click on HP Inlay banner (control, variant)</li>
+	<li>Click on desktop sale banner in menu (control, variant)</li>
+	<li>Click on Newsletter banner (control, variant)</li>
+</ul>
+<p>Here is the Preview Theme link:</p>
+<p><a href="https://www.schiesser.com/?trcpid=395-13335-222352,222351,222349,222350&amp;trcpn=4%20Campaigns&amp;lang=en">https://www.schiesser.com/?trcpid=395-13335-222352,222351,222349,222350&amp;trcpn=4 Campaigns&amp;lang=en</a></p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Sitewide except checkout&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue &#91;NEW&#93;<br/>
+Secondary Goal: Conversion Rate &#91;NEW&#93;</p>
+<p>Add the following goals in ABlyft:</p>
+<ul>
+	<li>Click on PLP Inlay (control, variant)</li>
+	<li>Click on HP Inlay banner (control, variant)</li>
+	<li>Click on desktop sale banner in menu (control, variant)</li>
+	<li>Click on Newsletter banner (control, variant)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we display banners in red instead of purple sitewide during the Summer Sale  <br/>
+THEN the ARPU will increase  <br/>
+BECAUSE red is a color that captures attention and can create a sense of urgency, encouraging more purchases (Color Psychology) and red is often associated with sales and discounts, which can enhance perceived value and prompt quicker decision-making (Associative Learning).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/TDlnXdTnR7dIT1eGjQrDgT/SCH-1459-%7C-Display-banners-sitewide-in-red-color-instead-of-purple---Summer-Sale?node-id=8-1866&amp;t=xHpJP8pJn5rDDFNE-1">https://www.figma.com/design/TDlnXdTnR7dIT1eGjQrDgT/SCH-1459-%7C-Display-banners-sitewide-in-red-color-instead-of-purple---Summer-Sale?node-id=8-1866&amp;t=xHpJP8pJn5rDDFNE-1</a></p>
+<p>Desktop: <a href="https://www.figma.com/design/TDlnXdTnR7dIT1eGjQrDgT/SCH-1459-%7C-Display-banners-sitewide-in-red-color-instead-of-purple---Summer-Sale?node-id=103-111&amp;t=xHpJP8pJn5rDDFNE-1">https://www.figma.com/design/TDlnXdTnR7dIT1eGjQrDgT/SCH-1459-%7C-Display-banners-sitewide-in-red-color-instead-of-purple---Summer-Sale?node-id=103-111&amp;t=xHpJP8pJn5rDDFNE-1</a></p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with <b>All running tests</b> and </p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1275">https://driperium.atlassian.net/browse/SCH-1275</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1407">https://driperium.atlassian.net/browse/SCH-1407</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-904">https://driperium.atlassian.net/browse/SCH-904</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1464">https://driperium.atlassian.net/browse/SCH-1464</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1458">https://driperium.atlassian.net/browse/SCH-1458</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1362">https://driperium.atlassian.net/browse/SCH-1362</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1460">https://driperium.atlassian.net/browse/SCH-1460</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1461">https://driperium.atlassian.net/browse/SCH-1461</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1462">https://driperium.atlassian.net/browse/SCH-1462</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1463">https://driperium.atlassian.net/browse/SCH-1463</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1465">https://driperium.atlassian.net/browse/SCH-1465</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1466">https://driperium.atlassian.net/browse/SCH-1466</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Example</p>
+<p><b>Group 1: Homepage</b></p>
+<ul>
+	<li>&#91;SCHIESSER Unterwäsche | Offizieller SCHIESSER Online Shop|https://www.schiesser.com/index.php?lang=0&amp;&#93;</li>
+</ul>
+<p><b>Group 2: PDP</b></p>
+<ul>
+	<li><a href="https://www.schiesser.com/1875-damen-traegertop-doppelripp-weiss-schiesser-150-years.html">Trägertop Doppelripp weiß - SCHIESSER 150 Years</a></li>
+	<li><a href="https://www.schiesser.com/herrenbekleidung-unterwaesche-boxershorts-boxershorts-2er-pack-jersey-uni-gemustert-boxershorts-multipacks-18.html">Boxershorts 2er-Pack Jersey uni / gemustert - Boxershorts Multipacks</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-jungen-socken-struempfe-jungensocken-5er-pack-mehrfarbig-legwear-teens-1.html">Jungensocken 5er-Pack mehrfarbig - Legwear Teens</a> </li>
+	<li><a href="https://www.schiesser.com/damenbekleidung-oberbekleidung-tops-traegertop-doppelripp-admiral-schiesser-150-years.html">Trägertop Doppelripp admiral - SCHIESSER 150 Years</a> </li>
+</ul>
+<p><b>Group 3: PLP</b></p>
+<ul>
+	<li><a href="https://www.schiesser.com/sale/">https://www.schiesser.com/sale/</a></li>
+	<li>&#91;Herrenbekleidung kaufen: Qualität &amp; Komfort | SCHIESSER|https://www.schiesser.com/herrenbekleidung/&#93;</li>
+	<li>&#91;Bekleidung für Damen kaufen &amp; wohlfühlen | SCHIESSER|https://www.schiesser.com/damenbekleidung/&#93;</li>
+	<li>&#91;Bademode für Jungen online kaufen | SCHIESSER|https://www.schiesser.com/kinderbekleidung-jungen-bademode/&#93; </li>
+	<li>&#91;Unterwäsche &amp; mehr - Damen, Herren &amp; Kinder im Sale | SCHIESSER|https://www.schiesser.com/sale/&#93; </li>
+	<li>&#91;95/5 für Kinder online kaufen | SCHIESSER|https://www.schiesser.com/kinderbekleidung-themen-95-5/&#93; </li>
+</ul>
+<p><b>Group 4: Search Result Page</b> </p>
+<ul>
+	<li>&#91;496 Treffer für &quot;sa&quot; | SCHIESSER|https://www.schiesser.com/index.php?stoken=5A5DB9EC&amp;lang=0&amp;cl=search&amp;searchparam=sa&amp;resulttype=products&#93; </li>
+</ul>
+<p><b>Group 5: Wishlist Page</b></p>
+<ul>
+	<li>&#91;Meine Wunschliste | SCHIESSER|https://www.schiesser.com/meine-wunschliste/&#93; </li>
+</ul>
+<p><b>Group 6: Cart Page and Cart Drawer</b></p>
+<ul>
+	<li>&#91;Warenkorb | SCHIESSER|https://www.schiesser.com/warenkorb/&#93; </li>
+</ul>
+<p><b>Group 7: Account Page</b></p>
+<ul>
+	<li>&#91;Mein Konto | SCHIESSER|https://www.schiesser.com/mein-konto/&#93; </li>
+</ul>
+<p><b>Group 8: Other Page</b></p>
+<ul>
+	<li>&#91;Home | Schiesser|https://www.schiesser.com/unternehmen/&#93; </li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://schiesser.com">https://schiesser.com</a></p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://dpm-hr.dripagency.dev/bugs/d88941fa-7ca1-4564-90be-856cfbbc2191">https://dpm-hr.dripagency.dev/bugs/d88941fa-7ca1-4564-90be-856cfbbc2191</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>2</td></tr><tr><td class="lbl">Design Estimation:</td><td>2.5</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>2.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Mohammad Shoaib</td></tr><tr><td class="lbl">Dev Estimation:</td><td>8.5</td></tr><tr><td class="lbl">Developer:</td><td>Md. Shohanur Rahman</td></tr><tr><td class="lbl">Development Time Spent:</td><td>8.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-05-27</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-06-04</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Salma Fariha</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>2</td></tr><tr><td class="lbl">End date (test):</td><td>2026-06-30</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-06-18</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/?lang=0&amp;force_sid=696bfa546fdf6eb8f70e73507acb505b&amp;ablyft_preview=18994229_49519880">https://www.schiesser.com/?lang=0&amp;force_sid=696bfa546fdf6eb8f70e73507acb505b&amp;ablyft_preview=18994229_49519880</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Nihal</td></tr><tr><td class="lbl">QA Estimation:</td><td>4</td></tr><tr><td class="lbl">QA Time Spent:</td><td>5.25</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Review Request:</td><td>Development, QA</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-06-18</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>65700</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-1467">SCH-1467</a> Resolve a new Comment in SCH-1459 | Display banners sitewide in red color instead of purple - Summer Sale Follow Up Test of SCH-625<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1468">SCH-1468</a> Resolve a new Comment in SCH-1459 | Display banners sitewide in red color instead of purple - Summer Sale Follow Up Test of SCH-625<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1470">SCH-1470</a> SCH-1459 | Display banners sitewide in red color instead of purple - Summer Sale Follow Up Test of SCH-625 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1490">SCH-1490</a> Resolve a new Comment in SCH-1459 | Display banners sitewide in red color instead of purple - Summer Sale Follow Up Test of SCH-625<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1497">SCH-1497</a> Resolve a new Comment in SCH-1459 | Display banners sitewide in red color instead of purple - Summer Sale Follow Up Test of SCH-625<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1499">SCH-1499</a> Resolve a new Comment in SCH-1459 | Display banners sitewide in red color instead of purple - Summer Sale Follow Up Test of SCH-625<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1506">SCH-1506</a> Resolve a new Comment in SCH-1459 | Display banners sitewide in red color instead of purple - Summer Sale Follow Up Test of SCH-625<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1511">SCH-1511</a> Resolve a new Comment in SCH-1459 | Display banners sitewide in red color instead of purple - Summer Sale Follow Up Test of SCH-625<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1512">SCH-1512</a> Resolve a new Comment in SCH-1459 | Display banners sitewide in red color instead of purple - Summer Sale Follow Up Test of SCH-625<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1520">SCH-1520</a> Resolve a new Comment in SCH-1459 | Display banners sitewide in red color instead of purple - Summer Sale Follow Up Test of SCH-625<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1521">SCH-1521</a> SCH-1459 | Display banners sitewide in red color instead of purple - Summer Sale Follow Up Test of SCH-625 is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1561">SCH-1561</a> Change HP banner color to #142251 in SCH-1459<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1574">SCH-1574</a> Change announcementbar background color back to red + update HP banner in SCH-1459</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-1489 Validate SCH-1459</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Mohammad Shoaib, 15/Jun/26 1:37 PM)</li><li>Desktop_Variant.png (Mohammad Shoaib, 15/Jun/26 1:37 PM)</li><li>image-20260609-091647.png (Mohammad Shoaib, 09/Jun/26 11:17 AM)</li><li>image-20260609-093916.png (Mohammad Shoaib, 09/Jun/26 11:39 AM)</li><li>image-20260615-134907.png (Salma Fariha, 15/Jun/26 3:50 PM)</li><li>image-20260616-033535.png (Salma Fariha, 16/Jun/26 5:35 AM)</li><li>Mobile_Reference.png (Mohammad Shoaib, 15/Jun/26 1:37 PM)</li><li>Mobile_Variant.png (Mohammad Shoaib, 15/Jun/26 1:37 PM)</li></ul><h3>Comments (18):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Shoaib</b> - 09/Jun/26 11:17 AM<br><p>Hi Melina Hess, hope you are doing well.</p>
+<p>I need two confirmations:</p>
+<ol>
+	<li>What should the copy be for the Summer Sale?</li>
+	<li>Should we update the control as well, or should it remain the same as before?</li>
+</ol>
+<p>Thank you!</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 09/Jun/26 11:22 AM<br><p>Mohammad Shoaib </p>
+<ol>
+	<li>it is the same as the control screenshot, so the 30% off sale message</li>
+	<li>yes pls update</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Shoaib</b> - 09/Jun/26 11:39 AM (edited 09/Jun/26 11:44 AM)<br><p>Melina Hess </p>
+<ol>
+	<li>Should the copy be:<br/>
+<b>"Zum 3. Advent 30% auf Unterwäsche mit dem Code: 30TAG30"</b>?</li>
+</ol>
+<p>And Should we change the purple color banner to red, or keep it the same as the previous test? (screenshot attached)</p>
+<p>Thanks!</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 09/Jun/26 11:53 AM (edited 15/Jun/26 9:56 AM)<br><p>Mohammad Shoaib </p>
+<p>The banner which is currently purple has to be changed to red in the test variant - that’s pretty much it. We will follow the control wording. </p>
+<p>I do t know what the final copy in the announcement bar will be but o assume something like  Sommerschlussverkauf: bis zu 30% auf Alles </p>
+<p>Pls keep the Control banners as they are we don’t have to do / change anything about the purple banners </p>
+<p><a href="https://drive.google.com/file/d/1Wzu44CCsaS113LyZiorqu2T60wlv3zZD/view?usp=drive_link">https://drive.google.com/file/d/1Wzu44CCsaS113LyZiorqu2T60wlv3zZD/view?usp=drive_link</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 15/Jun/26 3:50 PM<br><p>Hi Melina Hess ,</p>
+<p>1.should we work on the current control and change all the theme color RED in the variant only in the mentioned scenarios in figma? </p>
+<ol>
+	<li>Right now the purple theme is not showing in the current control , would you like to provide us any preview theme related to purple theme or will we need to implement these theme?<br/>
+[embedded image]</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/Jun/26 4:51 PM<br><p>Salma Fariha i will provide a preview link</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/Jun/26 5:01 PM<br><p>Salma Fariha pls try this one: <a href="https://www.schiesser.com/?trcpid=395-13335-221419,221418,221416,221415,221414,221413,221412&amp;trcpn=7%20Campaigns&amp;lang=en">https://www.schiesser.com/?trcpid=395-13335-221419,221418,221416,221415,221414,221413,221412&amp;trcpn=7%20Campaigns&amp;lang=en</a>  </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 15/Jun/26 5:11 PM<br><p>Melina Hess working,thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 16/Jun/26 5:32 AM (edited 16/Jun/26 5:35 AM)<br><p>Melina Hess hi,</p>
+<p>Just following up on this. I have reviewed the provided link and compared it with the control design in Figma. I noticed a few discrepancies between the Figma control design and the preview theme, particularly in the header bar text and the sale banner, which is currently displayed in red and includes the "50% Discount" text.<a href="https://screenrec.com/share/J1iyT6ruwg">https://screenrec.com/share/J1iyT6ruwg</a> </p>
+<p>We will keep the control section unchanged and only update the variation section according to the specifications outlined in Figma.</p>
+<p>[embedded image]</p>
+<p>Please let us know your thoughts on this .</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Jun/26 10:23 AM<br><p>Salma Fariha </p>
+<p>the disocunt (50% off) is wrong in the preview, it will be 30% as in figma.</p>
+<p>in regards to the sale announcement bar banner: pls only change the background color and keep the copy from control - the copy might change during the sales event which is why I only want us to change the background and keep the copy dynamic</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 16/Jun/26 1:24 PM (edited 16/Jun/26 1:25 PM)<br><p>waiting for preview theme link</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md. Shohanur Rahman</b> - 17/Jun/26 9:39 AM (edited 17/Jun/26 1:02 PM)<br><p>Hi Melina Hess <br/>
+The nav menu does not show the sale image right now. Should we still replace all the nav menu images? Or wait for the sale image to appear? <br/>
+Thank you. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Jun/26 3:42 PM (edited 17/Jun/26 4:04 PM)<br><p>Md. Shohanur Rahman you can already proceed with development - but note: the nav bar image will change to the sale communication tomorrow, not before that</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Jun/26 3:47 PM<br><p>Salma Fariha <a href="https://www.schiesser.com/?trcpid=395-13335-222352,222351,222349,222350&amp;trcpn=4%20Campaigns&amp;lang=en">https://www.schiesser.com/?trcpid=395-13335-222352,222351,222349,222350&amp;trcpn=4 Campaigns&amp;lang=en</a></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md. Shohanur Rahman</b> - 17/Jun/26 4:26 PM<br><p>Melina Hess <br/>
+Okay. Then, we are updating the nav images with sale images as well. Hope this is okay. Thank you. <br/>
+cc Nihal </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nihal</b> - 17/Jun/26 5:06 PM (edited 17/Jun/26 6:10 PM)<br><p>Hi Melina Hess , hope you're doing well!</p>
+<p>Regarding the sale theme, while hovering over the nav menu items, there is currently no button present, whereas the button is visible in both the design and the actual control.</p>
+<p>Currently it's looking like this in the variation: <a href="https://www.boomshare.ai/shared/01KVB1QT8HE7YFCHZ4YGWK28Q0">https://www.boomshare.ai/shared/01KVB1QT8HE7YFCHZ4YGWK28Q0</a> </p>
+<p>Could you please let us know how we should approach this? Should the button also be present in the variation, or should we keep it as it is in the sale theme?</p>
+<p>Also, in the sale theme, the nav menu sale banner images are not clickable, so we've currently kept them unclickable in the variation as well. However, in the actual control, these images are clickable. Should we make them clickable in the variation too, or keep them consistent with the sale theme?</p>
+<p>Currently in variation: <a href="https://www.boomshare.ai/shared/01KVB59GNVCN62XHPX3EA524H4">https://www.boomshare.ai/shared/01KVB59GNVCN62XHPX3EA524H4</a> </p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Jun/26 12:18 AM<br><p>Nihal </p>
+<ul>
+	<li>keep the buttons</li>
+	<li>make clickable</li>
+</ul>
+<p>thankls</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md. Shohanur Rahman</b> - 18/Jun/26 1:26 PM<br><p>Hi Melina Hess <br/>
+As the theme provided in the ticket and the actually launched theme had many differences, several issues occurred. We fixed those issues, and everything should be okay now. <br/>
+This took an additional 2 dev hours and 1.25 QA hours. Hope this is okay. Thanks. <br/>
+cc Nihal Myeen Uddin </p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-1459</p></body></html>

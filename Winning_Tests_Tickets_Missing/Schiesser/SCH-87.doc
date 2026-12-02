@@ -1,0 +1,116 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-87] Display real images instead of color swatches for more color options on PLPs</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-87">SCH-87</a>] Display real images instead of color swatches for more color options on PLPs</h2><p>Created: 08/May/25 3:55 PM &nbsp; Updated: 19/Nov/25 3:55 PM &nbsp; Resolved: 27/Jun/25 5:57 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Tanjana Sabrin</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed, waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to any plp
+WHEN the user looks at the product tiles
+THEN instead of the color swatches, the real images of the colors are displayed for each respective color (= same thumbnails as are displayed on the pdps). Same as in the current control, we will display max. 4 color images. If there are more than 4 colors available, we display the +x copy (same as in current control).
+AND
+WHEN the user clicks onto any color image
+THEN the user is taken to the pdp and the respective color is preselected + displayed (same behavior as in current control)</pre>
+<p><b>Add the following goals in ablyft:</b></p>
+<ul>
+	<li>click on any of the color swatches (control) / click on any of the color thumbnails (variant)</li>
+</ul>
+<p><b>Confirmation updates:</b></p>
+<ul>
+	<li>In current control, the color options do not have any outline border on them to show which one is selected.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/N3hOvXFAVr">https://screenrec.com/share/N3hOvXFAVr</a> <br/>
+When we click on one of the colors, no outline boder is shown upon click also.<br/>
+But in variation design we see that, the first color (selected color) has an outline border.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/KNzJDdGs2q">https://screenrec.com/share/KNzJDdGs2q</a><br/>
+Shall the outline border only show for the first color?<br/>
+Or shall shall it move to a color, when we click on a color? AND THEN the user goes to the PDP of the selected color…
+	<ul>
+		<li>Shall the outline border only show for the first color → <b>yes</b></li>
+	</ul>
+	</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93; <br/>
+ Shop Country: &#91;&#39;Germany&#39;&#93; <br/>
+ Language: &#91;&#39;de&#39;&#93;  <br/>
+ Page: &#91;&#39;Product Listing Page&#39;&#93;, <br/>
+ Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN auf der PLP anstelle von abstrakten Color Swatches echte Produktbilder der verfügbaren Farben angezeigt werden,  <br/>
+DANN steigt der ARPU,  <br/>
+WEIL visuelle Vorstellungskraft und Attraktivität steigen (Visual Information Processing, Mental Imagery) – Nutzer können sich besser vorstellen, wie das Produkt in der jeweiligen Farbe aussieht, was insbesondere bei Fashionartikeln die Klickrate und Auswahlwahrscheinlichkeit erhöht.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Design: <a href="https://www.figma.com/design/2MbciiMNZtsHVvOPD4dju1/SCH-87-%7C-Display-real-images-instead-of-color-swatches-for-more-color-options-on-PLPs?node-id=8-1866&amp;t=oCfChgu5DHYuHkwG-1">https://www.figma.com/design/2MbciiMNZtsHVvOPD4dju1/SCH-87-%7C-Display-real-images-instead-of-color-swatches-for-more-color-options-on-PLPs?node-id=8-1866&amp;t=oCfChgu5DHYuHkwG-1</a> <br/>
+Sheets:</p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-45">https://driperium.atlassian.net/browse/SCH-45</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-89">https://driperium.atlassian.net/browse/SCH-89</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-82">https://driperium.atlassian.net/browse/SCH-82</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-83">https://driperium.atlassian.net/browse/SCH-83</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-84">https://driperium.atlassian.net/browse/SCH-84</a></li>
+</ul>
+<p>100% personalization tests:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-12">https://driperium.atlassian.net/browse/SCH-12</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-29">https://driperium.atlassian.net/browse/SCH-29</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>All PLPs.<br/>
+Example URLs:</p>
+<p><a href="https://www.schiesser.com/herrenbekleidung-nachtwaesche/">https://www.schiesser.com/herrenbekleidung-nachtwaesche/</a> <br/>
+<a href="https://www.schiesser.com/herrenbekleidung-unterwaesche/">https://www.schiesser.com/herrenbekleidung-unterwaesche/</a> <br/>
+<a href="https://www.schiesser.com/herrenbekleidung-unterwaesche-shorts/">https://www.schiesser.com/herrenbekleidung-unterwaesche-shorts/</a> <br/>
+<a href="https://www.schiesser.com/damenbekleidung-unterwaesche-shirts/">https://www.schiesser.com/damenbekleidung-unterwaesche-shirts/</a> <br/>
+<a href="https://www.schiesser.com/damenbekleidung-nachtwaesche/">https://www.schiesser.com/damenbekleidung-nachtwaesche/</a> <br/>
+<a href="https://www.schiesser.com/damenbekleidung-bademode/">https://www.schiesser.com/damenbekleidung-bademode/</a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-maedchen/">https://www.schiesser.com/kinderbekleidung-maedchen/</a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-babys/">https://www.schiesser.com/kinderbekleidung-babys/</a> <br/>
+<a href="https://www.schiesser.com/revival-herren/">https://www.schiesser.com/revival-herren/</a> <br/>
+<a href="https://www.schiesser.com/revival-damen/">https://www.schiesser.com/revival-damen/</a> </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://schiesser.com">https://schiesser.com</a>&gt; <br/>
+2. navigate to any PLP<br/>
+3. look at any product tile</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1K_IV_IWKT547vLa890jX0S8zlpTjwRpv/edit?usp=sharing&amp;ouid=101454631980771941645&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1K_IV_IWKT547vLa890jX0S8zlpTjwRpv/edit?usp=sharing&amp;ouid=101454631980771941645&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: &lt;<a href="https://www.figma.com/design/2MbciiMNZtsHVvOPD4dju1/SCH---%7C-Display-real-images-instead-of-color-swatches-for-more-color-options-on-PLPs?node-id=1905-29&amp;p=f&amp;t=Z6bSqhv4M5TY3t1T-0">https://www.figma.com/design/2MbciiMNZtsHVvOPD4dju1/SCH---%7C-Display-real-images-instead-of-color-swatches-for-more-color-options-on-PLPs?node-id=1905-29&amp;p=f&amp;t=Z6bSqhv4M5TY3t1T-0</a>&gt; </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>6</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>4</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Rajan Roy</td></tr><tr><td class="lbl">Dev Estimation:</td><td>35</td></tr><tr><td class="lbl">Developer:</td><td>Ricko Shaha</td></tr><tr><td class="lbl">Development Time Spent:</td><td>35</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-05-01</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-09-29</td></tr><tr><td class="lbl">End date (test):</td><td>2025-11-05</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>8</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>2</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-05-23</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/damenbekleidung-unterwaesche?ablyft_preview=46980656_59901146">https://www.schiesser.com/damenbekleidung-unterwaesche?ablyft_preview=46980656_59901146</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Tanjana Sabrin</td></tr><tr><td class="lbl">QA Estimation:</td><td>18</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 2.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>18</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-10-13</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>3600</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>210600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-311">SCH-311</a> Adjust SCH-87: change display of preview thumbnails<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-553">SCH-553</a> Evaluate dev + qa effort to adjust SCH-86 based on SCH-87</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-101 Validate SCH-87</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Rajan Roy, 21/May/25 5:26 PM)</li><li>Desktop_Variation.png (Rajan Roy, 21/May/25 5:26 PM)</li><li>image-20250611-131324.png (Tanjana Sabrin, 11/Jun/25 3:13 PM)</li><li>Mobile_Reference.png (Rajan Roy, 21/May/25 5:26 PM)</li><li>Mobile_Variation.png (Rajan Roy, 21/May/25 5:26 PM)</li></ul><h3>Comments (19):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rajan Roy</b> - 09/May/25 11:38 AM<br><p>Hi Melina Hess I picked the ticket.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/May/25 4:39 PM<br><p>Hi Rajan Roy </p>
+<p>pls complete the assets, cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 22/May/25 11:39 AM<br><p>Hi Melina Hess <br/>
+We need a confirmation for this test:</p>
+<ul>
+	<li>In current control, the color options do not have any outline border on them to show which one is selected.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/N3hOvXFAVr">https://screenrec.com/share/N3hOvXFAVr</a> <br/>
+When we click on one of the colors, no outline boder is shown upon click also.<br/>
+But in variation design we see that, the first color (selected color) has an outline border.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/KNzJDdGs2q">https://screenrec.com/share/KNzJDdGs2q</a> 
+	<ul>
+		<li>Shall the outline border only show for the first color?<br/>
+Or shall shall it move to a color, when we click on a color? AND THEN the user goes to the PDP of the selected color…</li>
+	</ul>
+	</li>
+</ul>
+<p>Please let us know, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 22/May/25 11:43 AM<br><p>Shahan Ali Pranto </p>
+<p>Shall the outline border only show for the first color → <b>yes</b></p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Moinul Islam</b> - 26/May/25 4:20 PM<br><p>Hi Melina Hess , The collection pages currently doesn’t have anything that we can directly use to show the real images. If we chose to manually parse that information for all the Products, this has a chance of impacting the page speed.<br/>
+But if we can get the information directly available to us on PLP inside each product card as data attribute, this will be more performant and  the development complexity will also reduce. We’ll need the variant images and URLs for each product if they decide to provide us the info.<br/>
+Should we proceed manually or wait for them to provide the information on PLP?</p>
+<p>Thank you</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/May/25 4:49 PM<br><p>Moinul Islam hey mo,</p>
+<p>for this client i cannot get the data via a data attribute, this will mean we will have to wait 3+ months for that to be implemented and i dont have that time / patience</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Moinul Islam</b> - 26/May/25 4:55 PM<br><p>Melina Hess Okay, we’ll proceed manually then. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/May/25 5:26 PM<br><p>Moinul Islam thank u and i am sorry for that. but they run corporate and back then just having ablyft snippet implemented took 2 months…</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tanjana Sabrin</b> - 11/Jun/25 3:13 PM (edited 11/Jun/25 3:14 PM)<br><p>Hi Melina Hess Previously, you confirmed that the black border should appear on the first color by default. However, implementing it this way can be confusing for users, as the main product image would display one color while the highlighted thumbnail would indicate a different one.</p>
+<p>Currently, we are displaying the black border around the thumbnail that matches the color shown in the main product image. Could you please confirm if this approach is acceptable to you? </p>
+<p>[embedded image]</p>
+<p>Thanks. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Jun/25 11:31 AM<br><p>Tanjana Sabrin ah I see damn, well that is super confusing, it would be better if the displayed color has the black border and always is displayed as the first color swatch. however if this takes too much effort then I would suggest we leave the black border out completely </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 19/Jun/25 12:15 PM<br><p>Hi Melina Hess. Hope you’re doing well.</p>
+<p>The variation we built was causing several issues in the control due to huge amount of network call as we were fecthing each product cards info. Even the product card images of the PLP wasn’t loading due to this and the site was getting very slow.<br/>
+We came up with another solution, instead of fetching all the product cards at once we’re fetching product infos when they’re in the viewport. This significantly improves the perfomance and not causing any issues to the control either. Here’s the preview link of the new solution we worked on: <a href="https://www.schiesser.com/herrenbekleidung-nachtwaesche/?ablyft_preview=81950055_64063727">https://www.schiesser.com/herrenbekleidung-nachtwaesche/?ablyft_preview=81950055_64063727</a> . Due to this we had to work beyond the estimation. I hope this is okay with you.<br/>
+Please let us know your thoughts regarding this.<br/>
+You can check the old one as well from the preview link attached in the ticket, compare both and let us know which one we should progress with.</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Jun/25 11:40 AM (edited 23/Jun/25 11:41 AM)<br><p>Ricko Shaha thats ok thanks, please proceed with the last approach (the one that loads quicker + improves performance)</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 26/Jun/25 2:23 PM<br><p>Hi Melina Hess. Hope you’re doing well.<br/>
+Can you please check dev comment of issue #9 of the QA doc and share your thoughts on it?<br/>
+Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Jun/25 6:05 PM<br><p>Ricko Shaha but why are we displaying other colors in the variant then in the control? is it possible to keep the same colors in the variant as in the control? </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 26/Jun/25 6:13 PM<br><p>Melina Hess We’re fetching swatch information from each PDP. In the PLP there are no relevant information regarding the swatches, thus we couldn’t compare between the information we’re fetching from PDP and the swatches that are present in the control. This is happeing to the products which have more than 4 variants.<br/>
+I discussed with Moinul Islam regarding this and we concluded that it is not possible to show the exact swatches in this case(when there are more than 4 swatches).</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Jun/25 6:23 PM<br><p>Ricko Shaha ok then we leave it as is</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tanjana Sabrin</b> - 27/Jun/25 5:56 PM<br><p>Ac Review is Done. Thanks. Tasmi Tamanna Ricko Shaha </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Jul/25 12:52 PM<br><p>Tanjana Sabrin Ricko Shaha Tasmi Tamanna </p>
+<p>the client just previewed the test variant and on his end he said the images look a blurry - is there anything we can do about that?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tanjana Sabrin</b> - 24/Jul/25 1:17 PM<br><p>Hi Melina Hess If you can see the preview, <a href="https://www.schiesser.com/herrenbekleidung-nachtwaesche/?ablyft_preview=81950055_64063727">https://www.schiesser.com/herrenbekleidung-nachtwaesche/?ablyft_preview=81950055_64063727</a> we are using the control image source and fetching these images from the control PDP. And images in PDP itself are blurry. If you zoom in, </p>
+<p>Control Image: <a href="https://screenrec.com/share/G4yBLrSNaX">https://screenrec.com/share/G4yBLrSNaX</a> </p>
+<p>Variation Image: <a href="https://screenrec.com/share/ME58CzU7iP">https://screenrec.com/share/ME58CzU7iP</a> </p>
+<p>So there is nothing we can do here, if they fix it from the control, it will be automatically fixed in our variation. Thank you.</p>
+<p>Cc: Tasmi Tamanna Moinul Islam Ricko Shaha </p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-87</p></body></html>

@@ -1,0 +1,50 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[LUC-12] Show Images in Two Columns on Desktop PDP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/LUC-12">LUC-12</a>] Show Images in Two Columns on Desktop PDP</h2><p>Created: 11/Feb/25 2:59 PM &nbsp; Updated: 22/Jul/25 9:38 AM &nbsp; Resolved: 20/Feb/25 9:54 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Luca Faloni</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Imtihan Rahman</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN a user is on any desktop PDP
+WHEN he looks at the product images
+THEN there is no image slider but the products are displayed in a two-column grid
+AND
+WHEN the user starts scrolling
+THEN the buy box on the right remains sticky and only the images scroll
+AND
+WHEN the user reaches the bottom of the image section
+THEN the entire page scrolls, including the buy box on the right
+AND
+WHEN the user scrolls back up
+THEN the behavior is exactly the same but in reverse
+</pre></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: ['<a href="https://lucafaloni.com/en/us">https://lucafaloni.com/en/us</a>', ‘<a href="https://lucafaloni.com/en/gb/">https://lucafaloni.com/en/gb/</a> ‘, ‘<a href="https://lucafaloni.com/de/de/">https://lucafaloni.com/de/de/</a> ’] <br/>
+Shop Country: &#91;&#39;US&#39;, &#39;UK’, &#39;DE’&#93; <br/>
+Language: &#91;&#39;de&#39;, &#39;en&#39;&#93;  <br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;, <br/>
+Device: &#91;&#39;Desktop&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR, Add to Cart</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we display images in two columns on the Desktop PDP <br/>
+THEN the ARPU will increase <br/>
+BECAUSE the visual appeal of seeing multiple images simultaneously can enhance the perceived value of the products, leveraging the principle of visual salience to capture user attention.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Design: <br/>
+Sheets:</p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with 
+    
+                <a href="https://driperium.atlassian.net/browse/LUC-7">
+            [embedded image]
+            LUC-7
+        </a>
+                                                    Done
+            
+</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><ul>
+	<li><a href="https://lucafaloni.com/en/us/shop/chocolate-brown-portofino-linen-shirt">https://lucafaloni.com/en/us/shop/chocolate-brown-portofino-linen-shirt</a></li>
+	<li><a href="https://lucafaloni.com/en/gb/shop/midnight-blue-cashmere-zip-up">https://lucafaloni.com/en/gb/shop/midnight-blue-cashmere-zip-up</a></li>
+	<li><a href="https://lucafaloni.com/de/de/shop/camel-beige-cortina-cotton-chinos">https://lucafaloni.com/de/de/shop/camel-beige-cortina-cotton-chinos</a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://lucafaloni.com/en/us">https://lucafaloni.com/en/us</a>&gt;<br/>
+2. navigate to any PDP</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1Z2bEdgy15dEuqCpB2VfHvFgBFQrCuwKq/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1Z2bEdgy15dEuqCpB2VfHvFgBFQrCuwKq/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Design by the client: &lt;<a href="https://www.figma.com/design/0BxrCtzFcqEpZunvMxHw1a/A%2FB-Tests?node-id=492-13514&amp;t=Lsh2F89uqRWO615M-1">https://www.figma.com/design/0BxrCtzFcqEpZunvMxHw1a/A%2FB-Tests?node-id=492-13514&amp;t=Lsh2F89uqRWO615M-1</a>&gt; </p></td></tr><tr><td class="lbl">Design Time Spent:</td><td>0</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Arman Hossain</td></tr><tr><td class="lbl">Dev Estimation:</td><td>8</td></tr><tr><td class="lbl">Developer:</td><td>Juhair Islam</td></tr><tr><td class="lbl">Development Time Spent:</td><td>6.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-01-29</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-02-25</td></tr><tr><td class="lbl">End date (test):</td><td>2025-04-29</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>1</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>2</td></tr><tr><td class="lbl">GA4 Goals:</td><td><p>not needed</p></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-02-20</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://lucafaloni.com/en/us/shop/light-blue-brushed-cotton-shirt/?qa=true">https://lucafaloni.com/en/us/shop/light-blue-brushed-cotton-shirt/?qa=true</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Timo Jüptner</td></tr><tr><td class="lbl">QA Engineer:</td><td>Imtihan Rahman</td></tr><tr><td class="lbl">QA Estimation:</td><td>5.5</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>5.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-03-11</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>43200</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/LUC-20">LUC-20</a> Adjust Size of Elements in LUC-12</td></tr><tr><td class="lbl">Sub-tasks:</td><td>LUC-13 Validate LUC-12</td></tr></table><h3>Attachments:</h3><ul><li>LUC-12_Control_Desktop.png (Timo Jüptner, 09/May/25 11:30 AM)</li><li>LUC-12_Variant_Desktop.jpg (Timo Jüptner, 09/May/25 11:30 AM)</li></ul><h3>Comments (2):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Timo Jüptner</b> - 12/Feb/25 11:16 AM<br><p>Myeen Uddin this ticket is ready for development</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Imtihan Rahman</b> - 20/Feb/25 9:54 AM<br><p>AC review is done.<br/>
+Myeen Uddin Juhair Islam </p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/LUC-12</p></body></html>

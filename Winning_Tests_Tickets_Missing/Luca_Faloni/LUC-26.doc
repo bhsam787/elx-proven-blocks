@@ -1,0 +1,97 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[LUC-26] Show Flat Images instead of Model Images on HP PLPs and Search</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/LUC-26">LUC-26</a>] Show Flat Images instead of Model Images on HP PLPs and Search</h2><p>Created: 09/Apr/25 3:39 PM &nbsp; Updated: 22/Jul/25 9:35 AM &nbsp; Resolved: 02/May/25 2:52 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Luca Faloni</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Salma Fariha</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN a user is on any HP, PLP or Search Page
+WHEN he looks at any product card
+THEN the default image is a flat-lay image which can be found at the last position in the PDP image slider before the video
+AND
+GIVEN a user is on a desktop devices
+WHEN he hovers over the product
+THEN the hover image is the model image from the control</pre></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://lucafaloni.com/en/us&#39;, &#39;https://lucafaloni.com/de/de&#39;, &#39;https://lucafaloni.com/en/gb&#39;&#93; <br/>
+ Shop Country: &#91;&#39;Germany&#39;, &#39;UK&#39;, &#39;US&#39;&#93; <br/>
+ Language: &#91;&#39;de&#39;, &#39;en&#39;&#93;  <br/>
+ Page: &#91;&#39;Product Listing Page&#39;, &#39;Homepage&#39;, &#39;Search Result page&#39;&#93;, <br/>
+ Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR, Click on Product (Once), Click on Product (Every)</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we show flat images instead of model images on PLPs, THEN the ARPU will increase, BECAUSE flat images reduce cognitive dissonance by providing a more neutral and consistent visual representation, allowing users to focus on the product itself rather than being influenced by the model's appearance.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Design:<br/>
+Sheets:</p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with 
+    
+                <a href="https://driperium.atlassian.net/browse/LUC-18">
+            [embedded image]
+            LUC-18
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/LUC-21">
+            [embedded image]
+            LUC-21
+        </a>
+                                                    Done
+            
+</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><ul>
+	<li><a href="https://lucafaloni.com/en/de/shop/portofino-linen-shirts">https://lucafaloni.com/en/de/shop/portofino-linen-shirts</a></li>
+	<li><a href="https://lucafaloni.com/en/de">https://lucafaloni.com/en/de</a></li>
+	<li><a href="https://lucafaloni.com/en/de/search?query=linen">https://lucafaloni.com/en/de/search?query=linen</a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://lucafaloni.com/en/us">https://lucafaloni.com/en/us</a>&gt;<br/>
+2. navigate to any PLP</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1lD4cw8IEXI9Lq7qfakOzbQaRkBg8voc6/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1lD4cw8IEXI9Lq7qfakOzbQaRkBg8voc6/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true</a></p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: no sketch / design needed<br/>
+Note for Desktop: On hover the current model image is displayed</p></td></tr><tr><td class="lbl">Design Time Spent:</td><td>0</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>MD. Refayet Ullah Siddique</td></tr><tr><td class="lbl">Dev Estimation:</td><td>7</td></tr><tr><td class="lbl">Developer:</td><td>MD. Refayet Ullah Siddique</td></tr><tr><td class="lbl">Development Time Spent:</td><td>7</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-03-25</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-04-22</td></tr><tr><td class="lbl">End date (test):</td><td>2025-06-24</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>1</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-04-16</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://lucafaloni.com/en/us?ablyft_preview=83642444_40854217">https://lucafaloni.com/en/us?ablyft_preview=83642444_40854217</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Timo Jüptner</td></tr><tr><td class="lbl">QA Engineer:</td><td>Salma Fariha</td></tr><tr><td class="lbl">QA Estimation:</td><td>5.5</td></tr><tr><td class="lbl">QA Time Spent:</td><td>5.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-05-06</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>1800</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>45000</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/LUC-37">LUC-37</a> Check Images not Showing for LUC-26</td></tr><tr><td class="lbl">Sub-tasks:</td><td>LUC-27 Validate LUC-26</td></tr></table><h3>Attachments:</h3><ul><li>image-20250416-095930.png (Moinul Islam, 16/Apr/25 12:12 PM)</li><li>image-20250416-100124.png (Moinul Islam, 16/Apr/25 12:12 PM)</li><li>image-20250416-100350.png (Moinul Islam, 16/Apr/25 12:12 PM)</li><li>LUC-26_Control_Desktop.png (Timo Jüptner, 09/May/25 11:17 AM)</li><li>LUC-26_Control_Mobile.png (Timo Jüptner, 09/May/25 11:17 AM)</li><li>LUC-26_Variant_Desktop.png (Timo Jüptner, 09/May/25 11:17 AM)</li><li>LUC-26_Variant_Mobile.png (Timo Jüptner, 09/May/25 11:17 AM)</li></ul><h3>Comments (6):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 15/Apr/25 9:56 AM<br><p>hi Timo Jüptner <br/>
+there’s no design in the ticket. to be sure about the AC, we would need a design/ or at least a loom video to proceed  the development of this ticket </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Timo Jüptner</b> - 15/Apr/25 10:01 AM<br><p>Hi Myeen Uddin, here’s a loom: <a href="https://www.loom.com/share/f9ed1e2809924f769087fa65ca49c6b5?sid=7de7174f-3b34-4c7c-a78e-4af584647692">https://www.loom.com/share/f9ed1e2809924f769087fa65ca49c6b5?sid=7de7174f-3b34-4c7c-a78e-4af584647692</a></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 15/Apr/25 11:38 AM<br><p>this is the text from Timo regarding deadline <br/>
+<em>”hope you are well! The test 
+    
+                <a href="https://driperium.atlassian.net/browse/LUC-26">
+            [embedded image]
+            LUC-26
+        </a>
+                                                    Done
+            
+ has the highest priority of the ones that are currently in the pipeline. I adjusted the deadlines of the LUC Tests to reflect this priority. Can you please consider this today and beginning of next week? The tests 
+    
+                <a href="https://driperium.atlassian.net/browse/LUC-18">
+            [embedded image]
+            LUC-18
+        </a>
+                                                    Done
+            
+ and 
+    
+                <a href="https://driperium.atlassian.net/browse/LUC-21">
+            [embedded image]
+            LUC-21
+        </a>
+                                                    Done
+            
+ can be deprioritized if necessary.”</em></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Moinul Islam</b> - 16/Apr/25 12:12 PM (edited 16/Apr/25 1:24 PM)<br><p>Hi Timo Jüptner,  If we have to get the flat image from each PDP, this would cause huge flickering and performance issue.</p>
+<p>If they can provide us with the Flat image url using a CSS variable as shown below for Homepage, we can build this test using mostly CSS and it shouldn’t take more than 5-6 hours.</p>
+<p>I’ve marked the section for PLP,SearchPage and search flyout(if test needed to be shown there too) where the CSS variable needs to be added.</p>
+<p>For Homepage:</p>
+<p>[embedded image]</p>
+<p>For PLP and Search result Page:</p>
+<p>[embedded image]</p>
+<p>For Search Flyout:</p>
+<p>[embedded image]</p>
+<p>Please let us know if Mohammed can push this change along with the change required for the quantity selector test.</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Timo Jüptner</b> - 22/Apr/25 8:44 AM<br><p>Hi Moinul Islam, I have requested this from the LUC dev and flagged the ticket in the meantime. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 02/May/25 2:52 PM<br><p>Hi MD. Refayet Ullah Siddique Myeen Uddin , QA is done.</p>
+<p>Thanks.</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/LUC-26</p></body></html>

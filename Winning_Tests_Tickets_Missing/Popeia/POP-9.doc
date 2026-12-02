@@ -1,0 +1,140 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[POP-9] Add category (collection) entry on HP - A/B/C test</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/POP-9">POP-9</a>] Add category (collection) entry on HP - A/B/C test</h2><p>Created: 10/Feb/26 6:51 PM &nbsp; Updated: 11/May/26 3:59 PM &nbsp; Resolved: 19/Mar/26 10:33 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Popeia</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>In this test, we are going to add a category section on the homepage, for both Mobile and Desktop.</li>
+	<li>On the homepage below the 'Langarmshirts' products slider section, the new category section will be added.</li>
+	<li>The headline text for the section 'Beliebte Kategorien' will be added.</li>
+	<li>The category section will contain 8 product category tiles.</li>
+	<li>When we click on the product category tiles, we will be redirected to the respective PLPs.</li>
+	<li>Product category url links:
+	<ul>
+		<li>Langarmshirts - <a href="https://popeia.de/collections/langarmshirts">https://popeia.de/collections/langarmshirts</a></li>
+		<li>T-Shirts - <a href="https://popeia.de/collections/t-shirts-1">https://popeia.de/collections/t-shirts-1</a></li>
+		<li>Sweater - <a href="https://popeia.de/collections/sweater">https://popeia.de/collections/sweater</a></li>
+		<li>Socken - <a href="https://popeia.de/collections/socken">https://popeia.de/collections/socken</a></li>
+		<li>Tops - <a href="https://popeia.de/collections/tops">https://popeia.de/collections/tops</a></li>
+		<li>Hoodies - <a href="https://popeia.de/collections/hoodies">https://popeia.de/collections/hoodies</a></li>
+		<li>Caps - <a href="https://popeia.de/collections/beanies-caps">https://popeia.de/collections/beanies-caps</a></li>
+		<li>Hemdblusen - <a href="https://popeia.de/collections/hemdblusen">https://popeia.de/collections/hemdblusen</a></li>
+	</ul>
+	</li>
+	<li>Please refer to Figma design for the assets to be used for Mobile and Desktop (for both v1 and v2)</li>
+</ul>
+<p>Desktop variation changes:</p>
+<ul>
+	<li>Variation 1:
+	<ul>
+		<li>The product category tiles will show as rectangular tiles.</li>
+		<li>The category image and the category names will be present inside the product category tiles.</li>
+		<li>In the default state,<br/>
+A right navigation arrow will be shown at the right-most part of the section.</li>
+		<li>When we click on the right arrow, the category tiles will be scrolled all the way to the right-most category tile.<br/>
+And after that, a left arrow will be shown at the left-most section. The right arrow will be hidden.</li>
+		<li>And then when we click on the left arrow, the category tiles will be scrolled all the way to the left-most category tile (default state).<br/>
+Therefore, clicking on the right and left navigation arrows, scroll the section all the way to the right-most or left-most category tile.</li>
+		<li>In default state, the last category tile at the right-most side, will be partially visible.<br/>
+Similarly, when we reach the last category tile, the category tile at the left-most side, will be partially visible.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/1VxaZ2quOX">https://screenrec.com/share/1VxaZ2quOX</a>  </li>
+	</ul>
+	</li>
+	<li>Variation 2:
+	<ul>
+		<li>The product category tiles will show as round thumbnail images.</li>
+		<li>The category names will be placed below the round images.</li>
+		<li>By default, all the category images will be shown in the viewport, and so no side/horizontal scrolling is necessary to see all the thumbnail images.</li>
+	</ul>
+	</li>
+</ul>
+<p>Mobile variation changes:</p>
+<ul>
+	<li>Variation 1:
+	<ul>
+		<li>The product category tiles will show as rectangular tiles.</li>
+		<li>The category tiles will be shown as 2 tiles per row, and all the category tiles are shown in 4 rows (one below the other).</li>
+		<li>The category image and the category names will be present inside the product category tiles.</li>
+	</ul>
+	</li>
+	<li>Variation 2:
+	<ul>
+		<li>The product category tiles will be shown as round thumbnail images.</li>
+		<li>No arrows will be placed here, like we placed in the Desktop V2.</li>
+		<li>The category section will be draggable/scrollable to the right or left (when available products to be scrolled are present).<br/>
+It will be fixed loop.</li>
+		<li>In default state, the last category image at the right-most side, will be partially visible.<br/>
+Similarly, when we scroll to the last category image, the category image at the left-most side, will be partially visible.</li>
+	</ul>
+	</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://popeia.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Homepage&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>when the user has scrolled past the hero banner</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p><b>Add the following goals in ablyft:</b></p>
+<ul>
+	<li>For each image in the new section, add a goal which tracks clicks on it (for both v1 &amp; v2)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir auf der Homepage zusätzlich zu Produkt-Einstiegen klare Einstiege in Oberkategorien (z. B. Socken, Pullover, Shirts) integrieren, DANN steigt die Conversion Rate, <br/>
+WEIL Nutzer zuerst ein mentales Sortimentsverständnis aufbauen können, schneller relevante Bereiche identifizieren und erst danach in konkrete Produktentscheidungen einsteigen (Cognitive Load Reduction, Information Scent, Decision Staging).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/ay5o9WL4Bafe0PeDt68bNQ/POP-9-%7C-Add-category--collection--entry-on-HP?node-id=8-1866">https://www.figma.com/design/ay5o9WL4Bafe0PeDt68bNQ/POP-9-%7C-Add-category--collection--entry-on-HP?node-id=8-1866</a>  <br/>
+Desktop: <a href="https://www.figma.com/design/ay5o9WL4Bafe0PeDt68bNQ/POP-9-%7C-Add-category--collection--entry-on-HP?node-id=103-111">https://www.figma.com/design/ay5o9WL4Bafe0PeDt68bNQ/POP-9-%7C-Add-category--collection--entry-on-HP?node-id=103-111</a>  </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed standalone.</p></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Homepage: <a href="https://popeia.de/">https://popeia.de/</a></p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://shop.com/">https://shop.com/</a> </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1wModgkfdDfhiZfuWXP2b5uGbYX6w2LT7/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1wModgkfdDfhiZfuWXP2b5uGbYX6w2LT7/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Assets 2: Content:</td><td><p>&lt;<a href="https://drive.google.com/drive/folders/1YT50iqTKuGSEGU1mplUMwYoqQgDs6xVf?usp=sharing">https://drive.google.com/drive/folders/1YT50iqTKuGSEGU1mplUMwYoqQgDs6xVf?usp=sharing</a>&gt; (please ignore this asset sheet contents, as this is outdated. Updated assets are provided in the Figma)</p></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>14</td></tr><tr><td class="lbl">Design Time Spent:</td><td>14</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Ariful Islam</td></tr><tr><td class="lbl">Dev Estimation:</td><td>15</td></tr><tr><td class="lbl">Developer:</td><td>Avishek Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>15</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-02-17</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-03-05</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Shahan Ali Pranto</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>3.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-04-30</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>2</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>1</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-03-11</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p>Variation 1: <a href="https://popeia.de/?ablyft_preview=52769208_65921584">https://popeia.de/?ablyft_preview=52769208_65921584</a> <br/>
+Variation 2: <a href="https://popeia.de/?ablyft_preview=52769208_44559501">https://popeia.de/?ablyft_preview=52769208_44559501</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Jobayed Islam</td></tr><tr><td class="lbl">QA Estimation:</td><td>9</td></tr><tr><td class="lbl">QA Time Spent:</td><td>9</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-03-19</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>149400</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/POP-26">POP-26</a> POP-9 | Add category (collection) entry on HP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-47">POP-47</a> POP-9 | Add category (collection) entry on HP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-48">POP-48</a> Resolve a new Comment in POP-9 | Add category (collection) entry on HP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-50">POP-50</a> POP-9 | Add category (collection) entry on HP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-51">POP-51</a> Resolve a new Comment in POP-9 | Add category (collection) entry on HP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-58">POP-58</a> POP-9 | Add category (collection) entry on HP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-71">POP-71</a> POP-9 | Add category (collection) entry on HP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-72">POP-72</a> Resolve a new Comment in POP-9 | Add category (collection) entry on HP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-108">POP-108</a> POP-9 | Add category (collection) entry on HP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-123">POP-123</a> Resolve a new Comment in POP-9 | Add category (collection) entry on HP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-133">POP-133</a> Resolve a new Comment in POP-9 | Add category (collection) entry on HP - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-136">POP-136</a> Resolve a new Comment in POP-9 | Add category (collection) entry on HP - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-141">POP-141</a> POP-9 | Add category (collection) entry on HP - A/B/C test is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-153">POP-153</a> Adjust Targeting POP-9: set it to page load<br>relates to <a href="https://driperium.atlassian.net/browse/POP-358">POP-358</a> Implement test winner POP-9 - mobile only<br>relates to <a href="https://driperium.atlassian.net/browse/POP-359">POP-359</a> Check 100% perso POP-9</td></tr><tr><td class="lbl">Sub-tasks:</td><td>POP-115 Validate POP-9</td></tr></table><h3>Attachments:</h3><ul><li>2024_01_Popeia Socken + Stripes1484.png (Melina Hess, 09/Mar/26 10:00 AM)</li><li>2025_03_Popeia_Strpes9907 1.png (Melina Hess, 09/Mar/26 10:00 AM)</li><li>Control Desktop.png (Ariful Islam, 09/Mar/26 3:20 PM)</li><li>Control Mobile.png (Ariful Islam, 09/Mar/26 3:20 PM)</li><li>image-20260316-082443.png (Avishek Chowdhury, 16/Mar/26 9:25 AM)</li><li>Variant Desktop v1.png (Ariful Islam, 09/Mar/26 3:20 PM)</li><li>Variant Desktop v2.png (Ariful Islam, 09/Mar/26 3:20 PM)</li><li>Variant Mobile v1.png (Ariful Islam, 09/Mar/26 3:20 PM)</li><li>Variant Mobile v2.png (Ariful Islam, 09/Mar/26 3:20 PM)</li></ul><h3>Comments (15):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/Feb/26 12:04 PM<br><p>Ariful Islam </p>
+<p>i left a comment in the figma</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ariful Islam</b> - 20/Feb/26 8:33 AM<br><p>Melina Hess The section has been updated</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Feb/26 10:55 AM<br><p>Ariful Islam </p>
+<p>on mobile can you please add the original screens again in addition? the ones where the sections were placed directly below the hero banner</p>
+<p>that is what I meant with my initial comment but now they are gone</p>
+<p>thanks </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ariful Islam</b> - 20/Feb/26 11:21 AM<br><p>Melina Hess those versions are added</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Feb/26 5:08 PM<br><p>Ariful Islam great thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Feb/26 2:43 PM<br><p>hey Ariful Islam </p>
+<p>the client prefers the variants below the product slider. we will conduct an abc test</p>
+<p>pls provide new variants based on my comments</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ariful Islam</b> - 25/Feb/26 12:00 PM<br><p>Melina Hess updated the design</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 09/Mar/26 10:00 AM<br><p>hi Ariful Islam </p>
+<p>ABC test</p>
+<p>→ final variants are commented in figma</p>
+<p>please update the following images: T-Shirt and Langarmshirt</p>
+<p>t-shirt:</p>
+<p>[embedded image]</p>
+<p>langarmshirt:</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 10/Mar/26 11:50 AM<br><p>Hi Melina Hess <br/>
+Hope you are doing well!<br/>
+We have a note to share with you:</p>
+<p>According to AC we see that:<br/>
+<em>'WHEN the user clicks onto any collection image</em><br/>
+<em>THEN the user is taken to the respective plp'</em></p>
+<p>Since we have not been provided with the list of PLPs, we have created the PLP list below by navigating through the site.<br/>
+We hope these urls look good to you. Thanks!</p>
+<ol>
+	<li>Langarmshirts - <a href="https://popeia.de/collections/langarmshirts">https://popeia.de/collections/langarmshirts</a></li>
+	<li>T-Shirts - <a href="https://popeia.de/collections/t-shirts-1">https://popeia.de/collections/t-shirts-1</a></li>
+	<li>Sweater - <a href="https://popeia.de/collections/sweater">https://popeia.de/collections/sweater</a></li>
+	<li>Socken - <a href="https://popeia.de/collections/socken">https://popeia.de/collections/socken</a></li>
+	<li>Tops - <a href="https://popeia.de/collections/tops">https://popeia.de/collections/tops</a></li>
+	<li>Hoodies - <a href="https://popeia.de/collections/hoodies">https://popeia.de/collections/hoodies</a></li>
+	<li>Caps - <a href="https://popeia.de/collections/beanies-caps">https://popeia.de/collections/beanies-caps</a></li>
+	<li>Hemdblusen - <a href="https://popeia.de/collections/hemdblusen">https://popeia.de/collections/hemdblusen</a></li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 10/Mar/26 11:54 AM<br><p>Shahan Ali Pranto yes looks good thanks!!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 16/Mar/26 9:25 AM<br><p>Hi Melina Hess,  hope you’re doing well. I want to let you know that as per the AC, the triggering condition should be set when the user has scrolled past the hero banner. However, we noticed that the insertion point for our test section comes into the viewport before the hero banner is fully scrolled past.</p>
+<p>To handle this, we set the targeting so that the test triggers when the bottom of the hero banner is 200px above the viewport.</p>
+<p>[embedded image]</p>
+<p>Hope this approach is okay with you.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Mar/26 10:39 AM<br><p>Avishek Chowdhury sound sgood thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 16/Mar/26 4:49 PM<br><p>Hi Melina Hess, I need a confirmation here. Regarding issue no. 2, this is an edge case that occurs on desktop devices with larger viewports. It only happens if the user drags the slider and holds it for a few seconds. Typically, users use the drag/swipe interaction on mobile rather than desktop.<a href="https://screenrec.com/share/xFlDwP8R6T">https://screenrec.com/share/xFlDwP8R6T</a> </p>
+<p>This behavior comes from the Swiper slider itself. Because of this, we would prefer to ignore this edge case.</p>
+<p>Please let us know your thoughts on this. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Mar/26 9:55 AM<br><p>Avishek Chowdhury ok we can ignore this</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Mar/26 3:10 PM<br><p>preview link sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/POP-9</p></body></html>

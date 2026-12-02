@@ -9,6 +9,7 @@ import { GOALS } from "../sections/catalog";
 import { SectionCard } from "../sections/ui";
 import { Icon } from "../components/Icon";
 import { ElxLogo, ElxMark } from "../components/ElxLogo";
+import { ElxChatDemo } from "../components/ElxChatDemo";
 import { useActiveBlocks } from "../components/useActiveBlocks";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
@@ -387,68 +388,57 @@ export default function Home() {
         </div>
 
         <section className="pv-bot" aria-labelledby="pv-bot-title">
+          <img className="pv-bot__deco" src="/brand/elx-chatbot-bubble.svg" alt="" width={113} height={79} />
           <div className="pv-bot__copy">
-            <span className="pv-bot__eyebrow">
-              <ElxMark size={16} inverted /> Also from Echologyx
-            </span>
+            <span className="pv-bot__eyebrow">Also from Echologyx</span>
+            <img className="pv-bot__logo" src="/brand/elx-chatbot-logo.svg" alt="ELX Chatbot" width={239} height={24} />
             <h2 id="pv-bot-title" className="pv-bot__title">
-              Meet <span className="pv-serif">ELX Chatbot</span>: your AI sales assistant, 24/7
+              Your AI sales assistant, <span>24/7</span>
             </h2>
             <p className="pv-bot__lead">
-              Proven sections get shoppers to the buy button. ELX Chatbot answers everything that still stands in the way:
-              it recommends the right products, answers your FAQs instantly and tells customers where their order is,
-              in real time.
+              Proven sections bring shoppers to the buy button. ELX Chatbot answers the questions that still hold them
+              back, right in a chat on your store.
             </p>
-            <ul className="pv-bot__points">
-              <li>
-                <Icon name="sparkle" size={16} /> AI product recommendations from your live inventory
-              </li>
-              <li>
-                <Icon name="chat" size={16} /> Instant answers from your FAQ pages, set up in minutes
-              </li>
-              <li>
-                <Icon name="truck" size={16} /> Real-time order status, without a support ticket
-              </li>
+            <span className="pv-bot__rating">
+              <span className="pv-bot__stars" aria-hidden="true">★★★★★</span>
+              <b>5.0</b> on the Shopify App Store
+            </span>
+            <ul className="pv-bot__features">
+              {[
+                { icon: "sparkle", title: "Recommends products", text: "AI picks from your live catalog, mid-conversation." },
+                { icon: "chat", title: "Answers questions", text: "Your FAQs answered instantly, day and night." },
+                { icon: "truck", title: "Real-time order status", text: "Shoppers track orders without a support ticket." },
+              ].map((feature) => (
+                <li key={feature.title}>
+                  <span className="pv-bot__feature-icon">
+                    <Icon name={feature.icon} size={16} />
+                  </span>
+                  <b>{feature.title}</b>
+                  <span>{feature.text}</span>
+                </li>
+              ))}
             </ul>
-            <div className="pv-hero__actions">
-              <a href="https://www.elxchatbot.ai/" target="_blank" rel="noreferrer" className="pv-btn pv-btn--primary">
-                Try ELX Chatbot free <Icon name="external" size={14} />
+            <div className="pv-bot__actions">
+              <a
+                href="https://app.elxchatbot.ai/register/"
+                target="_blank"
+                rel="noreferrer"
+                className="pv-bot__btn pv-bot__btn--primary"
+              >
+                Try it free <Icon name="arrow" size={15} />
               </a>
-              <span className="pv-bot__note">No credit card required · Works with Shopify</span>
+              <a
+                href="https://apps.shopify.com/elx-chatbot"
+                target="_blank"
+                rel="noreferrer"
+                className="pv-bot__btn pv-bot__btn--secondary"
+              >
+                View on Shopify App Store <Icon name="external" size={13} />
+              </a>
             </div>
+            <span className="pv-bot__note">No credit card required · Cancel anytime</span>
           </div>
-          <div className="pv-bot__chat" aria-hidden="true">
-            <div className="pv-bot__head">
-              <ElxMark size={22} />
-              <span>
-                <strong>ELX Chatbot</strong>
-                <small>
-                  <i /> Online now
-                </small>
-              </span>
-            </div>
-            <div className="pv-bot__msgs">
-              <p className="pv-bot__msg pv-bot__msg--me">Is the merino hoodie warm enough for winter hikes?</p>
-              <p className="pv-bot__msg">
-                Yes! Merino keeps you warm even when it&apos;s damp, and it breathes on the way up. Most customers pair it
-                with these:
-              </p>
-              <div className="pv-bot__recs">
-                <span>
-                  <b>Merino Beanie</b> €29
-                </span>
-                <span>
-                  <b>Wool Socks 3-pack</b> €19
-                </span>
-              </div>
-              <p className="pv-bot__msg pv-bot__msg--me">Great, and when would it arrive?</p>
-              <p className="pv-bot__msg pv-bot__typing">
-                <i />
-                <i />
-                <i />
-              </p>
-            </div>
-          </div>
+          <ElxChatDemo />
         </section>
 
         <div className="pv-method" aria-label="How the sections are proven">

@@ -1,0 +1,84 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[ASM-28] Display header sticky on scroll - sitewide except checkout</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/ASM-28">ASM-28</a>] Display header sticky on scroll - sitewide except checkout</h2><p>Created: 29/Jun/25 5:10 PM &nbsp; Updated: 05/Sep/25 5:29 PM &nbsp; Resolved: 18/Jul/25 9:25 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Asmc</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Salma Fariha</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed, waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to any page except Checkout
+WHEN the user scrolls down
+THEN the header section is sticky on scroll</pre></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.asmc.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Sitewide except Checkout&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p>Add the following goals in ABlyft:</p>
+<ul>
+	<li>click on any navigation item (desktop)</li>
+	<li>click on the burger menu (mobile)</li>
+	<li>click search (desktop)</li>
+	<li>click search (mobile)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we implement a sticky header, <br/>
+THEN the ARPU will increase, <br/>
+BECAUSE it provides continuous access to navigation options, reducing user effort and enhancing the user experience, leading to higher engagement and conversion rates (Cognitive Ease).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>&lt;<a href="https://www.figma.com/design/n8IHMI0qyh859CAP2kTENz/ASM-xx-%7C--Copy-?node-id=1905-29&amp;p=f&amp;t=KUSb3sRLGFVuSne4-0">https://www.figma.com/design/n8IHMI0qyh859CAP2kTENz/ASM-xx-%7C--Copy-?node-id=1905-29&amp;p=f&amp;t=KUSb3sRLGFVuSne4-0</a>&gt; </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-8">https://driperium.atlassian.net/browse/ASM-8</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-11">https://driperium.atlassian.net/browse/ASM-11</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-3">https://driperium.atlassian.net/browse/ASM-3</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-6">https://driperium.atlassian.net/browse/ASM-6</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-5">https://driperium.atlassian.net/browse/ASM-5</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-15">https://driperium.atlassian.net/browse/ASM-15</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="https://www.asmc.de/">https://www.asmc.de/</a> <br/>
+<a href="https://www.asmc.de/collections/bekleidung">https://www.asmc.de/collections/bekleidung</a> <br/>
+<a href="https://www.asmc.de/collections/ausruestung">https://www.asmc.de/collections/ausruestung</a> <br/>
+<a href="https://www.asmc.de/collections/rucksaecke-taschen">https://www.asmc.de/collections/rucksaecke-taschen</a> <br/>
+<a href="https://www.asmc.de/collections/stiefel-schuhe">https://www.asmc.de/collections/stiefel-schuhe</a> <br/>
+<a href="https://www.asmc.de/collections/damen-blusen-shirts">https://www.asmc.de/collections/damen-blusen-shirts</a> <br/>
+<a href="https://www.asmc.de/collections/flaggen-fan-artikel">https://www.asmc.de/collections/flaggen-fan-artikel</a>     <br/>
+<a href="https://www.asmc.de/collections/sale">https://www.asmc.de/collections/sale</a> <br/>
+<a href="https://www.asmc.de/pages/marken">https://www.asmc.de/pages/marken</a> <br/>
+<a href="https://www.asmc.de/pages/asmc-themenwelten">https://www.asmc.de/pages/asmc-themenwelten</a> <br/>
+<a href="https://www.asmc.de/products/lowa-einsatzstiefel-zephyr-gtx-mid-tf">https://www.asmc.de/products/lowa-einsatzstiefel-zephyr-gtx-mid-tf</a>    <br/>
+<a href="https://www.asmc.de/products/bundeswehr-original-bw-original-schuhputzset-gebraucht">https://www.asmc.de/products/bundeswehr-original-bw-original-schuhputzset-gebraucht</a> <br/>
+<a href="https://www.asmc.de/products/schweizer-armee-schweizer-schuhputzset-gebraucht">https://www.asmc.de/products/schweizer-armee-schweizer-schuhputzset-gebraucht</a> <br/>
+<a href="https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter">https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter</a> <br/>
+<a href="https://www.asmc.de/products/asmc-namensbaender-5er-set-mit-flagge-flecktarn">https://www.asmc.de/products/asmc-namensbaender-5er-set-mit-flagge-flecktarn</a> <br/>
+<a href="https://www.asmc.de/products/fritzsch-3d-laenderpatch">https://www.asmc.de/products/fritzsch-3d-laenderpatch</a> <br/>
+<a href="https://www.asmc.de/pages/merkliste">https://www.asmc.de/pages/merkliste</a> <br/>
+<a href="https://www.asmc.de/account/login?return_url=%2Faccount">https://www.asmc.de/account/login?return_url=%2Faccount</a>   <br/>
+<a href="https://www.asmc.de/blogs/magazin">https://www.asmc.de/blogs/magazin</a> <br/>
+<a href="https://www.asmc.de/pages/unsere-filialen">https://www.asmc.de/pages/unsere-filialen</a> <br/>
+<a href="https://www.asmc.de/pages/asmc-prime-league">https://www.asmc.de/pages/asmc-prime-league</a>     <br/>
+<a href="https://www.asmc.de/pages/contact">https://www.asmc.de/pages/contact</a>      <br/>
+Search Results Page</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://www.asmc.de/">https://www.asmc.de/</a><br/>
+2. navigate to any page except Checkout<br/>
+3. scroll down<br/>
+4. look at the initial viewport</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1l95Bom1sgbR7YPD-OCttUq__-mrqwRdq/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1l95Bom1sgbR7YPD-OCttUq__-mrqwRdq/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true</a></p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>1</td></tr><tr><td class="lbl">Design Time Spent:</td><td>1</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Mohammad Shoaib</td></tr><tr><td class="lbl">Dev Estimation:</td><td>5.5</td></tr><tr><td class="lbl">Developer:</td><td>Jahid Hasan</td></tr><tr><td class="lbl">Development Time Spent:</td><td>5.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-06-27</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-07-21</td></tr><tr><td class="lbl">End date (test):</td><td>2025-08-27</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>1</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-07-21</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.asmc.de/?ablyft_preview=60534206_70835307">https://www.asmc.de/?ablyft_preview=60534206_70835307</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Salma Fariha</td></tr><tr><td class="lbl">QA Estimation:</td><td>5.5</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>5.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-08-04</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>43200</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/ASM-173">ASM-173</a> Implement ASM-28<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-130">ASM-130</a> remove arrows on scroll</td></tr><tr><td class="lbl">Sub-tasks:</td><td>ASM-39 Validate ASM-28</td></tr></table><h3>Attachments:</h3><ul><li>04.07.2025_14.23.14_REC.png (Tamanna Zubairi Sana, 04/Jul/25 2:50 PM)</li><li>Desktop_Reference.png (Mohammad Shoaib, 04/Jul/25 9:05 AM)</li><li>Desktop_Variant.png (Mohammad Shoaib, 04/Jul/25 9:05 AM)</li><li>Mobile_Reference.png (Mohammad Shoaib, 04/Jul/25 9:05 AM)</li><li>Mobile_Variant.png (Mohammad Shoaib, 04/Jul/25 9:05 AM)</li></ul><h3>Comments (7):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 04/Jul/25 2:50 PM<br><p>Hi Melina Hess , hope you are doing well.</p>
+<p>In pages section, only ‘Homepage' is given. And on QA URLs, Homepage, PDP and PLP are given. But on Handoff 'Sitewide’ is mentioned:</p>
+<p>[embedded image]</p>
+<p>Can you kindly clear out the discrepancy? The test is supposed to run “Sitewide except Checkout“, I guess. Am I correct?</p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 04/Jul/25 5:44 PM<br><p>Tamanna Zubairi Sana please do sitewide without checkout</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anja Wagner</b> - 16/Jul/25 11:32 AM<br><p>Hi Jahid Hasan , I hope you are doing well. When will you start development? The test is scheduled to start next week.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 16/Jul/25 11:48 AM<br><p>Hi Anja Wagner ,<br/>
+The initial development is complete, and as you can see in the QA document, there is only one bug, which is related to the goal setup in the tool. We’re actively working on resolving this problem and will release the Ticket as soon as the goal setup issue is fixed.</p>
+<p>Thanks </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anja Wagner</b> - 16/Jul/25 11:50 AM<br><p>Jahid Hasan Thank you for your quick feedback. I was just wondering about the status.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 16/Jul/25 11:55 AM<br><p>Anja Wagner I've just moved the ticket in DIP.</p>
+<p> Thank you.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 18/Jul/25 9:24 AM<br><p>Hi Jahid Hasan Myeen Uddin QA is done</p>
+<p>Thanks</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/ASM-28</p></body></html>

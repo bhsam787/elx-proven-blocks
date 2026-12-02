@@ -1,0 +1,117 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[POP-147] Change price of T-Shirt gestreift from 42.90 to 44.90</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/POP-147">POP-147</a>] Change price of T-Shirt gestreift from 42.90 to 44.90</h2><p>Created: 19/Mar/26 12:06 PM &nbsp; Updated: 17/Apr/26 12:12 AM &nbsp; Resolved: 08/Apr/26 6:20 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Popeia</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<p>Test is very similar to <a href="https://driperium.atlassian.net/browse/POP-34">https://driperium.atlassian.net/browse/POP-34</a> </p>
+<p>Variation changes:</p>
+<ul>
+	<li>We will be updating the price of some products both on the front end and back end</li>
+	<li>We will be updating the price to  €44,90</li>
+	<li>Products which must get the new price:<br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-pink-rot">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-pink-rot</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-pink-grun">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-pink-grun</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-aubergine-pink">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-aubergine-pink</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-weiss-pink">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-weiss-pink</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-weiss-blau-rot">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-weiss-blau-rot</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-rot-blau">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-rot-blau</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-gelb-blau">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-gelb-blau</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-bordeaux-off-white">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-bordeaux-off-white</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-popeia-rot-off-white">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-popeia-rot-off-white</a><br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-eisblau-off-white">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-eisblau-off-white</a> </li>
+	<li>Some products are discounted in control at the moment, for example:<br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-eisblau-off-white">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-eisblau-off-white</a> <br/>
+In this case, we will change the strikethroug price (original price) to 44.90 euros and adjust the sale % based on 44.90<br/>
+The discounted price (which is 32 euros for this product) will be kept same</li>
+	<li>PDPs have a section at the bottom '“<b>Das könnte dir auch gefallen</b>“, the price should be updated in those upsell product tiles too</li>
+</ul>
+<p><b>NOTE:</b><br/>
+price change must also be reflected in checkout</p>
+<p><b>NOTE:</b></p>
+<p>targeted products will be removed from the Cross sell section in the checkout (by the client) during the test runtime which means we do not have to QA the cross sell section in checkout</p>
+<p>For coupon code:</p>
+<p>PLease subscribe to the newsletter which is at the footer to get a coupon code</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://popeia.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Sitewide&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir den Preis der Shirts gestreift von 42,90€ auf 44,90€ erhöhen (statt auf 49,90€),<br/>
+DANN steigt der ARPU<br/>
+WEIL der Preis unterhalb der 45 €-Schwelle bleibt, weniger als kategoriale Preissteigerung wahrgenommen wird und dadurch geringere Conversion-Verluste bei gleichzeitig höherem Deckungsbeitrag entstehen (Psychological Price Threshold, Loss Aversion Mitigation, Category Framing).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>	&lt;<a href="https://www.figma.com/design/A9RSJlf2thej7MVCvllWJo/POP--%7C-Price-test--Tshirt-gestreift-42.90-vs-44.90?node-id=8-1866&amp;p=f&amp;t=sTMPLBnDgF9gIzso-0">https://www.figma.com/design/A9RSJlf2thej7MVCvllWJo/POP--%7C-Price-test--Tshirt-gestreift-42.90-vs-44.90?node-id=8-1866&amp;p=f&amp;t=sTMPLBnDgF9gIzso-0</a>&gt; </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<p><a href="https://driperium.atlassian.net/browse/POP-2">https://driperium.atlassian.net/browse/POP-2</a></p>
+<p><a href="https://driperium.atlassian.net/browse/POP-3">https://driperium.atlassian.net/browse/POP-3</a></p>
+<p><a href="https://driperium.atlassian.net/browse/POP-5">https://driperium.atlassian.net/browse/POP-5</a></p></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Sitewide</p>
+<p><ins><b>HP:</b></ins></p>
+<ul>
+	<li><a href="https://popeia.de/"><ins>https://popeia.de/</ins></a></li>
+</ul>
+<p><ins><b>PLP:</b></ins></p>
+<ul>
+	<li><a href="https://popeia.de/collections/shop"><ins>https://popeia.de/collections/shop</ins></a></li>
+</ul>
+<p><ins><b>PDP:</b></ins> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-pink-grun">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-pink-grun</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-aubergine-pink">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-aubergine-pink</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-weiss-pink">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-weiss-pink</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-weiss-blau-rot">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-weiss-blau-rot</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-rot-blau">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-rot-blau</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-gelb-blau">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-gelb-blau</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-bordeaux-off-white">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-bordeaux-off-white</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-popeia-rot-off-white">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-popeia-rot-off-white</a><br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-eisblau-off-white">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-eisblau-off-white</a></p>
+<p><ins><b>Search Result Page and Search Modal</b></ins></p>
+<ul>
+	<li>Search Result Page</li>
+	<li>Search Modal</li>
+</ul>
+<p><ins><b>Cart Drawer</b></ins></p>
+<ul>
+	<li>Cart Drawer</li>
+</ul>
+<p><ins><b>Checkout page</b></ins></p>
+<ul>
+	<li><a href="https://popeia.de/checkouts/cn/hWN8xgzkeWruqUw8PSUitjR0/de-de?_r=AQABLhKylKAj8X1FXxl9IFUQZGnAibBOWh-suQNp1QOu8yw&amp;auto_redirect=false&amp;edge_redirect=true&amp;skip_shop_pay=true">https://popeia.de/checkouts/cn/hWN8xgzkeWruqUw8PSUitjR0/de-de?_r=AQABLhKylKAj8X1FXxl9IFUQZGnAibBOWh-suQNp1QOu8yw&amp;auto_redirect=false&amp;edge_redirect=true&amp;skip_shop_pay=true</a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://popeia.de/">https://popeia.de/</a> <br/>
+2. navigate to any page on which t shirt gestreift is displayed<br/>
+3. look at the product price</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1nG0fG9l9AvCH54BUAGZVdlcJhRRZSbJn/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1nG0fG9l9AvCH54BUAGZVdlcJhRRZSbJn/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>1</td></tr><tr><td class="lbl">Design Estimation:</td><td>0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>0</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Melina Hess</td></tr><tr><td class="lbl">Dev Estimation:</td><td>8</td></tr><tr><td class="lbl">Developer:</td><td>Miraz Khan</td></tr><tr><td class="lbl">Development Time Spent:</td><td>8</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-03-25</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-03-25</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Anshara Chowdhury</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>2</td></tr><tr><td class="lbl">End date (test):</td><td>2026-04-13</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>2</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>2</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-04-16</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-eisblau-off-white?ablyft_preview=76631168_39146105">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-eisblau-off-white?ablyft_preview=76631168_39146105</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Imtihan Rahman</td></tr><tr><td class="lbl">QA Estimation:</td><td>4</td></tr><tr><td class="lbl">QA Time Spent:</td><td>4</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-04-08</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>50400</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/POP-151">POP-151</a> Resolve a new Comment in POP-147 | Change price of T-Shirt gestreift from 42.90 to 44.90<br>relates to <a href="https://driperium.atlassian.net/browse/POP-159">POP-159</a> Resolve a new Comment in POP-147 | Change price of T-Shirt gestreift from 42.90 to 44.90<br>relates to <a href="https://driperium.atlassian.net/browse/POP-160">POP-160</a> Resolve a new Comment in POP-147 | Change price of T-Shirt gestreift from 42.90 to 44.90<br>relates to <a href="https://driperium.atlassian.net/browse/POP-172">POP-172</a> Resolve a new Comment in POP-147 | Change price of T-Shirt gestreift from 42.90 to 44.90<br>relates to <a href="https://driperium.atlassian.net/browse/POP-183">POP-183</a> POP-147 | Change price of T-Shirt gestreift from 42.90 to 44.90 is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-222">POP-222</a> Re-QA of Re-Test POP-147-1</td></tr><tr><td class="lbl">Sub-tasks:</td><td>POP-149 Validate POP-147</td></tr></table><h3>Comments (11):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 23/Mar/26 11:25 PM<br><p>Melina Hess hi</p>
+<p>we will be targeting both EN and DE. Hope that is okay</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Mar/26 11:53 AM<br><p>Anshara Chowdhury yea. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 25/Mar/26 1:09 PM<br><p>hi Melina Hess </p>
+<p>I was looking at the Pdps and saw some of them  have a discount so their price is at 32 euros. for example: <a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-eisblau-off-white">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-eisblau-off-white</a>  what should we do in this case?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Mar/26 1:44 PM<br><p>Anshara Chowdhury change the old price (strikethrough price) + adjust %badge based on 44.90</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 25/Mar/26 2:18 PM<br><p>Melina Hess ok so we will keep the discounted price same (32 euros)</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 25/Mar/26 2:25 PM<br><p>assign <a href="https://driperium.atlassian.net/browse/POP-146">https://driperium.atlassian.net/browse/POP-146</a> to the same dev </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Mar/26 8:52 AM<br><p>Anshara Chowdhury yes thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Miraz Khan</b> - 31/Mar/26 9:00 AM (edited 31/Mar/26 9:23 AM)<br><p>For Shopify DEV- </p>
+<pre>&lt;input type="hidden" name="properties[_POP-147]" value="true"&gt;</pre>
+<p>This test is ready for Shopify development. <br/>
+cc: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Imtihan Rahman</b> - 01/Apr/26 12:48 PM (edited 01/Apr/26 1:52 PM)<br><p>Hi Melina Hess , need a confirmation,</p>
+<p>1. Some color variations are not mentioned in targeting in the AC. Should these be targeted as well?<br/>
+<a href="https://popeia.de/products/t-shirt-gesteift-aus-bio-baumwolle-in-pink-lila-weiss?_pos=10&amp;_sid=ea6c5d136&amp;_ss=r">https://popeia.de/products/t-shirt-gesteift-aus-bio-baumwolle-in-pink-lila-weiss?_pos=10&amp;_sid=ea6c5d136&amp;_ss=r</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-konigsblau-off-white?_pos=12&amp;_sid=ea6c5d136&amp;_ss=r">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-konigsblau-off-white?_pos=12&amp;_sid=ea6c5d136&amp;_ss=r</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-dunkelgrun-blau?_pos=16&amp;_sid=ea6c5d136&amp;_ss=r">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-dunkelgrun-blau?_pos=16&amp;_sid=ea6c5d136&amp;_ss=r</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-schwarz-weiss?_pos=24&amp;_sid=ea6c5d136&amp;_ss=r">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-schwarz-weiss?_pos=24&amp;_sid=ea6c5d136&amp;_ss=r</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-gruen-weiss?_pos=27&amp;_sid=ea6c5d136&amp;_ss=r">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-gruen-weiss?_pos=27&amp;_sid=ea6c5d136&amp;_ss=r</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-dunkelgrun-bordeaux?_pos=28&amp;_sid=ea6c5d136&amp;_ss=r">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-dunkelgrun-bordeaux?_pos=28&amp;_sid=ea6c5d136&amp;_ss=r</a> </p>
+<p>2. Also. there is a set page where the products are present. Should we implement the price change here as well? Please note we have to manipulate the price change, as for sets, there is a 10% auto discount. Similar scenario exists for <a href="https://driperium.atlassian.net/browse/POP-146">https://driperium.atlassian.net/browse/POP-146</a> as well so please can you suggest accordingly.</p>
+<p><a href="https://screenrec.com/share/JSCDF2aHhl">https://screenrec.com/share/JSCDF2aHhl</a> <br/>
+Thanks.</p>
+<p>cc: Miraz Khan Anshara Chowdhury Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Apr/26 3:07 PM<br><p>Imtihan Rahman </p>
+<ol>
+	<li>lets include those</li>
+	<li>pls exclude sets if possible</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Apr/26 11:18 AM<br><p>preview link sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/POP-147</p></body></html>

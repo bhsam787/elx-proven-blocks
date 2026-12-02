@@ -1,0 +1,72 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[XBX-35] Redesign USPs and add some new USPs on specific PDPs</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/XBX-35">XBX-35</a>] Redesign USPs and add some new USPs on specific PDPs</h2><p>Created: 28/Nov/23 12:33 PM &nbsp; Updated: 05/Apr/24 5:26 PM &nbsp; Resolved: 09/Jan/24 8:58 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>X by X</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Juhair Islam</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>light-customer, test-successful</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user is on any pdp
+WHEN he looks at the usps between the price and the quantity selection
+THEN he sees a redesigned usp section with 2 additional new usps according to the prototype
+AND
+WHEN the user is on any page selling shakes according to the sheet
+THEN he will see the usp "Mit Gratis Shaker" according to the prototype
+</pre></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://xbyx.de/&#39;&#93; <br/>
+ Shop Country: &#91;&#39;Germany&#39;&#93; <br/>
+ Language: &#91;&#39;de&#39;&#93;  <br/>
+ Page: &#91;&#39;Product Detail Page&#39;&#93;, <br/>
+ Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A   <br/>
+URL-Patern: N/A   <br/>
+Page: <a href="https://docs.google.com/spreadsheets/d/10QN3Sff1GzJaHz5nxeKDuSkOzobRCy594KH5b0Wvs_8/edit?usp=sharing">https://docs.google.com/spreadsheets/d/10QN3Sff1GzJaHz5nxeKDuSkOzobRCy594KH5b0Wvs_8/edit?usp=sharing</a> </p>
+<p>following pages need to be excluded:</p>
+<ul>
+	<li><a href="https://xbyx.de/products/lavendelspray">https://xbyx.de/products/lavendelspray</a></li>
+	<li><a href="https://xbyx.de/products/darmzeit-programm">https://xbyx.de/products/darmzeit-programm</a></li>
+	<li><a href="https://xbyx.de/products/figurzeit-programm">https://xbyx.de/products/figurzeit-programm</a></li>
+	<li><a href="https://xbyx.de/products/kraftzeit-programm">https://xbyx.de/products/kraftzeit-programm</a></li>
+	<li><a href="https://xbyx.de/products/geschenkgutschein">https://xbyx.de/products/geschenkgutschein</a></li>
+	<li><a href="https://xbyx.de/products/beauty-guide">https://xbyx.de/products/beauty-guide</a></li>
+	<li><a href="https://xbyx.de/products/darm-guide">https://xbyx.de/products/darm-guide</a></li>
+	<li><a href="https://xbyx.de/products/perimenopause-guide">https://xbyx.de/products/perimenopause-guide</a></li>
+	<li><a href="https://xbyx.de/products/postmenopause-guide">https://xbyx.de/products/postmenopause-guide</a></li>
+	<li><a href="https://xbyx.de/products/schlaf-guide">https://xbyx.de/products/schlaf-guide</a></li>
+	<li><a href="https://xbyx.de/products/rimoco-winter-gewuerze">https://xbyx.de/products/rimoco-winter-gewuerze</a></li>
+	<li><a href="https://xbyx.de/products/kochbuch">https://xbyx.de/products/kochbuch</a></li>
+	<li><a href="https://xbyx.de/products/shaker">https://xbyx.de/products/shaker</a></li>
+	<li><a href="https://xbyx.de/products/winter-powerfood-winter-rezepte">https://xbyx.de/products/winter-powerfood-winter-rezepte</a></li>
+	<li><a href="https://xbyx.de/products/koerperzeit-programm">https://xbyx.de/products/koerperzeit-programm</a></li>
+	<li><a href="https://xbyx.de/products/einschlaf-audios">https://xbyx.de/products/einschlaf-audios</a></li>
+</ul></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Sheet: <a href="https://docs.google.com/spreadsheets/d/10QN3Sff1GzJaHz5nxeKDuSkOzobRCy594KH5b0Wvs_8/edit?usp=sharing">https://docs.google.com/spreadsheets/d/10QN3Sff1GzJaHz5nxeKDuSkOzobRCy594KH5b0Wvs_8/edit?usp=sharing</a> </p>
+<p>Sketch: <a href="https://www.figma.com/file/41ugiUaFUy3qobNrcjWvXk/XBX-35?type=design&amp;node-id=1905%3A38&amp;mode=design&amp;t=FAReuO9haubH59Ni-1">https://www.figma.com/file/41ugiUaFUy3qobNrcjWvXk/XBX-35?type=design&amp;node-id=1905%3A38&amp;mode=design&amp;t=FAReuO9haubH59Ni-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed standalone</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="https://xbyx.de/products/darm-liebe-ballaststoffe">https://xbyx.de/products/darm-liebe-ballaststoffe</a> </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://xbyx.de/">https://xbyx.de/</a>&gt; <br/>
+2. go to any pdp, e.g. &lt;<a href="https://xbyx.de/products/darm-liebe-ballaststoffe">https://xbyx.de/products/darm-liebe-ballaststoffe</a>&gt;<br/>
+3. have a look at the usps between the price and the quantity selection</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Concept Sketch:</td><td><p><a href="https://www.figma.com/file/41ugiUaFUy3qobNrcjWvXk/XBX-35?type=design&amp;node-id=1905%3A38&amp;mode=design&amp;t=FAReuO9haubH59Ni-1">https://www.figma.com/file/41ugiUaFUy3qobNrcjWvXk/XBX-35?type=design&amp;node-id=1905%3A38&amp;mode=design&amp;t=FAReuO9haubH59Ni-1</a> </p></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0</a></p></td></tr><tr><td class="lbl">Design Estimation:</td><td>10</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 5.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>10</td></tr><tr><td class="lbl">Designer:</td><td>Mohammad Shoaib</td></tr><tr><td class="lbl">Dev Estimation:</td><td>16.5</td></tr><tr><td class="lbl">Developer:</td><td>Rubayat Imran</td></tr><tr><td class="lbl">Development Time Spent:</td><td>15.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2023-12-18</td></tr><tr><td class="lbl">Due date (Design):</td><td>2023-12-26</td></tr><tr><td class="lbl">End date (test):</td><td>2024-02-20</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>2</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>5</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://xbyx.de/products/darm-liebe-ballaststoffe?ablyft_preview=88657018_38734423">https://xbyx.de/products/darm-liebe-ballaststoffe?ablyft_preview=88657018_38734423</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Vivien Nguyen</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 2.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2024-01-09</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>91800</td></tr><tr><td class="lbl">Sub-tasks:</td><td>XBX-41 Validate XBX-35</td></tr></table><h3>Attachments:</h3><ul><li>Desktop Reference 01.jpg (Mohammad Shoaib, 29/Dec/23 10:06 AM)</li><li>Desktop Reference 02.jpg (Mohammad Shoaib, 29/Dec/23 10:06 AM)</li><li>desktop variant 01.jpg (Mohammad Shoaib, 29/Dec/23 10:06 AM)</li><li>desktop variant 02 without mit gratis shaker.jpg (Mohammad Shoaib, 29/Dec/23 10:06 AM)</li><li>Mobile Reference 01.jpg (Mohammad Shoaib, 29/Dec/23 10:06 AM)</li><li>Mobile Reference 02.jpg (Mohammad Shoaib, 29/Dec/23 10:06 AM)</li><li>mobile variant 01.jpg (Mohammad Shoaib, 29/Dec/23 10:06 AM)</li><li>mobile variant 02.jpg (Mohammad Shoaib, 29/Dec/23 10:06 AM)</li></ul><h3>Comments (13):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 30/Nov/23 3:37 PM<br><p>Hi Mohammad Shoaib, here’s a design info for you: <a href="https://www.loom.com/share/f8ee55356a424c339760a15ac5150758?sid=a5a21cf8-0b4e-45df-9ed9-f6e6bc6b6534">https://www.loom.com/share/f8ee55356a424c339760a15ac5150758?sid=a5a21cf8-0b4e-45df-9ed9-f6e6bc6b6534</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 05/Dec/23 8:10 AM<br><p>Nice job Mohammad Shoaib, I like the designs. Can you please put the ones i commented on in handoff, I will let the client choose </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 11/Dec/23 9:49 AM<br><p>Mohammad Shoaib I left comments in figma</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 11/Dec/23 5:00 PM<br><p>Mohammad Shoaib client likes version 06 but wants the icons to have more contrast, see comment</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Shoaib</b> - 12/Dec/23 11:01 AM<br><p>Hello Pascal Dietz, I have completed the desktop variant as well. Kindly review it when you have a moment. Thank you.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 14/Dec/23 12:07 PM<br><p>Mohammad Shoaib one last loop, I have commented on the final version in mobile. We need to make some small changes tho </p>
+<p>Please create desktop accordingly + i have left another comment for desktop </p>
+<p>Please clean up the handoff file, too </p>
+<p>thank you </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 22/Dec/23 8:40 AM<br><p>Hi Mohammad Shoaib, I left a comment in Figma</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 05/Jan/24 10:26 AM<br><p>Vivien Nguyen This ticket is ready for your review. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 05/Jan/24 1:39 PM<br><p>Hi Rubayat Imran, </p>
+<p>the client reviewed the test and wants the following pages to be excluded:</p>
+<ul>
+	<li><a href="https://xbyx.de/products/lavendelspray">https://xbyx.de/products/lavendelspray</a></li>
+	<li><a href="https://xbyx.de/products/darmzeit-programm">https://xbyx.de/products/darmzeit-programm</a></li>
+	<li><a href="https://xbyx.de/products/figurzeit-programm">https://xbyx.de/products/figurzeit-programm</a></li>
+	<li><a href="https://xbyx.de/products/kraftzeit-programm">https://xbyx.de/products/kraftzeit-programm</a></li>
+	<li><a href="https://xbyx.de/products/geschenkgutschein">https://xbyx.de/products/geschenkgutschein</a></li>
+	<li><a href="https://xbyx.de/products/beauty-guide">https://xbyx.de/products/beauty-guide</a></li>
+	<li><a href="https://xbyx.de/products/darm-guide">https://xbyx.de/products/darm-guide</a></li>
+	<li><a href="https://xbyx.de/products/perimenopause-guide">https://xbyx.de/products/perimenopause-guide</a></li>
+	<li><a href="https://xbyx.de/products/postmenopause-guide">https://xbyx.de/products/postmenopause-guide</a></li>
+	<li><a href="https://xbyx.de/products/schlaf-guide">https://xbyx.de/products/schlaf-guide</a></li>
+	<li><a href="https://xbyx.de/products/rimoco-winter-gewuerze">https://xbyx.de/products/rimoco-winter-gewuerze</a></li>
+	<li><a href="https://xbyx.de/products/kochbuch">https://xbyx.de/products/kochbuch</a></li>
+	<li><a href="https://xbyx.de/products/shaker">https://xbyx.de/products/shaker</a></li>
+	<li><a href="https://xbyx.de/products/winter-powerfood-winter-rezepte">https://xbyx.de/products/winter-powerfood-winter-rezepte</a></li>
+</ul>
+<p>Could you please adjust that in the test? thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rubayat Imran</b> - 05/Jan/24 1:46 PM<br><p>Vivien Nguyen sure, I will let you know when its done.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rubayat Imran</b> - 05/Jan/24 3:58 PM<br><p>Vivien Nguyen this is done. Please have a look.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 05/Jan/24 5:19 PM<br><p>Hi Rubayat Imran,</p>
+<p>So far it looks good! thanks for the adjustment. the client forgot to mention two more pages:</p>
+<p><a href="https://xbyx.de/products/koerperzeit-programm">https://xbyx.de/products/koerperzeit-programm</a> <br/>
+<a href="https://xbyx.de/products/einschlaf-audios">https://xbyx.de/products/einschlaf-audios</a> </p>
+<p>Can you please exclude them, too? Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rubayat Imran</b> - 08/Jan/24 9:33 AM<br><p>Vivien Nguyen, I have updated the targeting. Please check now.</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/XBX-35</p></body></html>

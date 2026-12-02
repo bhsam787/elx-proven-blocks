@@ -1,0 +1,73 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[XBX-10] Display price per portion on selected PDPs</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/XBX-10">XBX-10</a>] Display price per portion on selected PDPs</h2><p>Created: 28/Apr/23 2:51 PM &nbsp; Updated: 05/Apr/24 5:26 PM &nbsp; Resolved: 21/Aug/23 4:28 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>X by X</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Vivien Nguyen</td></tr><tr><td class="lbl">Reporter:</td><td>Service Account Jira & Airtable</td></tr><tr><td class="lbl">Creator:</td><td>Service Account Jira & Airtable</td></tr><tr><td class="lbl">Labels:</td><td>light-customer, test-successful</td></tr><tr><td class="lbl">Experiment Type:</td><td>A/B</td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria</h3>
+<table>
+<tr>
+<td>GIVEN</td>
+<td>the user is on any pdp according to the provided url sheet</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user looks at the price</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he sees the price per portion according to the design and the attached sheet</td>
+</tr>
+</table>
+<ul>
+	<li>All content changes are to be taken from the prototype and implemented accordingly.</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><ul>
+	<li>Locales: de</li>
+	<li>Devices: All Devices</li>
+	<li>Pages: selected Product Detail Pages</li>
+</ul>
+<p>Only include the pdps listed in this sheet please: <a href="https://docs.google.com/spreadsheets/d/1WvAKLxXKjEbA1DOA4Dt09iU07N3eMGMvvZ2P7tGHmVE/edit?usp=sharing">https://docs.google.com/spreadsheets/d/1WvAKLxXKjEbA1DOA4Dt09iU07N3eMGMvvZ2P7tGHmVE/edit?usp=sharing</a>  </p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p><a href="https://www.figma.com/file/rKooXHQVS7GNlwR3E87n58/XBX-10?type=design&amp;node-id=0%3A1&amp;t=BXvqDciLW3ABL8rt-1">https://www.figma.com/file/rKooXHQVS7GNlwR3E87n58/XBX-10?type=design&amp;node-id=0%3A1&amp;t=BXvqDciLW3ABL8rt-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p></p>
+<ul>
+	<li>This Experiment has to be developed to be compatible with <a href="https://driperium.atlassian.net/browse/XBX-2">https://driperium.atlassian.net/browse/XBX-2</a>  <b>AND</b> <a href="https://driperium.atlassian.net/browse/XBX-3">https://driperium.atlassian.net/browse/XBX-3</a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><ol>
+	<li>navigate to <a href="https://www.xbyx.de/">https://www.xbyx.de/</a></li>
+	<li>navigate to any pdp with portion information, e.g. &lt;<a href="https://shop.xbyx.de/products/darm-kultur">https://shop.xbyx.de/products/darm-kultur</a>&gt;</li>
+	<li>look near the price</li>
+</ol></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Airtable Base ID:</td><td>appmY68Eaa7WwjuEz</td></tr><tr><td class="lbl">Airtable Record ID:</td><td>reccZbCn5aF4oJ2MZ</td></tr><tr><td class="lbl">Assets 2: Content:</td><td><ul>
+	<li>Price per Portion Overview: <a href="https://docs.google.com/spreadsheets/d/1WvAKLxXKjEbA1DOA4Dt09iU07N3eMGMvvZ2P7tGHmVE/edit?usp=sharing">https://docs.google.com/spreadsheets/d/1WvAKLxXKjEbA1DOA4Dt09iU07N3eMGMvvZ2P7tGHmVE/edit?usp=sharing</a></li>
+</ul>
+<p>Design Assets:  <a href="https://drive.google.com/drive/folders/1lEJwSNJOLzRWf5RcTIv8AJtz--F2Ymhw?usp=sharing">https://drive.google.com/drive/folders/1lEJwSNJOLzRWf5RcTIv8AJtz--F2Ymhw?usp=sharing</a> </p></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0</a></p></td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>es soll der Preis pro Portion in der Nähe des Preises angezeigt werden. entsprechendes Sheet ist angehangen. Bitte wie folgt im Design aufnehmen:</p>
+<p>1.16€ pro Portion</p>
+<p>Hinweis an XbyX: Preis pro Portion aus der Beschreibung nehmen: &lt;<a href="https://shop.xbyx.de/products/volle-lust">https://shop.xbyx.de/products/volle-lust</a>&gt; </p></td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 4.0</td></tr><tr><td class="lbl">Designer:</td><td>Marie Schneegaß</td></tr><tr><td class="lbl">Developer:</td><td>Ricko Shaha</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2023-07-21</td></tr><tr><td class="lbl">Due date (Design):</td><td>2023-07-31</td></tr><tr><td class="lbl">End date (test):</td><td>2023-09-25</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>5</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>4</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://shop.xbyx.de/products/darm-kultur?ablyft_preview=50292053_65581506">https://shop.xbyx.de/products/darm-kultur?ablyft_preview=50292053_65581506</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Vivien Nguyen</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 5.0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2023-08-14</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>47700</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/XBX-27">XBX-27</a> Add product to 100% display of XBX_010<br>relates to <a href="https://driperium.atlassian.net/browse/XBX-29">XBX-29</a> Provide code and information for implementation of winning variant for XBX-10</td></tr><tr><td class="lbl">Sub-tasks:</td><td>XBX-17 Validate XBX-10</td></tr></table><h3>Attachments:</h3><ul><li>Bildschirmfoto 2023-07-12 um 12.40.49.png (Vivien Nguyen, 12/Jul/23 12:50 PM)</li><li>Bildschirmfoto 2023-07-12 um 12.40.53.png (Vivien Nguyen, 12/Jul/23 12:50 PM)</li><li>D_XBX-10_Reference.png (Marie Schneegaß, 13/Jun/23 4:34 PM)</li><li>D_XBX-10_Variant.png (Marie Schneegaß, 13/Jun/23 4:34 PM)</li><li>image-20230713-070011.png (Vivien Nguyen, 13/Jul/23 9:02 AM)</li><li>image-20230713-080347.png (Ricko Shaha, 13/Jul/23 10:04 AM)</li><li>image-20230713-111029.png (Ricko Shaha, 13/Jul/23 1:11 PM)</li><li>M_XBX-10_Reference.png (Marie Schneegaß, 13/Jun/23 4:34 PM)</li><li>M_XBX-10_Variant.png (Marie Schneegaß, 13/Jun/23 4:34 PM)</li></ul><h3>Comments (19):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 25/May/23 9:55 AM<br><p>Marie Schneegaß habe kommentiert 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 25/May/23 11:43 AM<br><p>Marie Schneegaß habe kommentiert 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 05/Jun/23 3:34 PM<br><p>Marie Schneegaß hab im Handoff direkt Kundenfeedback kommentiert 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 07/Jun/23 8:46 AM<br><p>Marie Schneegaß hab kommentiert, Handoff kann ready gemacht werden 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 13/Jun/23 2:57 PM<br><p>Marie Schneegaß kannst du bitte auch gleich die Assets completen? Danke dir! 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 28/Jun/23 5:10 PM<br><p>Hi Ricko Shaha, I reviewed the test and noticed that the price per portion does not change, when users change the product quantity to more than one. In that case a discount applies automatically to the total price which means that the price per portion should also change. I have updated the attached sheet and added the discounted price per portion. Please adjust this in the test. I anything is unclear, please do no hesitate to reach out to me. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Jul/23 12:02 PM<br><p>sent to client for QA by client </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 12/Jul/23 12:50 PM<br><p>Hi Juhair Islam,<br/>
+client has noticed two issues in the test:</p>
+<ol>
+	<li>on mobile the quantity selector is not working in the variation, it seems to be blocked.</li>
+	<li>on desktop the “€” in the price per portion disappears once the quantity was changed:</li>
+</ol>
+<p>[embedded image]</p>
+<p>[embedded image]</p>
+<p>Could you please check these issues and fix them? Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 13/Jul/23 9:02 AM<br><p>Hi Ricko Shaha,<br/>
+I just checked the variation mobile and I noticed, if the quantity is higher than 3 that’s when the price gets higher and gets an additional digit which causes the design to look like this: </p>
+<p>[embedded image]</p>
+<p>I don’t mind if the text in the green bubble would break into to lines like in the screenshot, but the green bubble would have to adjust accordingly and then the prices including the € sign should have enough space to stand in one line again. Could you please fix this? Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 13/Jul/23 10:04 AM<br><p>Hi Vivien Nguyen. Hope you’re doing well.<br/>
+If the amount of quantity is large enough thus the price gets bigger and the new USP breaks.</p>
+<p>[embedded image]</p>
+<p>Is it okay if we put the USP in below the price? Please let me know your thoughts on this.<br/>
+Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 13/Jul/23 11:38 AM<br><p>Hi Ricko Shaha, <br/>
+what quantity was chosen for that screenshot? It normally doesn’t happen often, that users buy more than one product, so the chances that users buy more than five is extremely low. Thus the scenario where the prices become this big can be ignored. How does it look right now when a user changes quantity to 5?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 13/Jul/23 1:11 PM<br><p>Hi Vivien Nguyen.<br/>
+Yes if the number of quantity is low then it can be fixed.<br/>
+Does this seem okay to you?</p>
+<p>[embedded image]</p>
+<p>Please let me know your thoughts.<br/>
+Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 13/Jul/23 2:05 PM<br><p>Hi Ricko Shaha , that looks good to me! Thanks for the quick fix 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 13/Jul/23 2:29 PM<br><p>Hi Vivien Nguyen.<br/>
+Sorry for the misunderstanding, I haven’t fixed it yet. I was just trying this on local and waiting for your confirmation. If it looks fine to you, I can make the changes.<br/>
+Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 13/Jul/23 4:48 PM<br><p>Hi Ricko Shaha, <br/>
+okay I see, then please go ahead with the adjustment as discussed. Thanks a lot! 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 13/Jul/23 5:09 PM<br><p>Hi Vivien Nguyen.<br/>
+I have already updated the code. Please let me know if you have any query.<br/>
+Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Aug/23 1:23 PM<br><p>currently in client review</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 02/Aug/23 11:51 AM<br><p>Hi Juhair Islam,</p>
+<p>this PDP needs to be added to the test: <a href="https://xbyx.de/products/schlaf-schoen-pflanzenpulver">https://xbyx.de/products/schlaf-schoen-pflanzenpulver</a> </p>
+<p>I have added that to the sheet attached as well. I am waiting for the client’s confirmation for the prices per portion for that product. I will let you know once it’s confirmed.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 02/Aug/23 3:49 PM<br><p>Hi Juhair Islam,<br/>
+client has confirmed the content in the sheet for the new product. You can now go on with the adjustments. Thanks!</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/XBX-10</p></body></html>

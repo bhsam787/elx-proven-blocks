@@ -1,0 +1,207 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[POP-719] Change display time of exit intent pop up on Mobile</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/POP-719">POP-719</a>] Change display time of exit intent pop up on Mobile</h2><p>Created: 12/Aug/26 10:38 AM &nbsp; Updated: 07/Oct/26 1:30 PM &nbsp; Resolved: 17/Sep/26 10:42 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Popeia</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<p>this test must be launched between September 7th and September 10th, not earlier</p>
+<ul>
+	<li>In this test, the exit intent pop up will be displayed after 60s</li>
+	<li>No design needed, the exit intent styling remains the same as in control:</li>
+</ul>
+<p>[embedded image]</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://popeia.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;, &#39;Austria&#39;, &#39;Switzerland&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Sitewide except checkout&#39;&#93;<br/>
+Device: &#91;&#39;Mobile&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;, &#39;CHF&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>when exit intent is tiggered</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: Purchase</p>
+<p>Add the following goals to ABlyft:</p>
+<ul>
+	<li>Click “Okay, zeig her” (control, variant)</li>
+	<li>Click “Nein, danke” (control, variant)</li>
+	<li>Click “x” (control, variant)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir den Ausspielungszeitpunkt des Exit-Intent-Popups von 45 auf 60 Sekunden verschieben, <br/>
+DANN verändert sich der ARPU, <br/>
+WEIL ein späterer Trigger zwar weniger Nutzer erreicht, dafür aber stärker engagierte Nutzer anspricht und eine zu frühe Unterbrechung der Customer Journey vermeidet.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>not needed</p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/POP-402">https://driperium.atlassian.net/browse/POP-402</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-440">https://driperium.atlassian.net/browse/POP-440</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-701">https://driperium.atlassian.net/browse/POP-701</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-401">https://driperium.atlassian.net/browse/POP-401</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-637">https://driperium.atlassian.net/browse/POP-637</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-719">https://driperium.atlassian.net/browse/POP-719</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-438">https://driperium.atlassian.net/browse/POP-438</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-8">https://driperium.atlassian.net/browse/POP-8</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-118">https://driperium.atlassian.net/browse/POP-118</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-638">https://driperium.atlassian.net/browse/POP-638</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-519">https://driperium.atlassian.net/browse/POP-519</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-518">https://driperium.atlassian.net/browse/POP-518</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-439">https://driperium.atlassian.net/browse/POP-439</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-404">https://driperium.atlassian.net/browse/POP-404</a></li>
+</ul>
+<p>100% Personalization:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/POP-122">https://driperium.atlassian.net/browse/POP-122</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-403">https://driperium.atlassian.net/browse/POP-403</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-214">https://driperium.atlassian.net/browse/POP-214</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-5">https://driperium.atlassian.net/browse/POP-5</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><b>Homepage:</b></p>
+<ul>
+	<li><a href="https://popeia.de/">https://popeia.de/</a></li>
+</ul>
+<p><b>PLP:</b></p>
+<ul>
+	<li><a href="https://popeia.de/collections/shop">https://popeia.de/collections/shop</a></li>
+	<li><a href="https://popeia.de/collections/bestseller-1">https://popeia.de/collections/bestseller-1</a></li>
+	<li><a href="https://popeia.de/collections/baby">https://popeia.de/collections/baby</a></li>
+	<li><a href="https://popeia.de/collections/sweaters-hoodies">https://popeia.de/collections/sweaters-hoodies</a></li>
+	<li><a href="https://popeia.de/collections/sets">https://popeia.de/collections/sets</a></li>
+	<li><a href="https://popeia.de/collections/socken">https://popeia.de/collections/socken</a></li>
+	<li><a href="https://popeia.de/collections/sale">https://popeia.de/collections/sale</a></li>
+	<li><a href="https://popeia.de/collections/beanies-caps">https://popeia.de/collections/beanies-caps</a></li>
+	<li><a href="https://popeia.de/collections/baby">https://popeia.de/collections/baby</a></li>
+</ul>
+<p><b>PDP:</b></p>
+<ul>
+	<li><a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-pink-rot">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-pink-rot</a></li>
+	<li><a href="https://popeia.de/products/family-friends-cap-in-koenigsblau">https://popeia.de/products/family-friends-cap-in-koenigsblau</a></li>
+	<li><a href="https://popeia.de/products/langarmshirt-aus-bio-baumwolle-in-dunkebraun">https://popeia.de/products/langarmshirt-aus-bio-baumwolle-in-dunkebraun</a></li>
+	<li><a href="https://popeia.de/products/kindness-sweater-aus-bio-baumwolle-in-koenigsblau">https://popeia.de/products/kindness-sweater-aus-bio-baumwolle-in-koenigsblau</a></li>
+	<li><a href="https://popeia.de/products/tight-tshirt-im-set">https://popeia.de/products/tight-tshirt-im-set</a></li>
+	<li><a href="https://popeia.de/products/t-shirt-set">https://popeia.de/products/t-shirt-set</a></li>
+	<li><a href="https://popeia.de/products/popeia-geschenkgutschein">https://popeia.de/products/popeia-geschenkgutschein</a></li>
+</ul>
+<p><b>Search Result Page:</b></p>
+<ul>
+	<li><a href="https://popeia.de/search?q=sa">https://popeia.de/search?q=sa</a></li>
+</ul>
+<p><b>Cart Page:</b></p>
+<ul>
+	<li><a href="https://popeia.de/cart">https://popeia.de/cart</a></li>
+</ul>
+<p><b>Other Pages:</b></p>
+<ul>
+	<li><a href="https://popeia.de/pages/ueber-uns">https://popeia.de/pages/ueber-uns</a></li>
+	<li><a href="https://popeia.de/pages/find-my-size">https://popeia.de/pages/find-my-size</a></li>
+	<li><a href="https://popeia.de/pages/main-faqs">https://popeia.de/pages/main-faqs</a></li>
+	<li><a href="https://popeia.de/pages/karriere">https://popeia.de/pages/karriere</a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://popeia.de/">https://popeia.de/</a> </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://dpm-hr.dripagency.dev/issues/8372/bugs">https://dpm-hr.dripagency.dev/issues/8372/bugs</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>0</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Melina Hess</td></tr><tr><td class="lbl">Dev Estimation:</td><td>5.5</td></tr><tr><td class="lbl">Developer:</td><td>Avishek Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>9</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-08-19</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-09-03</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Tamanna Zubairi Sana</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>1.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-10-08</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>1</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-09-10</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://popeia.de/?ablyft_preview=89464515_90479810">https://popeia.de/?ablyft_preview=89464515_90479810</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Nihal</td></tr><tr><td class="lbl">QA Estimation:</td><td>3</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>3</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Review Request:</td><td>Development, QA</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-09-17</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>50400</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/POP-726">POP-726</a> Resolve a new Comment in POP-719 | Change display time of exit intent pop up<br>relates to <a href="https://driperium.atlassian.net/browse/POP-782">POP-782</a> Resolve a new Comment in POP-719 | Change display time of exit intent pop up on Mobile<br>relates to <a href="https://driperium.atlassian.net/browse/POP-826">POP-826</a> POP-719 | Change display time of exit intent pop up on Mobile is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-829">POP-829</a> Resolve a new Comment in POP-719 | Change display time of exit intent pop up on Mobile<br>relates to <a href="https://driperium.atlassian.net/browse/POP-835">POP-835</a> Resolve a new Comment in POP-719 | Change display time of exit intent pop up on Mobile<br>relates to <a href="https://driperium.atlassian.net/browse/POP-842">POP-842</a> Resolve a new Comment in POP-719 | Change display time of exit intent pop up on Mobile<br>relates to <a href="https://driperium.atlassian.net/browse/POP-918">POP-918</a> Resolve a new Comment in POP-719 | Change display time of exit intent pop up on Mobile<br>relates to <a href="https://driperium.atlassian.net/browse/POP-921">POP-921</a> Resolve a new Comment in POP-719 | Change display time of exit intent pop up on Mobile<br>relates to <a href="https://driperium.atlassian.net/browse/POP-923">POP-923</a> Resolve a new Comment in POP-719 | Change display time of exit intent pop up on Mobile<br>relates to <a href="https://driperium.atlassian.net/browse/POP-926">POP-926</a> Resolve a new Comment in POP-719 | Change display time of exit intent pop up on Mobile<br>relates to <a href="https://driperium.atlassian.net/browse/POP-927">POP-927</a> Resolve a new Comment in POP-719 | Change display time of exit intent pop up on Mobile<br>relates to <a href="https://driperium.atlassian.net/browse/POP-928">POP-928</a> POP-719 | Change display time of exit intent pop up on Mobile is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-929">POP-929</a> POP-719 | Change display time of exit intent pop up on Mobile is Ready to Launch.</td></tr><tr><td class="lbl">Sub-tasks:</td><td>POP-721 Validate POP-719</td></tr></table><h3>Attachments:</h3><ul><li>image-20260914-093249.png (Melina Hess, 14/Sep/26 11:32 AM)</li><li>image-20260916-070238.png (Avishek Chowdhury, 16/Sep/26 9:03 AM)</li><li>Screenshot 2026-08-12 at 10.39.14.png (Melina Hess, 12/Aug/26 10:40 AM)</li><li>Screenshot 2026-08-12 at 10.40.51.png (Melina Hess, 12/Aug/26 10:40 AM)</li></ul><h3>Comments (25):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 12/Aug/26 10:40 AM<br><p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 12/Aug/26 2:32 PM<br><p>Hi Melina Hess , hope you are doing well.</p>
+<ol>
+	<li>In this test, we will show the <b>exit-intent popup after 60 seconds</b>, correct? The timing in the <b>Control will remain unchanged</b>, right?</li>
+	<li>We noticed that the exit-intent popup currently appears after different time intervals in the Control, for example:</li>
+</ol>
+<ul>
+	<li><a href="https://screenrec.com/share/jv8iLA1UNm">https://screenrec.com/share/jv8iLA1UNm</a></li>
+	<li><a href="https://screenrec.com/share/d5pSoic28J">https://screenrec.com/share/d5pSoic28J</a></li>
+</ul>
+<p>However, the acceptance criteria mention that the exit-intent popup in the Control appears after <b>45 seconds</b>. Could you please clarify this discrepancy?</p>
+<p>Kindly provide your feedback. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 12/Aug/26 3:41 PM (edited 12/Aug/26 3:45 PM)<br><p>Tamanna Zubairi Sana </p>
+<p>yes I forwarded this to the client </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Aug/26 12:06 PM<br><p>Tamanna Zubairi Sana i talked to the client yesterday and we agreed on the following:</p>
+<ul>
+	<li>we will test this test on <b>mobile</b> only, pls update the target segment</li>
+	<li>the display time of the exit intent will remain the same in control as it currently is, however in our test variant we will increase the time to 60 seconds</li>
+</ul>
+<p>let me know if you have any other questions</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Aug/26 1:16 PM<br><p>Avishek Chowdhury Nihal </p>
+<p>sorry one late adjustment: can we change the display time from 60s to 45s in the test variant pls?</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 25/Aug/26 10:25 AM<br><p>Melina Hess Sure, we’ll adjust that. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Aug/26 11:00 AM<br><p>Avishek Chowdhury ty!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Aug/26 6:22 PM<br><p>Avishek Chowdhury their email marketing agency had a few questions, can you share your thoughts on this pls? I didnt want to reply wothout your input:</p>
+<p>Hey Melina,</p>
+<p>Jannika is currently out sick, so I’m taking over in the meantime. Thanks for the explanation—it already helps clarify things.</p>
+<p>We’ll set up the pop-up in Klaviyo as a regular form without using Klaviyo’s internal A/B testing functionality. You’ll handle the entire traffic split through ABlyft; otherwise, we would have two overlapping randomizations and could no longer attribute the results accurately.</p>
+<p>To ensure a clean technical setup, I have a few additional points:</p>
+<ol>
+	<li>Trigger management<br/>
+The cleanest setup would be to disable Klaviyo’s native trigger completely and have you display the form in both variations via:</li>
+</ol>
+<p><tt>_klOnsite.push(&#91;&#39;openForm&#39;, &#39;&lt;FormID&gt;&#39;&#93;)</tt></p>
+<p>The Control would trigger at the current time, while the Variant would trigger at the new time. If Klaviyo triggers the form natively in the Control and you only apply a delay in the Variant, there is a risk that Klaviyo will display it first. Would this setup work for you, or are you handling the override differently? We’ll configure Klaviyo accordingly.</p>
+<ol>
+	<li>Timing<br/>
+Could you confirm the exact timing for the Control and the Variant—i.e. the current behavior versus the new timing? This is just so we can document it properly. <b>→ melina reply: control 30s, variant 45s</b> </li>
+	<li>Targeting and frequency<br/>
+The mobile-only targeting and display frequency—for example, once per visitor or every X days—must be identical in both variations. Will device targeting be handled entirely through ABlyft? If so, we’ll remove it from Klaviyo to avoid filtering on two separate levels.</li>
+	<li>Variation identification<br/>
+To allow us to analyze performance on the Klaviyo side as well—including sign-ups and subsequent purchases through the Welcome Flow—it would be great if you could pass the assigned variation upon form submission, for example as a hidden field or custom property:</li>
+</ol>
+<p><tt>ab_variant = control / variant</tt></p>
+<p>Would this be technically feasible on your end?</p>
+<ol>
+	<li>Elements to keep consistent<br/>
+We will not change the pop-up design, incentive, or Welcome Flow during the test period.</li>
+	<li>QA<br/>
+Could you provide us with a force or preview link for each variation before September 14? We would then test the full mobile journey to confirm that the form triggers correctly and that contacts are transferred to Klaviyo properly.</li>
+</ol>
+<p>If helpful, we can also go through this in a quick 15-minute call to ensure everything is aligned before the test launches.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 28/Aug/26 11:22 AM<br><p>Hi Melina Hess, hope you’re doing well. I’ve investigated all of these points, and here are my findings:</p>
+<p>Klaviyo itself is currently running an A/B/C test. The control is not consistently set to 30 seconds; it’s a mixture of 30, 45, and 60 seconds, depending on which version a visitor receives. So we also agree that our test should not go live until the Klaviyo test is stopped.</p>
+<ol>
+	<li>Trigger management: The command they’re proposing is not a “show it now” trigger. It overrides the normal rules Klaviyo checks before displaying the popup. Our approach is different: we change the timing setting before Klaviyo reads it, so Klaviyo itself displays the popup at 45 seconds through its normal process. There is no point where Klaviyo can display it earlier. All other rules, such as the 100-day rule, mobile-only targeting, checkout exclusion, and subscriber protection, remain unchanged and continue to work normally for both groups. Therefore, we recommend not using the proposed trigger.</li>
+</ol>
+<ol>
+	<li>Timing: As mentioned, the current control has a mixture of 30, 45, and 60 seconds depending on the Klaviyo variation. They should stop the Klaviyo test and set the control to 30 seconds. For our variation, we’ll keep it at 45 seconds. The delay is counted from when Klaviyo initializes, not from when the page opens, so the popup will appear at roughly 47–48 seconds in practice. Nothing needs to be changed on our side, as our implementation is already set to 45 seconds.</li>
+</ol>
+<ol>
+	<li>Targeting and frequency: The frequency settings are already identical, and we don’t modify them. For device targeting, we recommend keeping the mobile targeting rule in Klaviyo, because ABlyft can control who is included in our test, but it cannot control what Klaviyo does for visitors outside our test.</li>
+</ol>
+<ol>
+	<li>Variation identification: Yes, this is possible, but not by injecting a hidden field, since the popup does not read values from the page. Instead, we can attach `ab_variant` to the user profile when the form is submitted. This will provide the same information for analysis in the Welcome Flow.</li>
+</ol>
+<ol>
+	<li>Elements to keep consistent: Nothing needs to be changed from our side here.</li>
+</ol>
+<ol>
+	<li>QA: The preview link is available at any time through ABlyft for QA.</li>
+</ol>
+<p>If you have any further questions, please let me know. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 28/Aug/26 12:24 PM<br><p>Avishek Chowdhury thanks for your input on this - I will forward this to them and let you know in case they have more questions</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 28/Aug/26 2:02 PM<br><p>Avishek Chowdhury the email agency had 2 follow up questions:</p>
+<ol>
+	<li><tt>ab_variant</tt> <b>in the control group as well:</b></li>
+</ol>
+<p>Will the attribute be set for both groups (<tt>control</tt> / <tt>variant</tt>)? If ABlyft does not execute any code in the control group, we would not be able to distinguish control users from visitors outside the test in Klaviyo. In that case, we would not be able to analyze the Welcome Flow performance by test group.</p>
+<ol>
+	<li><b>Timing of the attribute:</b></li>
+</ol>
+<p>Will <tt>ab_variant</tt> be written to the user profile when the form is submitted or only afterward? The Welcome Flow is triggered upon subscription. If the attribute is added slightly later, we will add a short delay before the split. Please let me know what timing we should expect.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 28/Aug/26 3:56 PM (edited 28/Aug/26 3:59 PM)<br><p>Melina Hess We'll send the data upon submission, and we'll add the code for that in both the control and the variation from ABlyft.</p>
+<p>The constraint is that there is no Klaviyo profile before submission. The pop-up is only shown to visitors who are not yet identified, and the pop-up runs in two steps: the first step is just the teaser with "Okay, zeig her" and "Nein, danke", and the email field only appears on the second step. So the earliest possible moment to attach anything to a profile is the submission of that second step.</p>
+<p>What we do: we hook Klaviyo's own form submit event, take the email being submitted, and send the profile update with ab_variant in that same moment. In practice it lands within about a second of the subscription. However, these are two separate requests and the order is not guaranteed, so the attribute may arrive a moment after the subscription.</p>
+<p>One point in your favour here: the form uses double opt-in the second step tells the visitor they will receive a confirmation link. The subscription therefore only completes once they click that link, which is well after our attribute has been written. So in practice the attribute will already be on the profile before the Welcome Flow can start.</p>
+<p>We would still recommend adding the delay before the split as a safeguard. One minute is technically sufficient; five minutes is comfortable and costs nothing in a Welcome Flow.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 31/Aug/26 9:55 AM<br><p>Melina Hess, once the client confirm and stop Klaviyo’s A/B test or take their final decision then we will add the code to send the data-attribute on both variation. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 31/Aug/26 10:07 AM<br><p>Avishek Chowdhury yes, I havent heard back from their email marketing agency yet but once i do i will let you know asap</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 14/Sep/26 11:32 AM<br><p>Avishek Chowdhury Myeen Uddin </p>
+<p>feedback from email markeitng agency:</p>
+<p>Hey Melina,</p>
+<p>The pop-up appeared for me, and I was able to sign up. As far as I can tell, though, no custom property was passed on to Klaviyo that would let us check whether the person saw the 30-second or the 45-second version. Or how did you set up the properties?</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 14/Sep/26 3:30 PM<br><p>Melina Hess We’ve not added any code for that as we’re waiting for their response. Do you want me to add the code for this approach as we discussed?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/Sep/26 11:13 AM<br><p>Avishek Chowdhury what do you mean by that? are we adding the delay? or what kind of code are you referrring to?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 16/Sep/26 9:03 AM<br><p>Melina Hess The custom property they are referring to was meant to be added after they confirmed the approach, as I discussed with you earlier.</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Sep/26 10:58 AM<br><p>Avishek Chowdhury ok then lets do it as you suggested</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 16/Sep/26 11:00 AM<br><p>Melina Hess sure. Can you please send this ticket back to stabilzation or create an adjustment ticket for this? Currently this ticket(ready to launch) is not showing in the board. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Sep/26 11:03 AM<br><p>Avishek Chowdhury done</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 16/Sep/26 1:30 PM<br><p>Melina Hess  the ab_variant code is now in place for both groups. Here's what we send and how to verify it.</p>
+<p>What we send. At the moment the pop-up's email step is submitted, we attach a custom property to the Klaviyo profile:</p>
+<ul>
+	<li>Property name: ab_variant</li>
+</ul>
+<ul>
+	<li>Values: control or variant (lowercase)</li>
+</ul>
+<ul>
+	<li>Written via Klaviyo's own identify call, so it lands on the profile as a custom profile property, not a hidden form field and not an event property. As explained earlier, the pop-up does not read values from the page, so a hidden field isn't possible.</li>
+</ul>
+<p>How to check it in Klaviyo.</p>
+<p>1. On a profile, Audience → Profiles → search the test email address → open the profile → Custom properties. ab_variant should be listed with control or variant.</p>
+<p>2. As a segment, create a segment with Properties about someone → ab_variant → equals → control. Do the same for variant. This confirms it's queryable for the Welcome Flow split.</p>
+<p>3. In the Welcome Flow, add a conditional split on that same profile property.</p>
+<p>Please let me know if there’s any issue as we can’t fully test this from our end. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Sep/26 2:41 PM<br><p>Avishek Chowdhury ok great will do thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Sep/26 10:30 AM<br><p>Avishek Chowdhury email marketing agency approved - can I launch the test?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 17/Sep/26 10:31 AM<br><p>Melina Hess yeah, all good from our side.</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/POP-719</p></body></html>

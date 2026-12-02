@@ -1,0 +1,155 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[CHE-115] Add Video to Image Slider on PDP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/CHE-115">CHE-115</a>] Add Video to Image Slider on PDP</h2><p>Created: 19/Feb/26 3:47 PM &nbsp; Updated: 19/May/26 9:57 PM &nbsp; Resolved: 22/Apr/26 10:19 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Cherries</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Juletta Lüdiger</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>waiting-for-client-confirmation, waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>A video thumbnail icon with a video will be added in the third position of the product gallery on the PDP. Here is the Asset:<a href="https://drive.google.com/drive/folders/14zxFWOkCup8BIFEiUM1LRHQvQNOeK9WQ?usp=drive_link">https://drive.google.com/drive/folders/14zxFWOkCup8BIFEiUM1LRHQvQNOeK9WQ?usp=drive_link</a></li>
+	<li>The video should autoplay only when:
+	<ul>
+		<li>It enters the viewport, or</li>
+		<li>The user navigates to it by sliding through the gallery, or</li>
+		<li>The user clicks on the video thumbnail.</li>
+	</ul>
+	</li>
+	<li>If the video leaves the viewport and later re-enters, it should automatically start playing again from the beginning.</li>
+	<li>The video must not play on loop.</li>
+	<li>After the video finishes, it should stop and remain paused at the end frame.</li>
+	<li>When the user clicks or taps the <b>video</b>, the video should pause immediately. A Play button overlay should be visible on the video.</li>
+	<li>Please note that the video player behavior(full screen and playback control) may vary across different browsers.</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;www.getfitcherries.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;, &#39;UK&#39;, &#39;US&#39;, &#39;Australia&#39;, &#39;Canada&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;, &#39;en&#39;&#93;<br/>
+Page: &#91;&#39;PDP&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>Only These Products will get targeted <a href="https://drive.google.com/drive/folders/14zxFWOkCup8BIFEiUM1LRHQvQNOeK9WQ?usp=drive_link">https://drive.google.com/drive/folders/14zxFWOkCup8BIFEiUM1LRHQvQNOeK9WQ?usp=drive_link</a></p>
+<p>These PDPs will get targeted with all color variants.</p>
+<p><a href="https://getfitcherries.com/collections/office-elegance-wireless-push-up-bra/products/adventure-push-up-bra-for-petite-sizes-eu">https://getfitcherries.com/collections/office-elegance-wireless-push-up-bra/products/adventure-push-up-bra-for-petite-sizes-eu</a></p>
+<p><a href="https://getfitcherries.com/collections/date-night-lace-push-up-bra/products/pretty-lace-bra-push-up-for-petite-sizes-eu">https://getfitcherries.com/collections/date-night-lace-push-up-bra/products/pretty-lace-bra-push-up-for-petite-sizes-eu</a></p>
+<p><a href="https://getfitcherries.com/products/everessence-t-shirt-bra-for-petite-sizes-kopie">https://getfitcherries.com/products/everessence-t-shirt-bra-for-petite-sizes-kopie</a></p>
+<p><a href="https://getfitcherries.com/collections/24-7-lift-push-up-bra/products/24-7-lift-push-up-for-petite-sizes">https://getfitcherries.com/collections/24-7-lift-push-up-bra/products/24-7-lift-push-up-for-petite-sizes</a></p>
+<p>The video should be shown for all color variant<a href="https://screenrec.com/share/SXGetcyZgQ">https://screenrec.com/share/SXGetcyZgQ</a></p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR, ATC Rate, started video, video in viewport, </p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>If we add a short product video demonstrating fabric feel, movement, and a no-gap fit check in the image slider, then ARPU will increase because shoppers gain concrete fit confidence and reduced quality skepticism compared to static images alone.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/Lp9f16K3RcKoAyHqrADYgu/CHE-115-%7C-Add-Video-to-Image-Slider-on-PDP?node-id=8-1866">https://www.figma.com/design/Lp9f16K3RcKoAyHqrADYgu/CHE-115-%7C-Add-Video-to-Image-Slider-on-PDP?node-id=8-1866</a> </p>
+<p>Desktop: <br/>
+<a href="https://www.figma.com/design/Lp9f16K3RcKoAyHqrADYgu/CHE-115-%7C-Add-Video-to-Image-Slider-on-PDP?node-id=103-111">https://www.figma.com/design/Lp9f16K3RcKoAyHqrADYgu/CHE-115-%7C-Add-Video-to-Image-Slider-on-PDP?node-id=103-111</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with </p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-5">https://driperium.atlassian.net/browse/CHE-5</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-10">https://driperium.atlassian.net/browse/CHE-10</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-14">https://driperium.atlassian.net/browse/CHE-14</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-6">https://driperium.atlassian.net/browse/CHE-6</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-116">https://driperium.atlassian.net/browse/CHE-116</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-7">https://driperium.atlassian.net/browse/CHE-7</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-77">https://driperium.atlassian.net/browse/CHE-77</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-78">https://driperium.atlassian.net/browse/CHE-78</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-79">https://driperium.atlassian.net/browse/CHE-79</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Only These Products will get targeted <a href="https://drive.google.com/drive/folders/14zxFWOkCup8BIFEiUM1LRHQvQNOeK9WQ?usp=drive_link">https://drive.google.com/drive/folders/14zxFWOkCup8BIFEiUM1LRHQvQNOeK9WQ?usp=drive_link</a></p>
+<p>These PDPs will get targeted with all color variants.</p>
+<p><a href="https://getfitcherries.com/collections/office-elegance-wireless-push-up-bra/products/adventure-push-up-bra-for-petite-sizes-eu"><ins>https://getfitcherries.com/collections/office-elegance-wireless-push-up-bra/products/adventure-push-up-bra-for-petite-sizes-eu</ins></a></p>
+<p><a href="https://getfitcherries.com/collections/date-night-lace-push-up-bra/products/pretty-lace-bra-push-up-for-petite-sizes-eu"><ins>https://getfitcherries.com/collections/date-night-lace-push-up-bra/products/pretty-lace-bra-push-up-for-petite-sizes-eu</ins></a></p>
+<p><a href="https://getfitcherries.com/products/everessence-t-shirt-bra-for-petite-sizes-kopie"><ins>https://getfitcherries.com/products/everessence-t-shirt-bra-for-petite-sizes-kopie</ins></a></p>
+<p><a href="https://getfitcherries.com/collections/24-7-lift-push-up-bra/products/24-7-lift-push-up-for-petite-sizes"><ins>https://getfitcherries.com/collections/24-7-lift-push-up-bra/products/24-7-lift-push-up-for-petite-sizes</ins></a></p>
+<p>The video should be shown for all color variant<a href="https://screenrec.com/share/SXGetcyZgQ">https://screenrec.com/share/SXGetcyZgQ</a></p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://shop.com/">https://shop.com/</a> </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1xBCLsRmYqKUrSsvg45pPeTzpdGt5tEGf/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1xBCLsRmYqKUrSsvg45pPeTzpdGt5tEGf/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a></p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>2</td></tr><tr><td class="lbl">Design Time Spent:</td><td>2</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Ariful Islam</td></tr><tr><td class="lbl">Dev Estimation:</td><td>46.5</td></tr><tr><td class="lbl">Developer:</td><td>Nabin Krishan Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>46.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-02-13</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-04-08</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Salma Fariha</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>3</td></tr><tr><td class="lbl">End date (test):</td><td>2026-05-15</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>1</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>1</td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>2</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>8</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-03-09</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://getfitcherries.com/collections/office-elegance-wireless-push-up-bra/products/adventure-push-up-bra-for-petite-sizes-eu?ablyft_preview=10640527_78723371&amp;ablyft_exclude_running=false">https://getfitcherries.com/collections/office-elegance-wireless-push-up-bra/products/adventure-push-up-bra-for-petite-sizes-eu?ablyft_preview=10640527_78723371&amp;ablyft_exclude_running=false</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Juletta Lüdiger</td></tr><tr><td class="lbl">QA Engineer:</td><td>Ahnaf Rahman</td></tr><tr><td class="lbl">QA Estimation:</td><td>13</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 2.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>13</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-04-22</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>238500</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/CHE-126">CHE-126</a> CHE-115 | Add Video to Image Slider on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-135">CHE-135</a> Resolve a new Comment in CHE-115 | Add Video to Image Slider on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-137">CHE-137</a> Resolve a new Comment in CHE-115 | Add Video to Image Slider on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-157">CHE-157</a> Resolve a new Comment in CHE-115 | Add Video to Image Slider on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-160">CHE-160</a> Resolve a new Comment in CHE-115 | Add Video to Image Slider on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-187">CHE-187</a> Resolve a new Comment in CHE-115 | Add Video to Image Slider on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-230">CHE-230</a> Resolve a new Comment in CHE-115 | Add Video to Image Slider on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-232">CHE-232</a> Resolve a new Comment in CHE-115 | Add Video to Image Slider on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-235">CHE-235</a> Resolve a new Comment in CHE-115 | Add Video to Image Slider on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-239">CHE-239</a> Resolve a new Comment in CHE-115 | Add Video to Image Slider on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-240">CHE-240</a> Resolve a new Comment in CHE-115 | Add Video to Image Slider on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-244">CHE-244</a> Resolve a new Comment in CHE-115 | Add Video to Image Slider on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-249">CHE-249</a> Resolve a new Comment in CHE-115 | Add Video to Image Slider on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-250">CHE-250</a> CHE-115 | Add Video to Image Slider on PDP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-255">CHE-255</a> Resolve a new Comment in CHE-115 | Add Video to Image Slider on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-258">CHE-258</a> Resolve a new Comment in CHE-115 | Add Video to Image Slider on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-263">CHE-263</a> Resolve a new Comment in CHE-115 | Add Video to Image Slider on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-264">CHE-264</a> CHE-115 | Add Video to Image Slider on PDP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-369">CHE-369</a> Implement test winner CHE-115</td></tr><tr><td class="lbl">Sub-tasks:</td><td>CHE-136 Validate CHE-115</td></tr></table><h3>Attachments:</h3><ul><li>Control Desktop.png (Ariful Islam, 10/Mar/26 9:37 AM)</li><li>Control Mobile.png (Ariful Islam, 10/Mar/26 9:37 AM)</li><li>image-20260410-142954.png (Nabin Krishan Chowdhury, 10/Apr/26 4:34 PM)</li><li>image-20260413-073252.png (Nabin Krishan Chowdhury, 13/Apr/26 9:33 AM)</li><li>Screenshot 2026-04-17 at 13.49.38.png (Melina Hess, 17/Apr/26 1:50 PM)</li><li>Screenshot 2026-04-17 at 13.50.28.png (Melina Hess, 17/Apr/26 1:50 PM)</li><li>Variant Desktop v1.png (Ariful Islam, 10/Mar/26 9:37 AM)</li><li>Variant Mobile v1.png (Ariful Islam, 10/Mar/26 9:37 AM)</li></ul><h3>Comments (36):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 09/Mar/26 8:40 AM<br><p>Hi Juletta Lüdiger   , hope you are doing well.</p>
+<p>Do we have any update regarding the ticket?</p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 10/Mar/26 10:13 AM<br><p>Hi Juletta Lüdiger , Could you please provide us asset?</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 10/Mar/26 2:22 PM<br><p>Salma Fariha still waiting for the videos from the client I will update you as soon as I have them. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 18/Mar/26 2:41 PM<br><p>Salma Fariha <a href="https://drive.google.com/drive/folders/14zxFWOkCup8BIFEiUM1LRHQvQNOeK9WQ?usp=drive_link">https://drive.google.com/drive/folders/14zxFWOkCup8BIFEiUM1LRHQvQNOeK9WQ?usp=drive_link</a>  here are the productvideos for the test. At this point we only have the videos of the top 4 products (see file name), so we will need to restrict the test to these products only. </p>
+<p>Let me know if you need anything else.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 18/Mar/26 3:36 PM (edited 18/Mar/26 4:15 PM)<br><p>Juletta Lüdiger As per the file;These 4 PDPs will get targeted. </p>
+<p><a href="https://getfitcherries.com/collections/office-elegance-wireless-push-up-bra/products/adventure-push-up-bra-for-petite-sizes">https://getfitcherries.com/collections/office-elegance-wireless-push-up-bra/products/adventure-push-up-bra-for-petite-sizes</a></p>
+<p><a href="https://getfitcherries.com/collections/date-night-lace-push-up-bra/products/pretty-lace-bra-for-petite-sizes">https://getfitcherries.com/collections/date-night-lace-push-up-bra/products/pretty-lace-bra-for-petite-sizes</a></p>
+<p><a href="https://getfitcherries.com/products/anytime-seamless-t-shirt-bundle-3-pack-ca?_pos=1&amp;_sid=fcc745b34&amp;_ss=r">https://getfitcherries.com/products/anytime-seamless-t-shirt-bundle-3-pack-ca?_pos=1&amp;_sid=fcc745b34&amp;_ss=r</a></p>
+<p><a href="https://getfitcherries.com/collections/24-7-lift-push-up-bra/products/24-7-lift-push-up-for-petite-sizes-eu-copy">https://getfitcherries.com/collections/24-7-lift-push-up-bra/products/24-7-lift-push-up-for-petite-sizes-eu-copy</a></p>
+<p>Should the video be shown for all color variant?<a href="https://screenrec.com/share/SXGetcyZgQ">https://screenrec.com/share/SXGetcyZgQ</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 18/Mar/26 3:41 PM<br><p>Juletta Lüdiger also </p>
+<ul>
+	<li>The video should autoplay only when:
+	<ul>
+		<li>It enters the viewport, or</li>
+		<li>The user navigates to it by sliding through the gallery, or</li>
+		<li>The user clicks on the video thumbnail.</li>
+	</ul>
+	</li>
+	<li>If the video leaves the viewport and later re-enters, it should automatically start playing again from the beginning.</li>
+	<li>The video must not play on loop.</li>
+	<li>After the video finishes, it should stop and remain paused at the end frame.</li>
+	<li>When the user clicks or taps the <b>video</b>, the video should pause immediately. A Play button overlay should be visible on the video.</li>
+	<li>Please note that the video player behavior(full screen and playback control) may vary across different browsers.</li>
+</ul>
+<p>Hope these are okay to you.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 18/Mar/26 4:14 PM<br><p>Salma Fariha fine with me. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 18/Mar/26 4:18 PM<br><p>Salma Fariha regarding the comment before: Yes, we will show the video for all color variants. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 31/Mar/26 11:52 AM (edited 31/Mar/26 12:22 PM)<br><p>Hi Melina Hess , as per control, when the user clicks on an image, it opens in a zoom view. Due to the DOM structure, it will be very complex to do the same for the video. Can we please ignore this for the videos? In that case, in the zoomed view, no video will be shown.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 31/Mar/26 2:30 PM<br><p>Nabin Krishan Chowdhury ok</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 01/Apr/26 11:40 AM<br><p>deadline : 
+    
+                <a href="https://driperium.atlassian.net/browse/CHE-115">
+            [embedded image]
+            CHE-115
+        </a>
+                                                    Done
+            
+ = hopefully within 15th April</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 10/Apr/26 4:34 PM (edited 10/Apr/26 4:58 PM)<br><p>Hi Melina Hess, Hope you are fine. I have something to let you know. Previously, I took a confirmation regarding the Zoom view</p>
+<p>[embedded image]</p>
+<p>But the good thing is, I was able to figure out a way to make the Zoom view work. Though it took me more time than the estimation due to complex scenarios, now you can also watch the video in Zoom view.</p>
+<p>Another thing is, I kept the default video HTML element functionality. Can you please check the 4,5 issue from the qa doc and let me know if we can ignore them? It would be great if we could ignore them</p>
+<p>And regarding the goals:  both started video, video in viewport seems similar as video should autoplay when the video is in viewport. Shall we only fire one goal just on video play (started video)?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Apr/26 12:33 AM<br><p>Nabin Krishan Chowdhury </p>
+<p>regarding </p>
+<p>#4 → 1. is this behavior currently also like that in control?</p>
+<p>#5 → is there a way we can re-position the picture in picture button? or in that case move the buy 2 get 1 free badge below the picture in picture?</p>
+<p>regarding the goal: please only keep the goal started video</p>
+<p>thnaks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 13/Apr/26 9:33 AM (edited 13/Apr/26 10:13 AM)<br><p>HiMelina Hess ,<br/>
+Regarding 4: The current control video is buggy. I couldn’t check the control behaviour. Can we please ignore this?</p>
+<p>[embedded image]</p>
+<p>Regarding 5: Yes, the badge can be repositioned</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ahnaf Rahman</b> - 13/Apr/26 2:25 PM<br><p>Hello Melina Hess <br/>
+Hope you are doing well.</p>
+<ol>
+	<li>As per the AC, the video should play when it is in the viewport. Currently, once the video finishes and pauses at the end, it starts playing again from the beginning if the user scrolls slightly. The developer has kept this behaviour.<br/>
+Video: <a href="https://screenrec.com/share/ZNI7xAUR01">https://screenrec.com/share/ZNI7xAUR01</a> </li>
+	<li>A slight thumbnail flickering issue occurs, where two thumbnails appear at the same time for a little bit of time. According to the developer, this cannot be fixed, so we are keeping this behaviour.<br/>
+Video: <a href="https://screenrec.com/share/KfasdPkQov">https://screenrec.com/share/KfasdPkQov</a> </li>
+</ol>
+<p>Please let us know if you are okay with these.</p>
+<p>Thanks.</p>
+<p>CC: Nabin Krishan Chowdhury Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Apr/26 3:18 PM<br><p>Ahnaf Rahman </p>
+<ol>
+	<li>ok</li>
+	<li>ok - if there is anything we can do to further decrease the flicker, pls do it. if not, then we can ignore it for now</li>
+</ol>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 13/Apr/26 4:03 PM<br><p>hi Melina Hess, can you please check my last comment regarding issue 4?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Apr/26 4:12 PM<br><p>Nabin Krishan Chowdhury okay yea for now. if i need it adjusted i will let you know after the client and i went over the preview link</p>
+<p>#5: then lets pls reposition</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 13/Apr/26 4:32 PM<br><p>Melina Hess Thank you so much ❤️ </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ahnaf Rahman</b> - 15/Apr/26 10:28 AM<br><p>Hello,</p>
+<p>I needed additional 4 hours to complete the AC review. The reasons are:</p>
+<ol>
+	<li>Two issues were not fixed.</li>
+	<li>Two new issues appeared.</li>
+	<li>A compatibility issue appeared with <a href="https://driperium.atlassian.net/browse/CHE-77">https://driperium.atlassian.net/browse/CHE-77</a> .</li>
+	<li>Issues were observed with the thumbnail slider.</li>
+</ol>
+<p>Due to these reasons, I had to wait for the developer to fix the issues. Hope this is okay.</p>
+<p>Thanks.</p>
+<p>CC: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ahnaf Rahman</b> - 15/Apr/26 10:29 AM<br><p>Melina Hess The developer has fixed Issue 2. The flickering is no longer occurring. Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/Apr/26 10:40 AM<br><p>Ahnaf Rahman great</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/Apr/26 11:08 AM<br><p>Ahnaf Rahman thx</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/Apr/26 11:22 AM<br><p>Ahnaf Rahman Nabin Krishan Chowdhury Myeen Uddin </p>
+<p>also pls note the following:</p>
+<p>the client wants to set up the ab tests separately, so</p>
+<p>Test 1: US as target segment only</p>
+<p>Test 2: the other targeted countries </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 15/Apr/26 2:30 PM<br><p>Hi Melina Hess, as I have told earlier, due to complex DOM behaviour and several critical corner cases, I needed an overall 23 hours extra. Hope that’s fine with you</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 15/Apr/26 2:31 PM<br><p>Hi Ahnaf Rahman, here is the preview link for countries other than the US: <a href="https://getfitcherries.com/collections/office-elegance-wireless-push-up-bra/products/adventure-push-up-bra-for-petite-sizes-eu?ablyft_preview=32140865_33802312">https://getfitcherries.com/collections/office-elegance-wireless-push-up-bra/products/adventure-push-up-bra-for-petite-sizes-eu?ablyft_preview=32140865_33802312</a><br/>
+Now the previous preview link works for the US only</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/Apr/26 3:36 PM<br><p>Nabin Krishan Chowdhury okay</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ahnaf Rahman</b> - 15/Apr/26 4:20 PM<br><p>Hi Nabin Krishan Chowdhury,</p>
+<p>I have checked both preview links, and both tests are targeting as per the new requirements.</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Apr/26 4:21 PM<br><p>Nabin Krishan Chowdhury Ahnaf Rahman Myeen Uddin </p>
+<p>I dont see the test variants in any of the targeted countries on my end. pls check again</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Moinul Islam</b> - 16/Apr/26 5:04 PM<br><p>Hi Melina Hess sorry for the inconvenience.Just after checking the variation, I was going through the targeting and variation code and removing the consoles as part of the process. Unfortunately a accidental keypress added a character in the middle of the code which caused a syntax error and got saved in that state.<br/>
+We’ve remove the character and it should work now.<br/>
+🤦‍♂️ </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Apr/26 1:22 PM<br><p>Moinul Islam ok I will check again thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Apr/26 1:50 PM<br><p>Ahnaf Rahman Nabin Krishan Chowdhury </p>
+<p>is it intentional that we couldnt display the video thumbnail as in the design?</p>
+<p>preview:</p>
+<p>[embedded image]</p>
+<p>design (thumbnail fills out frame, no white border around it):</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ahnaf Rahman</b> - 17/Apr/26 4:36 PM<br><p>Melina Hess As per the videos provided, all videos have white space on both sides. We are keeping the same as shown in the videos, including in the thumbnails.</p>
+<p>CC: Nabin Krishan Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Apr/26 11:16 AM<br><p>Nabin Krishan Chowdhury Ahnaf Rahman Myeen Uddin </p>
+<p>client feedback - pls adjust:</p>
+<p>Very nice. Only on video of Anytime seamless there is sound. Can we remove the sound from this video <a href="https://driptrading.slack.com/team/U016Q6392SG">@Melina</a>? After this all OK ready to launch</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ahnaf Rahman</b> - 21/Apr/26 5:52 PM<br><p>Hello Melina Hess <br/>
+Hope you are doing well.</p>
+<p>For the Anytime Seamless PDP, the video includes sound, and the dev cannot remove it entirely. As a solution, dev has muted the video by default. When a user visits the PDP, the video will be muted, and they can unmute it if they wish.</p>
+<p>Please let us know if this is okay with you.</p>
+<p>Thanks.</p>
+<p>CC: Nabin Krishan Chowdhury Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Apr/26 7:56 PM<br><p>Ahnaf Rahman thats okay thanks</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/CHE-115</p></body></html>

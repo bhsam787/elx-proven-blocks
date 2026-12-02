@@ -1,0 +1,161 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[MMI-6] Highlight shop popularity by including social proof badge on PDP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/MMI-6">MMI-6</a>] Highlight shop popularity by including social proof badge on PDP</h2><p>Created: 23/Sep/24 6:04 PM &nbsp; Updated: 27/Feb/25 7:15 PM &nbsp; Resolved: 19/Nov/24 4:49 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Motel a Miio Shop </td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Moinul Islam</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<p>Variant 1: Social Proof Counter</p>
+<pre>GIVEN the user navigates to any targeted pdp
+WHEN the user looks at the area around the product title
+THEN a social proof counter is displayed indicating the popularity of the product. Pls implement and use this app for the test: https://apps.shopify.com/products-visitors-counter?show_store_picker=1. 
+AND
+THEN the social proof message is based on the product views counter. The message should only be displayed if the views in the last x hours are over 100.
+AND
+THEN the counter is updated every 24 hours 
+AND
+GIVEN the user navigates to any pdp of a sold out product
+WHEN he looks at the area around the atc button
+THEN he will not see the social proof message</pre></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.motelamiio.com/&#39;&#93; <br/>
+Shop Country:  germany<br/>
+Language: &#91;&#39;de&#39;&#93;  <br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;, <br/>
+Device: &#91;&#39;All Devices&#39;&#93;</p>
+<p>DE language only</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF shop popularity is highlighted by including the review count or a "489k+ customers love us" badge on the Product Detail Page (PDP),<br/>
+THEN the average revenue per visitor will increase,<br/>
+BECAUSE showcasing social proof through customer reviews or a large customer base builds trust and credibility, reducing doubts and increasing the perceived value of the shop and product. Social proof is a powerful motivator, and customers are more likely to feel confident in their purchase decisions when they see that many others have had a positive experience (Behavioral Patterns: "Social Proof" and "Bandwagon Effect"). This trust boost can lead to higher conversion rates and increased sales.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p><a href="https://www.figma.com/design/m4NyHcl9xTgaGidFqBqAr9/MMI-6-Highlight-shop-popularity-by-including-review-amount-or-489k%2B-customer-love-us-badge-on-PDP?node-id=8-1866&amp;node-type=canvas&amp;t=WemKjlNHDHhHsEAy-0">https://www.figma.com/design/m4NyHcl9xTgaGidFqBqAr9/MMI-6-Highlight-shop-popularity-by-including-review-amount-or-489k%2B-customer-love-us-badge-on-PDP?node-id=8-1866&amp;node-type=canvas&amp;t=WemKjlNHDHhHsEAy-0</a>  </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with:
+	<ul>
+		<li><a href="https://driperium.atlassian.net/browse/MMI-4">https://driperium.atlassian.net/browse/MMI-4</a></li>
+		<li><a href="https://driperium.atlassian.net/browse/MMI-7">https://driperium.atlassian.net/browse/MMI-7</a></li>
+		<li><a href="https://driperium.atlassian.net/browse/MMI-5">https://driperium.atlassian.net/browse/MMI-5</a></li>
+	</ul>
+	</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="https://www.motelamiio.com/en/collections/large-plates/products/areia-teller-gross-azur">https://www.motelamiio.com/en/collections/large-plates/products/areia-teller-gross-azur</a> <br/>
+<a href="https://www.motelamiio.com/en/collections/small-glasses/products/alegria-glas-klein-drops-bernstein-rosa">https://www.motelamiio.com/en/collections/small-glasses/products/alegria-glas-klein-drops-bernstein-rosa</a> <br/>
+<a href="https://www.motelamiio.com/en/collections/small-vases">https://www.motelamiio.com/en/collections/small-vases</a> </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://www.motelamiio.com/">https://www.motelamiio.com/</a>&gt; <br/>
+2. navigate to any targeted PDP</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/11HPHz5DQHdFmDok-p0qAzP1c2G5d1Jc_/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/11HPHz5DQHdFmDok-p0qAzP1c2G5d1Jc_/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Blocked Reason:</td><td>External - System Update necessary</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>2</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: &lt;<a href="https://www.figma.com/design/m4NyHcl9xTgaGidFqBqAr9/Highlight-shop-popularity-by-including-review-amount-or-489k%2B-customer-love-us-badge-on-PDP?node-id=1905-29&amp;node-type=canvas&amp;t=AgRJTc6lTC7sCqeB-0">https://www.figma.com/design/m4NyHcl9xTgaGidFqBqAr9/Highlight-shop-popularity-by-including-review-amount-or-489k%2B-customer-love-us-badge-on-PDP?node-id=1905-29&amp;node-type=canvas&amp;t=AgRJTc6lTC7sCqeB-0</a>&gt; <br/>
+PLEASE NOTE: stick to the CRO notes provided in the sketch and not the ACs as the ACS will be finalized after client design approval.</p></td></tr><tr><td class="lbl">Design Estimation:</td><td>5</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 3.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Ariful Islam</td></tr><tr><td class="lbl">Dev Estimation:</td><td>10</td></tr><tr><td class="lbl">Developer:</td><td>Shayem Hossain</td></tr><tr><td class="lbl">Development Time Spent:</td><td>7</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2024-09-17</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-01-27</td></tr><tr><td class="lbl">End date (test):</td><td>2025-03-12</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>3</td></tr><tr><td class="lbl">Ignored Issues:</td><td>2</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>3</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2024-10-09</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.motelamiio.com/en/products/areia-sand-40-teiliges-set?ablyft_preview=78229795_20897335">https://www.motelamiio.com/en/products/areia-sand-40-teiliges-set?ablyft_preview=78229795_20897335</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Shahan Ali Pranto</td></tr><tr><td class="lbl">QA Estimation:</td><td>6</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>6</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-02-10</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>93600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/MMI-23">MMI-23</a> Adjust MMI-6<br>relates to <a href="https://driperium.atlassian.net/browse/MMI-24">MMI-24</a> MMI-6: evaluate time stamp change</td></tr><tr><td class="lbl">Sub-tasks:</td><td>MMI-15 Validate MMI-6</td></tr></table><h3>Attachments:</h3><ul><li>image (74).png (Tasmi Tamanna, 16/Oct/24 3:26 PM)</li><li>image (75).png (Tasmi Tamanna, 16/Oct/24 3:26 PM)</li><li>image-20241016-085336.png (Shayem Hossain, 16/Oct/24 10:55 AM)</li><li>Screenshot 2024-11-06 at 3.34.52 pm.png (Jahid Hasan, 06/Nov/24 10:51 AM)</li><li>Screenshot 2024-11-06 at 3.35.06 pm.png (Jahid Hasan, 06/Nov/24 10:51 AM)</li><li>Screenshot 2024-11-06 at 3.35.44 pm.png (Jahid Hasan, 06/Nov/24 10:51 AM)</li><li>Screenshot 2024-11-06 at 3.38.54 pm.png (Jahid Hasan, 06/Nov/24 10:51 AM)</li><li>Screenshot 2024-11-06 at 3.39.10 pm.png (Jahid Hasan, 06/Nov/24 10:51 AM)</li><li>Screenshot 2024-11-06 at 3.39.28 pm.png (Jahid Hasan, 06/Nov/24 10:51 AM)</li><li>Screenshot 2024-11-06 at 3.44.47 pm.png (Jahid Hasan, 06/Nov/24 10:51 AM)</li><li>Screenshot 2024-11-21 at 10.13.53.png (Melina Hess, 21/Nov/24 10:14 AM)</li></ul><h3>Comments (32):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Sep/24 6:07 PM<br><p>hi Myeen Uddin pls take care of concept review, thx</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/Oct/24 9:57 AM<br><p>create desktop pls thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/Oct/24 2:28 PM<br><p>Hi Ariful Islam </p>
+<p>I left the clients adjustment wishes in the mobile handoff, please only work with this version for the mobile + desktop update. thanks [embedded image]) </p>
+<p>also we will only continue with variant 1 of the test.</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 11/Oct/24 2:15 PM<br><p>hi Ariful Islam </p>
+<p>I marked the final versions in the figma. pls remove other variants from handoff and complete assets thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shayem Hossain</b> - 16/Oct/24 10:55 AM<br><p>Hello Melina Hess ,<br/>
+After reviewing your given app, we’ve determined that it only tracks live visitors (previous 60 seconds) on the products, rather than providing a total visitor count. Unfortunately, this does not meet the requirements for the feature we need to implement.</p>
+<p>[embedded image]</p>
+<p>Please let us know if there’s an alternative app that can track the total number of visitors, or if you have any further suggestions.<br/>
+Thanks<br/>
+cc: Tasmi Tamanna </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Oct/24 3:10 PM<br><p>Tasmi Tamanna which app did we use for luamaya? i thought it was the same one and i thought we updated the count every 24hrs. i would like to use the same app here that we have used for luamaya as well</p>
+<p>cc Shayem Hossain </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 16/Oct/24 3:26 PM (edited 16/Oct/24 3:27 PM)<br><p>Hi Melina Hess We used the same app that we used for luamaya during developing similar A/B test but when we knocked the app support for further details for this issue ,they informed us they have changed the functionalities. </p>
+<p>[embedded image]</p>
+<p>After looking into the current DOM structure of luamaya(screenshot below) we assume luamaya is currently using <a href="https://apps.shopify.com/approom-visitor-counter-pro">https://apps.shopify.com/approom-visitor-counter-pro</a>  for this feature. But we are not certain about this as we could not locate any app installed named this by checking luamaya backend.</p>
+<p>[embedded image]</p>
+<p>Please note that Approom visitor counter Pro is a paid app and they do not have any free trial that’s why we could not explore its functionality.<br/>
+Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Oct/24 3:28 PM (edited 16/Oct/24 3:37 PM)<br><p>Tasmi Tamanna </p>
+<p>ok, are we still able to set up that it is displayed if live visitors are eg over 100?</p>
+<p>or else id work with the initial app i mentionned as i quite like that it is counting the live visitors and I think this is the most accurate approach</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 16/Oct/24 3:50 PM (edited 16/Oct/24 3:59 PM)<br><p>Hi Melina Hess Yes this is possible if the live visitors are over 100 in last 60 seconds. Do you want us to proceed? We have a concern here , do they have enough traffic in their site to display the variation?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Oct/24 4:23 PM<br><p>Tasmi Tamanna </p>
+<p>yes please</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shayem Hossain</b> - 18/Oct/24 1:02 PM<br><p>Hi Melina Hess ,</p>
+<p>We’ve installed the app, but we’ve encountered an issue where the visitor count on the product pages consistently shows only 1 visitor, regardless of the actual traffic. We’ve tested from multiple desktops and mobile devices, using different IP, but the visitor count remains unchanged.</p>
+<p>We are currently in communication with the app support team to resolve this issue.<br/>
+Thanks<br/>
+cc: Tasmi Tamanna </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Oct/24 1:21 PM<br><p>Shayem Hossain ok thx for the update</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 21/Oct/24 3:42 PM<br><p>Hi Melina Hess </p>
+<p>The support team is still working on the “wrong visitor count issue“. As they are not being able to work in the production site without exposing it, we have installed the app in a dev store for them and requested them to work on that. </p>
+<p>We will let you know further updates once we have any. Until then we are flagging this ticket up.</p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 21/Oct/24 3:42 PM<br><p>Installed app is not working as expected </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Oct/24 4:24 PM<br><p>thank you Tasmi Tamanna </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 28/Oct/24 10:45 AM<br><p>Hi Enzo Tietze Melina Hess <br/>
+We have contacted couple of time to the support of <tt>products-visitors-counter</tt> app. But they are still unable to fix the issue. We are still observing one visitor in every PDP. We are also uncertain how long it can take them to fix this as they first confirmed us they have fixed it but it did not reflect in our dev shop. We did not get any reply from them till now after sending them a video proof on Friday.<br/>
+As we have a very hard deadline for this task to release on october we want to suggest a new approach to develop this task.<br/>
+In this experiment : <a href="https://driperium.atlassian.net/browse/KIC-167">https://driperium.atlassian.net/browse/KIC-167</a> Timo provided us an sheet which dynamically updates the purchase count of a product in 24 hours of interval : <a href="https://docs.google.com/spreadsheets/d/1reQxeAHer1b3f5_sVBRHgVPcELkE12JZgy_q-Pd8Qwo/edit?usp=sharing">https://docs.google.com/spreadsheets/d/1reQxeAHer1b3f5_sVBRHgVPcELkE12JZgy_q-Pd8Qwo/edit?usp=sharing</a> <br/>
+Is it possible to fetch the visitor count from GA4 and provide us similar sheet? We can use the sheet as data source and dynamically change the visitor count according to sheet with an api call.<br/>
+Let us know your feedback!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shayem Hossain</b> - 01/Nov/24 9:54 AM<br><p>Hi Melina Hess </p>
+<p>We have been in communication multiple times regarding an ongoing issue with the live visitor counter on our website., but unfortunately, we haven’t been able to resolve it. Although the app team has confirmed that everything is working correctly on their end, we’re still not seeing the live visitor updates on our website. We’ve tested it in both our local and production environments, but the issue persists.</p>
+<p>For reference, Luamaya installed this app in their store, and they’re experiencing the same issue, the visitor count is not increasing as expected.</p>
+<p>Please let us know if you would like us to continue with this app, explore an alternative, or proceed with the approach Tasmi Tamanna suggested in her last comment.</p>
+<p>Thank you</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 04/Nov/24 11:52 AM<br><p>Shayem Hossain pls explore alternatives. one with a paid version and one with another free version if available thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 04/Nov/24 1:17 PM<br><p>Jahid Hasan Please look for  a suitable app as suggested by Melina Hess </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 06/Nov/24 10:51 AM<br><p>Hi Melina Hess, Here is our investigation result:</p>
+<h2><a name=""></a><font color="#006644"><b>1. LastHour Product Views Counter</b></font></h2>
+<p>*<b>Price: free</b></p>
+<p><a href="https://apps.shopify.com/live-visitor-counter-shopify-app">https://apps.shopify.com/live-visitor-counter-shopify-app</a> </p>
+<p>*<b>Pros</b></p>
+<ul>
+	<li>Automatically integrates with your store, no coding required.</li>
+	<li>Customize counter styles to match your brand's look and feel.</li>
+	<li>Track and analyze visitor data to understand product popularity trends.</li>
+	<li>Monitor real-time product popularity with hourly updated view counts.</li>
+	<li>Display real-time product view counts to create urgency</li>
+	<li>Choose how far back you want to count visitors:</li>
+	<li>Activate Live Counter in product page (Global)</li>
+	<li>Activate Geo Counter in product page (City)</li>
+</ul>
+<p>*<b>Cons</b></p>
+<ul>
+	<li>Not IP based</li>
+</ul>
+<p><b>Dashboard</b></p>
+<p>[embedded image]</p>
+<p><b>Settings</b></p>
+<p>[embedded image]</p>
+<p>[embedded image]</p>
+<h2><a name=""></a><font color="#006644"><b>2. UpCount: Live Visitor Counter</b></font></h2>
+<p>*<b>Price: Paid (Free plan available. Free trial available.)</b></p>
+<p>[embedded image]</p>
+<p>[embedded image]</p>
+<p><a href="https://apps.shopify.com/upcount-live-visitors-counter">https://apps.shopify.com/upcount-live-visitors-counter</a></p>
+<p>*<b>Pros</b></p>
+<ul>
+	<li>Create social proof &amp; trust with a live visitors counter that counts page views.</li>
+	<li>Create scarcity within customers by showing them that more visitors are watching</li>
+	<li>Highly customizable design: Match the product views counter style to your store.</li>
+	<li>Control the minimum number of visitors that's required to show the views counter</li>
+	<li>Supports traffic from Roposo, GlowRoad, ShipStation, Shippo, ShipRocket &amp; more</li>
+</ul>
+<p>*<b>Cons</b></p>
+<ul>
+	<li>Not IP based</li>
+</ul>
+<p><b>Dashboard</b></p>
+<p>[embedded image]</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 08/Nov/24 2:36 PM<br><p>Hi Melina Hess Hope you are doing well. As per the suggestion given by Jahid Hasan , please let us know which app should we use to proceed with the experiment. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/Nov/24 4:58 PM<br><p>Tasmi Tamanna Jahid Hasan thanks so much. I can see that both have the same CON so lets proceed with the free tool for now.(last hour product views counter)</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 15/Nov/24 4:54 PM<br><p>Hello Melina Hess <br/>
+Hope you are doing well.<br/>
+I wanted to inform you that, since the visitor count to the different products are relatively low, we are showing the visitor count of the last 24 hours; where it only shows this info if the visitor count is above 100.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/CaT2gV8Ydt">https://screenrec.com/share/CaT2gV8Ydt</a> </p>
+<p>I hope you are okay with this. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Nov/24 11:26 AM<br><p>Shahan Ali Pranto </p>
+<p>yep thanks that works for me </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 18/Nov/24 12:44 PM<br><p>Hello Melina Hess <br/>
+We need confirmation for the issue number 1 and 6 in the QA doc.<br/>
+Also please note that, I have observed that all the 3 overlap tests (
+    
+                <a href="https://driperium.atlassian.net/browse/MMI-4">
+            [embedded image]
+            MMI-4
+        </a>
+                                                    Done
+            
+, 
+    
+                <a href="https://driperium.atlassian.net/browse/MMI-5">
+            [embedded image]
+            MMI-5
+        </a>
+                                                    Done
+            
+ and 
+    
+                <a href="https://driperium.atlassian.net/browse/MMI-7">
+            [embedded image]
+            MMI-7
+        </a>
+                                                    Done
+            
+) are currently paused. If we need to check these we need to un-pause the tests. Please share your opinion regarding this.</p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Nov/24 12:48 PM<br><p>hi Shahan Ali Pranto </p>
+<p>thanks, I replied to the open QA tasks.</p>
+<p><a href="https://driperium.atlassian.net/browse/MMI-4">https://driperium.atlassian.net/browse/MMI-4</a> is about to be implemented (release date this wednesday), <a href="https://driperium.atlassian.net/browse/MMI-7">https://driperium.atlassian.net/browse/MMI-7</a> has already been implemented.</p>
+<p>we can ignore <a href="https://driperium.atlassian.net/browse/MMI-5">https://driperium.atlassian.net/browse/MMI-5</a> as this test was a loser.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 18/Nov/24 4:38 PM<br><p>Hi Melina Hess We will pick the bug fix tomorrow and if all goes well hopefully we will be able to release the task by tomorrow</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Nov/24 4:59 PM<br><p>Tasmi Tamanna awesome thx for the heads up</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 19/Nov/24 1:50 PM<br><p>Moinul Islam Ready for deployment</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Nov/24 10:14 AM<br><p>Hi Jahid Hasan Shahan Ali Pranto </p>
+<p>when I open the preview link and when the language = en, I see the social proof counter in red:</p>
+<p>[embedded image]</p>
+<p>can we make sure, that for all other languages except for german, this counter is not displayed?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 21/Nov/24 10:30 AM<br><p>Hi Melina Hess The counter text is hidden with a 100% personaliztion test. Here is the preview link with 100%:<br/>
+<a href="https://www.motelamiio.com/en/products/areia-sand-40-teiliges-set?ablyft_preview=78229795_20897335,93080415_47888082">https://www.motelamiio.com/en/products/areia-sand-40-teiliges-set?ablyft_preview=78229795_20897335,93080415_47888082</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Nov/24 10:36 AM<br><p>Tasmi Tamanna ok thanks</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/MMI-6</p></body></html>

@@ -1,0 +1,55 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[XBX-20] Exchange product in upsell section in Cart Drawer</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/XBX-20">XBX-20</a>] Exchange product in upsell section in Cart Drawer</h2><p>Created: 07/Jul/23 12:17 PM &nbsp; Updated: 05/Apr/24 5:26 PM &nbsp; Resolved: 02/Aug/23 4:04 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>X by X</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Juhair Islam</td></tr><tr><td class="lbl">Reporter:</td><td>Service Account Jira & Airtable</td></tr><tr><td class="lbl">Creator:</td><td>Service Account Jira & Airtable</td></tr><tr><td class="lbl">Labels:</td><td>light-customer, test-successful</td></tr><tr><td class="lbl">Experiment Type:</td><td>A/B</td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria</h3>
+<table>
+<tr>
+<td>GIVEN</td>
+<td>the user has added at least one product to cart</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>he is in the cart drawer and looks at the upsell section</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he sees this product instead of the product in reference: <a href="https://shop.xbyx.de/products/bauch-gefuehl">https://shop.xbyx.de/products/bauch-gefuehl</a><br/>
+design and technical behavior remains the same as in reference</td>
+</tr>
+</table>
+<ul>
+	<li>All content changes are to be taken from the prototype and implemented accordingly.</li>
+</ul>
+<p>This is a test outside of the regular roadmap as discussed with the client.</p>
+<p>Estimation of 7 h effort has been made in advance: <a href="https://driperium.atlassian.net/browse/XBX-18&gt;">https://driperium.atlassian.net/browse/XBX-18&gt;</a></p>
+<p>No design available/needed since it’s a test outside the roadmap, a light service client and only one product needs to be replaced instead of the product in reference.</p>
+<p>No QA needed because this is a light service client.</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><ul>
+	<li>Locales: de</li>
+	<li>Devices: All Devices</li>
+	<li>Pages: ATC Segment, Cart</li>
+</ul></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed <b>standalone</b></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><ol>
+	<li>navigate to <a href="https://www.xbyx.de/">https://www.xbyx.de/</a></li>
+	<li>add any product to cart, e.g. <a href="https://shop.xbyx.de/products/kollagen-kick">https://shop.xbyx.de/products/kollagen-kick</a></li>
+	<li>remain in cart drawer and look at the upsell section</li>
+</ol></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Airtable Base ID:</td><td>appmY68Eaa7WwjuEz</td></tr><tr><td class="lbl">Airtable Record ID:</td><td>recRwgUnlj9Zo5SBH</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0</a></p></td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>This is a test outside of the regular roadmap.</p>
+<p>Estimation of 7 h effort has been made in advance: &lt;<a href="https://driperium.atlassian.net/browse/XBX-18&gt;">https://driperium.atlassian.net/browse/XBX-18&gt;</a></p>
+<p>No design available since it’s a test outside the roadmap and only one product needs to be replaced instead of the product in reference.</p></td></tr><tr><td class="lbl">Designer:</td><td>Vivien Nguyen</td></tr><tr><td class="lbl">Dev Estimation:</td><td>7</td></tr><tr><td class="lbl">Developer:</td><td>Juhair Islam</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2023-07-14</td></tr><tr><td class="lbl">Due date (Design):</td><td>2023-07-24</td></tr><tr><td class="lbl">End date (test):</td><td>2023-09-18</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>2</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://xbyx.de/products/kollagen-kick-kollagen-pulver?ablyft_preview=84331677_13583382">https://xbyx.de/products/kollagen-kick-kollagen-pulver?ablyft_preview=84331677_13583382</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Vivien Nguyen</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 2.0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2023-08-07</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>23400</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/XBX-30">XBX-30</a> Provide code and information for implementation of winning variant for XBX-20</td></tr><tr><td class="lbl">Sub-tasks:</td><td>XBX-21 Validate XBX-20</td></tr></table><h3>Attachments:</h3><ul><li>image-20230711-105433.png (Juhair Islam, 11/Jul/23 12:57 PM)</li><li>image-20230725-070551.png (Vivien Nguyen, 25/Jul/23 9:06 AM)</li></ul><h3>Comments (9):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 07/Jul/23 12:24 PM (edited 07/Jul/23 12:28 PM)<br><p>This is a test outside of the regular roadmap as discussed with the client.</p>
+<p>Estimation of 7 h effort has been made in advance: <a href="https://driperium.atlassian.net/browse/XBX-18&gt;">https://driperium.atlassian.net/browse/XBX-18&gt;</a> </p>
+<p>No design available/needed since it’s a test outside the roadmap, a light service client and only one product needs to be replaced instead of the product in reference.</p>
+<p>No QA needed because this is a light service client.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juhair Islam</b> - 11/Jul/23 12:57 PM<br><p>Hi Vivien Nguyen, Do I need to hide this paragraph from the test?</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 11/Jul/23 1:54 PM<br><p>Hi Juhair Islam, thanks for the reminder, let me ask the client, what they want to do with that. I’ll get back to you.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 11/Jul/23 2:25 PM<br><p>Hi Juhair Islam, could you please use the following text in the variant, instead of the text in reference:</p>
+<p>Harmonisierend und ausgleichend: 18 kostbare Kräuter &amp; Gewürze in Tropfenform</p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 25/Jul/23 9:06 AM<br><p>Hi Juhair Islam,</p>
+<p>i just checked the variant and the upsell section doesn’t load. Also not in a private browser window nor on mobile. Could you please check and fix this? Thanks!</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 25/Jul/23 11:28 AM<br><p>Hi Juhair Islam, could you please exchange the PDP in the ABlyft preview link, because if the client lands on that pdp and adds this product to cart then the upsell won’t be visible because it’s the product that is supposed to be shown in the upsell section for the variant. Please just use this PDP: <a href="https://xbyx.de/products/kollagen-kick-kollagen-pulver">https://xbyx.de/products/kollagen-kick-kollagen-pulver</a> </p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juhair Islam</b> - 25/Jul/23 11:32 AM<br><p>Hi Vivien Nguyen, I changed the preview link to <tt><a href="https://xbyx.de/products/kollagen-kick-kollagen-pulver?ablyft_preview=84331677_13583382">https://xbyx.de/products/kollagen-kick-kollagen-pulver?ablyft_preview=84331677_13583382</a></tt>. Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Aug/23 1:23 PM<br><p>currently in client review</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 02/Aug/23 11:54 AM<br><p>Hi Juhair Islam,</p>
+<p>the client noticed that the cart upsell section is not accessible anymore when more products are being added, which push the upsell section further down, because the cart drawer is not scrollable. Here’s a loom from the client: <a href="https://www.loom.com/share/da0aef8ac3044b16808f803e7d46eaa0?sid=7706df87-5c3c-422c-a644-deb3c84a3583">https://www.loom.com/share/da0aef8ac3044b16808f803e7d46eaa0?sid=7706df87-5c3c-422c-a644-deb3c84a3583</a> </p>
+<p>Could you please have a look at that and fix that? Thanks!</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/XBX-20</p></body></html>

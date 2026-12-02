@@ -1,0 +1,110 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[POP-518] Change price of T-Shirt gestreift from 44.90 to 42.90 - Follow up of POP-147</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/POP-518">POP-518</a>] Change price of T-Shirt gestreift from 44.90 to 42.90 - Follow up of POP-147</h2><p>Created: 24/Jun/26 7:13 PM &nbsp; Updated: 31/Aug/26 9:25 AM &nbsp; Resolved: 04/Aug/26 10:43 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Popeia</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed, waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<p>Test is very similar to <a href="https://driperium.atlassian.net/browse/POP-147">https://driperium.atlassian.net/browse/POP-147</a> </p>
+<p>Variation changes:</p>
+<ul>
+	<li>We will be updating the price of some products both on the front end and back end</li>
+	<li>We will be updating the price to  €42,90</li>
+	<li>Products which must get the new price: (all colors of tshirt that have 44.90 price)<br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-pink-rot">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-pink-rot</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-pink-grun">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-pink-grun</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-aubergine-pink">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-aubergine-pink</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-weiss-pink">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-weiss-pink</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-weiss-blau-rot">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-weiss-blau-rot</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-rot-blau">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-rot-blau</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-gelb-blau">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-gelb-blau</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-bordeaux-off-white">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-bordeaux-off-white</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gesteift-aus-bio-baumwolle-in-pink-lila-weiss?_pos=10&amp;_sid=ea6c5d136&amp;_ss=r">https://popeia.de/products/t-shirt-gesteift-aus-bio-baumwolle-in-pink-lila-weiss?_pos=10&amp;_sid=ea6c5d136&amp;_ss=r</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-konigsblau-off-white?_pos=12&amp;_sid=ea6c5d136&amp;_ss=r">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-konigsblau-off-white?_pos=12&amp;_sid=ea6c5d136&amp;_ss=r</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-dunkelgrun-blau?_pos=16&amp;_sid=ea6c5d136&amp;_ss=r">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-dunkelgrun-blau?_pos=16&amp;_sid=ea6c5d136&amp;_ss=r</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-schwarz-weiss?_pos=24&amp;_sid=ea6c5d136&amp;_ss=r">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-schwarz-weiss?_pos=24&amp;_sid=ea6c5d136&amp;_ss=r</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-gruen-weiss?_pos=27&amp;_sid=ea6c5d136&amp;_ss=r">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-gruen-weiss?_pos=27&amp;_sid=ea6c5d136&amp;_ss=r</a> <br/>
+<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-dunkelgrun-bordeaux?_pos=28&amp;_sid=ea6c5d136&amp;_ss=r">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-dunkelgrun-bordeaux?_pos=28&amp;_sid=ea6c5d136&amp;_ss=r</a></li>
+	<li>Some products are discounted in control at the moment, for example:<br/>
+<a href="https://popeia.de/products/t-shirt-aus-bio-baumwolle-in-apricot">https://popeia.de/products/t-shirt-aus-bio-baumwolle-in-apricot</a> <br/>
+Do not target any products that is no 44,90 euro</li>
+	<li>PDPs have a section at the bottom '“<b>Das könnte dir auch gefallen</b>“, the price should be updated in those upsell product tiles too</li>
+	<li>Please do not include sets in this test<br/>
+ss:<a href="https://screenrec.com/share/JSCDF2aHhl">https://screenrec.com/share/JSCDF2aHhl</a> </li>
+</ul>
+<p><b>NOTE:</b><br/>
+price change must also be reflected in checkout</p>
+<p><b>NOTE:</b></p>
+<p>targeted products will be removed from the Cross sell section in the checkout (by the client) during the test runtime which means we do not have to QA the cross sell section in checkou</p>
+<p>For coupon code:</p>
+<p>Please subscribe to the newsletter which is at the footer to get a coupon code</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://popeia.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;, &#39;Austria&#39;&#93; → Deutschland (EUR €), Österreich (EUR €)<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Sitewide&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: Purchase</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN der Preis der T-Shirts von 44,90 € wieder auf 42,90 € gesenkt wird,<br/>
+DANN steigt der ARPU,<br/>
+WEIL bereits geringe Preisänderungen die wahrgenommene Preisfairness und Kaufbereitschaft beeinflussen können (Price Sensitivity, Price-Value Evaluation). Ein niedrigerer Einstiegspreis reduziert Kaufbarrieren, erhöht die wahrgenommene Attraktivität des Angebots und kann insbesondere bei preisvergleichenden Nutzern zu einer höheren Conversion Rate führen.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>&lt;<a href="https://www.figma.com/design/L1eYi9bnHcjBjXQ49U2QQa/POP-X-%7C-change-prices-of-tshirt---longsleeve-shirt-stripes?node-id=113-28&amp;t=cXhgmYw1afxWikIP-0">https://www.figma.com/design/L1eYi9bnHcjBjXQ49U2QQa/POP-X-%7C-change-prices-of-tshirt---longsleeve-shirt-stripes?node-id=113-28&amp;t=cXhgmYw1afxWikIP-0</a>&gt; </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<p><a href="https://driperium.atlassian.net/browse/POP-214">https://driperium.atlassian.net/browse/POP-214</a></p>
+<p><a href="https://driperium.atlassian.net/browse/POP-121">https://driperium.atlassian.net/browse/POP-121</a></p>
+<p><a href="https://driperium.atlassian.net/browse/POP-213">https://driperium.atlassian.net/browse/POP-213</a><br/>
+<a href="https://driperium.atlassian.net/browse/POP-118">https://driperium.atlassian.net/browse/POP-118</a><font color="#ffffff"> </font><br/>
+<a href="https://driperium.atlassian.net/browse/POP-403">https://driperium.atlassian.net/browse/POP-403</a><font color="#ffffff"> </font><br/>
+<a href="https://driperium.atlassian.net/browse/POP-122">https://driperium.atlassian.net/browse/POP-122</a><font color="#ffffff"> </font><br/>
+<a href="https://driperium.atlassian.net/browse/POP-439">https://driperium.atlassian.net/browse/POP-439</a><font color="#ffffff">  </font><br/>
+<a href="https://driperium.atlassian.net/browse/POP-8">https://driperium.atlassian.net/browse/POP-8</a></p>
+<p><a href="https://driperium.atlassian.net/browse/POP-4">https://driperium.atlassian.net/browse/POP-4</a> (100%) </p>
+<p><a href="https://driperium.atlassian.net/browse/POP-138">https://driperium.atlassian.net/browse/POP-138</a> (100%)</p>
+<p><a href="https://driperium.atlassian.net/browse/POP-10">https://driperium.atlassian.net/browse/POP-10</a> (100%)</p>
+<p><a href="https://driperium.atlassian.net/browse/POP-5">https://driperium.atlassian.net/browse/POP-5</a>(100%)</p></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Sitewide</p>
+<p><ins><b>HP:</b></ins></p>
+<ul>
+	<li><a href="https://popeia.de/">https://popeia.de/</a></li>
+</ul>
+<p><ins><b>PLP:</b></ins></p>
+<ul>
+	<li><a href="https://popeia.de/collections/shop">https://popeia.de/collections/shop</a></li>
+</ul>
+<p><ins><b>PDP:</b></ins> </p>
+<p><a href="https://popeia.de/products/socken_firstedition"> The Casual - Socken aus Bio-Baumwolle in Off-White</a></p>
+<p><a href="https://popeia.de/products/beanie-gestreifter-schal-im-set-rot"> Beanie &amp; gestreifter Schal im Set - Rot</a></p>
+<p><a href="https://popeia.de/products/ankle-socken-set-aus-bio-baumwolle"> Ankle 3er-Set: Ankle Socken aus Bio-Baumwolle</a></p>
+<p><ins><b>Search Result Page and Search Modal</b></ins></p>
+<ul>
+	<li>Search Result Page</li>
+	<li>Search Modal</li>
+</ul>
+<p><ins><b>Cart Drawer</b></ins></p>
+<ul>
+	<li>Cart Drawer</li>
+</ul>
+<p><ins><b>Checkout page</b></ins></p>
+<ul>
+	<li><a href="https://popeia.de/checkouts/cn/hWN8xgzkeWruqUw8PSUitjR0/de-de?_r=AQABLhKylKAj8X1FXxl9IFUQZGnAibBOWh-suQNp1QOu8yw&amp;auto_redirect=false&amp;edge_redirect=true&amp;skip_shop_pay=true">https://popeia.de/checkouts/cn/hWN8xgzkeWruqUw8PSUitjR0/de-de?_r=AQABLhKylKAj8X1FXxl9IFUQZGnAibBOWh-suQNp1QOu8yw&amp;auto_redirect=false&amp;edge_redirect=true&amp;skip_shop_pay=true</a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://popeia.de/">https://popeia.de/</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Assets 3: Discount Code:</td><td><p>welcome5</p>
+<p>ruthe10</p></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>1</td></tr><tr><td class="lbl">Design Estimation:</td><td>0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>0</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Melina Hess</td></tr><tr><td class="lbl">Dev Estimation:</td><td>5</td></tr><tr><td class="lbl">Developer:</td><td>Miraz Khan</td></tr><tr><td class="lbl">Development Time Spent:</td><td>5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-06-23</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-07-21</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Anshara Chowdhury</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>2</td></tr><tr><td class="lbl">End date (test):</td><td>2026-08-30</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-07-15</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://popeia.de/?ablyft_preview=47323064_54275546">https://popeia.de/?ablyft_preview=47323064_54275546</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Rafiul Shan</td></tr><tr><td class="lbl">QA Estimation:</td><td>5</td></tr><tr><td class="lbl">QA Time Spent:</td><td>5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Review Request:</td><td>QA</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-08-04</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>43200</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/POP-526">POP-526</a> Resolve a new Comment in POP-518 | Change price of T-Shirt gestreift from 44.90 to 42.90 - Follow up of POP-147<br>relates to <a href="https://driperium.atlassian.net/browse/POP-528">POP-528</a> Resolve a new Comment in POP-518 | Change price of T-Shirt gestreift from 44.90 to 42.90 - Follow up of POP-147<br>relates to <a href="https://driperium.atlassian.net/browse/POP-542">POP-542</a> Resolve a new Comment in POP-518 | Change price of T-Shirt gestreift from 44.90 to 42.90 - Follow up of POP-147<br>relates to <a href="https://driperium.atlassian.net/browse/POP-560">POP-560</a> Resolve a new Comment in POP-518 | Change price of T-Shirt gestreift from 44.90 to 42.90 - Follow up of POP-147<br>relates to <a href="https://driperium.atlassian.net/browse/POP-587">POP-587</a> POP-518 | Change price of T-Shirt gestreift from 44.90 to 42.90 - Follow up of POP-147 is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-670">POP-670</a> Post Adjustment: Adjust POP-518 and POP-519<br>relates to <a href="https://driperium.atlassian.net/browse/POP-727">POP-727</a> Bug Investigation: Price Test – Mixed Prices in Same Order</td></tr><tr><td class="lbl">Sub-tasks:</td><td>POP-520 Validate POP-518</td></tr></table><h3>Comments (8):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 25/Jun/26 10:29 AM<br><p>Hi Melina Hess </p>
+<p>In the previous tickets, we did not have the targeting: ‘Germany', 'Austria', 'Switzerland’. Do we keep this in the ticket or remove it?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Jun/26 10:38 AM<br><p>Anshara Chowdhury keep the targeting, but exclude CHF as a currency if possible</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 25/Jun/26 10:44 AM<br><p>Melina Hess We have to target CHF as currency if we want to target Switzerland</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Jun/26 12:02 PM<br><p>Anshara Chowdhury then we exclude CH</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 26/Jun/26 10:55 AM<br><p>Hi Melina Hess Do you want us to target <a href="https://popeia.de/products/t-shirt-aus-bio-baumwolle-in-apricot">https://popeia.de/products/t-shirt-aus-bio-baumwolle-in-apricot</a> (discounted price → 32,00, Original price → 39,90)? In the last test(pop-147), we targeted a similar discounted product where we changed the sale percentage and the original price. Do you want us to do the same here so the original price becomes 42,90 and not 39,90?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Jun/26 12:03 PM<br><p>Anshara Chowdhury no dont target this one. if the original price is not 44.90, we do not target the product</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 29/Jun/26 1:18 PM<br><p>Hi Melina Hess hope you are doing well. We need a confirmation:</p>
+<p>According to the AC, the variation test targets the DE domain. When the user adds products to the cart, the test works perfectly. However, after changing the language from <b>German to English</b>, the test no longer targets the domain. But the prices of previously added products do not update. It's because when we add the products for the first time, they’re added from the Shopify backend. So, after changing the language, the product's price remains the same. </p>
+<p>Here’s the video: <a href="https://screenrec.com/share/Vvoj5e2kHs">https://screenrec.com/share/Vvoj5e2kHs</a> </p>
+<p>Should we also target the <b>English language</b> in this test to reduce complexity?</p>
+<p>Please let us know. Thanks</p>
+<p>CC: Miraz Khan </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Jul/26 9:44 AM<br><p>Rafiul Shan Miraz Khan </p>
+<p>yes pls add EN</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/POP-518</p></body></html>

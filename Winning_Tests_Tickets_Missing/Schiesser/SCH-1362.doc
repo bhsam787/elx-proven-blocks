@@ -1,0 +1,303 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-1362] Display image slider on PLP+SRP - Follow Up SCH-86 - A/B/C test</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-1362">SCH-1362</a>] Display image slider on PLP+SRP - Follow Up SCH-86 - A/B/C test</h2><p>Created: 16/May/26 10:42 PM &nbsp; Updated: 17/Aug/26 12:08 PM &nbsp; Resolved: 14/Jul/26 10:47 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>In this test, we are going to update the product cards on PLPs and SRPs, for both Mobile and Desktop devices.</li>
+	<li>We are going to implement product image view functionality on the product cards.</li>
+	<li>The 1st image or the default image of all the product cards (in the PLP/SRP) will be the same as Control.</li>
+	<li>When the user lands on any PLP or Search results page,<br/>
+Then they will see a short nudge animation where the first product card’s 2nd product image is briefly shown two times.
+	<ul>
+		<li>This animation will only be shown for the first product card of the page.</li>
+		<li>The animation will occur only two times. After that, it will stay still.<br/>
+The animation will be shown again if the user reloads the page.</li>
+		<li>Figma protoype for animation reference - <a href="https://www.figma.com/proto/9B8FnO0sye0egQAStvROB6/SCH-1362-%7C-Display-image-slider-on-PLP---Follow-Up-SCH-86?page-id=1%3A5&amp;node-id=9068-599&amp;viewport=-976%2C-2129%2C0.52&amp;t=j0AqjIr9J2kOQuVp-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=9068%3A599&amp;show-proto-sidebar=1">https://www.figma.com/proto/9B8FnO0sye0egQAStvROB6/SCH-1362-%7C-Display-image-slider-on-PLP---Follow-Up-SCH-86?page-id=1%3A5&amp;node-id=9068-599&amp;viewport=-976%2C-2129%2C0.52&amp;t=j0AqjIr9J2kOQuVp-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=9068%3A599&amp;show-proto-sidebar=1</a></li>
+	</ul>
+	</li>
+	<li>We will be able to swipe the image on any product cards, to see the product images.<br/>
+We need to fetch these product images from the image gallery of each of the respective PDPs.</li>
+	<li>In both the test variations (for both Mobile and Desktop),<br/>
+The product images will not be infinitely swippable/scrollable.<br/>
+They will stop at the last product image.</li>
+	<li>In control site Desktop,<br/>
+There is a function where - the 2nd product image is shown when hovering over the product cards.<br/>
+Control video reference - <a href="https://screenrec.com/share/al1UKPhY6I">https://screenrec.com/share/al1UKPhY6I</a> <br/>
+This Desktop hover feature will be removed in the test, for both the test Variations.
+	<ul>
+		<li>However, if the user hovers over an image keep the mouse effect so that the user knows he can click the product tile.</li>
+	</ul>
+	</li>
+	<li>For test variation 1 (both Desktop and Mobile):
+	<ul>
+		<li>A slider indicator will be placed at the top-left corner of the product card.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/mDeYBd1h52">https://screenrec.com/share/mDeYBd1h52</a>  <br/>
+The first dot will be pre-selected.<br/>
+When we swipe through the images, the selected dot will move accordingly.<br/>
+The images will only only be swippable until the last image, so it will not be infinitely scrollable.</li>
+	</ul>
+	</li>
+	<li>For test variation 2 (Desktop only):
+	<ul>
+		<li>The slider indicator in V1, will not be placed here.<br/>
+Instead, a left and right navigation arrow will be placed.<br/>
+In the default state, the left arrow will be disabled.<br/>
+Similarly, when we reach the last product image, the right navigation arrow will be disabled.<br/>
+Therefore, it will not be infinitely scrollable.</li>
+	</ul>
+	</li>
+	<li>For test variation 2 (Mobile only):
+	<ul>
+		<li>Similar to variation 1, a slider indicator will be shown.<br/>
+But the position of the indicator will be at the bottom-middle section of the product card.<br/>
+The first dot will be pre-selected.<br/>
+When we swipe through the images, the selected dot will move accordingly.<br/>
+The images will only only be swippable until the last image, so it will not be infinitely scrollable.</li>
+	</ul>
+	</li>
+	<li>In variation 1 (for both Mobile and Desktop) and in variation 2 (Mobile),<br/>
+We see in the figma, a slide indication section is shown with 5 dots, with the 1st dot as pre-selected.<br/>
+Here, the logic will be: we can display 5 dots maximum.<br/>
+And so, the dots shall be dynamic and only be shown with respect to the total number of images in the corresponding  PDP.<br/>
+So that, if a product has only 3 images, there will be shown 3 dots. (with the first dot as pre-selected)</li>
+	<li>For test variations with the slider indicator dots (Desktop v1, Mobile v1 and Mobile v2),<br/>
+For products with only 1 product image, the slider indicator will be shown as a single dot only.<br/>
+Product example with only 1 image: <a href="https://www.schiesser.com/kinderbekleidung-babys-unterwaesche-babyset-2-teilig-feinripp-kurzarmbody-hose-marienkaefer-rosa-natural-love.html">https://www.schiesser.com/kinderbekleidung-babys-unterwaesche-babyset-2-teilig-feinripp-kurzarmbody-hose-marienkaefer-rosa-natural-love.html</a><br/>
+Figma screenshot reference - <a href="https://screenrec.com/share/snC8fyY9jJ">https://screenrec.com/share/snC8fyY9jJ</a>  
+	<ul>
+		<li>Also, regarding products with only 1 product image,<br/>
+If the 1st product card of a PLP/SRP contains only 1 product image,<br/>
+The nudge animation will be disabled for that product card, for that specific PLP/SRP (since there is no 2nd image to show as a brief animation).</li>
+	</ul>
+	</li>
+</ul>
+<p><b>Dev note:</b><br/>
+As we need to fetch these product images from the image gallery of each of the respective PDPs.<br/>
+Please update the CRO during development if there is seen a flicker for this fetching function.<br/>
+Since we need fetch all the product images for all the product cards in the PLP/SRP, there is a lot of data to be fetched during page load, which might introduce flicker.</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Listing Page&#39;, &#39;Search Result page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>As per the follow-up test: <a href="https://driperium.atlassian.net/browse/SCH-86">https://driperium.atlassian.net/browse/SCH-86</a>  </p>
+<p>Exclude:<br/>
+&lt;<a href="https://www.schiesser.com/damenbekleidung/"><ins>https://www.schiesser.com/damenbekleidung/</ins></a>&gt;<br/>
+&lt;<a href="https://www.schiesser.com/herrenbekleidung/"><ins>https://www.schiesser.com/herrenbekleidung/</ins></a>&gt;<br/>
+&lt;<a href="https://www.schiesser.com/kinderbekleidung/"><ins>https://www.schiesser.com/kinderbekleidung/</ins></a>&gt;</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p><b>Add the following goals in ABlyft:</b></p>
+<ul>
+	<li>swipe through images (v1, v2)</li>
+	<li>click on any product card (control, v1, v2)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF product tiles on the PLP include an image slider that allows users to browse through all product images directly on the listing page, combined with an animation on the first image to highlight the swipe functionality<br/>
+THEN ARPU will increase<br/>
+BECAUSE users can evaluate products more deeply without navigating to the PDP (Reduced Interaction Cost), while the animation increases discoverability of the feature (Visual Cueing), leading to higher engagement and more confident purchase decisions.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/9B8FnO0sye0egQAStvROB6/SCH-1362-%7C-Display-image-slider-on-PLP---Follow-Up-SCH-86?node-id=8-1866&amp;t=DvFVmclrTLlCjNjU-1">https://www.figma.com/design/9B8FnO0sye0egQAStvROB6/SCH-1362-%7C-Display-image-slider-on-PLP---Follow-Up-SCH-86?node-id=8-1866&amp;t=DvFVmclrTLlCjNjU-1</a>  <br/>
+Desktop: <a href="https://www.figma.com/design/9B8FnO0sye0egQAStvROB6/SCH-1362-%7C-Display-image-slider-on-PLP---Follow-Up-SCH-86?node-id=103-111&amp;t=DvFVmclrTLlCjNjU-1">https://www.figma.com/design/9B8FnO0sye0egQAStvROB6/SCH-1362-%7C-Display-image-slider-on-PLP---Follow-Up-SCH-86?node-id=103-111&amp;t=DvFVmclrTLlCjNjU-1</a>  </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1275">https://driperium.atlassian.net/browse/SCH-1275</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1400">https://driperium.atlassian.net/browse/SCH-1400</a></li>
+	<li>100% Perso of <a href="https://driperium.atlassian.net/browse/SCH-1080">https://driperium.atlassian.net/browse/SCH-1080</a></li>
+	<li>100% Perso of <a href="https://driperium.atlassian.net/browse/SCH-89">https://driperium.atlassian.net/browse/SCH-89</a></li>
+	<li>100% Perso of <a href="https://driperium.atlassian.net/browse/SCH-877">https://driperium.atlassian.net/browse/SCH-877</a></li>
+	<li>100% Perso of <a href="https://driperium.atlassian.net/browse/SCH-29">https://driperium.atlassian.net/browse/SCH-29</a></li>
+	<li>100% Perso of <a href="https://driperium.atlassian.net/browse/SCH-357">https://driperium.atlassian.net/browse/SCH-357</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>All PLPs and Search results page.<br/>
+Example URLs:</p>
+<ol>
+	<li><a href="https://www.schiesser.com/neu/">https://www.schiesser.com/neu/</a></li>
+	<li><a href="https://www.schiesser.com/sale/">https://www.schiesser.com/sale/</a></li>
+	<li><a href="https://www.schiesser.com/damenbekleidung-unterwaesche/">https://www.schiesser.com/damenbekleidung-unterwaesche/</a></li>
+	<li><a href="https://www.schiesser.com/damenbekleidung-oberbekleidung/">https://www.schiesser.com/damenbekleidung-oberbekleidung/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-maedchen/">https://www.schiesser.com/kinderbekleidung-maedchen/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-babys/">https://www.schiesser.com/kinderbekleidung-babys/</a></li>
+	<li><a href="https://www.schiesser.com/revival/">https://www.schiesser.com/revival/</a></li>
+	<li><a href="https://www.schiesser.com/wohnen-handtuecher/">https://www.schiesser.com/wohnen-handtuecher/</a></li>
+	<li><a href="https://www.schiesser.com/herrenbekleidung-nachtwaesche/">https://www.schiesser.com/herrenbekleidung-nachtwaesche/</a></li>
+	<li><a href="https://www.schiesser.com/index.php?lang=0&amp;cl=search&amp;searchparam=shirt">https://www.schiesser.com/index.php?lang=0&amp;cl=search&amp;searchparam=shirt</a></li>
+</ol></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://schiesser.com">https://schiesser.com</a></p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://dpm-hr.dripagency.dev/bugs/370c479d-899c-477c-947d-bcf305eaa784">https://dpm-hr.dripagency.dev/bugs/370c479d-899c-477c-947d-bcf305eaa784</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>8</td></tr><tr><td class="lbl">Design Time Spent:</td><td>8</td></tr><tr><td class="lbl">Designer:</td><td>Tasneem Qureshi</td></tr><tr><td class="lbl">Dev Estimation:</td><td>13</td></tr><tr><td class="lbl">Developer:</td><td>Ricko Shaha</td></tr><tr><td class="lbl">Development Time Spent:</td><td>13</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-06-24</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-06-30</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Shahan Ali Pranto</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>7</td></tr><tr><td class="lbl">End date (test):</td><td>2026-08-18</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>2</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>2</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-07-16</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p>Var-1: <a href="https://www.schiesser.com/damenbekleidung-unterwaesche/?ablyft_preview=10593726_58821522">https://www.schiesser.com/damenbekleidung-unterwaesche/?ablyft_preview=10593726_58821522</a><br/>
+Var-2: <a href="https://www.schiesser.com/damenbekleidung-unterwaesche/?ablyft_preview=10593726_99126819">https://www.schiesser.com/damenbekleidung-unterwaesche/?ablyft_preview=10593726_99126819</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Fariha Hasan Tonima</td></tr><tr><td class="lbl">QA Estimation:</td><td>10.5</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>10.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Review Request:</td><td>QA</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-07-14</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>138600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-1380">SCH-1380</a> SCH-1362 | Display image slider on PLP - Follow Up SCH-86 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1395">SCH-1395</a> SCH-1362 | Display image slider on PLP - Follow Up SCH-86 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1450">SCH-1450</a> SCH-1362 | Display image slider on PLP - Follow Up SCH-86 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1457">SCH-1457</a> Resolve a new Comment in SCH-1362 | Display image slider on PLP - Follow Up SCH-86<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1476">SCH-1476</a> Resolve a new Comment in SCH-1362 | Display image slider on PLP - Follow Up SCH-86<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1483">SCH-1483</a> Resolve a new Comment in SCH-1362 | Display image slider on PLP - Follow Up SCH-86<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1491">SCH-1491</a> Resolve a new Comment in SCH-1362 | Display image slider on PLP - Follow Up SCH-86<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1536">SCH-1536</a> Resolve a new Comment in SCH-1362 | Display image slider on PLP+SRP - Follow Up SCH-86 - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1537">SCH-1537</a> Resolve a new Comment in SCH-1362 | Display image slider on PLP+SRP - Follow Up SCH-86 - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1594">SCH-1594</a> Resolve a new Comment in SCH-1362 | Display image slider on PLP+SRP - Follow Up SCH-86 - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1603">SCH-1603</a> Resolve a new Comment in SCH-1362 | Display image slider on PLP+SRP - Follow Up SCH-86 - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1609">SCH-1609</a> Resolve a new Comment in SCH-1362 | Display image slider on PLP+SRP - Follow Up SCH-86 - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1634">SCH-1634</a> Resolve a new Comment in SCH-1362 | Display image slider on PLP+SRP - Follow Up SCH-86 - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1638">SCH-1638</a> SCH-1362 | Display image slider on PLP+SRP - Follow Up SCH-86 - A/B/C test is Ready to Launch.</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-1453 Validate SCH-1362</td></tr></table><h3>Attachments:</h3><ul><li>Bildschirmfoto 2026-07-01 um 17.07.09.png (Klaudia Heinrich, 01/Jul/26 5:07 PM)</li><li>Desktop_Reference.png (Tasneem Qureshi, 08/Jun/26 9:52 AM)</li><li>Desktop_variant_01.png (Tasneem Qureshi, 08/Jun/26 9:52 AM)</li><li>Desktop_variant_02.png (Tasneem Qureshi, 08/Jun/26 9:52 AM)</li><li>image-20260615-080640.png (Tasneem Qureshi, 15/Jun/26 10:06 AM)</li><li>image-20260701-151311.png (Fariha Hasan Tonima, 01/Jul/26 5:15 PM)</li><li>image-20260702-125912.png (Fariha Hasan Tonima, 02/Jul/26 3:01 PM)</li><li>Mobile_reference.png (Tasneem Qureshi, 08/Jun/26 9:52 AM)</li><li>Mobile_variant_01.png (Tasneem Qureshi, 08/Jun/26 9:52 AM)</li><li>Mobile_variant_02.png (Tasneem Qureshi, 08/Jun/26 9:52 AM)</li><li>Screenshot 2026-06-08 at 12.32.58.png (Melina Hess, 08/Jun/26 12:33 PM)</li></ul><h3>Comments (28):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Klaudia Heinrich</b> - 28/May/26 11:32 AM<br><p>Tasneem Qureshi the customer prefers Variant 2 and 3 we will do a ABC test - can you exclude variant 1 from the design please, thanks 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/Jun/26 12:33 PM<br><p>Shahan Ali Pranto Tasneem Qureshi </p>
+<p>pls note the following: we must display 5 dots maximum!</p>
+<p>[embedded image]</p>
+<p>I am afraid too many dots will effect the visual on product tiles.</p>
+<p>Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 08/Jun/26 4:01 PM<br><p>Hi Melina Hess <br/>
+Hope you are doing well!<br/>
+We need some confirmations for this test:</p>
+<ol>
+	<li>Regarding the product images that will be shown when we swipe accros the images in the product card,<br/>
+We need to fetch these product images from the image gallery of each of the respective PDPs, right?
+	<ul>
+		<li>If yes, we will update you during development if there is seen a flicker for this fetching function.<br/>
+Since we need fetch all the product images for all the product cards in the PLP, there is a lot of data to be fetched during page load, which might introduce flicker.</li>
+	</ul>
+	</li>
+	<li>For test Variation 1, (for both Desktop and Mobile)<br/>
+Regarding the product images that we will swipe accross in the product cards,<br/>
+Screenshot reference - <a href="https://screenrec.com/share/g2oZYeHKnv">https://screenrec.com/share/g2oZYeHKnv</a> <br/>
+We are setting this to be infinitely scrollable (the swiping across the images function).<br/>
+Is this ok?</li>
+	<li>In <b>Variation 2 Desktop</b>, it is stated to be fixed loop, not infinitely scrollable.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/zl16EKUxYN">https://screenrec.com/share/zl16EKUxYN</a>  <br/>
+But in <b>Variation 2 Mobile</b>, it is stated in Figma: <em>'the slider indication should always be shown at the middle.'</em><br/>
+And so, it should be infinitely scrollable. (like Variation 1 Mobile)<br/>
+Is this correct?</li>
+	<li>In control site Desktop,<br/>
+There is a function where - the 2nd product image is shown when hovering over the product cards.<br/>
+Control video reference - <a href="https://screenrec.com/share/al1UKPhY6I">https://screenrec.com/share/al1UKPhY6I</a> <br/>
+Will this <b>Desktop</b> feature be removed in the test variation for both the test Variations?
+	<ul>
+		<li>Note that,<br/>
+In both the test variations, we are showing a short nudge animation where the first product card’s 2nd product image is briefly shown two times.<br/>
+And so, if the hover effect from Control is also kept, it might result in information overflow for the user.</li>
+	</ul>
+	</li>
+	<li>Shall the test run on all PLPs?<br/>
+Or will it run on some targeted PLPs only?</li>
+	<li>In variation 1 (for both Mobile and Desktop),<br/>
+We see a slide indication section is shown with 5 dots, with the 1st dot as pre-selected.<br/>
+As you have stated in the comment - <em>'we must display 5 dots maximum'</em><br/>
+And so, shall the dots be dynamic and only be shown with respect to the total number of images in the PDP?<br/>
+So that, if a product has only 3 images, there will be shown 3 dots. (with the first dot as pre-selected)</li>
+	<li>In variation 2 (Mobile),<br/>
+It is stated in Figma, <em>'the slider indication should always be shown at the middle.'</em><br/>
+And we see there are in total 5 dots shown.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/0KsnJypLir">https://screenrec.com/share/0KsnJypLir</a>  <br/>
+Now, we see that, many products have only even number (2,4 etc.) of product images.<br/>
+Product example with 2 images: <a href="https://www.schiesser.com/kinderbekleidung-babys-socken-struempfe-baby-stoppersocken-3er-pack-punkte-mehrfarbig-legwear-baby.html">https://www.schiesser.com/kinderbekleidung-babys-socken-struempfe-baby-stoppersocken-3er-pack-punkte-mehrfarbig-legwear-baby.html</a> <br/>
+Product example with 4 images:<a href="https://www.schiesser.com/kinderbekleidung-maedchen-nachtwaesche-schlafanzuege-schlafanzug-kurz-muscheln-hellblau-kids-nightwear.html?listtype=search&amp;searchparam=gutschein">https://www.schiesser.com/kinderbekleidung-maedchen-nachtwaesche-schlafanzuege-schlafanzug-kurz-muscheln-hellblau-kids-nightwear.html?listtype=search&amp;amp;searchparam=gutschein</a> <br/>
+And so for these products with even number of product images, how will the slider indicator be shown?
+	<ul>
+		<li>We have made a design suggestion for this situation:<br/>
+Screenshot reference - <a href="https://screenrec.com/share/V79HKnEmN5">https://screenrec.com/share/V79HKnEmN5</a>  <br/>
+For products with only 2 images, we can show it similar to Variation 1, left and right dots.<br/>
+And, for products with only 4 images, we can still show the 5 dots, but here only 4 images will be cycled through. <br/>
+So that, 5 dots are being highlighted one by one, but only 4 images are shown in a loop. Note that, this might cause a misconception of having 5 product images but there actually are 4 images.<br/>
+Please let us know if this design approach sounds good to you.</li>
+	</ul>
+	</li>
+	<li>For test variations with the slider indicator dots (Desktop v1, Mobile v1 and Mobile v2),<br/>
+How will the slider indicator be shown for products with only 1 product image?<br/>
+Product example with only 1 image: <a href="https://www.schiesser.com/kinderbekleidung-babys-unterwaesche-babyset-2-teilig-feinripp-kurzarmbody-hose-marienkaefer-rosa-natural-love.html">https://www.schiesser.com/kinderbekleidung-babys-unterwaesche-babyset-2-teilig-feinripp-kurzarmbody-hose-marienkaefer-rosa-natural-love.html</a> 
+	<ul>
+		<li>We have made a design suggestion for this situation:<br/>
+Screenshot reference - <a href="https://screenrec.com/share/VXmZWn7T6B">https://screenrec.com/share/VXmZWn7T6B</a>  <br/>
+Since there is only 1 image, only 1 dot is shown in the slide indication section.
+		<ul>
+			<li>Do you like this design approach or do you want to go with other approaches?</li>
+		</ul>
+		</li>
+		<li>Also, regarding products with only 1 product image,<br/>
+If the 1st product card of a PLP contains only 1 product image,<br/>
+Shall the nudge animation be disabled for that product card? (since there is no 2nd image to show as a brief animation)</li>
+	</ul>
+	</li>
+</ol>
+<p>Please let us know, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 11/Jun/26 11:09 PM<br><p>Shahan Ali Pranto </p>
+<ol>
+	<li>yes all</li>
+	<li>okay, if that is easier. or else then i would only make it possible to swipe through the image gallery and when you reached the end (last image), you can only swipe/clcik left</li>
+	<li>for both variants the same applies, see #2</li>
+	<li>yea pls remove in both variants</li>
+	<li>all PLPs</li>
+	<li>yes, dots should be dynamic</li>
+	<li>i think this question is already answered in #6. if we make it dynamic, we show 5 dots maxiumum. however if a product has less then 5 images, we show the maximum of its images. so eg product has 3 images → we show 3 dots, product has 2 images → we show 2 dots. the design you provided works. just make sure on default, the first dot is always preselected, regardless of how many images we have</li>
+	<li>xx
+	<ol>
+		<li>yes</li>
+		<li>yes</li>
+	</ol>
+	</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 12/Jun/26 12:31 PM<br><p>Hi Melina Hess <br/>
+We have some follow-up confirmations based on your feedback:</p>
+<p><b>Regarding confirmation 2 &amp; 3:</b></p>
+<p>Referring to your instruction: <em>'for both variants the same applies'</em><br/>
+Please note that:<br/>
+For Variation 2 (Mobile),<br/>
+It is stated in Figma, <em>'the slider indication should always be shown at the middle.'</em><br/>
+Screenshot reference - <a href="https://screenrec.com/share/gwpnFJosMR">https://screenrec.com/share/gwpnFJosMR</a>  <br/>
+And so, whether we swipe left or right, the slider indicator will always stay at the middle.<br/>
+And because of this, the variation 2 (mobile) image slider should be infinitely scrollable.<br/>
+This is because, as the slider indicator can not move and reach the left-most dot or the right-most dot, it would be confusing for users to not being able to swipe after a certain point.</p>
+<p>And also because of this, we thought about making the image slider infinitely scrollable for Variation 1, (for both Desktop and Mobile) as well.</p>
+<p>And so,<br/>
+Only the Variation 2 (Desktop) will be scrolled to the last first image as per your instruction: <em>'when you reached the end (last image), you can only swipe/clcik left'</em></p>
+<p>Please share your thoughts on this.</p>
+<p><b>Regarding confirmation 7:</b></p>
+<p>Referring to your instruction: <em>'just make sure on default, the first dot is always preselected'</em><br/>
+Please note that, for Variation 2 (Mobile),<br/>
+The slider indicator is always shown at the middle (as discussed above). And so, the middle dot will always be preselected for this variation.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/gwpnFJosMR">https://screenrec.com/share/gwpnFJosMR</a> <br/>
+But for other variants, we can show the first slider dot as always preselected.<br/>
+Hope you are okay with this.</p>
+<p>Please let us know regarding these, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 14/Jun/26 8:16 AM<br><p>Shahan Ali Pranto Tasneem Qureshi </p>
+<p>i think i dont like that we have 2 different swipe behaviors in the variants, we now not only test 2 different layouts but also different swipe behaviors which can have a huge impact on the result.</p>
+<p>so pls adjust v2: it should not start in the middle but also on the left dot and it should not be infinitely scrollable</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 15/Jun/26 9:56 AM<br><p>Hi Tasneem Qureshi <br/>
+Can you kindly look into this? Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 15/Jun/26 10:06 AM<br><p>Melina Hess hey,<br/>
+i have updated the 2nd vairation <br/>
+can you take a look?</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/Jun/26 12:52 PM<br><p>Tasneem Qureshi yes looks good thanks </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 15/Jun/26 4:24 PM<br><p>Hi Melina Hess <br/>
+Just a quick note:</p>
+<p>Since the follow-up test <a href="https://driperium.atlassian.net/browse/SCH-86">https://driperium.atlassian.net/browse/SCH-86</a> was targeted on both PLPs and Search results pages,<br/>
+And also, since the product cards layout are the same for both PLPs and Search results pages,</p>
+<p>And so, we are extending the targeting to Search results pages for this test (together with PLPs).</p>
+<p>Hope you are okay with this, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/Jun/26 4:52 PM<br><p>Shahan Ali Pranto yes thats great thnaks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Fariha Hasan Tonima</b> - 19/Jun/26 6:12 PM<br><p>Hi Melina Hess . Hope you're doing well.</p>
+<p>We noticed a behavior on the PLPs when there are more than 5 product images available. Currently, the slider dot indicator remains on the 3rd dot while the additional images are being displayed, and only starts moving again once the final two images are reached.</p>
+<p>Reference video: <a href="https://screenrec.com/share/vcXGSHCiW2">https://screenrec.com/share/vcXGSHCiW2</a>  </p>
+<p>Is this behavior acceptable to you? Please kindly let us know.</p>
+<p>Thank you.</p>
+<p>cc: Ricko Shaha </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Jun/26 11:41 AM<br><p>Fariha Hasan Tonima that is not really how i wanted it. we display maximum 5 images whch means the indicator has to update with each image.</p>
+<p>so image 1 = indicator 1, image 2 = indicator 2, image 3 = indicator 3, image 4 = indicator 4, image 5 = indicator 5</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Fariha Hasan Tonima</b> - 23/Jun/26 11:47 AM<br><p>Melina Hess , sorry to bother you again but just to be sure; even if there are 6 or more images present on the PDPs for a particular product, only 5 images will be displayed in the slider indicator without the other images being present. Is that correct?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Jun/26 10:13 AM<br><p>Fariha Hasan Tonima yes thats what we discussed </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Fariha Hasan Tonima</b> - 29/Jun/26 2:34 PM<br><p>Hi Melina Hess, hope you’re doing well. I have two scenarios to let you know.</p>
+<ol>
+	<li>Firstly, for variation 2-mobile, during QA we encountered a few PLP cards where at the bottom left corner of the PLP cards there are two badges present. Thus the second badge overlaps with the slider indicator. To make sure this overlap does not affect our test, the designer suggested to place the second badge “basic“ directly above the first one(could be “Sale“ or “Neu“ or “Be you“).</li>
+</ol>
+<p>Reference of the overlap: <a href="https://screenrec.com/share/FPMwiykbJR">https://screenrec.com/share/FPMwiykbJR</a>  <br/>
+Reference of how it is now: <a href="https://screenrec.com/share/szXFywuB42">https://screenrec.com/share/szXFywuB42</a> </p>
+<p>I still did not find any PLP cards with 3 badges at the bottom, and hence that scenario has not been covered yet.</p>
+<ol>
+	<li>Secondly, a flickering issue occurs where the test sometimes takes a noticeable amount of time to target the PLP cards.<br/>
+According to the developer, this is expected because each product card fetches its slider images individually from its respective PDP rather than from a bulk image feed. As a result, some per-card fetch latency is unavoidable. Additionally, each slider requires a short initialization period, which can further delay when the test is applied to individual cards. Reference video: <a href="https://screenrec.com/share/7m6krTU5Xu">https://screenrec.com/share/7m6krTU5Xu</a> </li>
+</ol>
+<p>Furthermore, extra 1h 15m was required due to the first scenario mentioned and another unexpected functional issue which has now been resolved. I hope this is okay with you.</p>
+<p>Thank you.</p>
+<p>cc: Fariha Hasan Tonima Ricko Shaha </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Klaudia Heinrich</b> - 01/Jul/26 12:38 PM<br><p>hello Fariha Hasan Tonima i am corvering melinas tasks, because shes on holiday <br/>
+i need to consultate that with customer and come back to you, thanks </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Klaudia Heinrich</b> - 01/Jul/26 5:07 PM<br><p>Fariha Hasan Tonima i am wondering about the first question because the design looks like this, could you please clarify, thanks</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Fariha Hasan Tonima</b> - 01/Jul/26 5:15 PM<br><p>Klaudia Heinrich hi, the design you are showing here is for variation 1. On variation 2(mobile design), the slider indicator is at the bottom middle. And hence when there were two badges present, it was overlapping with the slider indicator. </p>
+<p>Here is the figma design for variation 2(on the right-side of variation 1):</p>
+<p>[embedded image]</p>
+<p>Reference of the overlap: <a href="https://screenrec.com/share/FPMwiykbJR">https://screenrec.com/share/FPMwiykbJR</a>  <br/>
+Reference of how it is now: <a href="https://screenrec.com/share/szXFywuB42">https://screenrec.com/share/szXFywuB42</a></p>
+<p>I hope this solution for the problem is okay with you. And i hope this clarifies the confusion.</p>
+<p>Thank you.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Klaudia Heinrich</b> - 02/Jul/26 9:12 AM<br><p>Fariha Hasan Tonima ah thanks for clarification! i get a answer from customer: </p>
+<p>I don't think the solution you suggested is the best approach because it introduces another variable that could affect the test results.</p>
+<p>Also, Mobile Var 02 takes up too much space on the product images, making them look cluttered and potentially distracting customers from the products themselves.</p>
+<p>Would it be possible to use only Var 01 on mobile while keeping two versions on desktop?</p>
+<p>please check, thank you”!<br/>
+cc: Melina Hess </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Fariha Hasan Tonima</b> - 02/Jul/26 3:01 PM (edited 02/Jul/26 3:03 PM)<br><p>Klaudia Heinrichhi, hope you're doing well.</p>
+<p>Just to clarify, would you like us to only remove the slider indicator from Variation 2 (mobile)? If so, should we add arrows to indicate that the product cards are swipeable (to keep it consistent with the desktop Variation 2, which uses arrows only and has no slider indicator), or would you prefer to show the Control for Variation 2 (mobile) instead?</p>
+<p>If the intention is to show the Control only on mobile, we would need to create a separate experiment for the Variation 1 mobile test, as Ablyft's audience selection is configured on a per-experiment basis.</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Klaudia Heinrich</b> - 02/Jul/26 6:23 PM<br><p>Fariha Hasan Tonima Please wait for Melina Hess  response regarding this matter; thank you.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Jul/26 5:11 PM<br><p>Tasneem Qureshi </p>
+<p>I need a compatibility design - i left comments in figma</p>
+<p>fyi Fariha Hasan Tonima </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 08/Jul/26 12:22 PM<br><p>Melina Hess hello,<br/>
+i have adjusted the design.<br/>
+can you take a look and let me know if any changes are necessary?</p>
+<p>CC Fariha Hasan Tonima </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/Jul/26 3:41 PM<br><p>Tasneem Qureshi looks great thanks</p>
+<p>cc Fariha Hasan Tonima </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 08/Jul/26 5:48 PM (edited 09/Jul/26 3:03 PM)<br><p>Additional 2.5 hours of devlopment effort was required to make the required changes.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Fariha Hasan Tonima</b> - 09/Jul/26 3:09 PM<br><p>Additional 2.25hrs of QA was required due to the new changes added.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Jul/26 10:19 AM<br><p>preview sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-1362</p></body></html>

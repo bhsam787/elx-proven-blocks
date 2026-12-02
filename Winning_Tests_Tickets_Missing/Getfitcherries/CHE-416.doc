@@ -1,0 +1,144 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[CHE-416] Display video banner on HP </title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/CHE-416">CHE-416</a>] Display video banner on HP </h2><p>Created: 05/Jun/26 8:46 PM &nbsp; Updated: 19/Aug/26 1:57 PM &nbsp; Resolved: 08/Jul/26 3:36 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Cherries</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>The Hero Banner layout will be updated to include a slider with indicators. The first slide will display the Controls image, and the second slide will feature a new video.</li>
+	<li>The image height will now be increased, and an overlay has been added. Text colors have been changed. The image will remain the same as in control; only a button will be added.</li>
+	<li>The <b>Shop the Collection</b> button will redirect the user to <a href="https://getfitcherries.com/collections/all-products">https://getfitcherries.com/collections/all-products</a> .</li>
+	<li>The video should continue playing in a loop, restarting automatically each time it reaches the end.</li>
+	<li>The video will not be clickable or pausable by the user.</li>
+	<li>If the user scrolls away and the video is no longer visible in the viewport, it should continue playing in the background.</li>
+	<li>Each slide (both image and video) should auto-rotate. After 5 seconds, the image slide should automatically transition to the video slide. Once the video finishes playing, the slider should automatically transition back to the image slide and continue this cycle.</li>
+	<li>The user should be able to swipe through/drag the slides to view the respective slide.<a href="https://screenrec.com/share/Sz97oN8Zu4">https://screenrec.com/share/Sz97oN8Zu4</a></li>
+	<li>The slider indicator will be clickable.</li>
+</ul>
+<p>Please create one test for target segment US only and one AB test for target segment other countries.</p>
+<p>Video 1: <a href="https://cdn.shopify.com/videos/c/vp/f486850739ae4ac8a7b4314528a554a6/f486850739ae4ac8a7b4314528a554a6.SD-480p-1.5Mbps-87427102.mp4"><ins>https://cdn.shopify.com/videos/c/vp/f486850739ae4ac8a7b4314528a554a6/f486850739ae4ac8a7b4314528a554a6.SD-480p-1.5Mbps-87427102.mp4</ins></a></p>
+<p>Video 2: <a href="https://cdn.shopify.com/videos/c/vp/0861cd5045404e6c9cfcefebbbd3cabd/0861cd5045404e6c9cfcefebbbd3cabd.SD-480p-1.5Mbps-87427358.mp4">https://cdn.shopify.com/videos/c/vp/0861cd5045404e6c9cfcefebbbd3cabd/0861cd5045404e6c9cfcefebbbd3cabd.SD-480p-1.5Mbps-87427358.mp4</a></p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;www.getfitcherries.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;, &#39;Australia&#39;, &#39;Canada&#39;, &#39;UK&#39;, &#39;Netherlands&#39;, &#39;US&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;, &#39;en&#39;, &#39;nl&#39;&#93;<br/>
+Page: &#91;&#39;Home&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<ul>
+	<li>click on shop the collection (variant)</li>
+	<li>click slide indicator (variant)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we display a video banner on the homepage instead of a static image banner,<br/>
+THEN the ARPU will increase,<br/>
+BECAUSE users will be emotionally activated faster, understand the product and brand value more intuitively, and feel more motivated to continue into relevant shopping areas.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/mkckblys2cpRFUrHbvU0zb/CHE-416-%7C-Display-video-banner-on-HP?node-id=8-1866&amp;t=ObLZNIHTGDHBrCgC-1">https://www.figma.com/design/mkckblys2cpRFUrHbvU0zb/CHE-416-%7C-Display-video-banner-on-HP?node-id=8-1866&amp;t=ObLZNIHTGDHBrCgC-1</a> </p>
+<p>Desktop: <a href="https://www.figma.com/design/mkckblys2cpRFUrHbvU0zb/CHE-416-%7C-Display-video-banner-on-HP?node-id=103-111&amp;t=ObLZNIHTGDHBrCgC-1">https://www.figma.com/design/mkckblys2cpRFUrHbvU0zb/CHE-416-%7C-Display-video-banner-on-HP?node-id=103-111&amp;t=ObLZNIHTGDHBrCgC-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with </p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-436">https://driperium.atlassian.net/browse/CHE-436</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-435">https://driperium.atlassian.net/browse/CHE-435</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-434">https://driperium.atlassian.net/browse/CHE-434</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-437">https://driperium.atlassian.net/browse/CHE-437</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-271">https://driperium.atlassian.net/browse/CHE-271</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-269">https://driperium.atlassian.net/browse/CHE-269</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-270">https://driperium.atlassian.net/browse/CHE-270</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="https://getfitcherries.com/">https://getfitcherries.com/</a> </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://getfitcherries.com/">https://getfitcherries.com/</a></p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://dpm-hr.dripagency.dev/bugs/329879ef-c6d6-4ec8-bfbc-f628e16743e8">https://dpm-hr.dripagency.dev/bugs/329879ef-c6d6-4ec8-bfbc-f628e16743e8</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>1</td></tr><tr><td class="lbl">Design Estimation:</td><td>6</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>6</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Tasneem Qureshi</td></tr><tr><td class="lbl">Dev Estimation:</td><td>12</td></tr><tr><td class="lbl">Developer:</td><td>Ricko Shaha</td></tr><tr><td class="lbl">Development Time Spent:</td><td>12</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-06-15</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-06-24</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Salma Fariha</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>3.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-08-19</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>1</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>2</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-07-07</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p>US: <a href="https://getfitcherries.com/?ablyft_preview=50807301_28010242">https://getfitcherries.com/?ablyft_preview=50807301_28010242</a> </p>
+<p>Others: <a href="https://getfitcherries.com/?ablyft_preview=16071221_98348719">https://getfitcherries.com/?ablyft_preview=16071221_98348719</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Nihal</td></tr><tr><td class="lbl">QA Estimation:</td><td>6.5</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>6.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Review Request:</td><td>Development, QA</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-07-08</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>102600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/CHE-422">CHE-422</a> CHE-416 | Display video banner on HP  is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-427">CHE-427</a> CHE-416 | Display video banner on HP  is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-445">CHE-445</a> CHE-416 | Display video banner on HP  is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-448">CHE-448</a> CHE-416 | Display video banner on HP  is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-453">CHE-453</a> Resolve a new Comment in CHE-416 | Display video banner on HP <br>relates to <a href="https://driperium.atlassian.net/browse/CHE-456">CHE-456</a> Resolve a new Comment in CHE-416 | Display video banner on HP <br>relates to <a href="https://driperium.atlassian.net/browse/CHE-457">CHE-457</a> Resolve a new Comment in CHE-416 | Display video banner on HP <br>relates to <a href="https://driperium.atlassian.net/browse/CHE-461">CHE-461</a> Resolve a new Comment in CHE-416 | Display video banner on HP <br>relates to <a href="https://driperium.atlassian.net/browse/CHE-465">CHE-465</a> Resolve a new Comment in CHE-416 | Display video banner on HP <br>relates to <a href="https://driperium.atlassian.net/browse/CHE-466">CHE-466</a> Resolve a new Comment in CHE-416 | Display video banner on HP <br>relates to <a href="https://driperium.atlassian.net/browse/CHE-470">CHE-470</a> Resolve a new Comment in CHE-416 | Display video banner on HP <br>relates to <a href="https://driperium.atlassian.net/browse/CHE-479">CHE-479</a> Resolve a new Comment in CHE-416 | Display video banner on HP <br>relates to <a href="https://driperium.atlassian.net/browse/CHE-480">CHE-480</a> CHE-416 | Display video banner on HP  is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-486">CHE-486</a> Resolve a new Comment in CHE-416 | Display video banner on HP <br>relates to <a href="https://driperium.atlassian.net/browse/CHE-487">CHE-487</a> CHE-416 | Display video banner on HP  is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-670">CHE-670</a> Implement CHE-416</td></tr><tr><td class="lbl">Sub-tasks:</td><td>CHE-455 Validate CHE-416</td></tr></table><h3>Attachments:</h3><ul><li>desktop updated.mp4 (Melina Hess, 06/Jun/26 12:18 PM)</li><li>Desktop_reference.png (Tasneem Qureshi, 25/Jun/26 9:45 AM)</li><li>Desktop_variant.png (Tasneem Qureshi, 25/Jun/26 9:45 AM)</li><li>image-20260625-092611.png (Salma Fariha, 25/Jun/26 11:26 AM)</li><li>image-20260626-074401.png (Salma Fariha, 26/Jun/26 9:44 AM)</li><li>image-20260629-133724.png (Salma Fariha, 29/Jun/26 3:37 PM)</li><li>image-20260706-130620.png (Nihal, 06/Jul/26 3:06 PM)</li><li>Mobile_reference.png (Tasneem Qureshi, 25/Jun/26 9:45 AM)</li><li>Mobile_variant.png (Tasneem Qureshi, 25/Jun/26 9:45 AM)</li><li>update mobile.mp4 (Melina Hess, 06/Jun/26 12:18 PM)</li></ul><h3>Comments (24):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Jun/26 12:18 PM<br><p>final content:</p>
+<p><object classid="clsid:02BF25D5-8C17-4B23-BC80-D3488ABDDC6B" codebase="https://www.apple.com/qtactivex/qtplugin.cab" data="/rest/api/3/attachment/content/67914?stream=true" height="380" type="video/mp4" width="835" ><param name="data" value="/rest/api/3/attachment/content/67914?stream=true"/><param name="src" value="/rest/api/3/attachment/content/67914?stream=true"/><param name="type" value="video/mp4"/><embed height="380" pluginspage="https://www.apple.com/quicktime/download/" src="/rest/api/3/attachment/content/67914?stream=true" type="video/mp4" width="835" /></object></p>
+<p><object classid="clsid:02BF25D5-8C17-4B23-BC80-D3488ABDDC6B" codebase="https://www.apple.com/qtactivex/qtplugin.cab" data="/rest/api/3/attachment/content/67915?stream=true" height="380" type="video/mp4" width="820" ><param name="data" value="/rest/api/3/attachment/content/67915?stream=true"/><param name="src" value="/rest/api/3/attachment/content/67915?stream=true"/><param name="type" value="video/mp4"/><embed height="380" pluginspage="https://www.apple.com/quicktime/download/" src="/rest/api/3/attachment/content/67915?stream=true" type="video/mp4" width="820" /></object></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 11/Jun/26 10:13 PM<br><p>hey Tasneem Qureshi </p>
+<p>i left a comment in the figma.</p>
+<p>also one more note: can you order the screens by design? currently it is a bit chaotiv, by that i mean: show video only banner designs first, and then next or below it the designs with the slider</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Drip Information</b> - 17/Jun/26 3:58 PM<br><p>Design Review Rejected by &lt;U08FEQ1ABJQ&gt;</p>
+<p>Feedback from Slack thread:<br/>
+• &lt;@U08FEQ1ABJQ&gt; we have provided designs for:</p>
+<p>• Video Banner only state<br/>
+• State when we have a video banner and a static hero banner, they will then auto-rotate through each other (the designs with the slide indicators at the bottom)<br/>
+• also you can view each screen in playmode when you click on the "Prototype"<br/>
+• &lt;@U016Q6392SG&gt;</p>
+<p>Personally like this V1 the most. With video slider.</p>
+<p>1 revision for the banner text. Yes many of our customers shop for confidence and to enhance their shape. But this is not the case for all customers. Some come for a bra which simply fits correctly. Or comfort.</p>
+<p>My suggestion for banner text:<br/>
+<b>For Small Chests Only</b><br/>
+Designed for AA–C only — Real Fit. Real Comfort. Real Lift.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Drip Information</b> - 17/Jun/26 3:58 PM<br><p>Design Review Rejected by &lt;U05NX3S3GLS&gt;</p>
+<p>Feedback from Slack thread:<br/>
+• &lt;@U08FEQ1ABJQ&gt; we have provided designs for:</p>
+<p>• Video Banner only state<br/>
+• State when we have a video banner and a static hero banner, they will then auto-rotate through each other (the designs with the slide indicators at the bottom)<br/>
+• also you can view each screen in playmode when you click on the "Prototype"<br/>
+• &lt;@U016Q6392SG&gt;</p>
+<p>Personally like this V1 the most. With video slider.</p>
+<p>1 revision for the banner text. Yes many of our customers shop for confidence and to enhance their shape. But this is not the case for all customers. Some come for a bra which simply fits correctly. Or comfort.</p>
+<p>My suggestion for banner text:<br/>
+<b>For Small Chests Only</b><br/>
+Designed for AA–C only — Real Fit. Real Comfort. Real Lift.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 24/Jun/26 12:22 PM<br><p>HiMelina Hess ,As we are currently receiving a low number of tickets in Stash, just following up with you if you have any update so that we can move the ticket to stash ?Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Jun/26 5:57 PM<br><p>Salma Fariha yes</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 25/Jun/26 11:26 AM (edited 25/Jun/26 11:40 AM)<br><p>Hi Melina Hess </p>
+<p>1.Where does this button redirect to?</p>
+<p>[embedded image]</p>
+<ol>
+	<li>Could you please provide shopify cdn link of the video to reduce loading time?</li>
+	<li>The video should play in an infinite loop, correct?</li>
+	<li>The video will not be clickable or pausable by the user, correct?</li>
+	<li>If the user scrolls away and the video is no longer visible in the viewport, it should continue playing in the background, correct?</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Jun/26 12:05 PM<br><p>Salma Fariha </p>
+<ol>
+	<li>this page: <a href="https://getfitcherries.com/collections/all-products">https://getfitcherries.com/collections/all-products</a></li>
+	<li>yes on it</li>
+	<li>yes</li>
+	<li>no</li>
+	<li>yes if that is easier to develop</li>
+</ol>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 25/Jun/26 1:49 PM<br><p>Melina Hess also , do you want to add any goals?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Jun/26 4:02 PM<br><p>Salma Fariha yes pls:</p>
+<ul>
+	<li>click on shop the collection (variant)</li>
+	<li>click slide indicator (variant)</li>
+</ul></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Jun/26 8:56 AM<br><p>Salma Fariha </p>
+<p>Video 1: <a href="https://cdn.shopify.com/videos/c/vp/f486850739ae4ac8a7b4314528a554a6/f486850739ae4ac8a7b4314528a554a6.SD-480p-1.5Mbps-87427102.mp4">https://cdn.shopify.com/videos/c/vp/f486850739ae4ac8a7b4314528a554a6/f486850739ae4ac8a7b4314528a554a6.SD-480p-1.5Mbps-87427102.mp4</a> </p>
+<p>Video 2: <a href="https://cdn.shopify.com/videos/c/vp/0861cd5045404e6c9cfcefebbbd3cabd/0861cd5045404e6c9cfcefebbbd3cabd.SD-480p-1.5Mbps-87427358.mp4">https://cdn.shopify.com/videos/c/vp/0861cd5045404e6c9cfcefebbbd3cabd/0861cd5045404e6c9cfcefebbbd3cabd.SD-480p-1.5Mbps-87427358.mp4</a></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 26/Jun/26 9:44 AM<br><p>Melina Hess </p>
+<ul>
+	<li>just to be confirmed, Should the slide auto-scroll, or should users manually drag it?right now in design, user needs to manually drag the slider <a href="https://screenrec.com/share/hLgvqCe1sG">https://screenrec.com/share/hLgvqCe1sG</a> .</li>
+	<li>Also below indicator is not clickable, is that okay for you?<br/>
+[embedded image]</li>
+</ul></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Jun/26 12:01 PM<br><p>Salma Fariha </p>
+<ul>
+	<li>it should auto rotate but the user should also be able to drag it</li>
+	<li>no, see above comment</li>
+</ul></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 26/Jun/26 2:09 PM<br><p>Melina Hess hello, I’ve added notes specifying that the first image should automatically transition to the second slide (the video) after 5 seconds. The video should then remain visible for its full duration before automatically rotating back to the first image.</p>
+<p>I’ve also kept the section draggable while maintaining the auto-rotation behavior. However, it will not change if a user clicks on the slider indicator. I hope that’s okay.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Jun/26 6:23 PM<br><p>Tasneem Qureshi great thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 29/Jun/26 3:37 PM (edited 29/Jun/26 3:57 PM)<br><p>Melina Hess Just to let you inform, We are keeping the slider indicator clickable as a goal had been added for this.</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nihal</b> - 02/Jul/26 4:19 PM<br><p>Hi Melina Hess, hope you're doing well.</p>
+<p>I have a question regarding the 600px image height specified in the design. On larger viewports, the image and video currently appear like this:<br/>
+<a href="https://kommodo.ai/recordings/2vVgfaw8til7ndm54UJW?uploadId=NYaZbTm7oZE9AUr4bOWi">https://kommodo.ai/recordings/2vVgfaw8til7ndm54UJW?uploadId=NYaZbTm7oZE9AUr4bOWi</a> </p>
+<p>Could you please take a look and let me know if this looks okay to you?</p>
+<p>For reference, I'm testing with the following setup:</p>
+<ul>
+	<li>Viewport: 2560 × 1305px</li>
+	<li>Screen resolution: 2560 × 1440px</li>
+</ul>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Jul/26 11:43 AM<br><p>Nihal ok</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nihal</b> - 06/Jul/26 3:06 PM (edited 06/Jul/26 3:19 PM)<br><p>Hi Melina Hess , hope you're doing well.</p>
+<p>Should we follow the targeting based on the details in the attached screenshot? It was taken from 
+    
+                <a href="https://driperium.atlassian.net/browse/CHE-270">
+            [embedded image]
+            CHE-270
+        </a>
+                                                    Done
+            
+.</p>
+<p>[embedded image]</p>
+<p>Also, should we use the same target segmentation for future CHE tickets as well, or will it vary from ticket to ticket?</p>
+<p>Please let us know. Thank you!</p>
+<p>cc: Salma Fariha , Ricko Shaha </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Jul/26 3:27 PM<br><p>Nihal yes to all</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Jul/26 1:01 PM<br><p>preview sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/Jul/26 11:01 AM<br><p>Ricko Shaha Nihal </p>
+<p>i made a mistake: can we set the hero banner as the first slide and the static banner as the second slide pls</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nihal</b> - 08/Jul/26 12:38 PM<br><p>Melina Hess Hi, it’s done! 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/Jul/26 3:35 PM<br><p>Nihal thanks so much!</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/CHE-416</p></body></html>

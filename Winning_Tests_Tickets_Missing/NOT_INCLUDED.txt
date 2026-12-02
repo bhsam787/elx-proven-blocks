@@ -1,0 +1,53 @@
+﻿Winning tests (from ABlyft archive, 2026-12-02) - tickets NOT included
+
+Ticket ID taken from the ABlyft test name, but Jira returned no issue:
+Client	ID	Error
+Twenty_Three	TT-1	HTTP 404
+Twenty_Three	TT-8	HTTP 404
+Twenty_Three	TT-10	HTTP 404
+Twenty_Three	TT-19	HTTP 404
+Luamaya	LUA-314	HTTP 404
+Luamaya	LUA-316	HTTP 404
+Luamaya	LUA-343	HTTP 404
+
+Note: TT-1/8/10/19 are Twentythree ABlyft names (old prefix); no matching TWE ticket found by summary search.
+LUA-314/316/343 do not exist in Jira (LUA-316 is described as a re-test of LUA-203).
+
+B) ABlyft winners with no Jira ticket ID in the test name - searched Jira by name, not found (33 rows):
+Client	ABlyft test name
+1komma5	1K5-1 Heyflow A/B Test: Kontakteingabe Slide new Text
+1komma5	1k5-au-1 Remove Navigation & Footer Items on targeted Landingpages  -> same test as KOM-4 (included)
+Sivasdescalzo	IH-CartDrawer-1 | Low stock flag
+XbyX	DE XX077 | Cart free Gift
+XbyX	DE_PDP_Kurspages_Buybox_oben
+XbyX	CH_ALL_10%_Aktion_Elemente
+XbyX	X031 PDP Taste Swatches 2.0
+XbyX	DE_Starke_Mitte_Social_Proof_Section
+XbyX	XX027 | Kombinierbarkeit Fließtext
+XbyX	DE_PDP_nur_Programmseiten_USP_Icons_Boxen
+XbyX	DE X032 | PDP Ingredients Overview
+XbyX	DE_Programmseiten_Social_Proof_Section
+XbyX	DE_PDP_Dropdown_ausblenden (PB + PP)
+XbyX	CH_PDP_Dropdown_ausblenden (PB + PP)
+XbyX	DE_Homepage_Banner_Verlinkung_Lass_Locker
+XbyX	CH_Mengenselektor_neues_Design
+XbyX	DE_Programmseiten_USP_Boxen_unter_ATC
+XbyX	XX021_CH_Cart_Drawer_Individuelle_Cross_Sells
+XbyX	CH_Wunsch-Sets_Upsell_passende_Sets
+XbyX	DE_Announcement_Bar_Klare_Aminos_Launch
+XbyX	DE_CH_Announcement_bar
+XbyX	DE_PLP_AMZ_Layout
+XbyX	DE_Checkout_Telefonnummer
+XbyX	CH_PDP_Inhaltsstoffe_komprimiert_anzeigen
+XbyX	CH_PDP_Mengenselektor_Minus_statt_Spare
+XbyX	XX011_DE_CLP_Collection_Story_Highlights
+XbyX	DE_Darmzeit_Set_30TageGeld
+XbyX	DE_A/B Test Shaker im Warenkorb hinzufügen Button
+XbyX	DE_PDP_Einnahme&Dosierung_90/10_Check
+XbyX	XBYX_ANNOUNCEMENT_BAR_TEST_03
+XbyX	DE_PDP_Mengenselektor_Minus_statt_Spare
+XbyX	XX006_DE_PDP_Für_Wen_Geeignet
+XbyX	DE_Homepage_Banner_Energie_Geschmäcker
+
+C) A/A tests flagged as winners in ABlyft - intentionally not exported (9):
+AA-CHE, AA_HOR, Luamaya A/A Test, AA MMI, AA-POP, AA -SCH, AA Homepage, AA TWE, VET-0 A/A-Test

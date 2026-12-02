@@ -1,0 +1,113 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-1466] Highlight absorbency capacity on period underwear products</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-1466">SCH-1466</a>] Highlight absorbency capacity on period underwear products</h2><p>Created: 08/Jun/26 11:02 PM &nbsp; Updated: 22/Nov/26 3:47 PM &nbsp; Resolved: 14/Aug/26 9:33 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>In this test, we are going to add the 'absorbency capacity' level on PDPs, for both Mobile and Desktop devices.</li>
+	<li>Please refer to the asset sheet to see the targeted PDPs.</li>
+	<li>We will target only the specific 8 SKUs that are mentioned in the asset sheet.<br/>
+Other colors of the same product will not be targeted (unless included in the 8 SKUs list).</li>
+	<li>On the targeted PDPs,<br/>
+We are going to add this 'absorbency capacity' level section above the color swatch section.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/G4vFswgmXA">https://screenrec.com/share/G4vFswgmXA</a> </li>
+	<li>The text 'Saugstärke' will be static.<br/>
+1/3/5 drops are shown accordingly for different products as per the asset sheet.<br/>
+The end text 'leicht', 'mittel' or 'stark' is shown depending on - 1/3/5 drops.
+	<ul>
+		<li>Please follow the Figma design where all letters of the text are small letters.<br/>
+Compared to the asset sheet where the first letter is capital. </li>
+	</ul>
+	</li>
+	<li>The 'absorbency capacity' level section will not be clickable.</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93; → targeted PDPs only.<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>We will only target the 8 SKUs as provided in the asset sheet.</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue &#91;NEW&#93;<br/>
+Secondary Goal: Conversion Rate &#91;NEW&#93;</p>
+<p><b>Add the following goals in ABlyft:</b></p>
+<ul>
+	<li>Click ATC (control, variant)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we prominently communicate how much menstrual blood a period slip can absorb (e.g., equivalent to X tampons, light/medium/heavy flow or absorbency level)<br/>
+THEN ARPU will increase,<br/>
+BECAUSE absorbency is the primary performance criterion for period underwear and making this information immediately visible reduces uncertainty, increases confidence in product suitability and helps users select the right product without needing to interpret technical details (Decision Confidence, Risk Reduction, Information Scent).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/dV9tAQFqxj2koQ5hMMoIil/SCH-1466-%7C-Highlight-absorbency-capacity-on-period-underwear-products?node-id=8-1866&amp;t=MB4v9p6nSDGBBCIS-1">https://www.figma.com/design/dV9tAQFqxj2koQ5hMMoIil/SCH-1466-%7C-Highlight-absorbency-capacity-on-period-underwear-products?node-id=8-1866&amp;t=MB4v9p6nSDGBBCIS-1</a>  <br/>
+Desktop: <a href="https://www.figma.com/design/dV9tAQFqxj2koQ5hMMoIil/SCH-1466-%7C-Highlight-absorbency-capacity-on-period-underwear-products?node-id=103-111&amp;t=MB4v9p6nSDGBBCIS-1">https://www.figma.com/design/dV9tAQFqxj2koQ5hMMoIil/SCH-1466-%7C-Highlight-absorbency-capacity-on-period-underwear-products?node-id=103-111&amp;t=MB4v9p6nSDGBBCIS-1</a>  </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li>(100% perso) <a href="https://driperium.atlassian.net/browse/SCH-1464">https://driperium.atlassian.net/browse/SCH-1464</a></li>
+	<li>(100% perso) <a href="https://driperium.atlassian.net/browse/SCH-1279">https://driperium.atlassian.net/browse/SCH-1279</a></li>
+	<li>(100% perso) <a href="https://driperium.atlassian.net/browse/SCH-1280">https://driperium.atlassian.net/browse/SCH-1280</a></li>
+	<li>(100% perso) <a href="https://driperium.atlassian.net/browse/SCH-333">https://driperium.atlassian.net/browse/SCH-333</a></li>
+	<li>(100% perso) <a href="https://driperium.atlassian.net/browse/SCH-335">https://driperium.atlassian.net/browse/SCH-335</a> - Desktop only</li>
+	<li>(100% perso) <a href="https://driperium.atlassian.net/browse/SCH-198">https://driperium.atlassian.net/browse/SCH-198</a></li>
+	<li>(100% perso) <a href="https://driperium.atlassian.net/browse/SCH-280">https://driperium.atlassian.net/browse/SCH-280</a></li>
+	<li>(100% perso) <a href="https://driperium.atlassian.net/browse/SCH-195">https://driperium.atlassian.net/browse/SCH-195</a></li>
+	<li>(100% perso) <a href="https://driperium.atlassian.net/browse/SCH-81">https://driperium.atlassian.net/browse/SCH-81</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>The targeted 8 PDPs of the asset sheet.<br/>
+Only the specfic 8 SKUs will be targeted, other colors of the same product will not be targeted (unless included in the 8 SKUs list).</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://schiesser.com">https://schiesser.com</a></p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://dpm-hr.dripagency.dev/issues/7751/bugs">https://dpm-hr.dripagency.dev/issues/7751/bugs</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Assets 2: Content:</td><td><p>Asset Sheet: <a href="https://docs.google.com/spreadsheets/d/1XBSNK5G5Xr6bRhkYmedQcuJopjaSmPCOu0pDyYZDhGE/edit?gid=0#gid=0">https://docs.google.com/spreadsheets/d/1XBSNK5G5Xr6bRhkYmedQcuJopjaSmPCOu0pDyYZDhGE/edit?gid=0#gid=0</a>  </p></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>9</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>9.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Sadia Zaman Osheen</td></tr><tr><td class="lbl">Dev Estimation:</td><td>5</td></tr><tr><td class="lbl">Developer:</td><td>Sayed Al Mamur</td></tr><tr><td class="lbl">Development Time Spent:</td><td>5.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-09-10</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-08-04</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Shahan Ali Pranto</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>2</td></tr><tr><td class="lbl">End date (test):</td><td>2026-11-24</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>1</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-10-02</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/damenbekleidung-unterwaesche-slips-pants-periodenslips-retro-2er-pack-spitze-schwarz-schiesser-care.html?ablyft_preview=63066405_57002489">https://www.schiesser.com/damenbekleidung-unterwaesche-slips-pants-periodenslips-retro-2er-pack-spitze-schwarz-schiesser-care.html?ablyft_preview=63066405_57002489</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Shihaba Jamal Chowdhury Adiba</td></tr><tr><td class="lbl">QA Estimation:</td><td>4.5</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>4</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Review Request:</td><td>Development, QA</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-08-18</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>77400</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-1473">SCH-1473</a> Resolve a new Comment in SCH-1466 | Highlight absorbency capacity on period underwear products<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1793">SCH-1793</a> SCH-1466 | Highlight absorbency capacity on period underwear products is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1800">SCH-1800</a> Resolve a new Comment in SCH-1466 | Highlight absorbency capacity on period underwear products<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1820">SCH-1820</a> Resolve a new Comment in SCH-1466 | Highlight absorbency capacity on period underwear products<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1827">SCH-1827</a> SCH-1466 | Highlight absorbency capacity on period underwear products is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1828">SCH-1828</a> Resolve a new Comment in SCH-1466 | Highlight absorbency capacity on period underwear products<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1831">SCH-1831</a> SCH-1466 | Highlight absorbency capacity on period underwear products is Ready to Launch.</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-1799 Validate SCH-1466</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Sadia Zaman Osheen, 05/Aug/26 5:36 PM)</li><li>Desktop_Variant v1.png (Sadia Zaman Osheen, 05/Aug/26 5:36 PM)</li><li>image-20260817-102517.png (Melina Hess, 17/Aug/26 12:25 PM)</li><li>image-20260817-102522.png (Melina Hess, 17/Aug/26 12:25 PM)</li><li>Mobile_Referenc.png (Sadia Zaman Osheen, 05/Aug/26 5:36 PM)</li><li>Mobile_Variant v1.png (Sadia Zaman Osheen, 05/Aug/26 5:36 PM)</li><li>Screenshot 2026-08-10 at 15.56.57.png (Melina Hess, 10/Aug/26 3:57 PM)</li></ul><h3>Comments (10):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 10/Jun/26 4:09 PM<br><p>hey Melina Hess <br/>
+i have a few question regarding the ticket.</p>
+<p>1. i see that you have provided some inspiration for the ticket, do we just copy and reuse the text from those?<br/>
+2. on the PLP by that you mean only the indicator on top of the image right? (no other function)<br/>
+3. also i see in the inspo that there are 8 drop worth of strength. should we contain it within 5 drops? (1- light, 3- light, 4 - extra strong, 5-ultra strong ) should we also keep 2? if so what should that be and please provide the text for that as well.<br/>
+4.should i follow the tampons ones from the inspo as well?</p>
+<p>thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 14/Jun/26 5:27 PM<br><p>Tasneem Qureshi </p>
+<ol>
+	<li>xx</li>
+	<li>yes correct, the aborbency level should be displayed eg below the product title (eg: “Strong and then the filled out drops for strong”</li>
+	<li>we keep the 5 drops unit:
+	<ol>
+		<li>1 drop = light</li>
+		<li>2 drops = light</li>
+		<li>3 drops = medium</li>
+		<li>4 drops = medium</li>
+		<li>5 drops = strong</li>
+	</ol>
+	</li>
+	<li>we must leave out the tampons comparison - the client just let me know that we cannot use a tampon comparison</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 05/Aug/26 4:44 PM<br><p>Sadia Zaman Osheen left comments in figma</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 05/Aug/26 6:09 PM<br><p>HiMelina Hess <br/>
+Hope you are doing well!<br/>
+We need some confirmations for this test:</p>
+<ol>
+	<li>We see that we are adding a 'Saugstärke' level on PDPs.<br/>
+And the level can be from 1-5.<br/>
+Please let us know if the text wordings for the 5 levels are correct:<br/>
+These are taken from Figma Mobile, screenshot reference - <a href="https://screenrec.com/share/GdCFwb8LU6">https://screenrec.com/share/GdCFwb8LU6</a>  
+	<ul>
+		<li>1 drop: leicht</li>
+		<li>2 drop: leicht</li>
+		<li>3 drop: mittel</li>
+		<li>4 drop: mittel</li>
+		<li>5 drop: stark</li>
+	</ul>
+	</li>
+	<li>Can you kindly share with us a datasheet of the targeted PDPs for this test?</li>
+	<li>In the datasheet, we also need the 'Saugstärke' level of the targeted products.</li>
+	<li>Alternatively, you can provide us with a logic/selector with which we can identify the targeted PDPs and also fetch the 'Saugstärke' level from the DOM of the targeted products.</li>
+</ol>
+<p>Please let us know, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Aug/26 11:10 AM<br><p>Shahan Ali Pranto </p>
+<p>I already created a target + content sheet but I have to wait on the clients input, then I can tell you more about each bullet point</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 10/Aug/26 3:57 PM<br><p>Shahan Ali Pranto the client has finished reviewing the content sheet, now all information should be included. we will only target those SKUs:</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 12/Aug/26 5:31 PM<br><p>I have added the screens for Leicht value scenario.<br/>
+cc: Shahan Ali Pranto Melina Hess </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Aug/26 12:11 PM<br><p>preview sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Aug/26 12:25 PM<br><p>Could you make the test also the same font as Farbe (Inter-Regular)?</p>
+<p>[embedded image]</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sayed Al Mamur</b> - 17/Aug/26 1:09 PM<br><p>Melina Hess ,</p>
+<p>We have now updated the font family to <b>Inter Regular</b> as required.<br/>
+Thanks!</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-1466</p></body></html>

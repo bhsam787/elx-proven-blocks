@@ -1,0 +1,133 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[ASM-15] Optimize shop in store section layout and move USP bullet points to Beschreibung-Dropdown on PDP - ABC test</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/ASM-15">ASM-15</a>] Optimize shop in store section layout and move USP bullet points to Beschreibung-Dropdown on PDP - ABC test</h2><p>Created: 13/May/25 10:07 AM &nbsp; Updated: 02/Sep/25 4:16 PM &nbsp; Resolved: 20/Jun/25 12:28 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Asmc</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Fariha Hasan Tonima</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>high-priority-unit</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<p>The only difference of variant 1 vs variant 2 is: in Variant 2, the “Im Store finden” Dropdown must be closed by default</p>
+<p>Mobile</p>
+<pre>GIVEN the user navigates to a pdp
+WHEN the user looks at the initial viewport
+THEN the checkmark usps are moved to the top of the beschreibung dropdown
+AND
+THEN the quantity selector and atc button are displayed in one row instead of above each other
+AND
+THEN the store pick up section below the atc is visually updated
+AND
+WHEN the user clicks on Filialverfügbarkeit prüfen
+THEN the in store availability pop up opens (as in control)</pre>
+<p>Desktop:</p>
+<pre>GIVEN the user navigates to a pdp
+WHEN the user looks at the initial viewport
+THEN the checkmark usps are moved to the top of the beschreibung dropdown
+AND
+THEN the store pick up section below the atc is visually updated
+AND
+WHEN the user clicks on Filialverfügbarkeit prüfen
+THEN the in store availability slide up opens (as in control)</pre>
+<p><b>Add the following goals in ABlyft:</b></p>
+<ul>
+	<li>Click on Im Store finden dropdown</li>
+	<li>Click on ATC</li>
+	<li>Click on CTA Filialverfügbarkeit prüfen</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.asmc.de/&#39;&#93; <br/>
+ Shop Country: &#91;&#39;Germany&#39;&#93; <br/>
+ Language: &#91;&#39;de&#39;&#93;  <br/>
+ Page: &#91;&#39;Product Detail Page&#39;&#93;, <br/>
+ Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN auf der Produktdetailseite (PDP) die sekundären Informationen wie die Checkmark-USPs in das Beschreibung-Dropdown verschoben und dieses standardmäßig eingeklappt wird, die Mengenauswahl und der Add-to-Cart-Button in einer Zeile dargestellt sowie die Filialverfügbarkeit übersichtlich optimiert wird, <br/>
+DANN steigt der durchschnittliche Umsatz pro Nutzer (ARPU), WEIL die Seite visuell entlastet wird, sich der Nutzer besser auf die Kaufentscheidung konzentrieren kann und durch mehr Klarheit und Fokus schneller zum nächsten Schritt im Kaufprozess geführt wird.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile:<a href="https://www.figma.com/design/hsu1jFYRgweu1DkmocynNt/ASM-15-%7C-Optimize-PDP-layout?node-id=8-1866&amp;t=oMbIcy94qcqB461q-1">https://www.figma.com/design/hsu1jFYRgweu1DkmocynNt/ASM-15-%7C-Optimize-PDP-layout?node-id=8-1866&amp;t=oMbIcy94qcqB461q-1</a> <br/>
+Desktop:<a href="https://www.figma.com/design/hsu1jFYRgweu1DkmocynNt/ASM-15-%7C-Optimize-PDP-layout?node-id=8988-1297&amp;t=oMbIcy94qcqB461q-1">https://www.figma.com/design/hsu1jFYRgweu1DkmocynNt/ASM-15-%7C-Optimize-PDP-layout?node-id=8988-1297&amp;t=oMbIcy94qcqB461q-1</a> </p>
+<p>Sheets:</p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-3">https://driperium.atlassian.net/browse/ASM-3</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-6">https://driperium.atlassian.net/browse/ASM-6</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>All PDPs.<br/>
+Example URLs:</p>
+<p><a href="https://www.asmc.de/products/lowa-einsatzstiefel-zephyr-gtx-mid-tf">https://www.asmc.de/products/lowa-einsatzstiefel-zephyr-gtx-mid-tf</a>  <br/>
+<a href="https://www.asmc.de/products/bundeswehr-original-bw-original-schuhputzset-gebraucht">https://www.asmc.de/products/bundeswehr-original-bw-original-schuhputzset-gebraucht</a>  <br/>
+<a href="https://www.asmc.de/products/schweizer-armee-schweizer-schuhputzset-gebraucht">https://www.asmc.de/products/schweizer-armee-schweizer-schuhputzset-gebraucht</a>  <br/>
+<a href="https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter">https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter</a>  <br/>
+<a href="https://www.asmc.de/products/asmc-namensbaender-5er-set-mit-flagge-flecktarn">https://www.asmc.de/products/asmc-namensbaender-5er-set-mit-flagge-flecktarn</a>  <br/>
+<a href="https://www.asmc.de/products/fritzsch-3d-laenderpatch">https://www.asmc.de/products/fritzsch-3d-laenderpatch</a>  <br/>
+<a href="https://www.asmc.de/products/carinthia-jacke-hig-spezialkraefte">https://www.asmc.de/products/carinthia-jacke-hig-spezialkraefte</a>  <br/>
+<a href="https://www.asmc.de/products/nfd-bw-rangabzeichen-international-bedruckt-heer-klett-fur-kbs-sk">https://www.asmc.de/products/nfd-bw-rangabzeichen-international-bedruckt-heer-klett-fur-kbs-sk</a> <br/>
+<a href="https://www.asmc.de/products/alpha-industries-jacke-ma-1-vf-nasa?variant=41011789267015">https://www.asmc.de/products/alpha-industries-jacke-ma-1-vf-nasa?variant=41011789267015</a>  <br/>
+<a href="https://www.asmc.de/products/helikon-tex-hose-cpu-polycotton-ripstop">https://www.asmc.de/products/helikon-tex-hose-cpu-polycotton-ripstop</a>  <br/>
+<a href="https://www.asmc.de/products/leo-koehler-bolero-pro-flecktarn">https://www.asmc.de/products/leo-koehler-bolero-pro-flecktarn</a>  <br/>
+<a href="https://www.asmc.de/products/clawgear-hose-raider-pant-mk-iv">https://www.asmc.de/products/clawgear-hose-raider-pant-mk-iv</a>  </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://www.asmc.de/">https://www.asmc.de/</a><br/>
+2. navigate to a pdp</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1_BLOAJbDohbXFZ5knyUMXTPnOaQB2Yfe/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1_BLOAJbDohbXFZ5knyUMXTPnOaQB2Yfe/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a>  </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: &lt;<a href="https://www.figma.com/design/hsu1jFYRgweu1DkmocynNt/ASM-xx-%7C--Copy-?node-id=5099-18&amp;t=PHVIP7YyMB1PugN9-0">https://www.figma.com/design/hsu1jFYRgweu1DkmocynNt/ASM-xx-%7C--Copy-?node-id=5099-18&amp;t=PHVIP7YyMB1PugN9-0</a>&gt; </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>6</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 2.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>6</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Pritam Saha Keerthi</td></tr><tr><td class="lbl">Dev Estimation:</td><td>15</td></tr><tr><td class="lbl">Developer:</td><td>Avishek Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>15.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-06-10</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-06-06</td></tr><tr><td class="lbl">End date (test):</td><td>2025-08-03</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>1</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>2</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-07-02</td></tr><tr><td class="lbl">Preview Link:</td><td><p>Variation 1: <a href="https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter?ablyft_preview=93696814_92637322">https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter?ablyft_preview=93696814_92637322</a> <br/>
+Variation 2: <a href="https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter?ablyft_preview=93696814_71327950">https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter?ablyft_preview=93696814_71327950</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Fariha Hasan Tonima</td></tr><tr><td class="lbl">QA Estimation:</td><td>6.5</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>6.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-06-20</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>100800</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/ASM-25">ASM-25</a> Fix ASM-15: pick up in store location is always the same<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-172">ASM-172</a> Implement ASM-15, variant 1</td></tr><tr><td class="lbl">Sub-tasks:</td><td>ASM-17 Validate ASM-15</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Variant 1.png (Pritam Saha Keerthi, 09/Jun/25 11:04 AM)</li><li>Desktop_Variant 2.png (Pritam Saha Keerthi, 09/Jun/25 11:04 AM)</li><li>Desktop_Variant.png (Pritam Saha Keerthi, 09/Jun/25 11:04 AM)</li><li>image-20250519-085652.png (Pritam Saha Keerthi, 19/May/25 10:59 AM)</li><li>image-20250519-085924.png (Pritam Saha Keerthi, 19/May/25 10:59 AM)</li><li>image-20250519-145635.png (Pritam Saha Keerthi, 19/May/25 4:56 PM)</li><li>Mobile_Reference.png (Pritam Saha Keerthi, 09/Jun/25 10:56 AM)</li><li>Mobile_Variant 1.png (Pritam Saha Keerthi, 09/Jun/25 10:58 AM)</li><li>Mobile_Variant 2.png (Pritam Saha Keerthi, 09/Jun/25 10:58 AM)</li></ul><h3>Comments (24):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 19/May/25 10:53 AM<br><p>This test is picked up by me.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 19/May/25 11:00 AM<br><p>Hi Melina Hess <br/>
+Need to clear a small confusion about this ticket.</p>
+<p>I can see there was a note regarding a “Follow Up Test: Optimierung USP Section unter ATC” on a note. Which also had the USP’s marked. Is the USP section also scoped in this ticket? Or its a separate ticket?<br/>
+It wasn’t mentioned in the English translation of the note though.</p>
+<p>[embedded image]</p>
+<p>[embedded image]</p>
+<p>.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/May/25 11:13 AM<br><p>Pritam Saha Keerthi that will be a separate test, thanks for bringing this up</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 19/May/25 12:08 PM<br><p>Thanks 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 19/May/25 2:19 PM<br><p>Hey Melina Hess Just so you know, moving the ATC and product counter side to side might be conflicting with the <a href="https://driperium.atlassian.net/browse/ASM-3">https://driperium.atlassian.net/browse/ASM-3</a> test. As there is a variant with an ATC button with a long text “Benachrichtige mich, wenn verfügbar” when a size is out of stock, which might be hard to fit if the ATC and counter placed side to side. This is not in conflict with the control, as the text will perfectly fit in that space.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/May/25 3:19 PM<br><p>Pritam Saha Keerthi can we adjust font size for this scenario? or adjust font size and button ratio so that it fits?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 19/May/25 4:56 PM<br><p>Melina Hess We can fix the button height and introduce a line break after adjusting the font as 
+    
+                <a href="https://driperium.atlassian.net/browse/ASM-3">
+            [embedded image]
+            ASM-3
+        </a>
+                                                    Done
+            
+ for mobile. But none of the scenario can fit it in one line.</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/May/25 5:29 PM<br><p>Pritam Saha Keerthi actually I just had another idea: when the button label is Benachrichtige mich, wenn verfügbar – then we will not display the quantity selector. because if a product is unavailable and if I can click the button to sign up for the back in stock notification it doesnt really matter / i dont need to select a qty for that anyways</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 19/May/25 5:31 PM<br><p>Melina Hess I agree with you. Quantity selector wont matter when there is no stock. This is a better solution.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/May/25 1:42 PM<br><p>Hey Pritam Saha Keerthi </p>
+<p>I left comments in the figma</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Jun/25 11:25 AM<br><p>hey Pritam Saha Keerthi </p>
+<p>please complete the assets, I tagged the final screens in figma</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 09/Jun/25 4:07 PM (edited 09/Jun/25 4:11 PM)<br><p>Hi Melina Hess <br/>
+There might be a slight error in the goals stated.</p>
+<p>It is stated that,<br/>
+<b>Add the following goals in ABlyft:</b><br/>
+”<em>Click on Beschreibung dropdown”</em></p>
+<p>Please note that, this dropdown(Beschreibung), is already open by default when landing on the page. So no need to click on it. If we click on it, nothing happens as this is already open.</p>
+<p>On the other hand, I believe the correct goal should be, “Click on Im Store finden dropdown”.<br/>
+This is the dropdown that is made for this test. The dropdown stays open by default in Variation 1 and stays closed by default in Varation 2. Clicking on it opens/closes the dropdown.</p>
+<p>Screenshot reference - <a href="https://screenrec.com/share/63SiuBas0U">https://screenrec.com/share/63SiuBas0U</a>  </p>
+<p>Therefore, I am adjusting the 1st goal to: “Click on Im Store finden dropdown”. And pushing this ticket to development, since this is a “high priority” ticket.</p>
+<p>Please let us know if this is correct, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 11/Jun/25 10:27 AM<br><p>Shahan Ali Pranto </p>
+<p>variant 1: both dropdowns (find in store, beschreibung) are open</p>
+<p>variant 2: both dropdowns are closed → so please add the goals for goal tracking in variant 2</p>
+<p>cc Avishek Chowdhury </p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 11/Jun/25 10:35 AM<br><p>Hi Melina Hess <br/>
+Please note that, the 4 dropdowns below the product images, can not be closed. If we click on an already opened dropdown, nothing happens. Only other dropdowns can be selected.<br/>
+Control video reference - <a href="https://screenrec.com/share/dABhOPRuKa">https://screenrec.com/share/dABhOPRuKa</a>  </p>
+<p>And so the “beschreibung” dropdown can not be closed. When users land on any PDP, the “beschreibung” dropdown is selected open by default. If we click on it, nothing happens.</p>
+<p>Therefore, in variation 2, we can only close the “find in store” dropdown by default.</p>
+<p>Please let us know your thoughts regarding this, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 11/Jun/25 10:40 AM<br><p>Shahan Ali Pranto but what about on mobile?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 11/Jun/25 10:41 AM<br><p>Hi Melina Hess <br/>
+Yes on Mobile, the “beschreibung” dropdown can be closed.<br/>
+On Desktop devices, it can not be closed.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 11/Jun/25 1:09 PM<br><p>Hi Melina Hess hope you’re doing well. I need confirmation on the following points:</p>
+<p>Currently, we’re keeping the "Im Store finden" dropdown closed in Variation 2 of our test. Since the "Beschreibung" dropdown can be closed only on mobile — do you also want this dropdown to be initially closed on mobile in Variation 2?</p>
+<p>Additionally, regarding the dropdown click goal:</p>
+<p>If we keep "Beschreibung" closed on mobile in Variation 2, would you like us to track two separate clicks for opening the dropdowns (“Click on Beschreibung dropdown” and “Click on Im Store finden dropdown”)?</p>
+<p>Should these dropdown open goals be implemented only for Variation 2, or for other variation as well?</p>
+<p>Please let us know how to proceed.</p>
+<p>Thank you!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Jun/25 11:17 AM<br><p>Avishek Chowdhury </p>
+<p>v1 mobile: beschreibung dropdown and find in store are open on default</p>
+<p>v2 mobile:  beschreibung dropdown and find in store are closed on default</p>
+<p>yes, track two separate clicks for opening the dropdowns (“Click on Beschreibung dropdown” and “Click on Im Store finden dropdown”)?</p>
+<p>yes, please only implement them for v2.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Jun/25 1:08 PM<br><p>Pritam Saha Keerthi Avishek Chowdhury </p>
+<p>the client requested us to add a headline called Produkt-Highlights above the bullet points, Pritam Saha Keerthi can you create a design screen for me in which it is added?</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 18/Jun/25 1:19 PM<br><p>Hey Melina Hess I have added the headline in the designs. Let me know if that's good to go.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Jun/25 1:44 PM<br><p>Pritam Saha Keerthi dm`d ya</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Fariha Hasan Tonima</b> - 19/Jun/25 3:24 PM<br><p>Hi Melina Hess, hope you’re fine. <br/>
+There is a slight delay for our test to appear because it takes a few loading time when the product color is changed.<br/>
+Reference ss: <a href="https://screenrec.com/share/ch0AWzCwXi">https://screenrec.com/share/ch0AWzCwXi</a> <br/>
+I hope this is okay with you.<br/>
+Thanks!<br/>
+cc: Avishek Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/Jun/25 5:43 PM<br><p>Fariha Hasan Tonima thats ok</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Fariha Hasan Tonima</b> - 20/Jun/25 12:28 PM<br><p>AC review is done!<br/>
+cc: Avishek Chowdhury Myeen Uddin </p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/ASM-15</p></body></html>

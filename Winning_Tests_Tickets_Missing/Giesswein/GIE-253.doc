@@ -1,0 +1,65 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[GIE-253] Update Passform section on PDP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/GIE-253">GIE-253</a>] Update Passform section on PDP</h2><p>Created: 24/Jul/23 6:53 PM &nbsp; Updated: 22/Jul/25 9:33 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Giesswein</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Service Account Jira & Airtable</td></tr><tr><td class="lbl">Creator:</td><td>Service Account Jira & Airtable</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer</td></tr><tr><td class="lbl">Experiment Type:</td><td>A/B</td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria</h3>
+<table>
+<tr>
+<td>GIVEN</td>
+<td>the user navigates to any targeted PDP</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user looks at the passform guide section</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>instead of the current fit-text, a fit scale is displayed. The scale can be taken from the reviews.io average which is currently displayed at the end of the page as well.</td>
+</tr>
+<tr>
+<td>AND</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user clicks on the amount of reviews (“basierend auf 374 Bewertungen”)</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>the user is taken to the review section which is displayed at the end of the page</td>
+</tr>
+</table>
+<ul>
+	<li>All content changes are to be taken from the prototype and implemented accordingly.</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><ul>
+	<li>Locales: de</li>
+	<li>Devices: All Devices</li>
+	<li>Pages: Product Detail Page</li>
+</ul></td></tr><tr><td class="lbl">Assets Prototype:</td><td><ul>
+	<li>Prototype: <a href="https://www.figma.com/file/lF7IEXfZ4TOfvTCArYCUdG/GIE-253?type=design&amp;node-id=8-1866&amp;mode=design&amp;t=7iZ5Lvuan8S8Y0VE-0">https://www.figma.com/file/lF7IEXfZ4TOfvTCArYCUdG/GIE-253?type=design&amp;node-id=8-1866&amp;mode=design&amp;t=7iZ5Lvuan8S8Y0VE-0</a></li>
+</ul></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with <a href="https://driperium.atlassian.net/browse/GIE-231">https://driperium.atlassian.net/browse/GIE-231</a> AND <a href="https://driperium.atlassian.net/browse/GIE-252">https://driperium.atlassian.net/browse/GIE-252</a> AND <a href="https://driperium.atlassian.net/browse/GIE-211">https://driperium.atlassian.net/browse/GIE-211</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="https://www.giesswein.com/collections/merino-runners-damen/products/merino-runners-damen?variant=32705244987452&amp;color=schiefer-017">https://www.giesswein.com/collections/merino-runners-damen/products/merino-runners-damen?variant=32705244987452&amp;color=schiefer-017</a>  </p>
+<p><a href="https://www.giesswein.com/collections/wool-peak-men/products/wool-peak-men?variant=39493781848124&amp;color=schwarz-022">https://www.giesswein.com/collections/wool-peak-men/products/wool-peak-men?variant=39493781848124&amp;color=schwarz-022</a>  </p>
+<p><a href="https://www.giesswein.com/collections/damen-hausschuhe-wolle/products/wolle-hausschuh-woolpops">https://www.giesswein.com/collections/damen-hausschuhe-wolle/products/wolle-hausschuh-woolpops</a>  </p>
+<p><a href="https://www.giesswein.com/collections/merino-sport-herrenjacken/products/silas?variant=40566602203196&amp;color=wiese-442">https://www.giesswein.com/collections/merino-sport-herrenjacken/products/silas?variant=40566602203196&amp;color=wiese-442</a>  </p>
+<p><a href="https://www.giesswein.com/collections/zubehoer-schuhe-herren/products/sneaker-socken-merinowolle">https://www.giesswein.com/collections/zubehoer-schuhe-herren/products/sneaker-socken-merinowolle</a>  </p></td></tr><tr><td class="lbl">Scenario:</td><td><ol>
+	<li>navigate to any PDP eg &lt;<a href="https://www.giesswein.com/collections/merino-runners-damen/products/merino-runners-damen?variant=32705244987452&amp;color=schiefer-017">https://www.giesswein.com/collections/merino-runners-damen/products/merino-runners-damen?variant=32705244987452&amp;color=schiefer-017</a>&gt;</li>
+	<li>scroll to the size selection</li>
+	<li>look at the Passform guide</li>
+</ol></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Airtable Base ID:</td><td>app9BAbLX0AvqHHKE</td></tr><tr><td class="lbl">Airtable Record ID:</td><td>recxpyF208nPJc5wS</td></tr><tr><td class="lbl">Concept Review Notes:</td><td><p>If a user clicks the marked link, where does he get directed to?</p>
+<p>[embedded image]</p></td></tr><tr><td class="lbl">Concept Sketch:</td><td><p><a href="https://www.figma.com/file/lF7IEXfZ4TOfvTCArYCUdG/GIE-253?type=design&amp;node-id=1905-29&amp;mode=design&amp;t=7iZ5Lvuan8S8Y0VE-0">https://www.figma.com/file/lF7IEXfZ4TOfvTCArYCUdG/GIE-253?type=design&amp;node-id=1905-29&amp;mode=design&amp;t=7iZ5Lvuan8S8Y0VE-0</a> </p></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0</a></p></td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>When users look at the size guide, currently 2 words an a percentage is given to say sth about the fit. as this is not super native i want us to implement a fit scale - please see the inspiration and sketch provided, thanks. </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>6</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Designer:</td><td>Tasneem Qureshi</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2023-08-16</td></tr><tr><td class="lbl">Due date (Design):</td><td>2023-08-24</td></tr><tr><td class="lbl">End date (test):</td><td>2023-10-19</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2023-09-07</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>21600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/GIE-274">GIE-274</a> GIE-253 | implement: Update Passform section on PDP</td></tr><tr><td class="lbl">Sub-tasks:</td><td>GIE-268 Validate GIE-253</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Option 1.png (Tasneem Qureshi, 17/Aug/23 3:15 PM)</li><li>Desktop_Reference.png (Tasneem Qureshi, 17/Aug/23 3:15 PM)</li><li>image-20230803-080625.png (Milen Bonev, 03/Aug/23 10:06 AM)</li><li>Mobile_Option 1.png (Tasneem Qureshi, 17/Aug/23 3:15 PM)</li><li>Mobile_Reference.png (Tasneem Qureshi, 17/Aug/23 3:15 PM)</li></ul><h3>Comments (7):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 03/Aug/23 11:30 AM<br><p>Hola Milen Bonev </p>
+<p>habs im Sketch als auch im AC ergänzt</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 14/Aug/23 4:05 PM<br><p>Hi Tasneem Qureshi <br/>
+I have commented in the figma file. Please also create the desktop version.</p>
+<p>Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 15/Aug/23 2:43 PM<br><p>Hi Melina Hess I've fixed the spacing issues in the mobile handoff and made the desktop design accordingly </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Aug/23 1:00 PM<br><p>Hi Tasneem Qureshi </p>
+<p>ticket is approved.</p>
+<p>Please provide the assets and add the control screen in desktop handoff</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Aug/23 4:06 PM<br><p>Oliver Schönbett dieser hier ist nun auch ready for DEV</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 28/Aug/23 4:31 PM<br><p>Test: <a href="https://app.ablyft.com/experiments/74792878">https://app.ablyft.com/experiments/74792878</a></p>
+<p>Preview: <a href="https://www.giesswein.com/collections/merino-runners-damen/products/merino-runners-damen?ablyft_preview=74792878_66959300">https://www.giesswein.com/collections/merino-runners-damen/products/merino-runners-damen?ablyft_preview=74792878_66959300</a> </p>
+<p>Test ist komplett in Ablyft</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 05/Sep/23 3:59 PM<br><p>Hi Marie Mattick Oliver Schönbett </p>
+<p>passt so für mich</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/GIE-253</p></body></html>

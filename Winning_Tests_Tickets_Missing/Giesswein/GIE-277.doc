@@ -1,0 +1,59 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[GIE-277] Add Damen / Herren toggle to selected PLPs</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/GIE-277">GIE-277</a>] Add Damen / Herren toggle to selected PLPs</h2><p>Created: 17/Sep/23 1:46 PM &nbsp; Updated: 22/Jul/25 9:31 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Giesswein</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer, test-successful</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to any targeted Damen plp
+WHEN the user looks at the initial viewport
+THEN the user can see a toggle option
+AND
+THEN Herren is preselected in this toggle option
+AND
+WHEN the user interacts with the toggle option and clicks on Damen
+THEN the url updates and the respective female product category page is displayed
+</pre>
+<pre>GIVEN the user navigates to any targeted Herren plp
+WHEN the user looks at the initial viewport
+THEN the user can see a toggle option
+AND
+THEN Damen is preselected in this toggle option
+AND
+WHEN the user interacts with the toggle option and clicks on Herren
+THEN the url updates and the respective male product category page is displayed
+</pre>
+<ul>
+	<li>All content changes are to be taken from the prototype and implemented accordingly.</li>
+	<li>Bitte folgende Events einbauen:</li>
+	<li>Event: ein GA4  Click Event muss getriggert werden, wenn Nutzer auf den Herren oder Damen Toggle klicken</li>
+	<li>Alle Pages, die getargeted werden müssen, sind in der Liste unter Assets enthalten</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Locales: &#91;&#39;de&#39;&#93; <br/>
+ Device: &#91;&#39;All Devices&#39;&#93; <br/>
+ Page: &#91;&#39;Product Listing Page&#39;&#93;</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>wenn</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><ul>
+	<li>Prototype: <a href="https://www.figma.com/file/VzIgteM1OPyHp7YVnxBMD0/GIE-277?type=design&amp;node-id=8-1866&amp;mode=design&amp;t=FwrjSgKKAvx8auxm-0">https://www.figma.com/file/VzIgteM1OPyHp7YVnxBMD0/GIE-277?type=design&amp;node-id=8-1866&amp;mode=design&amp;t=FwrjSgKKAvx8auxm-0</a></li>
+	<li>Targeted PLPs: <a href="https://docs.google.com/spreadsheets/d/1p_UMgrVlrZQ4x2qcSqlORsXFe-mRcxAFMjS2ISf2KPE/edit#gid=0">https://docs.google.com/spreadsheets/d/1p_UMgrVlrZQ4x2qcSqlORsXFe-mRcxAFMjS2ISf2KPE/edit#gid=0</a>  Bitte alle PLPs, die in diesem Sheet sind, targetieren</li>
+</ul></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with Example Interference Experiment 1 AND Example Interference Experiment 2</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="https://www.giesswein.com/collections/merino-schuhe-damen">https://www.giesswein.com/collections/merino-schuhe-damen</a> </p>
+<p><a href="https://www.giesswein.com/collections/sportschuhe-herren">https://www.giesswein.com/collections/sportschuhe-herren</a> </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to any targeted PLP eg &lt;<a href="https://www.giesswein.com/collections/merino-schuhe-damen">https://www.giesswein.com/collections/merino-schuhe-damen</a>&gt; <br/>
+2. scroll below the collection banner<br/>
+3. look at the section above the first row of products</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Concept Sketch:</td><td><p><a href="https://www.figma.com/file/VzIgteM1OPyHp7YVnxBMD0/GIE-277?type=design&amp;node-id=1905-29&amp;mode=design&amp;t=FwrjSgKKAvx8auxm-0">https://www.figma.com/file/VzIgteM1OPyHp7YVnxBMD0/GIE-277?type=design&amp;node-id=1905-29&amp;mode=design&amp;t=FwrjSgKKAvx8auxm-0</a> </p></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0</a></p></td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Please see sketch for details. Please also note: this is a follow-up of <a href="https://driperium.atlassian.net/browse/GIE-224">https://driperium.atlassian.net/browse/GIE-224</a> please make sure you keep the same / similar styling as in <a href="https://driperium.atlassian.net/browse/GIE-224">https://driperium.atlassian.net/browse/GIE-224</a> </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>6</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 3.0</td></tr><tr><td class="lbl">Designer:</td><td>Tasneem Qureshi</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2023-09-27</td></tr><tr><td class="lbl">Due date (Design):</td><td>2023-10-05</td></tr><tr><td class="lbl">End date (test):</td><td>2023-11-27</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>3</td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2023-10-19</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>21600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/GIE-330">GIE-330</a> GIE-277 | implement: Add Damen/Herren Toggle to PLPs</td></tr><tr><td class="lbl">Sub-tasks:</td><td>GIE-279 Validate GIE-277</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Tasneem Qureshi, 26/Sep/23 1:52 PM)</li><li>Desktop_Screen 01.png (Tasneem Qureshi, 27/Sep/23 9:25 AM)</li><li>Desktop_Screen 02.png (Tasneem Qureshi, 27/Sep/23 9:25 AM)</li><li>Mobile_Reference.png (Tasneem Qureshi, 26/Sep/23 1:52 PM)</li><li>Mobile_screen 01.png (Tasneem Qureshi, 26/Sep/23 1:52 PM)</li><li>Mobile_screen 02.png (Tasneem Qureshi, 26/Sep/23 1:52 PM)</li></ul><h3>Comments (13):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 22/Sep/23 2:28 PM<br><p>hi, Melina Hess created some variations on how it might look.<br/>
+take a look.<br/>
+Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 25/Sep/23 11:32 AM<br><p>hi Melina Hess changed the designs as told</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Sep/23 12:27 PM<br><p>Tasneem Qureshi as discussed, pls adjust mobile and create the desktop designs, cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 25/Sep/23 5:31 PM<br><p>hi Melina Hess made the design as you wanted and also changed the mobile spacing (16px)</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Sep/23 11:26 AM<br><p>Hi Tasneem Qureshi </p>
+<p>I commented the final mobile version in the Mobile Handoff page.</p>
+<p>Please also remove the filter “Sohle” from the filter bar.</p>
+<p>Please start with the desktop design that was left out in the previous loop.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Sep/23 1:24 PM<br><p>Hi Tasneem Qureshi </p>
+<p>please move the version with the smaller toggle option to the handoff and complete the assets thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Oliver Schönbett</b> - 27/Sep/23 11:18 AM<br><p>Marvin Loeffler  könntest du mal einschätzen wie aufwändig der ist?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marvin Loeffler</b> - 27/Sep/23 2:09 PM<br><p>Oliver Schönbett  Aufwand ist hier gering, wir sollten dafür zusätzliche collections anlegen die immer den handle “herren” oder “damen” beinhalten und dann bauen wir einfach einen Switch ein der auf die jeweilige Seite verlinkt und gehighlightet wird per ablyft.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Oliver Schönbett</b> - 10/Oct/23 1:39 PM<br><p>Melina Hess hier warten wir noch auf Feedback von dir, korrekt?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 10/Oct/23 2:35 PM<br><p>hola Oliver Schönbett </p>
+<p>yes, habe Lukas eben mitgeteilt, dass mir noch folgendes event eingebaut werden muss: </p>
+<p>gtag('event', 'plp_click_toggle', {<br/>
+});</p>
+<p>aber ansonsten habe ich erstmal kein feedback mehr</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lukas Klappert</b> - 11/Oct/23 4:12 PM<br><p>Oliver Schönbett  So, GTM Event ist jetzt auch eingebaut und Test in Ablyft soweit vorbereitet. Kann getestet werden!</p>
+<p><a href="https://app.ablyft.com/experiments/25793824">https://app.ablyft.com/experiments/25793824</a></p>
+<p><a href="https://www.giesswein.com/collections/merino-schuhe-damen?preview_theme_id=154049380683&amp;ablyft_preview=25793824_53565413">https://www.giesswein.com/collections/merino-schuhe-damen?preview_theme_id=154049380683&amp;ablyft_preview=25793824_53565413</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Oct/23 5:52 AM<br><p>Hello Oliver Schönbett Lukas Klappert </p>
+<p>sieht gut, aus [embedded image]) Test passt für mich so.</p>
+<p>Könnt ihr mit bitte kurz Bescheid geben, wenn der Merge live ist?</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lukas Klappert</b> - 19/Oct/23 9:58 AM<br><p>Melina Hess Oliver Schönbett Ist gemerged, RC wird gerade deployed!</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/GIE-277</p></body></html>

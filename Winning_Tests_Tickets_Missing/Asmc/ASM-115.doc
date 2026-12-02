@@ -1,0 +1,218 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[ASM-115] Display discounted product variants with a sale badge on PDPs</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/ASM-115">ASM-115</a>] Display discounted product variants with a sale badge on PDPs</h2><p>Created: 02/Sep/25 11:54 PM &nbsp; Updated: 24/Jun/26 2:27 PM &nbsp; Resolved: 16/May/26 3:39 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Asmc</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed, high-priority-unit, waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<p>Variation changes:</p>
+<ul>
+	<li><b>Only target</b> PDPs that either have only color (Farbe) or color + size (Farbe + grobe). <b>Exclude</b> all other PDPs.</li>
+	<li>Discount should be shown in a badge like structure under each product variant image</li>
+	<li>Price can be taken from .json file {<em>compare_at_price and price</em>}</li>
+	<li>For PDPs that have a combination of color + size, the sale badge will be only be shown on color variants only when a size that has a discount has been selected, e.g <a href="https://www.asmc.de/products/lowa-einsatzstiefel-zephyr-gtx-mid-tf?variant=41011662291015">https://www.asmc.de/products/lowa-einsatzstiefel-zephyr-gtx-mid-tf?variant=41011662291015</a>. So for these types of PDPs : <a href="https://screenrec.com/share/GwHOV1AYE6">https://screenrec.com/share/GwHOV1AYE6</a></li>
+	<li><b>Don't</b> show badge on color variants whose product is out of stock</li>
+	<li>The badge should show only when the discount percentage is 5% or above</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.asmc.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p>
+<p>Note: Exclude all PDPs that dont have only color (Farbe) or color + size (Farbe + grobe)</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load of included PDPs</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p><b>Add the following goals in ABlyft:</b></p>
+<ul>
+	<li>Click on a discounted color swatch</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we display discounted product variants in their own section on PDPs  <br/>
+THEN ARPU will increase,  <br/>
+BECAUSE it reduces decision fatigue by clearly organizing options which simplifies the decision-making process and encourages higher spending.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile:<br/>
+&#91;https://www.figma.com/design/B1Euj8iakPzjBpcZZADtCd/ASM-115-|-Display-discounted-product-variants-in-their-own-section-on-PDPs?node-id=8-1866&amp;t=y4YS3PXtN5MQrTjL-1|https://www.figma.com/design/B1Euj8iakPzjBpcZZADtCd/ASM-115-%7C-Display-discounted-product-variants-in-their-own-section-on-PDPs?node-id=8-1866&amp;t=y4YS3PXtN5MQrTjL-1&#93;</p>
+<p>Desktop:<br/>
+&#91;https://www.figma.com/design/B1Euj8iakPzjBpcZZADtCd/ASM-115-|-Display-discounted-product-variants-in-their-own-section-on-PDPs?node-id=103-111&amp;t=y4YS3PXtN5MQrTjL-1|https://www.figma.com/design/B1Euj8iakPzjBpcZZADtCd/ASM-115-%7C-Display-discounted-product-variants-in-their-own-section-on-PDPs?node-id=103-111&amp;t=y4YS3PXtN5MQrTjL-1&#93;</p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with:
+	<ul>
+		<li><a href="https://driperium.atlassian.net/browse/ASM-3">https://driperium.atlassian.net/browse/ASM-3</a></li>
+		<li><a href="https://driperium.atlassian.net/browse/ASM-114">https://driperium.atlassian.net/browse/ASM-114</a></li>
+		<li><a href="https://driperium.atlassian.net/browse/ASM-116">https://driperium.atlassian.net/browse/ASM-116</a></li>
+		<li><a href="https://driperium.atlassian.net/browse/ASM-9">https://driperium.atlassian.net/browse/ASM-9</a></li>
+		<li><a href="https://driperium.atlassian.net/browse/ASM-74">https://driperium.atlassian.net/browse/ASM-74</a></li>
+		<li><a href="https://driperium.atlassian.net/browse/ASM-70">https://driperium.atlassian.net/browse/ASM-70</a></li>
+	</ul>
+	</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Example of included URLs:<br/>
+<a href="https://www.asmc.de/products/tasmanian-tiger-guertel-warrior-belt-lc?variant=41011652493383">https://www.asmc.de/products/tasmanian-tiger-guertel-warrior-belt-lc?variant=41011652493383</a></p>
+<p><a href="https://www.asmc.de/products/tasmanian-tiger-faltbarer-abwurfsack-dump-pouch-mkii">https://www.asmc.de/products/tasmanian-tiger-faltbarer-abwurfsack-dump-pouch-mkii</a></p>
+<p><a href="https://www.asmc.de/products/woolpower-jacke-full-zip-400?variant=41011671728199">https://www.asmc.de/products/woolpower-jacke-full-zip-400?variant=41011671728199</a></p>
+<p><a href="https://www.asmc.de/products/tasmanian-tiger-tourniquet-pouch-ii">https://www.asmc.de/products/tasmanian-tiger-tourniquet-pouch-ii</a></p>
+<p><a href="https://www.asmc.de/products/under-armour-socken-heatgear-crew-3-paare">https://www.asmc.de/products/under-armour-socken-heatgear-crew-3-paare</a></p>
+<p><a href="https://www.asmc.de/products/tasmanian-tiger-tasche-medic-transporter">https://www.asmc.de/products/tasmanian-tiger-tasche-medic-transporter</a></p>
+<p><a href="https://www.asmc.de/products/lowa-einsatzstiefel-zephyr-gtx-mid-tf?variant=41011661733959">https://www.asmc.de/products/lowa-einsatzstiefel-zephyr-gtx-mid-tf?variant=41011661733959</a></p>
+<p>Example of excluded PDPs:<br/>
+<a href="https://www.asmc.de/products/tasmanian-tiger-guertel-equipment-belt-outer-schwarz">https://www.asmc.de/products/tasmanian-tiger-guertel-equipment-belt-outer-schwarz</a></p>
+<p><a href="https://www.asmc.de/products/inhalt-fluchtrucksack-small-3-tage">https://www.asmc.de/products/inhalt-fluchtrucksack-small-3-tage</a></p>
+<p><a href="https://www.asmc.de/products/tasmanian-tiger-kurzwaffentasche-modular-pistol-bag-schwarz">https://www.asmc.de/products/tasmanian-tiger-kurzwaffentasche-modular-pistol-bag-schwarz</a></p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://www.asmc.de/">https://www.asmc.de/</a>&gt;<br/>
+2. navigate to any PDP that has a discounted product variant<br/>
+3. scroll to the color variant selection</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1d_3vO0Yu3cOub-lI0E3AbIXGIPs-Zcdq/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1d_3vO0Yu3cOub-lI0E3AbIXGIPs-Zcdq/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a>  </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">AI Summary:</td><td><p>OVERVIEW:  <br/>
+This ticket aims to display discounted product variants with a sale badge on Product Detail Pages (PDPs), enhancing visibility of promotions and improving user experience. The business goal is to drive conversions by clearly indicating discounts at the variant level.</p>
+<p>STATUS:  <br/>
+The work is in progress, with design and technical clarifications underway; implementation is pending resolution of control-related issues and final client confirmation.</p>
+<p>TEAM:  <br/>
+Reporter: Drip Information; Assignee: Fariha Hasan Tonima; Key stakeholders include design, development, QA, and client representatives.</p>
+<p>RECENT UPDATES:  <br/>
+Designs have been finalized with the requirement to display color swatches in a single row and show sale badges only for relevant variants (e.g., when a discounted size/color is selected). Exclusions have been agreed for PDPs without variants and for out-of-stock products. Technical blockers have been identified regarding discount calculation inconsistencies and dropdown styling, with mutual exclusivity established for overlapping tests. Hard deadline for launch is October 29th.</p>
+<p>BLOCKERS &amp; NEXT STEPS:  <br/>
+Progress is blocked by a control issue affecting discount badge calculations and display logic, which must be fixed before testing can resume. Next steps are to resolve the control bug, update the test accordingly, and proceed with QA and deployment once the fix is confirmed.</p></td></tr><tr><td class="lbl">Assets 2: Content:</td><td><p>Sheets:</p></td></tr><tr><td class="lbl">Blocked Reason:</td><td>External</td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>3</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>3.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Melina Hess</td></tr><tr><td class="lbl">Dev Estimation:</td><td>12.5</td></tr><tr><td class="lbl">Developer:</td><td>Jasmin Akter</td></tr><tr><td class="lbl">Development Time Spent:</td><td>12.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-09-05</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-05-02</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-06-24</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>2</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-09-27</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.asmc.de/products/tasmanian-tiger-huefttasche-modular-hip-bag?ablyft_preview=95976557_98436502&amp;ablyft_exclude_running=false">https://www.asmc.de/products/tasmanian-tiger-huefttasche-modular-hip-bag?ablyft_preview=95976557_98436502&amp;ablyft_exclude_running=false</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Fariha Hasan Tonima</td></tr><tr><td class="lbl">QA Estimation:</td><td>7</td></tr><tr><td class="lbl">QA Time Spent:</td><td>9</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-05-16</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>111600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/ASM-129">ASM-129</a> ASM-115 | Display discounted product variants in their own section on PDPs is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-156">ASM-156</a> ASM-115 | Display discounted product variants in their own section on PDPs is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-193">ASM-193</a> Resolve a new Comment in ASM-115 | Display discounted product variants in their own section on PDPs<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-200">ASM-200</a> Resolve a new Comment in ASM-115 | Display discounted product variants with a sale badge on PDPs<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-218">ASM-218</a> Resolve a new Comment in ASM-115 | Display discounted product variants with a sale badge on PDPs<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-223">ASM-223</a> Resolve a new Comment in ASM-115 | Display discounted product variants with a sale badge on PDPs<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-228">ASM-228</a> Resolve a new Comment in ASM-115 | Display discounted product variants with a sale badge on PDPs<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-238">ASM-238</a> Resolve a new Comment in ASM-115 | Display discounted product variants with a sale badge on PDPs<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-245">ASM-245</a> adjust ASM-115<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-370">ASM-370</a> Adjust + Review ASM-115<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-591">ASM-591</a> Resolve a new Comment in ASM-115 | Display discounted product variants with a sale badge on PDPs<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-599">ASM-599</a> Resolve a new Comment in ASM-115 | Display discounted product variants with a sale badge on PDPs<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-641">ASM-641</a> Resolve a new Comment in ASM-115 | Display discounted product variants with a sale badge on PDPs<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-647">ASM-647</a> Resolve a new Comment in ASM-115 | Display discounted product variants with a sale badge on PDPs<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-660">ASM-660</a> Resolve a new Comment in ASM-115 | Display discounted product variants with a sale badge on PDPs<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-673">ASM-673</a> Resolve a new Comment in ASM-115 | Display discounted product variants with a sale badge on PDPs<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-696">ASM-696</a> Resolve a new Comment in ASM-115 | Display discounted product variants with a sale badge on PDPs<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-705">ASM-705</a> ASM-115 | Display discounted product variants with a sale badge on PDPs is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/ASD-82">ASD-82</a> Implement test winner ASM-115</td></tr><tr><td class="lbl">Sub-tasks:</td><td>ASM-178 Validate ASM-115<br>ASM-586 Validate ASM-115</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Pritam Saha Keerthi, 26/Sep/25 4:25 PM)</li><li>Desktop_Variant.png (Pritam Saha Keerthi, 26/Sep/25 4:25 PM)</li><li>image-20251027-122020.png (Myeen Uddin, 27/Oct/25 1:20 PM)</li><li>image-20260320-123136.png (Melina Hess, 20/Mar/26 1:31 PM)</li><li>image-20260320-123146.png (Melina Hess, 20/Mar/26 1:31 PM)</li><li>image-20260422-161559.png (Fariha Hasan Tonima, 22/Apr/26 6:16 PM)</li><li>Mobile_Reference.png (Pritam Saha Keerthi, 26/Sep/25 4:25 PM)</li><li>Mobile_Variant.png (Pritam Saha Keerthi, 26/Sep/25 4:25 PM)</li><li>Screenshot 2025-10-16 at 11.37.30.png (Melina Hess, 16/Oct/25 11:37 AM)</li><li>Screenshot 2025-10-27 at 12.32.57.png (Melina Hess, 27/Oct/25 12:33 PM)</li><li>Screenshot 2025-10-27 at 12.33.11.png (Melina Hess, 27/Oct/25 12:33 PM)</li></ul><h3>Comments (41):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 03/Sep/25 2:14 PM<br><p>I am picking up this ticket</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Drip Information</b> - 15/Sep/25 1:22 PM<br><p>Design Review Rejected by &lt;U08T9J1QBBN&gt;</p>
+<p>No feedback was provided in the Slack thread.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/Sep/25 1:39 PM<br><p>hey Pritam Saha Keerthi </p>
+<p>v3 is final however pls display the color swatches in one row as in the control</p>
+<p>you can then move the ticket directly to asset completion</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 29/Sep/25 11:59 AM<br><p>hi Juhair Islam Fariha Hasan Tonima <br/>
+please provide an estimation for this experiment . thanks </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juhair Islam</b> - 29/Sep/25 1:45 PM<br><p>Hi Myeen Uddin, it will take 12 hours to develop this experiment. Thank you.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Fariha Hasan Tonima</b> - 29/Sep/25 2:33 PM<br><p>Juhair Islam A rough QA estimation for this test would be 6-7hrs. This is based on the scenario provided. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 30/Sep/25 2:27 PM (edited 30/Sep/25 2:33 PM)<br><p>Hey Melina Hess Need the following confirmations:</p>
+<ol>
+	<li>Will this test run on all PDPs?
+	<ol>
+		<li>If yes, will we follow the same design for products that have “Größe“ instead of “Farbe” (e.g <a href="https://www.asmc.de/products/tasmanian-tiger-guertel-equipment-belt-inner?variant=41011707248711">https://www.asmc.de/products/tasmanian-tiger-guertel-equipment-belt-inner?variant=41011707248711</a>  )</li>
+		<li>What about PDPs that do not have any variants? (e.g. <a href="https://www.asmc.de/products/amewi-drohne-air-genius-weiss-rot">https://www.asmc.de/products/amewi-drohne-air-genius-weiss-rot</a> )</li>
+		<li>What about products that have discount on specific product (color + size)? <a href="https://www.asmc.de/products/lowa-einsatzstiefel-zephyr-gtx-mid-tf?variant=41011661733959">https://www.asmc.de/products/lowa-einsatzstiefel-zephyr-gtx-mid-tf?variant=41011661733959</a>  ( <a href="https://screenrec.com/share/v24jtiR0sA">https://screenrec.com/share/v24jtiR0sA</a>  )</li>
+	</ol>
+	</li>
+	<li>For variants that are out of stock, will we still show the badges? - <a href="https://screenrec.com/share/6KlJR918AF">https://screenrec.com/share/6KlJR918AF</a>  (e.g. <a href="https://www.asmc.de/products/tasmanian-tiger-sgl-mag-pouch-mcl?variant=41011140526151">https://www.asmc.de/products/tasmanian-tiger-sgl-mag-pouch-mcl?variant=41011140526151</a>  )</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 02/Oct/25 10:22 AM<br><p>Flagged as client confirmation pending </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Oct/25 3:52 PM (edited 03/Oct/25 12:08 AM)<br><p>Pritam Saha Keerthi </p>
+<p>for all mentioned scenarios above can you please add screens to the design? the client and I want to see it visually before we can make a final decision on this</p>
+<p>thank you</p>
+<p>cc Anshara Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 06/Oct/25 1:30 PM<br><p>Melina Hess </p>
+<ol>
+	<li>I have added a screen with the discount badge for the <b>1(a).</b> Please have a look <a href="https://www.figma.com/design/B1Euj8iakPzjBpcZZADtCd?node-id=9035-113#1455486728">https://www.figma.com/design/B1Euj8iakPzjBpcZZADtCd?node-id=9035-113#1455486728</a>. Although this is another variant that wasn’t appearing on my device. This will also solve the issue mentioned on the <b>1(c)'s</b> screenshot. But there will be issues if there is a variant which has different discount criteria for Farbe &amp; Grobe.</li>
+	<li>For <b>1(b)</b> as there is no variants, there shouldn't be any changes needed nor any designs for this.</li>
+	<li>For point no <b>2,</b> The badges shouldn't be shown here as it will imply a false sense of discount for out of stock products. At this moment the control shows the discount percentage badges on the prices. If we go for how the control behaves, I think the discount badge should remain in the variants. But for better UX I think it shouldnt be there when the product is out of stock.<br/>
+Here is the screens if we keep or not keep the badges for out of stock products<a href="https://www.figma.com/design/B1Euj8iakPzjBpcZZADtCd?node-id=103-111#1455520982">https://www.figma.com/design/B1Euj8iakPzjBpcZZADtCd?node-id=103-111#1455520982</a></li>
+</ol>
+<p>Please let me know how should we proceed with this.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Oct/25 1:52 PM<br><p>Pritam Saha Keerthi Anshara Chowdhury </p>
+<ol>
+	<li>a) yes pls also include products that have Größe instead of Farbe<br/>
+b) lets exclude PDPs that do not have any variants → exclude them<br/>
+c) products that are only discounted in a certain size + color combo: we only show the % badge when the user has selected the respective size</li>
+	<li>I agree with Pritam. For out of stock products we will not show the badge</li>
+</ol>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Oct/25 1:52 PM<br><p>Anshara Chowdhury fyi: this test has a hard deadline and must be launched on or before October 29th</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 13/Oct/25 2:13 PM (edited 13/Oct/25 2:15 PM)<br><p>Melina Hess Hey  </p>
+<p>We was looking at 
+    
+                <a href="https://driperium.atlassian.net/browse/ASM-115">
+            [embedded image]
+            ASM-115
+        </a>
+                                                    Done
+            
+ designs and one thing is:<br/>
+The marked part of the image is actually coming from the test 
+    
+                <a href="https://driperium.atlassian.net/browse/ASM-3">
+            [embedded image]
+            ASM-3
+        </a>
+                                                    Done
+            
+. In the live site, we have a dropdown instead of this and after talking to a dev, it was concluded that it will be a very difficult (but not impossible) task to apply any style changes to the existing live site dropdown today. So we have two suggestions now:</p>
+<ol>
+	<li>Wait till 
+    
+                <a href="https://driperium.atlassian.net/browse/ASM-3">
+            [embedded image]
+            ASM-3
+        </a>
+                                                    Done
+            
+ is switched to 100%</li>
+	<li>Add a new design considering the dropdown</li>
+</ol>
+<p>Screenshots - <a href="https://screenrec.com/share/phBlqIQN5w">https://screenrec.com/share/phBlqIQN5w</a>  / <a href="https://screenrec.com/share/phBlqIQN5w">https://screenrec.com/share/phBlqIQN5w</a> (
+    
+                <a href="https://driperium.atlassian.net/browse/ASM-3">
+            [embedded image]
+            ASM-3
+        </a>
+                                                    Done
+            
+ control vs variaiton)</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Oct/25 2:16 PM<br><p>Anshara Chowdhury can we simply exclude showing sale badge in the dropdown and just show the sale badge for the exposed variants? asm-3 will run for quite some time and I need to start this test by october 29th</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 13/Oct/25 4:00 PM (edited 13/Oct/25 4:03 PM)<br><p>Notes after huddle with melina:</p>
+<ul>
+	<li>it has been decided that only products that have either color or have a combination of color + size will be targeted</li>
+	<li>for PDPs that have a combination of color + size, the sale badge will be shown on color variants only when the size that has a discount has been selected</li>
+</ul></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 13/Oct/25 5:05 PM<br><p>Hard deadline : 29th Oct </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jasmin Akter</b> - 15/Oct/25 1:09 PM<br><p>Hi Melina Hess regarding this test the, on land discount calculation and selection to other variants discount calculation is not correct. It needs to fix in control then we can finish this test. Here is the details video: <a href="https://www.loom.com/share/408f0dbc8169436a82c7e0831e453d3f?sid=9594cc57-e9e7-4535-9488-fd962752c4be">https://www.loom.com/share/408f0dbc8169436a82c7e0831e453d3f?sid=9594cc57-e9e7-4535-9488-fd962752c4be</a> <br/>
+Please have  a look here and let me know your feedback. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Oct/25 11:23 AM<br><p>Jasmin Akter </p>
+<p>can you confirm sth for me: so the discount badge which is displayed changes in the control? so one time it shows 14% and then if eg i switch color and switch back to the discounted color it displays 15% instead of 14%?</p>
+<p>cc Myeen Uddin Anshara Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jasmin Akter</b> - 16/Oct/25 11:31 AM<br><p>Melina Hess Yes, in control while user just landed on a pdp the discount shows 14% and after user click to the variant it shows 15%. The issue is on control’s calculation. You will find here the issue: <a href="https://www.asmc.de/products/rothco-messenger-bag-classic">https://www.asmc.de/products/rothco-messenger-bag-classic</a> <br/>
+1. On land calculation - 14%<br/>
+2. On Select variant calculation - 15%</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Oct/25 11:37 AM<br><p>Jasmin Akter Myeen Uddin Tasmi Tamanna </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 16/Oct/25 5:57 PM<br><p>we could identify the issue . the issue is described here <br/>
+<a href="https://driperium.atlassian.net/browse/ASD-20?focusedCommentId=69585&amp;page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel&amp;sourceType=mention#comment-69585">https://driperium.atlassian.net/browse/ASD-20</a><br/>
+CC: Jasmin Akter </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jasmin Akter</b> - 17/Oct/25 9:05 AM<br><p>Myeen Uddin Okay, once the control has been fixed let me know. I will resume the test. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Oct/25 12:33 PM<br><p>Jasmin Akter Myeen Uddin </p>
+<p>Client update:</p>
+<p>[embedded image]</p>
+<p>[embedded image]</p>
+<p>Myeen Uddin can you pls create a dev task if not already done and have the test continued once the control has been fixed?</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 27/Oct/25 1:20 PM<br><p>putting it as a reference : </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Fariha Hasan Tonima</b> - 28/Oct/25 1:48 PM<br><p>Hi Melina Hess, hope you’re well. I have two concerns to share with you.</p>
+<p>1. Due to a control issue, when the color swatches are clicked repeatedly, the discount percentage tag disappears. Reference video: <a href="https://screenrec.com/share/sYXtDLIMj8">https://screenrec.com/share/sYXtDLIMj8</a> . This issue occurs because when the color is changed, the above url format somehow changes and hence sometimes after multiple switching the test section disappears. The developer cannot fix this issue as it needs to be fixed from the control.</p>
+<p>2. The mobile only test <a href="https://driperium.atlassian.net/browse/ASM-9">https://driperium.atlassian.net/browse/ASM-9</a>, is a compatibility test with our test. The test section involves the color swatches which happens to be inside the image slider, and hence our test is currently not running there. If we try to make these two compatible, there is a chance for the image slider to break and more issues will arise, complicating this test. Furthermore, this would require us a lot more time. It would be better to make these two tests <b>mutually exclusive,</b> to avoid more complications. </p>
+<p>Please kindly let us know about these above concerns</p>
+<p>Thanks!<br/>
+cc: Jasmin Akter </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 28/Oct/25 8:51 PM<br><p>Fariha Hasan Tonima </p>
+<p>ok sound sgood</p>
+<p>exlcude both tests from each other pls</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Fariha Hasan Tonima</b> - 29/Oct/25 9:33 AM<br><p>Note: 2hrs extra was required to QA this ticket.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Mar/26 4:22 PM<br><ul>
+	<li></li>
+</ul>
+<p>preview link sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Mar/26 1:31 PM<br><p>Hi Jasmin Akter Fariha Hasan Tonima Myeen Uddin </p>
+<p>after the last adjustment in <a href="https://driperium.atlassian.net/browse/ASM-370">https://driperium.atlassian.net/browse/ASM-370</a> the display of discounted prices is now off:</p>
+<p>price display in preview:</p>
+<p>[embedded image]</p>
+<p>price display live:</p>
+<p>[embedded image]</p>
+<p>pls fix</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Mar/26 10:45 AM<br><p>Jasmin Akter Fariha Hasan Tonima </p>
+<p>cc Myeen Uddin </p>
+<p>we currently have an ab test running (asm-114) which changes the display of sale prices - pls double check we dont have any interference here</p>
+<p>cheers </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jasmin Akter</b> - 23/Mar/26 12:14 PM<br><p>Melina Hess this is the preview link: <a href="https://www.asmc.de/products/tasmanian-tiger-huefttasche-modular-hip-bag?ablyft_preview=95976557_98436502&amp;ablyft_exclude_running=false">https://www.asmc.de/products/tasmanian-tiger-huefttasche-modular-hip-bag?ablyft_preview=95976557_98436502&amp;ablyft_exclude_running=false</a> with the adjustment. <br/>
+And test is working here. But you did mention that in live the test is not working. But I see in ablyft activity that this test has not been made live yet. Also (
+    
+                <a href="https://driperium.atlassian.net/browse/ASM-114">
+            [embedded image]
+            ASM-114
+        </a>
+                                                    Done
+            
+) is archived. Pretty confused here. 😐 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 27/Mar/26 9:56 AM<br><p>Melina Hess  let us know if there’s an update <br/>
+CC: Jasmin Akter Fariha Hasan Tonima </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 10/Apr/26 12:41 PM<br><p>until we get a confirmation from client / CRO , flagging this ticket <br/>
+CC: Melina Hess Jasmin Akter Fariha Hasan Tonima </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 16/Apr/26 2:07 PM<br><p>Melina Hess  is the above comment of Jasmin Akter  is sorted ? <br/>
+CC: Fariha Hasan Tonima </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Apr/26 12:46 PM<br><p>Jasmin Akter Fariha Hasan Tonima Myeen Uddin </p>
+<ul>
+	<li>asm-414 is running as a 100% perso thats why you didnt see the OG experiment. i just previewed the test again and it is now working with asm-114</li>
+	<li>however pls look into this and let me know why this happens bc to me it doesnt make sense that the approach/behavior varies like that: <a href="https://www.loom.com/share/14f2b786e30247438568bfd704c59a1f">https://www.loom.com/share/14f2b786e30247438568bfd704c59a1f</a></li>
+</ul></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Fariha Hasan Tonima</b> - 22/Apr/26 6:16 PM (edited 22/Apr/26 8:29 PM)<br><p>Melina Hess hi, the behavior you are seeing here has been intentionally setup. In the ticket, <a href="https://driperium.atlassian.net/browse/ASM-245">https://driperium.atlassian.net/browse/ASM-245</a>, an issue was raised from the client end where they mentioned <b>that the test/discount only gets displayed when a size has been selected.</b> To address this issue, the developer adjusted the logic in such a way that <b>if</b> upon landing on a PDP there is a <b>discount amount for the default size of that product</b>, the test will be visible, otherwise the test will not be visible. </p>
+<p><b><em>The default size of the product is always the first size available.</em></b></p>
+<p>In the loom video you provided, the discount badge for some products can be seen upon landing and for some others it cannot be seen. This is because, if you click on the default size for the shirt PDP: <a href="https://www.asmc.de/products/helikon-tex-combat-shirt-mcdu">https://www.asmc.de/products/helikon-tex-combat-shirt-mcdu</a> , you can see that for this particular, <b>size: S,</b> there is no discount present. Thus no discount is visible upon landing. Reference video: <a href="https://screenrec.com/share/5dcjDew1kK">https://screenrec.com/share/5dcjDew1kK</a>  </p>
+<p>However, if you go to the shoe PDP: <a href="https://www.asmc.de/products/salomon-schuhe-speed-assault-2">https://www.asmc.de/products/salomon-schuhe-speed-assault-2</a> , and click on the first size, which is the default size, you can see that a discount is present and hence the discount test is visible for this PDP upon landing. Reference video: <a href="https://screenrec.com/share/sCcWatVSE0">https://screenrec.com/share/sCcWatVSE0</a>  </p>
+<p>Reference ss of the previous conversation:</p>
+<p>[embedded image]</p>
+<p>As no reply was given to this comment we implemented this logic since it was raised from the client end.</p>
+<p>I hope this explains the behavior of how the test is working.<br/>
+Thanks!<br/>
+cc: Jasmin Akter Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Apr/26 1:09 PM<br><p>Fariha Hasan Tonima ok thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Apr/26 1:15 PM<br><p>preview link sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 29/Apr/26 12:00 PM<br><p>Melina Hess should we send this ticket to ready to launch state ? </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 11/May/26 5:40 PM<br><p>flagging the ticket until we get a green light from client / Melina Hess <br/>
+CC: Jasmin Akter Fariha Hasan Tonima </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/May/26 11:52 AM<br><p>Myeen Uddin pls move to reay to launch, i just sent the preview link to maike again</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/ASM-115</p></body></html>

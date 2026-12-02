@@ -1,0 +1,158 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[POP-5] Display real image thumbnails instead of color swatches on PDP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/POP-5">POP-5</a>] Display real image thumbnails instead of color swatches on PDP</h2><p>Created: 06/Feb/26 2:58 PM &nbsp; Updated: 04/Nov/26 2:07 PM &nbsp; Resolved: 02/Apr/26 1:17 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Popeia</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<p>Variant 1 + 2 only differ in their photo styling</p>
+<p>Variation A:</p>
+<pre>GIVEN the user navigates to any pdp which has color swatches
+WHEN the user looks at the color selection
+THEN instead of the color swatches we display model images 
+AND
+WHEN the user clicks any color
+THEN the user is redirected to that PDP (same as control)
+AND
+THEN the selected color is displayed and the color swatch is visually highlighted</pre>
+<p>Variation B:</p>
+<pre>GIVEN the user navigates to any pdp which has color swatches
+WHEN the user looks at the color selection
+THEN instead of the color swatches we display product images
+AND
+WHEN the user clicks any color
+THEN the user is redirected to that PDP (same as control)
+AND
+THEN the selected color is displayed and the color swatch is visually highlighted</pre>
+<p>Images and its conrresponding PDP link has been given in the content sheet</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://popeia.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>when color swatch section is in the viewport</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p>Pls add the following goals in ABlyft:</p>
+<ul>
+	<li>Click ATC (control, variant)</li>
+	<li>Click on any color swatch (control, variant)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir auf der PDP echte Produkt-Bild-Thumbnails anstelle von abstrakten Farb-Swatches für die Variantenauswahl anzeigen, <br/>
+DANN steigt die Conversion Rate, <br/>
+WEIL Nutzer die Auswirkung ihrer Auswahl sofort visuell erfassen, Farberwartungen besser kalibrieren und mit höherer Sicherheit committen (Uncertainty Reduction, Recognition over Recall, Visual Confirmation).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/DvE8JFaY4YtRqMuStzY6yf/POP-5-%7C-Display-real-image-thumbnails-instead-of-color-swatches-on-PDP?node-id=8-1866&amp;t=01ZXxKrPbAFQ1KDY-1">https://www.figma.com/design/DvE8JFaY4YtRqMuStzY6yf/POP-5-%7C-Display-real-image-thumbnails-instead-of-color-swatches-on-PDP?node-id=8-1866&amp;t=01ZXxKrPbAFQ1KDY-1</a> <br/>
+Desktop: <a href="https://www.figma.com/design/DvE8JFaY4YtRqMuStzY6yf/POP-5-%7C-Display-real-image-thumbnails-instead-of-color-swatches-on-PDP?node-id=103-111&amp;t=01ZXxKrPbAFQ1KDY-1">https://www.figma.com/design/DvE8JFaY4YtRqMuStzY6yf/POP-5-%7C-Display-real-image-thumbnails-instead-of-color-swatches-on-PDP?node-id=103-111&amp;t=01ZXxKrPbAFQ1KDY-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/POP-34">https://driperium.atlassian.net/browse/POP-34</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-2">https://driperium.atlassian.net/browse/POP-2</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-3">https://driperium.atlassian.net/browse/POP-3</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>All PDPs in the excel sheet</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://shop.com/">https://shop.com/</a> </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1EqAfJoddys7dMs5k4T4NX0tvaQts2_CW/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1EqAfJoddys7dMs5k4T4NX0tvaQts2_CW/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Assets 2: Content:</td><td><p>mapping sheet: <a href="https://docs.google.com/spreadsheets/d/1N6ee3GBKqhYtmavJEcrCe48XhQrcbq37lpLmTA0QCuE/edit?gid=0#gid=0">https://docs.google.com/spreadsheets/d/1N6ee3GBKqhYtmavJEcrCe48XhQrcbq37lpLmTA0QCuE/edit?gid=0#gid=0</a>  </p></td></tr><tr><td class="lbl">Blocked Reason:</td><td>Internal - Missing Content</td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>6</td></tr><tr><td class="lbl">Design Time Spent:</td><td>5.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Sadia Zaman Osheen</td></tr><tr><td class="lbl">Dev Estimation:</td><td>16</td></tr><tr><td class="lbl">Developer:</td><td>Dhee Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>16</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-02-10</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-03-19</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Anshara Chowdhury</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>4</td></tr><tr><td class="lbl">End date (test):</td><td>2026-05-07</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>3</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>2</td></tr><tr><td class="lbl">New CRO Request:</td><td>1</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-03-04</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://popeia.de/products/gestreiftes-langarmshirt-aus-bio-baumwolle-in-pink-rot?ablyft_preview=52467480_86829992">https://popeia.de/products/gestreiftes-langarmshirt-aus-bio-baumwolle-in-pink-rot?ablyft_preview=52467480_86829992</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Rabeya Akter</td></tr><tr><td class="lbl">QA Estimation:</td><td>8</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 2.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>11</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-04-02</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>149400</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/POP-13">POP-13</a> Resolve a new Comment in POP-5 | Display real image thumbnails instead of color swatches on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-30">POP-30</a> POP-5 | Display real image thumbnails instead of color swatches on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-32">POP-32</a> Resolve a new Comment in POP-5 | Display real image thumbnails instead of color swatches on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-42">POP-42</a> POP-5 | Display real image thumbnails instead of color swatches on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-52">POP-52</a> Resolve a new Comment in POP-5 | Display real image thumbnails instead of color swatches on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-57">POP-57</a> Resolve a new Comment in POP-5 | Display real image thumbnails instead of color swatches on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-65">POP-65</a> Resolve a new Comment in POP-5 | Display real image thumbnails instead of color swatches on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-74">POP-74</a> Resolve a new Comment in POP-5 | Display real image thumbnails instead of color swatches on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-85">POP-85</a> Feasibility check for: POP-5<br>relates to <a href="https://driperium.atlassian.net/browse/POP-99">POP-99</a> Resolve a new Comment in POP-5 | Display real image thumbnails instead of color swatches on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-107">POP-107</a> Resolve a new Comment in POP-5 | Display real image thumbnails instead of color swatches on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-117">POP-117</a> Resolve a new Comment in POP-5 | Display real image thumbnails instead of color swatches on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-124">POP-124</a> Resolve a new Comment in POP-5 | Display real image thumbnails instead of color swatches on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-126">POP-126</a> Resolve a new Comment in POP-5 | Display real image thumbnails instead of color swatches on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-129">POP-129</a> Resolve a new Comment in POP-5 | Display real image thumbnails instead of color swatches on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-137">POP-137</a> Resolve a new Comment in POP-5 | Display real image thumbnails instead of color swatches on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-140">POP-140</a> POP-5 | Display real image thumbnails instead of color swatches on PDP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-142">POP-142</a> POP-5 | Display real image thumbnails instead of color swatches on PDP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-168">POP-168</a> Resolve a new Comment in POP-5 | Display real image thumbnails instead of color swatches on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-171">POP-171</a> Resolve a new Comment in POP-5 | Display real image thumbnails instead of color swatches on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-173">POP-173</a> POP-5 | Display real image thumbnails instead of color swatches on PDP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-233">POP-233</a> Exclude 2 t shirts products from POP-5<br>relates to <a href="https://driperium.atlassian.net/browse/POP-300">POP-300</a> PDP Loading time -- POP-5?<br>relates to <a href="https://driperium.atlassian.net/browse/POP-379">POP-379</a> Implement test winner POP-5 - v2<br>relates to <a href="https://driperium.atlassian.net/browse/POP-832">POP-832</a> Birthday Weeks Theme 2026 - Adjustments<br>relates to <a href="https://driperium.atlassian.net/browse/POP-849">POP-849</a> Adjust 100% perso POP-5<br>relates to <a href="https://driperium.atlassian.net/browse/POP-971">POP-971</a> adjust 100% perso of POP-5 ( second dev task) <br>relates to <a href="https://driperium.atlassian.net/browse/POP-1024">POP-1024</a> display real images instead of color swatches - adjustment 100% perso pop-5<br>relates to <a href="https://driperium.atlassian.net/browse/POP-1124">POP-1124</a> [Research Hub] something wrong with color swatch on Popeia</td></tr><tr><td class="lbl">Sub-tasks:</td><td>POP-54 Validate POP-5</td></tr></table><h3>Attachments:</h3><ul><li>Reference_Desktop.png (Sadia Zaman Osheen, 20/Feb/26 12:52 PM)</li><li>Reference_Mobile.png (Sadia Zaman Osheen, 20/Feb/26 12:52 PM)</li><li>Screenshot 2026-03-16 214227.png (Dhee Chowdhury, 16/Mar/26 4:57 PM)</li><li>Screenshot_54.png (Dhee Chowdhury, 10/Mar/26 3:26 PM)</li><li>Screenshot_55.png (Dhee Chowdhury, 10/Mar/26 3:26 PM)</li><li>Screenshot_58.png (Dhee Chowdhury, 01/Apr/26 9:51 AM)</li><li>Variant_Desktop.png (Sadia Zaman Osheen, 20/Feb/26 12:52 PM)</li><li>Variant_Mobile.png (Sadia Zaman Osheen, 20/Feb/26 12:52 PM)</li></ul><h3>Comments (37):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 13/Feb/26 3:36 PM<br><p>Hi Melina Hess , I have the following queries for this ticket:</p>
+<ol>
+	<li>On this PDP: <a href="https://popeia.de/products/gestreiftes-langarmshirt-aus-bio-baumwolle-in-pink-rot">https://popeia.de/products/gestreiftes-langarmshirt-aus-bio-baumwolle-in-pink-rot</a> , the 7th color variant is not working. Could you please advise how we should handle this?</li>
+	<li>On the same PDP, the 14th color variant does not have a clear product image: <a href="https://ibb.co.com/F49LHSLC">Screenshot</a>. Could you please share your suggestion on how to proceed?</li>
+	<li>Additionally, the 18th variant does not have a model image: <a href="https://ibb.co.com/HfRv3ghz">Screenshot</a>. Please let me know your recommendation for this case.</li>
+</ol>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Feb/26 10:31 AM<br><p>Sadia Zaman Osheen </p>
+<ol>
+	<li>you can ignore this, please just leave the color variant out</li>
+	<li>ok then for now we just use the model image</li>
+	<li>then for now we just use the flat lay image, i will have to disucss this with the client separately to provide additional content</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/Feb/26 11:24 AM<br><p>hey Sadia Zaman Osheen </p>
+<p>pls see my comment in figma</p>
+<p>pls provide a rounded variant of the product images for both mobile + desktop</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 19/Feb/26 11:25 AM<br><p>Melina Hess Looking into it.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Feb/26 12:22 PM<br><p>hi Sadia Zaman Osheen </p>
+<p>we will do an ABC test:</p>
+<p>variant 1:</p>
+<p>beige, rounded with model images</p>
+<p>variant 2:</p>
+<p>beige, rounded with product images</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 20/Feb/26 12:25 PM<br><p>Melina Hess Okay, thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 23/Feb/26 11:05 AM<br><p>Hi Melina Hess Can you give us the content sheet for each of the products and its color variant? </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Feb/26 12:25 PM<br><p>Anshara Chowdhury </p>
+<p>is there no way we can dynamically fetch the images?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 24/Feb/26 3:33 PM<br><p>Melina Hess Maybe possible, the developer who picks it up will be able to tell for sure.</p>
+<ol>
+	<li>In that case, we need to fix which image we are going to use from the image gallery of each product for Var b and Var C. Because for different products, the model image and product image are placed in different positions in the image gallery.<br/>
+for example:<br/>
+<a href="https://popeia.de/products/gestreiftes-langarmshirt-aus-bio-baumwolle-in-pink-rot">https://popeia.de/products/gestreiftes-langarmshirt-aus-bio-baumwolle-in-pink-rot</a> - model image is placed in 1st position and product image is placed in 2nd position<br/>
+<a href="https://popeia.de/products/langarmshirt-aus-bio-baumwolle-in-rot">https://popeia.de/products/langarmshirt-aus-bio-baumwolle-in-rot</a> - model image is placed in 2nd position and product image does not exist <br/>
+<a href="https://popeia.de/products/langarmshirt-aus-bio-baumwolle-in-off-white">https://popeia.de/products/langarmshirt-aus-bio-baumwolle-in-off-white</a> - model image is placed in 1st position and product image is placed in 3rd position</li>
+	<li>Do we target all PDPs?</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Feb/26 12:40 PM<br><p>Anshara Chowdhury </p>
+<ol>
+	<li>ok, is there also a way to work with alt tags?</li>
+	<li>nope - we exclude gift card PDP and all Set PDPs. so basically we exclude all pdps which do not have the color selection</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 25/Feb/26 2:02 PM<br><p>Melina Hess Hey can I create a feasibility ticket for this? I think its better to know if this is feasibile at all rather than sending it to the dev board</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Feb/26 6:23 PM<br><p>Anshara Chowdhury yea sure, pls set the cost to internal</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 02/Mar/26 8:35 AM<br><p>Hi Melina Hess Flagging this ticket till we get the asset sheet. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 02/Mar/26 8:35 AM<br><p>[embedded image] Flag added </p>
+<p>Asset missing</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Mar/26 9:45 AM<br><p>Anshara Chowdhury yea. my coworker and i are currently workin on it</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 03/Mar/26 3:06 PM<br><p>[embedded image] Flag removed </p>
+<p>content done</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 03/Mar/26 3:06 PM<br><p>hi Anshara Chowdhury </p>
+<p>content sheet has been finalized</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 04/Mar/26 12:35 PM<br><p>Melina Hess Hi </p>
+<p>I have gone through the excel sheet and I cannot find the model/ product image for this PDP under Hemdbluse - <a href="https://popeia.de/products/hemdbluse-aus-bio-baumwolle-in-weiss">https://popeia.de/products/hemdbluse-aus-bio-baumwolle-in-weiss</a></p>
+<p>Also we will not target any pages that are not in the excel sheet.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 05/Mar/26 12:08 AM<br><p>Anshara Chowdhury </p>
+<p>product image: <a href="https://popeia.de/cdn/shop/files/Hemdbluseweiss.png?v=1716285941&amp;width=1000">https://popeia.de/cdn/shop/files/Hemdbluseweiss.png?v=1716285941&amp;width=1000</a></p>
+<p>model image: <a href="https://popeia.de/cdn/shop/files/Hemdbluseweisslifestyle.png?v=1716285941&amp;width=1000">https://popeia.de/cdn/shop/files/Hemdbluseweisslifestyle.png?v=1716285941&amp;width=1000</a></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rabeya Akter</b> - 10/Mar/26 10:38 AM<br><p>Hi Melina Hess ,</p>
+<p>We need a confirmation for this ticket:</p>
+<p>In row 49, there is no image link added for Column C(Model image). For reference: <a href="https://screenrec.com/share/6G3LaCitdQ">https://screenrec.com/share/6G3LaCitdQ</a>  <br/>
+Could you please provide us image URL for this PDP? or should we display the color swatches instead of the model image? </p>
+<p>Please let us know. Thanks!</p>
+<p>cc: Dhee Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 10/Mar/26 11:56 AM<br><p>Rabeya Akter i just updated the link thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Dhee Chowdhury</b> - 10/Mar/26 3:26 PM<br><p>Hi Melina Hess ,<br/>
+I hope you are doing well.<br/>
+So, test runs for the de language, but some PDP URLs in the assets list differ from the actual URLs used in DE.</p>
+<p>For example, in row 85 the assets list contains:<br/>
+<a href="https://popeia.de/en/products/balaclava-merino-wool-royal-blue">https://popeia.de/en/products/balaclava-merino-wool-royal-blue</a> </p>
+<p>However, in de the URL becomes:<br/>
+<a href="https://popeia.de/products/balaclava-aus-merinowolle-koenigsblau">https://popeia.de/products/balaclava-aus-merinowolle-koenigsblau</a> </p>
+<p>Because of this mismatch, we cannot correctly match the PDP and the color swatches are not updated with the corresponding images. We also noticed multiple PDPs with similar behavior.</p>
+<p>Additionally, when switching the language (EN ↔ DE), the swatch URLs are not reflected after the page reload.</p>
+<p>To support this, we would need both EN and DE PDP URLs for each product in the assets list. We can update the list manually on our side, which would require approximately 3–5 additional hours.</p>
+<p>Please let us know your thoughts on this.</p>
+<p>Thanks</p>
+<p>the link that’s included in the assets list: </p>
+<p>[embedded image]</p>
+<p>the link in german and not included in the assets list: </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 10/Mar/26 3:57 PM<br><p>Dhee Chowdhury </p>
+<p>we only need it for language = DE if possible</p>
+<p>pls feel free to manually update it yourself</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Dhee Chowdhury</b> - 11/Mar/26 3:12 PM<br><p>Melina Hess ,<br/>
+We set the targeting for this experiment only with DE domain. However, in some scenarios, when we switch between language the hrefs of inside the color swathes contain links from EN. For this, we need to make the asset for urls from both domains. I hope this makes sense.</p>
+<p>video: <a href="https://echologyxcom-my.sharepoint.com/:v:/g/personal/dhee_echologyx_com/IQDGqZuSuR4MT4X_7iTY5tWsAanLsA1Qf_IxoIiCVhLweJE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=evWehW">11.03.2026_20.08.24_REC.mp4</a></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Dhee Chowdhury</b> - 12/Mar/26 2:18 PM<br><p>Hi Melina Hess ,<br/>
+I hope you are doing well.<br/>
+Regarding Issue #7 in QA doc:<br/>
+The highlighted border for each PDP’s color swatch depends on the active class from Control. However, for some PDPs in Control, the active class is not being added even though the corresponding PDP is currently displayed. As a result, the highlighted border is not shown for those PDPs.</p>
+<p>This would need to be fixed in Control. On our end, we are displaying the highlighted border only when the active class is present. I hope this is okay. </p>
+<p>Thanks.</p>
+<p>active class present demo: <a href="https://echologyxcom-my.sharepoint.com/:v:/g/personal/dhee_echologyx_com/IQAkinBibbscR7vkqkoTsldRAWf0-E4Wb9FucP_Pw73kD64?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=sOuYRb">12.03.2026_19.08.22_REC.mp4</a><br/>
+active class not present demo: <a href="https://echologyxcom-my.sharepoint.com/:v:/g/personal/dhee_echologyx_com/IQAWBu2MFqW7SpD_X0k1CBKiAQZRvSt4ktqGpB9hAJj_4x0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=hQfQUz">12.03.2026_19.10.11_REC.mp4</a><br/>
+CC: Rabeya Akter </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 12/Mar/26 10:56 PM<br><p>Dhee Chowdhury ok we can ignore this for now.</p>
+<p>if client says anything about it i will create a separate ticket</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Dhee Chowdhury</b> - 16/Mar/26 4:57 PM<br><p>Hi Melina Hess , <br/>
+I hope you are doing well.<br/>
+Initially, PDPs were targeted only if they were included in the assets list. However, we noticed that this approach prevented some swatches from being updated with images even when the images were available in the content assets.</p>
+<p>To address this, the targeting logic was updated so that a PDP is targeted if at least one of its color swatches matches an entry in the assets content.</p>
+<p>Additionally, we observed that some PDPs contain extra color swatches that are not present in the assets list. Handling updated targeting logic and potential swatch variations, introduced additional complexity. As a result, an additional 1.5 hours were required to properly handle these scenarios. I hope this is okay.</p>
+<p>Please let us know if this updated targeting approach works for you. </p>
+<p>Thanks.</p>
+<p>extra swatches: </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Mar/26 9:55 AM<br><p>Dhee Chowdhury thats ok thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Mar/26 12:20 PM<br><p>I adjusted the mapping sheet</p>
+<p>all rows highlighted in green must pls be added</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 17/Mar/26 12:22 PM<br><p>FYI Dhee Chowdhury Rabeya Akter </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/Mar/26 10:36 AM<br><p>preview link sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 31/Mar/26 2:32 PM<br><p>hey guys</p>
+<p>Rabeya Akter Dhee Chowdhury Myeen Uddin </p>
+<p>as discussed, the client has updated some images. can you pls update all the image links which you can see in this tab (update swatches): <a href="https://docs.google.com/spreadsheets/d/1N6ee3GBKqhYtmavJEcrCe48XhQrcbq37lpLmTA0QCuE/edit?gid=1271950841#gid=1271950841">https://docs.google.com/spreadsheets/d/1N6ee3GBKqhYtmavJEcrCe48XhQrcbq37lpLmTA0QCuE/edit?gid=1271950841#gid=1271950841</a>  </p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 31/Mar/26 2:33 PM<br><p>Melina Hess Dhee Chowdhury  is on sick leave today . he will pick this up once he comes back </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 31/Mar/26 2:38 PM<br><p>Myeen Uddin sure</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Dhee Chowdhury</b> - 01/Apr/26 9:51 AM<br><p>HiMelina Hess,<br/>
+Just a quick confirmation:</p>
+<p>In the updated assets list, for the Model Image and Flatlay Image columns, we see “passt” in some rows and blanks in some (specifically under Model Image). Should we interpret both cases as no changes required, meaning the existing image links should be used?<br/>
+CC: Rabeya Akter <br/>
+Thanks.<br/>
+reference: </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Apr/26 12:49 PM (edited 01/Apr/26 12:50 PM)<br><p>Dhee Chowdhury ah my bad, exactly those columns can be ignored, no adjustment needed there. so the existing image links are fine</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Apr/26 6:04 PM<br><p>preview link sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/POP-5</p></body></html>

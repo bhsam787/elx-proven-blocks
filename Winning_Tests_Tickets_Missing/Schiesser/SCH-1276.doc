@@ -1,0 +1,129 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-1276] Display promo message on cart page more prominently</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-1276">SCH-1276</a>] Display promo message on cart page more prominently</h2><p>Created: 27/Apr/26 4:30 PM &nbsp; Updated: 21/May/26 11:54 AM &nbsp; Resolved: 21/May/26 7:56 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed, high-priority-unit, waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<hr />
+<p><b>Variation B:</b></p>
+<ul>
+	<li>On the Cart page, the discount percentage and discount code should be added as per the prototype.</li>
+	<li>When the user copies the code, the discount code would be copied and they will see a confirmation text (Kopiert) and it will stay for 3 seconds for bot. We have implemented the same behavior in the ticket. <a href="https://driperium.atlassian.net/browse/SCH-14">https://driperium.atlassian.net/browse/SCH-14</a><a href="https://screenrec.com/share/YFg9n0Mvt6">https://screenrec.com/share/YFg9n0Mvt6</a></li>
+	<li>For Variation B, we will keep the marked area in red clickable: <a href="https://screenrec.com/share/aO1fnUzieN">https://screenrec.com/share/aO1fnUzieN</a></li>
+</ul>
+<p><b>Variation C:</b></p>
+<p>Same as Variation B, except for the following:</p>
+<ul>
+	<li>The design and the content should be followed as per the figma design</li>
+	<li>We will keep the marked area in blue clickable: <a href="https://screenrec.com/share/G5clF7dp4j">https://screenrec.com/share/G5clF7dp4j</a></li>
+</ul>
+<hr />
+<p><b>Note:</b></p>
+<p>Pfingst Aktion</p>
+<ul>
+	<li>Period: 21.05.-25.05.2026)</li>
+	<li>Coupon code: 26PFINGST20</li>
+	<li>Discount: 20% off for 2 or more products</li>
+</ul>
+<p><b>High priority ticket</b></p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Cart Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p>
+<p>Empty Cart drawer will not get targeted</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p>Add the following goals in ABlyft:</p>
+<ul>
+	<li>Click on discount code (Variant B, Variant C)</li>
+	<li>Apply discount code (Control, Variant B, Variant C)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we display the active promotion and promo code prominently on the cart page in addition to the PDP,<br/>
+THEN the ARPU will increase,<br/>
+BECAUSE reintroducing the promotion at the cart stage reduces memory friction, increases promo-code redemption and prevents users from abandoning the purchase due to uncertainty about how to claim the offer (Recall Reduction, Goal Reinforcement, Checkout Confidence).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/cUgAiUestzuL1fz4OCM1KW/SCH-1276-%7C-Display-promo-message-on-cart-page-more-prominently?node-id=8-1866&amp;t=ItxYKIPi2qigCPZm-1">https://www.figma.com/design/cUgAiUestzuL1fz4OCM1KW/SCH-1276-%7C-Display-promo-message-on-cart-page-more-prominently?node-id=8-1866&amp;t=ItxYKIPi2qigCPZm-1</a></p>
+<p>Desktop: <a href="https://www.figma.com/design/cUgAiUestzuL1fz4OCM1KW/SCH-1276-%7C-Display-promo-message-on-cart-page-more-prominently?node-id=103-111&amp;t=ItxYKIPi2qigCPZm-1">https://www.figma.com/design/cUgAiUestzuL1fz4OCM1KW/SCH-1276-%7C-Display-promo-message-on-cart-page-more-prominently?node-id=103-111&amp;t=ItxYKIPi2qigCPZm-1</a></p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-904">https://driperium.atlassian.net/browse/SCH-904</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-721">https://driperium.atlassian.net/browse/SCH-721</a></li>
+</ul>
+<p>100% Personalization:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-875">https://driperium.atlassian.net/browse/SCH-875</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-762">https://driperium.atlassian.net/browse/SCH-762</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-411">https://driperium.atlassian.net/browse/SCH-411</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-762">https://driperium.atlassian.net/browse/SCH-762</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="https://www.schiesser.com/warenkorb/">https://www.schiesser.com/warenkorb/</a> </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://schiesser.com">https://schiesser.com</a></p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1JefS8MT2-z4fTgLG6BVOEmZfilOigA48/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1JefS8MT2-z4fTgLG6BVOEmZfilOigA48/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>4</td></tr><tr><td class="lbl">Design Time Spent:</td><td>4.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Mohammad Shoaib</td></tr><tr><td class="lbl">Dev Estimation:</td><td>12</td></tr><tr><td class="lbl">Developer:</td><td>Ricko Shaha</td></tr><tr><td class="lbl">Development Time Spent:</td><td>11.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-05-13</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-05-07</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Salma Fariha</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>3</td></tr><tr><td class="lbl">End date (test):</td><td>2026-05-27</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>2</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-06-04</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p>Var-1: <a href="https://www.schiesser.com/index.php?lang=0&amp;ablyft_preview=60949445_51910234">https://www.schiesser.com/index.php?lang=0&amp;ablyft_preview=60949445_51910234</a> <br/>
+Var-2: <a href="https://www.schiesser.com/index.php?lang=0&amp;ablyft_preview=60949445_97432187">https://www.schiesser.com/index.php?lang=0&amp;ablyft_preview=60949445_97432187</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Rabeya Akter</td></tr><tr><td class="lbl">QA Estimation:</td><td>5.5</td></tr><tr><td class="lbl">QA Time Spent:</td><td>5.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-05-21</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>88200</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-1324">SCH-1324</a> SCH-1276 | Display promo message on cart page more prominently is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1325">SCH-1325</a> Resolve a new Comment in SCH-1276 | Display promo message on cart page more prominently<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1332">SCH-1332</a> Resolve a new Comment in SCH-1276 | Display promo message on cart page more prominently<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1333">SCH-1333</a> Resolve a new Comment in SCH-1276 | Display promo message on cart page more prominently<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1349">SCH-1349</a> Resolve a new Comment in SCH-1276 | Display promo message on cart page more prominently<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1368">SCH-1368</a> Resolve a new Comment in SCH-1276 | Display promo message on cart page more prominently<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1372">SCH-1372</a> Resolve a new Comment in SCH-1276 | Display promo message on cart page more prominently<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1373">SCH-1373</a> Resolve a new Comment in SCH-1276 | Display promo message on cart page more prominently<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1381">SCH-1381</a> Resolve a new Comment in SCH-1276 | Display promo message on cart page more prominently<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1390">SCH-1390</a> Resolve a new Comment in SCH-1276 | Display promo message on cart page more prominently<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1392">SCH-1392</a> SCH-1276 | Display promo message on cart page more prominently is Ready to Launch.</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-1330 Validate SCH-1276</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Mohammad Shoaib, 07/May/26 10:31 PM)</li><li>Desktop_Variant 1.png (Mohammad Shoaib, 07/May/26 10:35 PM)</li><li>Desktop_Variant 2.png (Mohammad Shoaib, 07/May/26 10:35 PM)</li><li>image-20260507-075051.png (Melina Hess, 07/May/26 9:50 AM)</li><li>image-20260508-110444.png (Tamanna Zubairi Sana, 08/May/26 1:04 PM)</li><li>Mobile_Reference.png (Mohammad Shoaib, 07/May/26 10:31 PM)</li><li>Mobile_Variant 1.png (Mohammad Shoaib, 07/May/26 10:36 PM)</li><li>Mobile_Variant 2.png (Mohammad Shoaib, 07/May/26 10:31 PM)</li><li>Screenshot 2026-05-08 at 12.45.02.png (Melina Hess, 08/May/26 12:45 PM)</li><li>Screenshot 2026-05-11 at 12.01.32.png (Melina Hess, 11/May/26 12:01 PM)</li></ul><h3>Comments (24):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/May/26 9:50 AM<br><p>Mohammad Shoaib Myeen Uddin </p>
+<p>fyi: the order of the menu items was not to our standards. i just adjusted it but in the future make sure this doesnt happen again</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Shoaib</b> - 07/May/26 10:11 AM<br><p>Melina Hess Sorry about that. It was actually okay before, it may have been changed accidentally while adding the handoff. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/May/26 12:08 PM<br><p>test changed to A/B/C test</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 08/May/26 12:23 PM<br><p>Hi Melina Hess , hope you are doing well. </p>
+<ol>
+	<li>During the time of the design, the discount percentage was 15% and the code was May25 as you can see on the baaner: <a href="https://screenrec.com/share/wsB2uN8I03">https://screenrec.com/share/wsB2uN8I03</a>  , but right now the discount percentage is 20% and the discount code is 26MUM20. So should we fetch the discount percentage and the discount code dynamically?</li>
+	<li>For Vartaion 1, we will keep the marked area in red clickable:<a href="https://screenrec.com/share/axflZJjpw3">https://screenrec.com/share/axflZJjpw3</a>  and for Variation 2, we will keep the marked area in blue clickable: <a href="https://screenrec.com/share/O7E0FHVBUq">https://screenrec.com/share/O7E0FHVBUq</a> . I hope that’s okay with you.</li>
+</ol>
+<p>Kindly provide your feedback. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/May/26 12:45 PM<br><p>Tamanna Zubairi Sana messaged you on slack</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 08/May/26 1:04 PM<br><p>Hi Melina Hess , replied you on Slack, kindly check it. </p>
+<p>[embedded image]</p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 11/May/26 12:01 PM<br><p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 11/May/26 1:52 PM<br><ol>
+	<li><em>Should the promo message on the cart page be displayed only when a men’s product is added (either alone or combined with other categories such as women’s or accessories), or should it always appear regardless of the products in the cart?</em>  <b>→ this depends on the promotion. for the upcoming promotion i currently assume it will apply to all products - regardless, the banner should always appear regardless of products in the cart</b></li>
+	<li><em>Should the provided coupon code and discount percentage be implemented statically, or should they be dynamically pulled from the bar?</em>  <b>→ pull dynamically from the bar</b></li>
+	<li><em>Additionally, it would be helpful if you could provide the campaign link, as we need to apply the coupon code in the discount field and verify whether the goal for code application is being triggered correctly. →</em>  <b>I will try to get that link</b></li>
+	<li><em>For Variation B, we will keep the marked area in red clickable:</em> <a href="https://screenrec.com/share/aO1fnUzieN"><em>08.05.2026_17.11.04_REC</em></a>   <em>and for Variation C, we will keep the marked area in blue clickable:</em> <a href="https://screenrec.com/share/G5clF7dp4j"><em>08.05.2026_17.11.53_REC</em></a>  <em>→</em> <b>Yes thats ok</b></li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 13/May/26 12:31 PM<br><p>Hi Melina Hess , do we have any update regarding the discount code, discount percentage and campaign link? It would be better if you can provide us with the information as soon as possible as this ticket has a hard deadline of 21.05.<br/>
+Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 14/May/26 5:55 PM (edited 14/May/26 6:07 PM)<br><p>Pfingst Aktion</p>
+<ul>
+	<li>Period: 21.05.-25.05.2026)</li>
+	<li>Hexcode:  #377e82</li>
+	<li>Coupon code: 26PFINGST20</li>
+	<li>Discount: 20% off for 2 or more products</li>
+</ul></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 14/May/26 6:03 PM<br><p>cc Tamanna Zubairi Sana </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 15/May/26 4:04 PM<br><p>Ricko Shaha Rabeya Akter <br/>
+this experiment needs to go before 21st may </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 18/May/26 10:23 AM<br><p>reminder Ricko Shaha </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 18/May/26 1:32 PM<br><p>Hi Melina Hess. Hope you’re doing well.<br/>
+I have few questions regarding this experiment.<br/>
+When we apply coupon code the at <tt>Geschenkgutschein oder Rabattcode?</tt> section it reloads and the coupon code gets applied/failed. When a valid coupon code is applied <tt>Geschenkgutschein oder Rabattcode?</tt> this section doesn’t show anymore at reload. Should we target the experiment in this case as there is no option to apply the code?<br/>
+Reference Video: <a href="https://screenrec.com/share/x2BInSqbl5">https://screenrec.com/share/x2BInSqbl5</a> <br/>
+Another question regarding the goal <tt>Apply discount code (Control, Variant B, Variant C),</tt> should we only fire the goal upon only when a valid goal is applied or only if the coupon code of the variation is applied?<br/>
+Please let us know your thought regarding this.<br/>
+Thanks.<br/>
+CC. Salma Fariha </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/May/26 4:20 PM<br><p>Ricko Shaha the coupon code 26PFINGST20 cannot be applied at the moment as schiesser has time sensitive settings which means the code will only become valid on 21.05.</p>
+<p>we should follow control behavior in regards to the <tt>Geschenkgutschein oder Rabattcode?</tt> section.</p>
+<p>in regards to the goal: pls only fire when the disocunt 26PFINGST20 was applied</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 18/May/26 4:27 PM<br><p>Melina Hess <br/>
+<b>we should follow control behavior in regards to the</b> <tt>Geschenkgutschein oder Rabattcode?</tt> <b>section:</b><br/>
+does that mean we should target and show our variation when this section shows and don’t target and show anything if the section isn’t present? does this sound right?</p>
+<p><b>in regards to the goal: pls only fire when the disocunt 26PFINGST20 was applied:</b><br/>
+does this mean we fire the goals only from variation or from control as well? which one to follow?<br/>
+ also QA won’t be able to verify the goal as <tt>26PFINGST20</tt> this isn’t a valid code right now. is this okay with you.</p>
+<p>Please let us know your thoughts regarding this.<br/>
+Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/May/26 10:38 PM<br><p>Ricko Shaha </p>
+<p>yes. if the control behaves this way after a discount was applied then the variant must behave this way as well.</p>
+<p>we fire this goal for control and variant</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/May/26 12:05 PM<br><p>hey Ricko Shaha Rabeya Akter Myeen Uddin </p>
+<p>the client just informed me about a last minute copy change: the copy in the discount code changes to:</p>
+<p>variant 1: Spare 20% auf Alles mit dem Code:</p>
+<p>variant 2: 20% Rabatt auf Alles</p>
+<p>→ I adjusted this in the mobile handoff</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 19/May/26 12:28 PM<br><p><b>QA Note:</b><br/>
+As the code <tt>26PFINGST20</tt> isn’t valid right now we won’t be able to verify the goal <tt>Apply Discount Code</tt> with that right now. For now we will check this with a valid discount code <tt>4mdpaxh</tt> which is applicable when this product  <a href="https://www.schiesser.com/kinderbekleidung-maedchen-unterwaesche-leggings-leggings-2er-pack-dunkelblau-95-5.html?size=98">https://www.schiesser.com/kinderbekleidung-maedchen-unterwaesche-leggings-leggings-2er-pack-dunkelblau-95-5.html?size=98</a> exist in cart. When QA is over, please inform me to set the dicount to original one so that we can check on the original dicount code.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/May/26 4:09 PM<br><p>if you need updated preview link pls use this one: &#91;https://www.schiesser.com/?trcpid=395-13335-220899&amp;trcpn=PLP Inlay | Pfingsten | 2026 Test for Melina|https://www.schiesser.com/?trcpid=395-13335-220899&amp;trcpn=PLP%20Inlay%20%7C%20Pfingsten%20%7C%202026%20Test%20for%20Melina&#93;</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rabeya Akter</b> - 19/May/26 4:31 PM<br><p>Hi Melina Hess,</p>
+<p>Please note that, during overlap testing, we noticed that <a href="https://driperium.atlassian.net/browse/SCH-721">https://driperium.atlassian.net/browse/SCH-721</a>, is currently showing as paused in the tool. Therefore, we are excluding this test from overlap checking.</p>
+<p>Additionally, a hover effect has been added over the clickable area on both variations, as discussed with the designer. For reference: <a href="https://screenrec.com/share/2jV0HiCd5U">https://screenrec.com/share/2jV0HiCd5U</a> </p>
+<p>Hope this is okay with you. Thanks!</p>
+<p>cc: Ricko Shaha </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/May/26 4:42 PM<br><p>Rabeya Akter ok thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rabeya Akter</b> - 20/May/26 2:05 PM<br><p>Hi Melina Hess ,</p>
+<p>An additional 30 minutes were required during the re-QA phase. Hope this is okay. Thanks!</p>
+<p>cc: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/May/26 3:46 PM<br><p>preview link sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-1276</p></body></html>

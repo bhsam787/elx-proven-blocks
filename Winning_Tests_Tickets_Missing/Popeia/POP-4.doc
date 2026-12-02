@@ -1,0 +1,264 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[POP-4] Add quick ATC on PLPs / Product Reco Sliders</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/POP-4">POP-4</a>] Add quick ATC on PLPs / Product Reco Sliders</h2><p>Created: 06/Feb/26 2:48 PM &nbsp; Updated: 24/Jun/26 12:34 PM &nbsp; Resolved: 27/Apr/26 10:17 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Popeia</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<p>pls note: we have to set this test up per device, so we create 2 experiments.</p>
+<p>Mobile: A/B test</p>
+<p>Desktop: A/B/C test</p>
+<p>Mobile Test(A/B test):</p>
+<pre>GIVEN the user navigates to any plp, the search results page or any page which has a product recommendation slider
+WHEN the user looks at the product card
+THEN a quick atc is added
+AND
+WHEN the user clicks on the quick atc
+THEN a configuration modal opens. we will not display the quantity selector or the colors in that modal. on default, the first (available) size is preselected. sold out sizes are clickable and open the back in stock newsletter sign up.
+  Please note: when the user clicks in the black background or the x, then the configuration modal closes.
+AND
+WHEN the user has configured a size and clicks the atc button
+THEN the configuration modal closes, the product is added to the cart and the cart drawer opens (to indicate successfully added to cart action)</pre>
+<p>Notes:</p>
+<ul>
+	<li>Clicking the quick Add to Cart button will opens a configuration modal without quantity selector or color selection.</li>
+	<li>The configuration modal will not include an image slider.</li>
+	<li>The configuration modal will maintain a minimum gap of 148px between the pop-up and the top of the viewport.</li>
+	<li>Clicking the product title and image will redirect the user to the respective PDP(review star will be unclickable).</li>
+	<li>Clicking on “Auf Warteliste setzen” will open the “Mich erinnern” pop-up. The pop-up will have <b>rounded corners in Var</b> .The overall functionality ,contents (text and emoji) and behavior of the pop-up will remain consistent with the control.</li>
+	<li>If no size selection is available on the PDP, clicking “Add to Cart” will add the product directly to the cart with a single click without opening the configuration modal (e.g., <a href="https://popeia.de/products/geschenkbox">https://popeia.de/products/geschenkbox</a> , <a href="https://popeia.de/collections/beanies-caps">https://popeia.de/collections/beanies-caps</a> , <a href="https://popeia.de/collections/beanies-schals">https://popeia.de/collections/beanies-schals</a> ).</li>
+	<li>A low-stock note will be displayed for products that have low quantity available.</li>
+	<li>The size that is preselected on the respective PDP will also be preselected in the configuration modal <a href="https://screenrec.com/share/sGgdA1R3QZ">https://screenrec.com/share/sGgdA1R3QZ</a> .</li>
+	<li>Badges will not be displayed on the image slider or the popup image on both desktop and mobile.</li>
+</ul>
+<hr />
+<p>Desktop Test( A/B/C test):</p>
+<p>the only difference between the variants is that in one variant we add the color selection to the configuration pop up</p>
+<pre>GIVEN the user navigates to any plp, the search results page or any page which has a product recommendation slider
+WHEN the user looks at the product card
+THEN a quick atc is added
+AND
+WHEN the user clicks on the quick atc
+THEN a configuration pop up conatining an image slider (same as on pdp) opens. we will not display the quantity selector in that pop up. on default, the first (available) size (an in variant 1: color) is preselected. sold out sizes are clickable and when clicking on them open the back in stock newsletter sign up.
+  Please note: when the user clicks in the black background or the x, then the configuration pop up closes.
+AND
+WHEN the user has configured a size (and in variant 1: color) and clicks the atc button
+THEN the configuration pop up closes, the product is added to the cart and the cart drawer opens (to indicate successfully added to cart action)</pre>
+<p>Note:</p>
+<ul>
+	<li>Variant B includes color selection in the configuration popup, whereas Variant C does not include color selection in the configuration popup.</li>
+	<li>Clicking the Quick Add to Cart button opens a configuration popup that includes an image slider, consistent with the one displayed on the PDP; the slider layout design will be updated according to the latest design</li>
+	<li>Images can be dragged to navigate through the slider.</li>
+	<li>Clicking the <b>product title</b> will redirect the user to the respective PDP(review star will be unclickable).</li>
+	<li>If both size or color selections are unavailable on the PDP, clicking “Add to Cart” will add the product directly to the cart with a single click without opening the configuration modal (e.g., , <a href="https://popeia.de/collections/beanies-caps">https://popeia.de/collections/beanies-caps</a>  ).</li>
+	<li>The image slider(Desktop) should update to display images corresponding to the selected color, similar to the control <a href="https://screenrec.com/share/eQBvxpU3jM">https://screenrec.com/share/eQBvxpU3jM</a> .</li>
+	<li>The size that is preselected on the respective PDP will be preselected in the configuration modal <a href="https://screenrec.com/share/sGgdA1R3QZ">https://screenrec.com/share/sGgdA1R3QZ</a> If no size is available , in this case also control preselection will be persisted in the configuration modal.</li>
+	<li>Badges will not be displayed on the image slider or the popup image on both desktop and mobile.</li>
+	<li>The color selection indicator will also be displayed in the respective configuration modal. Please refer to the figma design.</li>
+</ul>
+<p><b>Note:</b></p>
+<p>Investigation may be required to determine whether it is possible to display image thumbnails instead of color swatches in the Quick ATC popup when this test runs with <a href="https://driperium.atlassian.net/browse/POP-5.”">https://driperium.atlassian.net/browse/POP-5.”</a> and let Melina inform if it is not possible. If it is possible, please let Melina know how much effort would be required .</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://popeia.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Sitewide except checkout&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p>
+<ul>
+	<li><b>If possible, only the PLP, search results pages, or pages that contain a product recommendation slider will be targeted. Pages like this one will not be targeted:</b><br/>
+<a href="https://popeia.de/pages/waschtipps-strick?_pos=2&amp;_psq=w&amp;_ss=e&amp;_v=1.0">https://popeia.de/pages/waschtipps-strick?_pos=2&amp;_psq=w&amp;_ss=e&amp;_v=1.0</a> </li>
+	<li>Search Drawer will be excluded from the targeting <a href="https://screenrec.com/share/rFoTMn1Xfs">https://screenrec.com/share/rFoTMn1Xfs</a> .</li>
+</ul></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p>Add the following goal to ABlyft:</p>
+<ul>
+	<li>Click quick ATC (variant)</li>
+	<li>Navigate to a PDP from a PLP (click product on PLP; control + variant)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir jedes Produkt auf der PLP mit einem Quick-Add-to-Cart-Button versehen, <br/>
+DANN steigt die Conversion Rate, <br/>
+WEIL ein signifikanter Teil der Nutzer sich auf der PLP bereits im Handlungsmodus befindet und durch zusätzliche Klicks auf die PDP unnötig ausgebremst wird. Der Quick-ATC reduziert diese Reibung, schützt bestehendes Kaufmomentum und ermöglicht es Nutzern, eine bereits mental getroffene Entscheidung sofort in Handlung zu übersetzen.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/rLMH5dVY6e5S6xSFFF0FJV/POP-4-%7C-Add-quick-ATC-on-PLPs---Product-Reco-Sliders?node-id=8-1866&amp;t=TjweFnFwB72U82ed-1">https://www.figma.com/design/rLMH5dVY6e5S6xSFFF0FJV/POP-4-%7C-Add-quick-ATC-on-PLPs---Product-Reco-Sliders?node-id=8-1866&amp;t=TjweFnFwB72U82ed-1</a> <br/>
+Desktop: <a href="https://www.figma.com/design/rLMH5dVY6e5S6xSFFF0FJV/POP-4-%7C-Add-quick-ATC-on-PLPs---Product-Reco-Sliders?node-id=103-111&amp;t=TjweFnFwB72U82ed-1">https://www.figma.com/design/rLMH5dVY6e5S6xSFFF0FJV/POP-4-%7C-Add-quick-ATC-on-PLPs---Product-Reco-Sliders?node-id=103-111&amp;t=TjweFnFwB72U82ed-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/POP-2">https://driperium.atlassian.net/browse/POP-2</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-3">https://driperium.atlassian.net/browse/POP-3</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-5">https://driperium.atlassian.net/browse/POP-5</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-34">https://driperium.atlassian.net/browse/POP-34</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-8">https://driperium.atlassian.net/browse/POP-8</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-9">https://driperium.atlassian.net/browse/POP-9</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>PLP, the search results page or Any page which has a product recommendation slider</p>
+<p>PDPs:(I am listing the PDPs with the different scenarios which need to be followed )</p>
+<p>Group 1: No size or color swatch present</p>
+<p><a href="https://popeia.de/products/kindness-totebag">https://popeia.de/products/kindness-totebag</a> </p>
+<p><a href="https://popeia.de/products/geschenkbox">https://popeia.de/products/geschenkbox</a> </p>
+<p>Group 2: Scarf and Beenie</p>
+<p><a href="https://popeia.de/products/schal-aus-merinowolle-blau">https://popeia.de/products/schal-aus-merinowolle-blau</a> </p>
+<p><a href="https://popeia.de/products/cap-in-dunkelgruen">https://popeia.de/products/cap-in-dunkelgruen</a> </p>
+<p>Group 3: First size is not available</p>
+<p><a href="https://popeia.de/products/poloshirt-gestreift-im-set-in-schwarz-off-white">https://popeia.de/products/poloshirt-gestreift-im-set-in-schwarz-off-white</a> </p>
+<p><a href="https://popeia.de/products/langarmshirt-gestreift-im-set-in-bordeaux-off-white">https://popeia.de/products/langarmshirt-gestreift-im-set-in-bordeaux-off-white</a> </p>
+<p><a href="https://popeia.de/products/kindness-sweater-aus-bio-baumwolle-in-pink">https://popeia.de/products/kindness-sweater-aus-bio-baumwolle-in-pink</a> </p>
+<p> Group 4: No Size is available</p>
+<p><a href="https://popeia.de/products/stricksocken-3er-set-beige-lila-rot">https://popeia.de/products/stricksocken-3er-set-beige-lila-rot</a> </p>
+<p>Group 5: Socken PDP</p>
+<p><a href="https://popeia.de/products/the-tennis-ankle-socken-aus-bio-baumwolle-mit-blauen-streifen?variant=44498463719688">https://popeia.de/products/the-tennis-ankle-socken-aus-bio-baumwolle-mit-blauen-streifen?variant=44498463719688</a> </p>
+<p>PLP:</p>
+<p><a href="https://popeia.de/collections/shop?page=3">https://popeia.de/collections/shop?page=3</a> </p>
+<p><a href="https://popeia.de/collections/sets?page=1">https://popeia.de/collections/sets?page=1</a> </p>
+<p><a href="https://popeia.de/collections/sale">https://popeia.de/collections/sale</a> </p>
+<p><a href="https://popeia.de/collections/t-shirts-1">https://popeia.de/collections/t-shirts-1</a> </p>
+<p><a href="https://popeia.de/collections/hemdblusen">https://popeia.de/collections/hemdblusen</a> </p>
+<p><a href="https://popeia.de/collections/winter-basics-2025?_pos=1&amp;_psq=w&amp;_ss=e&amp;_v=1.0">https://popeia.de/collections/winter-basics-2025?_pos=1&amp;_psq=w&amp;_ss=e&amp;_v=1.0</a> </p>
+<p>Search Result page:</p>
+<p><a href="https://popeia.de/search?q=s&amp;type=product">https://popeia.de/search?q=s&amp;type=product</a> </p>
+<p>Cart Page:</p>
+<p><a href="https://popeia.de/cart">https://popeia.de/cart</a> </p>
+<p>HP: <a href="https://popeia.de/">https://popeia.de/</a> </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://shop.com/">https://shop.com/</a> </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1YH75N4Bbor6psztiEBNubufdOJExKkhj/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1YH75N4Bbor6psztiEBNubufdOJExKkhj/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>4</td></tr><tr><td class="lbl">Design Estimation:</td><td>12</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>18</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Sadia Zaman Osheen</td></tr><tr><td class="lbl">Dev Estimation:</td><td>79</td></tr><tr><td class="lbl">Developer:</td><td>Avishek Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>79</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-02-05</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-04-13</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Salma Fariha</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>8.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-06-23</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>9</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>1</td></tr><tr><td class="lbl">Loop Counter:</td><td>2</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>2</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-02-27</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p>Mobile: <a href="https://popeia.de/?ablyft_preview=69251556_32667150">https://popeia.de/?ablyft_preview=69251556_32667150</a> <br/>
+Desktop:<br/>
+V1: <a href="https://popeia.de/?ablyft_preview=47977552_12508031">https://popeia.de/?ablyft_preview=47977552_12508031</a> <br/>
+V2: <a href="https://popeia.de/?ablyft_preview=47977552_64386413">https://popeia.de/?ablyft_preview=47977552_64386413</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Imtihan Rahman</td></tr><tr><td class="lbl">QA Estimation:</td><td>20</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 2.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>25.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-04-27</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>471600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/POP-43">POP-43</a> POP-4 | Add quick ATC on PLPs / Product Reco Sliders is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-44">POP-44</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-46">POP-46</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-49">POP-49</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-61">POP-61</a> POP-4 | Add quick ATC on PLPs / Product Reco Sliders is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-63">POP-63</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-69">POP-69</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-76">POP-76</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-79">POP-79</a> POP-4 | Add quick ATC on PLPs / Product Reco Sliders is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-81">POP-81</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-90">POP-90</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-91">POP-91</a> POP-4 | Add quick ATC on PLPs / Product Reco Sliders is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-101">POP-101</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-106">POP-106</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-109">POP-109</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-110">POP-110</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-111">POP-111</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-112">POP-112</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-113">POP-113</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-114">POP-114</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-157">POP-157</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-174">POP-174</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-176">POP-176</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-193">POP-193</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-209">POP-209</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-225">POP-225</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-244">POP-244</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-247">POP-247</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-254">POP-254</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-270">POP-270</a> POP-4 | Add quick ATC on PLPs / Product Reco Sliders is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-281">POP-281</a> Resolve a new Comment in POP-4 | Add quick ATC on PLPs / Product Reco Sliders<br>relates to <a href="https://driperium.atlassian.net/browse/POP-282">POP-282</a> POP-4 | Add quick ATC on PLPs / Product Reco Sliders is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-343">POP-343</a> Add Austria to the target segment in all running tests<br>relates to <a href="https://driperium.atlassian.net/browse/POP-425">POP-425</a> Implement test winner POP-4 Mobile</td></tr><tr><td class="lbl">Sub-tasks:</td><td>POP-103 Validate POP-4</td></tr></table><h3>Attachments:</h3><ul><li>image-20260309-081454.png (Salma Fariha, 09/Mar/26 9:14 AM)</li><li>image-20260309-081649.png (Salma Fariha, 09/Mar/26 9:16 AM)</li><li>image-20260325-082304.png (Avishek Chowdhury, 25/Mar/26 9:23 AM)</li><li>image-20260408-164955.png (Melina Hess, 08/Apr/26 6:50 PM)</li><li>image-20260413-114149.png (Avishek Chowdhury, 13/Apr/26 1:43 PM)</li><li>image-20260421-103927.png (Avishek Chowdhury, 21/Apr/26 12:41 PM)</li><li>image-20260421-103956.png (Avishek Chowdhury, 21/Apr/26 12:41 PM)</li><li>image-20260421-104034.png (Avishek Chowdhury, 21/Apr/26 12:41 PM)</li><li>Reference_Desktop.png (Sadia Zaman Osheen, 03/Mar/26 12:35 AM)</li><li>Reference_Mobile.png (Sadia Zaman Osheen, 03/Mar/26 12:35 AM)</li><li>Screenshot 2026-02-26 at 16.51.34.png (Melina Hess, 26/Feb/26 4:52 PM)</li><li>Screenshot 2026-02-26 at 16.52.10.png (Melina Hess, 26/Feb/26 4:52 PM)</li><li>Variant_Desktop.png (Sadia Zaman Osheen, 03/Mar/26 12:35 AM)</li><li>Variant_Mobile.png (Sadia Zaman Osheen, 03/Mar/26 12:35 AM)</li></ul><h3>Comments (51):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/Feb/26 4:44 PM (edited 19/Feb/26 4:45 PM)<br><p>hi Sadia Zaman Osheen </p>
+<p>i left a comment in the figma</p>
+<p>thanks</p>
+<p>and one more comment on my end: after adding a product via quick atc, then the cart drawer must open to indicate the successfully added to cart stage</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 19/Feb/26 4:45 PM<br><p>Melina Hess Looking into it.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 19/Feb/26 5:00 PM<br><p> Melina Hess I have a quick question. For variant 2, should I use model images for color selection? Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Feb/26 10:51 AM<br><p>Sadia Zaman Osheen no the current control’s color swatches</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 20/Feb/26 10:55 AM<br><p>Melina Hess Okay, thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Feb/26 2:41 PM<br><p>hey Sadia Zaman Osheen </p>
+<p>mobile is final but desktop i need a new final updated version of the final layout the client prefers</p>
+<p>see the comments in the figma</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 24/Feb/26 2:53 PM<br><p>Melina Hess Looking into it, thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 24/Feb/26 7:26 PM (edited 24/Feb/26 7:45 PM)<br><p>Hi Melina Hess , I have two questions:</p>
+<ol>
+	<li>Will we keep the quantity selector for desktop in Variants 1 and 2?</li>
+	<li>For Variant 2, will the ATC button appear on hover, or will it remain visible by default like in Variant 1?</li>
+</ol>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Feb/26 3:16 PM<br><p>Sadia Zaman Osheen </p>
+<ol>
+	<li>no pls remove them</li>
+	<li>visible on default</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 25/Feb/26 3:43 PM<br><p>Melina Hess Okay, thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Feb/26 6:33 PM<br><p>hey Sadia Zaman Osheen </p>
+<p>I left a comment in desktop</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 25/Feb/26 7:00 PM<br><p>Melina Hess Looking into it.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Feb/26 4:52 PM<br><p>hi Sadia Zaman Osheen </p>
+<p>sorry, I looked at the desktop version and on my end I still cannot see the correct desktop screens in the handoff.</p>
+<p>desktop variant 1 should be like this: popup with color selection</p>
+<p>[embedded image]</p>
+<p>and desktop variant 2 should be like this: pop up without color selection</p>
+<p>[embedded image]</p>
+<p>→ please move those screens to the page desktop handoff</p>
+<p>thank you</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Feb/26 4:53 PM<br><p>Sadia Zaman Osheen also please note: the correct atc wording is: IN DEN WARENKORB LEGEN</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 26/Feb/26 7:06 PM<br><p>Melina Hess Working on it.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Mar/26 4:22 PM<br><p>hi Sadia Zaman Osheen </p>
+<p>pls complete the design with the following remark:</p>
+<p>please decrease the size of the quick ATC icon in all states (regular plp product card and cards in sliders)</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 02/Mar/26 4:25 PM<br><p>Melina Hess Working on it.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 04/Mar/26 10:37 AM<br><p>Hi Melina Hess </p>
+<p>1.Should the image slider(Desktop) update to display images corresponding to the selected color, similar to the control <a href="https://screenrec.com/share/eQBvxpU3jM">https://screenrec.com/share/eQBvxpU3jM</a> ?</p>
+<p>2.Should badges be displayed within the slider (desktop) and on the image (mobile), given that they are not shown on the PDP slider in the control? If yes, should the badges appear on all images within the slider <a href="https://screenrec.com/share/X4rbG9AHsF">https://screenrec.com/share/X4rbG9AHsF</a> ?</p>
+<p>3.The size that is preselected on the respective PDP will be preselected in the configuration modal <a href="https://screenrec.com/share/sGgdA1R3QZ">https://screenrec.com/share/sGgdA1R3QZ</a> , right? If no size is available , in this case also contrrol preselection will be persisted in the configuration modal.</p>
+<p>Plaese share your thoght regarding these.</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Mar/26 12:28 AM<br><p>Sadia Zaman Osheen we need another design adjustment the client decided completely different again, sorry</p>
+<p>on desktop they wanna go back to the old variant (48x48) → for all states (including product reco) but now they wanna have the smaller icons on mobile - so that means revert desktop back to its original and instead decrease mobile, can you pls adjust this?</p>
+<p>thank u</p>
+<p>cc Salma Fariha </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Mar/26 12:29 AM<br><p>Salma Fariha </p>
+<ol>
+	<li>yes</li>
+	<li>no, we dont need to display the badges within the image slider</li>
+	<li>correct</li>
+</ol>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 06/Mar/26 8:02 AM<br><p>Melina Hess Working on it.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 06/Mar/26 10:22 AM<br><p>Hi Melina Hess , I have updated the desktop ATC buttons to 48×48 px and the mobile ATC buttons to 32×32 px.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 06/Mar/26 2:40 PM<br><p>Melina Hess , should I remove the ‘Best Seller’ and ‘Discount’ badges from the design? Please let me know. Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 09/Mar/26 9:08 AM<br><p>Sadia Zaman Osheen no you can keep it in there</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 09/Mar/26 9:13 AM (edited 09/Mar/26 9:16 AM)<br><p>Melina Hess jUst to reconfirm, then we will not show any badge on the image slider(desktop viewport) but will display on image for mobile viewport, right?</p>
+<p>[embedded image]</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 09/Mar/26 9:54 AM<br><p>Salma Fariha </p>
+<p>nah then lets change this, we dont show it mobile and we dont show it desktop to keep consistency</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 09/Mar/26 10:39 AM<br><p>Melina Hess I have removed the badges from the designs, thanks.</p>
+<p>cc: Salma Fariha </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 09/Mar/26 1:56 PM (edited 09/Mar/26 2:09 PM)<br><p>Melina Hess Hi , just to let you inform</p>
+<p>1. we are not including search drawer as part of this test <a href="https://screenrec.com/share/rFoTMn1Xfs">https://screenrec.com/share/rFoTMn1Xfs</a> . </p>
+<p>2.Also, regarding the targeting, if possible we will keep the targeting as: <b>PLP, the search results page or Any page which has a product recommendation slider</b>  ,Otherwise keep it sitewide except checkout. Hope these are okay to you.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 09/Mar/26 4:46 PM<br><p>Salma Fariha </p>
+<ol>
+	<li>no we exclude the search drawer</li>
+	<li>ok</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 25/Mar/26 9:23 AM<br><p>Hi Melina Hess, hope you’re doing well. I need a confirmation here regarding set products:</p>
+<p>We’ve found some mix set products on the PLP. Clicking on these cards does not redirect to a PDP. Instead, it leads to a selection page where users must choose products from different categories. The data for these also comes from a Shopify app block, so showing this information in the configurator modal is not feasible. <a href="https://screenrec.com/share/CUs4QVN031">https://screenrec.com/share/CUs4QVN031</a> </p>
+<p>[embedded image]</p>
+<p>In this case, should we exclude all set products from showing the quick ATC button, or only exclude these specific mix set products that have this limitation?</p>
+<p>Please let us know your preference. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Mar/26 9:48 AM<br><p>Avishek Chowdhury yea pls exclude set products</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 01/Apr/26 4:18 PM<br><p>Hi Melina Hess, hope you’re doing well.</p>
+<p>This test will not be compatible with <a href="https://driperium.atlassian.net/browse/POP-5">https://driperium.atlassian.net/browse/POP-5</a> due to differences in targeting. <a href="https://driperium.atlassian.net/browse/POP-5">https://driperium.atlassian.net/browse/POP-5</a> runs only on PDPs, so we’re unable to access the model images that used to replace color swatches in that test on other pages for our test.</p>
+<p>Hope this is okay with you. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Apr/26 6:09 PM<br><p>Avishek Chowdhury </p>
+<p>I see. how much more effort would it be to make them compatible? (including target segment change in pop.5)</p>
+<p>will need to know this info before i make a final decision</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 02/Apr/26 11:38 AM<br><p>Melina Hess  Here’s a breakdown of the effort required:</p>
+<p>In <a href="https://driperium.atlassian.net/browse/POP-5">https://driperium.atlassian.net/browse/POP-5</a>, there are currently two variations (A/B/C test). These would need to be made compatible with our test, specifically with Variation B, where we display the color swatches (since in Variation C no swatches are shown).</p>
+<p>Additionally, 
+    
+                <a href="https://driperium.atlassian.net/browse/POP-5">
+            [embedded image]
+            POP-5
+        </a>
+                                                    Done
+            
+ currently targets only PDPs, so the targeting would need to be expanded to match our test. Along with that, the code for both variations would need adjustments to ensure they work correctly on non-PDP pages and that the required dataset can be accessed by our test.</p>
+<p>On our side, we would then need to adapt our logic based on each 
+    
+                <a href="https://driperium.atlassian.net/browse/POP-5">
+            [embedded image]
+            POP-5
+        </a>
+                                                    Done
+            
+ variation to ensure full compatibility.</p>
+<p>Considering all of this, the effort would be roughly 8–10 hours of development time, plus additional QA effort to properly test 
+    
+                <a href="https://driperium.atlassian.net/browse/POP-5">
+            [embedded image]
+            POP-5
+        </a>
+                                                    Done
+            
+ after these changes.</p>
+<p>Please let us know your thoughts. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Apr/26 12:21 PM<br><p>Avishek Chowdhury ok then we do <ins><b>not</b></ins> do compatibility with <a href="https://driperium.atlassian.net/browse/POP-5">https://driperium.atlassian.net/browse/POP-5</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Imtihan Rahman</b> - 08/Apr/26 1:45 PM<br><p>Hi Melina Hess, need a confirmation,<br/>
+For desktop, in the AC, it is mentioned that "sold out sizes are clickable and when clicking on them open the back in stock newsletter sign up". <br/>
+But the design suggests that for sold-out sizes, the CTA changes to "Auf Warteliste setzen," and clicking it opens the newsletter. <br/>
+<a href="https://screenrec.com/share/ezoDYAUsfL">https://screenrec.com/share/ezoDYAUsfL</a> <br/>
+Which one should be implemented?<br/>
+cc: Avishek Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/Apr/26 6:50 PM<br><p>Imtihan Rahman </p>
+<p>same as in control and the design, this please:</p>
+<p>when a product size is sold out, the user still can click on it. cta auf warteliste setzen appears.</p>
+<p>clicking on auf warteliste setzen opens the back in stock sign up</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 13/Apr/26 1:43 PM<br><p>Hi Melina Hess, hope you’re doing well. I need a confirmation here regarding issue no 9 in QA Doc.</p>
+<p>For a sold-out product present in the PLP or search result page, should we not show quick ATC button for that card?</p>
+<p>[embedded image]</p>
+<p>Please let us know your thought on this. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Apr/26 4:11 PM<br><p>Avishek Chowdhury when all color variants / the entire product is sold out we do not display the quick atc</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 17/Apr/26 2:03 PM<br><p>Avishek Chowdhury  is on sick leave for last two days . he will pick this up once he comes back <br/>
+CC: Melina Hess </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Imtihan Rahman</b> - 20/Apr/26 5:53 PM (edited 20/Apr/26 5:54 PM)<br><p>Hi Melina Hess, need a confirmation,<br/>
+A conflict is noticed during re-qa with <a href="https://driperium.atlassian.net/browse/POP-120">https://driperium.atlassian.net/browse/POP-120</a> which was recently made live. Since for 120, the gallery is exposed in PDP, and we are fetching the PDP section into this test’s modal, the design breaks in the image gallery whenever both tests are bucketed together.<br/>
+<a href="https://screenrec.com/share/jlQkaOvyFB">https://screenrec.com/share/jlQkaOvyFB</a> <br/>
+As per the dev, after some investigation, we have to exclude 120 from this test, just like <a href="https://driperium.atlassian.net/browse/POP-5">https://driperium.atlassian.net/browse/POP-5</a>.<br/>
+Please let us know if we should proceed with the exclusion.<br/>
+Thanks.<br/>
+cc: Avishek Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Apr/26 6:11 PM<br><p>Imtihan Rahman can you elaborate why a quick ATC button is not comaptible with sch-120? </p>
+<p>that really doesn't make sense to me. the quick ATC is not displayed on the desktop PDP main image gallery so why do we run into compatibility issues here </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 21/Apr/26 12:41 PM (edited 21/Apr/26 12:42 PM)<br><p>Melina Hess , In some PDPs there is a recommended section where we’re also implementing the Quick ATC button on product cards. </p>
+<p>[embedded image]</p>
+<p>The issue occurs when our test is bucketed together with <a href="https://driperium.atlassian.net/browse/POP-120">https://driperium.atlassian.net/browse/POP-120</a>, which changes the main image slider of the pdp page into a grid.</p>
+<p>[embedded image]</p>
+<p>Because of this, when clicking Quick ATC in the recommended section, it fetches grid images instead of the slider images from the respective PDP.</p>
+<p>[embedded image]</p>
+<p> We’ve investigated this extensively since yesterday for hours and attempted to override the grid back into a slider, but this leads to broken functionality.</p>
+<p>Given this, we suggest mutually excluding these two tests to avoid conflicts.</p>
+<p>Please let us know if this approach works for you. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Apr/26 7:53 PM<br><p>Avishek Chowdhury okay. but one question: do we have a solution to implement this if both test variants are a winner?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 22/Apr/26 11:00 AM<br><p>Melina Hess, We’ve further investigated this issue and finally we’ve sorted this out from <a href="https://driperium.atlassian.net/browse/POP-120">https://driperium.atlassian.net/browse/POP-120</a>. We alsohad to modified code for that test(
+    
+                <a href="https://driperium.atlassian.net/browse/POP-120">
+            [embedded image]
+            POP-120
+        </a>
+                                                    Done
+            
+) and now the issue is resolved. We don’t have to exclude anymore. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 22/Apr/26 5:36 PM<br><p>Avishek Chowdhury awesome thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Imtihan Rahman</b> - 22/Apr/26 6:03 PM<br><p>Note: Required 5 extra QA hours due to multiple phase of Re-QA, larger scope than expected due to overlap with tests outside the ones mentioned in AC, such as POP_5, POP_120, POP_147. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Apr/26 4:56 PM<br><p>preview link sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Apr/26 12:09 AM<br><p>hey Avishek Chowdhury Imtihan Rahman Myeen Uddin </p>
+<p>client thinks the add to cart icons are too big on desktop - can we decrease their size from 48px x 48px to --&gt; 36px x 36px?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Imtihan Rahman</b> - 24/Apr/26 1:12 PM<br><p>Hi Melina Hess ,<br/>
+We have updated the cart icons on desktop to 36x36px. Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Apr/26 1:25 PM<br><p>preview link sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/POP-4</p></body></html>

@@ -1,0 +1,149 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[CHE-269] Display reviews on HP and PLP - A/B/C test</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/CHE-269">CHE-269</a>] Display reviews on HP and PLP - A/B/C test</h2><p>Created: 23/Apr/26 12:23 AM &nbsp; Updated: 11/Jun/26 10:22 PM &nbsp; Resolved: 14/May/26 5:19 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Cherries</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>In this test, we are going to add reviews info on Homepage and PLPs, for both Mobile and Desktop devices.</li>
+	<li>In the PLPs or HP, on the product cards, below the product image,<br/>
+Currently in control site there are - product badge, product title text, color and price.<br/>
+We are going to add the reviews stars and amount of reviews, above the price info.</li>
+	<li>The difference between Variation 1 and 2 is that,<br/>
+The color of the review stars are different in the two variations.</li>
+	<li>When we click on the newly added reviews section on the product cards (both reviews stars and amount of reviews),<br/>
+We will be redirected to that specific PDP.<br/>
+We will not be auto-scrolled down to the reviews section on the PDP. (just PDP redirect)</li>
+</ul>
+<p>We need to set-up two different tests for this.<br/>
+In ABlyft please set up one test for US only and another test for the other targeted countries.</p>
+<p>Targeted language for different countries:<br/>
+For Germany; language → DE, EN<br/>
+For Netherlands; language → NL, EN<br/>
+For Australia, Canada, UK and US; language → EN</p>
+<p>Confirmation update:<br/>
+Homepage product cards will be targeted as well.<br/>
+Netherlands should be kept as targeted country as well, it’s language will be NL.<br/>
+Comment link - <a href="https://driperium.atlassian.net/browse/CHE-269?focusedCommentId=94065">https://driperium.atlassian.net/browse/CHE-269?focusedCommentId=94065</a></p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;www.getfitcherries.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;, &#39;Australia&#39;, &#39;Canada&#39;, &#39;Netherlands&#39;, &#39;UK&#39;, &#39;US&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;, &#39;en&#39;, &#39;nl&#39;&#93;<br/>
+Page: &#91;&#39;PLP&#39;, &#39;Homepage&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we display star ratings and review counts directly on PLP product cards, <br/>
+THEN the ARPU will increase<br/>
+BECAUSE visible peer validation at the earliest browsing stage reduces perceived risk, enables effortless product comparison, and triggers the bandwagon effect - users interpret a strong rating as proof that the fit worked for women like them, which is the single largest anxiety driver in this category.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/i1L6UI09AiOudl0RVyqWbR/CHE-269-%7C-Display-reviews-on-PLP?node-id=8-1866&amp;t=j6paJ6YCKpsCGYPX-1">https://www.figma.com/design/i1L6UI09AiOudl0RVyqWbR/CHE-269-%7C-Display-reviews-on-PLP?node-id=8-1866&amp;t=j6paJ6YCKpsCGYPX-1</a>  <br/>
+Desktop: <a href="https://www.figma.com/design/i1L6UI09AiOudl0RVyqWbR/CHE-269-%7C-Display-reviews-on-PLP?node-id=103-111&amp;t=j6paJ6YCKpsCGYPX-1">https://www.figma.com/design/i1L6UI09AiOudl0RVyqWbR/CHE-269-%7C-Display-reviews-on-PLP?node-id=103-111&amp;t=j6paJ6YCKpsCGYPX-1</a>  </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-270">https://driperium.atlassian.net/browse/CHE-270</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-280">https://driperium.atlassian.net/browse/CHE-280</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Home page: <a href="https://getfitcherries.com/">https://getfitcherries.com/</a></p>
+<p>And, all PLPs.<br/>
+Example URLs: (dev note - please check any 1 url since the product card layout is the same for all PLPs)</p>
+<ol>
+	<li><a href="https://getfitcherries.com/collections/bestsellers">https://getfitcherries.com/collections/bestsellers</a></li>
+	<li><a href="https://getfitcherries.com/collections/bhs">https://getfitcherries.com/collections/bhs</a></li>
+	<li><a href="https://getfitcherries.com/collections/bundles">https://getfitcherries.com/collections/bundles</a></li>
+	<li><a href="https://getfitcherries.com/collections/underwear">https://getfitcherries.com/collections/underwear</a></li>
+	<li><a href="https://getfitcherries.com/collections/swimwear">https://getfitcherries.com/collections/swimwear</a></li>
+	<li><a href="https://getfitcherries.com/collections/lounge">https://getfitcherries.com/collections/lounge</a></li>
+	<li><a href="https://getfitcherries.com/collections/24-7-lift-push-up-bra">https://getfitcherries.com/collections/24-7-lift-push-up-bra</a></li>
+	<li><a href="https://getfitcherries.com/collections/date-night-lace-push-up-bra">https://getfitcherries.com/collections/date-night-lace-push-up-bra</a></li>
+	<li><a href="https://getfitcherries.com/collections/1-1-gratis">https://getfitcherries.com/collections/1-1-gratis</a></li>
+	<li><a href="https://getfitcherries.com/collections/all-products">https://getfitcherries.com/collections/all-products</a></li>
+</ol></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://shop.com/">https://shop.com/</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>1</td></tr><tr><td class="lbl">Design Estimation:</td><td>4</td></tr><tr><td class="lbl">Design Time Spent:</td><td>3</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Tasneem Qureshi</td></tr><tr><td class="lbl">Dev Estimation:</td><td>12.5</td></tr><tr><td class="lbl">Developer:</td><td>Ricko Shaha</td></tr><tr><td class="lbl">Development Time Spent:</td><td>12.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-04-16</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-04-30</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Shahan Ali Pranto</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>2.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-06-08</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>1</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>1</td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-05-08</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p>US: <a href="https://getfitcherries.com/collections/bestsellers?ablyft_preview=31056530_24421034">https://getfitcherries.com/collections/bestsellers?ablyft_preview=31056530_24421034</a> </p>
+<p>Others: <a href="https://getfitcherries.com/collections/bestsellers?ablyft_preview=95258451_48120458">https://getfitcherries.com/collections/bestsellers?ablyft_preview=95258451_48120458</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Mohammad Sohag</td></tr><tr><td class="lbl">QA Estimation:</td><td>8</td></tr><tr><td class="lbl">QA Time Spent:</td><td>9.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-05-14</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>99000</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/CHE-285">CHE-285</a> CHE-269 | Display reviews on PLP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-301">CHE-301</a> Resolve a new Comment in CHE-269 | Display reviews on PLP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-302">CHE-302</a> Resolve a new Comment in CHE-269 | Display reviews on PLP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-307">CHE-307</a> Resolve a new Comment in CHE-269 | Display reviews on PLP - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-337">CHE-337</a> Resolve a new Comment in CHE-269 | Display reviews on HP and PLP - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-338">CHE-338</a> Resolve a new Comment in CHE-269 | Display reviews on HP and PLP - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-340">CHE-340</a> Resolve a new Comment in CHE-269 | Display reviews on HP and PLP - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-351">CHE-351</a> CHE-269 | Display reviews on HP and PLP - A/B/C test is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-429">CHE-429</a> Implement test winner CHE-269</td></tr><tr><td class="lbl">Sub-tasks:</td><td>CHE-296 Validate CHE-269</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_reference.png (Tasneem Qureshi, 27/Apr/26 5:32 PM)</li><li>Desktop_Variant 01.png (Tasneem Qureshi, 27/Apr/26 5:32 PM)</li><li>Desktop_Variant 02.png (Tasneem Qureshi, 27/Apr/26 5:32 PM)</li><li>Mobile_reference.png (Tasneem Qureshi, 27/Apr/26 5:32 PM)</li><li>Mobile_Variant 1.png (Tasneem Qureshi, 27/Apr/26 5:32 PM)</li><li>Mobile_Variant 2.png (Tasneem Qureshi, 27/Apr/26 5:32 PM)</li></ul><h3>Comments (14):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Apr/26 3:24 PM<br><p>Tasneem Qureshi </p>
+<p>we will do an abc test with both variants</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 28/Apr/26 3:59 PM (edited 28/Apr/26 4:02 PM)<br><p>Hi Melina Hess <br/>
+We need some confirmations for this test:</p>
+<ol>
+	<li>Will the newly added reviews section on the product cards, be clickable?<br/>
+If yes, after click, will the user direct to the PDP and auto scroll down to the reviews section?</li>
+	<li>For this test, we see that the shop country and languages info in the target segment are stated as:<br/>
+Shop Country: &#91;&#39;Germany&#39;, &#39;Australia&#39;, &#39;Canada&#39;, &#39;Netherlands&#39;, &#39;UK&#39;, &#39;US&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;, &#39;en&#39;, &#39;fr&#39;, &#39;nl&#39;, &#39;be&#39;&#93;
+	<ul>
+		<li>Can you kindly let us know if these information are correct?<br/>
+This is because:
+		<ul>
+			<li>We have only had 'de', 'en' languages in the previous CHE tests.</li>
+			<li>We see that 'fr' language is stated, but shop country France is not stated.</li>
+			<li>Please let us know for which country, the language will be 'be'.</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li>Regarding the product cards that will be targegeted on the PLPs,<br/>
+We see that, similar product cards are also present on the Homepage.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/1f9v20shFd">https://screenrec.com/share/1f9v20shFd</a>  <br/>
+And so, 
+	<ul>
+		<li>Will Homepage be also targeted?</li>
+		<li>Or it should be a PLP test only?</li>
+	</ul>
+	</li>
+</ol>
+<p>Please let us know, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 28/Apr/26 4:01 PM<br><p>Shahan Ali Pranto </p>
+<ol>
+	<li>yes clickable. on click redirect user to pdp. no need to autoscroll down to review section, just to top of pdp</li>
+	<li>ah ok, then only de and en language</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 28/Apr/26 4:10 PM<br><p>Hi Melina Hess <br/>
+Thanks for the feedback!</p>
+<ol>
+	<li>Since we will target only <b>de</b> and <b>en</b> language now,<br/>
+Shall we keep the shop country 'Netherlands' now? Or shall we remove it?<br/>
+In previous tests, we had it as - 'Germany', 'UK', 'US', 'Australia', 'Canada'
+	<ol>
+		<li>If we keep ‘Netherlands', shall it’s language be DE?</li>
+	</ol>
+	</li>
+	<li>Also please let us know regarding the newly added question 3 in the original comment above.</li>
+</ol>
+<p>Please let us know, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 29/Apr/26 11:29 AM<br><p>Shahan Ali Pranto </p>
+<ol>
+	<li>no pls eep shop country NL and language NL</li>
+	<li>yes HP as well and if we have product recommendation sliders on PDPs, then also on PDPs</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 29/Apr/26 11:48 AM<br><p>Hi Melina Hess <br/>
+Ok noted, thanks for the update!</p>
+<p>Please note that, <br/>
+We see that there are review stars <b>already present</b> for the product cards in Search results page and PDP recommendation sliders .<br/>
+Therefore, we are not targeting the product cards in these pages.</p>
+<p>But since the product cards in the HP have no review stars, we are extending the test targeting to HP as well.</p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 29/Apr/26 11:54 AM<br><p>Shahan Ali Pranto great thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 07/May/26 4:36 PM<br><p>Hi Melina Hess. Hope you’re doing well.</p>
+<p>While fixing the issue related to clicking on the rating, we encountered some intermittent issues caused by the rating snippet library blocking the review click interaction.</p>
+<p>As a workaround, we implemented the behavior by triggering a click on the product card title when the user clicks on the rating section. Because of this approach, a brief focus state may be visible for a fraction of a second before the user is redirected to the PDP.</p>
+<p>We explored alternative solutions but could not find a more reliable way to achieve the expected behavior within the current setup.</p>
+<p>Hope this is okay with you.</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 07/May/26 4:41 PM<br><p>Hi Melina Hess Please note that:<br/>
+When the region and language are cross-checked, the experiment will only then be triggered. Ex- If the region is Germany and the language is En, the test will not trigger at that time. If the region is Germany and the language is DE, the test will trigger.<br/>
+I needed 1.5 additional hours due to the complexity of the site. Hope this will be okay with you.</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/May/26 8:12 PM<br><p>Mohammad Sohag can you explain why we dont trigger if the location = de and the language = en?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/May/26 8:13 PM<br><p>Ricko Shaha okay</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 08/May/26 10:11 AM<br><p>Hi Melina Hess <br/>
+As per confirmation about the targeted languages, we have followed this logic for the: <br/>
+Targeted languages as per the targeted countries:</p>
+<p>For Germany; language → DE<br/>
+For Netherlands; language → NL<br/>
+For Australia, Canada, UK and US; language → EN</p>
+<p>We have made the targeted languages specific to their country because,<br/>
+Otherwise it would be inappropriately targeted, for example -<br/>
+NL language being targeted for US country.<br/>
+Or, DE language being targeted for Canada.</p>
+<p>Therefore,<br/>
+Please let us know if you want to add more targeted languages per targeted countries.<br/>
+For example:<br/>
+For Germany; language → DE, EN<br/>
+For Netherlands; language → NL, EN</p>
+<p>Thanks!</p>
+<p>cc: Mohammad Sohag </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/May/26 12:34 PM<br><p>Shahan Ali Pranto </p>
+<p>pls add this:</p>
+<p>For Germany; language → DE, EN<br/>
+For Netherlands; language → NL, EN</p>
+<p>that should be enough thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/May/26 2:48 PM<br><p>preview sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/CHE-269</p></body></html>

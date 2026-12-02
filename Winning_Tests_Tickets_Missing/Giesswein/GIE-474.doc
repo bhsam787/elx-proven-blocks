@@ -1,0 +1,58 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[GIE-474] Update visual layout of gender category images on HP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/GIE-474">GIE-474</a>] Update visual layout of gender category images on HP</h2><p>Created: 05/Feb/25 10:30 PM &nbsp; Updated: 22/Jul/25 9:32 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Giesswein</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to the hp
+WHEN the user scrolls below the hero banner and looks at the category section
+THEN the category section is visually updated
+AND
+THEN a 6th category is added
+AND
+WHEN the user clicks onto any category image
+THEN the user is redirected to the respective gender page</pre></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.giesswein.com/&#39;&#93; <br/>
+ Shop Country: &#91;&#39;Germany&#39;&#93; <br/>
+ Language: &#91;&#39;de&#39;&#93;  <br/>
+ Page: &#91;&#39;Homepage&#39;&#93;, <br/>
+ Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>GIVEN the user navigates to the hp<br/>
+WHEN the user scrolls below the hero banner<br/>
+THEN targeting must be triggered</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we update the visual layout of gender category images on the homepage  <br/>
+THEN the ARPU will increase  <br/>
+BECAUSE the improved design can create a stronger emotional connection with users, fostering brand loyalty and encouraging repeat purchases. (Emotional Design)</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Design: <a href="https://www.figma.com/design/XCRwAazDP4AzoVUtz1w3jO/GIE-474-%7C-Update-visual-layout-of-gender-category-images-on-HP?node-id=8-1866&amp;t=y2pLNmETcvH6laPD-1">https://www.figma.com/design/XCRwAazDP4AzoVUtz1w3jO/GIE-474-%7C-Update-visual-layout-of-gender-category-images-on-HP?node-id=8-1866&amp;t=y2pLNmETcvH6laPD-1</a> <br/>
+Sheets:</p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with
+	<ul>
+		<li><a href="https://driperium.atlassian.net/browse/GIE-479">https://driperium.atlassian.net/browse/GIE-479</a> AND</li>
+		<li><a href="https://driperium.atlassian.net/browse/GIE-449">https://driperium.atlassian.net/browse/GIE-449</a> AND</li>
+		<li><a href="https://driperium.atlassian.net/browse/GIE-442">https://driperium.atlassian.net/browse/GIE-442</a> AND</li>
+		<li><a href="https://driperium.atlassian.net/browse/GIE-431">https://driperium.atlassian.net/browse/GIE-431</a></li>
+	</ul>
+	</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="https://www.giesswein.com/">https://www.giesswein.com/</a> </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to the homepage: &lt;<a href="https://giesswein.com/">https://giesswein.com/</a>&gt;  <br/>
+2. scroll below the hero banner</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: &lt;<a href="https://www.figma.com/design/XCRwAazDP4AzoVUtz1w3jO/GIE-474-%7C-Update-visual-layout-of-gender-category-images-on-HP?node-id=1905-29&amp;p=f&amp;t=m0ruHZUTfO3C8iu4-0">https://www.figma.com/design/XCRwAazDP4AzoVUtz1w3jO/GIE-474-%7C-Update-visual-layout-of-gender-category-images-on-HP?node-id=1905-29&amp;p=f&amp;t=m0ruHZUTfO3C8iu4-0</a>&gt; </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>8</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 4.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>7</td></tr><tr><td class="lbl">Designer:</td><td>Sabrina Sultana Tanaaz</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-02-12</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-03-12</td></tr><tr><td class="lbl">End date (test):</td><td>2025-04-25</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>4</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-03-06</td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-03-26</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>25200</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/GIE-492">GIE-492</a> GIE-474 | implement: Update visual layout of gender category images on HP</td></tr><tr><td class="lbl">Sub-tasks:</td><td>GIE-482 Validate GIE-474</td></tr></table><h3>Attachments:</h3><ul><li>Control Desktop.png (Sabrina Sultana Tanaaz, 03/Mar/25 5:35 PM)</li><li>Control Mobile.png (Sabrina Sultana Tanaaz, 03/Mar/25 5:35 PM)</li><li>Variante Mobile - Damen.png (Sabrina Sultana Tanaaz, 03/Mar/25 5:35 PM)</li><li>Variante_Desktop - Damen.png (Sabrina Sultana Tanaaz, 03/Mar/25 5:35 PM)</li></ul><h3>Comments (5):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sabrina Sultana Tanaaz</b> - 07/Feb/25 11:48 AM<br><p>This test has been picked by me.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Feb/25 1:55 PM<br><p>hi Sabrina Sultana Tanaaz </p>
+<p>I left comment in figma</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 28/Feb/25 2:47 PM<br><p>hi Sabrina Sultana Tanaaz </p>
+<p>I need a second version of both mobile and desktop, pls see my comments in figma</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 03/Mar/25 4:20 PM<br><p>hii Sabrina Sultana Tanaaz </p>
+<p>pls see my comments in the figma and complete the assets</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 25/Mar/25 8:31 AM<br><p>Test: <a href="https://app.ablyft.com/experiments/30286964">https://app.ablyft.com/experiments/30286964</a></p>
+<p>Preview: <a href="https://www.giesswein.com/?ablyft_preview=30286964_82554983">https://www.giesswein.com/?ablyft_preview=30286964_82554983</a> </p>
+<p>Test ist komplett in ABlyft.</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/GIE-474</p></body></html>

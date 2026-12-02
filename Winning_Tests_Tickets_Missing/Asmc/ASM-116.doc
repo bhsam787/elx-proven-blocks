@@ -1,0 +1,111 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[ASM-116] Display member prices (Prime league price) on PDP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/ASM-116">ASM-116</a>] Display member prices (Prime league price) on PDP</h2><p>Created: 03/Sep/25 12:23 AM &nbsp; Updated: 04/Apr/26 11:52 PM &nbsp; Resolved: 17/Oct/25 5:03 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Asmc</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>dev-mid-priority</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>In this test, we are going to add prime league membership discount price section.</li>
+	<li>The prime league membership price section will be added below the main price section in the PDPs.</li>
+	<li>We are only going to show the prime league membership price for all the non-discounted price of products/variants of products.</li>
+	<li>For the prime league membership price, please calculate and show 15% discount on the non-discounted price.<br/>
+Please consider the following exemptions:  A maximum discount of 10% is available on the brands Carinthia, UF Pro, and Defcon 5. The Garmin brand is excluded from the discount. </li>
+	<li>Clicking on the ‘Prime League’ user will redirected to a hyperlink which links to account creation / log in page: <a href="https://www.asmc.de/account/login?return_url=%2Faccount">https://www.asmc.de/account/login?return_url=%2Faccount</a></li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.asmc.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p>
+<p>Please note that: only the PDPs with non-discounted prices will be targeted</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p><b>Add the following goals in ABlyft:</b></p>
+<ul>
+	<li>Click the atc button</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN auf der PDP neben dem regulären Preis auch der Preis für Mitglieder des Treueprogramms angezeigt wird,<br/>
+DANN steigt der ARPU<br/>
+WEIL die Wahrnehmung von exklusivem Nutzen und Belohnung (Loyalty &amp; Social Proof) aktiviert wird, Nutzer das Gefühl haben, von Mitgliedschaftsvorteilen zu profitieren, und so eher zum Kauf motiviert werden.</p>
+<p>IF we display member prices (Prime league price) on the PDP  <br/>
+THEN ARPU will increase,  <br/>
+BECAUSE it leverages the principle of perceived value, making users feel they are getting a special deal which enhances their purchase intention.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile:<br/>
+&#91;https://www.figma.com/design/0e68VqXkCmQ5kcfMBrapqv/ASM-116-|-Display-member-prices--Prime-league-price--on-PDP?node-id=8-1866&amp;t=fnAroi3cHnMTrNpf-1|https://www.figma.com/design/0e68VqXkCmQ5kcfMBrapqv/ASM-116-%7C-Display-member-prices--Prime-league-price--on-PDP?node-id=8-1866&amp;t=fnAroi3cHnMTrNpf-1&#93;</p>
+<p>Desktop:<br/>
+&#91;https://www.figma.com/design/0e68VqXkCmQ5kcfMBrapqv/ASM-116-|-Display-member-prices--Prime-league-price--on-PDP?node-id=103-111&amp;t=fnAroi3cHnMTrNpf-1|https://www.figma.com/design/0e68VqXkCmQ5kcfMBrapqv/ASM-116-%7C-Display-member-prices--Prime-league-price--on-PDP?node-id=103-111&amp;t=fnAroi3cHnMTrNpf-1&#93;</p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-3">https://driperium.atlassian.net/browse/ASM-3</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-70">https://driperium.atlassian.net/browse/ASM-70</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-74">https://driperium.atlassian.net/browse/ASM-74</a></li>
+</ul>
+<p>100% personalization tests:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-15">https://driperium.atlassian.net/browse/ASM-15</a> (v1)</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>All PDPs (only the non-discounted prices).<br/>
+Example URLs:</p>
+<ul>
+	<li><a href="https://www.asmc.de/products/clawgear-hose-raider-pant-mk-iv?_pos=14&amp;_fid=1aeeb3886&amp;_ss=c">https://www.asmc.de/products/clawgear-hose-raider-pant-mk-iv?_pos=14&amp;_fid=1aeeb3886&amp;_ss=c</a></li>
+	<li><a href="https://www.asmc.de/products/lowa-einsatzstiefel-zephyr-gtx-mid-tf?_pos=1&amp;_fid=1aeeb3886&amp;_ss=c">https://www.asmc.de/products/lowa-einsatzstiefel-zephyr-gtx-mid-tf?_pos=1&amp;_fid=1aeeb3886&amp;_ss=c</a></li>
+	<li><a href="https://www.asmc.de/products/osterreichisches-bundesheer-combatshirt-kaz21-gebraucht">https://www.asmc.de/products/osterreichisches-bundesheer-combatshirt-kaz21-gebraucht</a></li>
+	<li><a href="https://www.asmc.de/products/osterreichisches-bundesheer-feldparka-kaz21-gebraucht">https://www.asmc.de/products/osterreichisches-bundesheer-feldparka-kaz21-gebraucht</a></li>
+	<li><a href="https://www.asmc.de/products/osterreichisches-bundesheer-boonie-hat-buschhut-kaz21-gebraucht">https://www.asmc.de/products/osterreichisches-bundesheer-boonie-hat-buschhut-kaz21-gebraucht</a></li>
+	<li><a href="https://www.asmc.de/products/ragnar-raids-jacke-egil">https://www.asmc.de/products/ragnar-raids-jacke-egil</a></li>
+	<li><a href="https://www.asmc.de/products/brandit-hose-security-ranger-pants">https://www.asmc.de/products/brandit-hose-security-ranger-pants</a></li>
+	<li><a href="https://www.asmc.de/products/tatonka-tourenrucksack-pyrox-45-10-55-l">https://www.asmc.de/products/tatonka-tourenrucksack-pyrox-45-10-55-l</a></li>
+	<li><a href="https://www.asmc.de/products/tasmanian-tiger-belt-padding-m-p?variant=41011990134855">https://www.asmc.de/products/tasmanian-tiger-belt-padding-m-p?variant=41011990134855</a>  (will not be targeted since it’s a discounted price)</li>
+	<li><a href="https://www.asmc.de/products/tasmanian-tiger-huefttasche-modular-hip-bag">https://www.asmc.de/products/tasmanian-tiger-huefttasche-modular-hip-bag</a>  (will not be targeted since it’s a discounted price)</li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://www.asmc.de/">https://www.asmc.de/</a><br/>
+2. naviagte to any pdp of a product variant that is not discounted<br/>
+3. look at the price display</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1bDSmT2ecT9VrG9XYgHLD0Y_FRiwRpD_U/edit?gid=748890521#gid=748890521">https://docs.google.com/spreadsheets/d/1bDSmT2ecT9VrG9XYgHLD0Y_FRiwRpD_U/edit?gid=748890521#gid=748890521</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>4</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>4.25</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Nasir Uddin</td></tr><tr><td class="lbl">Dev Estimation:</td><td>6</td></tr><tr><td class="lbl">Developer:</td><td>Miraz Khan</td></tr><tr><td class="lbl">Development Time Spent:</td><td>6</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-09-04</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-01-19</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>1.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-03-30</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>2</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>2</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-09-26</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.asmc.de/products/clawgear-hose-raider-pant-mk-iv?_pos=14&amp;_fid=1aeeb3886&amp;_ss=c&amp;ablyft_preview=65312428_44955600">https://www.asmc.de/products/clawgear-hose-raider-pant-mk-iv?_pos=14&amp;_fid=1aeeb3886&amp;_ss=c&amp;ablyft_preview=65312428_44955600</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Myeen Uddin</td></tr><tr><td class="lbl">QA Estimation:</td><td>6</td></tr><tr><td class="lbl">QA Time Spent:</td><td>5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-02-02</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>60300</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/ASM-132">ASM-132</a> Resolve a new Comment in ASM-116 | Display member prices (Prime league price) on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-134">ASM-134</a> Resolve a new Comment in ASM-116 | Display member prices (Prime league price) on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-141">ASM-141</a> ASM-116 | Display member prices (Prime league price) on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-142">ASM-142</a> ASM-116 | Display member prices (Prime league price) on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-179">ASM-179</a> Resolve a new Comment in ASM-116 | Display member prices (Prime league price) on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-215">ASM-215</a> Resolve a new Comment in ASM-116 | Display member prices (Prime league price) on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-226">ASM-226</a> Resolve a new Comment in ASM-116 | Display member prices (Prime league price) on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-383">ASM-383</a> Adjust ASM-116<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-408">ASM-408</a> Exclude books from targeting ASM-116<br>relates to <a href="https://driperium.atlassian.net/browse/ASD-53">ASD-53</a> Implement test winner ASM-116</td></tr><tr><td class="lbl">Sub-tasks:</td><td>ASM-188 Validate ASM-116</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Nasir Uddin, 29/Sep/25 2:21 PM)</li><li>Desktop_Variant.png (Nasir Uddin, 29/Sep/25 2:21 PM)</li><li>image-20250908-132703.png (Pritam Saha Keerthi, 08/Sep/25 3:29 PM)</li><li>image-20251016-085547.png (Myeen Uddin, 16/Oct/25 10:56 AM)</li><li>Mobile_Reference.png (Nasir Uddin, 29/Sep/25 2:21 PM)</li><li>Mobile_Variant.png (Nasir Uddin, 29/Sep/25 2:21 PM)</li></ul><h3>Comments (13):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 03/Sep/25 2:14 PM<br><p>I am picking up this ticket</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 08/Sep/25 3:29 PM<br><p>Hi Melina Hess </p>
+<p>I have a question regarding this inspo and how ASMC’s prim membership works. <br/>
+Based on the inspo website, when the check mark is checked, and a product is added to cart, a separate membership card gets added in the cart.</p>
+<p>Does AMCS’s follow the same? or they have a different method?</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 09/Sep/25 10:16 AM<br><p>Pritam Saha Keerthi </p>
+<p>hello</p>
+<p>I just provided this as an inspo of how one variant could look like 🙂 </p>
+<p>→ at ASMC, no separate member card is added/created. At ASMC, when I create an account I am automatically a prime league member and eligible for prime league prices. My intention of this test is to nudge account creation by showing users how much they can save if they are a prime league member via the pricing. that means I want to display the OG price and then the price you pay with prime league discount</p>
+<p>does that make it a bit clearer?  </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 09/Sep/25 10:19 AM<br><p>Melina Hess Its clear now. Thanks. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 11/Sep/25 1:27 PM<br><p>hiya Pritam Saha Keerthi </p>
+<p>i left comments in the file</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Drip Information</b> - 26/Sep/25 1:58 PM<br><p>Design Review Rejected by &lt;U08T9J1QBBN&gt;</p>
+<p>Feedback from Slack thread:<br/>
+• &lt;@U016Q6392SG&gt; Hier wäre noch eine Optimierung vom Wording notwendig, designtechnisch ist aber V2 unser Favorit :slightly_smiling_face:</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nasir Uddin</b> - 29/Sep/25 8:54 AM<br><p>Hi Melina Hess, I have updated the design according to the clients comment on figma.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 29/Sep/25 11:05 AM<br><p>Nasir Uddin thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 29/Sep/25 1:42 PM<br><p>hey Nasir Uddin </p>
+<p>I commented the final version in the figma</p>
+<p>pls complete the assets </p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Miraz Khan</b> - 10/Oct/25 3:16 PM (edited 10/Oct/25 4:15 PM)<br><p>Hi Melina Hess <br/>
+I have a few questions regarding the targeting rules for this test:</p>
+<ul>
+	<li>The PDP <a href="https://www.asmc.de/products/tasmanian-tiger-huefttasche-modular-hip-bag?variant=41011073843271">https://www.asmc.de/products/tasmanian-tiger-huefttasche-modular-hip-bag?variant=41011073843271</a>  should not be targeted because it shows a discounted price, as stated in the AC. However, for other color variants of the same product, there is no discount shown. In this case, should the test trigger if a user switches to a variant with no discount, even though the initial load included a discounted variant?</li>
+	<li>Additionally, the AC states that Garmin products should not show discounts. To clarify, should we exclude the Garmin brand entirely from targeting to avoid any conflict with this condition?</li>
+</ul>
+<p>Please confirm so we can apply the correct targeting logic.</p>
+<p>cc: Shahan Ali Pranto </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Oct/25 1:47 PM<br><p>Miraz Khan </p>
+<ol>
+	<li>please do this if possible:  <em>In this case, should the test trigger if a user switches to a variant with no discount, even though the initial load included a discounted variant?</em></li>
+	<li>yes lets exclude it entirely, thanks</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 16/Oct/25 10:56 AM<br><p>Hi Melina Hess <br/>
+We have noticed two things while testing that ticket.<br/>
+1. While testing this ticket, we observed that in the Sale section, some products on the PLP display a “-4%” discount label. However, upon visiting the corresponding PDPs, no actual discount was applied. As a result, the Prime League Discount section is also appearing on those PDPs incorrectly. Additionally, we did not find any products with valid discounts during our testing.<br/>
+2. During testing, we noticed that a portion of the “ACT” element is overlapping with the product quantity box in Mac Safari. This issue is also present in our variant, which means it will persist when the control version goes live.<br/>
+Screenshot: </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Oct/25 11:33 AM<br><p>Myeen Uddin </p>
+<ol>
+	<li>ok</li>
+	<li>ok</li>
+</ol></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/ASM-116</p></body></html>

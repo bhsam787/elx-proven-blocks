@@ -1,0 +1,122 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[LUA-88] Change benefit section and highlight water resistance on PDPs (ABC-Test)</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/LUA-88">LUA-88</a>] Change benefit section and highlight water resistance on PDPs (ABC-Test)</h2><p>Created: 04/Apr/23 3:55 PM &nbsp; Updated: 05/Apr/24 2:01 PM &nbsp; Resolved: 13/Jun/23 1:18 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Luamaya</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>MD. Refayet Ullah Siddique</td></tr><tr><td class="lbl">Reporter:</td><td>Service Account Jira & Airtable</td></tr><tr><td class="lbl">Creator:</td><td>Service Account Jira & Airtable</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer</td></tr><tr><td class="lbl">Experiment Type:</td><td>A/B/N</td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria</h3>
+<p>Variant 1:</p>
+<table>
+<tr>
+<td>GIVEN</td>
+<td>the user is on any targeted PDP</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>he looks at the benefit section below ATC button</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he sees the benefit section in a new design and with new content as shown in prototype</td>
+</tr>
+</table>
+<p>Variant 2:</p>
+<table>
+<tr>
+<td>GIVEN</td>
+<td>the user is on any targeted PDP</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>he looks at the benefit section below ATC button</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he sees the same benefit section as in Variant 1 but additionally with ‘Kauf auf Rechnung’ from the reference as shown in prototype</td>
+</tr>
+</table>
+<ul>
+	<li>All content changes are to be taken from the prototype and implemented accordingly.</li>
+</ul>
+<h3><a name="Businessorientedacceptancecriteria"></a>Business-oriented acceptance criteria</h3>
+<table>
+<tr>
+<td>GIVEN</td>
+<td>the user is on any targeted PDP</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>he looks at the benefit section below ATC button</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he sees the new headline above the benefit section as shown in prototype and the wording of the headline will change according to the product type.<br/>
+To determine which content must be used please use the JS variable <b><em>product type</em></b> (also see <a href="https://driperium.atlassian.net/browse/LUA-111">https://driperium.atlassian.net/browse/LUA-111</a> for this, thanks)</td>
+</tr>
+</table></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><ul>
+	<li>Locales: de</li>
+	<li>Devices: All Devices</li>
+	<li>Pages: Product Detail Page</li>
+</ul></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Prototype: <a href="https://www.figma.com/file/CaSq7V8kTiLCNyEGj0Pi8f/LUA-88?node-id=0%3A1&amp;t=BcPRVUmncFBMdZ49-1">https://www.figma.com/file/CaSq7V8kTiLCNyEGj0Pi8f/LUA-88?node-id=0%3A1&amp;t=BcPRVUmncFBMdZ49-1</a></p>
+<p><a href="https://docs.google.com/spreadsheets/d/1bDZDmkUPyIqilOEUp-Lem_DW7MpNnB_2dVQR0sdTuMM/edit#gid=0">https://docs.google.com/spreadsheets/d/1bDZDmkUPyIqilOEUp-Lem_DW7MpNnB_2dVQR0sdTuMM/edit#gid=0</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with <a href="https://driperium.atlassian.net/browse/LUA-85">https://driperium.atlassian.net/browse/LUA-85</a> AND <a href="https://driperium.atlassian.net/browse/LUA-83">https://driperium.atlassian.net/browse/LUA-83</a> AND <a href="https://driperium.atlassian.net/browse/LUA-69">https://driperium.atlassian.net/browse/LUA-69</a> AND <a href="https://driperium.atlassian.net/browse/LUA-68">https://driperium.atlassian.net/browse/LUA-68</a> AND <a href="https://driperium.atlassian.net/browse/LUA-89">https://driperium.atlassian.net/browse/LUA-89</a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><ol>
+	<li>navigate to any PDP (f.e. <a href="https://www.luamaya.com/products/tiny-coin-necklace-gold">https://www.luamaya.com/products/tiny-coin-necklace-gold</a>) or wishlist</li>
+	<li>look at the section below ATC button</li>
+</ol></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1hbQbBye8mlItu1qaDIsPUm_GJlvWb4s_/edit?usp=sharing&amp;ouid=104806355349433234820&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1hbQbBye8mlItu1qaDIsPUm_GJlvWb4s_/edit?usp=sharing&amp;ouid=104806355349433234820&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Airtable Base ID:</td><td>appmXstcf7dKjr1LY</td></tr><tr><td class="lbl">Airtable Record ID:</td><td>reclX6lj57rn7s2fr</td></tr><tr><td class="lbl">Assets 2: Content:</td><td><p>Product Types and assignment of USPs in benefit section: <a href="https://docs.google.com/spreadsheets/d/1bDZDmkUPyIqilOEUp-Lem_DW7MpNnB_2dVQR0sdTuMM/edit#gid=0">https://docs.google.com/spreadsheets/d/1bDZDmkUPyIqilOEUp-Lem_DW7MpNnB_2dVQR0sdTuMM/edit#gid=0</a>  </p>
+<p><a href="https://drive.google.com/drive/folders/1Cqn0qoyDU3HKl2w26233U2b5FqH8xoKu?usp=sharing">https://drive.google.com/drive/folders/1Cqn0qoyDU3HKl2w26233U2b5FqH8xoKu?usp=sharing</a> </p></td></tr><tr><td class="lbl">Concept Review Notes:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1eZIiSqFMhoYbYZqonibgBOpk86V4i1gt/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1eZIiSqFMhoYbYZqonibgBOpk86V4i1gt/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0</a></p></td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Auf den PDPs soll die Benefit Section optimiert werden indem:</p>
+<ul>
+	<li>Benefits produktspezifisch oder nach Produkttyp formuliert werden</li>
+	<li>Optisch der Bereich besser vom ATC Button getrennt wird (z.B. andere HG Farbe)</li>
+	<li>Weitere Informationen zur Wasserresistenz über aufklappbare Bereiche verfügbar gemacht werden + ggf Badge</li>
+	<li>Infos zu Versand &amp; Lieferung von Benefits getrennt werden</li>
+</ul>
+<p>Design-Inspo: siehe Anhang</p>
+<p>Bitte zwei Versionen designen:</p>
+<p>Version 1:</p>
+<p>Headline<br/>
+Vorteile dieser Halskette</p>
+<p>Neue Benefits</p>
+<ul>
+	<li>100% Wasserrestistent, Verfärbungfrei &amp; Hypoallergen</li>
+	<li>2 Jahre Garantie</li>
+	<li>Zeitloses Schmuckstück für jeden Tag</li>
+</ul>
+<p>Darunter (nicht oben in Bullet Points, sondern davon getrennt -&gt; siehe Inspo)</p>
+<ul>
+	<li>Kostenloser Versand</li>
+	<li>Einfache Rückgabe</li>
+</ul>
+<p>Version 2:<br/>
+Headline:<br/>
+Mehr über diese Halskette:</p>
+<p>Gleiche Benefits, aber darunter nur</p>
+<ul>
+	<li>Kostenloser &amp; schneller Versand</li>
+</ul>
+<p>CO-Notes:</p>
+<ul>
+	<li>Wasserresitenz besser erklären -&gt; ist das überhaupt möglich? Expertenmeinung z.B. Goldschmied + ggf in Verknüpfung mit Weiterempfehlungsrate</li>
+	<li>Bruna -&gt; Bewertungen für Wasserresistenz (random Bewertungen, nicht immer gleich)</li>
+</ul></td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 12.0</td></tr><tr><td class="lbl">Designer:</td><td>Marie Schneegaß</td></tr><tr><td class="lbl">Developer:</td><td>Moinul Islam</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2023-05-22</td></tr><tr><td class="lbl">Due date (Design):</td><td>2023-05-30</td></tr><tr><td class="lbl">End date (test):</td><td>2023-09-01</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>2</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>12</td></tr><tr><td class="lbl">Preview Link:</td><td><p>Variation1: <a href="https://www.luamaya.com/products/spring-babe-necklace-gold?ablyft_preview=42014015_99209818">https://www.luamaya.com/products/spring-babe-necklace-gold?ablyft_preview=42014015_99209818</a> </p>
+<p>Variation2:  <a href="https://www.luamaya.com/products/spring-babe-necklace-gold?ablyft_preview=42014015_19470468">https://www.luamaya.com/products/spring-babe-necklace-gold?ablyft_preview=42014015_19470468</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Lea Heyse</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 2.0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2023-06-13</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>111600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/LUA-82">LUA-82</a> Provide feedback on implementation of test feature &quot;X customers have recently viewed this product&quot; on PDP<br>Post for <a href="https://driperium.atlassian.net/browse/LUA-111">LUA-111</a> Clarify possibilities to pull product type from frontend<br>relates to <a href="https://driperium.atlassian.net/browse/LSD-26">LSD-26</a> Implement LUA-88 - Variant 1</td></tr><tr><td class="lbl">Sub-tasks:</td><td>LUA-118 Validate LUA-88</td></tr></table><h3>Attachments:</h3><ul><li>63DZeykJpZ0xp6ejL93OAd7XJmCpZd-gLTZlDTvvJkQ.png (Lea Heyse, 14/Apr/23 8:22 AM)</li><li>Bildschirmfoto 2023-05-11 um 14.13.48.jpg (Marie Schneegaß, 11/May/23 2:15 PM)</li><li>Bildschirmfoto 2023-05-12 um 13.00.25.png (Lea Heyse, 12/May/23 1:02 PM)</li><li>D_LUA-88_Reference_1.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>D_LUA-88_Reference_2.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>D_LUA-88_Reference_3.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>D_LUA-88_Variant_1.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>D_LUA-88_Variant_2.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>D_LUA-88_Variant_3.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>D_LUA-88_Variant_4.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>D_LUA-88_Variant_5.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>D_LUA-88_Variant_6.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>image-20230531-075740.png (Ayontika Das, 31/May/23 9:58 AM)</li><li>image-20230607-124604.png (Ayontika Das, 07/Jun/23 2:48 PM)</li><li>image-20230607-151001.png (Moinul Islam, 07/Jun/23 5:15 PM)</li><li>M_LUA-88_Reference_1.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>M_LUA-88_Reference_2.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>M_LUA-88_Reference_3.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>M_LUA-88_Variant_1.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>M_LUA-88_Variant_2.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>M_LUA-88_Variant_3.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>M_LUA-88_Variant_4.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>M_LUA-88_Variant_5.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>M_LUA-88_Variant_6.png (Marie Schneegaß, 25/May/23 3:38 PM)</li><li>Screenshot 2023-05-04 at 13.54.15.png (Melina Hess, 04/May/23 1:54 PM)</li></ul><h3>Comments (20):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Apr/23 3:08 PM<br><p>Lea Heyse kannst du gerne schon mal reviewen 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Apr/23 12:43 PM<br><p>Marie Schneegaß habe in figma kommentiert</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 02/May/23 12:54 PM<br><p>Marie Schneegaß bitte noch das handoff ready machen, danke 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 04/May/23 1:54 PM<br><p>Marie Schneegaß bitte noch folgende versionen aufsetzen, damit LUA sie sieht und vergleichen kann:</p>
+<p>[embedded image]</p>
+<p>cc Lea Heyse </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Schneegaß</b> - 11/May/23 2:15 PM<br><p>Lea Heyse Melina Hess Luamaya hatte in ihrem Feedback noch eine Frage zur Funktionalität bei Lua-88, huddelt mich gerne an wenn ihr Zeit habt, dann können wir es kurz besprechen 🙂 </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 11/May/23 3:19 PM (edited 11/May/23 3:23 PM)<br><p>Marie Schneegaß bitte eine version ohne pop up und pfeile im handoff finalisieren, macht im ersten schritt mehr sinn, nicht allzu viel zu ändern 🙂 danke </p>
+<p>cc Lea Heyse </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 12/May/23 1:02 PM<br><p>Marie Schneegaß habe dir zwei Kommentare in Figma noch eingefügt, der Screenshot zum einen Kommentar hängt an 🙂 </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 15/May/23 1:54 PM<br><p>Marie Schneegaß nur eine kleine Änderung, danach schicke ich es direkt raus, danke! 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Schneegaß</b> - 15/May/23 2:31 PM (edited 15/May/23 2:32 PM)<br><p>Lea Heyse  done [embedded image] hast du auch Desktop und meinen Kommentar in Mobile gesehen? 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 15/May/23 3:40 PM<br><p>Marie Schneegaß  sorry, Kommentare sind jetzt in Figma 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 22/May/23 12:36 PM<br><p>Lea Heyse Proofreading completed</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ayontika Das</b> - 31/May/23 9:58 AM<br><p>Hi, Marie Schneegaß. I hope you are well.</p>
+<p>As I can see that anyone with this link can edit the Figma.</p>
+<p>[embedded image]</p>
+<p>Can you please change the setting of the Figma?</p>
+<p>Thank You.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ayontika Das</b> - 31/May/23 2:10 PM<br><p>Hi Marie Schneegaß. I need two confirmations, so I left a comment in Figma. Can you please share your feedback in Figma? Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ayontika Das</b> - 07/Jun/23 2:48 PM (edited 07/Jun/23 2:56 PM)<br><p>Hi Lea Heyse. I need one confirmation regarding the benefits section’s headline.</p>
+<p>As we can see in the Figma that “Tiny Coin Necklace Gold” is part of the 'Halskette’ category, so now the headline is “<b>VORTEILE DIESES HALSKETTE</b>”. </p>
+<p>[embedded image]</p>
+<p>As nothing is mentioned in the acceptance criteria about this. So now our developer makes the test in a way that if we go to the different PDPs that are part of the “OHRRINGE” or ”RINGE” category that time the headline is visible as “<b>VORTEILE DIESES OHRRINGE</b>” for “OHRRINGE” or “<b>VORTEILE DIESES RINGE</b>” for ”RINGE”. Is it okay to you? </p>
+<p>Or will it be the “<b>VORTEILE DIESES HALSKETTE</b>” headline for all Jewelry types of products? </p>
+<p>Thank You.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 07/Jun/23 3:02 PM<br><p>Hi Ayontika Das this we meant to explain in the business oriented AC, sorry if it was not clear enough. The headline should change accordingly to the product type. I added another column to the provided sheet <a href="https://docs.google.com/spreadsheets/d/1bDZDmkUPyIqilOEUp-Lem_DW7MpNnB_2dVQR0sdTuMM/edit#gid=0">https://docs.google.com/spreadsheets/d/1bDZDmkUPyIqilOEUp-Lem_DW7MpNnB_2dVQR0sdTuMM/edit#gid=0</a> with grammatically correct benefit section titles. Please use them. Thank you! 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ayontika Das</b> - 07/Jun/23 3:17 PM<br><p>Thank You, Lea Heyse for the new column. Now it’s clear to us. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Moinul Islam</b> - 07/Jun/23 5:15 PM<br><p>Hi Lea Heyse, We’ve found a product in piercing collection <a href="https://www.luamaya.com/products/basic-click-piercing-bundle">https://www.luamaya.com/products/basic-click-piercing-bundle</a>  that doesn’t have any <tt>product_type</tt> information associated with it like other products. So our variation is not working on that PDP as it couldn't detect the product type. I can create an exception for this one if you want. But we're not sure if there's any other PDP with this scenario. If so, our variation will not run for those PDP.</p>
+<p>[embedded image]</p>
+<p>I guess it is better if they adjust the product type from their side.</p>
+<p>Thank you</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 09/Jun/23 8:33 AM<br><p>Hi Moinul Islam I checked the backend, there are a few more products without any product type. I asked Luamaya to add them and will get back to you once I have an update. Thanks for the info!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 09/Jun/23 9:22 AM<br><p>Hi Moinul Islam all products should have a product type now 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Moinul Islam</b> - 09/Jun/23 9:40 AM<br><p>Lea Heyse Great! then can do a final check and release it.</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/LUA-88</p></body></html>

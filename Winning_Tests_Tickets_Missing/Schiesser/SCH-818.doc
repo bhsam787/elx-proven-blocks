@@ -1,0 +1,209 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-818] Add mood image + video to SS26 PDPs - SCH-98 Follow Up</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-818">SCH-818</a>] Add mood image + video to SS26 PDPs - SCH-98 Follow Up</h2><p>Created: 03/Feb/26 5:05 PM &nbsp; Updated: 22/Sep/26 10:48 AM &nbsp; Resolved: 02/Mar/26 10:19 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<p>Variation changes:</p>
+<ul>
+	<li>We will be making changes to the image gallery of targeted PDP</li>
+	<li>In the content sheet, there are images and videos for the respective PDP</li>
+	<li>We will place the mood images on the third position of the image slider</li>
+	<li>IF there is a video given for a specific PDP, that should be inserted on the 4th position of the image gallery</li>
+	<li>if there is a video available, the round bubble is displayed on every image except for the video thumbnail.<br/>
+ss: <a href="https://screenrec.com/share/9F1yGpfQ0J">https://screenrec.com/share/9F1yGpfQ0J</a> </li>
+	<li>The round bubble will be hidden when video is playing back or if the video is in the viewport</li>
+	<li>when the user clicks on it, then the user is taken to the video thumbnail and the video starts playing</li>
+	<li>The badges on the bottom left of the images will be hidden when the video is playing</li>
+	<li>Essentially, this is the same test as 
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-98">
+            [embedded image]
+            SCH-98
+        </a>
+                                                    Done
+            
+ just for different products. So I guess you can duplicate the 
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-98">
+            [embedded image]
+            SCH-98
+        </a>
+                                                    Done
+            
+ test in ablyft and adjust targeting + content.</li>
+	<li>If the user clicks onto the zoom view in the image gallery, the mood images and the video are also displayed in the zoom view gallery. --&gt; In regards to the video: we will only display the video thumbnail in the zoom view image gallery not the clickable round bubble.</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF mood images and a video about the collection is added to the image gallery on the PDP<br/>
+THEN ARPU will increase,<br/>
+BECAUSE visual content strengthens the emotional connection to the brand (narrative transportation) and the storytelling of the collection creates a more exclusive and valuable feeling (perceived value), which increases the motivation to buy.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>&lt;<a href="https://www.figma.com/design/CbzjqCmRHeOQmb9gW8UseJ/SCH-98-%7C-Add-mood-image---video-to-image-slider-on-PDP?node-id=8-1866&amp;p=f&amp;t=HSDvrDr0paUkJNa6-0">https://www.figma.com/design/CbzjqCmRHeOQmb9gW8UseJ/SCH-98-%7C-Add-mood-image---video-to-image-slider-on-PDP?node-id=8-1866&amp;p=f&amp;t=HSDvrDr0paUkJNa6-0</a>&gt; </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with:</li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-720">https://driperium.atlassian.net/browse/SCH-720</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-335">https://driperium.atlassian.net/browse/SCH-335</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-504">https://driperium.atlassian.net/browse/SCH-504</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-187">https://driperium.atlassian.net/browse/SCH-187</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-626">https://driperium.atlassian.net/browse/SCH-626</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-760">https://driperium.atlassian.net/browse/SCH-760</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-203">https://driperium.atlassian.net/browse/SCH-203</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-98">https://driperium.atlassian.net/browse/SCH-98</a></li>
+	<li>100% personalization:</li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-280">https://driperium.atlassian.net/browse/SCH-280</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-198">https://driperium.atlassian.net/browse/SCH-198</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-200">https://driperium.atlassian.net/browse/SCH-200</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-5">https://driperium.atlassian.net/browse/SCH-5</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-99">https://driperium.atlassian.net/browse/SCH-99</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-81">https://driperium.atlassian.net/browse/SCH-81</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-30">https://driperium.atlassian.net/browse/SCH-30</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-160">https://driperium.atlassian.net/browse/SCH-160</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>All PDPs from the content sheet</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://schiesser.com">https://schiesser.com</a>&gt;<br/>
+2. navigate to any targeted pdp<br/>
+3. look at the image slider</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1_6M4dO9XMV3Nwe-TgS_XB337umrtNvCS/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1_6M4dO9XMV3Nwe-TgS_XB337umrtNvCS/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Assets 2: Content:</td><td><p>Target + Content Sheet: &lt;<a href="https://docs.google.com/spreadsheets/d/153k86MIf6ZCE8EIyjI7wXWwZI2ztTv4S/edit?gid=1417038086#gid=1417038086">https://docs.google.com/spreadsheets/d/153k86MIf6ZCE8EIyjI7wXWwZI2ztTv4S/edit?gid=1417038086#gid=1417038086</a>&gt; </p></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>2</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Melina Hess</td></tr><tr><td class="lbl">Dev Estimation:</td><td>15</td></tr><tr><td class="lbl">Developer:</td><td>Dhee Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>27.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-02-03</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-02-16</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>2.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-04-20</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>3</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>9</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>7</td></tr><tr><td class="lbl">Loop Counter:</td><td>3</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>3</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>2</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-02-25</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/1875-herren-shorts-2er-pack-weiss-cotton-flex.html?ablyft_preview=89914328_13734366">https://www.schiesser.com/1875-herren-shorts-2er-pack-weiss-cotton-flex.html?ablyft_preview=89914328_13734366</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Md Akram Uddin</td></tr><tr><td class="lbl">QA Estimation:</td><td>13</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 3.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>13.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-03-02</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>163800</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-821">SCH-821</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-830">SCH-830</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-831">SCH-831</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-841">SCH-841</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-844">SCH-844</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-854">SCH-854</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-869">SCH-869</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-878">SCH-878</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-907">SCH-907</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-914">SCH-914</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-917">SCH-917</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-920">SCH-920</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-928">SCH-928</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-929">SCH-929</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-942">SCH-942</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-944">SCH-944</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-971">SCH-971</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-973">SCH-973</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-979">SCH-979</a> SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-981">SCH-981</a> Resolve a new Comment in SCH-818 | Add mood image + video to SS26 PDPs - SCH-98 Follow Up<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1755">SCH-1755</a> Update 100% Perso of SCH-818<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1909">SCH-1909</a> Adjust 100% perso SCH-818 - Add AW26<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1940">SCH-1940</a> Adjust 100% Perso SCH-818 | AW26 part 2</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-819 Validate SCH-818</td></tr></table><h3>Attachments:</h3><ul><li>Screenshot 2026-02-09 145251.png (Dhee Chowdhury, 09/Feb/26 9:53 AM)</li><li>Screenshot 2026-02-22 204209.png (Dhee Chowdhury, 23/Feb/26 8:27 AM)</li><li>Screenshot_17.png (Dhee Chowdhury, 11/Feb/26 12:50 PM)</li><li>Screenshot_18.png (Dhee Chowdhury, 11/Feb/26 12:50 PM)</li><li>Screenshot_19.png (Dhee Chowdhury, 12/Feb/26 9:11 AM)</li><li>Screenshot_20.png (Dhee Chowdhury, 12/Feb/26 9:11 AM)</li><li>Screenshot_21.png (Dhee Chowdhury, 12/Feb/26 9:11 AM)</li><li>Screenshot_25.png (Dhee Chowdhury, 18/Feb/26 6:17 PM)</li></ul><h3>Comments (36):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 04/Feb/26 10:32 AM (edited 04/Feb/26 10:41 AM)<br><p>Hey Melina Hess </p>
+<ol>
+	<li>Can you let me know the function of the clickable round bubble?<br/>
+ss: <a href="https://screenrec.com/share/9F1yGpfQ0J">https://screenrec.com/share/9F1yGpfQ0J</a></li>
+	<li>Will the round bubble be present only on the 3rd image? It will disappear again when the user is on the video thumbnail.</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 04/Feb/26 11:04 AM<br><p>Anshara Chowdhury </p>
+<ol>
+	<li>if there is a video available, the round bubble is displayed. when the user clicks on it, then the user is taken to the video thumbnail and the video starts playing</li>
+	<li>on every image except for the video thumbnail</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Dhee Chowdhury</b> - 09/Feb/26 9:53 AM<br><p>Hi Melina Hess ,<br/>
+I hope you are doing well. <br/>
+In the asset content sheet, rows 11 and 13 have the same SKU (183341-801) and the same product URL, but the image links are different. Could you please advise what action we should take in this case?</p>
+<p>[embedded image]</p>
+<p>Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Moinul Islam</b> - 09/Feb/26 9:59 AM<br><p>Hey Melina Hess , can client host these videos on their end or do we need to host ourselves? <br/>
+Can we bill the client if we do the hosting?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 10/Feb/26 1:36 PM<br><p>Moinul Islam hello, we discussed this previously, we will have to host - the client has 2 outstanding test credits which will be used for the hosting costs</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 10/Feb/26 1:37 PM<br><p>Dhee Chowdhury can we show / add both images pls?</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Dhee Chowdhury</b> - 11/Feb/26 12:50 PM<br><p>Hi Melina Hess ,<br/>
+I hope you are doing well.<br/>
+I needed an additional two hours to implement support for multiple images for the same SKU due to the added complexity. I hope this is okay with you.</p>
+<p>On a different note, as this is a follow-up to 
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-98">
+            [embedded image]
+            SCH-98
+        </a>
+                                                    Done
+            
+, I followed SCH-98’s source code and kept the design and functionality consistent with it, even though there are minor discrepancies compared to the original Figma design. </p>
+<p>I hope this is okay as well.<br/>
+Thanks</p>
+<p>For example: <br/>
+design: </p>
+<p>[embedded image]</p>
+<p>development:</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 11/Feb/26 2:13 PM<br><p>Dhee Chowdhury yes thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Dhee Chowdhury</b> - 12/Feb/26 9:11 AM<br><p>Hi Melina Hess ,<br/>
+I hope you are doing well. <br/>
+So, For SKU <b>183445-700</b>, the original video is in <b>16:9</b> aspect ratio. To maintain consistency with the slide design, we are displaying it in <b>9:16</b>. I hope this is okay with you.<br/>
+Thanks.<br/>
+original aspect ratio: </p>
+<p>[embedded image]</p>
+<p>development: </p>
+<p>[embedded image]</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 12/Feb/26 9:21 AM<br><p>Dhee Chowdhury ok</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Dhee Chowdhury</b> - 16/Feb/26 10:45 AM (edited 16/Feb/26 10:46 AM)<br><p>Hi Melina Hess ,<br/>
+I hope you are doing well.<br/>
+During compatibility checks with <a href="https://driperium.atlassian.net/browse/SCH-98">https://driperium.atlassian.net/browse/SCH-98</a>, we identified that some of the same PDPs are also targeted in <a href="https://driperium.atlassian.net/browse/SCH-818">https://driperium.atlassian.net/browse/SCH-818</a>.</p>
+<p>In cases where <b>both tickets provide a video and/or image asset for the same PDP</b>, we need clarification on how this should be handled:</p>
+<ul>
+	<li>Should both assets be shown?</li>
+	<li>If yes, do we need to prioritize one over the other?</li>
+</ul>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Feb/26 11:02 AM<br><p>Dhee Chowdhury </p>
+<p>sch-98 will not be launched and therefore it will not be running. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Dhee Chowdhury</b> - 18/Feb/26 1:31 PM<br><p>Hi Melina Hess,<br/>
+I hope you are doing well.<br/>
+A few notes to share with you: </p>
+<ol>
+	<li>Since this is a follow-up test of 
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-98">
+            [embedded image]
+            SCH-98
+        </a>
+                                                    Done
+            
+, we have kept both the design and functionality consistent with that implementation.</li>
+	<li>For media controls (play, pause, mute), we are using the native controls across iOS, Android, and desktop devices. I hope this is okay with you.</li>
+	<li>On mobile devices, to improve user experience, we have disabled opening the zoom view when a video is tapped. Instead, tapping the video displays the media controls. However, users can still access the video in zoom view if they navigate to it from an image. Please confirm if this behavior is acceptable.</li>
+	<li>On smaller devices, we noticed that some images are not shown in the thumbnails due to the control’s default behavior. However, they are still accessible by swiping left or right on the main slider.</li>
+</ol>
+<p>Thanks.</p>
+<p>some references: <br/>
+(2) media control buttons: <a href="https://screenrec.com/share/0SgeRfH6a5">https://screenrec.com/share/0SgeRfH6a5</a>  <a href="https://screenrec.com/share/vaZGzyCf2d">https://screenrec.com/share/vaZGzyCf2d</a> <br/>
+(4)android missing thumbnails: <a href="https://screenrec.com/share/946weONKfI">https://screenrec.com/share/946weONKfI</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Feb/26 3:27 PM<br><p>Dhee Chowdhury </p>
+<ol>
+	<li>ok</li>
+	<li>is this the same set up as in sch-98?</li>
+	<li>ok+</li>
+	<li>can you explain to me why that is?</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Dhee Chowdhury</b> - 18/Feb/26 6:17 PM<br><p>Melina Hess <br/>
+2. yes<br/>
+4. Explanation: <br/>
+In the control, when there are more thumbnails than the available horizontal space, the extra thumbnails wrap to the next line instead of staying in the same row.</p>
+<p>As a result, some thumbnails are not visible in the same line as the others. However, the corresponding image/video can still be accessed by clicking “Next” in the main slider. This needs to be fixed in control.</p>
+<p>Thanks.<br/>
+reference: <br/>
+video: <a href="https://echologyxcom-my.sharepoint.com/:v:/g/personal/dhee_echologyx_com/IQA0JrTw1b8aS4lhXBSX3ESSAXxk0Ek1TMee4epQZZOsAb8?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=1paiRE">18.02.2026_21.53.00_REC.mp4</a><br/>
+screenshot: </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Feb/26 6:43 PM<br><p>Dhee Chowdhury ah okay thanks for explaining</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Dhee Chowdhury</b> - 23/Feb/26 8:27 AM (edited 23/Feb/26 8:28 AM)<br><p>Hi Melina Hess ,<br/>
+I hope you are doing well. <br/>
+We would like to share a note regarding Mac’s Safari browser. Opening a video in zoom view conflicts with the native media controls, causing both the zoom view and the media controls to not function properly when the video is clicked directly.</p>
+<p>To address this, we have disabled opening the zoom view via direct click on the video for Mac’s safari, similar to the current behaviour on mobile. However, the video can still be accessed and played in zoom view when opened through an image.</p>
+<p>Please let us know if this approach works for you.</p>
+<p>[embedded image]</p>
+<p>Thanks.</p>
+<p>CC: Md Akram Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Feb/26 10:11 AM<br><p>Dhee Chowdhury ok</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Dhee Chowdhury</b> - 23/Feb/26 11:12 AM<br><p>Melina Hess great. thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md Akram Uddin</b> - 23/Feb/26 3:14 PM<br><p>Hello Melina Hess Hope you are doing well. Just to let you informed that:</p>
+<ol>
+	<li>Whenever we are visiting a PDP it is taking some times to load the video. For some PDP the time is 1-2 second and for some the time is more than 5 seconds. As this time is taken for loading the video, so we don’t have anything to do on it.<br/>
+Reference: <a href="https://screenrec.com/share/vFA6DM7E1s">https://screenrec.com/share/vFA6DM7E1s</a></li>
+	<li>In mobile if we open an image in the zoom view and than navigate to the video than the video is being played on the zoom view but to maintain full width and to maintain consistency with other images we have to maintain the aspect ration and for that reason from the top a small portion is being cropped down.</li>
+</ol>
+<p>Reference: <a href="https://screenrec.com/share/ACKZibkzpG">https://screenrec.com/share/ACKZibkzpG</a> </p>
+<p>Hope that case is okay for you.</p>
+<p>Thanks!</p>
+<p>cc: Dhee Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Feb/26 6:22 PM<br><p>Md Akram Uddin </p>
+<ol>
+	<li>is there nth we can do to reduce loading time, eg compress the videos?</li>
+	<li>okay</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md Akram Uddin</b> - 23/Feb/26 7:09 PM<br><p>Melina Hess Yes we can try but compressing the video might have some effects on it’s quality. Is that okay for you?</p>
+<p>Thanks!</p>
+<p>cc: Dhee Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Feb/26 11:06 AM<br><p>Md Akram Uddin yes lets please try it and see how the video quality looks like then </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md Akram Uddin</b> - 24/Feb/26 11:33 AM<br><p>Melina Hess It would be great if you can provide us the compressed video assets beacuse if we compressed the quality might not match you expectations. So that if you provide us the assets we can directly implement it.</p>
+<p>cc: Dhee Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Feb/26 12:04 PM<br><p>Md Akram Uddin I will ask our designer to try it</p>
+<p>Pritam Saha Keerthi since this is a follow up of sch-98 could you take a look at this please? </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 24/Feb/26 3:43 PM<br><p>Hi Melina Hess ,<br/>
+I have compressed the video’s as per dev’s recommended size. <br/>
+here is the link to the files:<a href="https://echologyxcom-my.sharepoint.com/:f:/g/personal/keerthi_echologyx_com/IgBgL1rycCXjQqqa-82X2iH-AW6665xnrfMVmwtVtkfcY9E?e=KcfWsp">https://echologyxcom-my.sharepoint.com/:f:/g/personal/keerthi_echologyx_com/IgBgL1rycCXjQqqa-82X2iH-AW6665xnrfMVmwtVtkfcY9E?e=KcfWsp</a> </p>
+<p>Let me know if they are up to the quality or not. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Feb/26 12:51 PM<br><p>Md Akram Uddin can you add the cropped videos Pritam provided? I will have to see the final result in the preview to make a final decision on this</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md Akram Uddin</b> - 25/Feb/26 12:57 PM<br><p>Melina Hesssure.</p>
+<p>Dhee Chowdhury can you please make the changes.</p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Dhee Chowdhury</b> - 25/Feb/26 1:49 PM<br><p>Melina Hess sure.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Dhee Chowdhury</b> - 26/Feb/26 4:39 PM<br><p>Hi Melina Hess ,<br/>
+I hope you are doing well. <br/>
+So, we have updated the video assets with compressed sizes. Please check and let us know if they are okay.<br/>
+Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Feb/26 10:36 AM<br><p>Dhee Chowdhury i think for now it looks good but i will know for sure once the client has seen it, up until then pls continue your work on this ticket </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md Akram Uddin</b> - 27/Feb/26 10:45 AM<br><p>Melina Hess From our end everything is done including PO Review. We are waiting for your green signal. Should we wait or should we release this ticket?</p>
+<p>Thanks!</p>
+<p>cc: Dhee Chowdhury Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Feb/26 10:48 AM<br><p>Md Akram Uddin you can release the ticket and put the ticket to ready to launch</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Dhee Chowdhury</b> - 27/Feb/26 3:17 PM<br><p>Hi, Melina Hess , Myeen Uddin ,<br/>
+I hope you are doing well. <br/>
+For this test, needed additonal 12 hours due to the complexity faced with developing the test. <br/>
+I hope this is okay.<br/>
+Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Feb/26 3:32 PM<br><p>Dhee Chowdhury okay</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Feb/26 4:45 PM<br><p>preview link sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-818</p></body></html>

@@ -1,0 +1,85 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[MMI-5] Hide wishlist sitewide</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/MMI-5">MMI-5</a>] Hide wishlist sitewide</h2><p>Created: 23/Sep/24 6:03 PM &nbsp; Updated: 07/Nov/24 9:57 AM &nbsp; Resolved: 10/Oct/24 1:39 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Motel a Miio Shop </td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Moinul Islam</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to the hp
+WHEN the user looks at any product tile
+THEN the wishlist function is removed
+GIVEN the user navigates to any plp
+WHEN the user looks at any product tile
+THEN the wishlist function is removed
+AND
+GIVEN the user navigates to any pdp
+WHEN the user looks at the product title
+THEN the wishlist function is removed
+AND
+GIVEN the user searches for a product and lands on the search results page (/search)
+WHEN the user looks at the product title
+THEN the wishlist function is removed
+AND
+GIVEN the user interacts with the mobile navigation
+WHEN the user looks at the initial navigation level
+THEN the wishlist function is removed
+AND
+GIVEN the user looks at the initial viewport on a desktop dewvice
+WHEN the user looks at the navigation header
+THEN the wishlist function which is displayed next to the cart icon is removed
+AND
+GIVEN the user navigates to any page with any device and looks at the footer
+WHEN the user looks at the service section
+THEN  the wishlist function is removed from the service section in the footer</pre></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.motelamiio.com/&#39;&#93; <br/>
+Shop Country:  germany<br/>
+Language: &#91;&#39;de&#39;, &#39;en&#39;&#93;  <br/>
+Page: &#91;&#39;Sitewide&#39;&#93;, <br/>
+Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF the wishlist feature is hidden sitewide,<br/>
+THEN the average revenue per visitor will increase,<br/>
+BECAUSE removing the wishlist feature eliminates an alternative action that may delay purchasing decisions, encouraging users to proceed with immediate purchases rather than saving items for later. This reduces friction in the decision-making process and can increase the urgency to buy (Behavioral Patterns: "Decision Simplification" and "Scarcity Effect"). By focusing users on the "Add to Cart" option rather than postponing decisions, the likelihood of completing a purchase is increased, improving conversion rates.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p><a href="https://www.figma.com/design/EbHBGdJubc3HGIrjsKI1ZE/MMI-5-Hide-wishlist-sitewide?node-id=103-111&amp;t=bjV8m0dJ9f7Kjud0-1">https://www.figma.com/design/EbHBGdJubc3HGIrjsKI1ZE/MMI-5-Hide-wishlist-sitewide?node-id=103-111&amp;t=bjV8m0dJ9f7Kjud0-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with:</li>
+	<li>
+    
+                <a href="https://driperium.atlassian.net/browse/MMI-1">
+            [embedded image]
+            MMI-1
+        </a>
+                                                    Done
+            
+</li>
+	<li>
+    
+                <a href="https://driperium.atlassian.net/browse/MMI-2">
+            [embedded image]
+            MMI-2
+        </a>
+                                                    Done
+            
+</li>
+	<li>
+    
+                <a href="https://driperium.atlassian.net/browse/MMI-4">
+            [embedded image]
+            MMI-4
+        </a>
+                                                    Done
+            
+</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="https://www.motelamiio.com/">https://www.motelamiio.com/</a> <br/>
+<a href="https://www.motelamiio.com/en/collections/tableware">https://www.motelamiio.com/en/collections/tableware</a> <br/>
+<a href="https://www.motelamiio.com/en/collections/large-plates/products/areia-teller-gross-azur">https://www.motelamiio.com/en/collections/large-plates/products/areia-teller-gross-azur</a> <br/>
+<a href="https://www.motelamiio.com/en/search">https://www.motelamiio.com/en/search</a> --&gt; search for any product<br/>
+Mobile navigation + Desktop navigation --&gt; wishlist icon </p>
+<p>Please check all pages for languages DE and EN.</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://www.motelamiio.com/">https://www.motelamiio.com/</a>&gt; and/or<br/>
+2. navigate to any PLP and/or<br/>
+3. navigate to any PDP and/or<br/>
+4. navigate to the search results page and/or<br/>
+5. navigate to the mobile navi or desktop navi/header</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: &lt;<a href="https://www.figma.com/design/EbHBGdJubc3HGIrjsKI1ZE/Hide-wishlist-sitewide?node-id=1905-29&amp;node-type=canvas&amp;t=AgRJTc6lTC7sCqeB-0">https://www.figma.com/design/EbHBGdJubc3HGIrjsKI1ZE/Hide-wishlist-sitewide?node-id=1905-29&amp;node-type=canvas&amp;t=AgRJTc6lTC7sCqeB-0</a>&gt; </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>6</td></tr><tr><td class="lbl">Design Time Spent:</td><td>6</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Ariful Islam</td></tr><tr><td class="lbl">Dev Estimation:</td><td>3</td></tr><tr><td class="lbl">Development Time Spent:</td><td>2</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2024-09-16</td></tr><tr><td class="lbl">Due date (Design):</td><td>2024-10-01</td></tr><tr><td class="lbl">End date (test):</td><td>2024-11-04</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2024-10-08</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.motelamiio.com/?ablyft_preview=13116299_96496887">https://www.motelamiio.com/?ablyft_preview=13116299_96496887</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Estimation:</td><td>1</td></tr><tr><td class="lbl">QA Time Spent:</td><td>1</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2024-10-15</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>32400</td></tr><tr><td class="lbl">Sub-tasks:</td><td>MMI-11 Validate MMI-5</td></tr></table><h3>Attachments:</h3><ul><li>Control Desktop.png (Ariful Islam, 08/Oct/24 3:02 PM)</li><li>Control Mobile.png (Ariful Islam, 08/Oct/24 3:02 PM)</li><li>Variant Desktop.png (Ariful Islam, 08/Oct/24 3:02 PM)</li><li>Variant Mobile.png (Ariful Islam, 08/Oct/24 3:02 PM)</li></ul><h3>Comments (4):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Sep/24 6:07 PM<br><p>hi Myeen Uddin pls take care of concept review, thx</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/Oct/24 2:17 PM<br><p>hi Ariful Islam </p>
+<p>pls take care of asset completion</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/Oct/24 4:21 PM<br><p>Tasmi Tamanna ready for dev</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 09/Oct/24 1:52 PM<br><p>Hi Tasmi Tamanna Ricko Shaha <br/>
+This is ready for deployment </p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/MMI-5</p></body></html>

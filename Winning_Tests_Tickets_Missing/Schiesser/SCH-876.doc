@@ -1,0 +1,166 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-876] Add story menu to selected PLPs (Bra &amp; Slips) - Follow-up of SCH-45 - A/B/C test</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-876">SCH-876</a>] Add story menu to selected PLPs (Bra &amp; Slips) - Follow-up of SCH-45 - A/B/C test</h2><p>Created: 18/Feb/26 6:01 PM &nbsp; Updated: 16/Jul/26 4:58 PM &nbsp; Resolved: 21/Apr/26 11:23 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>In this test, we are going to add story menu icons to targeted PLPs, for both Mobile and Desktop devices.</li>
+	<li>On the targeted PLPs, above the filter section and below the product category title,<br/>
+We are going to add the story menu icons.
+	<ul>
+		<li>There will be 7 story menu added in the BHs &amp; Bustiers PLP.</li>
+		<li>There will be 5 story menu added in the Slips &amp; Pants PLP.</li>
+	</ul>
+	</li>
+	<li>In the test variation 1, the story menu items are shown as icons.<br/>
+And in the test variation 2, the story menu items are shown real product images.
+	<ul>
+		<li>Please refer to Figma for the product icons and the real product image assets.</li>
+	</ul>
+	</li>
+	<li>For the both the PLPs,<br/>
+We are going to refer to the control filter function 'Form'.<br/>
+And so, clicking on any of the story menu items will be like clicking on any of the filter elements of the filter 'Form'.
+	<ul>
+		<li>Note that:<br/>
+For the BHs &amp; Bustiers PLP,<br/>
+We can see an additional 8th filter element 'Wäschesäckchen', which is not shown in the test variation.<br/>
+* No story menu items will be preselected by default.  </li>
+	</ul>
+	</li>
+	<li>The story menu items (added in this test) and the filter elements inside the filter 'Form', should work concurrently with each other.<br/>
+And so, clicking on the 'Bügel-BH' from the story menu <b>or</b> clicking on the 'Bügel-BH' from the filter 'Form', <br/>
+Both should have the same function, and set the active filter as 'Bügel-BH'.</li>
+	<li>Clicking on any of the story menu items, that is already been selected, will make the story menu item get unselected.
+	<ul>
+		<li>Similar to as unselecting a filter menu item from 'Form'.<br/>
+Control video reference - <a href="https://screenrec.com/share/MDSg1Wr7ym">https://screenrec.com/share/MDSg1Wr7ym</a>  </li>
+	</ul>
+	</li>
+	<li>Unlike control, where we have to click on the confirmation CTA 'Ergebnis filtern' after clicking on a filter item,<br/>
+In the test variation, clicking on any of the story menu items will immediately put it as the active filter.<br/>
+No clicking on any confirmation CTA is needed here.</li>
+	<li>Multiple story menu items can be selected, similar to how we select multiple filter items from 'Form'.</li>
+	<li>When a user clicks on any of the story menu items, they will see a circle indicating it’s selected and can select others as well.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/VxG5NqofSr">https://screenrec.com/share/VxG5NqofSr</a>  <br/>
+Note: only when at least one or more story menu item is selected, all the story menu items will show a circle above it indicating that the user can multi select other story menu items as well.<br/>
+And the selected story menu items will show the selected state in the circle as well as the bold outline of the story menu items.
+	<ul>
+		<li>And so, when we unselect and none of the story menu items are selected,<br/>
+We will see the default state where the circle above the story menu items are not shown.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/HC5pMvZ3E2">https://screenrec.com/share/HC5pMvZ3E2</a>  </li>
+	</ul>
+	</li>
+	<li>When the user clicks any story menu icon or any filters from 'Form',<br/>
+Then the respective filter is applied and the matching products load within the same page.</li>
+</ul>
+<p>When we add some filters in the PLP, and the number of available filters in 'Form' decreases,<br/>
+Then according to Control function, the story menu items will also decrease as per the available filters in 'Form'.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/6U4KyinAJo">https://screenrec.com/share/6U4KyinAJo</a>  </p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Listing Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p>
+<p>Note: only the two specified PLPs will be targeted.</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p><b>Add the following goals in ABlyft:</b></p>
+<ul>
+	<li>Add a goal for each click on each story icon (for both variations)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we implement the story menu on third-level PLPs (e.g., specific bra forms and slip styles) instead of limiting it to the second-level PLP (e.g., Unterwäsche under 
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-45">
+            [embedded image]
+            SCH-45
+        </a>
+                                                    Done
+            
+),<br/>
+THEN the ARPU will increase,<br/>
+BECAUSE users will better understand the differences between bra shapes and slip styles, navigate more efficiently, and select products with greater confidence, leading to higher conversion rates and reduced friction in the decision-making process.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/VjcJ6kzI5YtmcTP8AfCQ4f/SCH-876-%7C-Optimize-Story-Menu-on-PLPs--Bra---Slips--%E2%80%93-Follow-up-SCH-45?node-id=8-1866&amp;t=ZEjwGDI3kELMTCHi-1">https://www.figma.com/design/VjcJ6kzI5YtmcTP8AfCQ4f/SCH-876-%7C-Optimize-Story-Menu-on-PLPs-<del>Bra</del>-<del>Slips</del>-%E2%80%93-Follow-up-SCH-45?node-id=8-1866&amp;t=ZEjwGDI3kELMTCHi-1</a> <br/>
+Desktop: <a href="https://www.figma.com/design/VjcJ6kzI5YtmcTP8AfCQ4f/SCH-876-%7C-Optimize-Story-Menu-on-PLPs--Bra---Slips--%E2%80%93-Follow-up-SCH-45?node-id=103-111&amp;t=ZEjwGDI3kELMTCHi-1">https://www.figma.com/design/VjcJ6kzI5YtmcTP8AfCQ4f/SCH-876-%7C-Optimize-Story-Menu-on-PLPs-<del>Bra</del>-<del>Slips</del>-%E2%80%93-Follow-up-SCH-45?node-id=103-111&amp;t=ZEjwGDI3kELMTCHi-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-86">https://driperium.atlassian.net/browse/SCH-86</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-877">https://driperium.atlassian.net/browse/SCH-877</a></li>
+	<li>(100% personalization, desktop only)<a href="https://driperium.atlassian.net/browse/SCH-89">https://driperium.atlassian.net/browse/SCH-89</a></li>
+	<li>(100% personalization, mobile only) <a href="https://driperium.atlassian.net/browse/SCH-29">https://driperium.atlassian.net/browse/SCH-29</a></li>
+	<li>(100% personalization) <a href="https://driperium.atlassian.net/browse/SCH-357">https://driperium.atlassian.net/browse/SCH-357</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1023">https://driperium.atlassian.net/browse/SCH-1023</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Targeted PLPs:</p>
+<ul>
+	<li>BHs &amp; Bustiers PLP: <a href="https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers/">https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers/</a></li>
+	<li>Slips &amp; Pants PLP: <a href="https://www.schiesser.com/damenbekleidung-unterwaesche-slips-pants/">https://www.schiesser.com/damenbekleidung-unterwaesche-slips-pants/</a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://schiesser.com">https://schiesser.com</a>&gt;<br/>
+2. navigate to this plp: &lt;<a href="https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers/">https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers/</a>&gt; </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/15ZsdUgJmYFnkUJLjrsYobKzOpRC-cBbN/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/15ZsdUgJmYFnkUJLjrsYobKzOpRC-cBbN/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>8</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 4.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>13</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Mohammad Shoaib</td></tr><tr><td class="lbl">Dev Estimation:</td><td>20.5</td></tr><tr><td class="lbl">Developer:</td><td>Abdullah Al-Mamun</td></tr><tr><td class="lbl">Development Time Spent:</td><td>20.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-02-17</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-04-08</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Shahan Ali Pranto</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>4</td></tr><tr><td class="lbl">End date (test):</td><td>2026-06-08</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>2</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>4</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>2</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>2</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-03-11</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><b>Variation 1 :</b>  <a href="https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers/?filterSort=relevance_desc&amp;ablyft_preview=20574995_31056368">https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers/?filterSort=relevance_desc&amp;ablyft_preview=20574995_31056368</a> </p>
+<p><b>Variation 2 :</b>  <a href="https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers/?filterSort=relevance_desc&amp;ablyft_preview=20574995_40368755">https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers/?filterSort=relevance_desc&amp;ablyft_preview=20574995_40368755</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Rabeya Akter</td></tr><tr><td class="lbl">QA Estimation:</td><td>10</td></tr><tr><td class="lbl">QA Time Spent:</td><td>10</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-04-22</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>171000</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-932">SCH-932</a> SCH-876 | Add story menu to selected PLPs (Bra &amp; Slips) - Follow-up of SCH-45 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-957">SCH-957</a> Evaluate technical set up SCH-876<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-983">SCH-983</a> SCH-876 | Add story menu to selected PLPs (Bra &amp; Slips) - Follow-up of SCH-45 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1009">SCH-1009</a> SCH-876 | Add story menu to selected PLPs (Bra &amp; Slips) - Follow-up of SCH-45 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1033">SCH-1033</a> SCH-876 | Add story menu to selected PLPs (Bra &amp; Slips) - Follow-up of SCH-45 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1041">SCH-1041</a> Resolve a new Comment in SCH-876 | Add story menu to selected PLPs (Bra &amp; Slips) - Follow-up of SCH-45<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1042">SCH-1042</a> SCH-876 | Add story menu to selected PLPs (Bra &amp; Slips) - Follow-up of SCH-45 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1048">SCH-1048</a> Resolve a new Comment in SCH-876 | Add story menu to selected PLPs (Bra &amp; Slips) - Follow-up of SCH-45<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1057">SCH-1057</a> Resolve a new Comment in SCH-876 | Add story menu to selected PLPs (Bra &amp; Slips) - Follow-up of SCH-45<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1086">SCH-1086</a> Resolve a new Comment in SCH-876 | Add story menu to selected PLPs (Bra &amp; Slips) - Follow-up of SCH-45<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1184">SCH-1184</a> SCH-876 | Add story menu to selected PLPs (Bra &amp; Slips) - Follow-up of SCH-45 - A/B/C test is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1235">SCH-1235</a> SCH-876 | Add story menu to selected PLPs (Bra &amp; Slips) - Follow-up of SCH-45 - A/B/C test is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1251">SCH-1251</a> Investigate filter issue SCH-876<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1690">SCH-1690</a> Adjust 100% perso SCH-876</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-1090 Validate SCH-876<br>SCH-1185 Validate SCH-876</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Mohammad Shoaib, 24/Mar/26 9:56 AM)</li><li>Desktop_Variant B.png (Mohammad Shoaib, 24/Mar/26 9:56 AM)</li><li>Desktop_Variant C.png (Mohammad Shoaib, 24/Mar/26 9:56 AM)</li><li>image-20260302-110446.png (Melina Hess, 02/Mar/26 12:04 PM)</li><li>image-20260311-133411.png (Melina Hess, 11/Mar/26 2:34 PM)</li><li>image-20260311-133418.png (Melina Hess, 11/Mar/26 2:34 PM)</li><li>image-20260311-133434.png (Melina Hess, 11/Mar/26 2:34 PM)</li><li>image-20260316-004015.png (Mohammad Shoaib, 16/Mar/26 1:43 AM)</li><li>image-20260316-184855.png (Mohammad Shoaib, 16/Mar/26 7:50 PM)</li><li>image-20260316-184920.png (Mohammad Shoaib, 16/Mar/26 7:50 PM)</li><li>image-20260323-102349.png (Mohammad Shoaib, 23/Mar/26 11:23 AM)</li><li>Mobile_Reference.png (Mohammad Shoaib, 24/Mar/26 9:56 AM)</li><li>Mobile_Variant B.png (Mohammad Shoaib, 24/Mar/26 9:56 AM)</li><li>Mobile_Variant C.png (Mohammad Shoaib, 24/Mar/26 9:56 AM)</li><li>SCHIESSER_fall_winter_2025_original_183135-102_ASIN.PT04.png (Melina Hess, 25/Feb/26 3:31 PM)</li><li>SCHIESSER_fall_winter_2025_original_183240-000_ASIN.PT04.png (Melina Hess, 25/Feb/26 3:31 PM)</li><li>SCHIESSER_spring_summer_2026_original_183135-833_ASIN.PT04.png (Melina Hess, 25/Feb/26 3:31 PM)</li></ul><h3>Comments (14):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Feb/26 3:31 PM<br><p>hey Mohammad Shoaib </p>
+<p>we will turn this into an ABC test</p>
+<p>i commented the final variants in the figma.</p>
+<p>we will also add another page to the test: <a href="https://www.schiesser.com/damenbekleidung-unterwaesche-slips-pants/">https://www.schiesser.com/damenbekleidung-unterwaesche-slips-pants/</a> </p>
+<p>can you psl also create the icons / thumbnails for that plp?</p>
+<p>pls consider the following notes:</p>
+<p>Image name with the dedicate FF category name:</p>
+<ul>
+	<li>Brazilian = Hipster</li>
+	<li>Rio Slip = Slips</li>
+	<li>Retro = Pants</li>
+	<li>Panty Shorts = Shorts</li>
+	<li>No image for String: could you support here based on <a href="https://www.schiesser.com/damenbekleidung-themen-seamless-invisible-string-microfaser-schwarz-invisible-soft.html">this SKU</a>?</li>
+</ul>
+<p>[embedded image]</p>
+<p>[embedded image]</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Mar/26 12:04 PM<br><p>hey Mohammad Shoaib client feedback.</p>
+<ol>
+	<li>Could we add the lace in the design of the Hipster (Brazilian) story icon? Since most of products in the category are with it:</li>
+</ol>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Mar/26 12:42 AM<br><p>hey Mohammad Shoaib </p>
+<p>i went through the design with the client today and we noted that we have to update the following images:</p>
+<ul>
+	<li>BH ohne Bügel: pls use this product &#91;Soft-BH gepadded ohne Bügel fuchsia - Invisible Soft | SCHIESSER|https://www.schiesser.com/damenbekleidung-themen-seamless-invisible-soft-bh-gepadded-ohne-buegel-fuchsia-invisible-soft.html&#93;</li>
+	<li>Bügel-BH: pls use this product &#91;Schalen-BH mit Bügel und gleitenden Cups grün - Unique Micro | SCHIESSER|https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers-schalen-bh-mit-buegel-und-gleitenden-cups-gruen-unique-micro.html&#93;</li>
+	<li>Bra: pls use this product &#91;Soft-Bra Schwangerschaftswäsche mauve - Unique Maternity | SCHIESSER|https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers-soft-bra-schwangerschaftswaesche-mauve-unique-maternity.html&#93; </li>
+</ul>
+<p>→ based on those new images you might also have to slightly rework the icons in variant 1 please</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 11/Mar/26 2:34 PM<br><p>Mohammad Shoaib </p>
+<p>pls adjust the following:</p>
+<p>Found out that the padding between each form seems not aligned on Mobile in each variant:</p>
+<p>[embedded image]</p>
+<p>[embedded image]</p>
+<p>I prefer the padding of this one:</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Shoaib</b> - 11/Mar/26 3:01 PM (edited 11/Mar/26 3:11 PM)<br><p>Melina Hess When we reduce the padding, “BH ohne Bügel” breaks into two lines.<br/>
+For the viewport, I intentionally kept one menu item partially visible to indicate that the list is scrollable horizontally.</p>
+<p>I have adjusted it now. Could you please take a look?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Mar/26 3:01 PM<br><p>Mohammad Shoaib </p>
+<p>Can u pls adjust the following:</p>
+<p>I think the categories should be reordered based on the use frequency &amp; product portfolio.</p>
+<p>Based on the data I have, here is the order I suggest:</p>
+<p>BHs: Bügel-BH, BH ohne Bügel, Bustier, Sport-BH, Bra, Soft-BH, Bandeau</p>
+<p>Slips &amp; Pants: Slip, Pants, Hipster, String, Shorts</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Shoaib</b> - 16/Mar/26 1:43 AM<br><p>Melina Hess I need a confirmation:</p>
+<p>should this form filter option be shown in the filter for this PLP? <br/>
+If it is shown the same as in the control, when a user clicks on any story menu, should it be selected here as well?</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Mar/26 10:33 AM<br><p>Mohammad Shoaib yes the filter will still be shown</p>
+<p>can i see a design screen first what it would look like if both are selected?</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Shoaib</b> - 16/Mar/26 7:50 PM (edited 17/Mar/26 8:59 AM)<br><p>Melina Hess I have attached both the mobile and desktop screens, could you please take a look? <br/>
+One more thing: should users be able to select multiple story menus at the same time, like the filter?</p>
+<p>[embedded image]</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Mar/26 10:16 AM<br><p>Mohammad Shoaib thank you, i will discuss this with the client and get back to you</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Mar/26 4:39 PM<br><p>Mohammad Shoaib we will keep the icon seletced when user selects filter.</p>
+<p>multiple selection possible! we have to make sure story icons can be selected / unselected as well.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Shoaib</b> - 23/Mar/26 11:23 AM<br><p>Melina Hess, since this will be a multi-select option, when a user clicks on any menu, they will see a circle indicating it’s selected and can select others as well. Let me know your thoughts. Thanks!</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Mar/26 12:33 PM<br><p>Mohammad Shoaib yes </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Apr/26 6:09 PM<br><p>preview link sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-876</p></body></html>

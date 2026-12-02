@@ -1,0 +1,196 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-1080] Add model vs product dropdown on mobile PLPs - Follow Up SCH-89</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-1080">SCH-1080</a>] Add model vs product dropdown on mobile PLPs - Follow Up SCH-89</h2><p>Created: 19/Mar/26 2:39 PM &nbsp; Updated: 29/Jul/26 3:34 PM &nbsp; Resolved: 28/Apr/26 1:37 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to any targeted PLP on Mobile
+WHEN the user looks at the initial viewport
+THEN a dropdown "Ansicht" is added which remains closed on default
+AND
+WHEN the user opens the "Ansicht" dropdown
+THEN he can see two options- "Model" and "Produkt"
+AND
+THEN he can see the "Model" option remains selected on default and the images on the PLPs appear as per the model image
+AND
+WHEN the user selects on the option "Produkt" from the dropdown
+THEN the dropdown will get closed and the product images of each of the products are displayed
+AND
+WHEN the user changes the options
+THEN we will save the last chosen option and preselect it on default if the user switches plps. However if possible lets only save the last option setting within a gender category, meaning: when the user switches the option to product and navigates from the women bra plp to the women underwear plp, we will save and preselect the product view. However if the user navigates from the women underwear plp to the men underwear plp, we will reset the option.</pre>
+<p><b>NOTE:</b></p>
+<ul>
+	<li>The last state should remain pre-selected as per the <em>categories</em>. Like if the user navigates to any links existing within each of the categories, or the category itself, then the last state will remain pre-selected. But if a user navigates to a link of a category and then navigates to a link of another category, then the last state should not appear to be selected. So, in that case, suppose the user navigates from <a href="https://www.schiesser.com/kinderbekleidung-maedchen/">https://www.schiesser.com/kinderbekleidung-maedchen/</a>  to <a href="https://www.schiesser.com/kinderbekleidung-jungen/">https://www.schiesser.com/kinderbekleidung-jungen/</a>  , the last state will remain pre-selected as both exist on the same categories although they refer different genders- girls and boys.</li>
+	<li>Same target segment as sch-89, but adjust to mobile users only. Also note that sch-89 is running as a 100% perso for Desktop</li>
+	<li>Please note that on mobile, sch-29 runs as a 100% perso (new layout filter button)</li>
+	<li>There are some products, for which no second image is present, so when the user switches to the Model option, the same image will appear for these cases: <a href="https://screenrec.com/share/7e1NuTSZMf">https://screenrec.com/share/7e1NuTSZMf</a>  . Another thing, in the Control, for some products, the Product images are placed first and then the Model image is given on hover . In this case, at first the product image will appear, although the Model filter remains selected and when the user changes the filter to Product, then Model image will appear, as we are taking the first image for Model filter and second image for Product filter: <a href="https://screenrec.com/share/X9NdeoFA3k">https://screenrec.com/share/X9NdeoFA3k</a></li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Listing Page&#39;&#93;<br/>
+Device: &#91;&#39;Mobile&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>Page load on PLPs containing product cards</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<ul>
+	<li>click on filter &amp; sortieren (control, variant)</li>
+	<li>click Ansicht toggle (variant)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF a toggle is introduced on the mobile PLP that allows users to switch between model view and product view,  <br/>
+THEN ARPU increases,  <br/>
+BECAUSE the ability to choose the display option (perceived control) improves the quality of decision-making—model images provide users with more context regarding fit, while product-only images offer a clear focus on details. This increases engagement and reduces uncertainty during the purchase process.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/4mFJ8T0KOI4Pvmj9YA5VtN/SCH-1080-%7C-Add-model-vs-product-toggle-to-mobile-PLPs---Follow-Up-SCH-89?node-id=8-1866&amp;t=i44RWjgZcN9yLdLU-1">https://www.figma.com/design/4mFJ8T0KOI4Pvmj9YA5VtN/SCH-1080-%7C-Add-model-vs-product-toggle-to-mobile-PLPs---Follow-Up-SCH-89?node-id=8-1866&amp;t=i44RWjgZcN9yLdLU-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-875">https://driperium.atlassian.net/browse/SCH-875</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-721">https://driperium.atlassian.net/browse/SCH-721</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-86">https://driperium.atlassian.net/browse/SCH-86</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1022">https://driperium.atlassian.net/browse/SCH-1022</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-877">https://driperium.atlassian.net/browse/SCH-877</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1103">https://driperium.atlassian.net/browse/SCH-1103</a></li>
+</ul>
+<p>100% Personalization:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-762">https://driperium.atlassian.net/browse/SCH-762</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-29">https://driperium.atlassian.net/browse/SCH-29</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><b>Included QA URLs example:</b> </p>
+<p><b>Group 1: Category “Damen“</b></p>
+<ul>
+	<li><a href="https://www.schiesser.com/damenbekleidung-unterwaesche/">https://www.schiesser.com/damenbekleidung-unterwaesche/</a></li>
+	<li><a href="https://www.schiesser.com/damenbekleidung-bademode-bikini/">https://www.schiesser.com/damenbekleidung-bademode-bikini/</a></li>
+</ul>
+<p><b>Group 2: Category “Herren“</b></p>
+<ul>
+	<li><a href="https://www.schiesser.com/herrenbekleidung-nachtwaesche-schlafanzuege/">https://www.schiesser.com/herrenbekleidung-nachtwaesche-schlafanzuege/</a></li>
+	<li><a href="https://www.schiesser.com/herrenbekleidung-themen-mix-plus-relax/">https://www.schiesser.com/herrenbekleidung-themen-mix-plus-relax/</a></li>
+</ul>
+<p><b>Group 3: Category “Kinder“</b></p>
+<ul>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-maedchen-unterwaesche/">https://www.schiesser.com/kinderbekleidung-maedchen-unterwaesche/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-maedchen-nachtwaesche/">https://www.schiesser.com/kinderbekleidung-maedchen-nachtwaesche/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-maedchen-bademode/">https://www.schiesser.com/kinderbekleidung-maedchen-bademode/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-maedchen-socken-struempfe/">https://www.schiesser.com/kinderbekleidung-maedchen-socken-struempfe/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-babys-unterwaesche/">https://www.schiesser.com/kinderbekleidung-babys-unterwaesche/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-babys-nachtwaesche/">https://www.schiesser.com/kinderbekleidung-babys-nachtwaesche/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-babys-oberbekleidung/">https://www.schiesser.com/kinderbekleidung-babys-oberbekleidung/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-jungen-unterwaesche/">https://www.schiesser.com/kinderbekleidung-jungen-unterwaesche/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-jungen-nachtwaesche/">https://www.schiesser.com/kinderbekleidung-jungen-nachtwaesche/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-jungen-bademode/">https://www.schiesser.com/kinderbekleidung-jungen-bademode/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-jungen-socken-struempfe/">https://www.schiesser.com/kinderbekleidung-jungen-socken-struempfe/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-themen-95-5/">https://www.schiesser.com/kinderbekleidung-themen-95-5/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-maedchen/">https://www.schiesser.com/kinderbekleidung-maedchen/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-jungen/">https://www.schiesser.com/kinderbekleidung-jungen/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-babys/">https://www.schiesser.com/kinderbekleidung-babys/</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-themen/">https://www.schiesser.com/kinderbekleidung-themen/</a></li>
+</ul>
+<p><b>Group 4: Category “Wohlen“</b></p>
+<ul>
+	<li><a href="https://www.schiesser.com/wohnen/">https://www.schiesser.com/wohnen/</a></li>
+	<li><a href="https://www.schiesser.com/wohnen-bettwaesche/">https://www.schiesser.com/wohnen-bettwaesche/</a></li>
+	<li><a href="https://www.schiesser.com/wohnen-bettwaesche-bettwaesche/">https://www.schiesser.com/wohnen-bettwaesche-bettwaesche/</a></li>
+	<li><a href="https://www.schiesser.com/wohnen-bettwaesche-bettlaken/">https://www.schiesser.com/wohnen-bettwaesche-bettlaken/</a></li>
+	<li><a href="https://www.schiesser.com/wohnen-handtuecher/">https://www.schiesser.com/wohnen-handtuecher/</a></li>
+	<li><a href="https://www.schiesser.com/wohnen-handtuecher-handtuecher/">https://www.schiesser.com/wohnen-handtuecher-handtuecher/</a></li>
+	<li><a href="https://www.schiesser.com/wohnen-handtuecher-duschtuecher/">https://www.schiesser.com/wohnen-handtuecher-duschtuecher/</a></li>
+	<li><a href="https://www.schiesser.com/wohnen-handtuecher-gaestetuecher/">https://www.schiesser.com/wohnen-handtuecher-gaestetuecher/</a></li>
+	<li><a href="https://www.schiesser.com/wohnen-handtuecher-saunatuecher/">https://www.schiesser.com/wohnen-handtuecher-saunatuecher/</a></li>
+	<li><a href="https://www.schiesser.com/wohnen-handtuecher-waschlappen/">https://www.schiesser.com/wohnen-handtuecher-waschlappen/</a></li>
+	<li><a href="https://www.schiesser.com/wohnen-bademaentel-kinder/">https://www.schiesser.com/wohnen-bademaentel-kinder/</a></li>
+</ul>
+<p><b>Group 5: Category “Revival“</b></p>
+<ul>
+	<li><a href="https://www.schiesser.com/revival/">https://www.schiesser.com/revival/</a></li>
+</ul>
+<p><b>Group 6: Category “Sale“</b></p>
+<ul>
+	<li><a href="https://www.schiesser.com/sale/">https://www.schiesser.com/sale/</a></li>
+</ul>
+<p><b>Group 7: Category “Neu“</b></p>
+<ul>
+	<li><a href="https://www.schiesser.com/neu/">https://www.schiesser.com/neu/</a></li>
+</ul>
+<p><b>Excluded QA URLs example:</b></p>
+<ul>
+	<li><a href="https://www.schiesser.com/kinderbekleidung/"><ins>https://www.schiesser.com/kinderbekleidung/</ins></a></li>
+	<li><a href="https://www.schiesser.com/herrenbekleidung/"><ins>https://www.schiesser.com/herrenbekleidung/</ins></a></li>
+	<li><a href="https://www.schiesser.com/damenbekleidung/"><ins>https://www.schiesser.com/damenbekleidung/</ins></a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://schiesser.com">https://schiesser.com</a>&gt; with a mobile device<br/>
+2. navigate to any targeted plp</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1FGfKim0BPK0FOe8pyQNDzVIJcAg9EuJv/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1FGfKim0BPK0FOe8pyQNDzVIJcAg9EuJv/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>1</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>4</td></tr><tr><td class="lbl">Design Time Spent:</td><td>5.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Sadia Zaman Osheen</td></tr><tr><td class="lbl">Dev Estimation:</td><td>7.5</td></tr><tr><td class="lbl">Developer:</td><td>Avishek Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>7.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-04-17</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-04-14</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Tamanna Zubairi Sana</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>2</td></tr><tr><td class="lbl">End date (test):</td><td>2026-06-01</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>1</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-05-11</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/?ablyft_preview=11401205_72351066">https://www.schiesser.com/?ablyft_preview=11401205_72351066</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Imtihan Rahman</td></tr><tr><td class="lbl">QA Estimation:</td><td>6</td></tr><tr><td class="lbl">QA Time Spent:</td><td>7</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-04-28</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>81000</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-1124">SCH-1124</a> SCH-1080 | Add model vs product toggle to mobile PLPs - Follow Up SCH-89 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1151">SCH-1151</a> SCH-1080 | Add model vs product toggle to mobile PLPs - Follow Up SCH-89 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1159">SCH-1159</a> Resolve a new Comment in SCH-1080 | Add model vs product toggle to mobile PLPs - Follow Up SCH-89<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1164">SCH-1164</a> Resolve a new Comment in SCH-1080 | Add model vs product toggle to mobile PLPs - Follow Up SCH-89<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1167">SCH-1167</a> Resolve a new Comment in SCH-1080 | Add model vs product dropdown on mobile PLPs - Follow Up SCH-89<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1169">SCH-1169</a> Resolve a new Comment in SCH-1080 | Add model vs product dropdown on mobile PLPs - Follow Up SCH-89<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1170">SCH-1170</a> Resolve a new Comment in SCH-1080 | Add model vs product dropdown on mobile PLPs - Follow Up SCH-89<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1219">SCH-1219</a> Resolve a new Comment in SCH-1080 | Add model vs product dropdown on mobile PLPs - Follow Up SCH-89<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1230">SCH-1230</a> Resolve a new Comment in SCH-1080 | Add model vs product dropdown on mobile PLPs - Follow Up SCH-89<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1258">SCH-1258</a> SCH-1080 | Add model vs product dropdown on mobile PLPs - Follow Up SCH-89 is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1302">SCH-1302</a> Adjust 100% perso of SCH-877 | newsletter bubble, mobile<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1774">SCH-1774</a> Check: 100% Perso of SCH-1080 no longer displayed</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-1161 Validate SCH-1080</td></tr></table><h3>Attachments:</h3><ul><li>image-20260403-115819.png (Melina Hess, 03/Apr/26 1:58 PM)</li><li>image-20260406-151802.png (Avishek Chowdhury, 06/Apr/26 5:19 PM)</li><li>image-20260406-151812.png (Avishek Chowdhury, 06/Apr/26 5:19 PM)</li><li>image-20260420-143626.png (Avishek Chowdhury, 20/Apr/26 4:37 PM)</li><li>image-20260420-143716.png (Avishek Chowdhury, 20/Apr/26 4:37 PM)</li><li>Reference_Mobile.png (Sadia Zaman Osheen, 06/Apr/26 10:39 AM)</li><li>Variant_Mobile.png (Sadia Zaman Osheen, 06/Apr/26 10:39 AM)</li></ul><h3>Comments (17):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 03/Apr/26 1:58 PM<br><p>Sadia Zaman Osheen var 3 is final</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 06/Apr/26 10:32 AM<br><p>Melina Hess Okay, thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 06/Apr/26 3:26 PM<br><p>Hi Melina Hess , <br/>
+Do you want to add any goals for the test?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 06/Apr/26 5:19 PM<br><p>Hi Melina Hess, hope you’re doing well. I need a confirmation here before starting development:</p>
+<p>As per the AC, some product cards have only a single image, so during the toggle we’ll show the same image for those cards.</p>
+<p>We’re planning to use similar targeting to 
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-89">
+            [embedded image]
+            SCH-89
+        </a>
+                                                    Done
+            
+, where a PLP is targeted only if at least one product card has a hover image (second image).</p>
+<p>Here’s a key difference on mobile:</p>
+<p>On PLPs with pagination, it’s possible that page 1 initially contains cards with a second image, but after navigating to other pages(page 2, 3, 4…), there are no cards with a second image at all. Since pagination triggers a page load, those pages will not be targeted(toggle button won’t be present), even though the user initially saw the toggle on page 1.<br/>
+card structure with hover image:</p>
+<p>[embedded image]</p>
+<p>card structure with single image</p>
+<p>[embedded image]</p>
+<p>So this creates a slight inconsistency in behavior across paginated pages on mobile. <a href="https://screenrec.com/share/I5XJvhRf6Z">https://screenrec.com/share/I5XJvhRf6Z</a> </p>
+<p>Please let us know if you’re okay with this. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Apr/26 12:54 AM<br><p>Tamanna Zubairi Sana Avishek Chowdhury </p>
+<p>yes:</p>
+<ul>
+	<li>click on filter &amp; sortieren (control, variant)</li>
+	<li>click Ansicht toggle (variant)</li>
+</ul></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Apr/26 12:55 AM<br><p>Avishek Chowdhury </p>
+<p>okay, has it also been this way in sch-89?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 07/Apr/26 9:43 AM<br><p>Hi Avishek Chowdhury , the goals are added, you can send the ticket to QA after the Development is completed.</p>
+<p>Cc: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 07/Apr/26 9:57 AM<br><p>Melina Hess In desktop the hover image randomly appears on pagination. But in most of the cases it is similar to mobile.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Apr/26 11:07 AM<br><p>Avishek Chowdhury but this test is mobile only.</p>
+<p>so my question is: did sch-89 mobile behave that same way? because the pagination was already live when sch-89 was running</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 07/Apr/26 11:15 AM<br><p>Melina Hess Yes, all these scenario was present in the mobile version of  <a href="https://driperium.atlassian.net/browse/SCH-89">https://driperium.atlassian.net/browse/SCH-89</a></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Apr/26 11:26 AM<br><p>Avishek Chowdhury ok well then we can do it as in sch.89</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Apr/26 1:17 PM<br><p>Myeen Uddin any update on this ticket? I noted it has been stuc k in this state for quite some time</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 17/Apr/26 1:56 PM<br><p>Melina Hess  - <br/>
+Avishek Chowdhury  is on sick leave for last two days . also we had a public holiday in this week. avishek was doing a big experiment earlier , that' why this might have got delayed to be picked up . <br/>
+Avishek Chowdhury  will pick this up once he comes back </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 20/Apr/26 4:37 PM<br><p>Hi Melina Hess, hope you’re doing well. I need a confirmation here.</p>
+<p>As per the test plan and control, product cards have a maximum of two images, and based on the selectors and AC logic, we’re toggling between the main image and hover image.</p>
+<p>[embedded image]</p>
+<p>However, in <a href="https://driperium.atlassian.net/browse/SCH-86">https://driperium.atlassian.net/browse/SCH-86</a>, each product card contains a slider with multiple images from the PDP, using different selectors. Because of this, our test is not compatible with 
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-86">
+            [embedded image]
+            SCH-86
+        </a>
+                                                    Done
+            
+. </p>
+<p>[embedded image]</p>
+<p>The same scenario already exists for the desktop test, which is currently running without exclusion.</p>
+<p>For this test, should we exclude our test from 
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-86">
+            [embedded image]
+            SCH-86
+        </a>
+                                                    Done
+            
+ to avoid conflicts?</p>
+<p>Please let us know. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Apr/26 5:34 PM<br><p>Avishek Chowdhury yes pls write exclusion for now thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Imtihan Rahman</b> - 21/Apr/26 2:50 PM<br><p>Notes:<br/>
+1. Due to control issue, the test targets randomly depneding on the page have hover images or not.<br/>
+2. <a href="https://driperium.atlassian.net/browse/SCH-86">https://driperium.atlassian.net/browse/SCH-86</a> has been excluded from this test and will not bucket together. The targeting and setup has been set just like the desktop version 
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-89">
+            [embedded image]
+            SCH-89
+        </a>
+                                                    Done
+            
+</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Apr/26 5:07 PM<br><p>preview link sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-1080</p></body></html>

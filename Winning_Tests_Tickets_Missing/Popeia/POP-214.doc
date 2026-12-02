@@ -1,0 +1,150 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[POP-214] Change mobile image slider layout on PDP - A/B/C test</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/POP-214">POP-214</a>] Change mobile image slider layout on PDP - A/B/C test</h2><p>Created: 14/Apr/26 3:36 PM &nbsp; Updated: 08/Sep/26 2:48 PM &nbsp; Resolved: 12/May/26 3:16 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Popeia</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>In this test, we are going to update the image gallery section on PDPs, for Mobile devices only.</li>
+</ul>
+<p>Changes applicable for both test variations:</p>
+<ul>
+	<li>The product image will now be shown in full width.</li>
+	<li>The zoom functionality when clicking on the icon at the bottom right, will remain the same as control.
+	<ul>
+		<li>And so, when we click on the zoom icon and the enlarged image gallery opens,<br/>
+We will not update any elements inside that enlarged gallery view.<br/>
+So, the left and right navigation arrows, as well as the navigation dots/indicators (inside the enlarged gallery view) will be kept the same as Control.</li>
+	</ul>
+	</li>
+	<li>On page view/default state,<br/>
+Only the right navigation arrow will be shown.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/3DCbLBZG49">https://screenrec.com/share/3DCbLBZG49</a>  <br/>
+Once we swipe to the next product image, only then the left navigation arrow will also be shown.
+	<ul>
+		<li>And so, when there are available product images in both previous and next places, only then both the navigation arrows will be shown at the same time.</li>
+		<li>When we reach the last product image, the right arrow will not be shown. In this case, we will show the left arrow only.</li>
+	</ul>
+	</li>
+</ul>
+<p>Changes applicable for Variaiton 1 only:</p>
+<ul>
+	<li>The black image indicators/dots (of Control) will now be moved inside the image rather than staying outside.<br/>
+It will be placed at the lower portion of the product image area.</li>
+	<li>When we swipe through the different product images, the indicators will change with the image swiping, similar to the functionality in Control.</li>
+</ul>
+<p>Changes applicable for Variation 2 only:</p>
+<ul>
+	<li>We will add a product image thumbnail gallery section below the product image section.</li>
+	<li>There will not be any navigation arrows for the thumbnail gallery section.</li>
+	<li>We can swipe/scroll across this thumbnail gallery section.</li>
+	<li>Clicking on any thumbnail image, opens that specific product image in the main image section.<br/>
+And that thumbnail image will be highlighted by showing it as outlined with black border.</li>
+	<li>Similarly, navigating through the product images in the main image section, moves the selected thumbnail image accordingly. In this way, the thumbnail section will auto swipe if we go beyond the end of the thumbnail image.</li>
+	<li>At page load/default state, there will be a slight gap at the left side of the first thumbnail image.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/SW2BLt7ZGk">https://screenrec.com/share/SW2BLt7ZGk</a> <br/>
+But once we swipe through the thumbnail gallery, this gap (at the left) will not be present and so, the thumbnail images will be scrolled across the section, showing as full width.
+	<ul>
+		<li>Similarly, when we are at the last product thumbnail image, a slight gap will be shown at the right side of the last thumbnail image.</li>
+	</ul>
+	</li>
+</ul>
+<p>For this test, we are excluding the set products with configurators.<br/>
+This is because the configurator page is different to regular to PDPs and have no image gallery section.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/uZLIWO1m9Y">https://screenrec.com/share/uZLIWO1m9Y</a>  <br/>
+Example set PDP with configurator - <a href="https://popeia.de/products/langarmshirt-gestreift-im-set">https://popeia.de/products/langarmshirt-gestreift-im-set</a> </p>
+<p>We are also excluding any PDP with only 1 product image.<br/>
+For example, this giftcard PDP: <a href="https://popeia.de/products/popeia-geschenkgutschein?_pos=2&amp;_psq=gift&amp;_ss=e&amp;_v=1.0">https://popeia.de/products/popeia-geschenkgutschein?_pos=2&amp;_psq=gift&amp;_ss=e&amp;_v=1.0</a> <br/>
+This is because the image indicators (in v1) or the image thumbnails (in v2) will not be present. It will look just like Control.</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://popeia.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;<br/>
+Device: &#91;&#39;Mobile&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Exclude the set products which are shown as configurators.<br/>
+Example set PDP - <a href="https://popeia.de/products/langarmshirt-gestreift-im-set">https://popeia.de/products/langarmshirt-gestreift-im-set</a></p>
+<p>We will also exclude any PDP which has only 1 product image.<br/>
+For example, this giftcard PDP: <a href="https://popeia.de/products/popeia-geschenkgutschein?_pos=2&amp;_psq=gift&amp;_ss=e&amp;_v=1">https://popeia.de/products/popeia-geschenkgutschein?_pos=2&amp;_psq=gift&amp;_ss=e&amp;_v=1</a></p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p><b>Add the following goals to ABlyft:</b></p>
+<ul>
+	<li>Click ATC (control, variant 1, variant 2)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir auf Mobile den Image Slider auf full-width ausbauen, sichtbare Navigations-Pfeile ergänzen und eine Thumbnail-Galerie unterhalb des Hauptbildes einführen,<br/>
+DANN steigen Conversion Rate und ARPU auf Mobile,<br/>
+WEIL die Ambiguity Aversion (Spreer, PsyConversion) zeigt, dass Nutzer bei unklarer Bedienbarkeit die Interaktion vermeiden - fehlende Navigationselemente erzeugen Unsicherheit, die sich direkt auf die Produktwahrnehmung überträgt. Explizite Affordance durch Pfeile und Thumbnails beseitigt diese Unsicherheit vollständig. Gleichzeitig aktiviert die full-width Darstellung die Aesthetics Heuristic: Ein größeres, visuell dominanteres Produktbild erhöht nachweislich die wahrgenommene Produktqualität und Zahlungsbereitschaft - auf einem Mobile-Viewport ist Bildgröße der stärkste verfügbare Qualitätshebel.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/XGe3AYYeBjM9vcK9pTU6P3/POP-214-%7C-Change-mobile-image-slider-layout-on-PDP?node-id=8-1866&amp;t=AfzTerdfCiksvGhW-1">https://www.figma.com/design/XGe3AYYeBjM9vcK9pTU6P3/POP-214-%7C-Change-mobile-image-slider-layout-on-PDP?node-id=8-1866&amp;t=AfzTerdfCiksvGhW-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/POP-120">https://driperium.atlassian.net/browse/POP-120</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-5">https://driperium.atlassian.net/browse/POP-5</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-121">https://driperium.atlassian.net/browse/POP-121</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>All PDPs. (with at least 2 or more product images)<br/>
+Example URLs:</p>
+<ol>
+	<li><a href="https://popeia.de/products/hoodie-aus-bio-baumwolle-in-pink">https://popeia.de/products/hoodie-aus-bio-baumwolle-in-pink</a></li>
+	<li><a href="https://popeia.de/products/langarmshirt-aus-bio-baumwolle-in-off-white">https://popeia.de/products/langarmshirt-aus-bio-baumwolle-in-off-white</a></li>
+	<li><a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-aubergine-pink">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-aubergine-pink</a></li>
+	<li><a href="https://popeia.de/products/beanie-aus-merinowolle-lila">https://popeia.de/products/beanie-aus-merinowolle-lila</a></li>
+	<li><a href="https://popeia.de/products/hemdbluse-set-gestreift-in-blau-weiss">https://popeia.de/products/hemdbluse-set-gestreift-in-blau-weiss</a></li>
+	<li><a href="https://popeia.de/products/special-beanie-schal-im-set-lila">https://popeia.de/products/special-beanie-schal-im-set-lila</a></li>
+	<li><a href="https://popeia.de/products/hemdbluse-set-gestreift-in-pink-rot">https://popeia.de/products/hemdbluse-set-gestreift-in-pink-rot</a></li>
+	<li><a href="https://popeia.de/products/langarmshirt-set">https://popeia.de/products/langarmshirt-set</a></li>
+	<li><a href="https://popeia.de/products/t-shirt-aus-bio-baumwolle-in-rot">https://popeia.de/products/t-shirt-aus-bio-baumwolle-in-rot</a></li>
+	<li><a href="https://popeia.de/products/geschenkbox?_pos=1&amp;_psq=gift&amp;_ss=e&amp;_v=1.0">https://popeia.de/products/geschenkbox?_pos=1&amp;_psq=gift&amp;_ss=e&amp;_v=1.0</a></li>
+</ol></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://popeia.de/">https://popeia.de/</a> <br/>
+2. navigate to a pdp with a mobile device</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://dpm-hr.dripagency.dev/bugs/2f05b5f4-9cef-4029-ab28-8d8475da976d">https://dpm-hr.dripagency.dev/bugs/2f05b5f4-9cef-4029-ab28-8d8475da976d</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>6</td></tr><tr><td class="lbl">Design Time Spent:</td><td>5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Tasneem Qureshi</td></tr><tr><td class="lbl">Dev Estimation:</td><td>15</td></tr><tr><td class="lbl">Developer:</td><td>Nabin Krishan Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>9.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-05-13</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-04-28</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Shahan Ali Pranto</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>4.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-07-05</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>1</td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-06-04</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p>v1: <a href="https://popeia.de/products/langarmshirt-gestreift-aus-bio-baumwolle-in-aubergine-pink?ablyft_preview=48609028_18841610">https://popeia.de/products/langarmshirt-gestreift-aus-bio-baumwolle-in-aubergine-pink?ablyft_preview=48609028_18841610</a> <br/>
+v2: <a href="https://popeia.de/products/langarmshirt-gestreift-aus-bio-baumwolle-in-aubergine-pink?ablyft_preview=48609028_89538863">https://popeia.de/products/langarmshirt-gestreift-aus-bio-baumwolle-in-aubergine-pink?ablyft_preview=48609028_89538863</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Nihal</td></tr><tr><td class="lbl">QA Estimation:</td><td>7</td></tr><tr><td class="lbl">QA Time Spent:</td><td>7</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-05-12</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>93600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/POP-232">POP-232</a> POP-214 | Change mobile image slider layout on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-276">POP-276</a> Resolve a new Comment in POP-214 | Change mobile image slider layout on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-307">POP-307</a> Resolve a new Comment in POP-214 | Change mobile image slider layout on PDP - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-311">POP-311</a> Resolve a new Comment in POP-214 | Change mobile image slider layout on PDP - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-314">POP-314</a> Resolve a new Comment in POP-214 | Change mobile image slider layout on PDP - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-319">POP-319</a> Resolve a new Comment in POP-214 | Change mobile image slider layout on PDP - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-333">POP-333</a> Resolve a new Comment in POP-214 | Change mobile image slider layout on PDP - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-346">POP-346</a> POP-214 | Change mobile image slider layout on PDP - A/B/C test is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-412">POP-412</a> POP-214 Adjustment<br>relates to <a href="https://driperium.atlassian.net/browse/POP-902">POP-902</a> Implement test winner POP-214</td></tr><tr><td class="lbl">Sub-tasks:</td><td>POP-246 Validate POP-214</td></tr></table><h3>Attachments:</h3><ul><li>image-20260430-094118.png (Nabin Krishan Chowdhury, 30/Apr/26 11:48 AM)</li><li>image-20260430-094813.png (Nabin Krishan Chowdhury, 30/Apr/26 11:48 AM)</li><li>image-20260430-115848.png (Nabin Krishan Chowdhury, 30/Apr/26 1:58 PM)</li><li>image-20260501-172550.png (Nihal, 01/May/26 7:28 PM)</li><li>Mobile_reference.png (Tasneem Qureshi, 21/Apr/26 10:45 AM)</li><li>Mobile_Varaint_1.png (Tasneem Qureshi, 21/Apr/26 10:45 AM)</li><li>Mobile_Varaint_2.png (Tasneem Qureshi, 21/Apr/26 10:45 AM)</li></ul><h3>Comments (15):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Apr/26 3:59 PM<br><p>Tasneem Qureshi </p>
+<p>ABC test, final variants are tagged in figma</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 23/Apr/26 5:04 PM<br><p>Hi Melina Hess <br/>
+Just a quick note:</p>
+<ol>
+	<li>For this test, we are excluding the set products with configurators.<br/>
+This is because the configurator page is different to regular to PDPs and have no image gallery section.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/uZLIWO1m9Y">https://screenrec.com/share/uZLIWO1m9Y</a>  <br/>
+Example set PDP with configurator - <a href="https://popeia.de/products/langarmshirt-gestreift-im-set">https://popeia.de/products/langarmshirt-gestreift-im-set</a></li>
+	<li>We are also excluding any PDP with only 1 product image.<br/>
+For example, this giftcard PDP: <a href="https://popeia.de/products/popeia-geschenkgutschein?_pos=2&amp;_psq=gift&amp;_ss=e&amp;_v=1.0">https://popeia.de/products/popeia-geschenkgutschein?_pos=2&amp;_psq=gift&amp;_ss=e&amp;_v=1.0</a><br/>
+This is because the image indicators (in v1) or the image thumbnails (in v2) will not be present. It will look just like Control.</li>
+</ol>
+<p>Hope you are okay with this, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Apr/26 5:23 PM<br><p>Shahan Ali Pranto </p>
+<ol>
+	<li>yes ok</li>
+	<li>yes ok</li>
+</ol>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 30/Apr/26 11:48 AM<br><p>Hi Melina Hess, I need two confirmations.<br/>
+1. When there are fewer thumbnails, should we make them center aligned horizonatally, or should they be kept as shown below ss?</p>
+<p>[embedded image]</p>
+<ol>
+	<li>The chat icon is coming over our thumbnails. Should we keep that like the below ss, or should it be repositioned?</li>
+</ol>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 30/Apr/26 12:18 PM<br><p>Nabin Krishan Chowdhury </p>
+<ol>
+	<li>keep them as they are</li>
+	<li>good one - can we move the chat bubble down a bit?</li>
+</ol>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 30/Apr/26 1:59 PM<br><p>Hi Melina Hess , keeping the chat icon position like the below screenshot</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 30/Apr/26 2:21 PM<br><p>Nabin Krishan Chowdhury sweet thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nihal</b> - 30/Apr/26 5:05 PM (edited 01/May/26 10:24 AM)<br><p>Hi Melina Hess, hope you’re doing great!</p>
+<p>Need your confirmation on the following:</p>
+<ol>
+	<li>Clicking on the <b>video time/progress bar</b> also triggers a click on the <b>carousel pagination dots</b>, which leads to unintended image switching in the slider.<br/>
+Reference: <a href="https://www.boomshare.ai/shared/01KQFED0JHBBZ76DBFBW4HG3WS">https://www.boomshare.ai/shared/01KQFED0JHBBZ76DBFBW4HG3WS</a> </li>
+	<li>In some cases, the <b>slider dots are not clearly visible</b> due to low contrast with the product images.<br/>
+Reference: <a href="https://prnt.sc/FwUfbpaWZ2Rm">https://prnt.sc/FwUfbpaWZ2Rm</a> <br/>
+Could you please advise on how you’d like us to handle these two?</li>
+	<li>Also, for PDPs with lesser images we’re keeping like this: <a href="https://prnt.sc/5yzpNS-H4slX">https://prnt.sc/5yzpNS-H4slX</a> . Hope it’s okay.</li>
+</ol>
+<p>Thanks a lot!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/May/26 4:28 PM<br><p>Nihal </p>
+<ol>
+	<li>can we pls fix this? out of a ux/ui perspective this is not ideal</li>
+	<li>that can be ignored as we still have the arrows</li>
+	<li>which variant is this? if this is variant 1 then this is not acceptable as I need the indicators for all pdps which have at least 2 images</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nihal</b> - 01/May/26 7:28 PM<br><p>Melina Hess This is for variant 2. For variant 1 it looks like this:</p>
+<p>[embedded image]</p>
+<p>Is it looking good to you? Please let us know. Thanks for the confirmations! 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/May/26 2:46 PM<br><p>Nihal thats ok thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nihal</b> - 07/May/26 9:36 AM<br><p>Hi Melina Hess, hope you're doing well.</p>
+<p>Regarding the issue where clicking on the video time/progress bar also triggers a click on the carousel pagination dots, the developer provided a fix by adjusting the dots’ bottom margin from 8px to 30px.</p>
+<p>It’s currently looking like this: <a href="https://www.boomshare.ai/shared/01KR0NRCE13P1HW5PMACB6R832">https://www.boomshare.ai/shared/01KR0NRCE13P1HW5PMACB6R832</a> </p>
+<p>Hope this fix looks good to you. Please let us know.</p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/May/26 9:55 AM<br><p>Nihal looks good thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/May/26 10:14 AM (edited 07/May/26 10:15 AM)<br><p>Nihal Nabin Krishan Chowdhury pls add country = austria as to the target segment</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/May/26 3:59 PM<br><p>preview sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/POP-214</p></body></html>

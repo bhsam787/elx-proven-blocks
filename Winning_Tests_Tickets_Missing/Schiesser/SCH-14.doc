@@ -1,0 +1,94 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-14] Add timer message regarding sales promotion runtime</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-14">SCH-14</a>] Add timer message regarding sales promotion runtime</h2><p>Created: 09/Oct/24 11:38 PM &nbsp; Updated: 20/Jul/26 9:53 AM &nbsp; Resolved: 20/Nov/24 3:54 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Ricko Shaha</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to any targeted pdp up to 48h before the end of the sales event
+WHEN the user looks at the price section
+THEN a sales promotion message which contains a clickable discount code is displayed above the price section
+AND
+WHEN the user clicks onto the discount code
+THEN the discount code is copied to the users clipboard
+AND
+WHEN the user pastes it to the discount code field in the cart
+THEN the discount of 20% off is applied (this logic should already exist in the backend)
+AND
+GIVEN the user navigates to any targeted pdp starting 48h before the end of the sales event
+THEN a sales promotion message which contains a clickable discount code and a countdown timer is displayed above the price section
+AND
+WHEN the user clicks onto the discount code
+THEN the discount code is copied to the users clipboard
+AND
+WHEN the user pastes it to the discount code field in the cart
+THEN the discount of 20% off is applied (this logic should already exist in the backend)
+AND
+WHEN the user looks at the timer
+THEN the timer counts down automatically to the end of the sales event 
+AND
+WHEN the timer hits 0
+THEN the element is not displayed any more (test is stopped)</pre>
+<p>The campaign period is 21.11 - 01.12. Ideally, the test should start on 21.11.</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com/&#39;&#93; <br/>
+ Shop Country:  <br/>
+ Language: &#91;&#39;de&#39;&#93;  <br/>
+ Page: &#91;&#39;Product Detail Page&#39;&#93;, <br/>
+ Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN auf der Produktdetailseite (PDP) angezeigt wird, wie lange die Sales-Aktion noch dauert,<br/>
+DANN steigt der durchschnittliche Umsatz je Besucher,<br/>
+WEIL die Anzeige eines Countdowns zur verbleibenden Zeit der Sales-Aktion ein Gefühl von Dringlichkeit und Verknappung erzeugt. Kunden neigen dazu, schneller zu handeln, wenn sie wissen, dass ein Angebot zeitlich begrenzt ist (Verhaltensmuster: "Urgency Bias" und "Scarcity Effect"). Ein Countdown vermittelt ein Gefühl der Eile und kann Kunden dazu motivieren, sofort eine Kaufentscheidung zu treffen, um das Angebot nicht zu verpassen.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Design: <a href="https://www.figma.com/design/a8QfUZRP9O4MYR9JN6L5FO/SCH-14-%7C-Add-timer-message-regarding-sales-promotion-runtime?node-id=8-1866&amp;t=Cr7hzLvmopBgwSRA-1">https://www.figma.com/design/a8QfUZRP9O4MYR9JN6L5FO/SCH-14-%7C-Add-timer-message-regarding-sales-promotion-runtime?node-id=8-1866&amp;t=Cr7hzLvmopBgwSRA-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed standalone</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="https://www.schiesser.com/herrenbekleidung-nachtwaesche-hosen-loungehose-lang-jersey-dunkelblau-mix-relax.html">https://www.schiesser.com/herrenbekleidung-nachtwaesche-hosen-loungehose-lang-jersey-dunkelblau-mix-relax.html</a> </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to schiesser.com <br/>
+2. navigate to any targeted pdp<br/>
+3. look at the price section</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1NnL2eX8vHiAEHNp0n6F85HSjQH-a8-px/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1NnL2eX8vHiAEHNp0n6F85HSjQH-a8-px/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true</a></p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: &lt;<a href="https://www.figma.com/design/a8QfUZRP9O4MYR9JN6L5FO/SCH--%7C-Add-timer-message-regarding-sales-promotion-runtime?node-id=1905-29&amp;node-type=canvas&amp;t=xbEKu4vooRMBCoxy-0">https://www.figma.com/design/a8QfUZRP9O4MYR9JN6L5FO/SCH--%7C-Add-timer-message-regarding-sales-promotion-runtime?node-id=1905-29&amp;node-type=canvas&amp;t=xbEKu4vooRMBCoxy-0</a>&gt; </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>10</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 4.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>10</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Mohammad Shoaib</td></tr><tr><td class="lbl">Dev Estimation:</td><td>9</td></tr><tr><td class="lbl">Developer:</td><td>Ricko Shaha</td></tr><tr><td class="lbl">Development Time Spent:</td><td>9</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2024-10-23</td></tr><tr><td class="lbl">Due date (Design):</td><td>2024-11-07</td></tr><tr><td class="lbl">End date (test):</td><td>2024-12-01</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>4</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>6</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2024-11-14</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/herrenbekleidung-nachtwaesche-hosen-loungehose-lang-jersey-dunkelblau-mix-relax.html?ablyft_preview=20274114_65460614">https://www.schiesser.com/herrenbekleidung-nachtwaesche-hosen-loungehose-lang-jersey-dunkelblau-mix-relax.html?ablyft_preview=20274114_65460614</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Salma Fariha</td></tr><tr><td class="lbl">QA Estimation:</td><td>8</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>8</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2024-11-21</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>97200</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-20">SCH-20</a> Adjust SCH-14: display timer time 72h before end of sale instead of 48h<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-44">SCH-44</a> Create 100% perso for new sales event of SCH-14<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-93">SCH-93</a> Ccreate 100% Perso - Vatertagsaktion<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-229">SCH-229</a> 100% Perso for Tag der Dankbarkeit Aktion<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-512">SCH-512</a> Create 100% Perso of BLACK WEEK Promotion message on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1513">SCH-1513</a> Create 100% Perso Sales Promotion Message Pride Month<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1563">SCH-1563</a> Create 100% Perso Early Bird 2026<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1565">SCH-1565</a> Create 100% Perso Late Night 2026<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1700">SCH-1700</a> Create 100% Perso Early bird July 2026</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-17 Validate SCH-14</td></tr></table><h3>Attachments:</h3><ul><li>Control_desktop sale PDP.png (Mohammad Shoaib, 18/Nov/24 12:18 PM)</li><li>Control_mobile SALE PDP.png (Mohammad Shoaib, 18/Nov/24 12:18 PM)</li><li>image-20241120-143353.png (Salma Fariha, 20/Nov/24 3:34 PM)</li><li>Screenshot 2024-11-15 at 15.38.02.png (Melina Hess, 15/Nov/24 3:38 PM)</li><li>Screenshot 2024-11-20 at 17.04.24.png (Melina Hess, 20/Nov/24 5:04 PM)</li><li>Variant_desktop sale PDP.png (Mohammad Shoaib, 18/Nov/24 12:18 PM)</li><li>Variant_mobile sale PDP.png (Mohammad Shoaib, 18/Nov/24 12:18 PM)</li></ul><h3>Comments (18):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 09/Oct/24 11:39 PM<br><p>Hi Myeen Uddin </p>
+<p>pls take care of concept review thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/Nov/24 5:06 PM<br><p>hey Mohammad Shoaib </p>
+<p>i have commented the final version in the mobile handoff, can you please create/adjust it and design desktop then as well?</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 14/Nov/24 1:23 PM<br><p>Mohammad Shoaib left my comments in figma</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/Nov/24 3:38 PM<br><p>Mohammad Shoaib </p>
+<p>pls adjust this:</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Nov/24 11:10 AM<br><p>Hi Mohammad Shoaib </p>
+<p>pls complete the assets</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 18/Nov/24 12:47 PM<br><p>Hi Melina Hess, Hope you’re doing well.<br/>
+I did an experiment <a href="https://driperium.atlassian.net/browse/HOR-39">https://driperium.atlassian.net/browse/HOR-39</a>, where we kept a state that the dicount code was copied like a tooltip. It’s really confusing otherwise. Do you think we should put a similar thing like that?<br/>
+Let us know your thoughts regarding this.</p>
+<p>Thanks! </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Nov/24 12:50 PM<br><p>Ricko Shaha thanks for pointing this out, that is a very good idea!</p>
+<p>let’s do it.</p>
+<p>Wording in the tooltip should be: “Kopiert”</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Nov/24 4:18 PM<br><p>Info: </p>
+<p>Start of sales event: 21.11. at 00:01 o’clock<br/>
+End of sales event: 01.12. at 23:59 o’clock</p>
+<p>cc Ricko Shaha fyi 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 19/Nov/24 4:22 PM<br><p>Hi Melina Hess , hope you are doing great.</p>
+<ol>
+	<li>Just to reconfirm: Will you schedule the test in ABlyft to start automatically on 21.11. at 00:01 o’clock and end on 01.12. at 23:59 o’clock as the code is built in such a way that the sales promotion message always appears without any sale occurrences.</li>
+	<li>Just to let you know --&gt;We have to use  Windows Chrome browser both for the Desktop and Mobile simulator to see the timer functionality. As there is no option to install the extension(Time Travel) on the actual mobile device or BS.</li>
+</ol>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/Nov/24 4:26 PM<br><p>Salma Fariha </p>
+<ol>
+	<li>yes, I will schedule it</li>
+	<li>ok</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 20/Nov/24 10:32 AM<br><p>Hi Melina Hess. Hope you’re doing well.<br/>
+Can you please check the dev comment of issue #3 of QA doc and share your thoughts regarding this?<br/>
+Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Nov/24 10:38 AM<br><p>Ricko Shaha can you please clarify that issue?</p>
+<p>is the timer not automatically showing 48hrs before the end of the sales promotion? if the user has to reload the page in order for the timer to show then that is not an acceptable or ignorable issue.</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 20/Nov/24 10:51 AM<br><p>Hi Melina Hess.<br/>
+The issue is suppose you’re on a PDP on 29th November 23:59 on the edge of entering 30th November. If you stay on the page for a minute you won’t see the timer instantly, you’ll need to reload the page in this case.</p>
+<p>But suppose you’re in the 48H threshold, eg. 30th November 00:01, if you eneter any PDP in any session you’ll automatically see the timer. You won’t need any reload in this scenario.</p>
+<p>Please let us know if this is okay with you.</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Nov/24 10:54 AM<br><p>Ricko Shaha ok, thats ok for me</p>
+<p>thanks for clarifying </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 20/Nov/24 3:34 PM (edited 20/Nov/24 3:35 PM)<br><p>Hi Melina Hess ,</p>
+<p>Just to let you know, we couldn’t check the discount functionality in the cart drawer as it is not available right now.</p>
+<p>[embedded image]</p>
+<p>Currently our test looks like:<a href="https://screenrec.com/share/PSZFt2UCX5">https://screenrec.com/share/PSZFt2UCX5</a> </p>
+<p>We are releasing the test.</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Nov/24 4:48 PM (edited 20/Nov/24 4:50 PM)<br><p>Ricko Shaha Salma Fariha </p>
+<p>one more request: can we please change the background color of the (timer) sales promotion element to #000000 currently it is #2E2E2E </p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 20/Nov/24 4:56 PM<br><p>Hi Melina Hess. Done.<br/>
+CC. : Salma Fariha </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Nov/24 5:04 PM<br><p>Ricko Shaha thx</p>
+<p>[embedded image]</p>
+<p>currently the font color is also #2E2E2E</p>
+<p>thanks</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-14</p></body></html>

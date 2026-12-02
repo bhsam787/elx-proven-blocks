@@ -1,0 +1,308 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[POP-440] Display coupon code field in cart drawer</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/POP-440">POP-440</a>] Display coupon code field in cart drawer</h2><p>Created: 04/Jun/26 1:12 PM &nbsp; Updated: 26/Oct/26 9:45 AM &nbsp; Resolved: 07/Sep/26 2:23 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Popeia</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>high-priority-unit, waiting-for-dev-task</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<p>Variation changes:</p>
+<ul>
+	<li>In this test, we will be adding a completely new coupon code section in the cart drawer</li>
+	<li>When there is atleast one item in cart, we will display the coupon code section</li>
+	<li>Initially, the coupon code input box will be hidden behind a dropdown.<br/>
+The text of the dropdown is “Hast du einen Gutscheincode?“ <br/>
+When user clicks on this dropdown, the input box will expand from below.<br/>
+The placeholder text for input box is “Hast du einen Gutscheincode?“</li>
+	<li>The text “Gutscheincodes kannst du im Checkout einlösen.“ that is currently in control, above the checkout CTA, should be hidden</li>
+	<li>There are a set of rules for applying the coupon (same logic is followed in control in checkout currently):<br/>
+From CRO: <a href="https://www.figma.com/board/7Blh9VT9VFL54H11okikiT/popeia?node-id=337-343&amp;p=f">https://www.figma.com/board/7Blh9VT9VFL54H11okikiT/popeia?node-id=337-343&amp;p=f</a>  <br/>
+As mentioned, we can only add certain coupon codes for certain products in cart. <br/>
+For example, if there are free gifts in the cart drawer, we can only apply influencer code. Applying any other code will show the error “Der Rabattcode &amp; &#91;promotion item&#93; sind nicht kombinierbar. Zum Einlösen des Codes bitte &#91;promotion item&#93; aus dem Warenkorb entfernen.“<br/>
+The copy of the error message must update dynamically given on the promotion item in the cart drawer.<br/>
+So, for example: <br/>
+→ the copy for the scenario that the user has a free sock already in his cart must be: Der Rabattcode &amp; die Gratis-Socke sind nicht kombinierbar. Zum Einlösen des Codes bitte die Gratis-Socke aus dem Warenkorb entfernen.<br/>
+→ the copy when the user has a free gift eg tshirt in his cart must be: Der Rabattcode &amp; das Gratis-T-Shirt sind nicht kombinierbar. Zum Einlösen des Codes bitte das Gratis-T-Shirt aus dem Warenkorb entfernen.</li>
+	<li>So the logic for discount code is: &#91;this logic already exists in control so dev does not have to build the logic&#93;
+	<ul>
+		<li>When only regular priced items are in cart → We can apply all types of codes [ Regular, Influencer, Student ]</li>
+		<li>When only discounted items are in cart → We can apply all types of codes [ Regular, Influencer, Student ]</li>
+		<li>When both regular priced items and discounted items are in cart → We can apply all types of codes [ Regular, Influencer, Student ]</li>
+		<li>When free gift + regular priced items are in cart → We can only apply Influencer code</li>
+		<li>When free gift + discounted items are in cart →  We can only apply Influencer code</li>
+		<li>When free gift + regular priced items  + discounted items are in cart →  We can only apply Influencer code</li>
+	</ul>
+	</li>
+	<li>Some coupon codes:
+	<ul>
+		<li>Influencer Discount code:
+		<ul>
+			<li>cati10</li>
+			<li>fitness10</li>
+		</ul>
+		</li>
+		<li>Regular Discount code:
+		<ul>
+			<li>7JLJ768R (Newsletter Code)</li>
+		</ul>
+		</li>
+		<li>Student Discount code:
+		<ul>
+			<li>iampopeiastudent</li>
+			<li>iamacoolstudent</li>
+			<li>iampopeia</li>
+			<li>STUDENTSOCKE</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li>To get a free gift in cart, follow this video: <a href="https://www.loom.com/share/5905fbc81968474196691fa31bd65fdb">https://www.loom.com/share/5905fbc81968474196691fa31bd65fdb</a></li>
+	<li>When user successfully applies a code, we will show the code and the discount amount above the checkout CTA</li>
+	<li>If user applies the wrong code, we will show the error message as given in figma</li>
+	<li>The “Anwenden“ CTA should be disabled when user hasnt typed anything (same behavior as checkout)</li>
+	<li>If user removes everything from the bag, the discount coupon section should also be hidden</li>
+	<li>The coupon code should still be applied when user goes to checkout.<br/>
+If user removes or adds a coupon code in checkout, it should also be reflected in the cart drawer.</li>
+</ul>
+<p>Has a hard deadline of 30th August</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://popeia.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;, &#39;Austria&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Cart Drawer&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>have at least one product in cart and click cart drawer</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: Purchase</p>
+<p>Add the following goals to ABlyft:</p>
+<ul>
+	<li>Click Hast du einen Gutscheincode (variant)</li>
+	<li>Apply a discount code successfully (click anwenden, variant)</li>
+	<li>Click cart drawer CTA (control, variant)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir das Coupon-Code-Feld direkt im Cart Drawer sichtbar anzeigen,<br/>
+DANN steigt der ARPU<br/>
+WEIL Nutzer vorhandene Rabattcodes unmittelbar einlösen können, weniger Anlass haben den Funnel zu verlassen und mehr Sicherheit darüber erhalten, dass mögliche Preisvorteile bereits berücksichtigt werden (Value Validation, Uncertainty Reduction, Momentum Preservation).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile:<br/>
+&#91;https://www.figma.com/design/49VeKVk0czyHvt3bHkwhar/POP-440-|-Display-coupon-code-field-in-cart-drawer?node-id=8-1866&amp;t=sur1I8AEX7N6C8fd-1|https://www.figma.com/design/49VeKVk0czyHvt3bHkwhar/POP-440-%7C-Display-coupon-code-field-in-cart-drawer?node-id=8-1866&amp;t=sur1I8AEX7N6C8fd-1&#93;</p>
+<p>Desktop:<br/>
+&#91;https://www.figma.com/design/49VeKVk0czyHvt3bHkwhar/POP-440-|-Display-coupon-code-field-in-cart-drawer?node-id=103-111&amp;t=sur1I8AEX7N6C8fd-1|https://www.figma.com/design/49VeKVk0czyHvt3bHkwhar/POP-440-%7C-Display-coupon-code-field-in-cart-drawer?node-id=103-111&amp;t=sur1I8AEX7N6C8fd-1&#93;</p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/POP-402">https://driperium.atlassian.net/browse/POP-402</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-518">https://driperium.atlassian.net/browse/POP-518</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-519">https://driperium.atlassian.net/browse/POP-519</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>cart drawer</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://popeia.de/">https://popeia.de/</a> </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://dpm-hr.dripagency.dev/issues/7739/bugs">https://dpm-hr.dripagency.dev/issues/7739/bugs</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>5</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 2.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>5.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Pritam Saha Keerthi</td></tr><tr><td class="lbl">Dev Estimation:</td><td>22</td></tr><tr><td class="lbl">Developer:</td><td>Jahid Hasan</td></tr><tr><td class="lbl">Development Time Spent:</td><td>32</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-08-11</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-09-07</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Anshara Chowdhury</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>9</td></tr><tr><td class="lbl">End date (test):</td><td>2026-10-26</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>2</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>1</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>6</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>3</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>2</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>7</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-09-02</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://popeia.de/?_ab=0&amp;_fd=0&amp;_sc=1&amp;preview_theme_id=200911552776&amp;ablyft_preview=57807240_55723089">https://popeia.de/?_ab=0&amp;_fd=0&amp;_sc=1&amp;preview_theme_id=200911552776&amp;ablyft_preview=57807240_55723089</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Md Akram Uddin</td></tr><tr><td class="lbl">QA Estimation:</td><td>6.5</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>10</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Review Request:</td><td>QA</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-09-21</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>203400</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/POP-456">POP-456</a> POP-440 | Display coupon code field in cart drawer is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-469">POP-469</a> POP-440 | Display coupon code field in cart drawer is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-568">POP-568</a> POP-440 | Display coupon code field in cart drawer is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-625">POP-625</a> POP-440 | Display coupon code field in cart drawer is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-665">POP-665</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-667">POP-667</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-668">POP-668</a> Feasibility check for: POP-440<br>relates to <a href="https://driperium.atlassian.net/browse/POP-691">POP-691</a> Implement the coupon section natively in the theme layer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-697">POP-697</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-708">POP-708</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-711">POP-711</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-720">POP-720</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-745">POP-745</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-750">POP-750</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-758">POP-758</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-764">POP-764</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-770">POP-770</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-771">POP-771</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-772">POP-772</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-787">POP-787</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-799">POP-799</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-815">POP-815</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-817">POP-817</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-825">POP-825</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-838">POP-838</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-867">POP-867</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-869">POP-869</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-870">POP-870</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-871">POP-871</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-873">POP-873</a> POP-440 | Display coupon code field in cart drawer is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-882">POP-882</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-883">POP-883</a> Resolve a new Comment in POP-440 | Display coupon code field in cart drawer<br>relates to <a href="https://driperium.atlassian.net/browse/POP-884">POP-884</a> POP-440 | Display coupon code field in cart drawer is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-887">POP-887</a> Quick check POP-440 after delivery date + sku description change in control<br>relates to <a href="https://driperium.atlassian.net/browse/POP-908">POP-908</a> Gift cards cannot be applied in POP-440<br>relates to <a href="https://driperium.atlassian.net/browse/POP-1065">POP-1065</a> Implement test winner POP-440 </td></tr><tr><td class="lbl">Sub-tasks:</td><td>POP-663 Validate POP-440</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Pritam Saha Keerthi, 28/Jul/26 4:09 PM)</li><li>Desktop_Variant.png (Pritam Saha Keerthi, 28/Jul/26 4:09 PM)</li><li>image-20260813-084050.png (Anshara Chowdhury, 13/Aug/26 10:41 AM)</li><li>image-20260813-084055.png (Anshara Chowdhury, 13/Aug/26 10:41 AM)</li><li>image-20260813-084106.png (Anshara Chowdhury, 13/Aug/26 10:41 AM)</li><li>image-20260814-100503.png (Anshara Chowdhury, 14/Aug/26 12:08 PM)</li><li>image-20260814-100807.png (Anshara Chowdhury, 14/Aug/26 12:08 PM)</li><li>image-20260818-093724.png (Jahid Hasan, 18/Aug/26 11:37 AM)</li><li>image-20260825-110944.png (Jahid Hasan, 25/Aug/26 1:11 PM)</li><li>image-20260825-111240.png (Jahid Hasan, 25/Aug/26 1:12 PM)</li><li>image-20260825-161516.png (Jahid Hasan, 25/Aug/26 6:18 PM)</li><li>image-20260825-161549.png (Jahid Hasan, 25/Aug/26 6:18 PM)</li><li>image-20260826-155102.png (Jahid Hasan, 26/Aug/26 5:51 PM)</li><li>image-20260826-155328.png (Jahid Hasan, 26/Aug/26 5:53 PM)</li><li>image-20260828-154426.png (Jahid Hasan, 28/Aug/26 5:50 PM)</li><li>image-20260828-154719.png (Jahid Hasan, 28/Aug/26 5:50 PM)</li><li>image-20260828-154737.png (Jahid Hasan, 28/Aug/26 5:50 PM)</li><li>image-20260828-154826.png (Jahid Hasan, 28/Aug/26 5:50 PM)</li><li>image-20260828-154955.png (Jahid Hasan, 28/Aug/26 5:50 PM)</li><li>Mobile_Reference.png (Pritam Saha Keerthi, 28/Jul/26 4:09 PM)</li><li>Mobile_Variant.png (Pritam Saha Keerthi, 28/Jul/26 4:09 PM)</li><li>popeia.pdf (Melina Hess, 29/Jul/26 1:10 PM)</li><li>Screenshot 2026-08-26 at 12.32.31.png (Melina Hess, 26/Aug/26 12:32 PM)</li></ul><h3>Comments (55):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Jul/26 3:16 PM<br><p>Pritam Saha Keerthi v1 is final, pls add the info panel as i commented on both desktop + mobile </p>
+<p>thnaks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 29/Jul/26 9:55 AM<br><p>Hi Melina Hess I need some confirmations:</p>
+<ol>
+	<li>Currently in control, they are not offering free socks after a threshold anymore, they are offering tote bags. In that case, will the user be able to apply general discount if there is a free tote bag?</li>
+	<li>What if the user had a general coupon added and then they add a product that has a specific discount on them (considering double discount is not allowed)?</li>
+	<li>Can you give us a coupon code?</li>
+	<li>If user removes everything from bag, the discount coupon will be automatically removed</li>
+	<li>If a user applies a coupon code on the cart drawer, that coupon will still not be applied on the checkout page correct? In that case, how will the user actually get a discount when confirming order on checkout &#91;I think we need a dev suggestion as this change has to do with shopify checkout&#93;</li>
+	<li>If double discounts are applied, should we show this error message too? “Der Rabattcode &amp; &#91;promotion item&#93; sind nicht kombinierbar. Zum Einlösen des Codes bitte &#91;promotion item&#93; aus dem Warenkorb entfernen.”</li>
+	<li>Gratis Socke (free sock with your order) → can you tell us how we can reproduce this scenario? how can we add a free sock?</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 29/Jul/26 1:10 PM<br><p>Anshara Chowdhury </p>
+<ol>
+	<li>no, they always have varying offers every x weeks. this week it is the totebag however we can ignore the totebag as this promotion will end tomorrow. I attached a pdf document that outlines the <a href="https://www.figma.com/board/7Blh9VT9VFL54H11okikiT/popeia?node-id=337-343&amp;p=f&amp;t=eyCIZkcyls5QMK6v-0">discount scenarios</a><br/>
+I am aware of.<br/>
+<a href="/rest/api/3/attachment/content/73798">popeia.pdf<sup>[embedded image]</sup></a>  </li>
+	<li>pls also see the pdf in #1. are you referring to when a user adds a discounted product such as a bundle or a product on sale? the “no double discount possible” logic does not apply to the following scenarios:
+	<ol>
+		<li>when the user adds a discounted product to the cart (<a href="https://popeia.de/products/t-shirt-aus-bio-baumwolle-in-apricot">eg this one</a>), then he can successfully apply a discount code</li>
+		<li>when the user adds a bundle (set) to the cart, then he can successfully apply a discount code</li>
+	</ol>
+	</li>
+	<li>influencer codes: cati10, fitness10; newsletter code: 7JLJ768R – or you can subscribe to their newsletter to get the newsletter sign up code</li>
+	<li>yes</li>
+	<li>no it should also apply in the checkout. it wouldn’t be a good user journey if the user applies it in the cart but then has to re-apply it in the checkout</li>
+	<li>yes we then show that error message</li>
+	<li>this is a promotion. this promotion is currently not live so you cannot reproduce it live. how that scenario works is that starting at a certain order value users receive a free sock. they can add any sock to the cart drawer from a pdp or a plp and then this sock is automatically discounted (free) without them having to apply a discount code.</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 29/Jul/26 2:09 PM<br><p>Melina Hess Hi, regarding point 5, we may need to create an app to persistently show the coupon even in checkout. I think it would be best if we could do a feasibility check before sending this to dev board. Is that okay with you? if yes, should i bill it internally or externally?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 29/Jul/26 2:16 PM<br><p>Anshara Chowdhury yes, i am pretty sure we need an app for that. </p>
+<p>internal and it should take no longer than 5hrs to evaluate this</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 29/Jul/26 2:22 PM<br><p>Free gift scenario - Loom: <a href="https://www.loom.com/share/5905fbc81968474196691fa31bd65fdb">https://www.loom.com/share/5905fbc81968474196691fa31bd65fdb</a>  </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 05/Aug/26 12:50 PM<br><p>Myeen Uddin Anshara Chowdhury </p>
+<p>can we pls prioritize this ticket? it is supposed to go live on 31.08. - so pls also make sure the custom app we need is started asap so that we can work on this test</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 05/Aug/26 12:52 PM<br><p>Melina Hess thanks for letting us know . we will prioratize this</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 05/Aug/26 3:55 PM<br><p>Myeen Uddin ty</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 10/Aug/26 12:38 PM<br><p>Anshara Chowdhury can we already send this ticket to the dev board or do you want to wait for the implementation of the custom app that we are currently building</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 10/Aug/26 12:39 PM<br><p>Melina Hess we can send it but we cant really start the development unless we have the dev task done by Jahid. He is implementing the core element for this test</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 10/Aug/26 12:57 PM<br><p>Anshara Chowdhury yes correct. i dont mind, i will let you decide this just make sure we can launch on time</p>
+<p>thnaks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 10/Aug/26 1:04 PM<br><p>Melina Hess will do, thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 12/Aug/26 10:39 AM<br><p>Hi Melina Hess We have faced an obstacle during development:</p>
+<ol>
+	<li>I’m referring to your Loom video: <a href="https://www.loom.com/share/5905fbc81968474196691fa31bd65fdb">https://www.loom.com/share/5905fbc81968474196691fa31bd65fdb</a> . In the video, you showed that it is possible to use both a free gift and an influencer code simultaneously.<br/>
+However, with the current 'free socks' promotion, we found that this is no longer possible. The 'free socks' are triggered by the coupon code 'GRATISSOCKE'. If a user tries to apply any other code, it overwrites the previous one. We have kept the logic the same as in the original version (control), where all codes behave this way.<br/>
+Please see this recording for reference: <a href="https://screenrec.com/share/vbLWsEAr1m">https://screenrec.com/share/vbLWsEAr1m</a> </li>
+	<li><b>A question regarding the cart drawer:</b> Since the 'GRATISSOCKE' code is applied automatically when the socks are added, should we display this code in the cart drawer? Currently, it only shows at checkout. Our goal is to ensure that any coupon shown in the cart is also visible in the checkout, and vice versa. I believe it would be consistent to show this coupon in the cart drawer as well. What do you think?</li>
+</ol>
+<p>Please let me know your thoughts for each point. Thanks!</p>
+<p>cc: Jahid Hasan </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 12/Aug/26 4:36 PM<br><p>Need some confirmations</p>
+<p>cc Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 13/Aug/26 10:41 AM<br><p>[embedded image]</p>
+<p>[embedded image]</p>
+<p>[embedded image]</p>
+<p>cc: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 14/Aug/26 12:08 PM<br><p>Hi Melina Hess We are currently following this naming convention for the double discount error message:</p>
+<p>We will show the name that is in the coupon. So for example, as the coupon name is shown as Gratissocke, we will error as: Der Rabattcode &amp; die Gratis-Socke sind nicht kombinierbar. Zum Einlösen des Codes bitte die Gratis-Socke aus dem Warenkorb entfernen. </p>
+<p>[embedded image]</p>
+<p>If there is not “Gratis“ mentioned in the coupon name, we will add it by ourselves. </p>
+<p>We will always add hyphen after “Gratis“. For example, during the totebag promo. the coupon  says “Gratis Totebag“. So we will show the item name as Gratis-totebag</p>
+<p>[embedded image]</p>
+<p>Is this logic ok?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 14/Aug/26 12:46 PM<br><p>Anshara Chowdhury sounds good thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md Akram Uddin</b> - 17/Aug/26 12:08 PM<br><p>Hi Melina Hess Hope you are doing well.</p>
+<p>I just want to inform you that i think they have turned of the gift section. Right now I am only getting Free delivery in cart drawer of control. For that reason the gift section is also not working in our test as well. </p>
+<p>So we are not being able to test the gift section scenario. Please let us know what should we do in that case?</p>
+<p>FYI I think they turned of the gift section today. I got the gift section in last day. </p>
+<p>Reference: <a href="https://screenrec.com/share/nKbJ6liOV5">https://screenrec.com/share/nKbJ6liOV5</a> </p>
+<p>Thanks!</p>
+<p>cc: Jahid Hasan </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Aug/26 12:16 PM<br><p>Md Akram Uddin yes because the free gift with purchase is always only a limited time offer and doesnt run every week.</p>
+<p>you can try qa it with a shopify preview theme. we have backend and github access so there should be a way for you to work with it</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 18/Aug/26 11:32 AM (edited 18/Aug/26 11:37 AM)<br><p>Hi Melina Hess <br/>
+I spoke with the BOGOS app support team, and they confirmed that we can’t add an unlisted or draft product for testing purposes.</p>
+<p>To test the setup without affecting the live store, I need to use one live product and add a condition so that the gift is only visible through a special link. I’ll do this by creating a test gift here (see screenshot) named <b>“TestDrip.”</b></p>
+<p>Hope that’s okay with you?</p>
+<p>[embedded image]</p>
+<p>CC Md Akram Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Aug/26 11:34 AM<br><p>Jahid Hasan ok</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 18/Aug/26 12:01 PM<br><p>Md Akram Uddin </p>
+<p>Here is the unique link (<a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-rot-blau?freegifts_code=testDrip">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-rot-blau?freegifts_code=testDrip</a>). The gift has been added to only this one product to minimize the risk.</p>
+<p>Before starting the test, could you please check that the gift is visible only when you navigate to the product using this link, and that it does not appear otherwise?</p>
+<p>As we know, the app can be a bit buggy, so I’d really appreciate it if you could verify this process as well before we proceed with the test.</p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md Akram Uddin</b> - 18/Aug/26 12:23 PM<br><p>Jahid Hasan I have checked that and the gift is only working if we go through the link.</p>
+<p>If we go to the product by navigating than the gift is not working. </p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 20/Aug/26 12:31 PM (edited 20/Aug/26 2:21 PM)<br><p>Hi Melina Hess <br/>
+I need some clarification and confirmation on how these scenarios should be handled.</p>
+<p>1. If we apply a regular or student code and than add products, unlock the gift and than if we add some free gifts it seems that free gifts has been added but the actual amount of the free gifted product is being charged <a href="https://screenrec.com/share/UCybQhZHL4">https://screenrec.com/share/UCybQhZHL4</a> </p>
+<p>reason :- <br/>
+This happens because when you apply the order-level discount first and then try to add the free gift, Shopify detects that the previously applied discount cannot be combined with the free gift discount code.  As a result, Shopify prioritizes the first-applied discount, which causes the free gift product to become payable instead of remaining free.</p>
+<p>2. After applying some discount code rather than showing it in the applied code section it is showing under the product in cart drawer <a href="https://screenrec.com/share/rbkRgBzl3u">https://screenrec.com/share/rbkRgBzl3u</a> </p>
+<p>reason:- <br/>
+The discounts currently shown under each product are *<b>product-level discounts</b><b>, which is Shopify’s default behavior. Product-level discounts are displayed under the respective products, while **order-level discounts</b>* are displayed at the bottom of the cart drawer.  If the client also wants the product-level discounts to be displayed at the bottom of the cart drawer, please get confirmation first on whether we should *<b>manipulate Shopify’s default behavior</b>*.</p>
+<p>What should I do in these cases?</p>
+<p>Thanks </p>
+<p>CC Md Akram Uddin Myeen Uddin Anshara Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Aug/26 11:24 AM<br><p>Jahid Hasan </p>
+<p>#1 is there anything we can do to solve this?</p>
+<p>#2 i think we can stick with the default behavior for now</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 21/Aug/26 4:24 PM (edited 21/Aug/26 4:57 PM)<br><p>Hi Melina Hess <br/>
+Here, you can see in the video that the app is currently behaving inconsistently <a href="https://screenrec.com/share/qz9cLDXd30">https://screenrec.com/share/qz9cLDXd30</a>  . It randomly prioritizes the discounts—sometimes it prioritizes the free gift, while other times it prioritizes the order-level discount. This seems to be a bug in the app.</p>
+<p>Should I investigate whether we can detect this scenario? For example, if a non-combinable discount code is already applied and the user then tries to add the free gift, from the network can we detect that and show the user a message like:</p>
+<p><b>“To add the free gift, you need to remove the current discount code.”</b></p>
+<p>This message would only be shown when the currently applied discount code is not combinable with the free gift.</p>
+<p>Or should I find a way to always prioritize the free gift when there is already an applied discount code that is not combinable with the gift?</p>
+<p>Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 24/Aug/26 9:59 AM<br><p>Hi Melina Hess </p>
+<p>This is just a gentle follow-up. It would be great if you could let us know which option we should proceed with.</p>
+<p>Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Aug/26 1:51 PM<br><p>Jahid Hasan this if possible: <b>“To add the free gift, you need to remove the current discount code.”</b></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 25/Aug/26 1:11 PM (edited 25/Aug/26 1:12 PM)<br><p>Hi Melina Hess <br/>
+I investigated the issue and tried to find a reliable solution, but the BOGOS app’s network behavior is inconsistent. Sometimes the app calls the update API, and sometimes it does not.</p>
+<p>I have reported this to the BOGOS app team. Please see the attached screenshot for reference.<br/>
+CC Md Akram Uddin Myeen Uddin Anshara Chowdhury </p>
+<p>[embedded image]</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Aug/26 1:21 PM<br><p>Jahid Hasan ok</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 25/Aug/26 6:18 PM (edited 25/Aug/26 6:44 PM)<br><p>[embedded image]</p>
+<p>[embedded image]</p>
+<p>Hi Melina Hess <br/>
+The app support team is asking about the source of this discount code—where it was created or generated—because they cannot find it in the Discounts section of the backend.</p>
+<p>Is this discount code generated through the newsletter signup?</p>
+<p>Could you kindly confirm which system generates and sends these discount codes? Is it generated through Klaviyo?</p>
+<p>Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Aug/26 12:30 PM<br><p>Jahid Hasan </p>
+<p>let me double check with the client and get back to you</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Aug/26 12:32 PM<br><p>Jahid Hasan I just checked the backend and in the backend it says the codes are generated by klaviyo:</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Aug/26 12:45 PM<br><p>Jahid Hasan the info text says that each client gets an individual code - i guess you already know that but i just wanted to highlight that again</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 26/Aug/26 5:51 PM (edited 26/Aug/26 5:54 PM)<br><p>Hi Melina Hess ,<br/>
+I am still in contact with the app’s customer support team. They resolved the original issue, but their solution created another problem. After that, the previous issue reappeared along with a new one. I have notified them, and their developers are still working on a solution.</p>
+<p>[embedded image]</p>
+<p>[embedded image]</p>
+<p>CC Anshara Chowdhury Myeen Uddin Md Akram Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 27/Aug/26 9:39 AM<br><p>Hi Melina Hess <br/>
+They have resolved the issues with combinable discount codes and free products becoming payable. (However, their solution does not seem very reliable, as fixing the original issue also created two new issues. We should carry out proper QA testing before proceeding.)</p>
+<p>For non-combinable discount codes, they prioritize the BOGOS free-product discount. Since this behavior cannot be changed, I think we should keep it as it is.</p>
+<p><a href="https://www.loom.com/share/2c805216258b4cf9b6dd294109155247">https://www.loom.com/share/2c805216258b4cf9b6dd294109155247</a> </p>
+<p>I also noticed something during the bug-fix process: the client configured the <tt>CATI10</tt> code in the Shopify backend to combine with the BOGOS gift discount, but the same setting has not been enabled for <tt>FITNESS10</tt>.</p>
+<p>Any discount code that should work together with the BOGOS gift product needs to be configured in the Shopify backend to combine with the gift discount, just like <tt>CATI10</tt>.</p>
+<p>Thanks </p>
+<p>CC Anshara Chowdhury Md Akram Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Aug/26 11:49 AM<br><p>Jahid Hasan ty - i will forward this to the client 🙂 i am not sure which discounts will be applicable during the sales event so it may be that some of the discounts are not configured as they will not be valid</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 27/Aug/26 5:04 PM<br><p>Hi Melina Hess </p>
+<p>Since the birthday theme will go live on Monday, I would like to pull a fresh copy of that theme and connect it to ABlyft for QA. If everything looks good after testing, I will merge the changes into the birthday theme.</p>
+<p>Is that okay with you? (note: Our current test theme was pulled from the main branch.)</p>
+<p>CC Md Akram Uddin Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Aug/26 5:11 PM<br><p>Jahid Hasan sure thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 28/Aug/26 5:50 PM<br><p>Hi Melina Hess ,</p>
+<p>We need some clarification on the following points:</p>
+<ol>
+	<li>Could you please confirm when we should merge the Shopify-side code into the birthday theme?</li>
+	<li>I can see that two offers are currently active. When I tested our discount functionality alongside those offers, I noticed some changes:
+	<ul>
+		<li>The view has changed: discount codes are no longer shown beneath the product for the BOGOS gift product, as they were before.</li>
+		<li>All discount codes now appear to combine with the BOGOS free-gift products. This does not match the test acceptance criteria.</li>
+	</ul>
+	</li>
+	<li>I heard that the client spoke with the app’s customer support team and may have made some changes afterward. I reviewed their conversation and found the following information:</li>
+</ol>
+<p>[embedded image]</p>
+<ol>
+	<li>We can see the error message appearing in two different views. Is this expected behavior?</li>
+</ol>
+<p>(However, since the discount badge is no longer displayed as before and all codes are now being combined, these error messages may not appear correctly. They are generated based on backend data, and the dynamic values were previously coming from the earlier discount-code setup.)</p>
+<p>[embedded image]</p>
+<p>[embedded image]</p>
+<p>Their Current View :- </p>
+<p>[embedded image]</p>
+<p>Old One :- </p>
+<p>[embedded image]</p>
+<p>Thanks<br/>
+CC Md Akram Uddin Anshara Chowdhury Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Sep/26 1:37 PM<br><p>Jahid Hasan </p>
+<p>#1: I want the test to go live some time on Monday 07.09.. so ideally first thing on Monday morning because I dont want anything to happen over the weekend</p>
+<p>#2 the client informed me yesterday about some changes they did on friday afternoon because they had to do some workarounds</p>
+<ul>
+	<li>for the free gift, lets keep control behavior / control display of the “Free” Message</li>
+	<li>I checked a few codes and I found out not all of them are combinable with the BOGOS, eg this one is not: STUDENTSOCKE. however if possible lets mirror control behavior and have the same combined discounts applied as in control</li>
+</ul>
+<p>#3 where exactly do you see all the error messages?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md Akram Uddin</b> - 02/Sep/26 1:25 PM<br><p>Melina Hess Regarding point no 3:</p>
+<p>There are two types of alert message or error message. One is regarding wrong promo code. So if we try to apply some wrong promo code which is invalid it will show an error message regarding “Wrong Promo“. In design it doesn’t have any background and info icon.</p>
+<p><a href="https://screenrec.com/share/brKRhYyOvq">https://screenrec.com/share/brKRhYyOvq</a> </p>
+<p>There are anothe type of message which appear if we try to add a regular discount code or student code after having a free gift on the cart. This error message appears in a different design. It has a background and a info icon in design.</p>
+<p><a href="https://screenrec.com/share/pxsYhNPDdi">https://screenrec.com/share/pxsYhNPDdi</a> </p>
+<p>So will it be same as it is in the design or it both of the error message should have same design?</p>
+<p>Also  in 2nd message, Der Rabattcode &amp; &#91;promotion item&#93; sind nicht kombinierbar. Zum Einlösen des Codes bitte &#91;promotion item&#93; aus dem Warenkorb entfernen. We fetch the Promotion item name from the discount-code setup. But currently they don''t have that part. What should we do now?</p>
+<p>Thanks!</p>
+<p>cc: Jahid Hasan Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Sep/26 2:38 PM<br><p>Md Akram Uddin </p>
+<p>yes same as in design.</p>
+<p>because error message one is displayed only to communicate to the user that the discount code is invalid.</p>
+<p>whereas error message 2 is displayed with an icon as it provides information that the discount code itself is valid but it cannot be applied on top of the free gift</p>
+<p><em>Also  in 2nd message, Der Rabattcode &amp; &#91;promotion item&#93; sind nicht kombinierbar. Zum Einlösen des Codes bitte &#91;promotion item&#93; aus dem Warenkorb entfernen. We fetch the Promotion item name from the discount-code setup. But currently they don''t have that part. What should we do now?</em></p>
+<p>→ can we not fetch the discount code name for that and instead of promotion item just display the discount code name?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md Akram Uddin</b> - 03/Sep/26 3:33 PM<br><p>Hi Melina Hess We just want to let you inform that,</p>
+<ol>
+	<li>In case of applying Influencer Discount code while a gift is being added in the cart, the influencer code is not working anymore. We have tried that on control as well.</li>
+	<li>Regular discount code is also working while a gift is being added in the cart. We have also noticed that behavior in control as well. So we put that as it is in the control.</li>
+</ol>
+<p>reference: <a href="https://screenrec.com/share/uVBKJt9DZ5">https://screenrec.com/share/uVBKJt9DZ5</a> </p>
+<ol>
+	<li>If we add a student discoutn code and than increase the product numbers and add a free gift in to the cart than we noticed that both gift and discoint code is active. It is working that way in the control so we kept the same behavior</li>
+</ol>
+<p>reference: <a href="https://screenrec.com/share/pMibPqH8cz">https://screenrec.com/share/pMibPqH8cz</a> </p>
+<p>Hope you are okay with this behaviors</p>
+<p>Thanks!</p>
+<p>cc: Jahid Hasan Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 03/Sep/26 5:32 PM<br><p>Md Akram Uddin ok thanks. in regards to #1: does this apply to all influencer codes? or which codes exactly?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md Akram Uddin</b> - 03/Sep/26 5:41 PM<br><p>Melina Hess This two influencer link is not workin:</p>
+<ul>
+	<li>cati10</li>
+	<li>fitness10</li>
+</ul></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 03/Sep/26 5:43 PM (edited 03/Sep/26 5:44 PM)<br><p>Md Akram Uddin ah yes that might be because they are no longer valid. then thats okay. it is important that all the influencer codes we build a LP for work, so maybe you can check those (pop-701):</p>
+<table>
+<tr>
+<td>claudia5</td>
+</tr>
+<tr>
+<td>melanie5</td>
+</tr>
+<tr>
+<td>tina5</td>
+</tr>
+<tr>
+<td>kiki5</td>
+</tr>
+<tr>
+<td>sarita5</td>
+</tr>
+<tr>
+<td>lisa5</td>
+</tr>
+</table>
+<p>→ they grant 5% off on top</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md Akram Uddin</b> - 04/Sep/26 11:13 AM<br><p>Hi Melina Hess  for back and forth of this ticket Dev needed 9.5 hours extra and QA needed 3.5 hours extra than the actual estimation time. </p>
+<p>Thanks!</p>
+<p>cc: Myeen Uddin Tanjana Sabrin Jahid Hasan </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 04/Sep/26 12:06 PM<br><p>Md Akram Uddin ok thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 04/Sep/26 12:47 PM<br><p>preview sent to cleint</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 07/Sep/26 9:43 AM<br><p>Hi Melina Hess </p>
+<p>Should I merge our Shopify-side code for this test into the Birthday Weeks theme? Which is connected to the live site.<br/>
+Note: If they make further changes to the live theme during testing, we’ll also need to add our Shopify code there.</p>
+<p>Thanks</p>
+<p>CC Md Akram Uddin Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Sep/26 11:51 AM (edited 07/Sep/26 11:52 AM)<br><p>Jahid Hasan yes pls add to the birthday weeks theme - if possible by today as this test is supposed to be launched today</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 07/Sep/26 2:09 PM<br><p>Hi Melina Hess <br/>
+We have merged the Shopify-side code for this test into the live theme.<br/>
+Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Sep/26 2:21 PM<br><p>Jahid Hasan great thanks, then i will start the test now</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/POP-440</p></body></html>

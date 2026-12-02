@@ -1,0 +1,135 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[GIE-328] Expose filters and align them on the left side on desktop PLPs</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/GIE-328">GIE-328</a>] Expose filters and align them on the left side on desktop PLPs</h2><p>Created: 27/Nov/23 6:55 AM &nbsp; Updated: 22/Jul/25 9:33 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Giesswein</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Assignee:</td><td>Lea Heyse</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to any targeted plp with a desktop device
+WHEN the user scrolls below the collection banner and looks at the viewport
+THEN the existing filters are displayed on the left side of the plp
+AND
+THEN all the existing filter options are displayed exposed
+AND
+WHEN the user looks at the filter options
+THEN a filter category called am besten geeignet für is added to the filter options
+AND
+THEN color swatches are added for the primary color types to the color filter
+AND
+WHEN the user selects any filter
+THEN the products which are displayed on the plp update according to the set filters
+AND
+THEN the selected filter options are highlighted in each filter section and the selected options are also displayed below filtern nach
+AND
+WHEN the user wants to deselect his set filters
+THEN he can either remove the filters by clicking the x in each filter below filtern nach or click on the selected filter option in the respective filter section
+AND
+WHEN there are no matching filter results
+THEN a text is displayed to the user which lets him know that there are no products which match his filter settings (same text as is currently displayed in control)
+AND
+WHEN the user wants to completely close the exposed filter
+THEN the user can click the x next to Filtern nach
+AND
+WHEN the user clicks the x
+THEN the exposed filters collapse into a filter button
+AND
+THEN the plp layout updates
+AND
+WHEN the user clicks on the filter button again
+THEN the filters expose on the left side again</pre></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Locales: &#91;&#39;de&#39;&#93; <br/>
+ Device: &#91;&#39;Desktop&#39;&#93; <br/>
+ Page: &#91;&#39;Product Listing Page&#39;&#93;</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir die Filteroptionen auf den Desktop-PLPs sichtbar machen und sie auf der linken Seite anordnen<br/>
+DANN steigt der durchschnittliche Umsatz je Besucher<br/>
+WEIL <br/>
+1. Nutzer durch die verbesserte Sichtbarkeit und Zugänglichkeit der Filteroptionen schneller und effizienter die Produkte finden können, die ihren spezifischen Bedürfnissen und Vorlieben entsprechen. (Prinzip der kognitiven Leichtigkeit)</p>
+<p>2. Nutzer durch die linke Ausrichtung der Filter, die der natürlichen Leserichtung entspricht, eine verbesserte Benutzererfahrung haben und daher eher geneigt sind, einen Kauf abzuschließen. (Prinzip der Benutzerfreundlichkeit)</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><ul>
+	<li>Prototype: <a href="https://www.figma.com/file/Ykz7G0PrwbN7RumBfIKyJj/GIE-328?type=design&amp;node-id=8-1866&amp;mode=design&amp;t=tY0rLAbBOZcBfV6p-0">https://www.figma.com/file/Ykz7G0PrwbN7RumBfIKyJj/GIE-328?type=design&amp;node-id=8-1866&amp;mode=design&amp;t=tY0rLAbBOZcBfV6p-0</a></li>
+</ul></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-312">
+            [embedded image]
+            GIE-312
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-309">
+            [embedded image]
+            GIE-309
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-271">
+            [embedded image]
+            GIE-271
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-283">
+            [embedded image]
+            GIE-283
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-280">
+            [embedded image]
+            GIE-280
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-277">
+            [embedded image]
+            GIE-277
+        </a>
+                                                    Done
+            
+</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>PLPs</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to any PLP with a desktop device eg: &lt;<a href="https://www.giesswein.com/collections/merino-schuhe-damen">https://www.giesswein.com/collections/merino-schuhe-damen</a>&gt; <br/>
+2. Scroll below the collection banner</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Concept Sketch:</td><td><p><a href="https://www.figma.com/file/Ykz7G0PrwbN7RumBfIKyJj/GIE-328?type=design&amp;node-id=1905-29&amp;mode=design&amp;t=tY0rLAbBOZcBfV6p-0">https://www.figma.com/file/Ykz7G0PrwbN7RumBfIKyJj/GIE-328?type=design&amp;node-id=1905-29&amp;mode=design&amp;t=tY0rLAbBOZcBfV6p-0</a>  </p></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0</a></p></td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Please see attached sketch. Please make sure we design a scenario for when there are no matching filter results. </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>11</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 3.0</td></tr><tr><td class="lbl">Designer:</td><td>Mohammad Shoaib</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2024-02-12</td></tr><tr><td class="lbl">Due date (Design):</td><td>2024-02-20</td></tr><tr><td class="lbl">End date (test):</td><td>2024-05-31</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>3</td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2024-03-05</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>39600</td></tr><tr><td class="lbl">Sub-tasks:</td><td>GIE-337 Validate GIE-328</td></tr></table><h3>Attachments:</h3><ul><li>Bildschirmfoto 2024-02-21 um 09.27.30.png (Lea Heyse, 21/Feb/24 10:29 AM)</li><li>Desktop Reference 01.jpg (Mohammad Shoaib, 15/Dec/23 9:36 AM)</li><li>Desktop Reference 02.jpg (Mohammad Shoaib, 15/Dec/23 9:36 AM)</li><li>Desktop variant plp filter collapse.jpg (Mohammad Shoaib, 15/Dec/23 9:36 AM)</li><li>Desktop variant plp filter full page.jpg (Mohammad Shoaib, 15/Dec/23 9:36 AM)</li><li>Desktop variant plp filter.jpg (Mohammad Shoaib, 15/Dec/23 9:36 AM)</li><li>Desktop variant plp filtern nach.jpg (Mohammad Shoaib, 15/Dec/23 9:36 AM)</li><li>image-20240131-081937.png (Melina Hess, 31/Jan/24 9:21 AM)</li><li>image-20240304-101251.png (Lea Heyse, 04/Mar/24 11:13 AM)</li></ul><h3>Comments (13):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Shoaib</b> - 30/Nov/23 1:17 PM<br><p>Hi Melina Hess! I am picking this ticket. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Dec/23 10:51 AM<br><p>Hi Mohammad Shoaib </p>
+<p>I provided feedback in the figma file thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 04/Dec/23 3:06 PM<br><p>Hey Mohammad Shoaib </p>
+<p>I left a comment in the figma thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 14/Dec/23 12:04 PM<br><p>Hi Mohammad Shoaib </p>
+<p>I have commented the final version in the figma.</p>
+<p>however please do me the following favor: I need to see the final screen added with the section above the filter and damen / herren toggle element so please add these sections to the final design </p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 14/Dec/23 5:43 PM<br><p>Hi Mohammad Shoaib </p>
+<p>please complete the assets thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 26/Jan/24 8:37 AM<br><p>Test: <a href="https://app.ablyft.com/experiments/26261958">https://app.ablyft.com/experiments/26261958</a></p>
+<p>Theme name: 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-328">
+            [embedded image]
+            GIE-328
+        </a>
+                                                    Done
+            
+</p>
+<p>Preview ohne Test: <a href="https://www.giesswein.com/?_ab=0&amp;_fd=0&amp;_sc=1&amp;preview_theme_id=157614080331">https://www.giesswein.com/?_ab=0&amp;_fd=0&amp;_sc=1&amp;preview_theme_id=157614080331</a> </p>
+<p>Preview mit Test: <a href="https://www.giesswein.com/collections/merino-schuhe-damen?preview_theme_id=157614080331&amp;ablyft_preview=26261958_82896028">https://www.giesswein.com/collections/merino-schuhe-damen?preview_theme_id=157614080331&amp;ablyft_preview=26261958_82896028</a> </p>
+<p>Editor: <a href="https://admin.shopify.com/store/gweude/themes/157614080331/editor">https://admin.shopify.com/store/gweude/themes/157614080331/editor</a></p>
+<p>Das Design ist umgesetzt, wegen dem neuen Filter müssen wir nochmal schauen. Dazu muss entweder die App angepasst werden, sodass wir die Daten bekommen oder ihr müsst uns die Daten irgendwie anders bereitstellen.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 31/Jan/24 9:21 AM<br><p>Hi Marie Mattick </p>
+<ul>
+	<li>wenn man scrollt, sollte die Filterleiste links sticky sein - aktuell verschwindet sie, wenn ich nach unten scrolle. Kannst du das bitte anpassen?</li>
+	<li>Dann wäre es super, wenn die Filter die Reihenfolge hätten: Farbe, Größe, Material, (am besten geeignet für).</li>
+	<li>Dann bitte das Font weight der Texte / Filteroptionen von 600 auf 500 ändern:</li>
+</ul>
+<p>[embedded image]</p>
+<ul>
+	<li>Dann bitte “More” umbenennen zu: “Mehr anzeigen” und “Less” umbenennen uzu “Weniger anzeigen”</li>
+	<li>bzgl. der Filteroption “Am besten geeignet für” spreche ich nochmal mit Markus und gebe Feedback 🙂</li>
+</ul>
+<p>Danke</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 31/Jan/24 1:35 PM<br><p>Melina Hess habe ich angepasst</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 21/Feb/24 10:29 AM<br><p>Hi Marie Mattick eine Sache ist uns noch aufgefallen. Desktop ist es schwierig die unteren Filter wie Material (außerhalb des Viewports) auszuwählen, weil man im Filter selbst nicht scrollen kann. Der Filter sollte sticky sein, aber man sollte auch scrollen können. Danke schonmal 🙂 </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 21/Feb/24 11:22 AM<br><p>Lea Heyse  Habe ich angepasst 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 21/Feb/24 2:27 PM<br><p>Der neue Filter ist nun ebenfalls hinzugefügt.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 04/Mar/24 11:13 AM<br><p>Hi Marie Mattick könntest du den Preview Link noch updaten? Ich sehe diesen Fehler, wenn ich ihn öffne.</p>
+<p>[embedded image]</p>
+<p>Wann könnt ihr die Änderungen mit dem Live Theme mergen? 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 04/Mar/24 12:01 PM<br><p>Aktuelle Preview: <a href="https://www.giesswein.com/collections/merino-schuhe-damen?preview_theme_id=158899241291&amp;ablyft_preview=26261958_82896028">https://www.giesswein.com/collections/merino-schuhe-damen?preview_theme_id=158899241291&amp;ablyft_preview=26261958_82896028</a>  </p>
+<p>gemerged ist es schon, geht dann mit dem nächsten RC live.</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/GIE-328</p></body></html>

@@ -1,0 +1,133 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-363] Optimize quick add to cart function (size selection) on Desktop - ABC</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-363">SCH-363</a>] Optimize quick add to cart function (size selection) on Desktop - ABC</h2><p>Created: 06/Oct/25 12:16 PM &nbsp; Updated: 26/Feb/26 4:21 PM &nbsp; Resolved: 03/Dec/25 1:25 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>design-mid-priority</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<hr />
+<p><b>Variation B:</b> </p>
+<ul>
+	<li>A selected state should be added on the color swatches as per the product image</li>
+	<li>On hover, size options overlap the product image (same overlay placement as control). The layout of the size section should be updated as per the prototype
+	<ul>
+		<li>When hovering over a specific size, the background color changes to as per the prototype hover state</li>
+		<li>No hover effect will be applied to unavailable sizes</li>
+	</ul>
+	</li>
+	<li>Entire product card is clickable, clicking anywhere redirects the user to the PDP except for the wishlist icon</li>
+	<li>In the Control version, when hovering over the card information (title, price, swatch, or blank space), a size pop-up appears over the image, but hovering directly on the product image switches it to the second image. In the Variation, no matter where the user hovers on the product card (product image, title, price, color swatch, or the blank space present on the product tile) except for the wishlist icon, the size pop-up should appear <b>and</b> the image should switch to the second one <b>simultaneously</b></li>
+	<li>The rest of the functionality remains same as in the Control</li>
+</ul>
+<p><b>Variation C:</b></p>
+<ul>
+	<li>Variation C is the same as Variation B except for the following:</li>
+	<li>On hover, the button “Größe wählen” will appear instead of an overlay size pop-up
+	<ul>
+		<li>When hovering over the button “Größe wählen“, the color of the hover state changes as per the prototype</li>
+	</ul>
+	</li>
+	<li>In the Control version, when hovering over the card information (title, price, swatch, or blank space), a size pop-up appears over the image, but hovering directly on the product image switches it to the second image. In the Variation, no matter where the user hovers on the product card (product image, title, price, color swatch, or the blank space present on the product tile) except for the wishlist icon, the “Größe wählen” button should appear <b>and</b> the image should switch to the second one <b>simultaneously</b></li>
+</ul>
+<hr />
+<p><b>NOTE:</b> </p>
+<p>Please build the test over <a href="https://driperium.atlassian.net/browse/SCH-87">https://driperium.atlassian.net/browse/SCH-87</a> as SCH_87 is a 100% running personalization test. </p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Listing Page&#39;&#93;<br/>
+Device: &#91;&#39;Desktop&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>Page load on PLPs containing product cards</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p>Add the following goals in ABlyft:</p>
+<ul>
+	<li>Click on a size when hovering over a product card (control, variant 1)</li>
+	<li>Click on Größe wählen button (variant 2)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF the available sizes are displayed immediately when the user hovers over the product image (instead of only appearing when hovering over the title, price, or color swatch),<br/>
+THEN ARPU will increase<br/>
+BECAUSE making the size options instantly visible reduces friction, increases clarity, and speeds up product evaluation, while still maintaining the link to the PDP for detailed purchase decisions (Behavioral Pattern: Cognitive Ease, Choice Architecture).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Desktop: <a href="https://www.figma.com/design/EDgkq27G3pkkIpQdVYSZ23/SCH-363-%7C-Optimize-quick-add-to-cart-function--size-selection--on-Desktop?node-id=103-111&amp;t=7HHXSYHubt1Sooom-1">https://www.figma.com/design/EDgkq27G3pkkIpQdVYSZ23/SCH-363-%7C-Optimize-quick-add-to-cart-function-<del>size-selection</del>-on-Desktop?node-id=103-111&amp;t=7HHXSYHubt1Sooom-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-357">https://driperium.atlassian.net/browse/SCH-357</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-411">https://driperium.atlassian.net/browse/SCH-411</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-266">https://driperium.atlassian.net/browse/SCH-266</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-86">https://driperium.atlassian.net/browse/SCH-86</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-410">https://driperium.atlassian.net/browse/SCH-410</a></li>
+</ul>
+<p>100% Personalization:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-87">https://driperium.atlassian.net/browse/SCH-87</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-238">https://driperium.atlassian.net/browse/SCH-238</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-89">https://driperium.atlassian.net/browse/SCH-89</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Included QA URLs example:</p>
+<p><a href="https://www.schiesser.com/damenbekleidung-unterwaesche/"><ins>https://www.schiesser.com/damenbekleidung-unterwaesche/</ins></a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-maedchen-unterwaesche/"><ins>https://www.schiesser.com/kinderbekleidung-maedchen-unterwaesche/</ins></a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-maedchen-nachtwaesche/"><ins>https://www.schiesser.com/kinderbekleidung-maedchen-nachtwaesche/</ins></a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-maedchen-bademode/"><ins>https://www.schiesser.com/kinderbekleidung-maedchen-bademode/</ins></a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-maedchen-socken-struempfe/"><ins>https://www.schiesser.com/kinderbekleidung-maedchen-socken-struempfe/</ins></a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-babys-unterwaesche/"><ins>https://www.schiesser.com/kinderbekleidung-babys-unterwaesche/</ins></a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-babys-nachtwaesche/"><ins>https://www.schiesser.com/kinderbekleidung-babys-nachtwaesche/</ins></a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-babys-oberbekleidung/"><ins>https://www.schiesser.com/kinderbekleidung-babys-oberbekleidung/</ins></a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-jungen-unterwaesche/"><ins>https://www.schiesser.com/kinderbekleidung-jungen-unterwaesche/</ins></a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-jungen-nachtwaesche/"><ins>https://www.schiesser.com/kinderbekleidung-jungen-nachtwaesche/</ins></a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-jungen-bademode/"><ins>https://www.schiesser.com/kinderbekleidung-jungen-bademode/</ins></a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-jungen-socken-struempfe/"><ins>https://www.schiesser.com/kinderbekleidung-jungen-socken-struempfe/</ins></a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-themen-95-5/"><ins>https://www.schiesser.com/kinderbekleidung-themen-95-5/</ins></a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-maedchen/"><ins>https://www.schiesser.com/kinderbekleidung-maedchen/</ins></a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-jungen/"><ins>https://www.schiesser.com/kinderbekleidung-jungen/</ins></a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-babys/"><ins>https://www.schiesser.com/kinderbekleidung-babys/</ins></a> <br/>
+<a href="https://www.schiesser.com/kinderbekleidung-themen/"><ins>https://www.schiesser.com/kinderbekleidung-themen/</ins></a> <br/>
+<a href="https://www.schiesser.com/herrenbekleidung-nachtwaesche-schlafanzuege/"><ins>https://www.schiesser.com/herrenbekleidung-nachtwaesche-schlafanzuege/</ins></a> <br/>
+<a href="https://www.schiesser.com/wohnen/"><ins>https://www.schiesser.com/wohnen/</ins></a> <br/>
+<a href="https://www.schiesser.com/wohnen-bettwaesche/"><ins>https://www.schiesser.com/wohnen-bettwaesche/</ins></a> <br/>
+<a href="https://www.schiesser.com/wohnen-bettwaesche-bettwaesche/"><ins>https://www.schiesser.com/wohnen-bettwaesche-bettwaesche/</ins></a> <br/>
+<a href="https://www.schiesser.com/wohnen-bettwaesche-bettlaken/"><ins>https://www.schiesser.com/wohnen-bettwaesche-bettlaken/</ins></a> <br/>
+<a href="https://www.schiesser.com/wohnen-handtuecher/"><ins>https://www.schiesser.com/wohnen-handtuecher/</ins></a> <br/>
+<a href="https://www.schiesser.com/wohnen-handtuecher-handtuecher/"><ins>https://www.schiesser.com/wohnen-handtuecher-handtuecher/</ins></a> <br/>
+<a href="https://www.schiesser.com/wohnen-handtuecher-duschtuecher/"><ins>https://www.schiesser.com/wohnen-handtuecher-duschtuecher/</ins></a> <br/>
+<a href="https://www.schiesser.com/wohnen-handtuecher-gaestetuecher/"><ins>https://www.schiesser.com/wohnen-handtuecher-gaestetuecher/</ins></a> <br/>
+<a href="https://www.schiesser.com/wohnen-handtuecher-saunatuecher/"><ins>https://www.schiesser.com/wohnen-handtuecher-saunatuecher/</ins></a> <br/>
+<a href="https://www.schiesser.com/wohnen-handtuecher-waschlappen/"><ins>https://www.schiesser.com/wohnen-handtuecher-waschlappen/</ins></a> <br/>
+<a href="https://www.schiesser.com/wohnen-bademaentel-kinder/"><ins>https://www.schiesser.com/wohnen-bademaentel-kinder/</ins></a></p>
+<p><a href="https://www.schiesser.com/revival/"><ins>https://www.schiesser.com/revival/</ins></a></p>
+<p><a href="https://www.schiesser.com/sale/"><ins>https://www.schiesser.com/sale/</ins></a></p>
+<p><a href="https://www.schiesser.com/neu/"><ins>https://www.schiesser.com/neu/</ins></a></p>
+<p>Excluded QA URLs example:</p>
+<p><a href="https://www.schiesser.com/kinderbekleidung/"><ins>https://www.schiesser.com/kinderbekleidung/</ins></a></p>
+<p><a href="https://www.schiesser.com/herrenbekleidung/"><ins>https://www.schiesser.com/herrenbekleidung/</ins></a></p>
+<p><a href="https://www.schiesser.com/damenbekleidung/"><ins>https://www.schiesser.com/damenbekleidung/</ins></a></p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://schiesser.com">https://schiesser.com</a></p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1jiTE6otoKORg8upaDWLu1kkjPFIJbvhQ/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1jiTE6otoKORg8upaDWLu1kkjPFIJbvhQ/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Assets 2: Content:</td><td><p>Sheets:</p></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">Design Estimation:</td><td>4</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>6</td></tr><tr><td class="lbl">Designer:</td><td>Sadia Zaman Osheen</td></tr><tr><td class="lbl">Dev Estimation:</td><td>10</td></tr><tr><td class="lbl">Developer:</td><td>Avishek Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>7</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-10-06</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-12-31</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-02-26</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">Not matching with Design:</td><td>3</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-10-28</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/?ablyft_preview=24259870_63934595&amp;ablyft_exclude_running=false">https://www.schiesser.com/?ablyft_preview=24259870_63934595&amp;ablyft_exclude_running=false</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Md Akram Uddin</td></tr><tr><td class="lbl">QA Estimation:</td><td>7</td></tr><tr><td class="lbl">QA Time Spent:</td><td>6</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-01-14</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>86400</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-379">SCH-379</a> SCH-363 | Optimize quick add to cart function (size selection) on Desktop is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-388">SCH-388</a> Resolve a new Comment in SCH-363 | Optimize quick add to cart function (size selection) on Desktop<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-406">SCH-406</a> SCH-363 | Optimize quick add to cart function (size selection) on Desktop is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-425">SCH-425</a> Resolve a new Comment in SCH-363 | Optimize quick add to cart function (size selection) on Desktop - ABC<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-429">SCH-429</a> SCH-363 | Optimize quick add to cart function (size selection) on Desktop - ABC is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-519">SCH-519</a> Resolve a new Comment in SCH-363 | Optimize quick add to cart function (size selection) on Desktop - ABC<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-719">SCH-719</a> Exclude home &amp; living products from targeting of SCH-363<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-739">SCH-739</a> Adjust SCH-363: V1 ATC state for products with extra long<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-873">SCH-873</a> Check SCH-363-1 for font adjustment</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-444 Validate SCH-363<br>SCH-594 Validate SCH-363</td></tr></table><h3>Attachments:</h3><ul><li>Reference_Desktop.png (Sadia Zaman Osheen, 30/Oct/25 11:15 AM)</li><li>Variant_Desktop.png (Sadia Zaman Osheen, 30/Oct/25 11:15 AM)</li></ul><h3>Comments (6):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Oct/25 4:17 PM<br><p>hiya Sadia Zaman Osheen </p>
+<p>I left comments in the figma</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 13/Oct/25 4:18 PM<br><p>Melina Hess Looking into it, thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 22/Oct/25 4:39 PM<br><p>Sadia Zaman Osheen this test will be turned into an ABC Test: B ist variation 1 and C variation 3. Can you please finalise the design, thank you</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 22/Oct/25 4:44 PM<br><p>Pascal Dietz Sure, thank you.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 13/Nov/25 4:09 PM<br><p>Hi Melina Hess , hope you are doing well.</p>
+<ol>
+	<li> Right now, in the control version, when we hover over the card information (title, price, or swatch, or the blank space present on the product tile), a size popup appears over the image: <a href="https://screenrec.com/share/vTsdiQ5ecn">https://screenrec.com/share/vTsdiQ5ecn</a> . But if we hover directly on the image, the image changes to the second one: <a href="https://screenrec.com/share/t0dODm72ly">https://screenrec.com/share/t0dODm72ly</a> .<br/>
+I spoke with the designer, and she mentioned that in the variation, no matter where we hover on the product card (product image, title, price, or swatch, or the blank space present on the product tile), both the size pop-up should appear (for Variation B: size pop-up, for Variation: C, “Größe wählen” button) <b>and</b> the image should switch to the second one at the same time. Do you want to keep this behavior? Or, we will keep the behavior of the Control?</li>
+	<li>In the variation,  a stroke has been introduced around the active color swatch . Also, the product image displayed on the card corresponds to the active color swatch: <a href="https://screenrec.com/share/OvlF6uySxE">https://screenrec.com/share/OvlF6uySxE</a> . However, for some product cards, the color swatch that matches the displayed image isn’t always in the first position, sometimes it appears in the second or third position. <a href="https://prnt.sc/D_5Nlck0WpkE">https://prnt.sc/D_5Nlck0WpkE</a><br/>
+After inspecting the website DOM carefully, I found that there’s actually no reference point in the DOM to identify which color swatch is active as per the product image. So, the developer won’t be able to detect the active state <a href="https://prnt.sc/GH5FEMj2MoMw">https://prnt.sc/GH5FEMj2MoMw</a>  . Could you please ask their developers if there’s a way to add something to the DOM so we can identify the active color swatch?<br/>
+ However, I also noticed something important, <a href="https://driperium.atlassian.net/browse/SCH-87">https://driperium.atlassian.net/browse/SCH-87</a> is a winning test that’s now running at 100% personalization. So, should we develop the test over <a href="https://driperium.atlassian.net/browse/SCH-87">https://driperium.atlassian.net/browse/SCH-87</a> ? Then in that case, I guess we don’t need to handle the scenario related to the product image corresponding to the selected color swatch as in SCH_87, the color swatch corresponding to the product image is moved to the first position.<br/>
+If yes, there’s one issue - SCH_87 doesn’t run on the search results page, but our current test will as mentioned in the target segment. Should we exclude the search results page from our test targeting in that case?</li>
+	<li>Kindly provide the goals for the test.</li>
+	<li>I noticed in the AC that the triggering logic is currently set to activate when the user hovers over a product card. However, this needs to be changed to trigger <b>on page load</b>, because we are also updating the stroke of the selected color swatch in the test.</li>
+</ol>
+<p>Kindly provide your feedback. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Nov/25 1:58 PM<br><p>Tamanna Zubairi Sana good ones.</p>
+<ol>
+	<li>pls follow the designers instructions I think we changed that behavior on purpose 🙂</li>
+	<li>yes correct pls develop the test based on sch-87. and yes then pls exclude search result page</li>
+	<li>Goals are added in the AC</li>
+	<li>sure thing no worries you can update the target trigger respectively</li>
+</ol></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-363</p></body></html>

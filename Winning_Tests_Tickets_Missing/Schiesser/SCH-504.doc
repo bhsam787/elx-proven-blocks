@@ -1,0 +1,121 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-504] Display a+ content within Produktdetails dropdown instead of exposed on mobile PDPs - Follow Up of SCH-99</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-504">SCH-504</a>] Display a+ content within Produktdetails dropdown instead of exposed on mobile PDPs - Follow Up of SCH-99</h2><p>Created: 11/Nov/25 1:48 PM &nbsp; Updated: 25/Feb/26 11:56 AM &nbsp; Resolved: 16/Dec/25 2:29 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>design-mid-priority</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>In this test, we are going to move the A+ content section in PDPs on Mobile only.</li>
+	<li>Currently the A+ section is present below the 'Bewertungen (XX)' accordion section.<br/>
+We will move this A+ section from this position and move it inside the accordion 'Produktdetails'.</li>
+	<li>The A+ section will be shown below the end of the contents inside the 'Produktdetails' accordion.</li>
+	<li>The contents of the A+ section differs from PDP to PDP.<br/>
+Different A+ content views are provided in the Figma - <a href="https://screenrec.com/share/O81PBpWU3D">https://screenrec.com/share/O81PBpWU3D</a>  </li>
+	<li>Only the targeted PDPs of <a href="https://driperium.atlassian.net/browse/SCH-99">https://driperium.atlassian.net/browse/SCH-99</a> will be targeted in this test.</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;<br/>
+Device: &#91;&#39;Mobile&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>trigger when user scrolled past atc button</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p><b>Add the following goals in ABlyft:</b></p>
+<ul>
+	<li>click on produktdetails (control, variant)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF A+ content is displayed within a product details dropdown on mobile PDPs (instead of being exposed by default)<br/>
+THEN the ARPU will increase<br/>
+BECAUSE reducing visual clutter and organizing content more intuitively helps users focus on key product details, leading to better engagement and reducing cognitive overload, which improves the likelihood of purchase.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile:<br/>
+&#91;https://www.figma.com/design/NH6TzQ5oMBTinfeLN0YjOm/SCH-504-|-Display-a--content-within-Produktdetails-dropdown-instead-of-exposed-on-mobile-PDPs?node-id=8-1866&amp;t=JQmuHnuwsHHLe8ER-1|https://www.figma.com/design/NH6TzQ5oMBTinfeLN0YjOm/SCH-504-%7C-Display-a--content-within-Produktdetails-dropdown-instead-of-exposed-on-mobile-PDPs?node-id=8-1866&amp;t=JQmuHnuwsHHLe8ER-1&#93;</p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-198">https://driperium.atlassian.net/browse/SCH-198</a></li>
+</ul>
+<p>100% personalization tests:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-99">https://driperium.atlassian.net/browse/SCH-99</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-160">https://driperium.atlassian.net/browse/SCH-160</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-48">https://driperium.atlassian.net/browse/SCH-48</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-27">https://driperium.atlassian.net/browse/SCH-27</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-30">https://driperium.atlassian.net/browse/SCH-30</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Same PDP targeting as 
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-99">
+            [embedded image]
+            SCH-99
+        </a>
+                                                    Done
+            
+</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://schiesser.com">https://schiesser.com</a>&gt; with a mobile device<br/>
+2. naviagte to any targeted pdp<br/>
+3. scroll to the dropdown section<br/>
+4. open the Produktdetails dropdown</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1wIGD5OoqwqsDMlLEH3VVGNfN46iLiNk4/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1wIGD5OoqwqsDMlLEH3VVGNfN46iLiNk4/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Assets 2: Content:</td><td><p>product list: all products which have an “x” in the column sch-95 must be targeted<br/>
+screenshot reference - <a href="https://screenrec.com/share/ftYJXBgclu">https://screenrec.com/share/ftYJXBgclu</a>  <br/>
+copy the 'Artikelnummer' and paste in the search box of the site to go the pdp</p>
+<p><a href="/rest/api/3/attachment/content/47514">150 Jahre Schiesser Kapsel 1.xlsx<sup>[embedded image]</sup></a></p></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>3.5</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>4.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Pritam Saha Keerthi</td></tr><tr><td class="lbl">Dev Estimation:</td><td>9.5</td></tr><tr><td class="lbl">Developer:</td><td>Jahid Hasan</td></tr><tr><td class="lbl">Development Time Spent:</td><td>9.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-11-13</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-12-31</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>1.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-02-12</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>2</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>2</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-12-05</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/1875-damen-soft-bh-gemoldet-ohne-buegel-spitze-schwarz-unique-cotton.html?ablyft_preview=34037507_94135351&amp;ablyft_exclude_running=false">https://www.schiesser.com/1875-damen-soft-bh-gemoldet-ohne-buegel-spitze-schwarz-unique-cotton.html?ablyft_preview=34037507_94135351&amp;ablyft_exclude_running=false</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Rafiul Shan</td></tr><tr><td class="lbl">QA Estimation:</td><td>8.5</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>8.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-01-14</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>88200</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-518">SCH-518</a> SCH-504 | Display a+ content within Produktdetails dropdown instead of exposed on mobile PDPs - Follow Up of SCH-99 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-558">SCH-558</a> SCH-504 | Display a+ content within Produktdetails dropdown instead of exposed on mobile PDPs - Follow Up of SCH-99 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-561">SCH-561</a> SCH-504 | Display a+ content within Produktdetails dropdown instead of exposed on mobile PDPs - Follow Up of SCH-99 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-589">SCH-589</a> Resolve a new Comment in SCH-504 | Display a+ content within Produktdetails dropdown instead of exposed on mobile PDPs - Follow Up of SCH-99<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-598">SCH-598</a> Resolve a new Comment in SCH-504 | Display a+ content within Produktdetails dropdown instead of exposed on mobile PDPs - Follow Up of SCH-99<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-604">SCH-604</a> Resolve a new Comment in SCH-504 | Display a+ content within Produktdetails dropdown instead of exposed on mobile PDPs - Follow Up of SCH-99<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-605">SCH-605</a> Resolve a new Comment in SCH-504 | Display a+ content within Produktdetails dropdown instead of exposed on mobile PDPs - Follow Up of SCH-99<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-618">SCH-618</a> Resolve a new Comment in SCH-504 | Display a+ content within Produktdetails dropdown instead of exposed on mobile PDPs - Follow Up of SCH-99<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-624">SCH-624</a> Resolve a new Comment in SCH-504 | Display a+ content within Produktdetails dropdown instead of exposed on mobile PDPs - Follow Up of SCH-99<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-628">SCH-628</a> SCH-504 | Display a+ content within Produktdetails dropdown instead of exposed on mobile PDPs - Follow Up of SCH-99 is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-629">SCH-629</a> Resolve a new Comment in SCH-504 | Display a+ content within Produktdetails dropdown instead of exposed on mobile PDPs - Follow Up of SCH-99<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-632">SCH-632</a> Resolve a new Comment in SCH-504 | Display a+ content within Produktdetails dropdown instead of exposed on mobile PDPs - Follow Up of SCH-99<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-634">SCH-634</a> SCH-504 | Display a+ content within Produktdetails dropdown instead of exposed on mobile PDPs - Follow Up of SCH-99 is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-940">SCH-940</a> Display a+ content section on Amoena collab PDPs</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-571 Validate SCH-504</td></tr></table><h3>Attachments:</h3><ul><li>150 Jahre Schiesser Kapsel 1.xlsx (Shahan Ali Pranto, 25/Nov/25 1:40 PM)</li><li>image-20251201-091819.png (Rafiul Shan, 01/Dec/25 10:23 AM)</li><li>image-20251209-101143.png (Rafiul Shan, 09/Dec/25 11:13 AM)</li><li>Mobile_Reference.png (Pritam Saha Keerthi, 25/Nov/25 11:44 AM)</li><li>Mobile_variant.png (Pritam Saha Keerthi, 25/Nov/25 11:44 AM)</li></ul><h3>Comments (22):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/Nov/25 4:44 PM<br><p>hey Pritam Saha Keerthi </p>
+<p>left a comment in the figma</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Nov/25 1:26 AM<br><p>hey Pritam Saha Keerthi pls adjust v5 accordingly to my comments</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 01/Dec/25 10:23 AM (edited 01/Dec/25 10:24 AM)<br><p>Hi Melina Hess Hope you are doing well.<br/>
+As you can see in the screenshot, the title and subtitle overlap the image in the Produktdetails accordion after implementation.  SS:</p>
+<p>[embedded image]</p>
+<p>Should we ignore this, or do you have any suggestions for us? <br/>
+Thanks</p>
+<p>CC: Jahid Hasan </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Dec/25 3:52 PM<br><p>Rafiul Shan thank you</p>
+<p>Pritam Saha Keerthi we will need an adjusted design because contrasts are too bad</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 01/Dec/25 3:53 PM<br><p>Melina Hess Rafiul Shan Can you please provide the image/page link so that I can adjust them? </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 02/Dec/25 8:23 AM<br><p>Pritam Saha Keerthi , Here are some targeted PDPs:<br/>
+<a href="https://www.schiesser.com/1875-damen-soft-bh-gemoldet-ohne-buegel-spitze-schwarz-unique-cotton.html">https://www.schiesser.com/1875-damen-soft-bh-gemoldet-ohne-buegel-spitze-schwarz-unique-cotton.html</a> </p>
+<p><a href="https://www.schiesser.com/1875-damen-shirt-kurzarm-statement-druck-weiss-blau-schiesser-150-years.html">https://www.schiesser.com/1875-damen-shirt-kurzarm-statement-druck-weiss-blau-schiesser-150-years.html</a> </p>
+<p><a href="https://www.schiesser.com/1875-damen-hose-lang-statement-druck-blau-weiss-schiesser-150-years.html?size=34">https://www.schiesser.com/1875-damen-hose-lang-statement-druck-blau-weiss-schiesser-150-years.html?size=34</a> </p>
+<p><a href="https://www.schiesser.com/1875-herren-shorts-2er-pack-weiss-cotton-flex.html">https://www.schiesser.com/1875-herren-shorts-2er-pack-weiss-cotton-flex.html</a> </p>
+<p><a href="https://www.schiesser.com/1875-herren-shirt-kurzarm-statement-druck-weiss-blau-schiesser-150-years.html">https://www.schiesser.com/1875-herren-shirt-kurzarm-statement-druck-weiss-blau-schiesser-150-years.html</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 02/Dec/25 9:43 AM (edited 02/Dec/25 9:44 AM)<br><p>Hi Melina Hess I just need an extra hour to adjust those images. Please let me know if this is okay.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Dec/25 11:28 AM<br><p>Pritam Saha Keerthi sure thats ok</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 02/Dec/25 11:36 AM<br><p>Melina Hess Can you please have a look on these adjustment for the images?<br/>
+&#91;https://www.figma.com/design/NH6TzQ5oMBTinfeLN0YjOm/SCH-504-|-Display-a--content-within-Produktdetails-dropdown-instead-of-exposed-on-mobile-PDPs?node-id=9075-219&amp;t=sNomSQlm9DcfkYQd-1|https://www.figma.com/design/NH6TzQ5oMBTinfeLN0YjOm/SCH-504-%7C-Display-a--content-within-Produktdetails-dropdown-instead-of-exposed-on-mobile-PDPs?node-id=9075-219&amp;t=sNomSQlm9DcfkYQd-1&#93;</p>
+<p>Please let me know if these are good to go.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Dec/25 11:39 AM<br><p>Pritam Saha Keerthi looks good thnaks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 08/Dec/25 3:51 PM<br><p>Hi Melina Hess just to let you know that after changing the design, we can see that the height of the image on each PDP has been changed individually to eliminate the overlap issue. SS from Figma: <a href="https://screenrec.com/share/ifwUrbmR2D">https://screenrec.com/share/ifwUrbmR2D</a>  </p>
+<p>But, as you can see that the aspect-ratio and height of the images are different. The control contains a fixed aspect-ratio and height of the image for the targeted PDPs. So, it would be very difficult and more complicated to adjust the height for each targeted PDP. </p>
+<p>That’s why we are following the control; the height will be the same as per the control, and we tried to eliminate the overlapping issue as much as possible. Here’s the variation SS: <a href="https://screenrec.com/share/mXCYwAN2rW">https://screenrec.com/share/mXCYwAN2rW</a> </p>
+<p>Hope this is okay with you. Thanks</p>
+<p>CC:Jahid Hasan </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/Dec/25 11:32 PM<br><p>Rafiul Shan </p>
+<p>ok. but can we adjust the font weight of the copy on the images? they are barely readable at the moment</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 09/Dec/25 10:50 AM (edited 12/Dec/25 9:08 AM)<br><p>Took 1.5 hrs of additional time due to the adjustments </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 09/Dec/25 11:13 AM<br><p>Melina Hess We had implemented the test according to the Figma. Since the texts are barely readable, the dev has made some changes and increased the font weight. Hope this is okay now. <br/>
+SS:</p>
+<p>[embedded image]</p>
+<p>Could you please confirm? Thanks <br/>
+CC: Jahid Hasan </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 09/Dec/25 7:47 PM<br><p>Rafiul Shan yea thats better thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 10/Dec/25 9:50 AM<br><p>Needed 1.5 hours extra time for cross-checking in the Re-QA phase.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 12/Dec/25 11:01 AM<br><p>hi Rafiul Shan Jahid Hasan </p>
+<p>can u pls check the following:</p>
+<p>from the preview link, not all 1875 products are applied. </p>
+<p>E.g. 1^st^ collection is not applied: &#91;Hose lang admiral - SCHIESSER 150 Years | SCHIESSER|https://www.schiesser.com/1875-damen-hose-lang-admiral-schiesser-150-years.html&#93;</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 12/Dec/25 12:16 PM<br><p>Melina Hess Well, <a href="https://driperium.atlassian.net/browse/SCH-99">https://driperium.atlassian.net/browse/SCH-99</a> test is now running live. But on some targeted PDPs, the test is not running. Here’s the video for 100% Perso of SCH-99: <a href="https://screenrec.com/share/XiJRO1vGln">https://screenrec.com/share/XiJRO1vGln</a> </p>
+<p>Previously, we’ve adjusted the same issue on other tickets. The images for each targeted PDP were appearing properly before. Here’s the video for sch-291: <a href="https://screenrec.com/share/JAwuPMjyLd">https://screenrec.com/share/JAwuPMjyLd</a> , <a href="https://screenrec.com/share/tTpGQ15ZnW">https://screenrec.com/share/tTpGQ15ZnW</a> </p>
+<p>Since our test is coming from <b>SCH-99,</b> it seems like there is something wrong, or due to control changes, the 
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-99">
+            [embedded image]
+            SCH-99
+        </a>
+                                                    Done
+            
+ test is not working properly on some targeted PDPs.</p>
+<p>So, do you want to adjust this problem? If so, will you create a dev-task for this?<br/>
+Please let us know your concern.<br/>
+Thanks</p>
+<p>CC: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 12/Dec/25 2:38 PM<br><p>Rafiul Shan Myeen Uddin </p>
+<p>yes pls fix this but can we pls do this all within this test if posisble? if not feel free to create a dev task yourself</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jahid Hasan</b> - 12/Dec/25 3:52 PM<br><p>took 1.5 hours of additional time to fix the bug of this <a href="https://driperium.atlassian.net/browse/SCH-282?atlOrigin=eyJpIjoiYWU0MDJhODcwNDc3NGVjMmI3ODdkNzlmNzY1ZTBiZDYiLCJwIjoiaiJ9">https://driperium.atlassian.net/browse/SCH-282?atlOrigin=eyJpIjoiYWU0MDJhODcwNDc3NGVjMmI3ODdkNzlmNzY1ZTBiZDYiLCJwIjoiaiJ9</a> ticket </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 15/Dec/25 9:16 AM<br><p>Hi Melina Hess just to let you know that I’ve found some targeted PDPs that are not found on the control, which IDs are: 183219-100, 183219-801, 183709-803. Video: <a href="https://screenrec.com/share/9PAxn7VLFK">https://screenrec.com/share/9PAxn7VLFK</a>  That’s why we’re ignoring these PDPs.</p>
+<p>And, after adjusting all the targeted PDPs, I needed to check all of them on different devices. So, it took me <b>2 hours extra</b> to do re-qa. </p>
+<p>Hope these are okay with you.<br/>
+Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/Dec/25 10:58 AM<br><p>Rafiul Shan ok thanks</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-504</p></body></html>

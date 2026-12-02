@@ -1,0 +1,315 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[VET-697] Change color of all primary CTAs to yellow/orange sitewide</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/VET-697">VET-697</a>] Change color of all primary CTAs to yellow/orange sitewide</h2><p>Created: 14/Oct/26 3:33 PM &nbsp; Updated: 30/Nov/26 11:29 AM &nbsp; Resolved: 22/Oct/26 9:40 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Vetevo</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<hr />
+<ul>
+	<li>The color of the following CTA’s should be updated as per the prototype for both the Variations:
+	<ul>
+		<li><b>Homepage:</b> Produkte entdecken, Unser Labor, Jetzt entdecken, Mehr erfahren, Jetzt anmelden</li>
+		<li><b>PLP:</b> In den Warenkorb, Produktdetails, Entdecke Unser Labor, Erfahre mehr, Kontaktiere Uns, Bald wieder verfügbar (Sold-Out Scenario), Jetzt anmelden, Jetzt entdecken</li>
+		<li><b>PDP:</b> In den Warenkorb, Spar-Abo starten, Bald wieder verfügbar (Sold-Out Scenario), Jetzt anmelden, Unser Labor</li>
+		<li><b>Cart Drawer:</b> Zur Kasse</li>
+		<li><b>Content Pages:</b> Jetzt anmelden</li>
+	</ul>
+	</li>
+	<li>Only the color of the CTA’s needs to be updated. The font-size and font-weight should be kept as it is in the Control</li>
+	<li>If a disabled CTA is present, its color should match the specified color for the sold-out CTA</li>
+</ul>
+<p><b>Variation B:</b></p>
+<ul>
+	<li>Update color of the CTA’s to “#FF9500“</li>
+	<li>Hover/clickable state color: “#E48600“</li>
+</ul>
+<p><b>Variation C:</b></p>
+<ul>
+	<li>Update color of the CTA’s to “#FB7053“</li>
+	<li>Hover/clickable state color: “#EE593F“</li>
+	<li>For Variation C, the color of the CTA “Wähle dein Gratis Produkt“ present on the <b>Free Gifts</b> on the Cart drawer should be updated to “#005254“</li>
+</ul>
+<hr />
+<p><b>NOTE:</b> </p>
+<p>If the test <a href="https://driperium.atlassian.net/browse/VET-689">https://driperium.atlassian.net/browse/VET-689</a> is developed in the meantime, the corresponding designs for the compatible test will be available in the 
+    
+                <a href="https://driperium.atlassian.net/browse/VET-689">
+            [embedded image]
+            VET-689
+        </a>
+                                                    Selected for Development
+            
+ Figma file. Please adjust accordingly.</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://vetevo.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Sitewide except Checkout&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A<br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<ol>
+	<li>click any of the CTAs (control, variant) → tracks all clicks on any primary CTA we change the color for</li>
+	<li>click ATC on PDP (control, variant)</li>
+	<li>click CTA in cart (control, variant)</li>
+	<li>click CTA on HP (control, variant)</li>
+</ol></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir die Farbe aller primären CTAs von Seaweed Green auf einen auffälligeren Gelb-/Orange-Ton ändern,<br/>
+DANN steigen ARPU und Conversion Rate,<br/>
+WEIL die wichtigsten Handlungsaufforderungen visuell stärker hervorgehoben werden und Nutzer schneller erkennen, wo der nächste Schritt im Kaufprozess liegt. Eine kontrastreichere CTA-Farbe kann die Aufmerksamkeit auf kaufrelevante Aktionen lenken, Entscheidungsreibung reduzieren und die Klickwahrscheinlichkeit auf zentrale Buttons wie „In den Warenkorb“, „Zur Kasse“ oder „Jetzt kaufen“ erhöhen.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/SIt4Edk6iFGEp51eUQZ6VM/VET-697-%7C-Change-color-of-all-CTAs-to-yellow-orange?node-id=8-1866&amp;t=9UefNpoJj8GcqJk9-1">https://www.figma.com/design/SIt4Edk6iFGEp51eUQZ6VM/VET-697-%7C-Change-color-of-all-CTAs-to-yellow-orange?node-id=8-1866&amp;t=9UefNpoJj8GcqJk9-1</a> </p>
+<p>Desktop: <a href="https://www.figma.com/design/SIt4Edk6iFGEp51eUQZ6VM/VET-697-%7C-Change-color-of-all-CTAs-to-yellow-orange?node-id=103-111&amp;t=9UefNpoJj8GcqJk9-1">https://www.figma.com/design/SIt4Edk6iFGEp51eUQZ6VM/VET-697-%7C-Change-color-of-all-CTAs-to-yellow-orange?node-id=103-111&amp;t=9UefNpoJj8GcqJk9-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/VET-653">https://driperium.atlassian.net/browse/VET-653</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/VET-632">https://driperium.atlassian.net/browse/VET-632</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/VET-654">https://driperium.atlassian.net/browse/VET-654</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/VET-476">https://driperium.atlassian.net/browse/VET-476</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/VET-689">https://driperium.atlassian.net/browse/VET-689</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/VET-711">https://driperium.atlassian.net/browse/VET-711</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/VET-701">https://driperium.atlassian.net/browse/VET-701</a></li>
+</ul>
+<p>100% Personalization:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/VET-616">https://driperium.atlassian.net/browse/VET-616</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><b>Homepage:</b></p>
+<ul>
+	<li><a href="https://vetevo.de/">https://vetevo.de/</a></li>
+</ul>
+<p><b>PLP:</b></p>
+<p><b>Group 1: Standard PLP</b></p>
+<ul>
+	<li><a href="https://vetevo.de/collections/alle-produkte">https://vetevo.de/collections/alle-produkte</a></li>
+	<li><a href="https://vetevo.de/collections/bundles-hund">https://vetevo.de/collections/bundles-hund</a></li>
+	<li><a href="https://vetevo.de/collections/funktionelle-snacks-fur-hunde">https://vetevo.de/collections/funktionelle-snacks-fur-hunde</a></li>
+	<li><a href="https://vetevo.de/collections/grossabnehmer-partner">https://vetevo.de/collections/grossabnehmer-partner</a></li>
+	<li><a href="https://vetevo.de/collections/laboranalysen-mit-vetevo-biolock">https://vetevo.de/collections/laboranalysen-mit-vetevo-biolock</a></li>
+	<li><a href="https://vetevo.de/collections/symptome">https://vetevo.de/collections/symptome</a></li>
+	<li><a href="https://vetevo.de/collections/weihnachtsgeschenke">https://vetevo.de/collections/weihnachtsgeschenke</a></li>
+	<li><a href="https://vetevo.de/collections/wtforfree">https://vetevo.de/collections/wtforfree</a></li>
+	<li><a href="https://vetevo.de/collections/wurmtest-pferd">https://vetevo.de/collections/wurmtest-pferd</a></li>
+</ul>
+<p><b>Group 2: Product Comparison PLP</b></p>
+<ul>
+	<li><a href="https://vetevo.de/collections/wurmtest-hund">https://vetevo.de/collections/wurmtest-hund</a>  (“Entdecke Unser Labor“ CTA present twice) (“Erfahre mehr“ CTA present)</li>
+	<li><a href="https://vetevo.de/collections/allergietests-fuer-pferde">https://vetevo.de/collections/allergietests-fuer-pferde</a></li>
+	<li><a href="https://vetevo.de/collections/allergietests-katze">https://vetevo.de/collections/allergietests-katze</a></li>
+	<li><a href="https://vetevo.de/collections/darmflora-tests-fuer-hunde">https://vetevo.de/collections/darmflora-tests-fuer-hunde</a></li>
+	<li><a href="https://vetevo.de/collections/dna-tests-hund">https://vetevo.de/collections/dna-tests-hund</a>  (“Jetzt entdecken“ CTA present)</li>
+	<li><a href="https://vetevo.de/collections/ernahrungsberatungen-fuer-hunde">https://vetevo.de/collections/ernahrungsberatungen-fuer-hunde</a></li>
+</ul>
+<p><b>Group 3: No Products PLP</b></p>
+<ul>
+	<li><a href="https://vetevo.de/collections/floh-und-zeckenschutz-katze">https://vetevo.de/collections/floh-und-zeckenschutz-katze</a></li>
+	<li><a href="https://vetevo.de/collections/nahrungsergaenzungsmittel-pflege-fuer-hunde">https://vetevo.de/collections/nahrungsergaenzungsmittel-pflege-fuer-hunde</a></li>
+	<li><a href="https://vetevo.de/collections/wurmtest-vor-wurmkur">https://vetevo.de/collections/wurmtest-vor-wurmkur</a></li>
+</ul>
+<p><b>Group 4: Discover PLPs</b></p>
+<ul>
+	<li><a href="https://vetevo.de/collections/giardien-schnelltest">https://vetevo.de/collections/giardien-schnelltest</a></li>
+	<li><a href="https://vetevo.de/collections/giardien-test-hund">https://vetevo.de/collections/giardien-test-hund</a></li>
+	<li><a href="https://vetevo.de/collections/wurmkur-hund">https://vetevo.de/collections/wurmkur-hund</a></li>
+</ul>
+<p><b>PDP:</b></p>
+<p><b>Group 1: Regular PDPs:</b> </p>
+<ul>
+	<li><a href="https://vetevo.de/products/allergietest-basic-wurmtest-pro-hund">https://vetevo.de/products/allergietest-basic-wurmtest-pro-hund</a></li>
+	<li><a href="https://vetevo.de/products/allergietest-gemuse-getreide-co-katze-1">https://vetevo.de/products/allergietest-gemuse-getreide-co-katze-1</a></li>
+	<li><a href="https://vetevo.de/products/allergietest-hund">https://vetevo.de/products/allergietest-hund</a></li>
+	<li><a href="https://vetevo.de/products/allergietest-konservierungsstoffe-hund">https://vetevo.de/products/allergietest-konservierungsstoffe-hund</a></li>
+	<li><a href="https://vetevo.de/products/allergietest-plus-katze">https://vetevo.de/products/allergietest-plus-katze</a></li>
+	<li><a href="https://vetevo.de/products/allergietest-pro-hund">https://vetevo.de/products/allergietest-pro-hund</a></li>
+	<li><a href="https://vetevo.de/products/allergietest-tierische-proteine-katze-1">https://vetevo.de/products/allergietest-tierische-proteine-katze-1</a></li>
+	<li><a href="https://vetevo.de/products/belly-bites-80g">https://vetevo.de/products/belly-bites-80g</a></li>
+	<li><a href="https://vetevo.de/products/darmflora-test-katze">https://vetevo.de/products/darmflora-test-katze</a></li>
+	<li><a href="https://vetevo.de/products/darmflora-test-pro-hund">https://vetevo.de/products/darmflora-test-pro-hund</a></li>
+	<li><a href="https://vetevo.de/products/dna-test-rassebestimmung-erbkrankheiten-hund">https://vetevo.de/products/dna-test-rassebestimmung-erbkrankheiten-hund</a></li>
+	<li><a href="https://vetevo.de/products/dna-test-rassebestimmung-pro-hund-wurmtest-pro-hund">https://vetevo.de/products/dna-test-rassebestimmung-pro-hund-wurmtest-pro-hund</a></li>
+	<li><a href="https://vetevo.de/products/durchfalltest-hund">https://vetevo.de/products/durchfalltest-hund</a></li>
+	<li><a href="https://vetevo.de/products/ernahrungsberatung-fur-hunde-plus">https://vetevo.de/products/ernahrungsberatung-fur-hunde-plus</a></li>
+	<li><a href="https://vetevo.de/products/giardientest-hund">https://vetevo.de/products/giardientest-hund</a></li>
+	<li><a href="https://vetevo.de/products/lungenwurmtest-hund">https://vetevo.de/products/lungenwurmtest-hund</a></li>
+	<li><a href="https://vetevo.de/products/mikronahrstofftest-mangel-katze-1">https://vetevo.de/products/mikronahrstofftest-mangel-katze-1</a></li>
+	<li><a href="https://vetevo.de/products/mineralstoff-test-hund">https://vetevo.de/products/mineralstoff-test-hund</a></li>
+	<li><a href="https://vetevo.de/products/test-unvertraeglichkeiten-plus-pferd">https://vetevo.de/products/test-unvertraeglichkeiten-plus-pferd</a></li>
+	<li><a href="https://vetevo.de/products/vetevo-b2b-flyer">https://vetevo.de/products/vetevo-b2b-flyer</a></li>
+	<li><a href="https://vetevo.de/products/vetevo-ernahrungsberatung">https://vetevo.de/products/vetevo-ernahrungsberatung</a></li>
+	<li><a href="https://vetevo.de/products/wurmfrei-bestseller-bundle">https://vetevo.de/products/wurmfrei-bestseller-bundle</a></li>
+	<li><a href="https://vetevo.de/products/wurmtest-katze-studie">https://vetevo.de/products/wurmtest-katze-studie</a></li>
+	<li><a href="https://vetevo.de/products/wurmtest-pro-darmflora-test-hund">https://vetevo.de/products/wurmtest-pro-darmflora-test-hund</a></li>
+</ul>
+<p><b>Group 2: Subscription PDPs:</b> </p>
+<ul>
+	<li><a href="https://vetevo.de/products/belly-bites-2-0">https://vetevo.de/products/belly-bites-2-0</a></li>
+	<li><a href="https://vetevo.de/products/giardientest-hund-1">https://vetevo.de/products/giardientest-hund-1</a></li>
+	<li><a href="https://vetevo.de/products/jahrespaket-wurmtest-katze">https://vetevo.de/products/jahrespaket-wurmtest-katze</a></li>
+	<li><a href="https://vetevo.de/products/rundum-sorglos-paket-pferd-alle-altersklassen">https://vetevo.de/products/rundum-sorglos-paket-pferd-alle-altersklassen</a></li>
+	<li><a href="https://vetevo.de/products/wurmtest-1-jahres-paket">https://vetevo.de/products/wurmtest-1-jahres-paket</a></li>
+	<li><a href="https://vetevo.de/products/wurmtest-hund">https://vetevo.de/products/wurmtest-hund</a></li>
+	<li><a href="https://vetevo.de/products/wurmtest-hund-pro-1-jahres-paket">https://vetevo.de/products/wurmtest-hund-pro-1-jahres-paket</a></li>
+	<li><a href="https://vetevo.de/products/wurmtest-jahrespaket-katze-plus">https://vetevo.de/products/wurmtest-jahrespaket-katze-plus</a></li>
+	<li><a href="https://vetevo.de/products/wurmtest-plus-hund">https://vetevo.de/products/wurmtest-plus-hund</a></li>
+	<li><a href="https://vetevo.de/products/wurmtest-plus-inkl-wirksamkeitskontrolle">https://vetevo.de/products/wurmtest-plus-inkl-wirksamkeitskontrolle</a></li>
+	<li><a href="https://vetevo.de/products/wurmtest-plus-katze">https://vetevo.de/products/wurmtest-plus-katze</a></li>
+	<li><a href="https://vetevo.de/products/wurmtest-pro-katze-inkl-giardien">https://vetevo.de/products/wurmtest-pro-katze-inkl-giardien</a></li>
+</ul>
+<p><b>Group 3: Sold-Out PDPs:</b></p>
+<ul>
+	<li><a href="https://vetevo.de/products/darmflora-test-plus-hund">https://vetevo.de/products/darmflora-test-plus-hund</a></li>
+	<li><a href="https://vetevo.de/products/dna-test-rassebestimmung-hund-basic">https://vetevo.de/products/dna-test-rassebestimmung-hund-basic</a></li>
+</ul>
+<p><b>Group 4: With “Amount” Option Variant:</b></p>
+<ul>
+	<li><a href="https://vetevo.de/products/dna-profil-isag">https://vetevo.de/products/dna-profil-isag</a></li>
+</ul>
+<p><b>Group 5: Consisting “Upgrade“ Option Variant:</b></p>
+<ul>
+	<li><a href="https://vetevo.de/products/upgrade-allergietest-hund">https://vetevo.de/products/upgrade-allergietest-hund</a></li>
+	<li><a href="https://vetevo.de/products/upgrade-allergietest-katze">https://vetevo.de/products/upgrade-allergietest-katze</a></li>
+	<li><a href="https://vetevo.de/products/upgrade-allergietest-pferd">https://vetevo.de/products/upgrade-allergietest-pferd</a></li>
+</ul>
+<p><b>Group 6: Gift Card PDP:</b></p>
+<ul>
+	<li><a href="https://vetevo.de/products/vetevo-gutschein">https://vetevo.de/products/vetevo-gutschein</a></li>
+</ul>
+<p><b>Content Pages:</b></p>
+<ul>
+	<li><a href="https://vetevo.de/pages/accessibility-statement">https://vetevo.de/pages/accessibility-statement</a></li>
+	<li><a href="https://vetevo.de/pages/affiliate">https://vetevo.de/pages/affiliate</a></li>
+	<li><a href="https://vetevo.de/pages/agb">https://vetevo.de/pages/agb</a></li>
+	<li><a href="https://vetevo.de/pages/allergietest-pferd-getestete-substanzen-in-der-uebersicht">https://vetevo.de/pages/allergietest-pferd-getestete-substanzen-in-der-uebersicht</a></li>
+	<li><a href="https://vetevo.de/pages/b2b-login">https://vetevo.de/pages/b2b-login</a></li>
+	<li><a href="https://vetevo.de/pages/b2b-onboarding">https://vetevo.de/pages/b2b-onboarding</a></li>
+	<li><a href="https://vetevo.de/pages/barrierefreiheitserklaerung">https://vetevo.de/pages/barrierefreiheitserklaerung</a></li>
+	<li><a href="https://vetevo.de/pages/das-hat-geklappt">https://vetevo.de/pages/das-hat-geklappt</a></li>
+	<li><a href="https://vetevo.de/pages/datenschutz">https://vetevo.de/pages/datenschutz</a></li>
+	<li><a href="https://vetevo.de/pages/gewahrleistungsrechte">https://vetevo.de/pages/gewahrleistungsrechte</a></li>
+	<li><a href="https://vetevo.de/pages/gratis">https://vetevo.de/pages/gratis</a></li>
+	<li><a href="https://vetevo.de/pages/gratis-wurmtest-katze-fuer-neukunden">https://vetevo.de/pages/gratis-wurmtest-katze-fuer-neukunden</a></li>
+	<li><a href="https://vetevo.de/pages/htlp">https://vetevo.de/pages/htlp</a></li>
+	<li><a href="https://vetevo.de/pages/impressum">https://vetevo.de/pages/impressum</a></li>
+	<li><a href="https://vetevo.de/pages/information-vetevo">https://vetevo.de/pages/information-vetevo</a></li>
+	<li><a href="https://vetevo.de/pages/inhaltsstoffe">https://vetevo.de/pages/inhaltsstoffe</a></li>
+	<li><a href="https://vetevo.de/pages/juckreiz-hund-allergietest">https://vetevo.de/pages/juckreiz-hund-allergietest</a></li>
+	<li><a href="https://vetevo.de/pages/kontakt">https://vetevo.de/pages/kontakt</a></li>
+	<li><a href="https://vetevo.de/pages/leitfaden-fuer-dein-allergietestergebnis">https://vetevo.de/pages/leitfaden-fuer-dein-allergietestergebnis</a></li>
+	<li><a href="https://vetevo.de/pages/mein-haustier-allergie">https://vetevo.de/pages/mein-haustier-allergie</a></li>
+	<li><a href="https://vetevo.de/pages/mein-haustier-dna">https://vetevo.de/pages/mein-haustier-dna</a></li>
+	<li><a href="https://vetevo.de/pages/mein-haustier-wurmtest">https://vetevo.de/pages/mein-haustier-wurmtest</a></li>
+	<li><a href="https://vetevo.de/pages/monats-sale-hunde">https://vetevo.de/pages/monats-sale-hunde</a></li>
+	<li><a href="https://vetevo.de/pages/monats-sale-katzen">https://vetevo.de/pages/monats-sale-katzen</a></li>
+	<li><a href="https://vetevo.de/pages/monats-sale-pferde">https://vetevo.de/pages/monats-sale-pferde</a></li>
+	<li><a href="https://vetevo.de/pages/open-positions">https://vetevo.de/pages/open-positions</a></li>
+	<li><a href="https://vetevo.de/pages/partnerverzeichnis">https://vetevo.de/pages/partnerverzeichnis</a></li>
+	<li><a href="https://vetevo.de/pages/probenkonservierung-mit-vetevo-biolock">https://vetevo.de/pages/probenkonservierung-mit-vetevo-biolock</a></li>
+	<li><a href="https://vetevo.de/pages/retoure">https://vetevo.de/pages/retoure</a></li>
+	<li><a href="https://vetevo.de/pages/rewards">https://vetevo.de/pages/rewards</a></li>
+	<li><a href="https://vetevo.de/pages/sitemap">https://vetevo.de/pages/sitemap</a></li>
+	<li><a href="https://vetevo.de/pages/test-erfahrungsberichte">https://vetevo.de/pages/test-erfahrungsberichte</a></li>
+	<li><a href="https://vetevo.de/pages/testfinder">https://vetevo.de/pages/testfinder</a></li>
+	<li><a href="https://vetevo.de/pages/ueber-uns">https://vetevo.de/pages/ueber-uns</a></li>
+	<li><a href="https://vetevo.de/pages/unser-labor">https://vetevo.de/pages/unser-labor</a></li>
+	<li><a href="https://vetevo.de/pages/versand-lieferung">https://vetevo.de/pages/versand-lieferung</a></li>
+	<li><a href="https://vetevo.de/pages/vetevo-affiliate-partner">https://vetevo.de/pages/vetevo-affiliate-partner</a></li>
+	<li><a href="https://vetevo.de/pages/vetevo-app">https://vetevo.de/pages/vetevo-app</a></li>
+	<li><a href="https://vetevo.de/pages/vetevo-care-points">https://vetevo.de/pages/vetevo-care-points</a></li>
+	<li><a href="https://vetevo.de/pages/vetevo-info">https://vetevo.de/pages/vetevo-info</a></li>
+	<li><a href="https://vetevo.de/pages/vetevo-partner-influencer">https://vetevo.de/pages/vetevo-partner-influencer</a></li>
+	<li><a href="https://vetevo.de/pages/vetevo-partnerprogramm">https://vetevo.de/pages/vetevo-partnerprogramm</a></li>
+	<li><a href="https://vetevo.de/pages/vetevo-wurmkur-tabelle">https://vetevo.de/pages/vetevo-wurmkur-tabelle</a></li>
+	<li><a href="https://vetevo.de/pages/vetevo-wurmtest-versicherungen">https://vetevo.de/pages/vetevo-wurmtest-versicherungen</a></li>
+	<li><a href="https://vetevo.de/pages/widerrufsformular">https://vetevo.de/pages/widerrufsformular</a></li>
+	<li><a href="https://vetevo.de/pages/willkommens-rabatt">https://vetevo.de/pages/willkommens-rabatt</a></li>
+	<li><a href="https://vetevo.de/pages/working-at-vetevo">https://vetevo.de/pages/working-at-vetevo</a></li>
+	<li><a href="https://vetevo.de/pages/wurmtest-getestete-wuermer-in-der-uebersicht">https://vetevo.de/pages/wurmtest-getestete-wuermer-in-der-uebersicht</a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://shop.com/">https://shop.com/</a> </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://dpm-hr.dripagency.dev/issues/9130/bugs">https://dpm-hr.dripagency.dev/issues/9130/bugs</a> </p></td></tr><tr><td class="lbl">Accounting Notes:</td><td><p>No specific Accounting Information was provided regarding Billing.</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>2</td></tr><tr><td class="lbl">Design Time Spent:</td><td>2</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Kamrul Islam Chowdhury</td></tr><tr><td class="lbl">Dev Estimation:</td><td>4</td></tr><tr><td class="lbl">Developer:</td><td>Syeda Sadia Sultana</td></tr><tr><td class="lbl">Development Time Spent:</td><td>3.75</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-12-11</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-10-08</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Tamanna Zubairi Sana</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>4.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-11-29</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2027-01-04</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p>var 1: <a href="https://vetevo.de/?ablyft_preview=74428588_49624910">https://vetevo.de/?ablyft_preview=74428588_49624910</a> <br/>
+vae 2: <a href="https://vetevo.de/?ablyft_preview=74428588_38344535">https://vetevo.de/?ablyft_preview=74428588_38344535</a>  </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Md Akram Uddin</td></tr><tr><td class="lbl">QA Estimation:</td><td>6.5</td></tr><tr><td class="lbl">QA Time Spent:</td><td>6.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Review Request:</td><td>Development, QA</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-10-22</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 4</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>60300</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/VET-699">VET-699</a> VET-697 | Change color of all primary CTAs to yellow/orange sitewide is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/VET-710">VET-710</a> Resolve a new Comment in VET-697 | Change color of all primary CTAs to yellow/orange sitewide<br>relates to <a href="https://driperium.atlassian.net/browse/VET-713">VET-713</a> Resolve a new Comment in VET-697 | Change color of all primary CTAs to yellow/orange sitewide<br>relates to <a href="https://driperium.atlassian.net/browse/VET-715">VET-715</a> Resolve a new Comment in VET-697 | Change color of all primary CTAs to yellow/orange sitewide<br>relates to <a href="https://driperium.atlassian.net/browse/VET-716">VET-716</a> Resolve a new Comment in VET-697 | Change color of all primary CTAs to yellow/orange sitewide<br>relates to <a href="https://driperium.atlassian.net/browse/VET-717">VET-717</a> Resolve a new Comment in VET-697 | Change color of all primary CTAs to yellow/orange sitewide<br>relates to <a href="https://driperium.atlassian.net/browse/VET-718">VET-718</a> Resolve a new Comment in VET-697 | Change color of all primary CTAs to yellow/orange sitewide<br>relates to <a href="https://driperium.atlassian.net/browse/VET-721">VET-721</a> Resolve a new Comment in VET-697 | Change color of all primary CTAs to yellow/orange sitewide<br>relates to <a href="https://driperium.atlassian.net/browse/VET-723">VET-723</a> VET-697 | Change color of all primary CTAs to yellow/orange sitewide is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/VET-724">VET-724</a> VET-697 | Change color of all primary CTAs to yellow/orange sitewide is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/HFA-2616">HFA-2616</a> Create Invoice Position for VET-697<br>relates to <a href="https://driperium.atlassian.net/browse/VET-749">VET-749</a> Check ATC click goal VET-697<br>relates to <a href="https://driperium.atlassian.net/browse/VSD-366">VSD-366</a> Implement VET-697 v2</td></tr><tr><td class="lbl">Sub-tasks:</td><td>VET-712 Validate VET-697</td></tr></table><h3>Attachments:</h3><ul><li>Control_desktop.png (Kamrul Islam Chowdhury, 16/Oct/26 12:52 PM)</li><li>Control_mobile.png (Kamrul Islam Chowdhury, 16/Oct/26 12:52 PM)</li><li>Desktop vB.png (Kamrul Islam Chowdhury, 16/Oct/26 12:52 PM)</li><li>image-20261016-104620.png (Kamrul Islam Chowdhury, 16/Oct/26 12:47 PM)</li><li>image-20261016-124356.png (Tamanna Zubairi Sana, 16/Oct/26 3:07 PM)</li><li>Mobile vB.png (Kamrul Islam Chowdhury, 16/Oct/26 12:52 PM)</li></ul><h3>Comments (16):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 14/Oct/26 3:35 PM<br><p>hey Orpon Chowdhury  cc Myeen Uddin </p>
+<p>can we pls prioritize this design task?</p>
+<p>for the first draft, it is ok if the designer only suggests different yellow and orange colors for the primary cta, no need to design all pages yet. first of all we need to agree on a color with the client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Oct/26 11:11 AM<br><p>Kamrul Islam Chowdhury we will do an abc test, i commented the final 2 variants.</p>
+<p>basically, we will change the CTA color of all CTAs in the shop which currently have the color dark seaweed</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Kamrul Islam Chowdhury</b> - 16/Oct/26 12:47 PM (edited 16/Oct/26 12:48 PM)<br><p>Melina Hess Hi, thanks for the confirmation!</p>
+<p>As we’re updating the primary CTA color sitewide, I’d like to align on two points:</p>
+<ol>
+	<li><b>Primary CTAs:</b> We’ll update the colors of these three CTAs: <b>In den Warenkorb, Zur Kasse, and Spar-Abo starten.</b> I hope that’s okay.</li>
+	<li><b>Cart drawer CTA:</b> In Variation C, we’re changing the CTA color to orange (#FB7053). Since the existing <b>Wähle dein Gratis Produkt</b> button in the cart drawer is also orange, we’ll change it to <b>Dark Seaweed green</b>.<br/>
+[embedded image]</li>
+</ol>
+<p>Please let me know if this works for you. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Oct/26 1:16 PM<br><p>Kamrul Islam Chowdhury yes. pls also consider primary CTAs on HP and PLPs</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 16/Oct/26 3:07 PM<br><p>Hi Melina Hess , hope you are doing well.</p>
+<ol>
+	<li>Kindly add the goals for the test.</li>
+	<li>Just to cross-check we will <b>only</b> be updating the color of the following <b>CTA’s</b> present on HP, PLP, PDP and Cart Drawer, right?</li>
+</ol>
+<p>[embedded image]</p>
+<ol>
+	<li>In Variation C, we will update the color of the CTA “Wähle dein Gratis Produkt“ to green as given on the figma, right? <a href="https://screenrec.com/share/gyBYXsnRkJ">https://screenrec.com/share/gyBYXsnRkJ</a>  .</li>
+	<li>The test should get targeted on the <a href="https://vetevo.de/products/darmflora-test-hund">https://vetevo.de/products/darmflora-test-hund</a>  as well, right? Cross-checking this as its  added on the exclusion list: <a href="https://screenrec.com/share/FSDknizldv">https://screenrec.com/share/FSDknizldv</a></li>
+	<li>I am updating the targeting to “Sitewide except Checkout“.</li>
+</ol>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Oct/26 4:50 PM<br><p>Tamanna Zubairi Sana </p>
+<ol>
+	<li>add the following goals:
+	<ol>
+		<li>click any of the CTAs (control, variant) → tracks all clicks on any primary CTA we change the color for</li>
+		<li>click ATC on PDP (control, variant)</li>
+		<li>click CTA in cart (control, variant)</li>
+		<li>click CTA on HP (control, variant)</li>
+	</ol>
+	</li>
+	<li>i left comment in figma, some CTAs were missing, cc Kamrul Islam Chowdhury</li>
+	<li>yes</li>
+	<li>yes lets target it as well</li>
+	<li>thx</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Kamrul Islam Chowdhury</b> - 16/Oct/26 5:14 PM<br><p>Melina Hess Hi, I have updated the design as per your comment. Thanks 😄</p>
+<p>cc: Tamanna Zubairi Sana </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 19/Oct/26 11:02 AM<br><p>Hi Melina Hess ,</p>
+<p>Do we also need to update the color of any of the CTA(s) in compatible tests when the test runs simultaneously with the following tests?</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/VET-653">https://driperium.atlassian.net/browse/VET-653</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/VET-654">https://driperium.atlassian.net/browse/VET-654</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/VET-476">https://driperium.atlassian.net/browse/VET-476</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/VET-689">https://driperium.atlassian.net/browse/VET-689</a></li>
+</ul>
+<p>If so, kindly let us know which ones needs to be updated.<br/>
+Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/Oct/26 12:13 PM<br><p>Tamanna Zubairi Sana only for vet-689. all others can be left as they are</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 19/Oct/26 2:12 PM (edited 19/Oct/26 4:31 PM)<br><p>Hi Melina Hess ,</p>
+<p>For the recently added CTAs : <b>Unser Labor, Jetzt entdecken, Mehr erfahren, Jetzt anmelden, Entdecke unser Labor, and Erfahre mehr</b>, the design specifies color updates on the Homepage: <a href="https://screenrec.com/share/jUYKQft84A">https://screenrec.com/share/jUYKQft84A</a> . However, these CTAs are also present on other pages, as outlined below:</p>
+<ul>
+	<li><b>Jetzt anmelden:</b> Homepage, PLP, PDP, and Content Pages</li>
+	<li><b>Unser Labor:</b> Homepage and PDP</li>
+	<li><b>Jetzt entdecken:</b> Homepage and PLP</li>
+</ul>
+<p>Should we update the CTA colors on the other pages as well to ensure consistency, or should the changes be limited to the Homepage as specified in the design?</p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/Oct/26 2:40 PM<br><p>Tamanna Zubairi Sana yes there as well pls thnaks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Syeda Sadia Sultana</b> - 20/Oct/26 12:47 PM<br><p>Hi Melina Hess ,</p>
+<p>A few quick questions on the goals before we set them up:</p>
+<p><b>Goal 1, "click any of the CTAs":</b> should this track clicks on every CTA we recolour? That would be:</p>
+<ul>
+	<li>HP: Produkte entdecken, Unser Labor, Jetzt entdecken, Mehr erfahren, Jetzt anmelden</li>
+</ul>
+<ul>
+	<li>PLP: In den Warenkorb, Produktdetails, Entdecke Unser Labor, Erfahre mehr, Kontaktiere Uns, Jetzt entdecken, Jetzt anmelden</li>
+</ul>
+<ul>
+	<li>PDP: In den Warenkorb, Spar-Abo starten, Unser Labor, Jetzt anmelden</li>
+</ul>
+<ul>
+	<li>Cart drawer: Zur Kasse</li>
+</ul>
+<ul>
+	<li>Content pages: Jetzt anmelden</li>
+</ul>
+<p>It would track the same set in Control. Two points to confirm:</p>
+<ul>
+	<li>Should it also include "Wähle dein Gratis Produkt" in the cart drawer? It changes colour in Variation C only (to Dark Seaweed).</li>
+</ul>
+<ul>
+	<li>The newsletter "Jetzt anmelden" is a sign-up, not a purchase CTA. Should it count towards this goal or be left out?</li>
+</ul>
+<p><b>Goal 3, "click CTA in cart"</b>: should this track only "Zur Kasse" in the cart drawer, or also "Wähle dein Gratis Produkt"? If both, would you prefer them as one goal or as two separate goals?<br/>
+<b>Goal 4, "click CTA on HP":</b> should this track all recoloured CTAs on the HP (Produkte entdecken, Unser Labor, Jetzt entdecken, Mehr erfahren, Jetzt anmelden)? </p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Oct/26 10:09 AM<br><p>Syeda Sadia Sultana </p>
+<p>#1 track clicks on every CTA we recolour however exclude newsletter CTA and gift CTA</p>
+<p>#2  only track "Zur Kasse" in the cart drawer</p>
+<p>#3 no only primary CTA on hero banner</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Syeda Sadia Sultana</b> - 21/Oct/26 10:15 AM<br><p>Melina Hess ,in that case, we’ll exclude both the newsletter CTA and the gift CTA from all goals.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Oct/26 10:15 AM<br><p>Syeda Sadia Sultana yes</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 22/Oct/26 10:55 AM<br><p>preview sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/VET-697</p></body></html>

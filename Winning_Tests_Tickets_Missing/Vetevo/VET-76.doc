@@ -1,0 +1,109 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[VET-76] Update subscription option on PDP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/VET-76">VET-76</a>] Update subscription option on PDP</h2><p>Created: 29/May/24 9:52 AM &nbsp; Updated: 10/Jul/24 8:12 AM &nbsp; Resolved: 05/Jul/24 10:27 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Vetevo</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Ricko Shaha</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<p>Please set up this test separately for Desktop and Mobile in ABlyft</p>
+<pre>GIVEN the user is on any subscription option PDP
+WHEN they look at the subscription selection
+THEN it will be shown in a new design accordingly to the prototype
+AND
+WHEN they look at the purchase options
+THEN the wording will be updated to Sparplan for subscription and Einzelkauf for single purchase
+AND
+WHEN they look at the subscription option tab
+THEN there will be a discount tag showing how much you can save -&gt; the amount should dynamically show the difference from single purchase price to subscription purchase in %
+AND
+WHEN they look below the quantity selection for single purchase
+THEN there will be a text showing the savings in euro when you choose the subscription option -&gt; this should be dynamic as well
+AND
+WHEN they look below the quantity selection for subscription purchase
+THEN there will be a dropdown with the intervall of shippings -&gt; the same options in control but new wording (2, 3, 6, 12  Monate)
+AND
+WHEN they look below the intervall for shippings
+THEN there will be benefits for the subscription option showing
+AND
+WHEN they look at the price section for subscription option
+THEN it will show the savings in euro and percentage and the strike price dynamically as well</pre></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://vetevo.de/&#39;&#93; <br/>
+ Shop Country:  <br/>
+ Language: &#91;&#39;de&#39;&#93;  <br/>
+ Page: &#91;&#39;Product Detail Page&#39;&#93;, <br/>
+ Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>```<br/>
+GIVEN the user is on any subscription option PDP<br/>
+WHEN the page initally loads<br/>
+THEN targeting must be triggered<br/>
+```</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir die Abooption auf der PDP aktualisieren und die Vorteile des Abos besser hervorbringen sowie die Auswahl vereinfachen<br/>
+DANN steigt der ARPU<br/>
+WEIL <br/>
+1) der Nutzer das Gefühl hat, ein gutes Geschäft zu machen und mehr für sein Geld zu bekommen (Value Perception).<br/>
+2) der Nutzer weniger das Gefühl hat ein hohes Commitment einzugehen und damit die Abokäufe steigen (Commitment Reduction). </p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Design: <a href="https://www.figma.com/design/yZ9yzRJHbyTtbXIM1PENTn/VET-76?node-id=8-1866&amp;t=CaG8YaiT4xnynXQs-1">https://www.figma.com/design/yZ9yzRJHbyTtbXIM1PENTn/VET-76?node-id=8-1866&amp;t=CaG8YaiT4xnynXQs-1</a></p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with 
+    
+                <a href="https://driperium.atlassian.net/browse/VET-32">
+            [embedded image]
+            VET-32
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/VET-33">
+            [embedded image]
+            VET-33
+        </a>
+                                                    Done
+            
+</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Different PDPs</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to any subscription PDP, f.e. &lt;<a href="https://vetevo.de/products/wurmtest-hund">https://vetevo.de/products/wurmtest-hund</a>&gt;<br/>
+2. look at the subscription selection</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1P87bLyO3eDV9MMqHTl3tEVbM5z-EIthJ/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1P87bLyO3eDV9MMqHTl3tEVbM5z-EIthJ/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Accounting Notes:</td><td><p>No specific Accounting Information was provided regarding Billing.</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Blocked Reason:</td><td>Internal - Missing Content</td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>1</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: &lt;<a href="https://www.figma.com/design/yZ9yzRJHbyTtbXIM1PENTn/VET-?node-id=1905-29&amp;t=WOUTzuVd3rD0h9yN-1">https://www.figma.com/design/yZ9yzRJHbyTtbXIM1PENTn/VET-?node-id=1905-29&amp;t=WOUTzuVd3rD0h9yN-1</a>&gt; </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>16</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 7.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>16</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Arman Hossain</td></tr><tr><td class="lbl">Dev Estimation:</td><td>15</td></tr><tr><td class="lbl">Developer:</td><td>Ricko Shaha</td></tr><tr><td class="lbl">Development Time Spent:</td><td>18</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2024-06-14</td></tr><tr><td class="lbl">Due date (Design):</td><td>2024-06-24</td></tr><tr><td class="lbl">End date (test):</td><td>2024-08-19</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>7</td></tr><tr><td class="lbl">New CRO Request:</td><td>2</td></tr><tr><td class="lbl">Not matching with Design:</td><td>2</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2024-07-08</td></tr><tr><td class="lbl">Preview Link:</td><td><p>Desktop: <a href="https://vetevo.de/products/wurmtest-hund?ablyft_preview=35171250_27600711">https://vetevo.de/products/wurmtest-hund?ablyft_preview=35171250_27600711</a> <br/>
+Mobile: <a href="https://vetevo.de/products/wurmtest-hund?ablyft_preview=32786780_14961014">https://vetevo.de/products/wurmtest-hund?ablyft_preview=32786780_14961014</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Lea Heyse</td></tr><tr><td class="lbl">QA Engineer:</td><td>Tamanna Zubairi Sana</td></tr><tr><td class="lbl">QA Estimation:</td><td>9</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>10</td></tr><tr><td class="lbl">Random Issue:</td><td>1</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2024-07-08</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>158400</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/HFA-397">HFA-397</a> Create Invoice Position for VET-76<br>relates to <a href="https://driperium.atlassian.net/browse/VET-103">VET-103</a> Prices not correct in VET-76</td></tr><tr><td class="lbl">Sub-tasks:</td><td>VET-95 Validate VET-76</td></tr></table><h3>Attachments:</h3><ul><li>03.07.2024_15.36.33_REC.png (Tamanna Zubairi Sana, 03/Jul/24 11:40 AM)</li><li>Control_desktop__single purchase.png (Arman Hossain, 25/Jun/24 5:55 PM)</li><li>Control_desktop__Subscription.png (Arman Hossain, 25/Jun/24 5:55 PM)</li><li>Control_mobile__single purchase.png (Arman Hossain, 25/Jun/24 5:55 PM)</li><li>Control_mobile__Subscription.png (Arman Hossain, 25/Jun/24 5:55 PM)</li><li>image-20240703-093115.png (Lea Heyse, 03/Jul/24 11:31 AM)</li><li>Variant_desktop__single purchase.png (Arman Hossain, 25/Jun/24 5:55 PM)</li><li>Variant_desktop__Subscription.png (Arman Hossain, 25/Jun/24 5:55 PM)</li><li>Variant_mobile__single purchase.png (Arman Hossain, 25/Jun/24 5:55 PM)</li><li>Variant_mobile__Subscription.png (Arman Hossain, 25/Jun/24 5:55 PM)</li></ul><h3>Comments (20):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 04/Jun/24 3:49 PM<br><p>Hi Arman Hossain, I left comments in Figma</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Orpon Chowdhury</b> - 05/Jun/24 12:53 PM<br><p>Hi Vivien Nguyen,</p>
+<p>All the changes have been made according to your comments.</p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 06/Jun/24 4:52 PM<br><p>Hi Arman Hossain, could you please prepare Handoff? thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 26/Jun/24 8:37 AM<br><p>Hi Tasmi Tamanna please provide a estimation for Dev and QA. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 26/Jun/24 9:43 AM<br><p>Hi Ricko Shaha Ahnaf Ahmed Arabee Please provide an estimation to work on this.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 26/Jun/24 11:01 AM<br><p>Hi Lea Heyse. Hope you’re doing well.</p>
+<p>Dev estimation for this test is 15 hours &amp; QA estimation is 9 hours(including estimation).<br/>
+Please let us know if you have any other queries regarding this.<br/>
+Thanks.</p>
+<p>CC: Tasmi Tamanna Ahnaf Ahmed Arabee </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 26/Jun/24 3:30 PM<br><p>Paused due to client confirmation on design update.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 27/Jun/24 3:33 PM<br><p>Hi Ricko Shaha I got the confirmation and commented in Figma. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 01/Jul/24 12:00 PM<br><p>Hi Lea Heyse. Hope you’re doing well.<br/>
+As the design was adjusted, some new usps were introduced where we need to show the price, discounted price and discount percentage, these things are new to us, we might need some more time to adjust the new requirements.<br/>
+Adjusted DEV estimation: 18 hours.<br/>
+Adjusted QA estimation: 10 hours.<br/>
+Please let us know your thoughts regarding this.<br/>
+Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 01/Jul/24 12:26 PM<br><p>Hi Ricko Shaha this is okay thanks! One more info: Please set up this test separately for Desktop and Mobile in ABlyft. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 02/Jul/24 3:52 PM (edited 02/Jul/24 6:01 PM)<br><p>Hi Lea Heyse , hope you are doing well. I need confirmation regarding few issues: </p>
+<ol>
+	<li>There are many PDPs in which the text "Inkl. MwSt." is not present for both the options single purchase and savings subscription product. Its only present on one of the options. Here is the screenshot: <a href="https://screenrec.com/share/z4n7ieREuh">https://screenrec.com/share/z4n7ieREuh</a>  <a href="https://screenrec.com/share/ChFbNIrmec">https://screenrec.com/share/ChFbNIrmec</a>  .So, should the text "Inkl. MwSt." be also dynamically fetched for the single purchase and savings subscription product? So that, the text "Inkl. MwSt." will only appear if its present in the single purchase or the savings subscription product. Or the text "Inkl. MwSt." should always be for both single purchase and the savings subscription product present as per the figma design?</li>
+	<li>For some PDPs, for example, <a href="https://vetevo.de/products/zahngesundheit-snacks-fuer-hunde?variant=44775731101963,">https://vetevo.de/products/zahngesundheit-snacks-fuer-hunde?variant=44775731101963,</a>  the unit price text is also given along with the "Inkl. MwSt." text, so should the unit price text be also included along with the "Inkl. MwSt." text. Here is the screenshot: <a href="https://screenrec.com/share/keAF6WQgtz">https://screenrec.com/share/keAF6WQgtz</a></li>
+	<li>As per the figma design, the New price should be placed on the savings subscription option on the tab section as well as on the discounted price section. But in that case, in the discounted price section, a wrong information is appearing. For example, you can see here: <a href="https://app.screencast.com/7uwr39BVvZTtW">https://app.screencast.com/7uwr39BVvZTtW</a>  , in the discounted price section its appearing that applying 12% discount on the New price "58.78", the discount price appears as "52.90" Euro. But the discount of 12% is basically getting applied on the original price which is "59.98" Euro. So, which price should be placed on the discounted price section and the tabs section? And if the original price is placed in the discounted price section then the price in the "Du sparst" section will be the difference of the discounted price and the original price.</li>
+	<li>Just to let you know, as the script of the site is implemented asynchronously, a slight flickering is occurring. Here is the video: <a href="https://screenrec.com/share/WNeIwiTcBq">https://screenrec.com/share/WNeIwiTcBq</a></li>
+	<li>Should the test <a href="https://driperium.atlassian.net/browse/VET-33">https://driperium.atlassian.net/browse/VET-33</a> will also run parallelly with the test as its given on the Compatibility list? If so, then kindly update the A/C including the scenarios of VET_33 and also a design should also be provided along with both the variations of VET_33. And additional Dev and QA hours will also be required to make the test compatible with VET_33.</li>
+</ol>
+<p>Kindly provide your feedback. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 03/Jul/24 9:00 AM<br><p>Hi Tamanna Zubairi Sana here my feedback:</p>
+<ol>
+	<li>Please show it accordingly to the design for both options always.</li>
+	<li>Yes, please include it as well in the variant.</li>
+	<li>The prices should not be different than in control. The strikeprice for subscription option was not correct in figma for desktop. I corrected it.</li>
+	<li>Can we include a loading animation for this?</li>
+	<li>This test will not run at the same time as it was rescheduled to September.</li>
+</ol>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 03/Jul/24 10:21 AM<br><p>Hi Lea Heyse , thanks for your feedback. </p>
+<p><b>Regarding point 3</b>, I have checked the Mobile design and observed that the strike-through price is given as per the original price of control, which is 59.98 Euro. In that case, the difference of the amount should be 7.08 Euro right? But in the figma the difference is given as 5.88 Euro. Here is the screenshot: <a href="https://screenrec.com/share/5nbhfBqPwt">https://screenrec.com/share/5nbhfBqPwt</a> </p>
+<p><b>Regarding point 4,</b> even though if we give a loading animation, as the snippet is set asynchronously in the ABlyft, the flickering will still appear. So should we still add the loading animation? </p>
+<p><b>Regarding point 5,</b> so we are not making the test compatible with <a href="https://driperium.atlassian.net/browse/VET-33">https://driperium.atlassian.net/browse/VET-33</a>. </p>
+<p>Kindly provide your feedback. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 03/Jul/24 10:24 AM<br><p>Hi Tamanna Zubairi Sana </p>
+<ol>
+	<li>Yes correct. It should be dynamic → original price - discounted price.</li>
+	<li>Is there something we can improve about the snippet then?</li>
+	<li>Yes thanks</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 03/Jul/24 11:17 AM<br><p>Hi Lea Heyse , regarding point 4, we have to set the snippet synchronously for this. So, it should be a Shopify task. Kindly create a separate ticket for this. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 03/Jul/24 11:31 AM<br><p>Hi Tamanna Zubairi Sana I checked the flickering on my end and its minimal so we can ignore it for this test. I will talk about asynchronous vs synchronous with the client.</p>
+<p>One small issue I noticed. On my phone (iPhone 12, Safari) it shows “Wahle” in the dropdown → it’s not german, instead it should be “Wähle”</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 03/Jul/24 11:40 AM<br><p>Hi Lea Heyse , the label “Wahle“ is coming from the control as you can see here: </p>
+<p>[embedded image]</p>
+<p>We are changing the label to “Wähle” then. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 04/Jul/24 2:44 PM (edited 04/Jul/24 2:45 PM)<br><p>Hi Lea Heyse , hope you are doing well. In Firefox, the background color given on the select tag also appears as the background color of the options which is <tt>#F0F5F5</tt>. This is a default behavior of Firefox. You can see here in this screenshot: <a href="https://screenrec.com/share/h7fPICapzw">https://screenrec.com/share/h7fPICapzw</a> . Is that okay to you? </p>
+<p>On other browsers, we have kept the select tag background color as per the figma design which is <tt>#F0F5F5</tt> and the options background color is kept as per the control. Here is the screenshot of Chrome: <a href="https://screenrec.com/share/alH4ePxr57">https://screenrec.com/share/alH4ePxr57</a> </p>
+<p>Kindly provide your feedback. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 04/Jul/24 2:46 PM<br><p>Hi Tamanna Zubairi Sana yes this is okay, thank you!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 04/Jul/24 5:00 PM<br><p>Ricko Shaha Ready for deployment</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/VET-76</p></body></html>

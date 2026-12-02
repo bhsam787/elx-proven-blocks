@@ -1,0 +1,92 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[POP-2] Optimize ATC section on PDP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/POP-2">POP-2</a>] Optimize ATC section on PDP</h2><p>Created: 06/Feb/26 2:48 PM &nbsp; Updated: 10/Apr/26 4:39 PM &nbsp; Resolved: 27/Feb/26 1:14 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Popeia</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to any Available pdp
+WHEN the user looks at the atc section
+THEN the paypal express atc / shop pay atc and the weitere bezahlmöglichkeiten atc are removed
+AND
+THEN a payment badge is displayed below the atc. on desktop, the badge has a headline. on mobile the badge doesnt. the payment badge is also displayed if a color/size variant is out of stock + has the put of stock cta</pre>
+<p>Pls add the following goal in ABlyft:</p>
+<ul>
+	<li>Click ATC (control, variant)</li>
+</ul>
+<p>Note:</p>
+<ul>
+	<li>The stock availability text should be updated from <b>“Auf Lager”</b> (Control) to <b>“Auf Lager – in 2–3 Werktagen bei dir”</b></li>
+	<li>If the “Mit Shop” button appears, the same design used for available products will be followed <a href="https://screenrec.com/share/6Cz0UIxsT4">https://screenrec.com/share/6Cz0UIxsT4</a> .</li>
+	<li>For sold-out (although no PDP was found) or unavailable PDPs, the buttons will remain the same as in the control. Only Payment badges will be displayed.</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://popeia.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>when atc section is in users viewport</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p>Pls add the following goal in ABlyft:</p>
+<ul>
+	<li>Click ATC (control, variant)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir in der ATC-Sektion auf der PDP die Information „Auf Lager – in 1–3 Werktagen bei dir“ ergänzen, zusätzliche Payment-CTAs entfernen und stattdessen ein kompaktes Payment-Icon-Badge anzeigen, <br/>
+DANN steigt die Conversion Rate, <br/>
+WEIL Lieferklarheit Unsicherheit reduziert und die Reduktion konkurrierender CTAs den Nutzer stärker auf eine einzige, klare Handlung fokussiert (Uncertainty Reduction, Choice Reduction, Commitment Facilitation).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/RjqW1jSilG2oVcGjU1qcSI/POP-2-%7C-Optimize-ATC-section-on-PDP?node-id=8-1866&amp;t=OihFO25W2p9ijmLq-1">https://www.figma.com/design/RjqW1jSilG2oVcGjU1qcSI/POP-2-%7C-Optimize-ATC-section-on-PDP?node-id=8-1866&amp;t=OihFO25W2p9ijmLq-1</a> <br/>
+Desktop: <a href="https://www.figma.com/design/RjqW1jSilG2oVcGjU1qcSI/POP-2-%7C-Optimize-ATC-section-on-PDP?node-id=103-111&amp;t=OihFO25W2p9ijmLq-1">https://www.figma.com/design/RjqW1jSilG2oVcGjU1qcSI/POP-2-%7C-Optimize-ATC-section-on-PDP?node-id=103-111&amp;t=OihFO25W2p9ijmLq-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with </p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/POP-3">https://driperium.atlassian.net/browse/POP-3</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-34">https://driperium.atlassian.net/browse/POP-34</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Group 1: Available PDP</p>
+<p><a href="https://popeia.de/products/langarmshirt-gestreift-aus-bio-baumwolle-in-schwarz-weiss">https://popeia.de/products/langarmshirt-gestreift-aus-bio-baumwolle-in-schwarz-weiss</a> </p>
+<p><a href="https://popeia.de/products/schal-aus-merinowolle-pink?_pos=4&amp;_sid=c73a2d8ef&amp;_ss=r">https://popeia.de/products/schal-aus-merinowolle-pink?_pos=4&amp;_sid=c73a2d8ef&amp;_ss=r</a> </p>
+<p><a href="https://popeia.de/products/stricksocken-aus-wolle-in-pink">https://popeia.de/products/stricksocken-aus-wolle-in-pink</a> </p>
+<p><a href="https://popeia.de/products/the-sporty-set-weisse-socken-aus-bio-baumwolle?variant=44874406789384">https://popeia.de/products/the-sporty-set-weisse-socken-aus-bio-baumwolle?variant=44874406789384</a> </p>
+<p><a href="https://popeia.de/products/t-shirt-set">https://popeia.de/products/t-shirt-set</a> </p>
+<p><a href="https://popeia.de/products/crop-top-set-1">https://popeia.de/products/crop-top-set-1</a> </p>
+<p><a href="https://popeia.de/products/kindness-totebag">https://popeia.de/products/kindness-totebag</a></p>
+<p><a href="https://popeia.de/products/family-friends-cap-in-dunkelgrun">https://popeia.de/products/family-friends-cap-in-dunkelgrun</a> </p>
+<p> <a href="https://popeia.de/products/the-tennis-socken-aus-bio-baumwolle-mit-lila-streifen">https://popeia.de/products/the-tennis-socken-aus-bio-baumwolle-mit-lila-streifen</a> </p>
+<p>Group 2: Unavailable PDP</p>
+<p><a href="https://popeia.de/products/langarmshirt-gestreift-aus-bio-baumwolle-in-eisblau-off-white?variant=51149539442952">https://popeia.de/products/langarmshirt-gestreift-aus-bio-baumwolle-in-eisblau-off-white?variant=51149539442952</a> </p>
+<p><a href="https://popeia.de/products/langarmshirt-gestreift-im-set-in-pink-rot?variant=45195370365192">https://popeia.de/products/langarmshirt-gestreift-im-set-in-pink-rot?variant=45195370365192</a> </p>
+<p>Please check their variants as well.</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://shop.com/">https://shop.com/</a> </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/18p8-EYh9wjgE7Wh5J9dyXHXrjqp1ioGm/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/18p8-EYh9wjgE7Wh5J9dyXHXrjqp1ioGm/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>4</td></tr><tr><td class="lbl">Design Time Spent:</td><td>3.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Sadia Zaman Osheen</td></tr><tr><td class="lbl">Dev Estimation:</td><td>5.5</td></tr><tr><td class="lbl">Developer:</td><td>Avishek Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>5.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-02-03</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-02-13</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>2</td></tr><tr><td class="lbl">End date (test):</td><td>2026-04-03</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>1</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>2</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-02-25</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://popeia.de/products/crop-top-set-1?ablyft_preview=11569499_38849950">https://popeia.de/products/crop-top-set-1?ablyft_preview=11569499_38849950</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Md Akram Uddin</td></tr><tr><td class="lbl">QA Estimation:</td><td>5</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>5.5</td></tr><tr><td class="lbl">Random Issue:</td><td>1</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-02-27</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>61200</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/POP-11">POP-11</a> Resolve a new Comment in POP-2 | Optimize ATC section on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-16">POP-16</a> POP-2 | Optimize ATC section on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-19">POP-19</a> Resolve a new Comment in POP-2 | Optimize ATC section on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-23">POP-23</a> POP-2 | Optimize ATC section on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-31">POP-31</a> Resolve a new Comment in POP-2 | Optimize ATC section on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-38">POP-38</a> Resolve a new Comment in POP-2 | Optimize ATC section on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-39">POP-39</a> Resolve a new Comment in POP-2 | Optimize ATC section on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-40">POP-40</a> Resolve a new Comment in POP-2 | Optimize ATC section on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-73">POP-73</a> POP-2 | Optimize ATC section on PDP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-87">POP-87</a> Resolve a new Comment in POP-2 | Optimize ATC section on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-94">POP-94</a> POP-2 | Optimize ATC section on PDP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-202">POP-202</a> Implement test winner POP-2</td></tr><tr><td class="lbl">Sub-tasks:</td><td>POP-41 Validate POP-2</td></tr></table><h3>Attachments:</h3><ul><li>image-20260223-072130.png (Avishek Chowdhury, 23/Feb/26 8:21 AM)</li><li>image-20260226-134336.png (Avishek Chowdhury, 26/Feb/26 2:44 PM)</li><li>image-20260226-134411.png (Avishek Chowdhury, 26/Feb/26 2:44 PM)</li><li>Reference_Desktop.png (Sadia Zaman Osheen, 19/Feb/26 11:12 AM)</li><li>Reference_Mobile.png (Sadia Zaman Osheen, 19/Feb/26 11:12 AM)</li><li>Variant_Desktop.png (Sadia Zaman Osheen, 19/Feb/26 11:12 AM)</li><li>Variant_Mobile.png (Sadia Zaman Osheen, 19/Feb/26 11:12 AM)</li></ul><h3>Comments (17):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 12/Feb/26 5:40 PM<br><p>Hi Melina Hess ,<br/>
+Hope you’re doing well. I have two questions regarding the ticket:</p>
+<ol>
+	<li>There are some PDPs where “Mit Shop” appears on the payment button <a href="https://ibb.co.com/5gVnJb37">Image</a>. Should we keep the same design and payment methods for these PDPs, considering that Mit Shop is not included in your list of available payment methods?</li>
+	<li>There are two sold-out scenarios for PDPs, <a href="https://ibb.co.com/Zpfs43q3">Image 1 </a>and <a href="https://ibb.co.com/J9x71HP">Image 2</a>. Should we keep the payment icons displayed under the “Sold Out” button in these cases as well?</li>
+</ol>
+<p>Thanks in advance!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Feb/26 12:34 PM<br><p>Sadia Zaman Osheen </p>
+<ol>
+	<li>yes, my shop must be also removed in the variant</li>
+	<li>yes</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Feb/26 10:13 AM<br><p>hey Sadia Zaman Osheen </p>
+<p>i left comments in the figma</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 16/Feb/26 10:16 AM<br><p>Melina Hesslooking into it, thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/Feb/26 10:31 AM<br><p>hey Sadia Zaman Osheen </p>
+<p>i already only kept the final screens/variants the client decided on in the handoff, can you pls complete the assets?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 19/Feb/26 10:38 AM<br><p>Melina Hess Sure, thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 19/Feb/26 12:49 PM<br><p>Hi Melina Hess , I have a quick question.</p>
+<p>In the file, I found this image: <a href="https://ibb.co/6c0fSs6Z">Link</a>. Do I need to design anything or make any changes related to it?<br/>
+Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/Feb/26 2:38 PM<br><p>Sadia Zaman Osheen no</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 19/Feb/26 2:42 PM<br><p>Melina Hess Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 19/Feb/26 2:44 PM<br><p>Melina Hess Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 23/Feb/26 8:21 AM<br><p>[embedded image]</p>
+<p>CC: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Feb/26 1:22 PM<br><p>preview link sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Feb/26 5:44 PM<br><p>hey guys</p>
+<p>client asked if we can decrease the size of the badge / icons on desktop a bit</p>
+<p>can you pls adjust that</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 26/Feb/26 9:31 AM<br><p>FYI Avishek Chowdhury Md Akram Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 26/Feb/26 2:44 PM<br><p>Hi Melina Hess, hope you’re doing well. Thesize of these icons were 64x40 previously. </p>
+<p>[embedded image]</p>
+<p>Now we’ve decreased it into 50x31. </p>
+<p>[embedded image]</p>
+<p>Please let us know if this is okay.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Feb/26 3:31 PM<br><p>Avishek Chowdhury thank u, discussing this with client and will get back to u</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Feb/26 10:45 AM<br><p>Avishek Chowdhury looks good, client approved thanks</p>
+<p>cc Md Akram Uddin </p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/POP-2</p></body></html>

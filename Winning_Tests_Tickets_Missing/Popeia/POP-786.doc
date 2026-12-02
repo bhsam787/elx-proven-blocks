@@ -1,0 +1,101 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[POP-786] Test different Birthday Weeks Banner against each other - A/B/C Test</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/POP-786">POP-786</a>] Test different Birthday Weeks Banner against each other - A/B/C Test</h2><p>Created: 25/Aug/26 1:08 PM &nbsp; Updated: 07/Sep/26 2:51 PM &nbsp; Resolved: 27/Aug/26 5:24 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Popeia</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>high-priority-unit, waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><ul>
+	<li>We only need to update the banner images for <b>Variant 1 and Variant 2</b>.</li>
+	<li>You can work on this preview theme :<a href="https://popeia.de/?preview_theme_id=200798011656">https://popeia.de/?preview_theme_id=200798011656</a> . Please proceed with the development now and adjust the selectors later if needed <a href="https://screenrec.com/share/jqE4fMDyK5">https://screenrec.com/share/jqE4fMDyK5</a>  .Before releasing the ticket, please inform Milena.</li>
+</ul>
+<p>Link to banner images: &lt;<a href="https://drive.google.com/drive/folders/1-BanJF4KDZIfHnIf4rUgc_LtfJhqigga">https://drive.google.com/drive/folders/1-BanJF4KDZIfHnIf4rUgc_LtfJhqigga</a>&gt; </p>
+<ul>
+	<li>Control: Kuchen</li>
+	<li>Variant 1: Simpel</li>
+	<li>Variant 2: Personen</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://popeia.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;, ‘Austria&#39;, &#39;Switzerland&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;, &#39;en’&#93;<br/>
+Page: &#91;&#39;Product Listing Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;, &#39;CHF&#39;&#93;<br/>
+Gender Category: []</p>
+<p>we will target all PLPs. we will show the same banner for all PLPs in variant 1 and the same banner for all PLPs in variant 2 <a href="https://screenrec.com/share/P5UkcQhF6f">https://screenrec.com/share/P5UkcQhF6f</a> </p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: Purchase</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir unterschiedliche visuelle und kommunikative Ansätze im PLP-Hero gegeneinander testen,<br/>
+DANN steigt der ARPU,<br/>
+WEIL wir herausfinden, ob Nutzer stärker auf produktorientierte Inspiration, eine klar hervorgehobene Birthday-Botschaft oder eine emotionale Darstellung der Produkte an Models reagieren.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/UmsfKWxtsqMvQtWrdXrpXV/POP-786-%7C-Test-different-Birthday-Weeks-Banner-against-each-other?node-id=8-1866&amp;t=bMzQbkYjy4zXSWOF-1">https://www.figma.com/design/UmsfKWxtsqMvQtWrdXrpXV/POP-786-%7C-Test-different-Birthday-Weeks-Banner-against-each-other?node-id=8-1866&amp;t=bMzQbkYjy4zXSWOF-1</a> <br/>
+Desktop: <a href="https://www.figma.com/design/UmsfKWxtsqMvQtWrdXrpXV/POP-786-%7C-Test-different-Birthday-Weeks-Banner-against-each-other?node-id=103-111&amp;t=bMzQbkYjy4zXSWOF-1">https://www.figma.com/design/UmsfKWxtsqMvQtWrdXrpXV/POP-786-%7C-Test-different-Birthday-Weeks-Banner-against-each-other?node-id=103-111&amp;t=bMzQbkYjy4zXSWOF-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with </p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/POP-8">https://driperium.atlassian.net/browse/POP-8</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-438">https://driperium.atlassian.net/browse/POP-438</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-701">https://driperium.atlassian.net/browse/POP-701</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-719">https://driperium.atlassian.net/browse/POP-719</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-404">https://driperium.atlassian.net/browse/POP-404</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-439">https://driperium.atlassian.net/browse/POP-439</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-518">https://driperium.atlassian.net/browse/POP-518</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Example</p>
+<p><a href="https://popeia.de/collections/shop">https://popeia.de/collections/shop</a> </p>
+<p><a href="https://popeia.de/collections/sets">https://popeia.de/collections/sets</a> </p>
+<p><a href="https://popeia.de/collections/langarmshirts">https://popeia.de/collections/langarmshirts</a> </p>
+<p><a href="https://popeia.de/collections/tightshirts">https://popeia.de/collections/tightshirts</a> </p>
+<p><a href="https://popeia.de/collections/polo">https://popeia.de/collections/polo</a> </p>
+<p><a href="https://popeia.de/collections/beanies-schals">https://popeia.de/collections/beanies-schals</a> </p>
+<p><a href="https://popeia.de/collections/hemdblusen">https://popeia.de/collections/hemdblusen</a> </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://popeia.de/">https://popeia.de/</a> </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://dpm-hr.dripagency.dev/issues/8462/bugs">https://dpm-hr.dripagency.dev/issues/8462/bugs</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>2.5</td></tr><tr><td class="lbl">Design Time Spent:</td><td>2</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Sadia Zaman Osheen</td></tr><tr><td class="lbl">Dev Estimation:</td><td>4</td></tr><tr><td class="lbl">Developer:</td><td>Sayed Al Mamur</td></tr><tr><td class="lbl">Development Time Spent:</td><td>4</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-08-10</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-08-17</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Salma Fariha</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>1.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-09-06</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>1</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-09-01</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p>var1: <a href="https://popeia.de/?preview_theme_id=200798011656&amp;ablyft_preview=15795336_31938421">https://popeia.de/?preview_theme_id=200798011656&amp;ablyft_preview=15795336_31938421</a> <br/>
+var2: <a href="https://popeia.de/?preview_theme_id=200798011656&amp;ablyft_preview=15795336_88351270">https://popeia.de/?preview_theme_id=200798011656&amp;ablyft_preview=15795336_88351270</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Mohammad Sohag</td></tr><tr><td class="lbl">QA Estimation:</td><td>5</td></tr><tr><td class="lbl">QA Time Spent:</td><td>5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Review Request:</td><td>Development, QA</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-08-31</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>45000</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/POP-788">POP-788</a> Resolve a new Comment in POP-786 | Test different Birthday Weeks Banner against each other<br>relates to <a href="https://driperium.atlassian.net/browse/POP-790">POP-790</a> POP-786 | Test different Birthday Weeks Banner against each other - A/B/C Test is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-794">POP-794</a> Resolve a new Comment in POP-786 | Test different Birthday Weeks Banner against each other - A/B/C Test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-802">POP-802</a> Resolve a new Comment in POP-786 | Test different Birthday Weeks Banner against each other - A/B/C Test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-805">POP-805</a> Resolve a new Comment in POP-786 | Test different Birthday Weeks Banner against each other - A/B/C Test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-821">POP-821</a> Resolve a new Comment in POP-786 | Test different Birthday Weeks Banner against each other - A/B/C Test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-823">POP-823</a> Resolve a new Comment in POP-786 | Test different Birthday Weeks Banner against each other - A/B/C Test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-827">POP-827</a> POP-786 | Test different Birthday Weeks Banner against each other - A/B/C Test is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-839">POP-839</a> POP-786 | Test different Birthday Weeks Banner against each other - A/B/C Test is Ready to Launch.</td></tr><tr><td class="lbl">Sub-tasks:</td><td>POP-791 Validate POP-786</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Sadia Zaman Osheen, 25/Aug/26 3:44 PM)</li><li>Desktop_Variant v1.png (Sadia Zaman Osheen, 25/Aug/26 3:44 PM)</li><li>image-20260825-143526.png (Salma Fariha, 25/Aug/26 4:37 PM)</li><li>image-20260825-143619.png (Salma Fariha, 25/Aug/26 4:37 PM)</li><li>image-20260826-081547.png (Salma Fariha, 26/Aug/26 10:16 AM)</li><li>image-20260826-090648.png (Salma Fariha, 26/Aug/26 11:06 AM)</li><li>Mobile_Reference.png (Sadia Zaman Osheen, 25/Aug/26 3:44 PM)</li><li>Mobile_Variant v1.png (Sadia Zaman Osheen, 25/Aug/26 3:44 PM)</li></ul><h3>Comments (16):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Aug/26 1:09 PM (edited 25/Aug/26 1:10 PM)<br><p>Orpon Chowdhury we need to prioritise this test as well pls - can you get someone to create a quick design pls?</p>
+<p>mobile + desktop banners for the control and variants can be found here: <a href="https://drive.google.com/drive/folders/1-BanJF4KDZIfHnIf4rUgc_LtfJhqigga">https://drive.google.com/drive/folders/1-BanJF4KDZIfHnIf4rUgc_LtfJhqigga</a> </p>
+<ul>
+	<li>Control: use images in folder <b>Kuchen</b></li>
+	<li>Variant 1: use images in folder <b>Simpel</b></li>
+	<li>Variant 2: use images in folder <b>Personen</b></li>
+</ul>
+<p>the design can be created based on the PLP “T-Shirts”</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Orpon Chowdhury</b> - 25/Aug/26 1:12 PM<br><p>Melina Hess Sure! </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Aug/26 1:18 PM<br><p>Orpon Chowdhury ty</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Aug/26 3:30 PM<br><p>Sadia Zaman Osheen pls complete the assets</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 25/Aug/26 4:37 PM<br><p>Hi Melina Hess </p>
+<ol>
+	<li>As mentioned, the <b>Birthday Week theme will be launched on Monday</b>. We can develop the test now, but we may need to update the code once we receive the theme preview URL, as the selectors might be different. What do you suggest; should we proceed with the development now and adjust the selectors later if needed?<br/>
+[embedded image]</li>
+</ol>
+<ol>
+	<li>Just to double-check: we only need to update the images for Variant 1 and Variant 2. The Control banner will be updated automatically, correct?<br/>
+[embedded image]</li>
+	<li>Only this PLP <a href="https://popeia.de/collections/t-shirts-1">https://popeia.de/collections/t-shirts-1</a>  will be targeted ,right?</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Aug/26 4:53 PM<br><p>Salma Fariha </p>
+<ol>
+	<li>yes pls start now and add selectors later. you can also use the preview theme Birthday Weeks 2026_1 for QA purposes as this will be the theme that is launched</li>
+	<li>correct</li>
+	<li>no, we will target all PLPs. we will show the same banner for all PLPs in variant 1 and the same banner for all PLPs in variant 2</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 26/Aug/26 10:16 AM<br><p>Melina Hess in the drive link, we can see images are given for EN language as well but in the targeting section we are mentioned to target de language only. We should target de only, right?</p>
+<p>[embedded image]</p>
+<p>cc Sayed Al Mamur </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Aug/26 10:40 AM<br><p>Salma Fariha just talked to the client about it, can we target en for this test as well?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 26/Aug/26 11:05 AM (edited 26/Aug/26 11:06 AM)<br><p>Melina Hess yes we can</p>
+<p>updated </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Aug/26 12:33 PM<br><p>Salma Fariha thanks a lot</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 27/Aug/26 10:19 AM<br><p>hi Sayed Al Mamur Mohammad Sohag <br/>
+this needs to go within tomorrow . please prioratize the ticket </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 27/Aug/26 12:51 PM<br><p>Hi Melina Hess, hope you are doing great. </p>
+<p>When a user lands on the collection page from Switzerland, he can see the currency is CHF with the price all over the site, but he can see Euros with the price in the banner (As it is an image). <a href="https://app.screencast.com/kkjAmUWhPxqQI">https://app.screencast.com/kkjAmUWhPxqQI</a> <br/>
+Please let us know your thoughts regarding this point.<br/>
+There was a flicker issue when loading the page for the first time. We have fixed the issue as much as possible. Can you please check it on your device?<br/>
+We have also fixed the blurry image issue. Please let us know how it looks to you.<br/>
+Var-1:<br/>
+<a href="https://popeia.de/?preview_theme_id=200798011656&amp;ablyft_preview=15795336_31938421">https://popeia.de/?preview_theme_id=200798011656&amp;ablyft_preview=15795336_31938421</a> <br/>
+Var-2:<br/>
+<a href="https://popeia.de/?preview_theme_id=200798011656&amp;ablyft_preview=15795336_88351270">https://popeia.de/?preview_theme_id=200798011656&amp;ablyft_preview=15795336_88351270</a> <br/>
+If everything is okay with you, we will release the ticket.<br/>
+Thanks.</p>
+<p>CC: Sayed Al Mamur Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Aug/26 1:20 PM<br><p>Mohammad Sohag then lets exclude CH - thanks 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Aug/26 1:21 PM<br><p>Mohammad Sohag on my end, the previews look good - I will also pass them along to the client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 27/Aug/26 3:38 PM<br><p>Melina Hess, We excluded CH. After reviewing the experiment with client, please let us know then if everything is okay, we will release the ticket.</p>
+<p>Thanks.</p>
+<p>CC: Sayed Al Mamur Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Aug/26 5:09 PM<br><p>Mohammad Sohag everything looks good so far. if anything else is needed i will open a separate dev task+thanks</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/POP-786</p></body></html>

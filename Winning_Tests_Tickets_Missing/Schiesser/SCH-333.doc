@@ -1,0 +1,79 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-333] Display discount prices uniformly on PDPs in the same format on all pages - Follow Up of SCH-88</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-333">SCH-333</a>] Display discount prices uniformly on PDPs in the same format on all pages - Follow Up of SCH-88</h2><p>Created: 25/Sep/25 5:39 PM &nbsp; Updated: 26/Nov/25 7:33 PM &nbsp; Resolved: 22/Oct/25 1:45 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed, dev-mid-priority, waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>In this test, we are going to update the discount price design in the PDPs.</li>
+	<li>When we go to a PDP which has a discount price, the original price (strike-through price) is now shown at the left side.<br/>
+The discounted price is shown at the right side.</li>
+	<li>Padding in between the two price (original &amp; discounted) has been increased.</li>
+	<li>In the Figma (Desktop) design,<br/>
+The discounted price font size is more than the original price font size.<br/>
+That is why in Variation design it is kept the same.<br/>
+Please note that, the font size of the two prices will be kept the same as Control, only the position of the two prices are swapped.<br/>
+Currently in Control site (for both Desktop and Mobile), we see that the font size of both discounted price and original price is the same.<br/>
+It will be kept as it is.</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p>
+<p>Please note: only the PDPs with a discounted price will be targeted.</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load when i am on a pdp of a discounted product</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p><b>Add the following goal in ABlyft:</b></p>
+<ul>
+	<li>Click ATC</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF the new price is displayed in front of the old price on the PDP<br/>
+THEN ARPU will increase<br/>
+BECAUSE this layout follows the same order as on the PLPs, improving visual consistency and clarity, making the price comparison more intuitive for users and reinforcing the sense of value during the purchase decision.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/JeM1MQi2qBZh05mTns3dqc/SCH-333-%7C-Display-discount-prices-uniformly-in-the-same-format-on-all-pages---Follow-Up-of-SCH-88?node-id=8-1866&amp;t=NuwDai8npeBuYvnS-1">https://www.figma.com/design/JeM1MQi2qBZh05mTns3dqc/SCH-333-%7C-Display-discount-prices-uniformly-in-the-same-format-on-all-pages---Follow-Up-of-SCH-88?node-id=8-1866&amp;t=NuwDai8npeBuYvnS-1</a> </p>
+<p>Desktop: <a href="https://www.figma.com/design/JeM1MQi2qBZh05mTns3dqc/SCH-333-%7C-Display-discount-prices-uniformly-in-the-same-format-on-all-pages---Follow-Up-of-SCH-88?node-id=103-111&amp;t=NuwDai8npeBuYvnS-1">https://www.figma.com/design/JeM1MQi2qBZh05mTns3dqc/SCH-333-%7C-Display-discount-prices-uniformly-in-the-same-format-on-all-pages---Follow-Up-of-SCH-88?node-id=103-111&amp;t=NuwDai8npeBuYvnS-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-202">https://driperium.atlassian.net/browse/SCH-202</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-194">https://driperium.atlassian.net/browse/SCH-194</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-335">https://driperium.atlassian.net/browse/SCH-335</a></li>
+</ul>
+<p>100% personalization tests:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-195">https://driperium.atlassian.net/browse/SCH-195</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-81">https://driperium.atlassian.net/browse/SCH-81</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>All PDPs (with discounted price).<br/>
+Example URLs:</p>
+<ul>
+	<li><a href="https://www.schiesser.com/schlafanzug-lang-atlantikblau-long-life-soft.html">https://www.schiesser.com/schlafanzug-lang-atlantikblau-long-life-soft.html</a></li>
+	<li><a href="https://www.schiesser.com/herrenbekleidung-nachtwaesche-schlafanzuege-schlafanzug-lang-buendchen-dunkelblau-kariert-dark-sapphire.html">https://www.schiesser.com/herrenbekleidung-nachtwaesche-schlafanzuege-schlafanzug-lang-buendchen-dunkelblau-kariert-dark-sapphire.html</a></li>
+	<li><a href="https://www.schiesser.com/herrenbekleidung-themen-95-5-schlafanzug-lang-palmen-nachtblau-95-5.html">https://www.schiesser.com/herrenbekleidung-themen-95-5-schlafanzug-lang-palmen-nachtblau-95-5.html</a></li>
+	<li><a href="https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers-bustier-seamless-herausnehmbare-pads-maple-casual-seamless.html">https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers-bustier-seamless-herausnehmbare-pads-maple-casual-seamless.html</a></li>
+	<li><a href="https://www.schiesser.com/herrenbekleidung-unterwaesche-boxershorts-boxershorts-2er-pack-webware-schwarz-kariert-boxershorts-multipack.html">https://www.schiesser.com/herrenbekleidung-unterwaesche-boxershorts-boxershorts-2er-pack-webware-schwarz-kariert-boxershorts-multipack.html</a></li>
+	<li><a href="https://www.schiesser.com/herrenbekleidung-nachtwaesche-schlafanzuege-schlafanzug-kurz-knopfleiste-ringel-hellrot-casual-nightwear.html">https://www.schiesser.com/herrenbekleidung-nachtwaesche-schlafanzuege-schlafanzug-kurz-knopfleiste-ringel-hellrot-casual-nightwear.html</a></li>
+	<li><a href="https://www.schiesser.com/damenbekleidung-unterwaesche-socken-struempfe-damensocken-5er-pack-stay-fresh-ringel-schwarz-bluebird.html">https://www.schiesser.com/damenbekleidung-unterwaesche-socken-struempfe-damensocken-5er-pack-stay-fresh-ringel-schwarz-bluebird.html</a></li>
+	<li><a href="https://www.schiesser.com/damenbekleidung-unterwaesche-bademaentel-bademantel-waffelpiqu-blau-essentials.html">https://www.schiesser.com/damenbekleidung-unterwaesche-bademaentel-bademantel-waffelpiqu-blau-essentials.html</a></li>
+	<li><a href="https://www.schiesser.com/damenbekleidung-unterwaesche-bademaentel-bademantel-leichtfrottee-rot-gestreift-feather-terry.html">https://www.schiesser.com/damenbekleidung-unterwaesche-bademaentel-bademantel-leichtfrottee-rot-gestreift-feather-terry.html</a></li>
+	<li><a href="https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers-buegel-bh-mit-schale-und-spitze-weiss-pure-cotton.html">https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers-buegel-bh-mit-schale-und-spitze-weiss-pure-cotton.html</a></li>
+	<li><a href="https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers-soft-bh-mit-schale-und-gleitenden-cups-dunkelgruen-unique-micro.html">https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers-soft-bh-mit-schale-und-gleitenden-cups-dunkelgruen-unique-micro.html</a></li>
+	<li><a href="https://www.schiesser.com/damenbekleidung-unterwaesche-slips-pants-midi-slips-2er-pack-schwarz-dunkelgruen-modal-essentials.html">https://www.schiesser.com/damenbekleidung-unterwaesche-slips-pants-midi-slips-2er-pack-schwarz-dunkelgruen-modal-essentials.html</a></li>
+	<li><a href="https://www.schiesser.com/damenbekleidung-nachtwaesche-schlafanzuege-schlafanzug-lang-buendchen-beere-gemustert-comfort-essentials.html">https://www.schiesser.com/damenbekleidung-nachtwaesche-schlafanzuege-schlafanzug-lang-buendchen-beere-gemustert-comfort-essentials.html</a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-maedchen-socken-struempfe-maedchensocken-5er-pack-blumen-mehrfarbig-blume.html">https://www.schiesser.com/kinderbekleidung-maedchen-socken-struempfe-maedchensocken-5er-pack-blumen-mehrfarbig-blume.html</a></li>
+	<li><a href="https://www.schiesser.com/herrenbekleidung-nachtwaesche-schlafanzuege-schlafanzug-lang-interlock-dunkelblau-fine-interlock.html">https://www.schiesser.com/herrenbekleidung-nachtwaesche-schlafanzuege-schlafanzug-lang-interlock-dunkelblau-fine-interlock.html</a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://schiesser.com">https://schiesser.com</a>&gt; <br/>
+2. navigate to a pdp of a discounted product<br/>
+3. look at the price</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1c_5YussGzuzia8tbcwWHYg2tdZbKU2S5/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1c_5YussGzuzia8tbcwWHYg2tdZbKU2S5/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>1</td></tr><tr><td class="lbl">Design Estimation:</td><td>1</td></tr><tr><td class="lbl">Design Time Spent:</td><td>1</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Mohammad Shoaib</td></tr><tr><td class="lbl">Dev Estimation:</td><td>4</td></tr><tr><td class="lbl">Developer:</td><td>Miraz Khan</td></tr><tr><td class="lbl">Development Time Spent:</td><td>2</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-09-25</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-10-16</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>1.5</td></tr><tr><td class="lbl">End date (test):</td><td>2025-11-25</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-10-17</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/schlafanzug-lang-atlantikblau-long-life-soft.html?ablyft_preview=65453362_71410930">https://www.schiesser.com/schlafanzug-lang-atlantikblau-long-life-soft.html?ablyft_preview=65453362_71410930</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Mohammad Sohag</td></tr><tr><td class="lbl">QA Estimation:</td><td>5</td></tr><tr><td class="lbl">QA Time Spent:</td><td>4.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-10-30</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>34200</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-344">SCH-344</a> SCH-333 | Display discount prices uniformly in the same format on all pages - Follow Up of SCH-88 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-373">SCH-373</a> Resolve a new Comment in SCH-333 | Display discount prices uniformly in the same format on all pages - Follow Up of SCH-88</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-351 Validate SCH-333</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Mohammad Shoaib, 01/Oct/25 3:06 PM)</li><li>Desktop_Variant.png (Mohammad Shoaib, 01/Oct/25 3:06 PM)</li><li>Mobile_Reference.png (Mohammad Shoaib, 01/Oct/25 3:06 PM)</li><li>Mobile_Variant.png (Mohammad Shoaib, 01/Oct/25 3:06 PM)</li></ul><h3>Comments (3):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Oct/25 12:22 AM<br><p>hi Mohammad Shoaib </p>
+<p>pls complete the assets</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 09/Oct/25 3:58 PM<br><p>Hi Melina Hess <br/>
+Just a quick note, <br/>
+In the targeting section, page was stated as: PLP and PDP.<br/>
+Since in the PLPs, we see that the discounted price is already at the right side and the original price is at the left side,<br/>
+And so we are keeping the targeting page of this test as only: PDP.</p>
+<p>Hope this is alright, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 09/Oct/25 4:22 PM<br><p>Shahan Ali Pranto ah yea thanks for that. I initially planned a different test set up but decided against it so I mustve forgotten to remove the plp</p>
+<p>cheers</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-333</p></body></html>

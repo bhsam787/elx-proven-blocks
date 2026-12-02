@@ -1,0 +1,408 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[CHE-7] Replace Broken TrueFit Tool with Functional Alternative on PDP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/CHE-7">CHE-7</a>] Replace Broken TrueFit Tool with Functional Alternative on PDP</h2><p>Created: 02/Jan/26 10:38 PM &nbsp; Updated: 23/Oct/26 11:08 AM &nbsp; Resolved: 26/Jun/26 8:57 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Cherries</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>waiting-for-dev-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/C</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li><b>Control changes:</b>
+	<ul>
+		<li>We have to hide the size guide</li>
+	</ul>
+	</li>
+	<li>Our test will be on the truefit tool tip and size guide</li>
+	<li><b>Variation B changes:</b>
+	<ul>
+		<li>On some PDPs, there is a true fit tooltip available<br/>
+ss: <a href="https://screenrec.com/share/Kq8hGpPzko">https://screenrec.com/share/Kq8hGpPzko</a> </li>
+		<li>We will be changing the design and the placement of this CTA</li>
+		<li>We will place it under the stock availability message on PDPs</li>
+		<li>The style of this button will be changed as shown in figma</li>
+		<li>When user clicks on this CTA, a modal should open:
+		<ul>
+			<li>Currently the modal is coming from TrueFit. We will be changing it so that the modal comes from Size kick instead.</li>
+			<li>An example of size kick is from the socks PDP mobile viewport: <a href="https://snocks.com/products/tangas-mit-spitze">https://snocks.com/products/tangas-mit-spitze</a></li>
+			<li>If possible, we need to make the questions and options the same as the truefit in the control today (the UI should be the same, if not possible, please reach out to the CRO)</li>
+		</ul>
+		</li>
+		<li>When the user has finished the configuration of the tooltip, a size suggestion should show instead of the CTA</li>
+		<li>Currently the recommendation looks like: <a href="https://screenrec.com/share/lqyFTpd7gY">https://screenrec.com/share/lqyFTpd7gY</a><br/>
+We will change the styling and working as shown in figma: <a href="https://screenrec.com/share/RlmtjvE6Mg">https://screenrec.com/share/RlmtjvE6Mg</a> </li>
+		<li>We need to hide the size guide CTA that is in control: <a href="https://screenrec.com/share/n6KzTqX8vg">https://screenrec.com/share/n6KzTqX8vg</a></li>
+		<li>Reloading the page should still keep the recommended size as per control</li>
+	</ul>
+	</li>
+	<li><b>Variation C changes:</b>
+	<ul>
+		<li>In this variation, we will hide the true fit CTA completely</li>
+		<li>We will only show the “Size guide CTA“ - <a href="https://screenrec.com/share/n6KzTqX8vg">https://screenrec.com/share/n6KzTqX8vg</a></li>
+		<li>All other things will be the same as control</li>
+	</ul>
+	</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;www.getfitcherries.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;, &#39;UK&#39;, &#39;US&#39;, &#39;Australia&#39;, &#39;Canada&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;, &#39;en&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p>
+<p><b>Exclude</b> all PDPs that dont have Truefit tool</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR<br/>
+Custom Goals: </p>
+<ul>
+	<li>*<b>Size Guide Click Rate</b>* (size guide clicks / PDP visitors) - Shows if users can find and are engaging with the tool</li>
+	<li>*<b>Add-to-Cart Rate</b>* (ATC clicks / PDP visitors) - Primary indicator if sizing confidence improves purchase intent</li>
+	<li>*<b>Size Guide Completion Rate (if possible)</b>* (completed size recommendations / size guide clicks) - Measures if users actually get value from the tool or abandon it</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p> IF we replace the broken TrueFit tool with a functional alternative and place a single size guide link directly next to the size selection, THEN conversion will increase and size-related returns will decrease, BECAUSE sizing uncertainty is the #1 purchase barrier and the current broken, duplicated, misplaced setup fails to address this critical concern.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/sF50uanlMKM6RX6fgkR4yv/CHE-7-%7C-Optimize-Size-Guide-Tool?node-id=8-1866&amp;t=mqRKhU8FlyMjH6Eu-1">https://www.figma.com/design/sF50uanlMKM6RX6fgkR4yv/CHE-7-%7C-Optimize-Size-Guide-Tool?node-id=8-1866&amp;t=mqRKhU8FlyMjH6Eu-1</a> <br/>
+Desktop: <a href="https://www.figma.com/design/sF50uanlMKM6RX6fgkR4yv/CHE-7-%7C-Optimize-Size-Guide-Tool?node-id=103-111&amp;t=mqRKhU8FlyMjH6Eu-1">https://www.figma.com/design/sF50uanlMKM6RX6fgkR4yv/CHE-7-%7C-Optimize-Size-Guide-Tool?node-id=103-111&amp;t=mqRKhU8FlyMjH6Eu-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<p><a href="https://driperium.atlassian.net/browse/CHE-5">https://driperium.atlassian.net/browse/CHE-5</a> </p></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>All PDPs that hav the truefit tooltip:</p>
+<p>Group 1: Have both the buttons</p>
+<p><a href="https://getfitcherries.com/collections/bhs/products/soft-scoop-bralette">https://getfitcherries.com/collections/bhs/products/soft-scoop-bralette</a></p>
+<p>Group 2: Have only truefit tool</p>
+<p><a href="https://getfitcherries.com/collections/underwear/products/boy-short">https://getfitcherries.com/collections/underwear/products/boy-short</a></p>
+<p><a href="https://getfitcherries.com/collections/bundles/products/weekend-confidence-3-pack-eu5">https://getfitcherries.com/collections/bundles/products/weekend-confidence-3-pack-eu5</a></p>
+<p>Group 3: Have only size guide CTA</p>
+<p><a href="https://getfitcherries.com/collections/lounge/products/lush-lace-set">https://getfitcherries.com/collections/lounge/products/lush-lace-set</a></p>
+<p>Group 4: Has none of the CTA</p>
+<p><a href="https://getfitcherries.com/collections/bhs/products/cherries-bra-washing-bag">https://getfitcherries.com/collections/bhs/products/cherries-bra-washing-bag</a></p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://shop.com/">https://shop.com/</a> </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1fTqZjGvZuGKm1ljWipYSFD_oWtu2bvdn/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1fTqZjGvZuGKm1ljWipYSFD_oWtu2bvdn/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a></p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Blocked Reason:</td><td>External - System Update necessary</td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>5</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>7</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Sadia Zaman Osheen</td></tr><tr><td class="lbl">Dev Estimation:</td><td>32</td></tr><tr><td class="lbl">Developer:</td><td>Syeda Sadia Sultana</td></tr><tr><td class="lbl">Development Time Spent:</td><td>32</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-12-26</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-06-12</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Anshara Chowdhury</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>3</td></tr><tr><td class="lbl">End date (test):</td><td>2026-07-24</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>3</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>4</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-01-19</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p>original: <a href="https://getfitcherries.com/collections/bhs/products/soft-scoop-bralette?ablyft_preview=42368361_38808231">https://getfitcherries.com/collections/bhs/products/soft-scoop-bralette?ablyft_preview=42368361_38808231</a>  </p>
+<p>var 1: <a href="https://getfitcherries.com/collections/bhs/products/soft-scoop-bralette?ablyft_preview=42368361_78355697">https://getfitcherries.com/collections/bhs/products/soft-scoop-bralette?ablyft_preview=42368361_78355697</a>  </p>
+<p>var2: <a href="https://getfitcherries.com/collections/bhs/products/soft-scoop-bralette?ablyft_preview=42368361_37053101">https://getfitcherries.com/collections/bhs/products/soft-scoop-bralette?ablyft_preview=42368361_37053101</a>  </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Ahnaf Rahman</td></tr><tr><td class="lbl">QA Estimation:</td><td>12.5</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 3.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>12.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-06-26</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>1380</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>201600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/CHE-29">CHE-29</a> CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-43">CHE-43</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-50">CHE-50</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-53">CHE-53</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-73">CHE-73</a> CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-75">CHE-75</a> CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-83">CHE-83</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-84">CHE-84</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-89">CHE-89</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-92">CHE-92</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-94">CHE-94</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-102">CHE-102</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-106">CHE-106</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-111">CHE-111</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-113">CHE-113</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-119">CHE-119</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-130">CHE-130</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-191">CHE-191</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-193">CHE-193</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-214">CHE-214</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-323">CHE-323</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-355">CHE-355</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-381">CHE-381</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-397">CHE-397</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-398">CHE-398</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-402">CHE-402</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-403">CHE-403</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-408">CHE-408</a> CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-409">CHE-409</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-411">CHE-411</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-412">CHE-412</a> CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-447">CHE-447</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-450">CHE-450</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-458">CHE-458</a> Resolve a new Comment in CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-459">CHE-459</a> CHE-7 | Replace Broken TrueFit Tool with Functional Alternative on PDP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-556">CHE-556</a> CHE-7 Follow Up Test<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-649">CHE-649</a> CHE-7-1 targeting adjustment<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-827">CHE-827</a> Implement test winner CHE-7-1</td></tr><tr><td class="lbl">Sub-tasks:</td><td>CHE-82 Validate CHE-7</td></tr></table><h3>Attachments:</h3><ul><li>image-20260115-124244.png (Sadia Zaman Osheen, 15/Jan/26 1:42 PM)</li><li>image-20260203-131011.png (Juletta Lüdiger, 03/Feb/26 2:13 PM)</li><li>image-20260401-105251.png (Karima Zafar, 01/Apr/26 12:53 PM)</li><li>image-20260401-105308.png (Karima Zafar, 01/Apr/26 12:53 PM)</li><li>image-20260505-100909.png (Karima Zafar, 05/May/26 12:09 PM)</li><li>image-20260511-124948.png (Karima Zafar, 11/May/26 2:50 PM)</li><li>image-20260514-082535.png (Karima Zafar, 14/May/26 10:26 AM)</li><li>image-20260514-082609.png (Karima Zafar, 14/May/26 10:26 AM)</li><li>image-20260522-132649.png (Sadia Zaman Osheen, 22/May/26 3:29 PM)</li><li>image-20260602-101156.png (Myeen Uddin, 02/Jun/26 12:12 PM)</li><li>image-20260602-134640.png (Myeen Uddin, 02/Jun/26 3:46 PM)</li><li>image-20260602-134658.png (Myeen Uddin, 02/Jun/26 3:47 PM)</li><li>image-20260603-115949.png (Karima Zafar, 03/Jun/26 2:01 PM)</li><li>image-20260603-120050.png (Karima Zafar, 03/Jun/26 2:01 PM)</li><li>image-20260619-080506.png (Syeda Sadia Sultana, 19/Jun/26 10:06 AM)</li><li>image-20260623-155524.png (Myeen Uddin, 23/Jun/26 5:55 PM)</li><li>Reference_Desktop.png (Sadia Zaman Osheen, 03/Feb/26 9:53 AM)</li><li>Reference_Mobile.png (Sadia Zaman Osheen, 03/Feb/26 9:53 AM)</li><li>Screenshot 2026-02-16 192851.png (Sayed Al Mamur, 16/Feb/26 2:38 PM)</li><li>Screenshot 2026-06-24 at 17.54.01.png (Melina Hess, 24/Jun/26 5:54 PM)</li><li>Variant_Desktop.png (Sadia Zaman Osheen, 03/Feb/26 9:53 AM)</li><li>Variant_Mobile.png (Sadia Zaman Osheen, 03/Feb/26 9:53 AM)</li></ul><h3>Comments (76):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 15/Jan/26 1:42 PM<br><p>Hi Juletta Lüdiger  , hope you’re doing well.<br/>
+I have a question regarding the test setup.</p>
+<p>In <b>KIWI Sizing</b>, we can’t directly set the interface language. To support German, we would need an additional <b>paid third-party app</b> (as shown in the attached screenshot).</p>
+<p>[embedded image]</p>
+<p>For the design, should I keep the <b>KIWI Sizing interface in English</b>, or should I design it in <b>German (DE)</b> for the German market?</p>
+<p>Please let me know how you’d like to proceed. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 21/Jan/26 9:43 AM<br><p>Sadia Zaman Osheen do we have the same issue with sizekick? </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 21/Jan/26 10:11 AM<br><p>Juletta Lüdiger No, it supports both English and German.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 21/Jan/26 3:43 PM<br><p>Juletta Lüdiger Should I proceed with sizekick?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 23/Jan/26 2:06 PM<br><p>Sadia Zaman Osheen Yes let us proceed with sizekick then. Thanks </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Customer Hub</b> - 03/Feb/26 6:50 AM<br><p><b>Design Approved via Customer Hub</b></p>
+<p><b>Selected Variant:</b> A/B/C test. Using all designs</p>
+<p><b>Customer Feedback:</b><br/>
+So if I understand it right, A will be our current version, B will be Size Kick size guide quiz, C will be classical size guide table?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 03/Feb/26 1:57 PM<br><p>Hi Juletta Lüdiger </p>
+<ol>
+	<li>In some PDPs, there is Truefit tool only. In that case, for Variation C, the user will see nothing related to size guide/truefit tool if we hide this tool. Hope that is okay.<br/>
+link: <a href="https://getfitcherries.com/collections/underwear/products/high-waisted-thong">https://getfitcherries.com/collections/underwear/products/high-waisted-thong</a> </li>
+	<li>In some PDPs, there is size guide only. In that case, for Variation B, the user will see nothing related to size guide/truefit tool if we hide this tool. Hope that is okay.<br/>
+link: <a href="https://getfitcherries.com/collections/lounge/products/lush-lace-set">https://getfitcherries.com/collections/lounge/products/lush-lace-set</a>  </li>
+	<li>We will be replacing truefit entirely and implement sizekick instead right? In that case, we will keep the question, options and the UI/UX same as truefit if possible. If not, the dev will convey accordingly</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 03/Feb/26 2:13 PM<br><p>Anshara Chowdhury </p>
+<ol>
+	<li>If I open this page I still see the size guide<br/>
+[embedded image]</li>
+	<li>Would it be possible to exclude these pages from the test? Do we know how many pages are affected by this?</li>
+	<li>Yes we will replace truefit entirely and try to keep the questions as close to the current ones as possible.</li>
+</ol>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 03/Feb/26 2:44 PM<br><p>Juletta Lüdiger My bad, I pasted the wrong link for #1, This is the link: <a href="https://getfitcherries.com/collections/bhs/products/sunday-lounge-plunge-bra">https://getfitcherries.com/collections/bhs/products/sunday-lounge-plunge-bra</a> </p>
+<ol>
+	<li>A lot of pages are, Only the bra products have this tooltip as per my exploration, I might be wrong. But  we can exclude these type of pages if you want. We will only trigger the tests that have the truefit tooltip. Is that okay?</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 04/Feb/26 1:05 PM<br><p>Anshara Chowdhury yes, let’s only trigger the ones that have the truefit app. Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 04/Feb/26 2:29 PM (edited 04/Feb/26 2:34 PM)<br><p>Juletta Lüdiger You mean truefit app and also the size guide button right? The PDP needs to have both for us to carry out var B and C<br/>
+for example: For this PDP: <a href="https://getfitcherries.com/products/all-lift-no-limits-4-pack-eu5">https://getfitcherries.com/products/all-lift-no-limits-4-pack-eu5</a> we cant carry out Var C as size guide CTA is not available but the truefit app tooltip is available</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 04/Feb/26 6:00 PM<br><p>Anshara Chowdhury yes exactly</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 05/Feb/26 10:40 AM<br><p>Juletta Lüdiger Then in that case, <a href="https://getfitcherries.com/products/all-lift-no-limits-4-pack-eu5">https://getfitcherries.com/products/all-lift-no-limits-4-pack-eu5</a>  will not be targeted at all. Is that the expected behavior?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 05/Feb/26 11:21 AM<br><p>Anshara Chowdhury I’m getting a 404-message for this page.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 05/Feb/26 12:50 PM<br><p>Juletta Lüdiger <a href="https://getfitcherries.com/collections/bundles/products/anytime-strapless-bundle-set-of-3-eu">https://getfitcherries.com/collections/bundles/products/anytime-strapless-bundle-set-of-3-eu</a> what about this?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 05/Feb/26 1:42 PM<br><p>Anshara Chowdhury same issue</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 05/Feb/26 1:43 PM<br><p>Anshara Chowdhury now I can see it, seems it depended on the selected country. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 05/Feb/26 1:44 PM<br><p>Anshara Chowdhury I think if the product page has the tool but no size chart, we should still keep it in the targeting, the tool is the bigger focus for this test. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sayed Al Mamur</b> - 11/Feb/26 12:33 PM (edited 11/Feb/26 12:34 PM)<br><p>Hi Juletta Lüdiger , hope you are doing well.<br/>
+Currently, SizeKick is not present in the DOM on this site. To proceed with implementing this ticket, we would kindly request your development team to integrate SizeKick into the DOM for each product and keep it hidden by default.</p>
+<p>Once it is properly integrated and available in the DOM, we will be able to configure and run the A/B test as planned.<br/>
+Thanks!</p>
+<p>cc: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 11/Feb/26 1:04 PM<br><p>hi Pascal Ilzhöfer <br/>
+flagging this ticket until CHE dev team integrate SizeKick into the DOM</p>
+<p>CC: Sayed Al Mamur </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 13/Feb/26 11:25 AM<br><p>Sayed Al Mamur could you specify what you mean exactly with DOM? Just adding the app to our Shopify and activating it in the theme?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sayed Al Mamur</b> - 13/Feb/26 12:37 PM<br><p>Juletta Lüdiger Yes. It also needs to be activated in the theme, properly integrated so its widget loads on every PDP, and configured per product if required.<br/>
+Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 16/Feb/26 1:57 PM<br><p>Myeen Uddin Sayed Al Mamur the client informed me that the tool is implemented now. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sayed Al Mamur</b> - 16/Feb/26 2:38 PM<br><p>Juletta Lüdiger , hope you are doing well.<br/>
+We searched the DOM for Sizekick elements; however, we were unable to locate any related elements on this site. On Snocks PDPs, Sizekick elements are present in the DOM (please refer to the attached image for reference).</p>
+<p>If you could kindly provide the selector for the Sizekick element on the PDP, we would be able to proceed accordingly from our end.<br/>
+Thanks!</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 17/Feb/26 12:01 PM<br><p>Juletta Lüdiger until we get selector for the Sizekick element on the PDP, flagging this ticket again <br/>
+CC: Sayed Al Mamur </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 17/Feb/26 2:28 PM<br><p>Sayed Al Mamur could you check if you have access to the backend yourself and if you can implement it correctly? I think it would be good to help the client here a bit as he does not have a lot of dev support on their side. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 20/Feb/26 5:20 PM (edited 23/Feb/26 9:52 AM)<br><p>Juletta Lüdiger hi , sorry for the delayed reply . mamur was on sick leave for last two days . <br/>
+we have the backend access. we will look into this if we can help the client and will get back to you <br/>
+CC: Moinul Islam Sayed Al Mamur </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 23/Feb/26 2:31 PM<br><p>Myeen Uddin Thank you!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Karima Zafar</b> - 24/Feb/26 9:19 AM (edited 26/Feb/26 9:51 AM)<br><p>Hi Juletta Lüdiger, <br/>
+To help you set up the AI size advisor on your products smoothly, you'll want to provide accurate sizing information for each product category. Here's the complete process, especially if the client prefers to manage it themselves:</p>
+<h3><a name="Step1%3AGatherYourSizingData"></a>Step 1: Gather Your Sizing Data</h3>
+<p>Before starting in Sizekick, it’s helpful to collect the following for each product type:</p>
+<ul>
+	<li><b>Size names</b> (for example, XS, S, M, L, XL or numerical sizes like 32, 34, 36, 38)</li>
+	<li><b>Body measurements for each size</b>
+	<ul>
+		<li>chest, waist, hips, inseam, etc. (in cm or inches)</li>
+	</ul>
+	</li>
+	<li><b>Garment measurements</b> (optional but recommended) - actual product dimensions</li>
+	<li><b>Fit type</b>
+	<ul>
+		<li>regular, slim, relaxed, oversized, etc.</li>
+	</ul>
+	</li>
+</ul>
+<h3><a name="Step2%3AAccessSizekickApp"></a>Step 2: Access Sizekick App</h3>
+<ol>
+	<li>Go to your Shopify Admin</li>
+	<li>Navigate to <b>Apps</b> in the left sidebar</li>
+	<li>Click on <b>Sizekick: AI Size Advisor</b></li>
+</ol>
+<h3><a name="Step3%3ACreateSizingSystems"></a>Step 3: Create Sizing Systems</h3>
+<ol>
+	<li>In the Sizekick dashboard, find <b>"Sizing Systems"</b> or <b>"Size Charts"</b></li>
+	<li>Click <b>"Create New Sizing System"</b></li>
+	<li>Give it a clear name (for example, "Lounge Set")</li>
+	<li>Select the <b>garment category</b> (tops, bottoms, dresses, etc.)</li>
+	<li>Input your <b>size range</b> and corresponding <b>body measurements</b>:
+	<ul>
+		<li>Add each size (S, M, L, etc.)</li>
+		<li>Enter measurements for bust/chest, waist, hips, length, etc.</li>
+		<li>Use consistent units (all cm or all inches)</li>
+	</ul>
+	</li>
+	<li>Save the sizing system</li>
+</ol>
+<h3><a name="Step4%3AMapProductstoSizingSystems"></a>Step 4: Map Products to Sizing Systems</h3>
+<ol>
+	<li>Go to the <b>"Products"</b> or <b>"Product Mapping"</b> section in Sizekick</li>
+	<li>You'll see a list of your Shopify products</li>
+	<li>For each product:
+	<ul>
+		<li>Click on the product or select it</li>
+		<li>Choose the appropriate <b>sizing system</b> from the dropdown</li>
+		<li>Confirm the mapping</li>
+	</ul>
+	</li>
+	<li>Repeat this for all your apparel products</li>
+</ol>
+<h3><a name="Step5%3AVerifySetup"></a>Step 5: Verify Setup</h3>
+<ol>
+	<li>Check that products show as "Mapped" or have a sizing system assigned</li>
+	<li>Preview how the size advisor will appear on a product page</li>
+	<li>Test the recommendation flow if this feature is available in the app</li>
+</ol>
+<hr />
+<h3><a name="Alternative%3AWhatYouCanProvideMe"></a>Alternative: What You Can Provide Me</h3>
+<p>If you'd rather have me handle the mapping, please provide the following information:</p>
+<p><b>For Each Product Category:</b></p>
+<ol>
+	<li><b>Product type name</b> (for example, "Lounge Sets", "Bras")</li>
+	<li><b>Complete size chart</b> with measurements:<br/>
+Here’s an example format:<br/>
+LOUNGE PANTS<br/>
+Size | Waist | Hips | Inseam | Length<br/>
+XS   | 24-26"| 34-36"| 28"   | 38"<br/>
+S    | 27-29"| 37-39"| 28.5" | 39"<br/>
+M    | 30-32"| 40-42"| 29"   | 40"<br/>
+L    | 33-35"| 43-45"| 29.5" | 41"<br/>
+XL   | 36-38"| 46-48"| 30"   | 42"<br/>
+LOUNGE TOPS/HOODIES<br/>
+Size | Bust  | Waist | Length | Shoulder<br/>
+XS   | 32-34"| 26-28"| 24"   | 14"<br/>
+S    | 35-37"| 29-31"| 25"   | 15"<br/>
+...</li>
+	<li><b>List of products</b> that use each size chart (product titles or SKUs)</li>
+	<li><b>Fit description</b> (runs small, true to size, oversized, etc.)</li>
+</ol>
+<p><b>You can send this information as:</b></p>
+<ul>
+	<li>An Excel or CSV file with columns: Product Name, Size Chart Name, Sizes, Measurements</li>
+	<li>Or a PDF of your existing size charts including product lists.</li>
+</ul>
+<p>Please let us know which option feels best for you. Thank you so much for your collaboration!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 05/Mar/26 9:14 AM<br><p>Flagging this ticket until we get a confirmation from Juletta Lüdiger <br/>
+CC : Karima Zafar </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 05/Mar/26 10:27 AM<br><p>Karima Zafar thanks for the detailed explanation. I will inform the client and let you know once he adjusted the settings.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 10/Mar/26 2:39 PM<br><p>Myeen Uddin Just got an update from the client regarding the setup: the correct bra size formatting is not yet live on the app side. The official launch is planned for end of this week. This ticket will stay on hold until then — I'll send an update as soon as we can continue.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Mar/26 12:11 PM<br><p>Myeen Uddin we could start with the underwear as we apparently have the sizes there already</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Apr/26 11:21 AM<br><p>Karima Zafar Myeen Uddin </p>
+<p>the client passed along the following info:</p>
+<p>Hi Manuel,</p>
+<p>We're excited to move forward with the Sizekick integration on your Shopify store! To set everything up correctly and support all international bra standards, we need you to complete a small configuration step on your end, and we also have a quick question to make sure we're aligned on sizing standards.<br/>
+<b>Step 1: Add a Custom Product Metafield in Shopify</b><br/>
+Please add the following custom field to your products in Shopify:</p>
+<ol>
+	<li>Go to <b>Settings &gt; Metafields and metaobjects</b> in your Shopify admin</li>
+	<li>Click on <b>Product metafields</b></li>
+	<li>Create a new definition with the settings below</li>
+	<li>Click <b>Save</b></li>
+</ol>
+<p>Field configuration:</p>
+<ul>
+	<li><b>Name:</b> Sizekick bra standard <em>(Please verify the field key reads: custom.sizekick_bra_standard)</em></li>
+	<li><b>Type:</b> Single line of text (or "Choice list" - see below)</li>
+	<li><b>Validation:</b> Exactly 2 characters, matching one of the following standards: US, UK, JP, KR, AU, NZ, FR, ES, BE, EU, IT</li>
+	<li><b>Storefront API access:</b> Must be enabled</li>
+</ul>
+<p>Alternatively, you can set the field type to <b>Choice list</b>, which will let your team pick the standard from a dropdown rather than typing it manually. Either option works.</p>
+<p><b>Step 2: Apply bra standard to all products</b><br/>
+Once the field is created, each product will need to have its bra standard set by entering the corresponding value in the Sizekick bra standard field.</p>
+<p><b>Cups</b><br/>
+<b>Band sizes</b><br/>
+<b>US</b><br/>
+AA–P<br/>
+26–64<br/>
+<b>UK</b><br/>
+AA–KK<br/>
+26–64<br/>
+<b>JP / KR</b><br/>
+AA–P<br/>
+55–150<br/>
+<b>AU / NZ</b><br/>
+AA–S<br/>
+4–42<br/>
+<b>FR / ES / BE</b><br/>
+AA–T<br/>
+70–165<br/>
+<b>EU</b><br/>
+AA–T<br/>
+55–150<br/>
+<b>IT</b><br/>
+AA–T<br/>
+0–18<br/>
+<b>Quick question:</b> Which bra sizing standards do you currently use for each country/language for your products? This is especially important if you sell across multiple regions (e.g., if your Italian sizing follows the EU standard rather than the IT standard, we want to make sure we configure things correctly). It would be great if you could share a country/standard overview with us.<br/>
+Please don't hesitate to reach out if you have any questions. We're happy to jump on a quick call to walk through the setup together.<br/>
+Best,<br/>
+David</p>
+<p>__</p>
+<p>Regarding "Step 2" in my previous email, please find a more detailed overview of the international bra size standards here:<br/>
+<a href="https://d39mgk04.eu1.hs-sales-engage.com/Ctc/DP+23284/d39mgk04/Jll2-6qcW7Y8-PT6lZ3lCW86NWRX3cM65jW5BhWmB44nlBsV2snYW2whkBLW8V8gXB19Xr8pW1Y84fR6ggBg7W4JfJbg5rXGJdW1Sk_kN43HykxW1vlYpq2Dn0FxW4_sV7H2F2ws9W1n0W_w3NFDDLVkCrD-3CWgctW5dFGb_2Rnnm0V1WH806n-hRtW6l7v6j7pFWgmW8G3Y0F2gSNj4W6d51YF1t3SB6W23Pmp96J6m9KW86Qgb-2Fl_6LW2Kz19-4N6YhTW2dBvJb3BGPHWW30dWln8vh858W4KPj1s3MbTVKW5QQxzs2qhQQCW8kVv8J8SQYqKW7-bTmt4z_CCrW6BTngR7Kp8zbf6C5q8004">Sizekick - International Bra Size Standards</a></p>
+<p>This guide will help ensure we are aligned on the same standards and that all recommendations are correctly localized.</p>
+<p>Please let us know if you have any questions.</p>
+<p>Thank you!</p>
+<p>Best,<br/>
+David</p>
+<p>&#91;12:21 PM&#93;</p>
+<p><a href="https://driptrading.slack.com/team/U09JY1WD8UQ">@July</a> I also forwarded his emails to you on your email: <a href="mailto:july@dripagency.de">july@dripagency.de</a></p>
+<p>&#91;12:21 PM&#93;</p>
+<p>With preparing the underwear products what do you mean exactly?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Karima Zafar</b> - 01/Apr/26 11:36 AM<br><p>Hi Melina Hess,<br/>
+We can help them by creating the metafield. However, the step 2 part must be handled by them as there is a lot of data entry and it will be time consuming and there could be errors if it is done by us, especially since there are a lot of products, regions and sizes. <br/>
+Let us know what you think, thank you!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Apr/26 12:33 PM<br><p>Karima Zafar ok, then can we set up the meta field an i will let them know what they have to take care of</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Karima Zafar</b> - 01/Apr/26 12:53 PM (edited 01/Apr/26 12:54 PM)<br><p>Melina Hess metafield has been created.</p>
+<p>[embedded image]</p>
+<p>[embedded image]</p>
+<p>Hope this helps, thanks!<br/>
+CC: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 08/Apr/26 11:42 AM<br><p>hi Melina Hess Karima Zafar <br/>
+until <b>Product metafields</b> are filled with information from client - flagging this ticket again </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/Apr/26 11:23 AM<br><p>also pls note the following:</p>
+<p>the client wants to set up the ab tests separately, so</p>
+<p>Test 1: US as target segment only</p>
+<p>Test 2: the other targeted countries </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 28/Apr/26 1:40 PM<br><p>client is currently setting up sizekick </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/May/26 4:21 PM<br><p>Karima Zafar Myeen Uddin </p>
+<p>client informed me they are done completing the metafields for sizekick</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Karima Zafar</b> - 05/May/26 12:09 PM<br><p>CC: Myeen Uddin Melina Hess </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Karima Zafar</b> - 11/May/26 2:50 PM<br><p>[embedded image]</p>
+<p>CC: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Karima Zafar</b> - 14/May/26 10:26 AM<br><p>Hi Myeen Uddin,<br/>
+The app has been setup in the store. The app block needs to be added and hidden for A/B test purposes. <br/>
+Here’s a preview theme:<br/>
+Editor: <a href="https://admin.shopify.com/store/jnfbni-st/themes/196619862363/editor?previewPath=%2Fproducts%2Fsimply-smooth-bra-eu%3F_pos%3D1%26_psq%3DSmooth%2BSilhouette%2B-%2BT-Shirt%2BBra%26_ss%3De%26_v%3D1.0&amp;section=template--29054182949211__main&amp;block=template--29054182949211__main__sizekick_ai_size_advisor_widget_RtFRtp">https://admin.shopify.com/store/jnfbni-st/themes/196619862363/editor?previewPath=%2Fproducts%2Fsimply-smooth-bra-eu%3F_pos%3D1%26_psq%3DSmooth%2BSilhouette%2B-%2BT-Shirt%2BBra%26_ss%3De%26_v%3D1.0&amp;section=template-<del>29054182949211_<em>main&amp;block=template</del>-29054182949211</em><em>main</em>_sizekick_ai_size_advisor_widget_RtFRtp</a><br/>
+Preview: <a href="https://getfitcherries.com/products/simply-smooth-bra-us?preview_theme_id=196619862363">https://getfitcherries.com/products/simply-smooth-bra-us?preview_theme_id=196619862363</a> </p>
+<p>The button style can be adjusted in the editor.</p>
+<p>[embedded image]</p>
+<p>[embedded image]</p>
+<p>Please assign it to a Shopify dev if possible to hide the app button and making it live. Thanks!<br/>
+CC: Melina Hess </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 14/May/26 5:36 PM<br><p>Karima Zafar thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/May/26 3:56 PM<br><p>Syeda Sadia Sultana can you work with that set up or are there any more questions? if not pls let me know as I will then add you to our shared slack channel with sizekick for smoother communication</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 22/May/26 2:07 PM<br><p>Sadia Zaman Osheen please update the figma to add the new scenario please</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 22/May/26 2:12 PM<br><p>Anshara Chowdhury Sure, working on it.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 22/May/26 3:29 PM<br><p>Hi Pascal Dietz , I have added the design for the new scenario where a Details button and a Close button are newly added from the SizeKick app after showing the size result. Please let me know if the design looks fine or if any changes are needed. Thanks!</p>
+<p>cc: Anshara Chowdhury Syeda Sadia Sultana </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/May/26 4:35 PM<br><p>Sadia Zaman Osheen looks good</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Syeda Sadia Sultana</b> - 01/Jun/26 1:14 PM<br><p>hi Pascal Dietz Melina Hess ,</p>
+<ol>
+	<li>All PDPs contain the iframe element in the DOM. Due to cross-origin restrictions, we’re unable to inspect the iframe content and reliably differentiate PDPs that actually have the TrueFit tool from those that do not.Because of this limitation, we have to target all PDPs where the iframe exists in the DOM.</li>
+</ol>
+<p>With TrueFit tool:<br/>
+<a href="https://screenrec.com/share/bCYERZ9xaw">https://screenrec.com/share/bCYERZ9xaw</a> </p>
+<p>Without TrueFit tool:<br/>
+<a href="https://screenrec.com/share/QepUlaHGbh">https://screenrec.com/share/QepUlaHGbh</a> </p>
+<ol>
+	<li>On some PDPs, the button container div exists but is empty, so no buttons are displayed. Only products that have been configured in Sizekick show the buttons. If the div remains empty, the buttons will not be shown.</li>
+</ol>
+<p>Without Sizekick:<br/>
+<a href="https://screenrec.com/share/UhyTDqEuv0">https://screenrec.com/share/UhyTDqEuv0</a> </p>
+<p>With Sizekick:<br/>
+<a href="https://screenrec.com/share/Xgoj9Za1hN">https://screenrec.com/share/Xgoj9Za1hN</a> </p>
+<p>Hope that’s alright. Please let us know your thoughts.</p>
+<p>cc: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 01/Jun/26 1:16 PM<br><p>Syeda Sadia Sultana  forwarding to client </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Syeda Sadia Sultana</b> - 02/Jun/26 12:04 PM<br><p>Note for QA: We are still waiting for the client's approval to apply it across all PDPs.</p>
+<p>cc: Myeen Uddin Ahnaf Rahman </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Syeda Sadia Sultana</b> - 02/Jun/26 12:08 PM<br><p>Hi Melina Hess ,</p>
+<p>Would you like us to target this test in the Netherlands as well? If so, could you please provide the button text translations for the Netherland language?</p>
+<p>cc: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 02/Jun/26 12:12 PM<br><p>Melina Hess - to give you more context regarding this - </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Jun/26 1:39 PM<br><p>Syeda Sadia Sultana yes pls also target netherlands</p>
+<p>I am requesting translations from client and will get them back to you</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 02/Jun/26 3:46 PM<br><p>Syeda Sadia Sultana Ahnaf Rahman </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 02/Jun/26 3:47 PM<br><p>Syeda Sadia Sultana Ahnaf Rahman </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Jun/26 3:51 PM<br><p>Syeda Sadia Sultana </p>
+<p>for variant 1: Wat is mijn maat?</p>
+<p>for variant 2 it remains the same as in EN</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Karima Zafar</b> - 03/Jun/26 2:01 PM<br><p>Hi Anshara Chowdhury , the test criteria must be updated. In control, size guide table must be hidden.</p>
+<p>[embedded image]</p>
+<p>[embedded image]</p>
+<p>Please, update the AC and codes accordingly. Thanks!<br/>
+CC: Syeda Sadia Sultana  Ahnaf Rahman Melina Hess </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 03/Jun/26 3:38 PM<br><p>Karima Zafar Updated</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Syeda Sadia Sultana</b> - 04/Jun/26 11:56 AM<br><p>hi  Melina Hess ,</p>
+<p>As the QA is on leave today, we did a brief check of the new requirements. Here are the videos:</p>
+<ul>
+	<li><a href="https://screenrec.com/share/7hGd6n3pfY">https://screenrec.com/share/7hGd6n3pfY</a>   –  Original</li>
+	<li><a href="https://screenrec.com/share/1PTdAcUVKG">https://screenrec.com/share/1PTdAcUVKG</a>   –  Variation 1</li>
+	<li><a href="https://screenrec.com/share/mjyTdYbgso">https://screenrec.com/share/mjyTdYbgso</a>   –  Variation 2</li>
+</ul>
+<p>Hope that's alright.</p>
+<p>cc:  Myeen Uddin  Ahnaf Rahman </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 05/Jun/26 3:29 PM<br><p>preview sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 11/Jun/26 10:06 PM<br><p>test is currently being reviewed by sizekick</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Jun/26 3:51 PM<br><p>Ahnaf Rahman </p>
+<p>can you pls do a quick QA again?</p>
+<p>all the sizes are now mapped correctly, the client now also included the products: Bundles, Swimwear, Lungewear and Crop Top. i am not sure if our test gets targeted there as well yet or not</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ahnaf Rahman</b> - 17/Jun/26 5:49 PM<br><p>Hello Melina Hess <br/>
+Hope you are doing well.</p>
+<p>The test is targeting Bundle, Swimwear, Loungewear, and Crop Top PDPs. But, I am currently facing some issues with the Sizekick tool:</p>
+<ul>
+	<li>Sometimes certain information appears blank.</li>
+	<li>If I change my weight, it occasionally reverts back to the previous weight instead of keeping the updated value.</li>
+	<li>Before reaching the final step, the tool sometimes appears broken and asks me to refresh the page and start the process again from the beginning.</li>
+</ul>
+<p>I have attached a video showing these issues.<br/>
+Video: <a href="https://screenrec.com/share/1p5ra0hmsu">https://screenrec.com/share/1p5ra0hmsu</a> </p>
+<p>Dev is on sick leave today and will investigate tomorrow to determine why this is happening.</p>
+<p>Thanks.</p>
+<p>CC: Syeda Sadia Sultana Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Jun/26 1:04 AM (edited 18/Jun/26 1:05 AM)<br><p>Ahnaf Rahman great thanks. as i am ooo today and friday, pls feel free to directly contact sizekick in our shared sizekick-cherries channel.</p>
+<p>Myeen Uddin you are a channel member and can add people to it if needed. in case myeen is not available, karima is also a channel member.</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Syeda Sadia Sultana</b> - 19/Jun/26 10:06 AM<br><p>Melina Hess ,</p>
+<p>[embedded image]</p>
+<p>cc: Ahnaf Rahman  Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 22/Jun/26 10:35 AM<br><p>hi Ahnaf Rahman Syeda Sadia Sultana <br/>
+here’s the conversation from client : </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 22/Jun/26 10:35 AM<br><p>Myeen Uddin Karima  &#91;4:08 PM&#93;</p>
+<p>Hi <a href="https://driptrading.slack.com/team/U08FEQ1ABJQ">@Manuel</a>,<br/>
+Hope you are doing well. The developer working on this test shared some issues:<br/>
+<em>"The test is targeting Bundle, Swimwear, Loungewear, and Crop Top PDPs. But, I am currently facing some issues with the Sizekick tool:</em></p>
+<ul>
+	<li><em>Sometimes certain information appears blank.</em></li>
+	<li><em>If I change my weight, it occasionally reverts to the previous weight instead of keeping the updated value.</em></li>
+	<li><em>Before reaching the final step, the tool sometimes appears broken and asks me to refresh the page and start the process again from the beginning.</em></li>
+</ul>
+<p><em>I have attached a video showing these issues.</em><br/>
+ <em>Video:</em> <a href="https://screenrec.com/share/1p5ra0hmsu"><em>17.06.2026_21.40.58_REC</em></a> <em>"</em><br/>
+Let us know what you think.<br/>
+Thank you!</p>
+<p><a href="http://screenrec.com">http://screenrec.com</a> </p>
+<p><a href="https://screenrec.com/share/1p5ra0hmsu">17.06.2026_21.40.58_REC</a></p>
+<p>Recorded with ScreenRec</p>
+<p>6 replies</p>
+<hr />
+<p>Melina  &#91;4:13 PM&#93;</p>
+<p>Cc <a href="https://driptrading.slack.com/team/U05UCUFL0DS">@David Oldeen</a> maybe you can also support here</p>
+<p>Manuel  &#91;6:48 PM&#93;</p>
+<p>Uh yes I don't know what to add here. The app is yours <a href="https://driptrading.slack.com/team/U05UCUFL0DS">@David Oldeen</a> and the developing comes from Drip it's side <a href="https://driptrading.slack.com/team/U016Q6392SG">@Melina</a>.</p>
+<p>David Oldeen  &#91;3:44 AM&#93;</p>
+<p>Hi <a href="https://driptrading.slack.com/team/U016Q6392SG">@Melina</a> and <a href="https://driptrading.slack.com/team/U08FEQ1ABJQ">@Manuel</a>,<br/>
+Apologies for the delayed response. I was at a conference all day.</p>
+<p>In the meantime I checked with the team and can share the following feedback:</p>
+<p>We could see in the Mixpanel error logs that the app entered an unstable state, and their cache probably needed to be cleared and/or the app reset to fix the issues. The issues could have been caused by an unstable internet connection and a problem syncing with firestore from a high-latency location, but we couldn't reproduce this behavior on our end.</p>
+<p>We would like to advise that this is a one-off issue that sometimes happens before  go-live during development, but it should not be an issue for your users. If you'd like to test again, please start in a new incognito window.</p>
+<p>Please let me know if you have any further questions on this or if you need further assistance.<br/>
+Thank you!</p>
+<p>David Oldeen  &#91;9:03 PM&#93;</p>
+<p><a href="https://driptrading.slack.com/team/U06F8B4M3GU">@Karima</a>: did everything work fine when you started in incognito mode?</p>
+<p>Karima  &#91;9:13 PM&#93;</p>
+<p>Hi <a href="https://driptrading.slack.com/team/U05UCUFL0DS">@David Oldeen</a>, My QA as still experiencing it, he also mentioned it is only happening with products that as been recently added <em>Bundle, Swimwear, Loungewear, and Crop Top PDPs.</em></p>
+<p>David Oldeen  &#91;9:53 PM&#93;</p>
+<p>Hi <a href="https://driptrading.slack.com/team/U06F8B4M3GU">@Karima</a>,<br/>
+that's very interesting and we were having another look.<br/>
+There are no new error logs since yesterday from the identified user or their location (Bangladesh). May I ask if somebody else is testing now?</p>
+<p>Everything looks fine on our end and we were not able to reproduce the issue you reported yesterday in the recording.</p>
+<p>Maybe your team can make sure that:</p>
+<ul>
+	<li>browser data is deleted</li>
+	<li>new incognito window is used</li>
+	<li>the internet connection must be stable (an unstable internet connection is the reason for this kind of app behaviour in 99% of the cases).</li>
+</ul>
+<p>Best,<br/>
+David</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 23/Jun/26 10:53 AM<br><p>conversation regarding the sizekick app error is going on in this thread : <br/>
+<a href="https://driptrading.slack.com/archives/C0B2CTRSE92/p1781777283935729">https://driptrading.slack.com/archives/C0B2CTRSE92/p1781777283935729</a></p>
+<p>CC: Syeda Sadia Sultana Ahnaf Rahman </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 23/Jun/26 5:55 PM<br><p>Syeda Sadia Sultana Ahnaf Rahman <br/>
+waiting for client confirmation </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Jun/26 5:54 PM<br><p>Myeen Uddin Ahnaf Rahman Syeda Sadia Sultana </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 24/Jun/26 6:01 PM<br><p>hi Ahnaf Rahman - please send the ticket to setup validation if there’s no pending bugs <br/>
+CC: Syeda Sadia Sultana </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Jun/26 6:39 PM<br><p>Myeen Uddin Ahnaf Rahman Syeda Sadia Sultana </p>
+<p>pls also make sure we have those goals included:</p>
+<ul>
+	<li>click size guide (control)</li>
+	<li>click whats my size (variant 1)</li>
+	<li>click size guide (variant 2)</li>
+</ul></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ahnaf Rahman</b> - 25/Jun/26 4:37 PM<br><p>Hi Melina Hess ,<br/>
+Hope you are doing well.</p>
+<p>Yes, these goals are included and are firing correctly as well.</p>
+<p>Thanks.<br/>
+CC: Myeen Uddin Syeda Sadia Sultana </p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/CHE-7</p></body></html>

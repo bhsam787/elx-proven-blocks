@@ -1,0 +1,181 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[POP-403] Add value communication as anchor below product price on PDPs</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/POP-403">POP-403</a>] Add value communication as anchor below product price on PDPs</h2><p>Created: 24/May/26 3:29 PM &nbsp; Updated: 01/Oct/26 4:33 PM &nbsp; Resolved: 09/Jul/26 9:30 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Popeia</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>In this test, we are going to add a USP section on PDPs, for both Mobile and Desktop devices.</li>
+	<li>In all the targeted PDPs, we are going to add a USP section below the review stars section.</li>
+	<li>If a targeted PDP does not have any reviews, then the USP section will be placed below the tax and shipping charge text. (Inkl. Steuern. gratis Versand ab 75€)</li>
+	<li>The USP section will be a slider.<br/>
+3 USPs will auto-rotate in an endless loop, with a timer interval of 3 seconds.</li>
+	<li>The order of the 3 USPs that will be shown on page load:
+	<ul>
+		<li>100% Bio-Baumwolle</li>
+		<li>Made in Portugal</li>
+		<li>Farbecht &amp; Langlebig
+		<ul>
+			<li><em>and then the loop will continue from the 1st USP.</em></li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li>Each USP will have their specific icon/logo shown at the left.</li>
+	<li>We can also manually slide the 3 USPs (left or right) by swiping over the USP section.</li>
+	<li>The the USPs rotate, the 3 dot slider at the right side will change it’s state, depending on the shown USP.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/VXDJivCNl7">https://screenrec.com/share/VXDJivCNl7</a>  </li>
+	<li>Please refer to the QA urls section to see the targeted and the excluded PDPs.</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://popeia.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;, &#39;Austria&#39;&#93; → Deutschland (EUR €), Österreich (EUR €)<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><ul>
+	<li>Set PDPs that are congifurators, will be excluded.</li>
+	<li>Accessory PDPs that are not Clothing products, will be excluded.</li>
+	<li>Stock-out PDPs will be excluded.</li>
+	<li>Gift card PDP will be excluded.</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: Purchase</p>
+<p><b>Add the following goals to ABlyft:</b></p>
+<ul>
+	<li>Click ATC (control, variant)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN direkt unterhalb des Preises auf der PDP verifizierbare Qualitätsbadges wie „100 % Bio-Baumwolle“, „Made in EU“ und „Farbecht &amp; langlebig“ sowie ein kompakter Wertstrip mit produktbezogenen Vorteilen angezeigt werden,<br/>
+DANN steigt der ARPU,<br/>
+WEIL der Preis stärker im Kontext des wahrgenommenen Produktwerts bewertet wird (Price-Value Framing, Trust Bias). Dadurch wirkt der Preis gerechtfertigter, Kaufunsicherheit sinkt und Nutzer:innen sind eher bereit, das Produkt in den Warenkorb zu legen.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/4Mp5yz3gJvIJ6ESLKER3Da/POP-403-%7C-Add-value-communication-as-anchor-below-product-price-on-PDPs?node-id=8-1866&amp;t=Y7eDNidJCiowGHc8-1">https://www.figma.com/design/4Mp5yz3gJvIJ6ESLKER3Da/POP-403-%7C-Add-value-communication-as-anchor-below-product-price-on-PDPs?node-id=8-1866&amp;t=Y7eDNidJCiowGHc8-1</a>  <br/>
+Desktop: <a href="https://www.figma.com/design/4Mp5yz3gJvIJ6ESLKER3Da/POP-403-%7C-Add-value-communication-as-anchor-below-product-price-on-PDPs?node-id=103-111&amp;t=Y7eDNidJCiowGHc8-1">https://www.figma.com/design/4Mp5yz3gJvIJ6ESLKER3Da/POP-403-%7C-Add-value-communication-as-anchor-below-product-price-on-PDPs?node-id=103-111&amp;t=Y7eDNidJCiowGHc8-1</a>  </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li>100% Perso of <a href="https://driperium.atlassian.net/browse/POP-5">https://driperium.atlassian.net/browse/POP-5</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-122">https://driperium.atlassian.net/browse/POP-122</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-121">https://driperium.atlassian.net/browse/POP-121</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-214">https://driperium.atlassian.net/browse/POP-214</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-519">https://driperium.atlassian.net/browse/POP-519</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/POP-404">https://driperium.atlassian.net/browse/POP-404</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><h3><a name="TargetedPDPs%3A"></a><b>Targeted PDPs:</b></h3>
+<p>Normal PDPs.<br/>
+Example URLs: </p>
+<ol>
+	<li><a href="https://popeia.de/products/langarmshirt-aus-bio-baumwolle-in-off-white">https://popeia.de/products/langarmshirt-aus-bio-baumwolle-in-off-white</a></li>
+	<li><a href="https://popeia.de/products/duenne-stricksocken-aus-wolle-in-ecru">https://popeia.de/products/duenne-stricksocken-aus-wolle-in-ecru</a></li>
+	<li><a href="https://popeia.de/products/hemdbluse-gestreift-aus-bio-baumwolle-in-pink-rot">https://popeia.de/products/hemdbluse-gestreift-aus-bio-baumwolle-in-pink-rot</a></li>
+	<li><a href="https://popeia.de/products/tight-t-shirt-aus-bio-baumwolle-schwarz">https://popeia.de/products/tight-t-shirt-aus-bio-baumwolle-schwarz</a></li>
+	<li><a href="https://popeia.de/products/tight-langarmshirt-aus-bio-baumwolle-braun">https://popeia.de/products/tight-langarmshirt-aus-bio-baumwolle-braun</a>  (no reviews)</li>
+</ol>
+<p>Set PDPs (that are not configurators).<br/>
+Example URLs:</p>
+<ol>
+	<li><a href="https://popeia.de/products/ankle-socken-set-aus-bio-baumwolle">https://popeia.de/products/ankle-socken-set-aus-bio-baumwolle</a></li>
+	<li><a href="https://popeia.de/products/t-shirt-set">https://popeia.de/products/t-shirt-set</a></li>
+	<li><a href="https://popeia.de/products/socken_firstedition">https://popeia.de/products/socken_firstedition</a></li>
+</ol>
+<p>Normal PDPs with cross-sell product section below ATC section.<br/>
+Example URLs:</p>
+<ol>
+	<li><a href="https://popeia.de/products/gestreiftes-langarmshirt-aus-bio-baumwolle-in-pink-rot">https://popeia.de/products/gestreiftes-langarmshirt-aus-bio-baumwolle-in-pink-rot</a>  (with 'Das könnte dir auch gefallen')</li>
+	<li><a href="https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-pink-grun">https://popeia.de/products/t-shirt-gestreift-aus-bio-baumwolle-in-pink-grun</a>  (with 'Passend dazu')</li>
+</ol>
+<h3><a name="ExcludedPDPs%3A"></a><b>Excluded PDPs:</b></h3>
+<p>Set PDPs that are configurators: (mix+match configuration pages).<br/>
+Example URLs:</p>
+<ol>
+	<li><a href="https://popeia.de/products/langarmshirt-gestreift-im-set-copy">https://popeia.de/products/langarmshirt-gestreift-im-set-copy</a></li>
+	<li><a href="https://popeia.de/products/3er-body-set-copy?_pos=28&amp;_sid=0499e8b05&amp;_ss=r">https://popeia.de/products/3er-body-set-copy?_pos=28&amp;_sid=0499e8b05&amp;_ss=r</a></li>
+</ol>
+<p>Accessory PDPs: (that are not Clothing products)<br/>
+Example URLs:</p>
+<ol>
+	<li><a href="https://popeia.de/products/cap-in-dunkelgruen">https://popeia.de/products/cap-in-dunkelgruen</a></li>
+	<li><a href="https://popeia.de/products/kindness-totebag?_pos=8&amp;_sid=0499e8b05&amp;_ss=r">https://popeia.de/products/kindness-totebag?_pos=8&amp;_sid=0499e8b05&amp;_ss=r</a></li>
+	<li><a href="https://popeia.de/products/beanie-aus-merinowolle-blau?_pos=6&amp;_sid=0499e8b05&amp;_ss=r">https://popeia.de/products/beanie-aus-merinowolle-blau?_pos=6&amp;_sid=0499e8b05&amp;_ss=r</a></li>
+</ol>
+<p>Giftcard PDP: <a href="https://popeia.de/products/popeia-geschenkgutschein?_pos=1&amp;_psq=gift&amp;_ss=e&amp;_v=1.0">https://popeia.de/products/popeia-geschenkgutschein?_pos=1&amp;_psq=gift&amp;_ss=e&amp;_v=1.0</a> </p>
+<p>Stockout PDPs: (where all the size variants of the product are sold out)<br/>
+Example URLs:</p>
+<ol>
+	<li><a href="https://popeia.de/products/stricksocken-aus-wolle-in-pink?_pos=30&amp;_sid=0499e8b05&amp;_ss=r&amp;variant=52453687263496">https://popeia.de/products/stricksocken-aus-wolle-in-pink?_pos=30&amp;_sid=0499e8b05&amp;_ss=r&amp;variant=52453687263496</a></li>
+	<li><a href="https://popeia.de/products/stricksocken-3er-set-ecru-pink-lila?_pos=31&amp;_sid=0499e8b05&amp;_ss=r">https://popeia.de/products/stricksocken-3er-set-ecru-pink-lila?_pos=31&amp;_sid=0499e8b05&amp;_ss=r</a></li>
+</ol></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://popeia.de/">https://popeia.de/</a> </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://dpm-hr.dripagency.dev/issues/1441/bugs">https://dpm-hr.dripagency.dev/issues/1441/bugs</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>8</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 3.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>12.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Sadia Zaman Osheen</td></tr><tr><td class="lbl">Dev Estimation:</td><td>7</td></tr><tr><td class="lbl">Developer:</td><td>Nabin Krishan Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>7.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-07-10</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-06-25</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Shahan Ali Pranto</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-08-13</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>2</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>1</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>3</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>2</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-08-03</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://popeia.de/products/langarmshirt-aus-bio-baumwolle-in-off-white?ablyft_preview=27101679_51641894">https://popeia.de/products/langarmshirt-aus-bio-baumwolle-in-off-white?ablyft_preview=27101679_51641894</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Shihaba Jamal Chowdhury Adiba</td></tr><tr><td class="lbl">QA Estimation:</td><td>6</td></tr><tr><td class="lbl">QA Time Spent:</td><td>6</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Review Request:</td><td>Development, QA</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-07-09</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>111600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/POP-452">POP-452</a> POP-403 | Add value communication as anchor below product price on PDPs is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-463">POP-463</a> POP-403 | Add value communication as anchor below product price on PDPs is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-500">POP-500</a> POP-403 | Add value communication as anchor below product price on PDPs is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-508">POP-508</a> POP-403 | Add value communication as anchor below product price on PDPs is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-554">POP-554</a> Resolve a new Comment in POP-403 | Add value communication as anchor below product price on PDPs<br>relates to <a href="https://driperium.atlassian.net/browse/POP-580">POP-580</a> POP-403 | Add value communication as anchor below product price on PDPs is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-740">POP-740</a> Implement POP-403 <br>relates to <a href="https://driperium.atlassian.net/browse/POP-972">POP-972</a> Bug on POP-403 ( implemented on Ctr)</td></tr><tr><td class="lbl">Sub-tasks:</td><td>POP-548 Validate POP-403</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Sadia Zaman Osheen, 26/Jun/26 1:42 PM)</li><li>Desktop_Variant v1.png (Sadia Zaman Osheen, 26/Jun/26 1:42 PM)</li><li>Mobile_Reference.png (Sadia Zaman Osheen, 26/Jun/26 1:42 PM)</li><li>Mobile_Variant v1.png (Sadia Zaman Osheen, 26/Jun/26 1:42 PM)</li></ul><h3>Comments (4):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Jun/26 11:52 AM<br><p>client likes v1 the best</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 26/Jun/26 5:23 PM<br><p>Hi Klaudia Heinrich <br/>
+Hope you are doing well!<br/>
+We need some confirmations for this test:</p>
+<ol>
+	<li>For the first USP section that we are adding on PDPs,<br/>
+Screenshot reference - <a href="https://screenrec.com/share/epJaiXHSmo">https://screenrec.com/share/epJaiXHSmo</a>  <br/>
+We see that, the 3 USPs inside are auto-rotating. But the auto-rotation timer has not been mentioned yet.
+	<ul>
+		<li>Therefore, can you kindly let us know, after how many seconds, will the USPs auto-rotate one by one? (auto rotation interval/period)</li>
+	</ul>
+	</li>
+	<li>For the second USP section that we are adding,<br/>
+Screenshot reference - <a href="https://screenrec.com/share/8QE51JPiTR">https://screenrec.com/share/8QE51JPiTR</a>  <br/>
+<b>On Mobile devices</b>, we see that we are adding the section below the cross-sell products section ('Das könnte dir auch gefallen').<br/>
+But on the other hand, <b>on Desktop devices</b>, we are adding the second USP section above the cross-sell section, (below the Control’s USP section).<br/>
+Desktop figma screenshot reference - <a href="https://screenrec.com/share/gsZpL5fqJI">https://screenrec.com/share/gsZpL5fqJI</a>  
+	<ul>
+		<li>Now, please note that,<br/>
+Most of the PDPs do not have a cross-sell products section on the PDPs anyways.<br/>
+They look like this - <a href="https://screenrec.com/share/ORaQiFgqcL">https://screenrec.com/share/ORaQiFgqcL</a>  (control Mobile).<br/>
+And so,<br/>
+In most PDP cases, the 2nd USP section will be placed below the Control site’s USP section.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/KRabEueQfB">https://screenrec.com/share/KRabEueQfB</a> </li>
+		<li>Therefore,<br/>
+Can you kindly let us know, if we can maintain a consistency on both Mobile and Desktop devices? (explained below)<br/>
+So that, <b>for both Mobile and Desktop devices</b>, the 2nd USP section of this test will be placed below the Control’s existing USP section, (and above the cross-sell section, if there exists a cross-sell section on the PDP)<br/>
+Screenshot reference - <a href="https://screenrec.com/share/lezhIbdx5P">https://screenrec.com/share/lezhIbdx5P</a>  </li>
+	</ul>
+	</li>
+	<li>Shall we target the Set PDPs?<br/>
+Example URLs:<br/>
+<a href="https://popeia.de/products/ankle-socken-set-aus-bio-baumwolle">https://popeia.de/products/ankle-socken-set-aus-bio-baumwolle</a> <br/>
+<a href="https://popeia.de/products/t-shirt-set">https://popeia.de/products/t-shirt-set</a> <br/>
+They look like normal/regular PDPs.
+	<ul>
+		<li>If yes,<br/>
+Please note that, there exists a different kind of Set PDPs where the entire page is a configurator.<br/>
+There is no ATC section.<br/>
+Example URLs:<br/>
+<a href="https://popeia.de/products/langarmshirt-gestreift-im-set-copy">https://popeia.de/products/langarmshirt-gestreift-im-set-copy</a>  <br/>
+<a href="https://popeia.de/products/3er-body-set-copy?_pos=28&amp;_sid=0499e8b05&amp;_ss=r">https://popeia.de/products/3er-body-set-copy?_pos=28&amp;_sid=0499e8b05&amp;_ss=r</a> <br/>
+Therefore, we would need to exclude these types of PDPs.<br/>
+Hope you are okay with this!</li>
+	</ul>
+	</li>
+	<li>Shall we target the Accessory PDPs, that are not Clothing products?<br/>
+Example URLs:<br/>
+<a href="https://popeia.de/products/cap-in-dunkelgruen">https://popeia.de/products/cap-in-dunkelgruen</a> <br/>
+<a href="https://popeia.de/products/kindness-totebag?_pos=8&amp;_sid=0499e8b05&amp;_ss=r">https://popeia.de/products/kindness-totebag?_pos=8&amp;_sid=0499e8b05&amp;_ss=r</a> <br/>
+<a href="https://popeia.de/products/beanie-aus-merinowolle-blau?_pos=6&amp;_sid=0499e8b05&amp;_ss=r">https://popeia.de/products/beanie-aus-merinowolle-blau?_pos=6&amp;_sid=0499e8b05&amp;_ss=r</a> </li>
+	<li>Shall we target the stock-out PDPs, where all the size variants of the product are sold out?<br/>
+Example URLs:<br/>
+<a href="https://popeia.de/products/stricksocken-aus-wolle-in-pink?_pos=30&amp;_sid=0499e8b05&amp;_ss=r&amp;variant=52453687263496">https://popeia.de/products/stricksocken-aus-wolle-in-pink?_pos=30&amp;_sid=0499e8b05&amp;_ss=r&amp;variant=52453687263496</a> <br/>
+<a href="https://popeia.de/products/stricksocken-3er-set-ecru-pink-lila?_pos=31&amp;_sid=0499e8b05&amp;_ss=r">https://popeia.de/products/stricksocken-3er-set-ecru-pink-lila?_pos=31&amp;_sid=0499e8b05&amp;_ss=r</a> </li>
+	<li>Shall we target the Gift card PDP?<br/>
+<a href="https://popeia.de/products/popeia-geschenkgutschein?_pos=1&amp;_psq=gift&amp;_ss=e&amp;_v=1.0">https://popeia.de/products/popeia-geschenkgutschein?_pos=1&amp;_psq=gift&amp;_ss=e&amp;_v=1.0</a> </li>
+</ol>
+<p>Please let us know, thanks!</p>
+<p>cc: Melina Hess </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Jun/26 6:34 PM<br><p>Shahan Ali Pranto </p>
+<ol>
+	<li>lets start with 3s. i will have to validate this in the preview once the test has been developed, but for now lets go with 3s</li>
+	<li>the second usp section was left in by mistake, in this test we only test adding the usp banner below the price. the designer will remove the second usp section</li>
+	<li>yes, only include set PDPs and exclude the mix+match configuration pages where the entire page is a configurator</li>
+	<li>please exclude those</li>
+	<li>please exclude those</li>
+	<li>please exclude those</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Jul/26 9:55 AM<br><p>preview sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/POP-403</p></body></html>

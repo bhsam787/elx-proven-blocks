@@ -1,0 +1,74 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-196] Display accepted payment methods badges below CTA on cart page - Desktop</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-196">SCH-196</a>] Display accepted payment methods badges below CTA on cart page - Desktop</h2><p>Created: 28/Aug/25 3:50 PM &nbsp; Updated: 05/Jan/26 2:20 PM &nbsp; Resolved: 19/Sep/25 2:48 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Nihal</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user adds at least one product to the cart
+WHEN the user navigates to the cart page
+THEN a badge with all accepted payment icons along with the corresponding text should be displayed below the CTA as in the prototype. The icons are not clickable</pre></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Cart Page&#39;&#93;<br/>
+Device: &#91;&#39;Desktop&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load on cart page when at least one product is in the cart</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p>Add the following goals in ABlyft:</p>
+<ul>
+	<li>Click the jetzt sicher zur kasse CTA</li>
+	<li>Complete checkout</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF the accepted payment method badges are displayed directly below the CTA on the desktop cart page instead of at the bottom,<br/>
+THEN ARPU will increase,<br/>
+BECAUSE placing trust signals (Trust by Association) near the point of decision reinforces security and convenience perceptions at the critical moment, reducing checkout hesitation and increasing conversion likelihood.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Desktop: <a href="https://www.figma.com/design/j8JZlPzsXZIG1Mzflp8SNB/SCH-196-%7C-Display-accepted-payment-methods-badges-below-CTA-on-cart-page---Desktop?node-id=103-111&amp;t=CbklIKh6NKLr1HGH-1">https://www.figma.com/design/j8JZlPzsXZIG1Mzflp8SNB/SCH-196-%7C-Display-accepted-payment-methods-badges-below-CTA-on-cart-page---Desktop?node-id=103-111&amp;t=CbklIKh6NKLr1HGH-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<p><a href="https://driperium.atlassian.net/browse/SCH-91">https://driperium.atlassian.net/browse/SCH-91</a> </p></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Cart page</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://schiesser.com">https://schiesser.com</a>&gt; with a desktop device<br/>
+2. add at least one product to the cart<br/>
+3. navigate to the cart page</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p>[
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-196">
+            [embedded image]
+            SCH-196
+        </a>
+                                                    Done
+            
+ Display accepted payment methods badges below CTA on cart page - Desktop|https://docs.google.com/spreadsheets/d/1mDzNIk4BvjAsdBKviCtUQnKjaCz-wsiP/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true]</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Assets 2: Content:</td><td><p>Sheets:</p></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>2.5</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 2.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>2.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Mohammad Shoaib</td></tr><tr><td class="lbl">Dev Estimation:</td><td>4</td></tr><tr><td class="lbl">Developer:</td><td>Karima Zafar</td></tr><tr><td class="lbl">Development Time Spent:</td><td>4</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-08-29</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-09-08</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>0.5</td></tr><tr><td class="lbl">End date (test):</td><td>2025-11-18</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>2</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-09-20</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://schiesser.com/?ablyft_preview=86621857_80645296">https://schiesser.com/?ablyft_preview=86621857_80645296</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Nihal</td></tr><tr><td class="lbl">QA Estimation:</td><td>3</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>3</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-09-22</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>36000</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-210">SCH-210</a> SCH-196 | Display accepted payment methods badges below CTA on cart page - Desktop is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-227">SCH-227</a> SCH-196 | Display accepted payment methods badges below CTA on cart page - Desktop is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-231">SCH-231</a> SCH-196 | Display accepted payment methods badges below CTA on cart page - Desktop is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-256">SCH-256</a> SCH-196 | Display accepted payment methods badges below CTA on cart page - Desktop is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-279">SCH-279</a> Resolve a new Comment in SCH-196 | Display accepted payment methods badges below CTA on cart page - Desktop<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-294">SCH-294</a> Resolve a new Comment in SCH-196 | Display accepted payment methods badges below CTA on cart page - Desktop<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-298">SCH-298</a> Resolve a new Comment in SCH-196 | Display accepted payment methods badges below CTA on cart page - Desktop<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-299">SCH-299</a> SCH-196 | Display accepted payment methods badges below CTA on cart page - Desktop is ready for Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-346">SCH-346</a>  the goal set up of &quot;Click jetzt sicher zur Kasse CTA&quot; is supposed to be triggered in both control and variant</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-272 Validate SCH-196</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Mohammad Shoaib, 15/Sep/25 2:43 PM)</li><li>Desktop_Variant.png (Mohammad Shoaib, 15/Sep/25 2:43 PM)</li><li>image-20250902-141742.png (Melina Hess, 02/Sep/25 4:17 PM)</li></ul><h3>Comments (12):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Sep/25 4:17 PM<br><p>Mohammad Shoaib can you pls adjust this for me.</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 03/Sep/25 4:39 PM<br><p>Mohammad Shoaib </p>
+<p>hiya i left comments in figma</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 05/Sep/25 10:38 AM<br><p>Mohammad Shoaib I left comments in the figma.</p>
+<p>please keep both versions (old dhl logo position AND new dhl logo position in the desktop handoff</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 10/Sep/25 5:40 PM<br><p>hey Mohammad Shoaib </p>
+<p>i need one adjutsment, left comment in figma</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 14/Sep/25 8:59 PM<br><p>hey Mohammad Shoaib </p>
+<p>I commented the final version in figma (v1)</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Sep/25 12:13 PM<br><p>hey guys, pls note: we have to update the payment icons and add Klarna to it.</p>
+<p> Mohammad Shoaibis adjusting the design</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Shoaib</b> - 16/Sep/25 1:41 PM<br><p>Melina Hess I’ve added all the new designs here. <br/>
+<a href="https://www.figma.com/design/j8JZlPzsXZIG1Mzflp8SNB/SCH-196-%7C-Display-accepted-payment-methods-badges-below-CTA-on-cart-page---Desktop?node-id=103-111&amp;t=pesKHd7Tl6qgmWAY-1">https://www.figma.com/design/j8JZlPzsXZIG1Mzflp8SNB/SCH-196-%7C-Display-accepted-payment-methods-badges-below-CTA-on-cart-page---Desktop?node-id=103-111&amp;t=pesKHd7Tl6qgmWAY-1</a> </p>
+<p>For the adjustments, I included an additional 30 minutes in the estimation after confirming with Melina.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nihal</b> - 19/Sep/25 10:59 AM (edited 19/Sep/25 11:02 AM)<br><p>Hi Melina Hess ,hope you’re doing great.</p>
+<p>I noticed that in the section <b>“Wir akzeptieren folgende Zahlungsarten:”</b>, the <b>first and last payment method images</b> appear slightly blurry since they are raster images, while the others are vector-based SVGs and therefore sharper.</p>
+<p>Screenshot: <a href="https://prnt.sc/t3Sep-EaJzg_">https://prnt.sc/t3Sep-EaJzg_</a> </p>
+<p>Could you please confirm if this is acceptable as-is, or if you’d prefer to replace them with SVGs for consistency?</p>
+<p>Thanks,<br/>
+Nihal</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/Sep/25 1:19 PM<br><p>Nihal can our designer provide the svgs or would I need to request them from the client?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nihal</b> - 19/Sep/25 2:45 PM<br><p>Hi Melina Hess ,</p>
+<p>Thanks for checking. No worries — we’ve already handled it on our side, so no action is needed from the client.</p>
+<p>Best,<br/>
+Nihal</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nihal</b> - 19/Sep/25 2:47 PM<br><p>AC review is completed <br/>
+Thanks!</p>
+<p>cc: Myeen Uddin , Karima Zafar </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/Sep/25 3:16 PM<br><p>Nihal great thanks</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-196</p></body></html>

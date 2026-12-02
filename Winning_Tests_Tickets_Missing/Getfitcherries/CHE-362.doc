@@ -1,0 +1,122 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[CHE-362] Display usps pattern interrupt on PLP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/CHE-362">CHE-362</a>] Display usps pattern interrupt on PLP</h2><p>Created: 17/May/26 1:24 AM &nbsp; Updated: 06/Jul/26 4:42 PM &nbsp; Resolved: 06/Jun/26 12:08 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Cherries</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>In this test, we are going to add USP banners on targeted PLPs, for both Mobile and Desktop devices.</li>
+	<li>We are going to run the test for three targeted PLPs.<br/>
+Bras, Underwear and Swimwear.<br/>
+Please refer to the QA urls section to see the exact PLP urls.</li>
+	<li>On the targeted PLPs,<br/>
+We are going to add three USP banners.<br/>
+The size/height of the USP banners will be the same as the size of the product cards, so that they can blend perfectly with the product cards in the PLP.<br/>
+Please refer to the Figma design to see the layout, texts and image of the USP banners.
+	<ul>
+		<li>Please note that,<br/>
+For the first two USP banner cards,<br/>
+There exists a subtle underline design, below the header text.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/uLVPxWs3Sg">https://screenrec.com/share/uLVPxWs3Sg</a>  </li>
+	</ul>
+	</li>
+	<li>Different USP banners are going to be shown for the three different targeted PLPs.</li>
+	<li>Regarding the position of the three USP banners:<br/>
+The three USP banners are going to be placed after product card counts, instead of row counts.<br/>
+We are going to follow this instruction from the CRO: <br/>
+<em>'lets display the usps after products instead of rows: so after 2 products, after 5 products after 8 products'</em></li>
+	<li>The USP banners are not going to be clickable.</li>
+	<li>The translation texts for the USP banner texts are provided in this asset sheet - <a href="https://docs.google.com/spreadsheets/d/1C_MtQYbydnI92_2Qtxpf-kII-mOAZBeebZ8XHjHZuIs/edit?gid=0#gid=0">https://docs.google.com/spreadsheets/d/1C_MtQYbydnI92_2Qtxpf-kII-mOAZBeebZ8XHjHZuIs/edit?gid=0#gid=0</a></li>
+</ul>
+<p>We need to set-up two different tests for this experiment.<br/>
+In ABlyft please set up one A/B test for US only and another A/B test for the other targeted countries.</p>
+<p>Targeted language for different countries:<br/>
+For Germany; language → DE, EN<br/>
+For Netherlands; language → NL, EN<br/>
+For Australia, Canada, UK and US; language → EN</p>
+<p>Confirmation update:<br/>
+On the PLP pages such as <tt>/collections/bhs</tt> and <tt>/collections/swimwear</tt>, filter categories are available above the product grid. When a user selects a filter, the product listing is dynamically re-rendered. To maintain a consistent experience, we reapply the same logic after each re-render so that the custom USP cards continue to be inserted after the 2nd, 5th, and 8th products when applicable.</p>
+<p>Additionally, the USP cards are only displayed when there are enough products available. For example, if the filtered result contains only 7 products, the final USP card (which would appear after the 8th product) is not rendered.</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;www.getfitcherries.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;, &#39;Australia&#39;, &#39;Canada&#39;, &#39;Netherlands&#39;, &#39;UK&#39;, &#39;US&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;, &#39;en&#39;, &#39;nl&#39;&#93;<br/>
+Page: &#91;&#39;PLP&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we introduce USP-driven mood image cards at regular intervals between product rows on the PLP<br/>
+THEN the ARPU will increase<br/>
+BECAUSE the cards interrupt passive scanning with emotionally resonant, identity-affirming messaging that reminds the user this brand solves their specific problem, communicate the bundle deal to create incremental value awareness and provide reassurance signals that reduce the skepticism documented from social ad traffic thereby converting browsing intent into active product engagement.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/tfy527mWII8aJZoEO6MTxZ/CHE-362-%7C-Display-usps-pattern-interrupt-on-PLP?node-id=8-1866&amp;t=u0Nj2BYqADUd9DhG-1">https://www.figma.com/design/tfy527mWII8aJZoEO6MTxZ/CHE-362-%7C-Display-usps-pattern-interrupt-on-PLP?node-id=8-1866&amp;t=u0Nj2BYqADUd9DhG-1</a> <br/>
+Desktop: <a href="https://www.figma.com/design/tfy527mWII8aJZoEO6MTxZ/CHE-362-%7C-Display-usps-pattern-interrupt-on-PLP?node-id=103-111&amp;t=u0Nj2BYqADUd9DhG-1">https://www.figma.com/design/tfy527mWII8aJZoEO6MTxZ/CHE-362-%7C-Display-usps-pattern-interrupt-on-PLP?node-id=103-111&amp;t=u0Nj2BYqADUd9DhG-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-269">https://driperium.atlassian.net/browse/CHE-269</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-271">https://driperium.atlassian.net/browse/CHE-271</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-280">https://driperium.atlassian.net/browse/CHE-280</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-270">https://driperium.atlassian.net/browse/CHE-270</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Three targeted PLPs: (also consider their respective other region domains)</p>
+<ol>
+	<li>Bras - <a href="https://getfitcherries.com/collections/bhs">https://getfitcherries.com/collections/bhs</a></li>
+	<li>Underwear - <a href="https://getfitcherries.com/collections/underwear">https://getfitcherries.com/collections/underwear</a></li>
+	<li>Swimwear - <a href="https://getfitcherries.com/collections/swimwear">https://getfitcherries.com/collections/swimwear</a></li>
+</ol></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://getfitcherries.com/">https://getfitcherries.com/</a></p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1h3XyOUWXaYIqaynP70g8IV4Hfj4Txi6M/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1h3XyOUWXaYIqaynP70g8IV4Hfj4Txi6M/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true</a>  </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Assets 2: Content:</td><td><p>Texts and translation asset sheet: <a href="https://docs.google.com/spreadsheets/d/1C_MtQYbydnI92_2Qtxpf-kII-mOAZBeebZ8XHjHZuIs/edit?gid=0#gid=0">https://docs.google.com/spreadsheets/d/1C_MtQYbydnI92_2Qtxpf-kII-mOAZBeebZ8XHjHZuIs/edit?gid=0#gid=0</a>  </p></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>9</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>8.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Pritam Saha Keerthi</td></tr><tr><td class="lbl">Dev Estimation:</td><td>8</td></tr><tr><td class="lbl">Developer:</td><td>Sayed Al Mamur</td></tr><tr><td class="lbl">Development Time Spent:</td><td>8</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-05-26</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-05-23</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Shahan Ali Pranto</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>3</td></tr><tr><td class="lbl">End date (test):</td><td>2026-07-06</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>1</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-06-17</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p>US: <a href="https://getfitcherries.com/collections/bhs?ablyft_preview=75853684_11926478">https://getfitcherries.com/collections/bhs?ablyft_preview=75853684_11926478</a> <br/>
+others: <a href="https://getfitcherries.com/collections/bhs?ablyft_preview=46795083_62967540">https://getfitcherries.com/collections/bhs?ablyft_preview=46795083_62967540</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Fariha Hasan Tonima</td></tr><tr><td class="lbl">QA Estimation:</td><td>4.5</td></tr><tr><td class="lbl">QA Time Spent:</td><td>4.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-06-06</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>86400</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/CHE-364">CHE-364</a> Resolve a new Comment in CHE-362 | Display usps pattern interrupt on PLP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-371">CHE-371</a> CHE-362 | Display usps pattern interrupt on PLP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-382">CHE-382</a> Resolve a new Comment in CHE-362 | Display usps pattern interrupt on PLP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-383">CHE-383</a> Resolve a new Comment in CHE-362 | Display usps pattern interrupt on PLP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-394">CHE-394</a> Resolve a new Comment in CHE-362 | Display usps pattern interrupt on PLP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-415">CHE-415</a> CHE-362 | Display usps pattern interrupt on PLP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-481">CHE-481</a> Implement test winner CHE-362</td></tr><tr><td class="lbl">Sub-tasks:</td><td>CHE-378 Validate CHE-362</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Pritam Saha Keerthi, 22/May/26 2:50 PM)</li><li>Desktop_Variant.png (Pritam Saha Keerthi, 22/May/26 2:50 PM)</li><li>image-20260518-092758.png (Pritam Saha Keerthi, 18/May/26 11:36 AM)</li><li>Mobile_Reference.png (Pritam Saha Keerthi, 22/May/26 2:50 PM)</li><li>Mobile_Variant.png (Pritam Saha Keerthi, 22/May/26 2:50 PM)</li></ul><h3>Comments (8):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 18/May/26 11:36 AM (edited 18/May/26 11:37 AM)<br><p>Hi Melina Hess , I am picking up this ticket and I have a few questions regarding the positioning of the pattern interrupts.</p>
+<p>1. Will this test will run on all the PLP’s? <br/>
+In that case I will have to design the pattern interrupts for all of them with matching the product cards/page.</p>
+<p>2. You mentioned placing the 3 cards after/end of 2nd, 3rd and 8th row. I cant find any PLP page where the rows exceed row 5 on desktop. Only Bra’s page have 5 rows while most of them have 3 rows. There is also a page that has only 1 row. In that case what shall be done there?</p>
+<p>[embedded image]</p>
+<p>3.  In mobile screens, do you want to follow the same order as it will be on desktop or a different order will be approached? Like following the same row 2,5,8 positioning but for mobile screen? </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/May/26 12:32 PM (edited 18/May/26 12:42 PM)<br><p>Pritam Saha Keerthi </p>
+<ol>
+	<li>the test will run on the following plps - the copies + images will then change per plp:
+	<ol>
+		<li>Bras</li>
+		<li>Underwear</li>
+		<li>Swimwear</li>
+		<li></li>
+	</ol>
+	</li>
+	<li>lets display the usps after products instead of rows: so after 2 products, after 5 products after 8 products</li>
+	<li>see #2</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 22/May/26 3:53 PM<br><p>Hi Pascal Dietz <br/>
+Hope you are doing well!<br/>
+We need some confirmations for this test:</p>
+<ol>
+	<li>For the CHE tests, we have to run the test on the following targeted languages:<br/>
+Language: &#91;&#39;de&#39;, &#39;en&#39;, &#39;nl&#39;&#93;<br/>
+For this test, we have only received this asset sheet for the USP texts - <a href="https://docs.google.com/spreadsheets/d/1C_MtQYbydnI92_2Qtxpf-kII-mOAZBeebZ8XHjHZuIs/edit?gid=0#gid=0">https://docs.google.com/spreadsheets/d/1C_MtQYbydnI92_2Qtxpf-kII-mOAZBeebZ8XHjHZuIs/edit?gid=0#gid=0</a> <br/>
+Since we received all the USP contents in EN only,<br/>
+Can you kindly provide us the translation texts for DE and NL?</li>
+	<li>Can you kindly provide us the secondary goals for this test?<br/>
+Since it is left as incomplete in the AC: <em>'Pls add the following goals in ABlyft:'</em></li>
+	<li>The USP cards that we are adding in between the product cards,<br/>
+Screenshot reference - <a href="https://screenrec.com/share/3NPHgpJoBQ">https://screenrec.com/share/3NPHgpJoBQ</a>  <br/>
+Are these USP cards clickable?<br/>
+If yes, can you kindly provide us the redirect links?</li>
+	<li>As per the CRO instruction in the comments, we see that we will run the test on the following PLPs:<br/>
+<em>'Bras, Underwear and Swimwear'</em><br/>
+Therefore, can you kindly check if these targeted PLP urls are correct?<br/>
+Bras - <a href="https://getfitcherries.com/collections/bhs">https://getfitcherries.com/collections/bhs</a><br/>
+Underwear - <a href="https://getfitcherries.com/collections/underwear">https://getfitcherries.com/collections/underwear</a><br/>
+Swimwear - <a href="https://getfitcherries.com/collections/swimwear">https://getfitcherries.com/collections/swimwear</a></li>
+</ol>
+<p>Please let us know, thanks!<br/>
+cc: Melina Hess </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/May/26 5:02 PM<br><p>Shahan Ali Pranto </p>
+<ol>
+	<li>translations en are added, NL were sent to client so that client adds them</li>
+	<li>no secondary goals needed</li>
+	<li>no they are not clickable</li>
+	<li>yes they are correct</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/May/26 12:09 AM<br><p>Shahan Ali Pranto translations are now all complete </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sayed Al Mamur</b> - 01/Jun/26 11:56 AM<br><p>Hi Melina Hess , Hope you are doing well.<br/>
+On the PLP pages such as <tt>/collections/bhs</tt> and <tt>/collections/swimwear</tt>, filter categories are available above the product grid. When a user selects a filter, the product listing is dynamically re-rendered. To maintain a consistent experience, we reapply the same logic after each re-render so that the custom USP cards continue to be inserted after the 2nd, 5th, and 8th products when applicable.</p>
+<p>Additionally, the USP cards are only displayed when there are enough products available. For example, if the filtered result contains only 7 products, the final USP card (which would appear after the 8th product) is not rendered.<br/>
+Thanks!<br/>
+cc: Shahan Ali Pranto </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Jun/26 1:41 PM<br><p>Sayed Al Mamur yes thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 05/Jun/26 3:28 PM<br><ul>
+	<li></li>
+</ul>
+<p>preview sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/CHE-362</p></body></html>

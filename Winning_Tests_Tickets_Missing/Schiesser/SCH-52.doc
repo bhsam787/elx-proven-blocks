@@ -1,0 +1,80 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-52] Sort checkout payment options by usage in checkout payment step</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-52">SCH-52</a>] Sort checkout payment options by usage in checkout payment step</h2><p>Created: 17/Feb/25 10:00 PM &nbsp; Updated: 28/Jul/25 4:33 PM &nbsp; Resolved: 28/Mar/25 10:08 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Rafa Mir</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to the checkout payment page
+WHEN the user looks at the available payment options
+THEN the options are sorted and displayed by usage
+tbd with client: shall we preselect the first option? (invoice)</pre>
+<ul>
+	<li>add clicks on "weiter" CTA as goal in ABlyft</li>
+</ul>
+<p>Additional ACs after confirmation updates:</p>
+<ul>
+	<li>In control site, although there is no radio button before the payment option “Kartenzahlung”. Please add a radio button before payment option “Kartenzahlung” according to Figma design. Also, the wording is now updated to “Kreditkarte”.</li>
+	<li>Do not pre-select any of the payment options by default.</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93; <br/>
+ Shop Country: &#91;&#39;Germany&#39;&#93; <br/>
+ Language: &#91;&#39;de&#39;&#93;  <br/>
+ Page: &#91;&#39;Checkout Payment&#39;&#93;, <br/>
+ Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN im Checkout-Prozess die Zahlungsmethoden nach ihrer Verwendung und Beliebtheit sortiert angezeigt werden<br/>
+DANN steigt der durchschnittliche Umsatz je Besucher<br/>
+WEIL die am häufigsten genutzten Zahlungsmethoden schneller zugänglich sind, was die Entscheidungsfindung vereinfacht und die Conversion Rate erhöht, basierend auf den psychologischen Auslösern "Cognitive Ease" und "Social Proof".</p>
+<p>Begründung:</p>
+<p>Cognitive Ease: Kunden neigen dazu, Optionen zu wählen, die weniger kognitive Anstrengung erfordern. Indem die beliebtesten Zahlungsmethoden an erster Stelle platziert werden, wird der Checkout-Prozess für die Mehrheit der Nutzer vereinfacht, da sie die bevorzugte Methode schnell finden und auswählen können. Dies reduziert die Zeit und den Aufwand, der für den Abschluss des Kaufs benötigt wird.</p>
+<p>Social Proof: Die Platzierung der beliebtesten Zahlungsmethoden an oberster Stelle suggeriert, dass diese Methoden von anderen Kunden häufig verwendet werden. Diese implizite Empfehlung kann zögerliche Käufer überzeugen, dass die Zahlungsmethode sicher und vertrauenswürdig ist, was ihre Bereitschaft zum Kauf erhöht.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Design: <a href="https://www.figma.com/design/zeb0AmOWRtj47QXpkGi6HM/SCH-52-%7C--%7C-Sort-checkout-payment-options-by-usage-in-checkout-payment-step?node-id=8-1866&amp;p=f&amp;t=tkA9I0FoL1rOOUWd-0">https://www.figma.com/design/zeb0AmOWRtj47QXpkGi6HM/SCH-52-%7C--%7C-Sort-checkout-payment-options-by-usage-in-checkout-payment-step?node-id=8-1866&amp;p=f&amp;t=tkA9I0FoL1rOOUWd-0</a>  <br/>
+Sheets:</p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-26">https://driperium.atlassian.net/browse/SCH-26</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-31">https://driperium.atlassian.net/browse/SCH-31</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>cl=payment</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://schiesser.com">https://schiesser.com</a>&gt; <br/>
+2. navigate to any pdp<br/>
+3. add a product to the cart<br/>
+4. proceed to checkout<br/>
+5. enter your delivery details<br/>
+6. navigate to the checkout payment page (cl=payment)</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/11ta-g9MNCkTF9I_aG9wBtQQABQ1ZCVv2/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/11ta-g9MNCkTF9I_aG9wBtQQABQ1ZCVv2/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: &lt;<a href="https://www.figma.com/design/zeb0AmOWRtj47QXpkGi6HM/SCH-52-%7C--%7C-Sort-checkout-payment-options-by-usage-in-checkout-payment-step?node-id=1905-29&amp;p=f&amp;t=0er0Byp6gPqa3W8A-0">https://www.figma.com/design/zeb0AmOWRtj47QXpkGi6HM/SCH-52-%7C--%7C-Sort-checkout-payment-options-by-usage-in-checkout-payment-step?node-id=1905-29&amp;p=f&amp;t=0er0Byp6gPqa3W8A-0</a>&gt; </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>6</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 2.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Rajan Roy</td></tr><tr><td class="lbl">Dev Estimation:</td><td>7</td></tr><tr><td class="lbl">Developer:</td><td>Amirul Islam</td></tr><tr><td class="lbl">Development Time Spent:</td><td>5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-02-12</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-04-08</td></tr><tr><td class="lbl">End date (test):</td><td>2025-05-22</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>1</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>2</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-03-06</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/?ablyft_preview=70565333_46759032">https://www.schiesser.com/?ablyft_preview=70565333_46759032</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Rafa Mir</td></tr><tr><td class="lbl">QA Estimation:</td><td>5</td></tr><tr><td class="lbl">QA Time Spent:</td><td>4</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-04-22</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>50400</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-69">SCH-69</a> Adjust order of payment methods of SCH-52<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-74">SCH-74</a> Payment method ideal is displayed when selecting niederlande as shipping country<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-79">SCH-79</a> Quick QA of test and perso<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-128">SCH-128</a> Adjust 100% perso of SCH-52 to include new payment methods</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-64 Validate SCH-52</td></tr></table><h3>Attachments:</h3><ul><li>Control_desktop.png (Rajan Roy, 20/Mar/25 11:20 AM)</li><li>Control_mobile.png (Rajan Roy, 20/Mar/25 11:20 AM)</li><li>Frame 22.png (Rajan Roy, 20/Mar/25 10:48 AM)</li><li>Variant_desktop.png (Rajan Roy, 20/Mar/25 11:20 AM)</li><li>Variant_mobile.png (Rajan Roy, 20/Mar/25 11:20 AM)</li></ul><h3>Comments (9):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rajan Roy</b> - 28/Feb/25 9:49 AM<br><p>Hi Melina Hess I picked this ticket also</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 12/Mar/25 11:43 PM<br><p>hi Rajan Roy </p>
+<p>see my comments in figma for adjustment </p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/Mar/25 4:34 PM<br><p>hi Rajan Roy </p>
+<p>design approved, pls move to handoff (if not done yet) and complete the assets </p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rajan Roy</b> - 20/Mar/25 10:48 AM<br><p>Hi​ Melina Hess, Can you please confirm that Since the Inspo mentioned creating two versions—one without pre-selection and one with pre-selection—and I have shown both. So, should both versions be included in the handoff? <br/>
+Which one has the client finalized?</p>
+<p>Also, I have removed the thumbnails of 'RECHUNG' and 'VORKASSE' in the design, which were in the control. Is that correct? </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Mar/25 10:51 AM<br><p>Rajan Roy good point, pls only the one without preselection. pls keep the thumbnaisl for rechnung and vorkasse</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rajan Roy</b> - 20/Mar/25 11:16 AM<br><p>Melina Hess Thanks, I pushed the ticket then!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 21/Mar/25 2:56 PM<br><p>Hi Melina Hess<br/>
+We need some confirmations for this test:</p>
+<ul>
+	<li>In control site, there is no radio button before the payment option “Kartenzahlung”. But in Figma design we can see that there is a radio button shown for all the payment options.<br/>
+Video demonstration - <a href="https://screenrec.com/share/f4FyMwXLUi">https://screenrec.com/share/f4FyMwXLUi</a> <br/>
+I wanted to clarify this with you, will we add a radio button before “Kartenzahlung” as shown in Figma?</li>
+	<li>In the AC there is mentioned:<br/>
+<em>”tbd with client: shall we preselect the first option? (invoice)”</em><br/>
+Can you update us on this?</li>
+</ul>
+<p>Please let us know, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Mar/25 1:01 PM<br><p>Shahan Ali Pranto </p>
+<ol>
+	<li>yes pls add radio button</li>
+	<li>no, we will not preselect anything</li>
+</ol>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafa Mir</b> - 28/Mar/25 9:55 AM (edited 28/Mar/25 10:08 AM)<br><p>Hi Melina Hess, During the time of my QA, the option “Rechnung” is missing from the control, and so I couldn’t check it in the variation. In case “Rechnung”  comes back in ctr, please create a dev task so that we can check again. we are releasing the ticket </p>
+<p>Reference Video: <a href="https://somup.com/cTeuiKsfsV">https://somup.com/cTeuiKsfsV</a> </p>
+<p>CC: Myeen Uddin Shahan Ali Pranto Amirul Islam </p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-52</p></body></html>

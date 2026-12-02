@@ -1,0 +1,81 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[ASM-8] Add trust building headerbar sitewide</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/ASM-8">ASM-8</a>] Add trust building headerbar sitewide</h2><p>Created: 12/May/25 2:02 PM &nbsp; Updated: 04/Aug/25 11:27 AM &nbsp; Resolved: 18/Jun/25 4:17 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Asmc</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Rafa Mir</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to any targeted page with a mobile device
+WHEN the user looks at the initial viewport
+THEN a new headerbar is displayed. the headerbar has 2 parts: review bar + usp slider
+AND
+WHEN the user clicks the x in the review bar
+THEN the review bar is removed. Once the review bar was manually closed by the user, the bar remains closed for the duration of the user journey.
+AND
+WHEN the user looks at the usp bar
+THEN the 2 usps auto-rotate in a 3 second rythm
+AND
+WHEN the user manually clicks the left / right arrow 
+THEN the slides update
+AND
+WHEN the user scrolls
+THEN both bars are not sticky on scroll
+AND
+GIVEN the user navigates to any targeted page with a Desktop device
+WHEN the user looks at the initial viewport
+THEN a new headerbar is displayed. The 2 USPs and the review are all shown in the same bar. So there is no need for sliding, the entire bar is fixed
+AND
+WHEN the user scrolls
+THEN the bar is not sticky on scroll</pre>
+<p><b>Add the following goals in ABlyft:</b></p>
+<ul>
+	<li>Click x in reviews bar (mobile)</li>
+	<li>Click arrow in usp bar (mobile)</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.asmc.de/&#39;&#93; <br/>
+ Shop Country: &#91;&#39;Germany&#39;&#93; <br/>
+ Language: &#91;&#39;de&#39;&#93;  <br/>
+ Page: &#91;&#39;Sitewide except checkout&#39;&#93;, <br/>
+ Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>checkout</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN auf der gesamten Website eine Headerbar mit vertrauensbildenden Faktoren wie z. B. der Gesamtbewertung (eKomi/Reviews.io), kostenlosem Versand ab 99 € und einer 31-Tage-Zufriedenheitsgarantie eingeblendet wird, <br/>
+DANN steigt der durchschnittliche Umsatz pro Nutzer (ARPU), WEIL die Leiste zentrale Kaufmotive (schnelle Lieferung, Rückgabesicherheit, Vertrauen) gezielt anspricht, Unsicherheiten abbaut und durch „Cognitive Ease“ sowie Social Proof die Kaufbereitschaft stärkt.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/aVRmN6Ks4bofIlsKYcDqmO/ASM-8-%7C-Add-trust-building-headerbar-sitewide?node-id=8-1866&amp;t=nG20elSuSp0fYxAh-1">https://www.figma.com/design/aVRmN6Ks4bofIlsKYcDqmO/ASM-8-%7C-Add-trust-building-headerbar-sitewide?node-id=8-1866&amp;t=nG20elSuSp0fYxAh-1</a> <br/>
+Desktop: <a href="https://www.figma.com/design/aVRmN6Ks4bofIlsKYcDqmO/ASM-8-%7C-Add-trust-building-headerbar-sitewide?node-id=103-111&amp;t=nG20elSuSp0fYxAh-1">https://www.figma.com/design/aVRmN6Ks4bofIlsKYcDqmO/ASM-8-%7C-Add-trust-building-headerbar-sitewide?node-id=103-111&amp;t=nG20elSuSp0fYxAh-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-6">https://driperium.atlassian.net/browse/ASM-6</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-15">https://driperium.atlassian.net/browse/ASM-15</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-5">https://driperium.atlassian.net/browse/ASM-5</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Sitewide except checkout.<br/>
+Example URLs:</p>
+<p><a href="https://www.asmc.de/">https://www.asmc.de/</a> <br/>
+<a href="https://www.asmc.de/collections/bekleidung">https://www.asmc.de/collections/bekleidung</a> <br/>
+<a href="https://www.asmc.de/collections/ausruestung">https://www.asmc.de/collections/ausruestung</a> <br/>
+<a href="https://www.asmc.de/collections/rucksaecke-taschen">https://www.asmc.de/collections/rucksaecke-taschen</a> <br/>
+<a href="https://www.asmc.de/collections/sale">https://www.asmc.de/collections/sale</a> <br/>
+<a href="https://www.asmc.de/pages/marken">https://www.asmc.de/pages/marken</a> <br/>
+<a href="https://www.asmc.de/pages/asmc-themenwelten">https://www.asmc.de/pages/asmc-themenwelten</a> <br/>
+<a href="https://www.asmc.de/products/lowa-einsatzstiefel-zephyr-gtx-mid-tf">https://www.asmc.de/products/lowa-einsatzstiefel-zephyr-gtx-mid-tf</a>  <br/>
+<a href="https://www.asmc.de/products/bundeswehr-original-bw-original-schuhputzset-gebraucht">https://www.asmc.de/products/bundeswehr-original-bw-original-schuhputzset-gebraucht</a><br/>
+<a href="https://www.asmc.de/products/schweizer-armee-schweizer-schuhputzset-gebraucht">https://www.asmc.de/products/schweizer-armee-schweizer-schuhputzset-gebraucht</a><br/>
+<a href="https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter">https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter</a><br/>
+<a href="https://www.asmc.de/products/asmc-namensbaender-5er-set-mit-flagge-flecktarn">https://www.asmc.de/products/asmc-namensbaender-5er-set-mit-flagge-flecktarn</a><br/>
+<a href="https://www.asmc.de/products/fritzsch-3d-laenderpatch">https://www.asmc.de/products/fritzsch-3d-laenderpatch</a><br/>
+<a href="https://www.asmc.de/search?q=boots&amp;options%5Bprefix%5D=last">https://www.asmc.de/search?q=boots&amp;options%5Bprefix%5D=last</a>  </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://www.asmc.de/">https://www.asmc.de/</a><br/>
+2. navigate to any page except the checkout<br/>
+3. look at the initial viewport</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1-k71Mk9tJJy0ekvPMFm7cvnva5-Kq-Q5/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1-k71Mk9tJJy0ekvPMFm7cvnva5-Kq-Q5/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: &lt;<a href="https://www.figma.com/design/aVRmN6Ks4bofIlsKYcDqmO/ASM-xx-%7C-Add-trust-building-headerbar-sitewide?node-id=1905-29&amp;p=f&amp;t=fh8jIQpSi7FFRRon-0">https://www.figma.com/design/aVRmN6Ks4bofIlsKYcDqmO/ASM-xx-%7C-Add-trust-building-headerbar-sitewide?node-id=1905-29&amp;p=f&amp;t=fh8jIQpSi7FFRRon-0</a>&gt; </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>8</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 2.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>7</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Arman Hossain</td></tr><tr><td class="lbl">Dev Estimation:</td><td>7</td></tr><tr><td class="lbl">Developer:</td><td>Miraz Khan</td></tr><tr><td class="lbl">Development Time Spent:</td><td>7</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-05-08</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-06-05</td></tr><tr><td class="lbl">End date (test):</td><td>2025-07-31</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>2</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-05-30</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.asmc.de/?ablyft_preview=58221764_80408633">https://www.asmc.de/?ablyft_preview=58221764_80408633</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Rafa Mir</td></tr><tr><td class="lbl">QA Estimation:</td><td>7</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>7</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-06-19</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>75600</td></tr><tr><td class="lbl">Sub-tasks:</td><td>ASM-19 Validate ASM-8</td></tr></table><h3>Attachments:</h3><ul><li>Control_desktop.png (Arman Hossain, 09/Jun/25 11:31 AM)</li><li>Control_mobile.png (Arman Hossain, 09/Jun/25 11:31 AM)</li><li>Desktop__variant.png (Arman Hossain, 09/Jun/25 11:31 AM)</li><li>Mobile__variant.png (Arman Hossain, 09/Jun/25 11:31 AM)</li></ul><h3>Comments (3):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/May/25 1:45 PM<br><p>hey Arman Hossain </p>
+<p>left feedback in the figma</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Jun/25 11:33 AM<br><p>Arman Hossain </p>
+<p>pls complete the assets</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafa Mir</b> - 18/Jun/25 4:17 PM<br><p>AC review is done Myeen Uddin Miraz Khan </p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/ASM-8</p></body></html>

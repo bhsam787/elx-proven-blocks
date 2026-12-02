@@ -1,0 +1,200 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[BLA-92] Add Story Menu on Homepage and Shop-Page</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/BLA-92">BLA-92</a>] Add Story Menu on Homepage and Shop-Page</h2><p>Created: 03/Apr/23 12:25 PM &nbsp; Updated: 05/Apr/24 10:38 AM &nbsp; Resolved: 17/May/23 1:38 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Blackroll</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Moinul Islam</td></tr><tr><td class="lbl">Reporter:</td><td>Service Account Jira & Airtable</td></tr><tr><td class="lbl">Creator:</td><td>Service Account Jira & Airtable</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer</td></tr><tr><td class="lbl">Experiment Type:</td><td>A/B</td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria</h3>
+<table>
+<tr>
+<td>GIVEN</td>
+<td>the user navigates to the homepage or shop-page</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>he looks at the intial viewport</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he can see a story menu with the following categories:
+<ul>
+	<li>Kissen</li>
+	<li>Schlaf</li>
+	<li>Faszienrollen</li>
+	<li>Faszientools</li>
+	<li>Sale</li>
+	<li>Bettdecken</li>
+	<li>Kissenbezüge</li>
+	<li>Outlet</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td>AND</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>he looks at the story menu</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he can see images for each category</td>
+</tr>
+<tr>
+<td>AND</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he sees on mobile devices a maximum of 4 categories in his viewport and a fifth category cropped so that he realises that he can slide to see more categories</td>
+</tr>
+<tr>
+<td>AND</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he sees on desktop devices all categories in his viewport</td>
+</tr>
+<tr>
+<td>AND</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user (only on desktop devices) hovers over a story menu category</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he sees that the image of the corresponding story menu category is zoomed a little bit</td>
+</tr>
+<tr>
+<td>AND</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user clicks on the category “Kissen”</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he is redirected to the corresponding plp <a href="https://blackroll.com/de/collections/pillow">https://blackroll.com/de/collections/pillow</a></td>
+</tr>
+<tr>
+<td>AND</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user clicks on the category “Schlaf”</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he is redirected to the corresponding plp <a href="https://blackroll.com/de/collections/sleep">https://blackroll.com/de/collections/sleep</a></td>
+</tr>
+<tr>
+<td>AND</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user clicks on the category “Faszienrollen”</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he is redirected to the corresponding plp <a href="https://blackroll.com/de/collections/foam-rollers">https://blackroll.com/de/collections/foam-rollers</a></td>
+</tr>
+<tr>
+<td>AND</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user clicks on the category “Faszientools”</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he is redirected to the corresponding plp <a href="https://blackroll.com/de/collections/fascia-tools">https://blackroll.com/de/collections/fascia-tools</a></td>
+</tr>
+<tr>
+<td>AND</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user clicks on the category “Sale”</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he is redirected to the corresponding plp <a href="https://blackroll.com/de/collections/sale">https://blackroll.com/de/collections/sale</a></td>
+</tr>
+<tr>
+<td>AND</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user clicks on the category “Bettdecken”</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he is redirected to the corresponding plp <a href="https://blackroll.com/de/collections/blankets">https://blackroll.com/de/collections/blankets</a></td>
+</tr>
+<tr>
+<td>AND</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user clicks on the category “Kissenbezüge”</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he is redirected to the corresponding plp <a href="https://blackroll.com/de/collections/pillowcases">https://blackroll.com/de/collections/pillowcases</a></td>
+</tr>
+<tr>
+<td>AND</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>WHEN</td>
+<td>the user clicks on the category “Outlet”</td>
+</tr>
+<tr>
+<td>THEN</td>
+<td>he is redirected to the corresponding plp <a href="https://blackroll.com/de/collections/second-chance">https://blackroll.com/de/collections/second-chance</a></td>
+</tr>
+</table></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><ul>
+	<li>Locales: de</li>
+	<li>Devices: All Devices</li>
+	<li>Pages: Home, Shop-Page</li>
+</ul></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p><a href="https://www.figma.com/file/goVq3FioFU044p0Ja0xRGd/BLA-92?node-id=0%3A1&amp;t=BFMUEpt1NdbZ22UP-1">https://www.figma.com/file/goVq3FioFU044p0Ja0xRGd/BLA-92?node-id=0%3A1&amp;t=BFMUEpt1NdbZ22UP-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed <b>standalone</b></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><ol>
+	<li>navigate to <a href="https://blackroll.com/de">https://blackroll.com/de</a></li>
+	<li>navigate to the homepage or shop-page</li>
+	<li>look at the initial viewport</li>
+</ol></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/14V8a-Fjv6jMliXEgYzr0VFbE1dgWOtph/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/14V8a-Fjv6jMliXEgYzr0VFbE1dgWOtph/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Airtable Base ID:</td><td>appZQlwZdPFL6xz1f</td></tr><tr><td class="lbl">Airtable Record ID:</td><td>recU9fJr62cRImqWh</td></tr><tr><td class="lbl">Assets 2: Content:</td><td><p><a href="https://drive.google.com/open?id=10lY0Tgbdhf4XD9Eg59rvwRMgSfCZMS3a&amp;authuser=vinzenz%40dripagency.de&amp;usp=drive_fs">https://drive.google.com/open?id=10lY0Tgbdhf4XD9Eg59rvwRMgSfCZMS3a&amp;authuser=vinzenz%40dripagency.de&amp;usp=drive_fs</a> </p></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0</a></p></td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Auf der Homepage (&lt;<a href="https://blackroll.com/de">https://blackroll.com/de</a>&gt;) und der Shop-Page (&lt;<a href="https://blackroll.com/de/shop">https://blackroll.com/de/shop</a>&gt;) soll ein Story Menü über der Hero-Sektion angezeigt werden, dass von der Darstellung an Insta angelehnt ist (Inspo siehe Sketch im Anhang) </p>
+<p>Bitte folgende Kategorien im Story Menü anzeigen.</p>
+<ol>
+	<li>Kissen</li>
+	<li>Schlaf</li>
+	<li>Kissenbezüge</li>
+	<li>Faszienrollen</li>
+	<li>Faszientools</li>
+	<li>Sale</li>
+	<li>Bettdecken</li>
+	<li>Outlet</li>
+</ol></td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 4.0</td></tr><tr><td class="lbl">Designer:</td><td>Vinzenz Weber</td></tr><tr><td class="lbl">Developer:</td><td>Moinul Islam</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2023-06-13</td></tr><tr><td class="lbl">Due date (Design):</td><td>2023-06-21</td></tr><tr><td class="lbl">End date (test):</td><td>2023-11-11</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>2</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>4</td></tr><tr><td class="lbl">Preview Link:</td><td><p>Variation 1: <a href="https://blackroll.com/de?ablyft_preview=37986372_42704579">https://blackroll.com/de?ablyft_preview=37986372_42704579</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Enzo Tietze</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 2.0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2023-07-05</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>102600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/BLA-101">BLA-101</a> Typo in BLA-92<br>relates to <a href="https://driperium.atlassian.net/browse/BLA-102">BLA-102</a> Bug in variant of BLA-92<br>relates to <a href="https://driperium.atlassian.net/browse/BLA-104">BLA-104</a> Bug in variant of BLA-92</td></tr><tr><td class="lbl">Sub-tasks:</td><td>BLA-100 Validate BLA-92</td></tr></table><h3>Attachments:</h3><ul><li>Bildschirmfoto 2023-04-03 um 08.48.51.png (Enzo Tietze, 03/Apr/23 12:36 PM)</li><li>Desktop_Referenz.jpg (Vinzenz Weber, 27/Apr/23 1:51 PM)</li><li>Desktop_Variante.jpg (Vinzenz Weber, 27/Apr/23 1:51 PM)</li><li>image-20230512-153149.png (Moinul Islam, 12/May/23 5:45 PM)</li><li>image-20230512-153158.png (Moinul Islam, 12/May/23 5:45 PM)</li><li>Mobile_Referenz.jpg (Vinzenz Weber, 27/Apr/23 1:51 PM)</li><li>Mobile_Variante.jpg (Vinzenz Weber, 27/Apr/23 1:51 PM)</li></ul><h3>Comments (5):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 26/Apr/23 1:59 PM<br><p>Hi Enzo Tietze  Do you want to keep any active state or selected state of a story menu in variation?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Enzo Tietze</b> - 26/Apr/23 3:02 PM<br><p>Hi Tasmi Tamanna no there should be no selected state of a story menu in the variation 🙂 <br/>
+Thank you!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 12/May/23 1:54 PM (edited 12/May/23 1:57 PM)<br><p>Hi Vinzenz Weber ..Hope you are doing well. I have left a comment on the figma design. Kindly check it and provide me with your feedback. Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Moinul Islam</b> - 12/May/23 5:45 PM<br><p>Hi Vinzenz Weber Vivien Nguyen . Hope you all are doing well. Vinzenz Weber the images in the newly provided assets are a bit larger and doesn’t contain enough spaces on all sides compared to the images of the figma design. Can you provide images which looks similar to the images in the figma design? The  screenshots of the design and variation is given here. Thank you!</p>
+<p>Design:</p>
+<p>[embedded image]</p>
+<p>Variation:</p>
+<p>[embedded image]</p>
+<p>Vivien Nguyen Do you think the images are okay? Here is the preview link: <a href="https://blackroll.com/de?ablyft_preview=37986372_42704579">https://blackroll.com/de?ablyft_preview=37986372_42704579</a></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Vivien Nguyen</b> - 15/May/23 1:20 PM (edited 15/May/23 1:21 PM)<br><p>Hi Moinul Islam, </p>
+<p>the images in variation look fine to me, no need to adjust them. Thanks for the screenshots 🙂 </p>
+<p>cc Vinzenz Weber issue can be ignored</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/BLA-92</p></body></html>

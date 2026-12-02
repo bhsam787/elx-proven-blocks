@@ -1,0 +1,62 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-1465] Add &quot;Clear Cart&quot; functionality to cart page</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-1465">SCH-1465</a>] Add &quot;Clear Cart&quot; functionality to cart page</h2><p>Created: 08/Jun/26 6:06 PM &nbsp; Updated: 24/Nov/26 3:20 PM &nbsp; Resolved: 25/Jun/26 11:52 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<p>Variation changes:</p>
+<ul>
+	<li>In this test, we will be inserting a new button on cart page</li>
+	<li>For both devices, we will display the button “Alle Artikel entfernen“ at the top right screen</li>
+	<li>When user clicks on this, a pop up will appear as given in figma</li>
+	<li>In that pop up, we will have the following things:<br/>
+Heading → Bestätigung<br/>
+Text: → Möchten Sie alle Artikel wirklich löschen?<br/>
+Dieser Vorgang kann nicht rückgängig gemacht werden.<br/>
+CTAs:<br/>
+Abbrechen → Clicking this cancels the action and keeps all items in the cart.<br/>
+Bestätigen → Clicking this confirms the action and removes all items from the cart.</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Cart Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue &#91;NEW&#93;<br/>
+Secondary Goal: Conversion Rate &#91;NEW&#93;</p>
+<p>Add the following goals in ABlyft:</p>
+<ul>
+	<li>Click Alle Artikel löschen (variant)</li>
+	<li>Click Abbrechen in delete all pop up (variant)</li>
+	<li>Click Bestätigen in delete all pop up (variant)</li>
+	<li>Click x in delete all pop up (variant)</li>
+	<li>Click trash icon to delete item (control, variant)</li>
+	<li>Click Abbrechen in delete single item pop up (control, variant)</li>
+	<li>Click Bestätigen in delete single item pop up (control, variant)</li>
+	<li>Click x in delete single item pop up (control, variant)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we introduce a "Clear Cart" functionality that allows users to remove all products from their cart with a single click,<br/>
+THEN ARPU will increase,<br/>
+BECAUSE users can quickly recover from outdated or accidentally accumulated carts and restart their shopping journey with less friction, reducing frustration and enabling a smoother path toward products that better match their current purchase intent (User Control, Recovery Facilitation).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/Mg4laoburtxPagFfp06Wm0/SCH-1465-%7C-Add-%22Clear-Cart%22-functionality-to-cart-page?node-id=8-1866&amp;t=lGQ8Y4al5CsBQs28-1">https://www.figma.com/design/Mg4laoburtxPagFfp06Wm0/SCH-1465-%7C-Add-%22Clear-Cart%22-functionality-to-cart-page?node-id=8-1866&amp;t=lGQ8Y4al5CsBQs28-1</a></p>
+<p>Desktop: <a href="https://www.figma.com/design/Mg4laoburtxPagFfp06Wm0/SCH-1465-%7C-Add-%22Clear-Cart%22-functionality-to-cart-page?node-id=103-111&amp;t=lGQ8Y4al5CsBQs28-1">https://www.figma.com/design/Mg4laoburtxPagFfp06Wm0/SCH-1465-%7C-Add-%22Clear-Cart%22-functionality-to-cart-page?node-id=103-111&amp;t=lGQ8Y4al5CsBQs28-1</a></p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed standalone</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>cart page: <a href="https://www.schiesser.com/warenkorb/">https://www.schiesser.com/warenkorb/</a></p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://schiesser.com">https://schiesser.com</a></p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://dpm-hr.dripagency.dev/issues/7763/bugs">https://dpm-hr.dripagency.dev/issues/7763/bugs</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>3.5</td></tr><tr><td class="lbl">Design Time Spent:</td><td>3.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Mohammad Shoaib</td></tr><tr><td class="lbl">Dev Estimation:</td><td>8</td></tr><tr><td class="lbl">Developer:</td><td>Juhair Islam</td></tr><tr><td class="lbl">Development Time Spent:</td><td>7</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-09-09</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-06-11</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Anshara Chowdhury</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>1.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-08-23</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>2</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-10-01</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/index.php?lang=0&amp;cl=basket&amp;redirected=1&amp;ablyft_preview=29560215_51566871">https://www.schiesser.com/index.php?lang=0&amp;cl=basket&amp;redirected=1&amp;ablyft_preview=29560215_51566871</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Imtihan Rahman</td></tr><tr><td class="lbl">QA Estimation:</td><td>4.5</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>4.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Review Request:</td><td>QA</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-06-25</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>61200</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-1479">SCH-1479</a> SCH-1465 | Add &quot;Clear Cart&quot; functionality to cart page is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1482">SCH-1482</a> SCH-1465 | Add &quot;Clear Cart&quot; functionality to cart page is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1528">SCH-1528</a> SCH-1465 | Add &quot;Clear Cart&quot; functionality to cart page is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1546">SCH-1546</a> Resolve a new Comment in SCH-1465 | Add &quot;Clear Cart&quot; functionality to cart page<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1547">SCH-1547</a> SCH-1465 | Add &quot;Clear Cart&quot; functionality to cart page is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-2202">SCH-2202</a> Adjust 100% Perso of SCH-1465 due to xmas shipping info</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-1496 Validate SCH-1465</td></tr></table><h3>Attachments:</h3><ul><li>Desktop Reference.png (Mohammad Shoaib, 15/Jun/26 5:04 PM)</li><li>Desktop_Variant.png (Mohammad Shoaib, 15/Jun/26 5:04 PM)</li><li>image-20260623-095722.png (Melina Hess, 23/Jun/26 11:57 AM)</li><li>Mobile_Reference.png (Mohammad Shoaib, 15/Jun/26 5:04 PM)</li><li>Mobile_Variant.png (Mohammad Shoaib, 15/Jun/26 5:04 PM)</li></ul><h3>Comments (4):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/Jun/26 9:53 AM<br><p>Mohammad Shoaib i commented the final screens in figma</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Jun/26 11:57 AM<br><p>hey guys small thing but: the delete icon is not aligned with the copy as in the design, can u pls adjust this:</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Imtihan Rahman</b> - 23/Jun/26 2:53 PM<br><p>HiMelina Hesswe adjusted the icon accordingly. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Jun/26 10:15 AM<br><p>preview sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-1465</p></body></html>

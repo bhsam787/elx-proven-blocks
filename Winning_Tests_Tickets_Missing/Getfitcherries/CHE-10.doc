@@ -1,0 +1,131 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[CHE-10] Add Sticky ATC Button Below Fixed Buy Box on PDP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/CHE-10">CHE-10</a>] Add Sticky ATC Button Below Fixed Buy Box on PDP</h2><p>Created: 02/Jan/26 10:44 PM &nbsp; Updated: 22/Jun/26 4:15 PM &nbsp; Resolved: 02/Mar/26 12:57 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Cherries</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Juletta Lüdiger</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>In this test, we are going to add sticky ATC section on PDPs.</li>
+	<li>It is only going to be added for Mobile devices.</li>
+	<li>The sticky ATC section should appear when scrolling past the non-sticky buy box of PDPs.</li>
+	<li>The sticky ATC section should contain:
+	<ul>
+		<li>Product title text</li>
+		<li>Product price</li>
+		<li>ATC button</li>
+	</ul>
+	</li>
+	<li>When the product title text is long, it will be wrapped into 2nd line.<br/>
+Figma design screen added for this scenario: <a href="https://screenrec.com/share/fVCPQ9x5gE">https://screenrec.com/share/fVCPQ9x5gE</a>  </li>
+	<li>If the product has a discounted price, the discounted price should also be shown in the sticky ATC section.<br/>
+Figma design screen added for this scenario: <a href="https://screenrec.com/share/31vNFhRrZu">https://screenrec.com/share/31vNFhRrZu</a> </li>
+	<li>When a product is not available, the sticky ATC section will only show the unavailable ATC state.<br/>
+It will not show the product title text or the price.<br/>
+Figma design screen added for this scenario: <a href="https://screenrec.com/share/eusqhxQvdX">https://screenrec.com/share/eusqhxQvdX</a>  <br/>
+<b>QA note:</b> please navigate the site for any unavailable products, since no such products could be found during AC writing to give as examples.</li>
+	<li>The sticky ATC section should disappear when the viewport arrives to the footer section.<br/>
+Similar to: <a href="https://www.oceansapart.com/products/nami-bra">https://www.oceansapart.com/products/nami-bra</a> </li>
+	<li>When we click on the Sticky ATC button, it should have the same left-to-right animation effect of the non-sticky ATC.<br/>
+Control video reference - <a href="https://screenrec.com/share/1isTqbv40O">https://screenrec.com/share/1isTqbv40O</a> <br/>
+After that, the product should be added to Cart and the Cart drawer should open (Control behavior)</li>
+	<li>The sticky ATC section will not be present for bundle PDPs. Bundle PDPs should be excluded from targeting.<br/>
+Example urls: <br/>
+<a href="https://getfitcherries.com/collections/bundles/products/all-lift-no-limits-4-pack-eu5"><ins>https://getfitcherries.com/collections/bundles/products/all-lift-no-limits-4-pack-eu5</ins></a> <br/>
+<a href="https://getfitcherries.com/products/bundle-product-77"><ins>https://getfitcherries.com/products/bundle-product-77</ins></a></li>
+	<li>Giftcard PDP should be excluded from targeting as well.<br/>
+Url: <a href="https://getfitcherries.com/a/givy/card/gift-card">https://getfitcherries.com/a/givy/card/gift-card</a></li>
+	<li>Please refer to the Figma for en language texts, since this test should be targeted for both de and en language.</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;www.getfitcherries.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;, &#39;UK&#39;, &#39;US&#39;, &#39;Australia&#39;, &#39;Canada&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;, &#39;en&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;<br/>
+Device: &#91;&#39;Mobile&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Exclude bundle PDPs.<br/>
+Example urls: <br/>
+<a href="https://getfitcherries.com/collections/bundles/products/all-lift-no-limits-4-pack-eu5"><ins>https://getfitcherries.com/collections/bundles/products/all-lift-no-limits-4-pack-eu5</ins></a> <br/>
+<a href="https://getfitcherries.com/products/bundle-product-77"><ins>https://getfitcherries.com/products/bundle-product-77</ins></a></p>
+<p>Exclude giftcard PDP: <a href="https://getfitcherries.com/a/givy/card/gift-card">https://getfitcherries.com/a/givy/card/gift-card</a></p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR<br/>
+Custom Goals: </p>
+<ul>
+	<li>ATC Rate (sticky + non-sticky of Variation) and (non-sticky of Control)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we add a sticky ATC button that appears after scrolling past the fixed buy box, THEN add-to-cart rate will increase, BECAUSE users won't need to scroll back up when they're ready to purchase after viewing product details.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/K3d4B6rNfsrfWyc5ReBxYJ/CHE-10-%7C-Sticky-ATC-After-Scrolling-Past-Fixed-Button?node-id=8-1866&amp;t=HaOMN2B01fs7PYn9-1">https://www.figma.com/design/K3d4B6rNfsrfWyc5ReBxYJ/CHE-10-%7C-Sticky-ATC-After-Scrolling-Past-Fixed-Button?node-id=8-1866&amp;t=HaOMN2B01fs7PYn9-1</a>  </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-14">https://driperium.atlassian.net/browse/CHE-14</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Any PDPs.<br/>
+Example URLs:</p>
+<ul>
+	<li><a href="https://getfitcherries.com/de/collections/bhs/products/adventure-push-up-bra-for-petite-sizes-eu">https://getfitcherries.com/de/collections/bhs/products/adventure-push-up-bra-for-petite-sizes-eu</a></li>
+	<li><a href="https://getfitcherries.com/de/collections/bhs/products/soft-scoop-bralette">https://getfitcherries.com/de/collections/bhs/products/soft-scoop-bralette</a></li>
+	<li><a href="https://getfitcherries.com/de/products/24-7-lift-push-up-for-petite-sizes">https://getfitcherries.com/de/products/24-7-lift-push-up-for-petite-sizes</a></li>
+	<li><a href="https://getfitcherries.com/de/products/stay-on-bra-strapless-for-petite-sizes-eu">https://getfitcherries.com/de/products/stay-on-bra-strapless-for-petite-sizes-eu</a></li>
+	<li><a href="https://getfitcherries.com/de/products/sunday-lounge-plunge-bra">https://getfitcherries.com/de/products/sunday-lounge-plunge-bra</a></li>
+	<li><a href="https://getfitcherries.com/de/collections/underwear/products/boy-short">https://getfitcherries.com/de/collections/underwear/products/boy-short</a></li>
+	<li><a href="https://getfitcherries.com/de/collections/underwear/products/essential-high-waist">https://getfitcherries.com/de/collections/underwear/products/essential-high-waist</a></li>
+	<li><a href="https://getfitcherries.com/de/collections/lounge/products/lush-lace-set">https://getfitcherries.com/de/collections/lounge/products/lush-lace-set</a></li>
+	<li><a href="https://getfitcherries.com/de/collections/lounge/products/eternal-classic-lounge-set">https://getfitcherries.com/de/collections/lounge/products/eternal-classic-lounge-set</a></li>
+	<li><a href="https://getfitcherries.com/de/products/cherries-bra-washing-bag">https://getfitcherries.com/de/products/cherries-bra-washing-bag</a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://shop.com/">https://shop.com/</a> </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1HDfnTqsAEe2u4hHdDgfueIa9Jhx3vgib/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1HDfnTqsAEe2u4hHdDgfueIa9Jhx3vgib/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a>  </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>3</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>2.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>1</td></tr><tr><td class="lbl">Designer:</td><td>Sadia Zaman Osheen</td></tr><tr><td class="lbl">Dev Estimation:</td><td>11.75</td></tr><tr><td class="lbl">Developer:</td><td>Nabin Krishan Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>11.75</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-12-19</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-02-16</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Shahan Ali Pranto</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>2.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-04-08</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>2</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>2</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-01-12</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://getfitcherries.com/collections/underwear/products/high-waisted-thong?ablyft_preview=94739703_80808173">https://getfitcherries.com/collections/underwear/products/high-waisted-thong?ablyft_preview=94739703_80808173</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Juletta Lüdiger</td></tr><tr><td class="lbl">QA Engineer:</td><td>Fariha Hasan Tonima</td></tr><tr><td class="lbl">QA Estimation:</td><td>6</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 2.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>10.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-03-02</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>99000</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/CHE-17">CHE-17</a> CHE-10 | Add Sticky ATC Button Below Fixed Buy Box on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-19">CHE-19</a> CHE-10 | Add Sticky ATC Button Below Fixed Buy Box on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-22">CHE-22</a> CHE-10 | Add Sticky ATC Button Below Fixed Buy Box on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-27">CHE-27</a> Resolve a new Comment in CHE-10 | Add Sticky ATC Button Below Fixed Buy Box on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-47">CHE-47</a> Resolve a new Comment in CHE-10 | Add Sticky ATC Button Below Fixed Buy Box on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-51">CHE-51</a> Resolve a new Comment in CHE-10 | Add Sticky ATC Button Below Fixed Buy Box on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-76">CHE-76</a> Resolve a new Comment in CHE-10 | Add Sticky ATC Button Below Fixed Buy Box on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-124">CHE-124</a> CHE-10 | Add Sticky ATC Button Below Fixed Buy Box on PDP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-242">CHE-242</a> Add NL to target segment of 100% Perso CHE-10<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-246">CHE-246</a> 100% perso CHE-10<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-287">CHE-287</a> Implement test winner of CHE-10 </td></tr><tr><td class="lbl">Sub-tasks:</td><td>CHE-24 Validate CHE-10</td></tr></table><h3>Attachments:</h3><ul><li>Reference_Mobile.png (Sadia Zaman Osheen, 08/Jan/26 1:08 PM)</li><li>Variant_Mobile.png (Sadia Zaman Osheen, 08/Jan/26 1:08 PM)</li></ul><h3>Comments (10):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 08/Jan/26 4:01 PM (edited 08/Jan/26 4:52 PM)<br><p>Hi Juletta Lüdiger <br/>
+Hope you are doing well!<br/>
+We need some confirmations for this test:</p>
+<ol>
+	<li>From the CO Handoff we see that,<br/>
+The sticky ATC button should appear when scrolling past the buy box.<br/>
+And so, will the sticky ATC button section appear when we have scrolled all the way below → to the footer section as well?<br/>
+Video reference - <a href="https://screenrec.com/share/k3QPrJe1IB">https://screenrec.com/share/k3QPrJe1IB</a>  </li>
+	<li>Will the sticky ATC button be present for bundle PDPs?<br/>
+Note that, clicking the ATC on bundle PDPs →  adds multiple products to the Cart at that same time.<br/>
+Example urls: <br/>
+<a href="https://getfitcherries.com/collections/bundles/products/all-lift-no-limits-4-pack-eu5">https://getfitcherries.com/collections/bundles/products/all-lift-no-limits-4-pack-eu5</a> <br/>
+<a href="https://getfitcherries.com/products/bundle-product-77">https://getfitcherries.com/products/bundle-product-77</a></li>
+	<li>Shall we exclude the gift-card PDP from this test? Or shall we show the sticky ATC on the giftcard PDP as well?<br/>
+Url: <a href="https://getfitcherries.com/a/givy/card/gift-card">https://getfitcherries.com/a/givy/card/gift-card</a> </li>
+	<li>The targeting info of this test is set as:<br/>
+Domain: ['<a href="http://www.getfitcherries.com">http://www.getfitcherries.com</a> ']<br/>
+Shop Country: &#91;&#39;Germany&#39;, &#39;UK&#39;, &#39;US&#39;, &#39;Australia&#39;, &#39;Canada&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;, &#39;en&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;<br/>
+Device: &#91;&#39;Mobile&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</li>
+</ol>
+<p>Please let us know if this looks good.</p>
+<p>Please let us know, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 09/Jan/26 1:02 PM<br><p>Shahan Ali Pranto </p>
+<ol>
+	<li>It should disappear when it arrives in the footer section, similar to <a href="https://www.oceansapart.com/products/nami-bra">https://www.oceansapart.com/products/nami-bra</a></li>
+	<li>For the test we should exclude bundle deals from the targeting.</li>
+	<li>Yes, please exclude giftcards as well.</li>
+	<li>Yes this is fine.</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Fariha Hasan Tonima</b> - 16/Jan/26 2:20 PM (edited 19/Jan/26 3:57 PM)<br><p>Hi Juletta Lüdiger , hope you’re doing well. <br/>
+I have two concerns to share with you:</p>
+<p>1. There is a version specific issue occurring for this test. At version26 of iOS devices on chrome browser. <br/>
+In this issue the quick ATC button appears half-cropped, and appears way earlier on viewport than it is supposed to, which is above the buy-box section. Reference video: <a href="https://screenrec.com/share/uATdOFQjqi">https://screenrec.com/share/uATdOFQjqi</a>  </p>
+<p>2. Sometimes, a delay occurs for the cart-drawer to open up when the quick ATC button is clicked. According to the developer, the slight delay is because of the manual click on the main ATC. Reference video: <a href="https://screenrec.com/share/zFf594QtsK">https://screenrec.com/share/zFf594QtsK</a>  </p>
+<p>Are these scenarios okay with you?<br/>
+Please kindly let us know about it. <br/>
+Thanks!<br/>
+cc: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 21/Jan/26 10:00 AM<br><p>Fariha Hasan Tonima </p>
+<ol>
+	<li>This could become a problem as we have mostly mobile traffic and many users are forced to update to ios26 now. Is there a way to fix this?</li>
+	<li>Unfortunately, this seems to have the wrong logic anyway. The button was not supposed to send the user to the cart - as this would skip the offer selection. It was supposed to jump back up to the fixed add to cart button instead.</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 21/Jan/26 10:42 AM (edited 21/Jan/26 10:45 AM)<br><p>Hi Juletta Lüdiger <br/>
+Hope you are doing well!<br/>
+Regarding 2,</p>
+<p>In the Figma designs, there were no instructions/notes of jumping back to the fixed ATC section when clicking on the sticky ATC button.<br/>
+Screenshot reference Figma - <a href="https://screenrec.com/share/OcAB8EJ7Wn">https://screenrec.com/share/OcAB8EJ7Wn</a>  <br/>
+And so, we kept the functionality of the sticky ATC button the same as the fixed ATC button which is: adding the product to the cart.<br/>
+We kept the functionality this way because we have developed the logic like this in all the previous sticky ATC button tests.</p>
+<p>However, we can change the functionality/logic to your requirements where: <br/>
+Clicking the sticky ATC button jumps back to the fixed ATC section.</p>
+<p>This will take some slight additional time as the requirement was not stated in the initial Figma design/note.</p>
+<p>Hope you are okay with this, thanks!</p>
+<p>cc: Nabin Krishan Chowdhury , Fariha Hasan Tonima , Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 23/Jan/26 2:10 PM<br><p>Shahan Ali Pranto Yes, then this must have gotten lost in the briefing, sorry about that!. Due to the logic of the offers that cherries has we would definitely prefer the logic to jump back to the fixed button. Please do change this functionality accordingly. It’s okay if this takes some additional time. Thank you!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Moinul Islam</b> - 30/Jan/26 11:36 AM<br><p>Hey Juletta Lüdiger as the sticky button is behaving inconsistently on IOS v 26 and above for chrome browser, we are now thinking about excluding the user using chrome on ios26. But unfortunately ablyft’s audience targeting cannot detect the browser and OS version information correctly in this specific scenario.<br/>
+I’ve asked Ablyft support to take a look into this. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Juletta Lüdiger</b> - 30/Jan/26 12:57 PM<br><p>Moinul Islam thanks for the update. If this issue is specific to chrome excluding chrome with ios26 would be fine with me as this only concerns about 2% of the traffic. I hope you are able to solve this with the ABlyft support.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Moinul Islam</b> - 03/Feb/26 4:06 PM<br><p>Flagging this untill we get the device-brower detection issue resolved from ablyft side.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Moinul Islam</b> - 20/Feb/26 3:34 PM<br><p>Nabin Krishan Chowdhury Can you please go for a custom solution as Alex suggested for now as he is taking time to change the browser detection code for ablyft?</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/CHE-10</p></body></html>

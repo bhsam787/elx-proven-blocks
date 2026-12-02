@@ -1,0 +1,119 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-1460] Change name of Oberbekleidung to loungewear + move it to first position within each gender category - sitewide</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-1460">SCH-1460</a>] Change name of Oberbekleidung to loungewear + move it to first position within each gender category - sitewide</h2><p>Created: 08/Jun/26 4:48 PM &nbsp; Updated: 03/Aug/26 10:10 AM &nbsp; Resolved: 16/Jun/26 3:56 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN user opens navi
+WHEN user looks at Oberbekleidung Damen or Oberbekleidung Herren
+THEN this category is moved to first position within the damen and herren category. all other subcategories remain same as in control. also all url linkings remain same as in control.</pre>
+<p>Add the following goals in ABlyft:</p>
+<ul>
+	<li>Click Oberbekleidung Damen (control, variant)</li>
+	<li>Click Oberbekleidung Herren (control, variant)</li>
+	<li>Click Shirts Damen (control, variant)</li>
+	<li>Click Tops (control, variant)</li>
+	<li>Click Blusen (control, variant)</li>
+	<li>Click Hosen (control, variant)</li>
+	<li>Click Pullover &amp; Jacken (control, variant)</li>
+	<li>Click Shirts Herren (control, variant)</li>
+	<li>Click Poloshirts Herren (control, variant)</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Sitewide except checkout&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>hover / click navi for first time</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue &#91;NEW&#93;<br/>
+Secondary Goal: Conversion Rate &#91;NEW&#93;</p>
+<p>Add the following goals in ABlyft:</p>
+<ul>
+	<li>Click Oberbekleidung Damen (control, variant)</li>
+	<li>Click Oberbekleidung Herren (control, variant)</li>
+	<li>Click Shirts Damen (control, variant)</li>
+	<li>Click Tops (control, variant)</li>
+	<li>Click Blusen (control, variant)</li>
+	<li>Click Hosen (control, variant)</li>
+	<li>Click Pullover &amp; Jacken (control, variant)</li>
+	<li>Click Shirts Herren (control, variant)</li>
+	<li>Click Poloshirts Herren (control, variant)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we move the Loungewear category to the first position under Menu Category 1,<br/>
+THEN ARPU will increase,<br/>
+BECAUSE navigation order strongly influences category discovery, and placing Loungewear in the most prominent position increases visibility for a high-value category, leading to more category visits, product exploration, and ultimately more revenue (Primacy Effect, Visual Hierarchy, Attention Bias).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/zCQs9YBqj9bX8bHoDE7501/SCH-1460-%7C-Change-name-of-Oberbekleidung-to-loungewear?node-id=8-1866&amp;t=xETQuNuyHX67EEmK-1">https://www.figma.com/design/zCQs9YBqj9bX8bHoDE7501/SCH-1460-%7C-Change-name-of-Oberbekleidung-to-loungewear?node-id=8-1866&amp;t=xETQuNuyHX67EEmK-1</a></p>
+<p>Desktop: <a href="https://www.figma.com/design/zCQs9YBqj9bX8bHoDE7501/SCH-1460-%7C-Change-name-of-Oberbekleidung-to-loungewear?node-id=103-111&amp;t=xETQuNuyHX67EEmK-1">https://www.figma.com/design/zCQs9YBqj9bX8bHoDE7501/SCH-1460-%7C-Change-name-of-Oberbekleidung-to-loungewear?node-id=103-111&amp;t=xETQuNuyHX67EEmK-1</a></p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with <b>All running tests</b> and</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1275">https://driperium.atlassian.net/browse/SCH-1275</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1407">https://driperium.atlassian.net/browse/SCH-1407</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-904">https://driperium.atlassian.net/browse/SCH-904</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1464">https://driperium.atlassian.net/browse/SCH-1464</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1458">https://driperium.atlassian.net/browse/SCH-1458</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1362">https://driperium.atlassian.net/browse/SCH-1362</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1459">https://driperium.atlassian.net/browse/SCH-1459</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1461">https://driperium.atlassian.net/browse/SCH-1461</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1462">https://driperium.atlassian.net/browse/SCH-1462</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1463">https://driperium.atlassian.net/browse/SCH-1463</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1465">https://driperium.atlassian.net/browse/SCH-1465</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1466">https://driperium.atlassian.net/browse/SCH-1466</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Sitewide except checkout</p>
+<p>Example</p>
+<p><b>Group 1: Homepage</b></p>
+<ul>
+	<li>&#91;+SCHIESSER Unterwäsche | Offizieller SCHIESSER Online Shop+|https://www.schiesser.com/index.php?lang=0&amp;&#93;</li>
+</ul>
+<p><b>Group 2: PDP</b></p>
+<ul>
+	<li><a href="https://www.schiesser.com/1875-damen-traegertop-doppelripp-weiss-schiesser-150-years.html"><ins>Trägertop Doppelripp weiß - SCHIESSER 150 Years</ins></a></li>
+	<li><a href="https://www.schiesser.com/herrenbekleidung-unterwaesche-boxershorts-boxershorts-2er-pack-jersey-uni-gemustert-boxershorts-multipacks-18.html"><ins>Boxershorts 2er-Pack Jersey uni / gemustert - Boxershorts Multipacks</ins></a></li>
+	<li><a href="https://www.schiesser.com/kinderbekleidung-jungen-socken-struempfe-jungensocken-5er-pack-mehrfarbig-legwear-teens-1.html"><ins>Jungensocken 5er-Pack mehrfarbig - Legwear Teens</ins></a> </li>
+	<li><a href="https://www.schiesser.com/damenbekleidung-oberbekleidung-tops-traegertop-doppelripp-admiral-schiesser-150-years.html"><ins>Trägertop Doppelripp admiral - SCHIESSER 150 Years</ins></a> </li>
+</ul>
+<p><b>Group 3: PLP</b></p>
+<ul>
+	<li>&#91;+Herrenbekleidung kaufen: Qualität &amp; Komfort | SCHIESSER+|https://www.schiesser.com/herrenbekleidung/&#93;</li>
+	<li>&#91;+Bekleidung für Damen kaufen &amp; wohlfühlen | SCHIESSER+|https://www.schiesser.com/damenbekleidung/&#93;</li>
+	<li>&#91;+Bademode für Jungen online kaufen | SCHIESSER+|https://www.schiesser.com/kinderbekleidung-jungen-bademode/&#93; </li>
+	<li>&#91;+Unterwäsche &amp; mehr - Damen, Herren &amp; Kinder im Sale | SCHIESSER+|https://www.schiesser.com/sale/&#93; </li>
+	<li>&#91;+95/5 für Kinder online kaufen | SCHIESSER+|https://www.schiesser.com/kinderbekleidung-themen-95-5/&#93; </li>
+</ul>
+<p><b>Group 4: Search Result Page</b></p>
+<ul>
+	<li>&#91;+496 Treffer für &quot;sa&quot; | SCHIESSER+|https://www.schiesser.com/index.php?stoken=5A5DB9EC&amp;lang=0&amp;cl=search&amp;searchparam=sa&amp;resulttype=products&#93; </li>
+</ul>
+<p><b>Group 5: Wishlist Page</b></p>
+<ul>
+	<li>&#91;+Meine Wunschliste | SCHIESSER+|https://www.schiesser.com/meine-wunschliste/&#93; </li>
+</ul>
+<p><b>Group 6: Cart Page</b></p>
+<ul>
+	<li>&#91;+Warenkorb | SCHIESSER+|https://www.schiesser.com/warenkorb/&#93; </li>
+</ul>
+<p><b>Group 7: Account Page</b></p>
+<ul>
+	<li>&#91;Mein Konto | SCHIESSER|https://www.schiesser.com/mein-konto/&#93; </li>
+</ul>
+<p><b>Group 8: Other Page</b></p>
+<ul>
+	<li>&#91;Home | Schiesser|https://www.schiesser.com/unternehmen/&#93; </li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://schiesser.com">https://schiesser.com</a></p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>1.5</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>1.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Mohammad Shoaib</td></tr><tr><td class="lbl">Dev Estimation:</td><td>4</td></tr><tr><td class="lbl">Developer:</td><td>Juhair Islam</td></tr><tr><td class="lbl">Development Time Spent:</td><td>3.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-06-26</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-06-18</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Salma Fariha</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>1</td></tr><tr><td class="lbl">End date (test):</td><td>2026-08-02</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-07-20</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/damenbekleidung/?ablyft_preview=76642606_10857152">https://www.schiesser.com/damenbekleidung/?ablyft_preview=76642606_10857152</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Imtihan Rahman</td></tr><tr><td class="lbl">QA Estimation:</td><td>2.5</td></tr><tr><td class="lbl">QA Time Spent:</td><td>2</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Review Request:</td><td>QA</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-07-02</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>28800</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-1474">SCH-1474</a> SCH-1460 | Change name of Oberbekleidung to loungewear + move it to first position within each gender category - sitewide is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1477">SCH-1477</a> SCH-1460 | Change name of Oberbekleidung to loungewear + move it to first position within each gender category - sitewide is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1501">SCH-1501</a> Resolve a new Comment in SCH-1460 | Change name of Oberbekleidung to loungewear + move it to first position within each gender category - sitewide<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1505">SCH-1505</a> SCH-1460 | Change name of Oberbekleidung to loungewear + move it to first position within each gender category - sitewide is Ready to Launch.</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-1492 Validate SCH-1460</td></tr></table><h3>Attachments:</h3><ul><li>Desktop Reference.png (Mohammad Shoaib, 15/Jun/26 4:30 PM)</li><li>Desktop_Variant.png (Mohammad Shoaib, 15/Jun/26 4:30 PM)</li><li>Mobile Reference.png (Mohammad Shoaib, 15/Jun/26 4:31 PM)</li><li>Mobile_Variant.png (Mohammad Shoaib, 15/Jun/26 4:30 PM)</li><li>Screenshot 2026-06-11 at 22.57.05.png (Melina Hess, 11/Jun/26 10:57 PM)</li><li>Screenshot 2026-06-17 at 15.36.56.png (Melina Hess, 17/Jun/26 3:37 PM)</li></ul><h3>Comments (5):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 11/Jun/26 10:57 PM (edited 11/Jun/26 10:58 PM)<br><p>client adjustment: no wording change necessary, cc Mohammad Shoaib </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 16/Jun/26 12:31 PM<br><p>Hi Melina Hess </p>
+<p>We have made the targeting as narrow as possible, When the user click or hover on <b>Herren / Damen</b>, targeting will get triggered.<a href="https://screenrec.com/share/SwucBJO190">https://screenrec.com/share/SwucBJO190</a> </p>
+<p>Hope this is okay with you.</p>
+<p>CC Juhair Islam </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Jun/26 12:42 PM<br><p>Salma Fariha yes thx</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Jun/26 6:05 PM<br><p>preview link sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 17/Jun/26 3:37 PM<br><p>[embedded image]</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-1460</p></body></html>

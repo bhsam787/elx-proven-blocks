@@ -1,0 +1,273 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[CHE-270] Challenge Badge Layouts on product cards - A/B/C test</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/CHE-270">CHE-270</a>] Challenge Badge Layouts on product cards - A/B/C test</h2><p>Created: 23/Apr/26 12:23 AM &nbsp; Updated: 26/Oct/26 9:15 AM &nbsp; Resolved: 06/Jun/26 12:06 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Cherries</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>In this test, we are going to update the product card badges, for both Mobile and Desktop devices.</li>
+	<li>In current control site,<br/>
+We see the product cards have the following badges: (BRA products)
+	<ul>
+		<li>'BUY 2 GET 5' badge at the top-left</li>
+		<li>'BESTSELLER', 'NOW TRENDING', 'NEW' badges abvove the product title text</li>
+		<li>Screenshot reference - <a href="https://screenrec.com/share/iO5pd6TsVx">https://screenrec.com/share/iO5pd6TsVx</a></li>
+		<li>In the test variation, we are going to remove these badges.</li>
+	</ul>
+	</li>
+	<li>In the test variation,<br/>
+We are going to add 2 full-width badges at the bottom of the product cards.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/NVChD1Kk9c">https://screenrec.com/share/NVChD1Kk9c</a>  
+	<ul>
+		<li>The 1st badge shall be: 'BUY 2 BRAS, GET 5' (for BRA products)</li>
+		<li>And the 2nd badge: 'BESTSELLER' or 'NOW TRENDING' or 'NEW' - as according to Control.<br/>
+Note:<br/>
+The 2nd badge shall always be shown in Pink color as shown in Figma.<br/>
+In the control site product cards, these badges are shown in different colors.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/5q426UbJ8N">https://screenrec.com/share/5q426UbJ8N</a>  <br/>
+We do not need to follow these badge colors.</li>
+		<li>Also note that, regarding the two full-width badges being added at the bottom of the product cards,<br/>
+The 1st badge is shown '<b>over</b>' the product card image.<br/>
+And the 2nd badge is shown '<b>below</b>' the product card image.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/fRgJKjbmvc">https://screenrec.com/share/fRgJKjbmvc</a>  </li>
+	</ul>
+	</li>
+	<li>We see that, we are updating the badges on product cards, on the PLPs.<br/>
+But similar product cards are also present on the Homepage.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/sZDz8lF0ri">https://screenrec.com/share/sZDz8lF0ri</a>  <br/>
+Therefore, we shall extend the targeting to the product cards on the Homepage, as per confirmation.</li>
+	<li>Product cards are also present on the Search results page and PDP cross-sell section.<br/>
+But they have a different layout (Bestseller, Now trending, New - these badges are not present on these product cards).
+	<ul>
+		<li>As per confirmation,<br/>
+We need to target the product cards on Search results page and PDP cross-sell, as well.<br/>
+*<b>But please note that,</b><br/>
+On these pages, these product cards will be only targeted in test Variation 2, where only the 'BUY 2 BRAS, GET 5' badge is shown only.<br/>
+(Since the 'Bestseller, Now trending, New' - these badges are not present on the product cards in these pages).</li>
+	</ul>
+	</li>
+	<li>We need to target all product cards of the site.<br/>
+And so, we see that the product cards other than the BRA products, have different badges.<br/>
+For example - <br/>
+Bundle product cards - <a href="https://screenrec.com/share/b75dxv8JOR">https://screenrec.com/share/b75dxv8JOR</a>  <br/>
+Accessory products - <a href="https://screenrec.com/share/R8YglqUwOM">https://screenrec.com/share/R8YglqUwOM</a>  <br/>
+Loungewear products - <a href="https://screenrec.com/share/LjsA6XGJKv">https://screenrec.com/share/LjsA6XGJKv</a>  <br/>
+And so,
+	<ul>
+		<li><b>For the Bundle product cards,</b><br/>
+We will show the 1st full-width badge as 'SALE'<br/>
+And the 2nd full-width badges same as the BRA products. ('BESTSELLER' or 'NOW TRENDING' or 'NEW')<br/>
+Therefore, for Bundle products, 
+		<ul>
+			<li>On PLP and Homepage:<br/>
+Both the full-width badges will be shown:<br/>
+1st badge: 'SALE'<br/>
+2nd badge: 'BESTSELLER' or 'NOW TRENDING' or 'NEW'</li>
+			<li>On Search results page and PDP cross-sell:<br/>
+Only the 1st badge will be shown: 'SALE'</li>
+		</ul>
+		</li>
+		<li><b>For the accessory and Loungewear product cards,</b><br/>
+There will not be any 1st full-width badge. (as there exists none in Control).<br/>
+For the 2nd full-width badges, we will show as according to Control text/wording, inside pink color badge. ('NEW' or 'PERFECT GIFT')<br/>
+*<b>Note:</b><br/>
+Therefore, for accessory and Loungewear products, 
+		<ul>
+			<li>On PLP and Homepage:<br/>
+These product cards will be only targeted in test Variation 1, where only the 'NEW' or 'PERFECT GIFT' badge is shown only.<br/>
+(Since the top-left badge of Control is not present on these product cards).</li>
+			<li>On Search results page and PDP cross-sell:<br/>
+These product cards will not be targeted at all, since none of the badges are present in Control.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/ENgSZa6Mbr">https://screenrec.com/share/ENgSZa6Mbr</a>  </li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li>Since we need to target 3 languages for this test: 'DE', 'EN' and 'NL',
+	<ul>
+		<li>For EN:<br/>
+All the badge texts will be shown as it is, as shown in Figma.</li>
+		<li>For DE:<br/>
+Only for the badge text: 'BUY 2 BRAS, GET 5',<br/>
+Translation text will be used: 'KAUFE 2, ERHALTE 5'<br/>
+The same English texts for all the other badges will be used here.<br/>
+('SALE', 'BESTSELLER', 'NOW TRENDING', 'NEW' and 'PERFECT GIFT')</li>
+		<li>For NL:<br/>
+Only for the badge text: 'BUY 2 BRAS, GET 5',<br/>
+Translation text will be used: 'KOOP 2, KRIJG 5'<br/>
+The same English texts for all the other badges will be used here.<br/>
+('SALE', 'BESTSELLER', 'NOW TRENDING', 'NEW' and 'PERFECT GIFT')</li>
+	</ul>
+	</li>
+	<li><b>There will be two test variations,</b>
+	<ul>
+		<li>In the test variation 1,<br/>
+Both of the 1st and 2nd full-width badges will be shown, as discussed above.</li>
+		<li>In the test variation 2,<br/>
+Only the first full-width badge will be shown.<br/>
+The second badges will not be shown, and the control’s badges will also be hidden.</li>
+	</ul>
+	</li>
+</ul>
+<p>Underwear and Swimwear product cards will not be targeted, as they do not have any badges.<br/>
+All these prodcut cards shown in these PLPs:<br/>
+<a href="https://getfitcherries.com/collections/underwear">https://getfitcherries.com/collections/underwear</a><br/>
+<a href="https://getfitcherries.com/collections/swimwear">https://getfitcherries.com/collections/swimwear</a><br/>
+(Not only in these PLPs, these product cards will also not be targeted in Homepage, Search results page and PDP cross-sell)</p>
+<p><b>Additional note:</b><br/>
+A Swimwear product card is excluded, but a Swimwear PDP can be targeted because it contains targeted product cards in the cross-sell section.<br/>
+Example URL: <a href="https://getfitcherries.com/products/bikini-1">https://getfitcherries.com/products/bikini-1</a><br/>
+Screenshot reference - <a href="https://screenrec.com/share/035MG47Syv">https://screenrec.com/share/035MG47Syv</a>  </p>
+<p>We need to set-up two different tests for this experiment.<br/>
+In ABlyft please set up one test for US only and another test for the other targeted countries.</p>
+<p>Targeted language for different countries:<br/>
+For Germany; language → DE, EN<br/>
+For Netherlands; language → NL, EN<br/>
+For Australia, Canada, UK and US; language → EN</p>
+<p>QA note:<br/>
+Please go through the site to check if the product cards are available on any other pages.</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;www.getfitcherries.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;, ‘Australia&#39;, &#39;Canada&#39;, &#39;Netherlands&#39;, &#39;US&#39;, &#39;UK&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;, &#39;en&#39;, &#39;nl&#39;&#93;<br/>
+Page: &#91;&#39;PLP&#39;, &#39;Homepage&#39;, &#39;PDP&#39;, &#39;Search Results Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>Hypothesis (Variant 1, Promo + Editorial, Stacked): <br/>
+IF we keep the promo badge as the dominant image overlay while displaying the editorial badge smaller beneath it in a clearly distinct secondary color, <br/>
+THEN the ARPU will increase<br/>
+BECAUSE establishing a clear size and color hierarchy between the two badge types reduces cognitive load, preserves the communicative value of both signals, and respects the user's scanning pattern from primary (deal) to secondary (social proof) information.</p>
+<p>Hypothesis (Variant 2, Promo Only): <br/>
+IF we remove the editorial badges entirely and retain only the promo overlay on product cards, <br/>
+THEN the ARPU will increase <br/>
+BECAUSE eliminating redundant visual elements reduces cognitive load at the browsing stage, allowing product attributes and the single deal mechanic to carry the decision - particularly effective for promo-driven traffic already primed by the announcement bar.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/WVBPIECH050KJ8EdYJABUi/CHE-270-%7C-Challenge-Badge-Layouts-on-PLP?node-id=8-1866&amp;t=UKZ6DnJfNiYXXXrU-1">https://www.figma.com/design/WVBPIECH050KJ8EdYJABUi/CHE-270-%7C-Challenge-Badge-Layouts-on-PLP?node-id=8-1866&amp;t=UKZ6DnJfNiYXXXrU-1</a>  <br/>
+Desktop: <a href="https://www.figma.com/design/WVBPIECH050KJ8EdYJABUi/CHE-270-%7C-Challenge-Badge-Layouts-on-PLP?node-id=103-111&amp;t=UKZ6DnJfNiYXXXrU-1">https://www.figma.com/design/WVBPIECH050KJ8EdYJABUi/CHE-270-%7C-Challenge-Badge-Layouts-on-PLP?node-id=103-111&amp;t=UKZ6DnJfNiYXXXrU-1</a>  </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-6">https://driperium.atlassian.net/browse/CHE-6</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-269">https://driperium.atlassian.net/browse/CHE-269</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/CHE-271">https://driperium.atlassian.net/browse/CHE-271</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Product cards in Sitewide except checkout.<br/>
+Example URLs:</p>
+<p>Homepage: <a href="https://getfitcherries.com/">https://getfitcherries.com/</a>  </p>
+<p>PLPs:</p>
+<ol>
+	<li><a href="https://getfitcherries.com/collections/bhs">https://getfitcherries.com/collections/bhs</a></li>
+	<li><a href="https://getfitcherries.com/collections/bundles">https://getfitcherries.com/collections/bundles</a></li>
+	<li><a href="https://getfitcherries.com/collections/lounge">https://getfitcherries.com/collections/lounge</a></li>
+	<li><a href="https://getfitcherries.com/collections/new-arrivals">https://getfitcherries.com/collections/new-arrivals</a></li>
+</ol>
+<p>PDPs: (cross-sell product cards section)</p>
+<ol>
+	<li><a href="https://getfitcherries.com/products/adventure-push-up-bra-for-petite-sizes-eu">https://getfitcherries.com/products/adventure-push-up-bra-for-petite-sizes-eu</a></li>
+	<li><a href="https://getfitcherries.com/products/bikini-1">https://getfitcherries.com/products/bikini-1</a></li>
+	<li><a href="https://getfitcherries.com/collections/underwear/products/classic-thong-copy">https://getfitcherries.com/collections/underwear/products/classic-thong-copy</a></li>
+	<li><a href="https://getfitcherries.com/collections/bundles/products/bestsellers-3-pack-eu5">https://getfitcherries.com/collections/bundles/products/bestsellers-3-pack-eu5</a></li>
+</ol>
+<p>Search results page: <a href="https://getfitcherries.com/search?q=black&amp;options%5Bprefix%5D=last">https://getfitcherries.com/search?q=black&amp;options%5Bprefix%5D=last</a>  </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://shop.com/">https://shop.com/</a> </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1IfJHHFpNu-Y27EKtg37HW3qpMFVXNNOk/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1IfJHHFpNu-Y27EKtg37HW3qpMFVXNNOk/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true</a>  </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>5</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 2.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Tasneem Qureshi</td></tr><tr><td class="lbl">Dev Estimation:</td><td>12</td></tr><tr><td class="lbl">Developer:</td><td>Abdoon Nur</td></tr><tr><td class="lbl">Development Time Spent:</td><td>8.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-04-17</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-05-23</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Shahan Ali Pranto</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>6.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-07-19</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>2</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-05-11</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><b>Only US:</b></p>
+<p>Variation 1: <a href="https://getfitcherries.com/?ablyft_preview=88882158_74146869&amp;ablyft_qa_token=ba0042f904d02dd2e8c3c3fd591be41d">https://getfitcherries.com/?ablyft_preview=88882158_74146869&amp;ablyft_qa_token=ba0042f904d02dd2e8c3c3fd591be41d</a> </p>
+<p>Variation 2: <a href="https://getfitcherries.com/?ablyft_preview=88882158_63476053&amp;ablyft_qa_token=ba0042f904d02dd2e8c3c3fd591be41d">https://getfitcherries.com/?ablyft_preview=88882158_63476053&amp;ablyft_qa_token=ba0042f904d02dd2e8c3c3fd591be41d</a> </p>
+<p><b>Other &#91;&#39;Germany&#39;, ‘Australia&#39;, &#39;Canada&#39;, &#39;Netherlands&#39;, &#39;UK&#39;&#93;:</b></p>
+<p>Variation 1: <a href="https://getfitcherries.com/?ablyft_preview=82003207_76882433&amp;ablyft_qa_token=ba0042f904d02dd2e8c3c3fd591be41d">https://getfitcherries.com/?ablyft_preview=82003207_76882433&amp;ablyft_qa_token=ba0042f904d02dd2e8c3c3fd591be41d</a></p>
+<p>Variation 2: <a href="https://getfitcherries.com/?ablyft_preview=82003207_24291382&amp;ablyft_qa_token=ba0042f904d02dd2e8c3c3fd591be41d">https://getfitcherries.com/?ablyft_preview=82003207_24291382&amp;ablyft_qa_token=ba0042f904d02dd2e8c3c3fd591be41d</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Fariha Hasan Tonima</td></tr><tr><td class="lbl">QA Estimation:</td><td>10</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>10</td></tr><tr><td class="lbl">Random Issue:</td><td>1</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-06-06</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>109800</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/CHE-320">CHE-320</a> CHE-270 | Challenge Badge Layouts on PLP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-333">CHE-333</a> CHE-270 | Challenge Badge Layouts on PLP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-334">CHE-334</a> Resolve a new Comment in CHE-270 | Challenge Badge Layouts on PLP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-350">CHE-350</a> Resolve a new Comment in CHE-270 | Challenge Badge Layouts on PLP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-353">CHE-353</a> Resolve a new Comment in CHE-270 | Challenge Badge Layouts on PLP<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-387">CHE-387</a> Resolve a new Comment in CHE-270 | Challenge Badge Layouts on product cards - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-389">CHE-389</a> Resolve a new Comment in CHE-270 | Challenge Badge Layouts on product cards - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-391">CHE-391</a> Resolve a new Comment in CHE-270 | Challenge Badge Layouts on product cards - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-414">CHE-414</a> CHE-270 | Challenge Badge Layouts on product cards - A/B/C test is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-538">CHE-538</a> Implement test winner CHE-270<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-656">CHE-656</a> CLONE - Implement test winner CHE-270<br>relates to <a href="https://driperium.atlassian.net/browse/CHE-833">CHE-833</a> Revert placement of badges in halloween sale theme</td></tr><tr><td class="lbl">Sub-tasks:</td><td>CHE-349 Validate CHE-270</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_reference.png (Tasneem Qureshi, 12/May/26 11:22 AM)</li><li>Desktop_variant 01.png (Tasneem Qureshi, 12/May/26 11:22 AM)</li><li>Desktop_variant 02.png (Tasneem Qureshi, 12/May/26 11:22 AM)</li><li>Mobile_reference.png (Tasneem Qureshi, 12/May/26 11:22 AM)</li><li>Mobile_Variant 1.png (Tasneem Qureshi, 12/May/26 11:22 AM)</li><li>Mobile_Variant 2.png (Tasneem Qureshi, 12/May/26 11:22 AM)</li><li>Screenshot 2026-06-01 at 11.44.13.png (Melina Hess, 01/Jun/26 11:44 AM)</li></ul><h3>Comments (13):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 07/May/26 10:19 AM<br><p>Hi Melina Hess <br/>
+Hope you are doing well!<br/>
+Please let us know if there are any updates for this ticket, so that we can move forward to stash review. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/May/26 3:40 PM<br><p>Tasneem Qureshi I commented the final screens in mobile handoff, pls adjust desktop respectively.</p>
+<p>also pls note: I want all type 2 badges in variant 2 to have the same color. so bestseller, new, trending etc must all be the pink color</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 12/May/26 1:17 PM<br><p>Hi Melina Hess <br/>
+Hope you are doing well!<br/>
+We need some confirmations for this test:</p>
+<ol>
+	<li>Referring to some recent CHE tests, do we need to set-up two different tests for this experiment?<br/>
+As per previous instruction:<br/>
+<em>''In ABlyft please set up one test for US only and another test for the other targeted countries.''</em></li>
+	<li>As per confirmation in the previous test 
+    
+                <a href="https://driperium.atlassian.net/browse/CHE-269">
+            [embedded image]
+            CHE-269
+        </a>
+                                                    Done
+            
+,<br/>
+We are setting the following targeting. <br/>
+Is this ok?<br/>
+Shop Country: &#91;&#39;Germany&#39;, &#39;Australia&#39;, &#39;Canada&#39;, &#39;Netherlands&#39;, &#39;UK&#39;, &#39;US&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;, &#39;en&#39;, &#39;nl&#39;&#93;</li>
+	<li>We see that, we are adding badges on product cards, on the PLPs.<br/>
+But we see that, similar product cards are also present on the Homepage.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/sZDz8lF0ri">https://screenrec.com/share/sZDz8lF0ri</a>  <br/>
+Therefore, shall we extend the targeting to the product cards on the Homepage?</li>
+	<li>Product cards are also present on the Search results page and PDP cross-sell section.<br/>
+But they have a different layout (Bestseller, Now trending, New - these badges are not present on these product cards).<br/>
+Therefore,
+	<ol>
+		<li>Shall we target these product cards?<br/>
+(If yes, these product cards will be shown only for test Variation 2, where only the <em>'BUY 2 BRAS, GET 5'</em> badge is shown.)<br/>
+Since the 'Bestseller, Now trending, New' - these badges are not present on these product cards.</li>
+		<li>Or, shall we not target the product cards on Search results page and PDP cross-sell?</li>
+	</ol>
+	</li>
+	<li>Shall we only target the BRA product cards?<br/>
+This is because, product cards for other product types also have the 'Bestseller, Now trending, New' badges.<br/>
+For example - bundle products - <a href="https://screenrec.com/share/a3591KkvGI">https://screenrec.com/share/a3591KkvGI</a>  <br/>
+But the top-left badge for these product cards are - 'SALE'</li>
+	<li>Since we are targetting EN,DE and NL - languages.<br/>
+Can you kindly provide us the DE and NL translation texts for the badge copy:<br/>
+'BUY 2 BRAS, GET 5'</li>
+</ol>
+<p>Please let us know, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/May/26 2:43 PM<br><p>Shahan Ali Pranto </p>
+<ol>
+	<li>yes pls</li>
+	<li>yes</li>
+	<li>yes pls</li>
+	<li>no pls include in targeting as well</li>
+	<li>pls target all products. The Sale Badge will work the same way as the buy 2 get 5 badge</li>
+	<li>DE: Kaufe 2, Erhalte 5<br/>
+NL: Koop 2 krijg 5  </li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 13/May/26 3:41 PM<br><p>Hi Melina Hess <br/>
+We have 2 more queries:</p>
+<ol>
+	<li>Regarding confirmation 4:<br/>
+Ok noted!<br/>
+We will then target the product cards on Search results page and PDP cross-sell.<br/>
+But please note that,<br/>
+These product cards will be only targeted in test Variation 2, where only the 'BUY 2 BRAS, GET 5' badge is shown.<br/>
+(Since the 'Bestseller, Now trending, New' - these badges are not present on the product cards in these pages).</li>
+	<li>Regarding the translation texts for DE and NL:<br/>
+According to Control behavior we see that, when we change the language to DE or NL,<br/>
+The badge text copy stay the same as they show in English. ('BUY 2 GET 5', 'SALE', 'BESTSELLER', 'NOW TRENDING', 'NEW'.<br/>
+And so,
+	<ol>
+		<li>Shall we keep the badge texts the same for all languages in the test? (as they are in EN) (as per control)</li>
+		<li>Or shall we use translated texts for the DE and NL languages?
+		<ul>
+			<li>If yes,<br/>
+Please provide us the DE and NL translation texts for the other badges:
+			<ol>
+				<li>'SALE'</li>
+				<li>'BESTSELLER'</li>
+				<li>'NOW TRENDING'</li>
+				<li>'NEW'</li>
+				<li>'PERFECT GIFT'</li>
+			</ol>
+			</li>
+		</ul>
+		</li>
+	</ol>
+	</li>
+</ol>
+<p>Please let us know, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/May/26 3:51 PM<br><p>Shahan Ali Pranto </p>
+<ol>
+	<li>ok</li>
+	<li>pls keep the translations for Buy 2 Get 5 as I provided above, all other badges can remain in english</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Fariha Hasan Tonima</b> - 25/May/26 12:21 PM<br><p>Hi Pascal Dietz, hope you’re doing well.</p>
+<p>I have one control issue to notify for this website.</p>
+<p>When the user is initially at the “germany” domain and “de“ language; at the end of the url parameter “/de“ gets added. When this domain and language is change to any other country, for example: Australia and language is set to “en“. The “/de“ at the end of the url parameter does not get removed and hence the variation cannot be seen. The parameter “/de“ needs to be manually removed in order to see the set on those domains and changing from germany and “de“ language. Reference video: <a href="https://screenrec.com/share/EanLkUYmfg">https://screenrec.com/share/EanLkUYmfg</a> </p>
+<p>I hope this is understable to you. Thank you.</p>
+<p>cc: Abdoon Nur </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tanjana Sabrin</b> - 26/May/26 10:59 AM<br><p>Hi Pascal Dietz Can you please confirm below? Thanks. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 26/May/26 4:57 PM<br><p>Fariha Hasan Tonima how does this affect the experiment?  </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Fariha Hasan Tonima</b> - 26/May/26 5:07 PM<br><p>Pascal Dietz basically, the test on other countries will not be visible unless you <b>manually</b> remove the “/de“ from the url and then reload the page. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pascal Dietz</b> - 27/May/26 1:13 PM<br><p>Tanjana Sabrin I am waiting for the client response</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Jun/26 11:44 AM<br><p>fyi Tanjana Sabrin Myeen Uddin </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 05/Jun/26 7:53 PM<br><p>preview sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/CHE-270</p></body></html>

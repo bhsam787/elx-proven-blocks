@@ -1,0 +1,248 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[ASM-9] Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test </title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/ASM-9">ASM-9</a>] Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test </h2><p>Created: 12/May/25 2:57 PM &nbsp; Updated: 11/Sep/26 2:12 PM &nbsp; Resolved: 20/Mar/26 1:46 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Asmc</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed, waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<p>Variant 1:</p>
+<pre>GIVEN the user navigates to a pdp with a mobile device
+WHEN the user looks at the image slider
+THEN the color selection is displayed below the image slider
+AND
+WHEN the user clicks any color
+THEN the image slider updates to that color (same as in control)</pre>
+<p>Variant 2:</p>
+<pre>GIVEN the user navigates to a pdp with a mobile device
+WHEN the user looks at the initial viewport
+THEN the poduct title, review stars, brand logo and price are displayed above the image slider. Functionalities of everything remain the same as in control.</pre>
+<p><b>Add the following goals in ABlyft:</b></p>
+<ul>
+	<li>ATC clicks</li>
+	<li>clicks on the +x (We will only track this in Control and Variation 2, since in Variation 1 we are not showing it because of the implemented slider)</li>
+</ul>
+<p><b>Confirmation updates:</b></p>
+<ul>
+	<li>For Variation 1, we see in the Figma that,<br/>
+The color swatches are shown in the same white section of the product image.<br/>
+In Figma, it is shown for a product with only 5 color swatches.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/mOHRAtSuxd">https://screenrec.com/share/mOHRAtSuxd</a>  <br/>
+But after browsing through the site, we have found many PDPs with more than 5 color swatches.<br/>
+For example - <br/>
+<a href="https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter">https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter</a> <br/>
+<a href="https://www.asmc.de/products/mil-tec-t-shirt-tarn">https://www.asmc.de/products/mil-tec-t-shirt-tarn</a>  <br/>
+For these PDPs if we click on the +X swatch, more colors fill-up the color swatches section.<br/>
+Video reference - <a href="https://screenrec.com/share/z4etSv06RT">https://screenrec.com/share/z4etSv06RT</a>  <br/>
+All these color swatches would be difficult to put inside the white section of product image. <br/>
+Therefore, we have come up with 2 solutions for this scenario:
+	<ul>
+		<li>We can place all the color swatches in the white section of product image. But note that if we expand all swatches, the product name and price will no longer be visible in the viewport.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/JxPAeiFjgr">https://screenrec.com/share/JxPAeiFjgr</a></li>
+		<li>We can show the color swatches as a slider by slightly reducing the gap in between the color swathces so that it looks like this - <a href="https://screenrec.com/share/rGT0g4fmNF">https://screenrec.com/share/rGT0g4fmNF</a><br/>
+You can find this screens in the Figma link. Please let us your thoughts regarding this situation, thanks!</li>
+	</ul>
+	</li>
+	<li>Please note that, if we approach with the silder option,<br/>
+In PDPs which have a lot of color swatches, there is a “+X” swatch at the end. Clicking this reveals the rest of the color swatches.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/Kcpwj1D85L">https://screenrec.com/share/Kcpwj1D85L</a>  <br/>
+But in the slider that we are going to implement, we will show <b>ALL</b> the available color swatches when we slide. The “+X” will not be shown.<br/>
+I hope you are okay with this!</li>
+</ul>
+<p><b>Confirmation reply:</b></p>
+<ul>
+	<li><em>slider please</em></li>
+	<li><em>yep thats ok</em></li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.asmc.de/&#39;&#93; <br/>
+Shop Country: &#91;&#39;Germany&#39;&#93; <br/>
+Language: &#91;&#39;de&#39;&#93;  <br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;, <br/>
+Device: &#91;&#39;Mobile&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN das Hauptproduktbild, die Farbvarianten (Swatches) und die Thumbnails auf der mobilen PDP zeitgleich im sichtbaren Bereich (First Viewport) dargestellt werden, <br/>
+DANN steigt der durchschnittliche Umsatz pro Nutzer (ARPU), WEIL Nutzer die visuelle Verbindung zwischen Bild und Variante sofort erfassen können, was die Produktwahrnehmung erleichtert, die Entscheidungsfindung beschleunigt und unnötiges Scrollen reduziert.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/WNwclWxFr3E08ax1I3jr6c/ASM-9-%7C-Update-above-the-fold-area-on-mobile-PDPs--Make-color-selection-more-visible-and-adjust-visu?node-id=8-1866&amp;t=6Jo3SwMaWCRQVmQQ-1">https://www.figma.com/design/WNwclWxFr3E08ax1I3jr6c/ASM-9-%7C-Update-above-the-fold-area-on-mobile-PDPs--Make-color-selection-more-visible-and-adjust-visu?node-id=8-1866&amp;t=6Jo3SwMaWCRQVmQQ-1</a></p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-15">https://driperium.atlassian.net/browse/ASM-15</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-6">https://driperium.atlassian.net/browse/ASM-6</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-3">https://driperium.atlassian.net/browse/ASM-3</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/ASM-30">https://driperium.atlassian.net/browse/ASM-30</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>All PDPs.<br/>
+Example URLs:</p>
+<p><a href="https://www.asmc.de/products/lowa-einsatzstiefel-zephyr-gtx-mid-tf">https://www.asmc.de/products/lowa-einsatzstiefel-zephyr-gtx-mid-tf</a> <br/>
+<a href="https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter">https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter</a>  <br/>
+<a href="https://www.asmc.de/products/mil-tec-t-shirt-tarn">https://www.asmc.de/products/mil-tec-t-shirt-tarn</a> <br/>
+<a href="https://www.asmc.de/products/nfd-bw-kommando-barett">https://www.asmc.de/products/nfd-bw-kommando-barett</a> <br/>
+<a href="https://www.asmc.de/products/helikon-tex-hose-utp-ripstop">https://www.asmc.de/products/helikon-tex-hose-utp-ripstop</a>  <br/>
+<a href="https://www.asmc.de/products/invadergear-hose-combat-pant-predator">https://www.asmc.de/products/invadergear-hose-combat-pant-predator</a><br/>
+<a href="https://www.asmc.de/products/mil-tec-hose-us-ranger-typ-bdu">https://www.asmc.de/products/mil-tec-hose-us-ranger-typ-bdu</a>  <br/>
+<a href="https://www.asmc.de/products/brandit-feldjacke-m65-giant">https://www.asmc.de/products/brandit-feldjacke-m65-giant</a>  <br/>
+<a href="https://www.asmc.de/products/pentagon-tactical-fleece-jacke-perseus">https://www.asmc.de/products/pentagon-tactical-fleece-jacke-perseus</a>  <br/>
+<a href="https://www.asmc.de/products/tasmanian-tiger-zubehoertasche-tac-pouch-4-horizontal">https://www.asmc.de/products/tasmanian-tiger-zubehoertasche-tac-pouch-4-horizontal</a>    </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://www.asmc.de/">https://www.asmc.de/</a><br/>
+2. navigate to a pdp<br/>
+3. look at the initial viewport</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1vRWx3i6tl63GGN5B-GAYsIkn-cGInvD8/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1vRWx3i6tl63GGN5B-GAYsIkn-cGInvD8/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: &lt;<a href="https://www.figma.com/design/WNwclWxFr3E08ax1I3jr6c/ASM-xx-%7C--Copy-?node-id=1905-29&amp;p=f&amp;t=wURaVa323dG5hcbK-0">https://www.figma.com/design/WNwclWxFr3E08ax1I3jr6c/ASM-xx-%7C--Copy-?node-id=1905-29&amp;p=f&amp;t=wURaVa323dG5hcbK-0</a>&gt; </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>6</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 5.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>7</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Mohammad Shoaib</td></tr><tr><td class="lbl">Dev Estimation:</td><td>20.5</td></tr><tr><td class="lbl">Developer:</td><td>MD. Refayet Ullah Siddique</td></tr><tr><td class="lbl">Development Time Spent:</td><td>22.25</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-05-19</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-07-20</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Shahan Ali Pranto</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>0</td></tr><tr><td class="lbl">End date (test):</td><td>2026-09-10</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>1</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>5</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>5</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-06-10</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter?ablyft_preview=41189608_62722037">https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter?ablyft_preview=41189608_62722037</a> <br/>
+<a href="https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter?ablyft_preview=41189608_97609587">https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter?ablyft_preview=41189608_97609587</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Rafiul Shan</td></tr><tr><td class="lbl">QA Estimation:</td><td>10.5</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 5.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>11.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-08-03</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>146700</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/ASM-46">ASM-46</a> Fix ASM-9 preview links<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-54">ASM-54</a> Evaluate if there is a bug in ASM-9<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-60">ASM-60</a> Check ASM-9, ASM-3  after ASD-7 has been implemented in Control <br>relates to <a href="https://driperium.atlassian.net/browse/ASM-407">ASM-407</a> Adjust ASM-9 after client feedback<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-498">ASM-498</a> ASM-9 scenario for products without reviews<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-593">ASM-593</a> Resolve a new Comment in ASM-9 | Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test <br>relates to <a href="https://driperium.atlassian.net/browse/ASM-598">ASM-598</a> ASM-9 | Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test  is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-655">ASM-655</a> Resolve a new Comment in ASM-9 | Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test <br>relates to <a href="https://driperium.atlassian.net/browse/ASM-657">ASM-657</a> Resolve a new Comment in ASM-9 | Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test <br>relates to <a href="https://driperium.atlassian.net/browse/ASM-665">ASM-665</a> Resolve a new Comment in ASM-9 | Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test <br>relates to <a href="https://driperium.atlassian.net/browse/ASM-666">ASM-666</a> Resolve a new Comment in ASM-9 | Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test <br>relates to <a href="https://driperium.atlassian.net/browse/ASM-707">ASM-707</a> ASM-9 | Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test  is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-708">ASM-708</a> Resolve a new Comment in ASM-9 | Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test <br>relates to <a href="https://driperium.atlassian.net/browse/ASM-736">ASM-736</a> Resolve a new Comment in ASM-9 | Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test <br>relates to <a href="https://driperium.atlassian.net/browse/ASM-737">ASM-737</a> Resolve a new Comment in ASM-9 | Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test <br>relates to <a href="https://driperium.atlassian.net/browse/ASM-738">ASM-738</a> Resolve a new Comment in ASM-9 | Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test <br>relates to <a href="https://driperium.atlassian.net/browse/ASM-739">ASM-739</a> ASM-9 | Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test  is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-773">ASM-773</a> Resolve a new Comment in ASM-9 | Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test <br>relates to <a href="https://driperium.atlassian.net/browse/ASM-783">ASM-783</a> Resolve a new Comment in ASM-9 | Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test <br>relates to <a href="https://driperium.atlassian.net/browse/ASM-784">ASM-784</a> ASM-9 | Update above the fold area on mobile PDPs: Make color selection more visible and adjust visual hierarchy - ABC Test  is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-908">ASM-908</a> Implement test winner v1 ASM-9</td></tr><tr><td class="lbl">Sub-tasks:</td><td>ASM-33 Validate ASM-9<br>ASM-587 Validate ASM-9</td></tr></table><h3>Attachments:</h3><ul><li>Control_mobile.png (Arman Hossain, 30/Jun/25 2:32 PM)</li><li>image-20250519-131801.png (Arman Hossain, 19/May/25 3:19 PM)</li><li>image-20260520-102206.png (Mohammad Shoaib, 20/May/26 12:22 PM)</li><li>image-20260720-094827.png (Rafiul Shan, 20/Jul/26 11:49 AM)</li><li>IMG_9023.jpeg (Melina Hess, 20/Mar/26 1:48 PM)</li><li>MicrosoftTeams-video.mp4 (Rafiul Shan, 28/Apr/26 9:25 AM)</li><li>Mobile__Variant__B.png (Arman Hossain, 30/Jun/25 2:32 PM)</li><li>Mobile__Variant__C.png (Arman Hossain, 30/Jun/25 2:32 PM)</li><li>original-1A63E210-A5F2-4E09-93E8-6D491C3F6D64.jpeg (Melina Hess, 20/May/26 10:29 AM)</li><li>original-F055DEF2-4FFB-4A83-AB46-EC56964804A8.jpeg (Melina Hess, 20/May/26 10:29 AM)</li><li>ScreenRecording_03-19-2026 19-07-29_1.mp4 (Melina Hess, 20/Mar/26 1:48 PM)</li><li>Screenshot 2026-03-23 221513.png (Md. Shohanur Rahman, 23/Mar/26 5:16 PM)</li><li>Screenshot 2026-07-16 at 11.02.27.png (Melina Hess, 16/Jul/26 11:05 AM)</li></ul><h3>Comments (55):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Arman Hossain</b> - 19/May/25 3:19 PM (edited 19/May/25 4:49 PM)<br><p>Hi Melina Hess, should I consider this? Or would it be fine if I created the design only for the two versions you wanted in the “ Specification &amp; Instruction” section? Is that test only for mobile? </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 19/May/25 8:30 PM<br><p>Arman Hossain we will do this test as an abc test as mentioned in my sketch however we will not test color swatch vs real image in this test 🙂 </p>
+<p>thanks </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Arman Hossain</b> - 20/May/25 10:21 AM<br><p>Is that test only for mobile? Melina Hess </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/May/25 11:06 AM<br><p>Arman Hossain yes</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Arman Hossain</b> - 23/May/25 5:50 PM<br><p>Melina Hess As you mentioned, it was only a mobile test, but since we explored a few variations on mobile, I went ahead and created a desktop version as well.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/May/25 3:31 PM<br><p>Hi Arman Hossain </p>
+<p>I left acomment in the figma, can u pls take a look?</p>
+<p>also lets do mobile + deskop, I also like the desktop changes u did</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Jun/25 5:13 PM<br><p>hey Ariful Islam </p>
+<p>pls see my comments in mobile + desktop</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ariful Islam</b> - 02/Jun/25 5:14 PM<br><p>Arman Hossain please see the comments from melina</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Drip Information</b> - 17/Jun/25 10:46 PM<br><p>Design Review Rejected by &lt;U08T9J1QBBN&gt;</p>
+<p>Feedback from Slack thread:<br/>
+• :wave: &lt;@U08T9J1QBBN&gt;: This design review for 
+    
+                <a href="https://driperium.atlassian.net/browse/ASM-9">
+            [embedded image]
+            ASM-9
+        </a>
+                                                    Done
+            
+ is pending feedback :art:<br/>
+• :wave: &lt;@U08T9J1QBBN&gt;: This design review for 
+    
+                <a href="https://driperium.atlassian.net/browse/ASM-9">
+            [embedded image]
+            ASM-9
+        </a>
+                                                    Done
+            
+ is pending feedback :art:<br/>
+• :wave: &lt;@U08T9J1QBBN&gt;: This design review for 
+    
+                <a href="https://driperium.atlassian.net/browse/ASM-9">
+            [embedded image]
+            ASM-9
+        </a>
+                                                    Done
+            
+ is pending feedback :art:<br/>
+• :wave: &lt;@U08T9J1QBBN&gt;: This design review for 
+    
+                <a href="https://driperium.atlassian.net/browse/ASM-9">
+            [embedded image]
+            ASM-9
+        </a>
+                                                    Done
+            
+ is pending feedback :art:<br/>
+• :wave: &lt;@U08T9J1QBBN&gt;: This design review for 
+    
+                <a href="https://driperium.atlassian.net/browse/ASM-9">
+            [embedded image]
+            ASM-9
+        </a>
+                                                    Done
+            
+ is pending feedback :art:<br/>
+• :wave: &lt;@U08T9J1QBBN&gt;: This design review for 
+    
+                <a href="https://driperium.atlassian.net/browse/ASM-9">
+            [embedded image]
+            ASM-9
+        </a>
+                                                    Done
+            
+ is pending feedback :art:</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Arman Hossain</b> - 18/Jun/25 12:52 PM<br><p>Hi Melina Hess could you please provide the client feedback on the Figma comment? </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Jun/25 1:40 PM<br><p>Arman Hossain we dont have any yet. client forgot to review this. the feedback you see below is simply the slack bot reminding the client to provide a review</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Jun/25 12:34 PM<br><p>hi Arman Hossain </p>
+<p>I have translated the clients feedback in figma comments for you</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 30/Jun/25 1:44 PM<br><p>Arman Hossain </p>
+<p>final variants:</p>
+<p>For variant 1: Mobile_<em>Variant</em>_1.2 ohne "Farbe:"</p>
+<p>for variant 2: Mobile_<em>Variant</em><em>4.2</em>_New variant: smaller title</p>
+<p>→ please leave desktop test out for now, just do mobile</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 30/Jun/25 5:08 PM<br><p>Hi Melina Hess <br/>
+We need a design confirmation for this test:</p>
+<ul>
+	<li>For Variation 1, we see in the Figma that,<br/>
+The color swatches are shown in the same white section of the product image.<br/>
+In Figma, it is shown for a product with only 5 color swatches.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/mOHRAtSuxd">https://screenrec.com/share/mOHRAtSuxd</a>  <br/>
+But after browsing through the site, we have found many PDPs with more than 5 color swatches.<br/>
+For example - <br/>
+<a href="https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter">https://www.asmc.de/products/mil-tec-rucksack-us-assault-pack-large-36-liter</a> <br/>
+<a href="https://www.asmc.de/products/mil-tec-t-shirt-tarn">https://www.asmc.de/products/mil-tec-t-shirt-tarn</a>  <br/>
+For these PDPs if we click on the +X swatch, more colors fill-up the color swatches section.<br/>
+Video reference - <a href="https://screenrec.com/share/z4etSv06RT">https://screenrec.com/share/z4etSv06RT</a>  <br/>
+All these color swatches would be difficult to put inside the white section of product image. </li>
+</ul>
+<p>Therefore, we have come up with 2 solutions for this scenario:</p>
+<ul>
+	<li>
+	<ul>
+		<li>We can place all the color swatches in the white section of product image. But note that if we expand all swatches, the product name and price will no longer be visible in the viewport.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/JxPAeiFjgr">https://screenrec.com/share/JxPAeiFjgr</a>  </li>
+		<li>We can show the color swatches as a slider by slightly reducing the gap in between the color swathces so that it looks like this - <a href="https://screenrec.com/share/rGT0g4fmNF">https://screenrec.com/share/rGT0g4fmNF</a></li>
+	</ul>
+	</li>
+</ul>
+<p>You can find this screens in the Figma link. Please let us your thoughts regarding this situation, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 30/Jun/25 10:47 PM<br><p>Shahan Ali Pranto </p>
+<p>slider please</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 01/Jul/25 10:54 AM (edited 01/Jul/25 11:25 AM)<br><p>Ok noted Melina Hess <br/>
+Please note that, if we approach with the silder option,</p>
+<p>In PDPs which have a lot of color swatches, there is a “+X” swatch at the end. Clicking this reveals the rest of the color swatches.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/Kcpwj1D85L">https://screenrec.com/share/Kcpwj1D85L</a>  <br/>
+But in the slider that we are going to implement, we will show <b>ALL</b> the available color swatches when we slide. The “+X” will not be shown.</p>
+<p>I hope you are okay with this!</p>
+<p><b>Also</b>, are there any goals in ABlyft for this test?</p>
+<p>Please let us know, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Jul/25 2:16 PM<br><p>Shahan Ali Pranto yep thats ok</p>
+<p>ah yea pls add the following goals:</p>
+<ul>
+	<li>ATC clicks</li>
+	<li>clicks on the +x</li>
+</ul></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 01/Jul/25 2:22 PM<br><p>Hi Melina Hess <br/>
+Regarding the goal: <br/>
+-&gt; clicks on the +x</p>
+<p>We will only track this in Control and Variation 2, since in Variation 1 we are not showing it because of the implemented slider.</p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Jul/25 2:36 PM<br><p>Shahan Ali Pranto yes correct</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anja Wagner</b> - 14/Jul/25 8:16 AM<br><p>Hi Rafiul Shan ,<br/>
+what is the status of the test? It is planned to go live today.</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 14/Jul/25 10:21 AM<br><p>Hi, Anja Wagner Hope you are doing well. I’ve found a few issues in this test. And, sending this ticket to the dev board. So, as soon as the dev fixes those, we can release this test. </p>
+<p>Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anja Wagner</b> - 14/Jul/25 4:39 PM<br><p>Hi Rafiul Shan, I’m doing fine. What about you?<br/>
+And about the test release: all right, I got it.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 14/Jul/25 4:45 PM<br><p>Anja Wagner I’m fine too. Thank you 😊  </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 14/Jul/25 6:31 PM<br><p>AC review is done.<br/>
+CC: Myeen Uddin MD. Refayet Ullah Siddique Moinul Islam </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Mar/26 1:48 PM<br><p>hi Rafiul Shan Myeen Uddin </p>
+<p>the client feedbacked the following:</p>
+<p>In variant one, only one color variant is displayed for the Assault Pack test products, even though there are many more available. For 23 other products, however, the variants were displayed correctly. Please take another look at this.</p>
+<p>Variant two looks good visually. The problem I see is that as soon as you select a different variant, all the thumbnail images reload. I’m not sure if this could become a performance issue.</p>
+<p>I’ve attached a photo and a video of both cases.</p>
+<p>[embedded image]</p>
+<p><object classid="clsid:02BF25D5-8C17-4B23-BC80-D3488ABDDC6B" codebase="https://www.apple.com/qtactivex/qtplugin.cab" data="/rest/api/3/attachment/content/59195?stream=true" height="380" type="video/mp4" width="872" ><param name="data" value="/rest/api/3/attachment/content/59195?stream=true"/><param name="src" value="/rest/api/3/attachment/content/59195?stream=true"/><param name="type" value="video/mp4"/><embed height="380" pluginspage="https://www.apple.com/quicktime/download/" src="/rest/api/3/attachment/content/59195?stream=true" type="video/mp4" width="872" /></object></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 23/Mar/26 8:49 AM<br><p>FYI Md. Shohanur Rahman Rafiul Shan Tanjana Sabrin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md. Shohanur Rahman</b> - 23/Mar/26 5:16 PM<br><p>Hi Melina Hess <br/>
+We couldn’t reproduce the first issue. We saw all variations for the product. </p>
+<p>[embedded image]</p>
+<p>And the second one is control issue. </p>
+<p>cc Rafiul Shan Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 23/Mar/26 5:25 PM<br><p><b>FYI:</b> Here’s the video for variation 1 and control: <a href="https://somup.com/cOe0D0Vc0SS">https://somup.com/cOe0D0Vc0SS</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 09/Apr/26 3:51 PM<br><p>preview link sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Apr/26 11:34 AM<br><p>Rafiul Shan </p>
+<p>the client feedbacked they still see the same issues as in the previous loop can u pls double check?</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 21/Apr/26 11:35 AM<br><p>Melina Hess Yeah, sure. We’ll look into it. And, will let you know if we found anything. Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 21/Apr/26 2:21 PM<br><p>Hi Melina Hess I checked both variations again. It seems the issue is occurring only on iOS devices. Need to adjust these device-specific issues. So, I'm pushing the ticket on the dev board.</p>
+<p>Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Apr/26 3:33 PM<br><p>Rafiul Shan great thanks </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md. Shohanur Rahman</b> - 27/Apr/26 1:55 PM<br><p>Melina Hess <br/>
+For the first issue (device specific), we had to adjust our development approach a bit. It should be fixed now. It would be nice if you give a quick check if everything’s okay on your side as well. </p>
+<p>As mentioned before, the second issue occurs due to control behavior. We are unable to fix that. <br/>
+cc Rafiul Shan Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 28/Apr/26 9:25 AM<br><p>Melina Hess FYI, I have checked the variations on the iOS real devices. It is working fine now. Here's the video:</p>
+<p><object classid="clsid:02BF25D5-8C17-4B23-BC80-D3488ABDDC6B" codebase="https://www.apple.com/qtactivex/qtplugin.cab" data="/rest/api/3/attachment/content/63509?stream=true" height="380" type="video/mp4" width="448" ><param name="data" value="/rest/api/3/attachment/content/63509?stream=true"/><param name="src" value="/rest/api/3/attachment/content/63509?stream=true"/><param name="type" value="video/mp4"/><embed height="380" pluginspage="https://www.apple.com/quicktime/download/" src="/rest/api/3/attachment/content/63509?stream=true" type="video/mp4" width="448" /></object></p>
+<p>However, please let us know if everything is okay from your side.</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/May/26 2:25 PM<br><p>preview link sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/May/26 10:27 AM<br><p>Rafiul Shan can u pls move this ticket to ready to launch</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 18/May/26 10:30 AM<br><p>Melina Hess done. Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/May/26 10:29 AM<br><p>Rafiul Shan Myeen Uddin </p>
+<p>the client would like an adjustment of variant 2 - she feels like the white spaces between logo, title  and reviews is currently too much. </p>
+<p>[embedded image]</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Orpon Chowdhury</b> - 20/May/26 10:31 AM<br><p>Mohammad Shoaib  can you please look into this? Thanks<br/>
+CC: Melina Hess </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 20/May/26 10:31 AM<br><p>FYI Md. Shohanur Rahman </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Shoaib</b> - 20/May/26 12:22 PM<br><p>Hi Melina Hess, could you please take a look?</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/May/26 5:22 PM<br><p>Mohammad Shoaib yes thats better</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 21/May/26 12:14 PM<br><p>Adjustment is done. </p>
+<p>Pushing the ticket directly to RTL.</p>
+<p>CC: Myeen Uddin Melina Hess </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/May/26 12:22 PM<br><p>preview link sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Jul/26 12:05 PM<br><p>another reminder sent</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Jul/26 11:05 AM<br><p>Myeen Uddin Rafiul Shan </p>
+<p>for some products in variant 2 the white spacing between title, reviews and price is still too much when the logo is bigger eg this product: <a href="https://www.asmc.de/products/hanta-universaltasche-aneto-gross?_pos=1&amp;_sid=456899448&amp;_ss=r">https://www.asmc.de/products/hanta-universaltasche-aneto-gross?_pos=1&amp;_sid=456899448&amp;_ss=r</a> </p>
+<p>→ is there a way we can decrease the logo size further to eg a fixed height?</p>
+<p>→ also can we move the sticky reviews banner a bit lower so that it doesnt overlap the brand logo?</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 16/Jul/26 11:06 AM<br><p>FYI Md. Shohanur Rahman  </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Md. Shohanur Rahman</b> - 16/Jul/26 4:38 PM<br><p>HiMelina Hess </p>
+<p>I have set the maximum height of the logo to 45px (from 60px). </p>
+<p>About the sticky review banner, it’s set at 50% of the page height. The issue is that on mobile devices with smaller screen heights, the sticky review banner collides with the logo. So, in compatibility with this test, I have made the sticky banner placement at 55% page height. </p>
+<p>Let me know if you would prefer some adjustments to the values. Thank you. <br/>
+cc Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Jul/26 10:11 PM<br><p>Md. Shohanur Rahman ok thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 20/Jul/26 11:49 AM (edited 20/Jul/26 11:50 AM)<br><p>Hi @Melina Hess, after adjusting the sticky review banner placement, it still overlaps the logo on some devices with smaller screens. Therefore, we moved the sticky banner from <b>55% to 60%</b> of the page height. Now, it looks like this, SS:</p>
+<p>[embedded image]</p>
+<p>Hope this is okay with you. Thanks</p>
+<p>CC:Md. Shohanur Rahman </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Jul/26 12:53 PM<br><p>Rafiul Shan sound sgood thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 20/Jul/26 1:14 PM<br><p>Sending the ticket to RTL. CC: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 20/Jul/26 1:28 PM<br><p>preview sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Jul/26 12:15 PM<br><p>reminder sent to client to review the test preview</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/ASM-9</p></body></html>

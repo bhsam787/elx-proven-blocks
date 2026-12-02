@@ -1,0 +1,292 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[LUC-114] Streamline Mobile Menu Hierarchy sitewide
+</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/LUC-114">LUC-114</a>] Streamline Mobile Menu Hierarchy sitewide
+</h2><p>Created: 19/Aug/25 2:14 PM &nbsp; Updated: 03/Sep/26 11:00 AM &nbsp; Resolved: 24/Oct/25 12:16 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Luca Faloni</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Mika Gilles</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>dev-at-risk, waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<hr />
+<ul>
+	<li>The layout of the entire navigation menu should be updated as per the prototype on Mobile. The design is only provided for a specific navigation item and level. But the design must be applied for every navigation item and level</li>
+	<li>For every levels of navigations, the sequence of the Control would be followed, even though it varies on the design</li>
+	<li>The layout of the images and title present on the Control on the second level of navigation should be updated as per the prototype: <a href="https://screenrec.com/share/BcEn6GyQSh">https://screenrec.com/share/BcEn6GyQSh</a> . For example, the content written over the images on the Control, should be bought below the images as in the prototype for the 2nd level of navigation and the size of the images should also be updated</li>
+	<li>For the images and titles of the 3rd level of navigation we will use the data provided on the first tab on the attached asset</li>
+	<li>The links of “View all“ for the 3rd level of navigation is provided on the second tab on the attached sheet</li>
+	<li>The “View all“ for the 2nd level of navigation is not required, so it should be removed, although its given in the figma design</li>
+	<li>Using the back arrow present on the 2nd and 3rd level of navigations, the user will get redirected to the previous level of navigation</li>
+	<li>The design of the marked content should not be updated: <a href="https://screenrec.com/share/BZKFQISdLX">https://screenrec.com/share/BZKFQISdLX</a></li>
+	<li>The item “Cashmere Joggers“ is basically a sub-category under the category “Shorts &amp; Trousers“:<a href="https://screenrec.com/share/1cwlHb9nDh">https://screenrec.com/share/1cwlHb9nDh</a> . So, in the 2nd level of navigation, it will appear like the other categories, but the arrow won’t appear for this as it redirects user directly to a page and we will place Cashmere Joggers below "Shorts" at last, as if we place it in between it would look weird as the other ones will have a arrow and it won't</li>
+	<li>We will remove the arrow from the category “Stores” present on the 1st  level of navigation as it directly redirects the user to a page</li>
+	<li>For "Lookbook", "Shop by Look" and "Luca's Selection" , the same image and title of the Control will be followed for the 1st level of navigation. But for their respective second-level of navigation no image and title should appear</li>
+	<li>For the categories/sub-categories, in which there is no level of navigation, no arrow should be provided</li>
+	<li>From the category “Looks“, the sub-categories: “Lookbooks“, “Shop By Looks“ and “Luca’s Selection“, are not clickable and from the category “About“, the sub-category “Brands“ is not clickable, so “View all“ won’t appear for these sub-categories: <a href="https://screenrec.com/share/jPZNu7O9Lq">https://screenrec.com/share/jPZNu7O9Lq</a></li>
+	<li>In the the sub-category “LOOKBOOKS”, a cursive text is present. We should update it and keep the same like the others: <a href="https://screenrec.com/share/J1ehpEbHuV">https://screenrec.com/share/J1ehpEbHuV</a></li>
+	<li>In the design, the “KIDS” category remains slightly cropped: <a href="https://screenrec.com/share/nVy8r9uz6s">https://screenrec.com/share/nVy8r9uz6s</a> , so that the user can understand there are more categories. So, in order to maintain this in every viewport, the size of category tiles should get adjusted accordingly</li>
+	<li>The entire section of the categories, or, the sub-categories, along with the arrows should be clickable</li>
+</ul>
+<hr /></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://lucafaloni.com/en/us&#39;&#93;<br/>
+Shop Country: &#91;&#39;US&#39;&#93;<br/>
+Language: &#91;&#39;en&#39;&#93;<br/>
+Page: &#91;&#39;Sitewide&#39;&#93;<br/>
+Device: &#91;&#39;Mobile&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: None</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>Trigger the experiment when the user clicks on the navigation menu</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR, CTR on toplevel category, ctr second-level category</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we streamline the mobile menu hierarchy sitewide  <br/>
+THEN the ARPU will increase  <br/>
+BECAUSE users can navigate more efficiently, reducing cognitive load and enhancing user experience (Cognitive Load Theory).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p><a href="https://www.figma.com/design/0BxrCtzFcqEpZunvMxHw1a/A-B-Tests?node-id=3534-3073&amp;t=zDHqbDppTj25SCJ5-11">https://www.figma.com/design/0BxrCtzFcqEpZunvMxHw1a/A-B-Tests?node-id=3534-3073&amp;t=zDHqbDppTj25SCJ5-11</a></p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed standalone </p></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>only us shop</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://lucafaloni.com/en/us">https://lucafaloni.com/en/us</a>&gt;<br/>
+2. opens the navigation menu</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1C1PIAsGT1bYMOXiYRXwfPPMrp0NpSh7x/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1C1PIAsGT1bYMOXiYRXwfPPMrp0NpSh7x/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Assets 2: Content:</td><td><p>Content Sheet: <a href="https://docs.google.com/spreadsheets/d/134oPLCQ-_MMP8FQVpz_o_Hvn5AHQB0yeDAy4HLp7-dA/edit?usp=sharing">https://docs.google.com/spreadsheets/d/134oPLCQ-_MMP8FQVpz_o_Hvn5AHQB0yeDAy4HLp7-dA/edit?usp=sharing</a> </p>
+<p>Images: <a href="https://drive.google.com/drive/folders/13L9X2maxNF_LzBIXP3L_Uf0UaxHU5m1i?usp=sharing">https://drive.google.com/drive/folders/13L9X2maxNF_LzBIXP3L_Uf0UaxHU5m1i?usp=sharing</a> </p></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>0</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Mika Gilles</td></tr><tr><td class="lbl">Dev Estimation:</td><td>37.5</td></tr><tr><td class="lbl">Developer:</td><td>Jasmin Akter</td></tr><tr><td class="lbl">Development Time Spent:</td><td>37</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-09-03</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-10-20</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>5.5</td></tr><tr><td class="lbl">End date (test):</td><td>2025-12-02</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>3</td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>6</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>3</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-09-25</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://lucafaloni.com/en/us?ablyft_preview=29485269_80599880">https://lucafaloni.com/en/us?ablyft_preview=29485269_80599880</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Mika Gilles</td></tr><tr><td class="lbl">QA Engineer:</td><td>Rabeya Akter</td></tr><tr><td class="lbl">QA Estimation:</td><td>12</td></tr><tr><td class="lbl">QA Time Spent:</td><td>17.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-11-03</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>217800</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/LUC-122">LUC-122</a> Resolve a new Comment in LUC-114 | Streamline Mobile Menu Hierarchy sitewide
+<br>relates to <a href="https://driperium.atlassian.net/browse/LUC-124">LUC-124</a> Resolve a new Comment in LUC-114 | Streamline Mobile Menu Hierarchy sitewide
+<br>relates to <a href="https://driperium.atlassian.net/browse/LUC-149">LUC-149</a> Resolve a new Comment in LUC-114 | Streamline Mobile Menu Hierarchy sitewide
+<br>relates to <a href="https://driperium.atlassian.net/browse/LUC-151">LUC-151</a> Resolve a new Comment in LUC-114 | Streamline Mobile Menu Hierarchy sitewide
+<br>relates to <a href="https://driperium.atlassian.net/browse/LUC-163">LUC-163</a> Resolve a new Comment in LUC-114 | Streamline Mobile Menu Hierarchy sitewide
+<br>relates to <a href="https://driperium.atlassian.net/browse/LUC-190">LUC-190</a> Resolve a new Comment in LUC-114 | Streamline Mobile Menu Hierarchy sitewide
+<br>relates to <a href="https://driperium.atlassian.net/browse/LUC-192">LUC-192</a> Resolve a new Comment in LUC-114 | Streamline Mobile Menu Hierarchy sitewide
+<br>relates to <a href="https://driperium.atlassian.net/browse/LUC-193">LUC-193</a> Resolve a new Comment in LUC-114 | Streamline Mobile Menu Hierarchy sitewide
+<br>relates to <a href="https://driperium.atlassian.net/browse/LUC-197">LUC-197</a> Resolve a new Comment in LUC-114 | Streamline Mobile Menu Hierarchy sitewide
+<br>relates to <a href="https://driperium.atlassian.net/browse/LUC-198">LUC-198</a> Resolve a new Comment in LUC-114 | Streamline Mobile Menu Hierarchy sitewide
+<br>relates to <a href="https://driperium.atlassian.net/browse/LUC-199">LUC-199</a> Resolve a new Comment in LUC-114 | Streamline Mobile Menu Hierarchy sitewide
+<br>relates to <a href="https://driperium.atlassian.net/browse/LUC-203">LUC-203</a> Small adjustments for LUC-114<br>relates to <a href="https://driperium.atlassian.net/browse/LUC-220">LUC-220</a> Hot fix for LUC-114<br>relates to <a href="https://driperium.atlassian.net/browse/LUC-227">LUC-227</a> Adjustments for LUC-114<br>relates to <a href="https://driperium.atlassian.net/browse/LUC-237">LUC-237</a> Small adjustments for LUC-114</td></tr><tr><td class="lbl">Sub-tasks:</td><td>LUC-115 Validate LUC-114</td></tr></table><h3>Attachments:</h3><ul><li>15.09.2025_14.23.38_REC.png (Tamanna Zubairi Sana, 15/Sep/25 10:33 AM)</li><li>image-20250912-061924.png (Mika Gilles, 12/Sep/25 8:20 AM)</li><li>image-20250912-061955.png (Mika Gilles, 12/Sep/25 8:20 AM)</li><li>image-20250915-060443.png (Mika Gilles, 15/Sep/25 8:05 AM)</li></ul><h3>Comments (27):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 19/Aug/25 2:14 PM<br><p>client made a design and left some commands</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 25/Aug/25 11:26 AM<br><p>Hi Mika Gilles , hope you are doing well. I need few confirmations: </p>
+<ol>
+	<li>As per the design, images should be present in the third level of navigation. In the Control, upto the second-level of navigation, images are present. So we need the images for each of the third level of navigation.</li>
+	<li>Just to re-confirm, the design for only a category is given. The design must be applied for every category, right?</li>
+	<li>In the the category “LOOKBOOKS”, a cursive text is present. Should we keep the cursive text as it is? <a href="https://screenrec.com/share/J1ehpEbHuV">https://screenrec.com/share/J1ehpEbHuV</a></li>
+	<li>Just to cross-check, the test should only get targeted on <a href="https://lucafaloni.com/en/us">https://lucafaloni.com/en/us</a>  as per the target segment, am I correct?</li>
+	<li>In the design, the “KIDS” category remains slightly cropped, so that the user can understand there are more categories. So, in order to maintain this in every viewport, the size category tiles will get adjusted accordingly. I hope that’s okay to you: <a href="https://screenrec.com/share/nVy8r9uz6s">https://screenrec.com/share/nVy8r9uz6s</a></li>
+</ol>
+<p>Kindly provide your feedback. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 25/Aug/25 11:47 AM<br><p>Tamanna Zubairi Sana </p>
+<ol>
+	<li>i ask the client</li>
+	<li>Yes</li>
+	<li>No lets make it the same as the other</li>
+	<li>yes</li>
+	<li>yes</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 25/Aug/25 12:16 PM<br><p>Tamanna Zubairi Sana They will provide us with the 3rd level images, the second level ones are already present in the original</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 25/Aug/25 2:23 PM<br><p>Mika Gilles , in that case, I am flagging the ticket until we get the images from the client. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 02/Sep/25 1:44 PM<br><p>Waiting for images from the Client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 08/Sep/25 6:34 PM<br><p>Hi Tamanna Zubairi Sana here are all images:</p>
+<p>Please find all the images needed for the test <a href="https://drive.google.com/drive/folders/13L9X2maxNF_LzBIXP3L_Uf0UaxHU5m1i?usp=sharing"><b>here</b></a>. The Titles and URLs for these images are as follows:</p>
+<p><b>SHIRTS:</b><br/>
+<b>Cotton Shirts</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1-il2Og4dbxSBJLt72aBowQ6U79UrZsXU/view?usp=drive_link">Brushed Cotton Shirts</a>: <a href="https://lucafaloni.com/shop/brushed-cotton-shirts">https://lucafaloni.com/shop/brushed-cotton-shirts</a></li>
+	<li><a href="https://drive.google.com/file/d/1Mwm0BhpAAUapGk3pWN2_DqmFd3eJ9tGV/view?usp=drive_link">Denim Shirts</a>: <a href="https://lucafaloni.com/shop/denim-shirts">https://lucafaloni.com/shop/denim-shirts</a></li>
+</ol>
+<p><b>Linen Shirts</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1uU3ERvTShMZyVr9mu8Doy1Jm7DvfrJle/view?usp=drive_link">Classic Linen Shirts</a>: <a href="https://lucafaloni.com/shop/portofino-linen-shirts">https://lucafaloni.com/shop/portofino-linen-shirts</a></li>
+	<li><a href="https://drive.google.com/file/d/1rRmloATt44gizsLmkw6u1f1NIjHDVGeJ/view?usp=drive_link">Linen Shirts</a>: <a href="https://lucafaloni.com/shop/linen-shirts">https://lucafaloni.com/shop/linen-shirts</a></li>
+</ol>
+<p><b>Silk-Cotton Shirts</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1PSHm3bsDfaqEmWpYerlND3hJhWimbDDu/view?usp=drive_link">Silk-Cotton Piqué Shirts</a>: <a href="https://lucafaloni.com/shop/silk-cotton-pique-shirts">https://lucafaloni.com/shop/silk-cotton-pique-shirts</a></li>
+	<li><a href="https://drive.google.com/file/d/1o-XBOwO21BNh05354Renm-4-DpftLmrc/view?usp=drive_link">Silk-Cotton</a>: <a href="https://lucafaloni.com/shop/silk-cotton">https://lucafaloni.com/shop/silk-cotton</a></li>
+</ol>
+<p><b>POLOS &amp; T-SHIRTS:</b><br/>
+<b>Long-Sleeved Polos</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1evT7Ct-XkU8wVMTFB3u_KZNGDDy1ZwIp/view?usp=drive_link">Cashmere Polos</a>: <a href="https://lucafaloni.com/shop/cashmere-polo-sweaters">https://lucafaloni.com/shop/cashmere-polo-sweaters</a></li>
+	<li><a href="https://drive.google.com/file/d/1sPvzsTWmsCLRtLyJG1h8HEddWm-rRX0U/view?usp=drive_link">Silk-Cashmere Polos</a>: <a href="https://lucafaloni.com/shop/silk-cashmere-polos">https://lucafaloni.com/shop/silk-cashmere-polos</a></li>
+</ol>
+<p><b>Short-Sleeved Polos</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1KSONbeprmnscCHtl74rE-phbeIL2Ntiu/view?usp=drive_link">Knitted Cotton Polos</a>: <a href="https://lucafaloni.com/shop/knitted-cotton-polos">https://lucafaloni.com/shop/knitted-cotton-polos</a></li>
+	<li><a href="https://drive.google.com/file/d/1dxLH8Adh1Zzz5oiI6DQ4ijy-rInf2uIN/view?usp=drive_link">Classic Piqué Polos</a>: <a href="https://lucafaloni.com/shop/classic-pique-polos">https://lucafaloni.com/shop/classic-pique-polos</a></li>
+</ol>
+<p><b>T-Shirts</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1n2jjBqtieWsXT-L743FhUzGY0qEPtzxO/view?usp=drive_link">Cashmere-Cotton T-Shirts</a>: <a href="https://lucafaloni.com/shop/cashmere-cotton-t-shirts">https://lucafaloni.com/shop/cashmere-cotton-t-shirts</a></li>
+	<li><a href="https://drive.google.com/file/d/1_806BoARcfkVp_IlLDWO-EY1DcPqWX_7/view?usp=drive_link">Silk-Cotton T-Shirts</a>: <a href="https://lucafaloni.com/shop/silk-cotton-t-shirts">https://lucafaloni.com/shop/silk-cotton-t-shirts</a></li>
+</ol>
+<p><b>KNITWEAR:</b><br/>
+<b>2-Ply Cashmere</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1Jdc9YsIChHdQY7NOFsSbuI9i_vbcobas/view?usp=drive_link">Zip Layers</a>: <a href="https://lucafaloni.com/shop/zip-layers">https://lucafaloni.com/shop/zip-layers</a></li>
+	<li><a href="https://drive.google.com/file/d/1oPtNZhJ0xYubTaa2DPsJHJNd195QjxBg/view?usp=drive_link">Jumpers</a>: <a href="https://lucafaloni.com/shop/jumpers">https://lucafaloni.com/shop/jumpers</a></li>
+</ol>
+<p><b>4-Ply Cashmere</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1zhegfU_krxAkyARIX9xWNd2TnbHP0RWn/view?usp=drive_link">Country Crew Necks</a>: <a href="https://lucafaloni.com/shop/cashmere-country-crew-necks">https://lucafaloni.com/shop/cashmere-country-crew-necks</a></li>
+	<li><a href="https://drive.google.com/file/d/1jEzrsrtx9nDa-3T_kveuuhz-mndMriNW/view?usp=drive_link">Chunky Knit Cashmere</a>: <a href="https://lucafaloni.com/shop/chunky-knit-cashmere">https://lucafaloni.com/shop/chunky-knit-cashmere</a></li>
+</ol>
+<p><b>TROUSERS &amp; SHORTS</b><br/>
+<b>Chinos</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1c10sOzQqKXo-xO_feu2uNgIOQk4wCKg4/view?usp=drive_link">Mid-weight Cotton Chinos</a>: <a href="https://lucafaloni.com/shop/cortina-cotton-chinos">https://lucafaloni.com/shop/cortina-cotton-chinos</a></li>
+	<li><a href="https://drive.google.com/file/d/1OUYBCXvIQL6pYLGgqYPiA4tlXFwcK15y/view?usp=drive_link">Lightweight Cotton Chinos</a>: <a href="https://lucafaloni.com/shop/lightweight-cotton-chinos">https://lucafaloni.com/shop/lightweight-cotton-chinos</a></li>
+</ol>
+<p><b>Jeans</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1h1bnhpDOcwLAqaBvqFo-zPxH6lkLQiLW/view?usp=drive_link">Cashmere-Denim</a>: <a href="https://lucafaloni.com/shop/cashmere-denim-jeans">https://lucafaloni.com/shop/cashmere-denim-jeans</a></li>
+	<li><a href="https://drive.google.com/file/d/1hfXQgQNAso2uR95VAw96VIv3N02CLV5y/view?usp=drive_link">Classic Jeans</a>: <a href="https://lucafaloni.com/shop/classic-jeans">https://lucafaloni.com/shop/classic-jeans</a></li>
+</ol>
+<p><b>Pleated Trousers</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1sDlJLEtprKJWxNANdOBwW6GYmptYoNhv/view?usp=drive_link">Mid-weight Wool Trousers</a>: <a href="https://lucafaloni.com/shop/medium-weight-wool-trousers">https://lucafaloni.com/shop/medium-weight-wool-trousers</a></li>
+	<li><a href="https://drive.google.com/file/d/19fzxfqw2vDt_NKpfP8WNWQxgjdTRmZcK/view?usp=drive_link">Lightweight Wool Trousers</a>: <a href="https://lucafaloni.com/shop/lightweight-wool-trousers">https://lucafaloni.com/shop/lightweight-wool-trousers</a></li>
+</ol>
+<p><b>Linen Trousers</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1V9544KgWHeYzpoNPEcG7S3PqFXirxvj6/view?usp=drive_link">Linen-Cotton Trousers</a>: <a href="https://lucafaloni.com/shop/linen-cotton-trousers">https://lucafaloni.com/shop/linen-cotton-trousers</a></li>
+	<li><a href="https://drive.google.com/file/d/1SCfDJLOGpIwOGm6QGrvHbFwo2zMdf02N/view?usp=drive_link">Linen Trousers</a>: <a href="https://lucafaloni.com/shop/linen-trousers">https://lucafaloni.com/shop/linen-trousers</a></li>
+</ol>
+<p><b>Shorts</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/14FpUqUz_tM4B_szhPy2Kc9sHen6dL2f6/view?usp=drive_link">Cotton Shorts</a>: <a href="https://lucafaloni.com/shop/cotton-shorts">https://lucafaloni.com/shop/cotton-shorts</a></li>
+	<li><a href="https://drive.google.com/file/d/1zLzWD4_ix_Py4f6ucEDbx9fs0ejwci2Y/view?usp=drive_link">Bermuda Linen Shorts</a>: <a href="https://lucafaloni.com/shop/bermuda-linen-shorts">https://lucafaloni.com/shop/bermuda-linen-shorts</a></li>
+</ol>
+<p><b>JACKETS &amp; SUITS</b><br/>
+<b>Jackets</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1hVdxe1FQq8udSSM2jFyBEI89bJtqHINU/view?usp=drive_link">Bomber Jackets</a>: <a href="https://lucafaloni.com/shop/classic-bomber-jackets">https://lucafaloni.com/shop/classic-bomber-jackets</a></li>
+	<li><a href="https://drive.google.com/file/d/1VZWE9IMQ0CJcP_q9gFtwBYqk26GBYrFg/view?usp=drive_link">Racer Jackets</a>: <a href="https://lucafaloni.com/shop/racer-jackets">https://lucafaloni.com/shop/racer-jackets</a></li>
+</ol>
+<p><b>Blazers</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1sXqWLFvqN-9nvV9h8wQfLbr5cv2PkX5o/view?usp=drive_link">Cashmere Blazers</a>: <a href="https://lucafaloni.com/shop/cashmere-blazers">https://lucafaloni.com/shop/cashmere-blazers</a></li>
+	<li><a href="https://drive.google.com/file/d/1z829SppvV6rYMzxXdLIFJwIDdhiG9onT/view?usp=drive_link">Wool Blazers</a>: <a href="https://lucafaloni.com/shop/wool-blazers">https://lucafaloni.com/shop/wool-blazers</a></li>
+</ol>
+<p><b>Suits</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1lpzQ9DhxyfT707tZ3eDuwod4Odn01oyD/view?usp=drive_link">Wool Suits</a>: <a href="https://lucafaloni.com/shop/wool-suits">https://lucafaloni.com/shop/wool-suits</a></li>
+	<li><a href="https://drive.google.com/file/d/10c9h71HV2cIyQYYxUv15F3byx_aegPBV/view?usp=drive_link">Linen Suits</a>: <a href="https://lucafaloni.com/shop/linen-suits">https://lucafaloni.com/shop/linen-suits</a></li>
+</ol>
+<p><b>ACCESSORIES</b><br/>
+<b>Bags &amp; Wallets</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1izTzD4Tee9CYdFbxn3RNYu_I0IXxA9zj/view?usp=drive_link">Weekender</a>: <a href="https://lucafaloni.com/shop/weekenders">https://lucafaloni.com/shop/weekenders</a></li>
+	<li><a href="https://drive.google.com/file/d/1ovrU0dk88JkO4TVS0gVhXyr0bSBwV_GU/view?usp=drive_link">Leather</a>: <a href="https://lucafaloni.com/shop/leather">https://lucafaloni.com/shop/leather</a></li>
+</ol>
+<p><b>Belts &amp; Gloves</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1SReP6vb140Wg-vB4-u1hOYNAys4AMHQ-/view?usp=drive_link">Calf Leather Belts</a>: <a href="https://lucafaloni.com/shop/black-calf-leather-belt">https://lucafaloni.com/shop/black-calf-leather-belt</a></li>
+	<li><a href="https://drive.google.com/file/d/1mQ2SbOTSN7J1yEMN2z8SVQpkfiWnbXGo/view?usp=drive_link">Nubuck Leather Gloves</a>: <a href="https://lucafaloni.com/shop/navy-blue-cashmere-lined-nubuck-leather-gloves">https://lucafaloni.com/shop/navy-blue-cashmere-lined-nubuck-leather-gloves</a></li>
+</ol>
+<p><b>Hats</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1Ap3ef8dFMdatUjNp4wOl31nce35DgRMY/view?usp=drive_link">Cashmere Baseball Caps</a>: <a href="https://lucafaloni.com/shop/cashmere-baseball-caps">https://lucafaloni.com/shop/cashmere-baseball-caps</a></li>
+	<li><a href="https://drive.google.com/file/d/1IOlVyjWIVjVr-63GTQqGdcSm4cOd2Q-i/view?usp=drive_link">Cashmere Beanies</a>: <a href="https://lucafaloni.com/shop/chunky-knit-cashmere-beanies">https://lucafaloni.com/shop/chunky-knit-cashmere-beanies</a></li>
+</ol>
+<p><b>Scarves</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/1jgXTwoCdkkenuYzbvNyNYm4R5No7iyDY/view?usp=drive_link">Cashmere Scarves</a>: <a href="https://lucafaloni.com/shop/cashmere-scarves">https://lucafaloni.com/shop/cashmere-scarves</a></li>
+	<li><a href="https://drive.google.com/file/d/1RsO42-rqOcMtzrKK2PPV4GjAme1aa9RI/view?usp=drive_link">Silk-Cashmere Scarves</a>: <a href="https://lucafaloni.com//shop/silk-cashmere-scarves">https://lucafaloni.com//shop/silk-cashmere-scarves</a></li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 11/Sep/25 3:29 PM (edited 19/Sep/25 4:31 PM)<br><p>As discussed with <b>Mika over huddle</b>:</p>
+<ol>
+	<li>The content written over the images on the Control, should be bought below the images as in the prototype for the second level of navigation</li>
+	<li>For the third level of navigation, the title of the images should be as per the given asset.</li>
+	<li>The trigger condition of the test should be “Trigger the experiment when the user clicks on the navigation menu“</li>
+	<li>The design of the marked content should not be updated: <a href="https://app.screencast.com/QkqtTdRCcyPXG">https://app.screencast.com/QkqtTdRCcyPXG</a></li>
+	<li>Waiting for the following confirmations from client:
+	<ol>
+		<li>A new content “Digital gift“ card and “physical gift card“ is added below on the Control, what should be done for this case?</li>
+		<li>The Content for <b>Knitwear: Silk-Cashmere, Looks, About</b> are not given. We need the title and images for all these.</li>
+		<li>We need the links for “View all“ for all the categories and sub-categories</li>
+		<li>Need confirmation regarding the sequence of the categories and sub-categories</li>
+		<li>We need confirmation regarding this: <a href="https://screenrec.com/share/y3BjJZuGSl">https://screenrec.com/share/y3BjJZuGSl</a> . The alignment is weird, its not properly understandable that “Cashmere Joggers“ is a sub-category of the category “Shorts“ or not</li>
+	</ol>
+	</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 11/Sep/25 3:30 PM<br><p>Waiting for Client Confirmation</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 12/Sep/25 8:20 AM<br><p>Tamanna Zubairi Sana client feedback:</p>
+<p>1. Yes please use the order I've shared with you since Stefano's is just an example. We've changed the structure of our nav menu due to the transition in season. → okay so the structure he send us.</p>
+<p>2.  For the Silk-Cashmere section:<br/>
+<b>KNITWEAR:</b><br/>
+<b>Silk-Cashmere</b></p>
+<ol>
+	<li><a href="https://drive.google.com/file/d/15AdqygrbbWR3n75xpVEKN48wxsBpOVmp/view?usp=drive_link">Knitted Polos:</a> <a href="https://lucafaloni.com/shop/silk-cashmere-polos">https://lucafaloni.com/shop/silk-cashmere-polos</a>
+	<ol>
+		<li><a href="https://drive.google.com/file/d/1oMcwZf2GPs6ruYkV73TijYA5wWF_YD5M/view?usp=drive_link">Silk-Cashmere</a>: <a href="https://lucafaloni.com/shop/silk-cashmere-knitwear">https://lucafaloni.com/shop/silk-cashmere-knitwear</a></li>
+	</ol>
+	</li>
+	<li><b>2-Ply Cashmere</b>
+	<ol>
+		<li><a href="https://drive.google.com/file/d/1Jdc9YsIChHdQY7NOFsSbuI9i_vbcobas/view?usp=drive_link">Zip Layers</a>: <a href="https://lucafaloni.com/shop/zip-layers">https://lucafaloni.com/shop/zip-layers</a></li>
+		<li><a href="https://drive.google.com/file/d/1oPtNZhJ0xYubTaa2DPsJHJNd195QjxBg/view?usp=drive_link">Jumpers</a>: <a href="https://lucafaloni.com/shop/jumpers">https://lucafaloni.com/shop/jumpers</a></li>
+	</ol>
+	</li>
+	<li><b>4-Ply Cashmere</b>
+	<ol>
+		<li><a href="https://drive.google.com/file/d/1zhegfU_krxAkyARIX9xWNd2TnbHP0RWn/view?usp=drive_link">Country Crew Necks</a>: <a href="https://lucafaloni.com/shop/cashmere-country-crew-necks">https://lucafaloni.com/shop/cashmere-country-crew-necks</a></li>
+		<li><a href="https://drive.google.com/file/d/1jEzrsrtx9nDa-3T_kveuuhz-mndMriNW/view?usp=drive_link">Chunky Knit Cashmere</a>: <a href="https://lucafaloni.com/shop/chunky-knit-cashmere">https://lucafaloni.com/shop/chunky-knit-cashmere</a></li>
+	</ol>
+	</li>
+</ol>
+<ol>
+	<li>For the Joggers:<br/>
+<a href="https://drive.google.com/file/d/1_ly7q1En-E2iLo2v0YWcstk9gmtBn0aR/view?usp=drive_link">Loungewear</a>: <a href="https://lucafaloni.com/shop/loungewear">https://lucafaloni.com/shop/loungewear</a></li>
+	<li>For Looks:<br/>
+<a href="https://drive.google.com/file/d/1EnzKB25nV_u1qepdhvouUzBlD_chSCr1/view?usp=drive_link">Mid-Season Icons</a>: <a href="https://lucafaloni.com/pages/mid-season-icons">https://lucafaloni.com/pages/mid-season-icons</a> </li>
+</ol>
+<p>FYI this image is already in place on the current dropdown but we won't have images for the "Loobook", "Shop by Look", "Luca's Selection" sections</p>
+<p>So the image I sent you is for this part of the menu</p>
+<p>[embedded image]</p>
+<ol>
+	<li>Please leave those blank</li>
+</ol>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 12/Sep/25 1:19 PM (edited 19/Sep/25 4:34 PM)<br><p>As discussed with Mika over huddle:</p>
+<ol>
+	<li>For every levels of navigations, the sequence of the Control would be followed, even though it varies on the design</li>
+	<li>For "Loobook", "Shop by Look" and "Luca's Selection" , the same image and content of the Control will be followed. But for their respective second-level of navigation no image and content should appear</li>
+	<li>The arrow for the category “Stores“ should be removed</li>
+	<li>For the categories/sub-categories, in which there is no level of navigation, no arrow should be provided</li>
+	<li>“Cashmere Joggers“ is directly a sub-category under the category “Trousers &amp; Shirt“. In the Control, its not highlighted according as others. So, we will update it in the test accordingly. And there will be no arrow for this sub-category as it’s a direct link. We would place Cashmere Joggers below "Shorts" at last, as if we place it in between it would look weird as the other ones will have a arrow and it won't</li>
+	<li>We will leave the contents:  “Digital gift“ card and “physical gift card“ as it is</li>
+	<li>Waiting for links for “View all“</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 15/Sep/25 8:05 AM<br><p>Tamanna Zubairi Sana client feedback to 7:</p>
+<p>For now  ‘view all’ refers to the desktop second level (the title highlighted in the screenshot.. for example in Shirts)</p>
+<p>[embedded image]</p>
+<p>so, in the sample above, on MOBILE we will have the menu SHIRTS without ‘view all’, while in the menu COTTON SHIRTS we will have in first place (on top) ‘view all’.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 15/Sep/25 10:33 AM<br><p>Mika Gilles </p>
+<ol>
+	<li>So we will remove “View all“ from every second level of navigation, right?</li>
+</ol>
+<p>[embedded image]</p>
+<ol>
+	<li>And just to keep to keep you informed, for the sequence of images for the third level of navigation, we will follow the sequence provided by you.</li>
+	<li>I have prepared a content sheet consisting of Images along with Image title, image link, page link for the third level of navigation on Tab 1 and on Tab 2, all the “View all“ links are given: <a href="https://docs.google.com/spreadsheets/d/134oPLCQ-_MMP8FQVpz_o_Hvn5AHQB0yeDAy4HLp7-dA/edit?usp=sharing">https://docs.google.com/spreadsheets/d/134oPLCQ-_MMP8FQVpz_o_Hvn5AHQB0yeDAy4HLp7-dA/edit?usp=sharing</a> . Kindly check it and let me know if everything is okay to you or not.</li>
+</ol>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 15/Sep/25 10:43 AM<br><p>Tamanna Zubairi Sana <br/>
+1. yes<br/>
+2. thanks<br/>
+3. oh thats very nice, i will share that with the client to make sure its all correct thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 15/Sep/25 12:12 PM<br><p>Mika Gilles let me know once they are done reviewing the sheet and I have observed one thing , from the Category “Looks“, the sub-categories: “Lookbooks“, “Shop By Looks“ and “Luca’s Selection“, are not clickable and from the category “About“, the sub-category “Brands“ is not clickable, so “View all“ won’t appear for these sub-categories: <a href="https://screenrec.com/share/jPZNu7O9Lq">https://screenrec.com/share/jPZNu7O9Lq</a>  </p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tamanna Zubairi Sana</b> - 19/Sep/25 11:44 AM<br><p>Hi Mika Gilles , hope you are doing well. Is there any update from the client regarding the provided asset?</p>
+<p>Kindly let me know. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 19/Sep/25 11:55 AM<br><p>Tamanna Zubairi Sana we can use the sheet as is</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rabeya Akter</b> - 15/Oct/25 10:16 AM (edited 16/Oct/25 9:58 AM)<br><p>Hi Mika Gilles ,</p>
+<p>Here is a list of confirmations that we need for this test:</p>
+<ol>
+	<li>Should the navigation header text for the 2nd and 3rd levels be sticky while scrolling? For reference: <a href="https://screenrec.com/share/0syZbalM6r">https://screenrec.com/share/0syZbalM6r</a></li>
+	<li>For the ‘Accessories’ category in the 2nd-level navigation, there are two options: Digital Gift Cards and Physical Gift Cards, visible on both the control and variation sites. Should these be included under this category? For reference of variation site: <a href="https://screenrec.com/share/2DCbO1ZmWd">https://screenrec.com/share/2DCbO1ZmWd</a><br/>
+For control site: <a href="https://screenrec.com/share/VZHwhskgbU">https://screenrec.com/share/VZHwhskgbU</a> </li>
+	<li>For the ‘LOOKS’ category, the subcategories ‘Lookbooks’, ‘Style Guides’, and ‘Luca’s Selection’ do not redirect to any page, though each has subitems. In this case, should we follow the same design as provided in Figma? If yes, could you please provide the images used in the 3rd-level navigation?</li>
+	<li>In the Figma design, the carousel text color is #595650, but in the control site it is #33312E. Here is the reference ss: <a href="https://screenrec.com/share/6RpDceLHfh">https://screenrec.com/share/6RpDceLHfh</a><br/>
+Which one should we follow? <br/>
+As per the discussion, we will leave the contents ‘Digital Gift Card’ and ‘Physical Gift Card’ as they are. However, the text size is currently 12px, for reference: <a href="https://screenrec.com/share/m061RLdCge">https://screenrec.com/share/m061RLdCge</a>  Which seems inconsistent with other texts. <br/>
+Should we update it to 14px?</li>
+</ol>
+<p>Note: The navigation last level resets automatically when reopening the navigation menu, as shown in the reference video: <a href="https://screenrec.com/share/rCkM8oKxDv">https://screenrec.com/share/rCkM8oKxDv</a> <br/>
+In this case, we are following the control behavior. Here’s the reference video for the control <a href="https://screenrec.com/share/ubg5WAjrOs">https://screenrec.com/share/ubg5WAjrOs</a>  </p>
+<p>cc: Tamanna Zubairi Sana Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 16/Oct/25 12:53 PM<br><p>Rabeya Akter </p>
+<p>1. yes i like that for fast usability<br/>
+2. no they should only be on the top level one because they are not accessories<br/>
+3. we dont have images for that <br/>
+4. i think from the figma but can you check which one is maybe used on other parts of the store? Seems strange to have different ones<br/>
+yes lets update that </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rabeya Akter</b> - 16/Oct/25 1:00 PM<br><p>Mika GillesThanks for the feedback.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jasmin Akter</b> - 21/Oct/25 10:48 AM<br><p>Hi Mika Gilles, there are some things that I need to let you know. For this test, as the dom structure is really complex, nav items don’t actually stay but after click appears. For this reason to make those transition with animations and maintaining all the layering using the existing dom for dynamic data it took really a huge amount of time in bug fix. Also, some spacing issues are there in 3rd layes. It’s not possible to maintain same amount of white space after the 3rd layer nav items finished <a href="https://screenrec.com/share/9aKHdB4xyz">https://screenrec.com/share/9aKHdB4xyz</a>  for all. It will be uneven sometimes there might be too much space as we are depending on the control nav dom structure. As much as possible I tried to polish it. Hence I needed extra 8hours to solve the bugs regarding the layering height. I hope that’s okay for billing. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 21/Oct/25 12:33 PM<br><p>Jasmin Akter Thanks for all the effort, i think this is something that we can do in a test. If they implement it afterwords, they can fix that. But great work from you, since i dont have the qa cookie i think i cant preview jet but from your recording it looks good.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jasmin Akter</b> - 21/Oct/25 2:55 PM<br><p>Mika Gilles U can have a preview from here from your mobile: <a href="https://lucafaloni.com/en/us?qa=true&amp;?ablyft_set_bucketing=%5B%2229485269_80599880%22%5D">https://lucafaloni.com/en/us?qa=true&amp;?ablyft_set_bucketing=%5B%2229485269_80599880%22%5D</a> <br/>
+It’s now in PO review, hoping to release soon if no further bug arise.  It would have bee much easier and hangable to implement if we build it from scratch. But as we don’t have all the data on lading hence it gets complicated to handle. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jasmin Akter</b> - 23/Oct/25 4:19 PM<br><ol>
+	<li>In QA process QA took an confirmation to make the 2nd &amp; 3rd layer header sticky which was not in ac review or anywhere. As you already know we are genially facing lots of issue because of the dom structure, so this won’t be possible to make it sticky rather it will arise lots of height related issue that has been fixed after a lots of trial. Skipping this one.</li>
+	<li>There is a control issue where we found that, on iphone15: The control navigation menu is getting cropped at the bottom. And so for this reason the control issue is also present in our test. <a href="https://screenrec.com/share/RiW4rmVqoh">https://screenrec.com/share/RiW4rmVqoh</a></li>
+	<li>For category Knitwear in Silk-Cashmere, images are not added in the content sheet and so it is also not present in the variation site. <br/>
+ <b>But note that</b>, images are present in the given drive folder.<br/>
+Here is the link with cookie to have a quick view: <a href="https://lucafaloni.com/en/us?qa=true">https://lucafaloni.com/en/us?qa=true</a> <br/>
+If everything looks okay we will proceed for next step.</li>
+</ol>
+<p>These are the several information that needs to keep in considerations.</p>
+<p> cc: Mika Gilles </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rabeya Akter</b> - 23/Oct/25 4:32 PM (edited 23/Oct/25 4:38 PM)<br><p>Hi Mika Gilles ,</p>
+<p>For this ticket, extra 1.5 hours was required during testing due to some device-specific issues that needed to be checked individually for each device.</p>
+<p>Hope that’s okay with you.<br/>
+Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 24/Oct/25 7:15 AM<br><p>Jasmin Akter thnaks a lot for your work on that!</p>
+<p>1. okay<br/>
+2. will tell them that<br/>
+3. will also tell them that</p>
+<p>For some reason i cant see the preview even with your link</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Jasmin Akter</b> - 24/Oct/25 9:39 AM<br><p>Mika Gilles You can have a look now <a href="https://lucafaloni.com/en/us?ablyft_preview=29485269_80599880">https://lucafaloni.com/en/us?ablyft_preview=29485269_80599880</a> . Someone mistakenly stopped the test. Then I am moving to release. Thanks for you co-operation and understanding. </p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/LUC-114</p></body></html>

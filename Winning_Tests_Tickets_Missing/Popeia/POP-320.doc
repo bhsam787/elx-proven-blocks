@@ -1,0 +1,179 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[POP-320] Add remove-product-option to products in checkout</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/POP-320">POP-320</a>] Add remove-product-option to products in checkout</h2><p>Created: 01/May/26 7:38 PM &nbsp; Updated: 27/Nov/26 12:41 PM &nbsp; Resolved: 26/Jun/26 11:53 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Popeia</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed, waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>In this test, we are going to add a remove-product-option in the checkout page, for both Mobile and Desktop devices.</li>
+	<li>In the checkout page, a remove-product-option icon will be added below all the product entries.
+	<ul>
+		<li>In variation 1,<br/>
+The icon should be placed directly below the ‘Andern' button.</li>
+		<li>In variation 2,<br/>
+The icon should be placed at the right side of the container, below the ‘Andern' button.</li>
+	</ul>
+	</li>
+	<li>The remove-product-option icon will be shown for all the product entries.<br/>
+And so, if there are multiple products present in the checkout page, the remove-product-option icon will be shown below each of the product entries.</li>
+	<li>When we click on the remove-product-option icon, the product will be removed from the checkout page/cart.<br/>
+Even if there are multiple quantities of a product (for example - Product X), all the quantities of the product (X) will be removed from the checkout/cart.
+	<ul>
+		<li>This is similar to the function where:<br/>
+We remove products from the Control’s cart drawer by clicking on the '<ins>Entfernen</ins>' button.</li>
+	</ul>
+	</li>
+	<li>As per confirmation from the CRO,<br/>
+We need to show the <em>remove-product</em> icon even if we only have 1 product in the checkout page.<br/>
+And so, we need to redirect to the homepage if we remove the only product present in the checkout.
+	<ul>
+		<li><b>Dev note:</b><br/>
+Please check the feasibility of this function, if we can remove the last available product from the checkout, and redirect to the homepage. We need to check if this is allowed in Shopify.</li>
+	</ul>
+	</li>
+</ul>
+<p>As per disucussion, this test should be targeted sitewide, since the products can be added to the Cart from sitewide (homepage, plp, pdp, srp etc.)<br/>
+Please reach out to lead Shopify developer Shiam if there are any queries.</p>
+<p>Please note that, only a Shopify developer should pick this test.</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://popeia.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;, &#39;Austria&#39;&#93; → Deutschland (EUR €), Österreich (EUR €)<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Checkout&#39;&#93; → sitewide targeting needed for products add-to-cart function<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p><b>Add the following goals to ABlyft:</b></p>
+<ul>
+	<li>Click delete button (both variants - if possible)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir im Checkout für jedes Produkt eine explizite Remove-Option ergänzen, die das vollständige Entfernen eines Artikels ermöglicht,<br/>
+DANN steigt die Checkout Conversion Rate und damit der ARPU,<br/>
+WEIL der Reactance-Effekt zeigt, dass Nutzer auf wahrgenommene Einschränkung ihrer Entscheidungsfreiheit mit Widerstand reagieren - im digitalen Kontext äußert sich das als Checkout-Abbruch. Die bloße Existenz einer Remove-Option - auch wenn sie selten genutzt wird - signalisiert Kontrolle und Vertrauen, senkt die psychologische Barriere und erhöht die Abschlussbereitschaft. Gleichzeitig greift Cognitive Ease: Ein Checkout, der sich selbstverständlich und fehlertolerant anfühlt, wird als vertrauenswürdiger bewertet - ein direkter Hebel auf die Abschlussrate.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/WK4I2aE2xThh21sNz1nYvI/POP-320-%7C-Add-remove-product-option-to-products-in-checkout?node-id=8-1866&amp;t=BmUxZD2lU4IGdeJ1-1">https://www.figma.com/design/WK4I2aE2xThh21sNz1nYvI/POP-320-%7C-Add-remove-product-option-to-products-in-checkout?node-id=8-1866&amp;t=BmUxZD2lU4IGdeJ1-1</a>  <br/>
+Desktop: <a href="https://www.figma.com/design/WK4I2aE2xThh21sNz1nYvI/POP-320-%7C-Add-remove-product-option-to-products-in-checkout?node-id=103-111&amp;t=BmUxZD2lU4IGdeJ1-1">https://www.figma.com/design/WK4I2aE2xThh21sNz1nYvI/POP-320-%7C-Add-remove-product-option-to-products-in-checkout?node-id=103-111&amp;t=BmUxZD2lU4IGdeJ1-1</a>  </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed standalone.</p></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Checkout page.</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://popeia.de/">https://popeia.de/</a> </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://dpm-hr.dripagency.dev/bugs/3bba159a-91ab-4b71-ad8a-00e11ed2cde8">https://dpm-hr.dripagency.dev/bugs/3bba159a-91ab-4b71-ad8a-00e11ed2cde8</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Assets 3: Discount Code:</td><td><p>welcome5</p>
+<p>ruthe10</p></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>3.5</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 2.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>6.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Sadia Zaman Osheen</td></tr><tr><td class="lbl">Dev Estimation:</td><td>11.5</td></tr><tr><td class="lbl">Developer:</td><td>Syeda Sadia Sultana</td></tr><tr><td class="lbl">Development Time Spent:</td><td>11.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-06-09</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-06-17</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Shahan Ali Pranto</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>3</td></tr><tr><td class="lbl">End date (test):</td><td>2026-07-19</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>2</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-07-01</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p>var 1: <a href="https://popeia.de/?ablyft_preview=76690624_91504362">https://popeia.de/?ablyft_preview=76690624_91504362</a>  </p>
+<p>var 2: <a href="https://popeia.de/?ablyft_preview=76690624_59544064">https://popeia.de/?ablyft_preview=76690624_59544064</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Nihal</td></tr><tr><td class="lbl">QA Estimation:</td><td>6</td></tr><tr><td class="lbl">QA Time Spent:</td><td>6</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Review Request:</td><td>QA</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-06-26</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>97200</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/POP-342">POP-342</a> POP-320 | Add remove-product-option to products in checkout is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-348">POP-348</a> Resolve a new Comment in POP-320 | Add remove-product-option to products in checkout<br>relates to <a href="https://driperium.atlassian.net/browse/POP-366">POP-366</a> Resolve a new Comment in POP-320 | Add remove-product-option to products in checkout<br>relates to <a href="https://driperium.atlassian.net/browse/POP-367">POP-367</a> Resolve a new Comment in POP-320 | Add remove-product-option to products in checkout<br>relates to <a href="https://driperium.atlassian.net/browse/POP-372">POP-372</a> POP-320 | Add remove-product-option to products in checkout is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-389">POP-389</a> Resolve a new Comment in POP-320 | Add remove-product-option to products in checkout<br>relates to <a href="https://driperium.atlassian.net/browse/POP-395">POP-395</a> POP-320 | Add remove-product-option to products in checkout is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-399">POP-399</a> Resolve a new Comment in POP-320 | Add remove-product-option to products in checkout<br>relates to <a href="https://driperium.atlassian.net/browse/POP-415">POP-415</a> POP-320 | Add remove-product-option to products in checkout is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-431">POP-431</a> Resolve a new Comment in POP-320 | Add remove-product-option to products in checkout<br>relates to <a href="https://driperium.atlassian.net/browse/POP-435">POP-435</a> Resolve a new Comment in POP-320 | Add remove-product-option to products in checkout<br>relates to <a href="https://driperium.atlassian.net/browse/POP-437">POP-437</a> Resolve a new Comment in POP-320 | Add remove-product-option to products in checkout - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-459">POP-459</a> Resolve a new Comment in POP-320 | Add remove-product-option to products in checkout - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-473">POP-473</a> Resolve a new Comment in POP-320 | Add remove-product-option to products in checkout - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-474">POP-474</a> Resolve a new Comment in POP-320 | Add remove-product-option to products in checkout - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-475">POP-475</a> Resolve a new Comment in POP-320 | Add remove-product-option to products in checkout - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-509">POP-509</a> Resolve a new Comment in POP-320 | Add remove-product-option to products in checkout - A/B/C test<br>relates to <a href="https://driperium.atlassian.net/browse/POP-517">POP-517</a> POP-320 | Add remove-product-option to products in checkout - A/B/C test is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-524">POP-524</a> Resolve a new Comment in POP-320 | Add remove-product-option to products in checkout<br>relates to <a href="https://driperium.atlassian.net/browse/POP-525">POP-525</a> Resolve a new Comment in POP-320 | Add remove-product-option to products in checkout<br>relates to <a href="https://driperium.atlassian.net/browse/POP-544">POP-544</a> Resolve a new Comment in POP-320 | Add remove-product-option to products in checkout<br>relates to <a href="https://driperium.atlassian.net/browse/POP-622">POP-622</a> Implement test winner POP-320<br>relates to <a href="https://driperium.atlassian.net/browse/POP-1228">POP-1228</a> POP-320 no longer implemented</td></tr><tr><td class="lbl">Sub-tasks:</td><td>POP-430 Validate POP-320</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Sadia Zaman Osheen, 03/Jun/26 1:19 PM)</li><li>Desktop_Variant v1.png (Sadia Zaman Osheen, 03/Jun/26 1:19 PM)</li><li>image-20260507-135321.png (Melina Hess, 07/May/26 3:53 PM)</li><li>image-20260522-135452.png (Sadia Zaman Osheen, 22/May/26 3:55 PM)</li><li>image-20260618-131254.png (Nihal, 18/Jun/26 3:50 PM)</li><li>image-20260623-130157.png (Melina Hess, 23/Jun/26 3:02 PM)</li><li>image-20260624-032141.png (Nihal, 24/Jun/26 5:27 AM)</li><li>image-20260624-032407.png (Nihal, 24/Jun/26 5:27 AM)</li><li>image-20260625-082622.png (Syeda Sadia Sultana, 25/Jun/26 10:26 AM)</li><li>image-20260626-100033.png (Syeda Sadia Sultana, 26/Jun/26 12:01 PM)</li><li>Mobile_Reference.png (Sadia Zaman Osheen, 03/Jun/26 1:19 PM)</li><li>Mobile_Variant v1.png (Sadia Zaman Osheen, 03/Jun/26 1:19 PM)</li><li>Screenshot 2026-06-01 at 12.11.15.png (Melina Hess, 01/Jun/26 12:11 PM)</li><li>Screenshot 2026-06-26 at 11.57.44.png (Melina Hess, 26/Jun/26 11:57 AM)</li></ul><h3>Comments (39):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/May/26 3:53 PM<br><p>Sadia Zaman Osheen </p>
+<p>[embedded image]</p>
+<p>Pink color you are seeing those are , branding of the site, so it will vary !</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 07/May/26 4:56 PM<br><p>Hello Shiam  , can you please check the feasibility for this test? Thanks.<br/>
+cc: Melina Hess </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 11/May/26 10:22 PM<br><p>As discussed with Shiam , the current design feasibility is correct. <br/>
+cc: Melina Hess </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shiam</b> - 12/May/26 6:03 AM<br><p>Melina Hess , I have reviewed the design and they are fesaible to do.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 19/May/26 11:30 AM<br><p>HiMelina Hess Please let us know if there are any updates for this ticket, so that we can move forward to stash review. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 22/May/26 3:55 PM<br><p>cc: Melina Hess </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Jun/26 12:11 PM<br><p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 03/Jun/26 1:27 PM<br><p>the design currently contains 3 different screens. this is on purpose as i discussed with a backend dev that during development we will check which placement options will work. so i need an update from the developer when he/she is developing on what is possible and what is not</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 03/Jun/26 3:09 PM<br><p>Hi Melina Hess <br/>
+We need some confirmations for this test:</p>
+<ol>
+	<li>After internal discussion, we have found the test variation 2 is not feasible because the <em>remove-product</em> icon is placed inside the Control site’s container: ‘Andern'.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/XnbikpL5E7">https://screenrec.com/share/XnbikpL5E7</a>  <br/>
+This is because, in Shopify checkout pages, we can not make any changes to the Control site’s containers.<br/>
+And so, we can only put the <em>remove-product</em> icon outside of any Control’s existing container.</li>
+</ol>
+<p>Now,<br/>
+If you want, we can put the <em>remove-product</em> icon of variation 2 a little bit lower so that it be put in a separate/new container.<br/>
+It will look like this: <a href="https://screenrec.com/share/D0HoK1Amvy">https://screenrec.com/share/D0HoK1Amvy</a>  <br/>
+Please let us know if this looks good to you, so that we can make this version the updated test variation 2.</p>
+<ol>
+	<li>We see that, clicking on the <em>remove-product</em> icon removes the product from the checkout page.<br/>
+And so, if there is only product present in the checkout page (like shown in the Figma), there should not be a <em>remove-product</em> icon.<br/>
+This is because, removing the only available product in the checkout page, will make the page invalid.<br/>
+And so, the <em>remove-product</em> icons should only be present when 2 or more products are present in the checkout page.<br/>
+So that, if we remove one product from the checkout page, the other ones still remain.<br/>
+Please let us know if you agree with this approach.</li>
+	<li>In all the previous POP tests, we see that the targeted country info was set as:<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+But for this test, it is set as:<br/>
+Shop Country: &#91;&#39;Germany,Austria,Switzerland&#39;&#93;<br/>
+Please let us know if this is correct.
+	<ol>
+		<li>If yes,<br/>
+We will need to update the targeted currency from:<br/>
+Currency: &#91;&#39;EUR&#39;&#93;, to:<br/>
+Currency: &#91;&#39;EUR&#39;, ‘CHF&#39;&#93;; (since Switzerland’s currency is CHF)</li>
+	</ol>
+	</li>
+</ol>
+<p>Please let us know, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 03/Jun/26 4:52 PM<br><p>Shahan Ali Pranto </p>
+<ol>
+	<li>yea thats ok</li>
+	<li>no that does not really work for me, because i as a user should be able to also delete a product even if i only have one in my cart. what does it look like if i have only one product in cart and delete it? can we then redirect to the HP?</li>
+	<li>DE AND AT</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 03/Jun/26 4:55 PM<br><p>Hi Shiam <br/>
+Can you kindly check the confirmation number 2 where,<br/>
+If we can show the <em>remove-product</em> icon even if we only have 1 product in the checkout page.<br/>
+Can we redirect to the homepage if we remove the only product present in the checkout?</p>
+<p>Please let us know, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shiam</b> - 03/Jun/26 5:03 PM<br><p>Hi Melina Hess </p>
+<p>Regarding the: 'keeping the <em>remove-product</em> icon even if there is only one product'</p>
+<p>We can check this feasibility at the time of development, so if it is possible to delete the last item and is allowed by Shopify, we will definitely do that.</p>
+<p>We will update you during the development, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 04/Jun/26 10:18 AM<br><p>Hi Sadia Zaman Osheen <br/>
+For the variation 2, we have received the confirmation as to update it as follows:</p>
+<p><em>Now,</em><br/>
+<em>If you want, we can put the remove-product icon of variation 2 a little bit lower so that it be put in a separate/new container.</em><br/>
+<em>It will look like this:</em> <a href="https://screenrec.com/share/D0HoK1Amvy">https://screenrec.com/share/D0HoK1Amvy</a></p>
+<p>Therefore, please update the handoff mobile and desktop design files for the variation 2, as per the latest changes. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Sadia Zaman Osheen</b> - 04/Jun/26 10:31 AM<br><p>Shahan Ali Pranto I have added the new variations, thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 04/Jun/26 10:50 AM<br><p>Hi Melina Hess <br/>
+Can you kindly provide a coupon code/discount code for <a href="https://popeia.de/">https://popeia.de/</a> for testing purposes?<br/>
+Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 04/Jun/26 12:19 PM<br><p>Shiam okay thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 04/Jun/26 12:58 PM<br><p>Shahan Ali Pranto </p>
+<p>welcome5</p>
+<p>ruthe10</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Syeda Sadia Sultana</b> - 09/Jun/26 12:01 PM (edited 09/Jun/26 12:17 PM)<br><p>hi Melina Hess ,</p>
+<p>var 1: <a href="https://screenrec.com/share/NOajr7MR8z">09.06.2026_15.39.08_REC</a></p>
+<p>var 2:   <a href="https://screenrec.com/share/84iMKSbkOp">09.06.2026_15.40.59_REC</a></p>
+<p>Regarding Variation 2, the button alignment is currently below the price:<br/>
+ <a href="https://screenrec.com/share/eUXLfFGp7A">https://screenrec.com/share/eUXLfFGp7A</a> </p>
+<p>Unfortunately, matching the Figma exactly is not feasible in this scenario. Based on the existing product card structure, any additional element can only be reliably added below the title. Therefore, we placed the button at the end of the title:<br/>
+<a href="https://screenrec.com/share/OANx1WlJ0j">https://screenrec.com/share/OANx1WlJ0j</a> </p>
+<p>Reference:<br/>
+<a href="https://driperium.atlassian.net/browse/BOD-427">https://driperium.atlassian.net/browse/BOD-427</a> <br/>
+<a href="https://screenrec.com/share/eoV4vbZxyg">https://screenrec.com/share/eoV4vbZxyg</a> </p>
+<p>We also noticed that when product prices have different digit lengths, the button can appear like this due to the available space:<br/>
+<a href="https://screenrec.com/share/9KQReSuMk0">https://screenrec.com/share/9KQReSuMk0</a>   </p>
+<p>Regarding the feasibility check for redirecting users to the homepage when removing the last available product from checkout: Shopify automatically navigates users to the cart page when the last product is removed, and we are unable to override this native behavior.</p>
+<p>As a workaround, we redirect users to the homepage when the cart page contains no products. Because of this, a small flicker is visible during the redirect.</p>
+<p>Also, regarding the goal <b>"Click delete button"</b>, this is not possible to track via ABlyft, as ABlyft scripts cannot be injected into the Shopify checkout page.</p>
+<p>Please let us know your thoughts.</p>
+<p>cc: Shahan Ali Pranto </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 15/Jun/26 11:32 PM<br><p>Syeda Sadia Sultana thank you, let me talk to the client tomorrow in regards to what layout they prefer.</p>
+<p>okay to the other 2 confirmations. how long ois the flicker to redirect to hp? if it is too long then we keep it as in control and only redirect user to cart page</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Syeda Sadia Sultana</b> - 16/Jun/26 10:14 AM<br><p>Melina Hess ,Here is the video showing the flicker:</p>
+<ul>
+	<li>var 1: <a href="https://screenrec.com/share/NOajr7MR8z"><ins>09.06.2026_15.39.08_REC</ins></a></li>
+</ul>
+<p>You can see the flicker at around 27 seconds in the video. The redirect happens almost immediately after the cart becomes empty, but there is a brief moment where the cart page is visible before the homepage loads.</p>
+<p>Please let us know if this duration is acceptable. Otherwise, we can keep the control behavior and redirect users only to the cart page.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Jun/26 12:29 PM<br><p>Syeda Sadia Sultana ok yea thats alrighti guess. however is it eadier for you in development if we do not redirect to the hP in that case? or does it not matter</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Syeda Sadia Sultana</b> - 16/Jun/26 12:38 PM<br><p>Melina Hess ,</p>
+<p>It doesn't really matter from a development perspective.</p>
+<p>If the flicker is acceptable to you, we can keep the redirect to the homepage when the cart page becomes empty. Otherwise, we can keep the control behavior and let Shopify redirect users to the cart page after the last product is removed.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Jun/26 12:41 PM<br><p>Syeda Sadia Sultana ok then lets keep control behavuir without the HP redirect</p>
+<p>thx</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Syeda Sadia Sultana</b> - 16/Jun/26 12:42 PM<br><p>Melina Hess okay.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nihal</b> - 18/Jun/26 3:50 PM<br><p>Hi Melina Hess , hope you're doing well.</p>
+<p>For set products, we are currently keeping them like this in the checkout:</p>
+<p>[embedded image]</p>
+<p>Also, a very slight flicker occurs when products are removed.<br/>
+Reference: <a href="https://www.boomshare.ai/shared/01KVDEJX0ACNWHK4V1NQTH118G">https://www.boomshare.ai/shared/01KVDEJX0ACNWHK4V1NQTH118G</a> </p>
+<p>I discussed this with the developer, and this is as optimized as we could make it. We hope this approach is okay with you.</p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Jun/26 12:44 PM<br><p>Nihal </p>
+<ol>
+	<li>thats ok</li>
+	<li>ok thanks</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Jun/26 3:02 PM<br><p>Syeda Sadia Sultana client and i prefer this alignment:</p>
+<p>just one question: can we increase spacing between Ändern and the delete icon? i currently fear that users delete the product when they just want to click Ändern</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nihal</b> - 24/Jun/26 5:27 AM (edited 24/Jun/26 5:28 AM)<br><p>Melina Hess Hi, I've already addressed this issue during QA and it was fixed. Currently looking like this on my end:</p>
+<p>[embedded image]</p>
+<p>[embedded image]</p>
+<p>Can you please look into this again and let us know if this looks good to you? Thanks! 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Jun/26 10:06 AM<br><p>Nihal ah great yes this is good thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Jun/26 6:54 PM<br><p>Syeda Sadia Sultana Nihal </p>
+<p>I just needed an AB test not an ABC test - so just variant 1. I set variant 2 to 0% in the test targeting</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Jun/26 6:56 PM<br><p>preview sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nihal</b> - 24/Jun/26 8:00 PM<br><p>FYI Syeda Sadia Sultana </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Syeda Sadia Sultana</b> - 25/Jun/26 10:10 AM<br><p>Melina Hess ,</p>
+<p>As Variation 2 is no longer needed, would you like us to remove it from ABlyft?</p>
+<p>Please let us know.</p>
+<p>cc: Nihal </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Jun/26 10:14 AM<br><p>Syeda Sadia Sultana if that does not take you too long then yes pls</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Syeda Sadia Sultana</b> - 25/Jun/26 10:26 AM<br><p>Melina Hess i have removed variation 2 from ABlyft. </p>
+<p>[embedded image]</p>
+<p>cc: Nihal </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Jun/26 10:37 AM<br><p>Syeda Sadia Sultana ty</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Jun/26 11:57 AM<br><p>Syeda Sadia Sultana Nihal Myeen Uddin </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Syeda Sadia Sultana</b> - 26/Jun/26 12:01 PM<br><p>Melina Hess , We can't track the goal via ABlyft. We already took confirmation regarding this.</p>
+<p>[embedded image]</p>
+<p>cc: Myeen Uddin  Nihal </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Jun/26 12:05 PM<br><p>Syeda Sadia Sultana aaah sorry</p>
+<p>forgot about it then its okay</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/POP-320</p></body></html>

@@ -1,0 +1,386 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-721] Display clear search suggestions in search modal - Follow Up of SCH-92</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-721">SCH-721</a>] Display clear search suggestions in search modal - Follow Up of SCH-92</h2><p>Created: 07/Jan/26 6:57 PM &nbsp; Updated: 02/Jun/26 9:20 AM &nbsp; Resolved: 04/Mar/26 3:35 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>In this test, we are going to add search suggestions on both Mobile and Desktop devices.</li>
+	<li>When the user navigates to any page of the site except checkout and he clicks into the search and before the user has typed anything in,<br/>
+Then the user will see that a search modal is opened, which slides into the viewport from right to left.</li>
+	<li>Inside the search modal, the user will see that three category tabs(Damen, Herren &amp; Kinder), some popular search terms and three quick links are displayed.</li>
+	<li>When the user clicks on any of the three category tabs(Damen, Herren &amp; Kinder),<br/>
+Then he sees that the popular search terms and three quick links below are updated accordingly.</li>
+	<li>When the user is in any PDPs or PLPS inside any of the three categories (Damen, Herren &amp; Kinder)<br/>
+Then he sees that, that specific category tab (Damen/Herren/Kinder) is already pre-selected in the sliding search modal when the user clicks on the search.</li>
+	<li>When the user clicks on any of the popular search terms<br/>
+Then he is taken to the Search results page as if he searched for the term manually in the Search bar.</li>
+	<li>When the user clicks on any of the three quick links below the popular search terms<br/>
+Then he is taken to the respective URL as belows:
+	<ul>
+		<li>No gender selection:
+		<ul>
+			<li>Damen » Damenbekleidung - <a href="https://www.schiesser.com/damenbekleidung/">https://www.schiesser.com/damenbekleidung/</a></li>
+			<li>Herren » Herrenbekleidung - <a href="https://www.schiesser.com/herrenbekleidung/">https://www.schiesser.com/herrenbekleidung/</a></li>
+			<li>Kinder » Kinderbekleidung - <a href="https://www.schiesser.com/kinderbekleidung/">https://www.schiesser.com/kinderbekleidung/</a></li>
+		</ul>
+		</li>
+		<li>Damen tab selected:
+		<ul>
+			<li>Damen » Unterwäsche - <a href="https://www.schiesser.com/damenbekleidung-unterwaesche/">https://www.schiesser.com/damenbekleidung-unterwaesche/</a></li>
+			<li>Damen » Themen » Seamless &amp; Invisible - <a href="https://www.schiesser.com/damenbekleidung-themen-seamless-invisible/">https://www.schiesser.com/damenbekleidung-themen-seamless-invisible/</a></li>
+			<li>Damen » Nachtwäsche » Schlafanzüge - <a href="https://www.schiesser.com/damenbekleidung-nachtwaesche-schlafanzuege/">https://www.schiesser.com/damenbekleidung-nachtwaesche-schlafanzuege/</a></li>
+		</ul>
+		</li>
+		<li>Herren tab selected:
+		<ul>
+			<li>Herren » Unterwäsche - <a href="https://www.schiesser.com/herrenbekleidung-unterwaesche/">https://www.schiesser.com/herrenbekleidung-unterwaesche/</a></li>
+			<li>Herren » Themen » 95/5 - <a href="https://www.schiesser.com/herrenbekleidung-themen-95-5/">https://www.schiesser.com/herrenbekleidung-themen-95-5/</a></li>
+			<li>Herren » Nachtwäsche » Schlafanzüge - <a href="https://www.schiesser.com/herrenbekleidung-nachtwaesche-schlafanzuege/">https://www.schiesser.com/herrenbekleidung-nachtwaesche-schlafanzuege/</a></li>
+		</ul>
+		</li>
+		<li>Kinder tab selected:
+		<ul>
+			<li>Kinder » Mädchen - <a href="https://www.schiesser.com/kinderbekleidung-maedchen/">https://www.schiesser.com/kinderbekleidung-maedchen/</a></li>
+			<li>Kinder » Themen » 95/5 - <a href="https://www.schiesser.com/kinderbekleidung-themen-95-5/">https://www.schiesser.com/kinderbekleidung-themen-95-5/</a></li>
+			<li>Kinder » Mädchen » Unterwäsche - <a href="https://www.schiesser.com/kinderbekleidung-maedchen-unterwaesche/">https://www.schiesser.com/kinderbekleidung-maedchen-unterwaesche/</a></li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li>In the Figma design we see that, there is a search icon at the left side of the search box.<br/>
+Mobile figma reference - <a href="https://screenrec.com/share/pb7oI94jxi">https://screenrec.com/share/pb7oI94jxi</a>  <br/>
+Desktop figma reference - <a href="https://screenrec.com/share/bMfNmLFHiW">https://screenrec.com/share/bMfNmLFHiW</a><br/>
+According to Control functionality (Desktop), we are keeping the click functionality as:<br/>
+When we click on the search icon in the test (on both Mobile &amp; Desktop), we will be redirected to the Search results page (only when search suggestions are shown after the user has typed something).</li>
+	<li>After the user has typed something, the search suggestions will be shown exactly the same way as Control functionality.<br/>
+But note that, design changes are now made in this test in the search suggestions layout.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/pHB7dFOVNj">https://screenrec.com/share/pHB7dFOVNj</a>  
+	<ul>
+		<li>The desktop hover effects will be maintained over the elements in the search suggestions.</li>
+		<li>On Mobile:<br/>
+Please keep the underline as it is on control on the product titles,<br/>
+But do not put the underline on price.</li>
+	</ul>
+	</li>
+	<li>Once the sliding search modal opens when the user clicks on the search,<br/>
+Clicking on the cross-icon at the top-right (<a href="https://screenrec.com/share/Cmcdj7oPsL">https://screenrec.com/share/Cmcdj7oPsL</a>),<br/>
+Or clicking on the background outside the search modal area (with a darker opacity),<br/>
+The search modal will be closed.
+	<ul>
+		<li>The background outside the search modal area (with a darker opacity) should not be scrollable.</li>
+	</ul>
+	</li>
+</ul>
+<p>Same functionalities will be kept in this test, from 
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-92">
+            [embedded image]
+            SCH-92
+        </a>
+                                                    Done
+            
+ confirmations:</p>
+<ul>
+	<li>When the user has typed anything in the search, the search results are shown in the search modal.<br/>
+Screenshot reference - <a href="https://screenrec.com/share/ZgA8LF1B2m">https://screenrec.com/share/ZgA8LF1B2m</a>  <br/>
+Next when he clicks outside the search modal, the search modal closes.<br/>
+Now, the next time when he clicks on the search, we see that the search term is still placed in the search box, but no results are showing.<br/>
+Only after editing the search term, the search results modal is shown again.<br/>
+Control behavior video - <a href="https://screenrec.com/share/rJlb4qc7DG">https://screenrec.com/share/rJlb4qc7DG</a>  <br/>
+We are going to maintain this Control behavior in this test.<br/>
+And so, we are only going to show this test’s search suggestions modal when the searchbox is empty and is clicked on.</li>
+	<li>When the search modal appears, there is a dropdown on the mobile. If a user selects any options, nothing happens in the search modal as the control. <a href="https://screenrec.com/share/IJYVgXAcnw">https://screenrec.com/share/IJYVgXAcnw</a>  (in the video, the left one is the variation and the other one is the control)</li>
+	<li>The search modal doesn't appear on some pages due to the absence of the ablyft script. <a href="https://www.schiesser.com/unternehmen/produktwelt/">https://www.schiesser.com/unternehmen/produktwelt/</a>  <a href="https://www.schiesser.com/unternehmen/deine-zukunft-bei-schiesser/">https://www.schiesser.com/unternehmen/deine-zukunft-bei-schiesser/</a></li>
+</ul>
+<p>This test is similar to this previous test: <a href="https://driperium.atlassian.net/browse/SCH-92">https://driperium.atlassian.net/browse/SCH-92</a> </p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Sitewide except checkout&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>can we trigger the experiment after the user has clicked on the search for the first time?</p>
+<p>E-com note:<br/>
+In the previous test (
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-92">
+            [embedded image]
+            SCH-92
+        </a>
+                                                    Done
+            
+),<br/>
+We discussed about setting the targeting to page load, but due to irrelevant traffic data, we optimized the code and the test targeting was set to first click on search (as originally intended).<br/>
+Screenshot reference - <a href="https://screenrec.com/share/NtPW7QEYrS">https://screenrec.com/share/NtPW7QEYrS</a>  </p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p><b>Add the following goals in ABlyft:</b></p>
+<ul>
+	<li>Visit the search result page (Control, Variant)</li>
+	<li>Click on any search suggestion (Variant)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF search suggestions in the search modal are displayed in a clean, text-focused layout (without images or visual banners),<br/>
+THEN the ARPU will increase,<br/>
+BECAUSE reducing visual noise keeps users cognitively focused on the search task itself, improving query formulation, relevance, and downstream conversion especially on desktop where users showed lower performance in the first test.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/9XLdst8QcwJ3o6w7LiWEek/SCH-721-%7C-Display-clear-search-suggestions-in-search-modal---Follow-Up-of-SCH-92?node-id=8-1866&amp;t=1eVhvoDRN4OM9eVw-1">https://www.figma.com/design/9XLdst8QcwJ3o6w7LiWEek/SCH-721-%7C-Display-clear-search-suggestions-in-search-modal---Follow-Up-of-SCH-92?node-id=8-1866&amp;t=1eVhvoDRN4OM9eVw-1</a> <br/>
+Desktop: <a href="https://www.figma.com/design/9XLdst8QcwJ3o6w7LiWEek/SCH-721-%7C-Display-clear-search-suggestions-in-search-modal---Follow-Up-of-SCH-92?node-id=103-111&amp;t=1eVhvoDRN4OM9eVw-1">https://www.figma.com/design/9XLdst8QcwJ3o6w7LiWEek/SCH-721-%7C-Display-clear-search-suggestions-in-search-modal---Follow-Up-of-SCH-92?node-id=103-111&amp;t=1eVhvoDRN4OM9eVw-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li>100% Perso of <a href="https://driperium.atlassian.net/browse/SCH-280">https://driperium.atlassian.net/browse/SCH-280</a></li>
+	<li>100% Perso of <a href="https://driperium.atlassian.net/browse/SCH-32">https://driperium.atlassian.net/browse/SCH-32</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-720">https://driperium.atlassian.net/browse/SCH-720</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-363">https://driperium.atlassian.net/browse/SCH-363</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-89">https://driperium.atlassian.net/browse/SCH-89</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-90">https://driperium.atlassian.net/browse/SCH-90</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-626">https://driperium.atlassian.net/browse/SCH-626</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Sitewide except checkout. Example Pages:</p>
+<p><b>Homepage</b>: <a href="https://www.schiesser.com/index.php?lang=0&amp;">https://www.schiesser.com/index.php?lang=0&amp;amp;</a>  </p>
+<p><b>Any PLPs</b> (dev note: check any 1 link since all PLPs will have the same search functionality)<br/>
+Example URLs:</p>
+<ul>
+	<li><a href="https://www.schiesser.com/damenbekleidung/">https://www.schiesser.com/damenbekleidung/</a></li>
+	<li><a href="https://www.schiesser.com/herrenbekleidung-unterwaesche-shirts/">https://www.schiesser.com/herrenbekleidung-unterwaesche-shirts/</a></li>
+	<li><a href="https://www.schiesser.com/sale/">https://www.schiesser.com/sale/</a></li>
+</ul>
+<p><b>Any PDPs</b> (dev note: check any 1 link since all PDPs will have the same search functionality)<br/>
+Example URLs:</p>
+<ul>
+	<li><a href="https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers-bustier-seamless-herausnehmbare-pads-maple-casual-seamless.html">https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers-bustier-seamless-herausnehmbare-pads-maple-casual-seamless.html</a></li>
+	<li><a href="https://www.schiesser.com/damenbekleidung-nachtwaesche-schlafanzuege-pyjama-lang-flanell-dunkelblau-bedruckt-x-mas-family.html">https://www.schiesser.com/damenbekleidung-nachtwaesche-schlafanzuege-pyjama-lang-flanell-dunkelblau-bedruckt-x-mas-family.html</a></li>
+	<li><a href="https://www.schiesser.com/herrenbekleidung-nachtwaesche-schlafanzuege-schlafanzug-lang-buendchen-brusttasche-atlantikblau-gemustert-comfort-essentials.html">https://www.schiesser.com/herrenbekleidung-nachtwaesche-schlafanzuege-schlafanzug-lang-buendchen-brusttasche-atlantikblau-gemustert-comfort-essentials.html</a></li>
+</ul>
+<p><b>Search results page</b>: <a href="https://www.schiesser.com/index.php?lang=0&amp;cl=search&amp;searchparam=BH">https://www.schiesser.com/index.php?lang=0&amp;cl=search&amp;searchparam=BH</a>  </p>
+<p><b>Cart page:</b> <a href="https://www.schiesser.com/index.php?lang=0&amp;cl=basket&amp;redirected=1">https://www.schiesser.com/index.php?lang=0&amp;cl=basket&amp;redirected=1</a>  </p>
+<p><b>Miscellaneous pages:</b> <a href="https://www.schiesser.com/hilfe-faq/">https://www.schiesser.com/hilfe-faq/</a> (depending on if ABlyft snippet is present on these pages or not)</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://schiesser.com">https://schiesser.com</a>&gt;<br/>
+2. navigate to any page except checkout<br/>
+3. click into the search</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1I2F_I0uUoSkwtRk3wg2GR4_urwJVea5M/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1I2F_I0uUoSkwtRk3wg2GR4_urwJVea5M/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true</a></p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>1</td></tr><tr><td class="lbl">Design Estimation:</td><td>8</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>7.75</td></tr><tr><td class="lbl">Design/Control Update:</td><td>1</td></tr><tr><td class="lbl">Designer:</td><td>Pritam Saha Keerthi</td></tr><tr><td class="lbl">Dev Estimation:</td><td>47</td></tr><tr><td class="lbl">Developer:</td><td>Nabin Krishan Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>55.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-01-02</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-02-18</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-05-14</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>7</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>3</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>5</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>2</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-01-26</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/index.php?lang=0&amp;ablyft_preview=49820439_69064896&amp;ablyft_exclude_running=false">https://www.schiesser.com/index.php?lang=0&amp;ablyft_preview=49820439_69064896&amp;ablyft_exclude_running=false</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Mohammad Sohag</td></tr><tr><td class="lbl">QA Estimation:</td><td>15</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 3.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>23.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-03-04</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>330300</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-734">SCH-734</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-738">SCH-738</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-753">SCH-753</a> SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-769">SCH-769</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-771">SCH-771</a> SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-775">SCH-775</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-776">SCH-776</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-784">SCH-784</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-832">SCH-832</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-847">SCH-847</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-866">SCH-866</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-933">SCH-933</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-945">SCH-945</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-948">SCH-948</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-951">SCH-951</a> SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92 is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-955">SCH-955</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-958">SCH-958</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-965">SCH-965</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-966">SCH-966</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-968">SCH-968</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-972">SCH-972</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-974">SCH-974</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-991">SCH-991</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-996">SCH-996</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-997">SCH-997</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-998">SCH-998</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1000">SCH-1000</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1006">SCH-1006</a> SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92 is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1007">SCH-1007</a> Resolve a new Comment in SCH-721 | Display clear search suggestions in search modal - Follow Up of SCH-92<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1385">SCH-1385</a> Input required for 100% Perso of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1430">SCH-1430</a> Adjust 100% perso SCH-721 Desktop</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-782 Validate SCH-721</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Pritam Saha Keerthi, 23/Jan/26 4:00 PM)</li><li>Desktop_Variant.png (Pritam Saha Keerthi, 23/Jan/26 4:00 PM)</li><li>image-20260122-152410.png (Melina Hess, 22/Jan/26 4:25 PM)</li><li>image-20260122-152540.png (Melina Hess, 22/Jan/26 4:25 PM)</li><li>image-20260123-093404.png (Pritam Saha Keerthi, 23/Jan/26 10:34 AM)</li><li>image-20260225-131816.png (Mohammad Sohag, 25/Feb/26 2:20 PM)</li><li>image-20260226-115304.png (Melina Hess, 26/Feb/26 12:54 PM)</li><li>image-20260226-115349.png (Melina Hess, 26/Feb/26 12:54 PM)</li><li>image-20260226-115413.png (Melina Hess, 26/Feb/26 12:54 PM)</li><li>image-20260302-122647.png (Mohammad Sohag, 02/Mar/26 1:30 PM)</li><li>image-20260302-172006.png (Mohammad Sohag, 02/Mar/26 6:36 PM)</li><li>Mobile_Reference.png (Pritam Saha Keerthi, 23/Jan/26 4:00 PM)</li><li>Mobile_Variant.png (Pritam Saha Keerthi, 23/Jan/26 4:00 PM)</li></ul><h3>Comments (54):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 09/Jan/26 12:11 PM<br><p>Hi Melina Hess <br/>
+Hope you are doing well.</p>
+<p>I have a few questions regarding the sketch before moving forward.</p>
+<ol>
+	<li>We currently have four states for the search suggestions: Damen, Herren, Kinder, and a general state when the search is opened from the homepage. Could you please confirm which “Beliebte Kategorien” should be shown for Damen, Herren, and Kinder? For the homepage search, we previously displayed “Beliebte Kollektionen” along with Damen, Herren, and Kinder. What should be shown there now? Should it be a mix of “Beliebte Kategorien” across all genders?</li>
+	<li>I am assuming that the “Beliebte Suchbegriffe” chips will remain the same for all states as 
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-92">
+            [embedded image]
+            SCH-92
+        </a>
+                                                    Done
+            
+ ? Let me know if there are any changes to those.</li>
+	<li>Should we also consider the state when the user starts typing in the search field and incorporate the new changes there, or should that remain unchanged as per the control?<br/>
+I’m asking because if we change the desktop search suggestions to a “cart slide-out” style, we may need to update that state as well.</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 12/Jan/26 10:27 AM<br><p>Hi Melina Hess , <br/>
+Just following up on the queries shared earlier. Please let me know if there are any updates or if you need anything further from my side.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 12/Jan/26 1:52 PM<br><p>Hi Pritam Saha Keerthi </p>
+<p>#1: on the homepage, lets keep the same approach as in sch-92. show the same categories per gender as we did in sch.92</p>
+<p>#2: yes, for now it will remain the same</p>
+<p>#3: when the user starts typing anythin, we will show the same as in control - so that state will remain unchanged. in regards to desktop: please provide a state for the typing in the slide out cart - you are right we will likely have to provide an updated design for that state on desktop if technically feasible.</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 22/Jan/26 10:52 AM<br><p>hey Pritam Saha Keerthi </p>
+<p>client + i prefer var 2 and we left some comments in the figma.</p>
+<p>can you pls also keep the gender toggle for all states / pages? thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 22/Jan/26 11:23 AM<br><p>Hi,Melina Hess </p>
+<p>I’ve updated the designs accordingly to the feedbacks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 22/Jan/26 4:25 PM<br><p>hey Pritam Saha Keerthi </p>
+<p>just talked to the client about it and here’s the feedback: on mobile we think the close functionality is not clear enough yet, can we  try sth like this:</p>
+<ul>
+	<li>Right aligned serach modal which takes between 80-85% of the screen and has a grey background to signal when you click in it, you can close the search modal and also add an "x" with circle background </li>
+</ul>
+<p>[embedded image]</p>
+<p>or we try sth like this:</p>
+<ul>
+	<li>Or an empty block with only go back icon &lt;-</li>
+</ul>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 23/Jan/26 10:34 AM<br><p>HiMelina Hess <br/>
+Thanks for the feedback, In that case, I’m removing this highlighted one from the mobile screens. This one restricts the main search field. This also not present in the desktop as well. <br/>
+Hope thats okay with you and client.</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Jan/26 11:17 AM<br><p>Pritam Saha Keerthi can you pls provide a screen in which we keep it and one screen in which it is removed? because i am not sure if the client agrees to completely remove it and i would like to propose both scenarios</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 23/Jan/26 11:20 AM<br><p>Melina Hess Please check the design now. I have provided two variants there. One with the side cart style where we dont have the dropdown. another variant with the arrow on top with keeping the dropdown on the search area.</p>
+<p>Personally I think it should be removed, Unless mobile users use this feature on their search.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Jan/26 11:36 AM<br><p>Pritam Saha Keerthi thank you i will send both to the client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Jan/26 1:51 PM<br><p>Pritam Saha Keerthi </p>
+<p>client feedback:</p>
+<p>I preferred Var 1 on mobile as well, then it alignes with desktop.</p>
+<p>→ pls complete design and complete the assets as design is then approved by client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 26/Jan/26 3:13 PM<br><p>Hi Melina Hess <br/>
+Hope you are doing well!<br/>
+We have 2 notes to share with you regarding this test:</p>
+<ol>
+	<li>Since we are adding new quick links below the popular search terms, here we have listed all the URLs so that you can give a quick check to see if they are ok.</li>
+</ol>
+<ul>
+	<li>No gender selection:
+	<ul>
+		<li>Damen » Damenbekleidung - <a href="https://www.schiesser.com/damenbekleidung/">https://www.schiesser.com/damenbekleidung/</a></li>
+		<li>Herren » Herrenbekleidung - <a href="https://www.schiesser.com/herrenbekleidung/">https://www.schiesser.com/herrenbekleidung/</a></li>
+		<li>Kinder » Kinderbekleidung - <a href="https://www.schiesser.com/kinderbekleidung/">https://www.schiesser.com/kinderbekleidung/</a></li>
+	</ul>
+	</li>
+	<li>Damen tab selected:
+	<ul>
+		<li>Damen » Unterwäsche - <a href="https://www.schiesser.com/damenbekleidung-unterwaesche/">https://www.schiesser.com/damenbekleidung-unterwaesche/</a></li>
+		<li>Damen » Themen » Seamless &amp; Invisible - <a href="https://www.schiesser.com/damenbekleidung-themen-seamless-invisible/">https://www.schiesser.com/damenbekleidung-themen-seamless-invisible/</a></li>
+		<li>Damen » Nachtwäsche » Schlafanzüge - <a href="https://www.schiesser.com/damenbekleidung-nachtwaesche-schlafanzuege/">https://www.schiesser.com/damenbekleidung-nachtwaesche-schlafanzuege/</a></li>
+	</ul>
+	</li>
+	<li>Herren tab selected:
+	<ul>
+		<li>Herren » Unterwäsche - <a href="https://www.schiesser.com/herrenbekleidung-unterwaesche/">https://www.schiesser.com/herrenbekleidung-unterwaesche/</a></li>
+		<li>Herren » Themen » 95/5 - <a href="https://www.schiesser.com/herrenbekleidung-themen-95-5/">https://www.schiesser.com/herrenbekleidung-themen-95-5/</a></li>
+		<li>Herren » Nachtwäsche » Schlafanzüge - <a href="https://www.schiesser.com/herrenbekleidung-nachtwaesche-schlafanzuege/">https://www.schiesser.com/herrenbekleidung-nachtwaesche-schlafanzuege/</a></li>
+	</ul>
+	</li>
+	<li>Kinder tab selected:
+	<ul>
+		<li>Kinder » Mädchen - <a href="https://www.schiesser.com/kinderbekleidung-maedchen/">https://www.schiesser.com/kinderbekleidung-maedchen/</a></li>
+		<li>Kinder » Themen » 95/5 - <a href="https://www.schiesser.com/kinderbekleidung-themen-95-5/">https://www.schiesser.com/kinderbekleidung-themen-95-5/</a></li>
+		<li>Kinder » Mädchen » Unterwäsche - <a href="https://www.schiesser.com/kinderbekleidung-maedchen-unterwaesche/">https://www.schiesser.com/kinderbekleidung-maedchen-unterwaesche/</a></li>
+	</ul>
+	</li>
+</ul>
+<ol>
+	<li>In the Figma design we see that, there is a search icon at the left side of the search box.<br/>
+Mobile figma reference - <a href="https://screenrec.com/share/pb7oI94jxi">https://screenrec.com/share/pb7oI94jxi</a>  <br/>
+Desktop figma reference - <a href="https://screenrec.com/share/bMfNmLFHiW">https://screenrec.com/share/bMfNmLFHiW</a><br/>
+According to Control functionality (Desktop), we are keeping the click functionality as:<br/>
+When we click on the search icon in the test, we will be redirected to the Search results page (only when search suggestions are shown when the user has typed something). </li>
+</ol>
+<p>Hope you are okay with these, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 28/Jan/26 1:14 PM<br><p>Shahan Ali Pranto </p>
+<p>#1 looks good thanks</p>
+<p>#2 ok thnaks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 09/Feb/26 10:55 AM<br><p>Hi Melina Hess, though this is a follow-up test, there are a lot of design and functional differences. Previously, for sch-92, I had to populate their control with new changes for desktop and mobile. Because of the DOM structure, we had to write different code for desktop and mobile. But as the design was similiar with control, there was less complexity compared to the current design. For sch-721, I have to write a fully different code. During the estimation, these complexities were unnoticed. But to adjust these changes, I’ll need around 15 hours extra. Hope this is fine with you.</p>
+<p>c.c: Moinul Islam </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 10/Feb/26 1:35 PM<br><p>Nabin Krishan Chowdhury okay</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 13/Feb/26 9:39 AM<br><p>Hi Melina Hess Hope you are doing great. I need a confirmation regarding the point.</p>
+<p>--&gt; If a user types something in the search, there is a loading animation in the control, which is absent in the variation (Search modal).<br/>
+Do you want the loading animation in the search modal when a user edits?</p>
+<p><a href="https://screenrec.com/share/muZB9Oyw8S">https://screenrec.com/share/muZB9Oyw8S</a> </p>
+<p>Thanks</p>
+<p>CC: Nabin Krishan Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Feb/26 12:31 PM<br><p>Mohammad Sohag no we dont need it thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 18/Feb/26 11:49 AM<br><p>Hi Melina Hess,</p>
+<p>I want to give you a quick update regarding <b>sch-721</b>.</p>
+<p>After starting implementation, a few additional complexities surfaced that weren’t visible during the initial estimation phase. Specifically:</p>
+<ul>
+	<li>Handling dynamic suggestions content required more conditional logic than expected, especially when content length, structure, and edge cases vary.</li>
+	<li>Some unexpected DOM behavior and rendering inconsistencies appeared when integrating with the existing components.</li>
+	<li>There were several corner cases that required additional coding to ensure stability across both desktop and mobile. SOme</li>
+	<li>Some unexpected bugs occurred due to interactions between the new logic and control structure, which needed time.</li>
+</ul>
+<p>To properly stabilize everything, I needed approximately 12 additional hours.<br/>
+Can I please bill for them? thank you</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Feb/26 3:28 PM<br><p>Nabin Krishan Chowdhury </p>
+<p>well those hours are billed within this ticket so no need to create a separate billing ticket here</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 25/Feb/26 8:27 AM (edited 25/Feb/26 9:17 AM)<br><p>Hi Melina Hess Hope you are doing great. Let you know that<br/>
+--&gt; We kept the Goal "Click into search" as it was on 
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-92">
+            [embedded image]
+            SCH-92
+        </a>
+                                                    Done
+            
+.<br/>
+--&gt; We kept the font family as it is in the control.<br/>
+--&gt; We kept the font weight 600 for the Popular search terms and the Categories title.<br/>
+--&gt; We are displaying the search result according to your control. If there are no search results, we display the new search modal. Sometimes it displays the previous search results even after we remove the search terms. (Control behaviour) <a href="https://screenrec.com/share/yRufLrKSIk">https://screenrec.com/share/yRufLrKSIk</a> <br/>
+--&gt; With changing of the display ratio, a little gap is generated with the bottom border. <a href="https://screenrec.com/share/iPvFX4wsrx">https://screenrec.com/share/iPvFX4wsrx</a> <br/>
+--&gt; For the consistency in the search modal, we kept the 24px gap under the popular search term section. (Desktop)<br/>
+--&gt; There is slightly flicker when we edit in the search placeholder (<a href="https://screenrec.com/share/eGTtag86b2)">https://screenrec.com/share/eGTtag86b2)</a> and when we close the search modal. (It may happen due to low internet) <a href="https://screenrec.com/share/XtLxRwqQF0">https://screenrec.com/share/XtLxRwqQF0</a> <br/>
+<b>Note</b>: I needed 7 extra hours due to the complexity of the experiment and unexpected issues. I assumed that, as it is a follow-up test, the issues may arose less number. But I faced a different scenario.</p>
+<p>Here is the preview link: <a href="https://www.schiesser.com/index.php?lang=0&amp;qa=true">https://www.schiesser.com/index.php?lang=0&amp;qa=true</a> </p>
+<p>Hope the above points will be okay with you.</p>
+<p>Thanks</p>
+<p>CC: Nabin Krishan Chowdhury Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Feb/26 12:33 PM<br><p>Mohammad Sohag </p>
+<ol>
+	<li>ok</li>
+	<li>yes, it is very important the font is google inter</li>
+	<li>ok</li>
+	<li>ok</li>
+	<li>ok</li>
+	<li>ok</li>
+	<li>ok</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 25/Feb/26 2:20 PM<br><p>Melina Hess We run the experiment with a helper test. When you do the test live (
+    
+                <a href="https://driperium.atlassian.net/browse/SCH-721">
+            [embedded image]
+            SCH-721
+        </a>
+                                                    Done
+            
+), you have to live through both experiments.</p>
+<p>[embedded image]</p>
+<p>Thanks</p>
+<p>CC: Nabin Krishan Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Feb/26 3:25 PM<br><p>Mohammad Sohag okay. can you pls set up the settings (eg helper test traffic split) correctly so that when I launch the test both work?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 25/Feb/26 3:56 PM<br><p>Melina Hess The set-up (traffic split) is correct there. You can do them live any time.</p>
+<p>Thanks</p>
+<p>CC: Nabin Krishan Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Feb/26 5:49 PM<br><p>Mohammad Sohag Nabin Krishan Chowdhury </p>
+<p>if i want to send the preview link to the client, can i launch the 100% helper test or will this break sth in control?</p>
+<p>if so, can you let me know how the client can best preview it?</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 25/Feb/26 6:02 PM (edited 25/Feb/26 6:08 PM)<br><p>Melina Hess No, it won't break. The test is set up with two experiments: a <b>Main Test</b> and a <b>Helper Test</b>.</p>
+<p>The Main Test is used only to track and report the goal results. The actual user bucketing happens in the Helper Test.</p>
+<p>If a user is bucketed into the <b>Control</b> group of the Helper Test, their goal results will appear under the <b>Control</b> in the Main Test.</p>
+<p>If a user is bucketed into the <b>Variation</b> group of the Helper Test, their goal results will appear under the <b>Variation</b> in the Main Test.</p>
+<p> You can check the result of this experiment later <a href="https://app.ablyft.com/team/1240/projects/87335242/experiments/16464435">https://app.ablyft.com/team/1240/projects/87335242/experiments/16464435</a></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Feb/26 6:50 PM<br><p>Nabin Krishan Chowdhury can you create a preview link for me that i can send to the client pls</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 26/Feb/26 8:14 AM<br><p>Melina Hess i have made the test 100% live with qa cookie. Using <a href="https://www.schiesser.com/damenbekleidung/?qa=true">https://www.schiesser.com/damenbekleidung/?qa=true</a> link, you can see the preview. Please let me know if it has been tested. I’ll remove the qa cookie.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Feb/26 10:42 AM<br><p>Nabin Krishan Chowdhury thank you, i will review it together with the client and let you know when we are done</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Feb/26 10:44 AM<br><p>preview sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Feb/26 12:54 PM (edited 26/Feb/26 1:21 PM)<br><p>client feedback:</p>
+<ul>
+	<li><em>Unterwäsche Jungen -&gt; Long Life Soft</em> &amp; <em>Herren add up</em></li>
+	<li><em>Schlafanzüge Jungen -&gt; Unique Cotton</em>  &amp; <em>Damen add up</em></li>
+</ul>
+<ul>
+	<li>I would like to change the default search suggestion: 
+	<ul>
+		<li>Replace Unterwäsche Jungen <del>&gt; with: <em>"Long Life Soft"  in "Beliebte Suchbegriffe:"</em>  </del>-&gt; links to: <a href="https://www.schiesser.com/index.php?lang=0&amp;cl=search&amp;searchparam=Long%20Life%20Soft">https://www.schiesser.com/index.php?lang=0&amp;cl=search&amp;searchparam=Long%20Life%20Soft</a></li>
+		<li>Replace Schlafanzüge Jungen → with: <em>"Unique Cotton" in "Beliebte Suchbegriffe:"</em>  --&gt; links to: <a href="https://www.schiesser.com/index.php?lang=0&amp;cl=search&amp;searchparam=Unique%20Cotton">https://www.schiesser.com/index.php?lang=0&amp;cl=search&amp;searchparam=Unique%20Cotton</a></li>
+		<li>Damen: add "<a href="https://www.schiesser.com/index.php?lang=0&amp;cl=search&amp;searchparam=Unique%20Cotton">Unique Cotton</a>" in "Beliebte Suchbegriffe:"</li>
+		<li>Herren: add "<a href="https://www.schiesser.com/index.php?lang=0&amp;cl=search&amp;searchparam=Long%20Life%20Soft">Long Life</a>"  in "Beliebte Suchbegriffe:"</li>
+	</ul>
+	</li>
+</ul>
+<p>[embedded image]</p>
+<ul>
+	<li>When I click on Kinder -&gt; Socken, it directs to the whole Socken rather than kids socks. I would suggest to link to: "<a href="https://www.schiesser.com/kinderbekleidung-maedchen-socken-struempfe/">Socken Kids</a>"</li>
+	<li>Bademäntel Kinder has limited portfolio, can we instead replace it with: "<a href="https://www.schiesser.com/kinderbekleidung-babys/">Baby</a>"</li>
+</ul>
+<p>[embedded image]</p>
+<ul>
+	<li>Mobile version is difficult to close it, and the "x" button is not working. We should change the layout of mobile, since we have the similar situation last time that mobile is difficult to exit it:</li>
+</ul>
+<p>[embedded image]</p>
+<p>Pritam Saha Keerthi for mobile i will need a design adjustment pls</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 26/Feb/26 1:05 PM<br><p>Melina Hess Please have a look at the close button in the mobile design.<br/>
+&#91;https://www.figma.com/design/9XLdst8QcwJ3o6w7LiWEek/SCH-721-|-Display-clear-search-suggestions-in-search-modal---Follow-Up-of-SCH-92?node-id=9242-239&amp;t=MLaT0gA8YI5PyLdW-1|https://www.figma.com/design/9XLdst8QcwJ3o6w7LiWEek/SCH-721-%7C-Display-clear-search-suggestions-in-search-modal---Follow-Up-of-SCH-92?node-id=9242-239&amp;t=MLaT0gA8YI5PyLdW-1&#93;</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Feb/26 1:23 PM<br><p>Pritam Saha Keerthi thanks i sent it to the client for confirmation</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 26/Feb/26 4:27 PM (edited 26/Feb/26 4:28 PM)<br><p>Hi Melina Hess , I’ve updated the mobile screens with the full width design, along with the new close button that client approved.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Feb/26 4:30 PM<br><p>Pritam Saha Keerthi great thanks</p>
+<p>fyi Nabin Krishan Chowdhury Mohammad Sohag </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 27/Feb/26 8:49 AM<br><p>Melina Hess According to the New design (Mobile), if a user clicks on the close icon, we should close the search drawer.<br/>
+Now the question is: In the desktop (OLD design), if a user clicks on the close icon, should we close the Search drawer? (Currently, if a user clicks on the close icon, it removes the text from the search placeholder and if he clicks on the grey colour, il close the search drwer).</p>
+<p>Thanks</p>
+<p>CC: Nabin Krishan Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Feb/26 10:38 AM<br><p>Mohammad Sohag good one, should be same functionality as on mobile → closes the search modal. will have an adjusted design provided </p>
+<p>Pritam Saha Keerthi I would suggest for this case we also adjust the desktop design</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 27/Feb/26 10:49 AM<br><p>Melina Hess  I’ve updated the design of the desktop screens:<br/>
+&#91;https://www.figma.com/design/9XLdst8QcwJ3o6w7LiWEek/SCH-721-|-Display-clear-search-suggestions-in-search-modal---Follow-Up-of-SCH-92?node-id=103-111&amp;t=Yo0p7D9CKqqXNYFw-1|https://www.figma.com/design/9XLdst8QcwJ3o6w7LiWEek/SCH-721-%7C-Display-clear-search-suggestions-in-search-modal---Follow-Up-of-SCH-92?node-id=103-111&amp;t=Yo0p7D9CKqqXNYFw-1&#93;</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 27/Feb/26 10:58 AM<br><p>Nabin Krishan Chowdhury Please start the adjustment development according to the new design and requirements.</p>
+<p>Thanks</p>
+<p>CC: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 02/Mar/26 8:21 AM<br><p>Once the updates are complete, I will resume the QA.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 02/Mar/26 1:30 PM<br><p>Hi Melina Hess Hope you are doing great. We updated the test according to your requirements. Let you know that we keep the search term "Long Life Soft" with Herren.</p>
+<p>[embedded image]</p>
+<p>Here is the preview link: <a href="https://www.schiesser.com/index.php?lang=0&amp;qa=true">https://www.schiesser.com/index.php?lang=0&amp;qa=true</a> </p>
+<p>After your review, please let us know. We will set up the traffic split. Now it is live with the QA cookie.<br/>
+Thanks.</p>
+<p>CC: Nabin Krishan Chowdhury Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Mar/26 4:33 PM<br><p>Mohammad Sohag ah yea great that was a typo on my end, thanks</p>
+<p>will send the review to the client and will let you know their feedback as well</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Mar/26 4:36 PM<br><p>Mohammad Sohag quick question on the test, can you give me feedback on my question: <a href="https://www.loom.com/share/f367d1ef96474117929bac7e98232232">https://www.loom.com/share/f367d1ef96474117929bac7e98232232</a>  </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Mar/26 4:53 PM<br><p>Mohammad Sohag Nabin Krishan Chowdhury </p>
+<p>i also noted the following can u pls look into this:</p>
+<p><a href="https://www.loom.com/share/48b5ddcb40ce4350813688fe2dd14b8b">https://www.loom.com/share/48b5ddcb40ce4350813688fe2dd14b8b</a></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 02/Mar/26 4:57 PM<br><p>Melina Hess We followed the control behaviour.</p>
+<p>Control: <a href="https://screenrec.com/share/QMl75knzJS">https://screenrec.com/share/QMl75knzJS</a> </p>
+<p>Thanks</p>
+<p>CC: Nabin Krishan Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 02/Mar/26 5:04 PM<br><p>Melina Hess Looking into this.</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 02/Mar/26 6:36 PM<br><p>Melina Hess As it is mentioned in the AC, "when the user is in any <b>PDPs or PLPS</b> inside any of the three categories (Damen, Herren &amp; Kinder)<br/>
+Then he sees that, that specific category tab (Damen/Herren/Kinder) is already pre-selected in the sliding search modal when the user clicks on the search"<br/>
+In the screen recording, when you click on the search term, it is directed to the corresponding search result page. So, when you open the search drawer, no category is selected there (as we followed the ac). If you want to keep the category (Damen, Herren &amp; Kinder) selected in the search result page (In the search drawer), we will develop this after discussing with the dev tomorrow.</p>
+<p>[embedded image]</p>
+<p>Thanks</p>
+<p>CC: Nabin Krishan Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 03/Mar/26 9:30 AM<br><p>Mohammad Sohag yes if possible if the gender toggle is clicked and the user then clicks on a search term we should also consider the respective gender</p>
+<p>thnaks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 03/Mar/26 9:49 AM<br><p>Nabin Krishan Chowdhury Please look into this.</p>
+<p>Thanks.</p>
+<p>CC: Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 03/Mar/26 1:37 PM<br><p>Hi Melina Hess We updated the code. Could you please review the update so that we can move the ticket to 'Ready for Launch'?<br/>
+Preview link: <a href="https://www.schiesser.com/index.php?lang=0&amp;qa=true">https://www.schiesser.com/index.php?lang=0&amp;qa=true</a> <br/>
+Please let us know when your review and the client's review will be done. Waiting for your feedback.</p>
+<p>Thanks</p>
+<p>CC: Nabin Krishan Chowdhury Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 03/Mar/26 4:22 PM<br><p>Mohammad Sohag yeah on it, will let u know my feedback</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 04/Mar/26 3:19 PM<br><p>Mohammad Sohag Nabin Krishan Chowdhury </p>
+<p>cc Myeen Uddin </p>
+<p>client and i approve of it now </p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 04/Mar/26 3:22 PM<br><p>Mohammad Sohag have you removed the qa cookie?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 04/Mar/26 3:33 PM<br><p>Melina Hess Yes.</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-721</p></body></html>

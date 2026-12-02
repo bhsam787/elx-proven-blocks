@@ -1,0 +1,143 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[POP-637] Display product video more prominently in image gallery on PDP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/POP-637">POP-637</a>] Display product video more prominently in image gallery on PDP</h2><p>Created: 23/Jul/26 10:30 AM &nbsp; Updated: 09/Nov/26 3:19 PM &nbsp; Resolved: 26/Aug/26 10:42 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Popeia</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<ul>
+	<li>PDPs without an existing product video must not enter the experiment.</li>
+	<li>The experiment should only target <b>Product Detail Pages that already contain a video/video thumbnail within the product image gallery</b>.</li>
+</ul>
+<p>Variation B changes:</p>
+<ul>
+	<li>In this variation, move the existing <b>video thumbnail to the third position</b> within the product image gallery.<br/>
+Example:<br/>
+<b>Current:</b><br/>
+Image 1 → Image 2 → Image 3 → Image 4 → … → Video → …<br/>
+<b>Variant B:</b><br/>
+Image 1 → Image 2 → <b>Video</b> → Image 3 → Image 4 → …<br/>
+No other gallery functionality or design should change.</li>
+</ul>
+<p>Variation C changes:</p>
+<ul>
+	<li>Keep the existing video/video thumbnail in its <b>current position</b></li>
+	<li>Additionally, display a small <b>video story teaser</b> in the <b>bottom-right corner of every regular product image</b> in the image slider/gallery.</li>
+	<li>The exact styling can be taken from the provided prototype.</li>
+	<li>The teaser should visually resemble an <b>Instagram Story-style element</b> and contain:
+	<ul>
+		<li>the video's thumbnail/preview image,</li>
+		<li>a play icon,</li>
+		<li>styling according to the prototype.</li>
+	</ul>
+	</li>
+	<li>Story Teaser Interaction:
+	<ul>
+		<li>When the user clicks the video story teaser:
+		<ul>
+			<li>Navigate/jump directly to the existing video within the product image gallery.</li>
+			<li>The video should automatically start playing once the user reaches it.</li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li>Important Exception:
+	<ul>
+		<li>The video story teaser should <b>not be displayed when the actual video is currently shown</b>.</li>
+		<li>In other words:
+		<ul>
+			<li><b>Regular product images → Story teaser visible</b></li>
+			<li><b>Actual video slide → Story teaser NOT visible</b></li>
+		</ul>
+		</li>
+	</ul>
+	</li>
+	<li>Currently, the <b>zoom/magnifier icon is positioned in the bottom-right corner</b> of the product images.<br/>
+Because this area will be occupied by the new video story teaser in Variant C, move the zoom icon to the <b>top-right corner</b>.<br/>
+The existing zoom functionality itself should remain unchanged.</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://popeia.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;, &#39;Austria&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>only target PDPs / Product variants which have a video. Not all PDPs/Color variants have a video.</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: Purchase</p>
+<p>Please configure tracking separately for Control, Variant B and Variant C so engagement can be compared between all three experiences.</p>
+<h3><a name="Goal1%E2%80%93VideoEngagement"></a>Goal 1 – Video Engagement</h3>
+<p>Track users who actively click/interact with the video entry point.</p>
+<p>For:</p>
+<ul>
+	<li><b>Control:</b> click on existing video thumbnail.</li>
+	<li><b>Variant B:</b> click on the video thumbnail now displayed at position 3.</li>
+	<li><b>Variant C:</b> click on the new video story teaser <b>and/or the existing video thumbnail</b>.</li>
+</ul>
+<p>For Variant C, please ensure one user interaction does not accidentally produce duplicate goal events when clicking the story teaser automatically navigates to the actual video.</p>
+<h3><a name="Goal2%E2%80%93AddtoCart"></a>Goal 2 – Add to Cart</h3>
+<p>Add <b>Add-to-Cart clicks</b> as an ABlyft goal for:</p>
+<ul>
+	<li>Control</li>
+	<li>Variant B</li>
+	<li>Variant C</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir das Produktvideo innerhalb der PDP-Bildergalerie prominenter und früher sichtbar machen,<br/>
+DANN steigt der ARPU<br/>
+WEIL mehr Nutzer das Produkt in Bewegung sehen, Passform und Materialwirkung realistischer bewerten und ihre Kaufentscheidung mit größerer Erwartungs- und Produktsicherheit treffen können (Serial Position Effect, Mental Simulation, Uncertainty Reduction).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/WM6aJsluPnMwYTudkuyusl/POP-637-%7C-Display-product-video-more-prominently-in-image-gallery-on-PDP?node-id=8-1866">https://www.figma.com/design/WM6aJsluPnMwYTudkuyusl/POP-637-%7C-Display-product-video-more-prominently-in-image-gallery-on-PDP?node-id=8-1866</a> </p>
+<p>Desktop: <a href="https://www.figma.com/design/WM6aJsluPnMwYTudkuyusl/POP-637-%7C-Display-product-video-more-prominently-in-image-gallery-on-PDP?node-id=103-111">https://www.figma.com/design/WM6aJsluPnMwYTudkuyusl/POP-637-%7C-Display-product-video-more-prominently-in-image-gallery-on-PDP?node-id=103-111</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<p><a href="https://driperium.atlassian.net/browse/POP-5">https://driperium.atlassian.net/browse/POP-5</a>(100%)</p>
+<p><a href="https://driperium.atlassian.net/browse/POP-214">https://driperium.atlassian.net/browse/POP-214</a>(100%)</p>
+<p><a href="https://driperium.atlassian.net/browse/POP-122">https://driperium.atlassian.net/browse/POP-122</a>(100%)</p>
+<p><a href="https://driperium.atlassian.net/browse/POP-403">https://driperium.atlassian.net/browse/POP-403</a><font color="#ffffff">  </font>(100%) </p>
+<p><a href="https://driperium.atlassian.net/browse/POP-118">https://driperium.atlassian.net/browse/POP-118</a></p>
+<p><a href="https://driperium.atlassian.net/browse/POP-401">https://driperium.atlassian.net/browse/POP-401</a></p>
+<p><a href="https://driperium.atlassian.net/browse/POP-638">https://driperium.atlassian.net/browse/POP-638</a></p>
+<p><a href="https://driperium.atlassian.net/browse/POP-404">https://driperium.atlassian.net/browse/POP-404</a> </p>
+<p><a href="https://driperium.atlassian.net/browse/POP-519">https://driperium.atlassian.net/browse/POP-519</a> (100%)</p>
+<p><a href="https://driperium.atlassian.net/browse/POP-518">https://driperium.atlassian.net/browse/POP-518</a> (100%)</p></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>All PDPs that have the video in the image gallery</p>
+<p>example of included PDPs:<br/>
+<a href="https://popeia.de/products/the-24-7-top-aus-bio-baumwolle-in-weiss">https://popeia.de/products/the-24-7-top-aus-bio-baumwolle-in-weiss</a>  </p>
+<p><a href="https://popeia.de/products/langarmshirt-gestreift-aus-bio-baumwolle-in-pink-grun">https://popeia.de/products/langarmshirt-gestreift-aus-bio-baumwolle-in-pink-grun</a>  </p>
+<p><a href="https://popeia.de/products/kindness-sweater-aus-bio-baumwolle-in-lila">https://popeia.de/products/kindness-sweater-aus-bio-baumwolle-in-lila</a>  </p>
+<p><a href="https://popeia.de/products/kindness-sweater-aus-bio-baumwolle-in-butter-yellow">https://popeia.de/products/kindness-sweater-aus-bio-baumwolle-in-butter-yellow</a>  </p>
+<p><a href="https://popeia.de/products/the-tennis-ankle-socken-aus-bio-baumwolle-mit-gruenen-streifen">https://popeia.de/products/the-tennis-ankle-socken-aus-bio-baumwolle-mit-gruenen-streifen</a>  </p>
+<p><a href="https://popeia.de/products/family-friends-cap-in-schwarz">https://popeia.de/products/family-friends-cap-in-schwarz</a>  </p>
+<p><a href="https://popeia.de/products/the-24-7-crop-top-aus-bio-baumwolle-gestreift-in-pink-rot">https://popeia.de/products/the-24-7-crop-top-aus-bio-baumwolle-gestreift-in-pink-rot</a>  </p>
+<p><a href="https://popeia.de/products/tight-langarmshirt-aus-bio-baumwolle-grau">https://popeia.de/products/tight-langarmshirt-aus-bio-baumwolle-grau</a>  </p>
+<p><a href="https://popeia.de/products/baby-body-gestreift-aus-bio-baumwolle-in-pink-rot">https://popeia.de/products/baby-body-gestreift-aus-bio-baumwolle-in-pink-rot</a>  </p>
+<p>Example of excluded PDPs:</p>
+<p><a href="https://popeia.de/products/gestreiftes-langarmshirt-aus-bio-baumwolle-in-pink-rot">https://popeia.de/products/gestreiftes-langarmshirt-aus-bio-baumwolle-in-pink-rot</a>  </p>
+<p><a href="https://popeia.de/products/ankle-socken-set-aus-bio-baumwolle">https://popeia.de/products/ankle-socken-set-aus-bio-baumwolle</a>  </p>
+<p><a href="https://popeia.de/products/langarmshirt-aus-bio-baumwolle-in-off-white">https://popeia.de/products/langarmshirt-aus-bio-baumwolle-in-off-white</a>  </p>
+<p><a href="https://popeia.de/products/hemdbluse-set-gestreift-in-gelb-hellblau">https://popeia.de/products/hemdbluse-set-gestreift-in-gelb-hellblau</a>  </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://popeia.de/">https://popeia.de/</a> </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://dpm-hr.dripagency.dev/issues/8203/bugs">https://dpm-hr.dripagency.dev/issues/8203/bugs</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>5</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 3.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Sarder Arif Ahamad</td></tr><tr><td class="lbl">Dev Estimation:</td><td>10</td></tr><tr><td class="lbl">Developer:</td><td>Avishek Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>10.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-09-09</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-08-12</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Anshara Chowdhury</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>4</td></tr><tr><td class="lbl">End date (test):</td><td>2026-09-21</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>3</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-10-01</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p>V1: <a href="https://popeia.de/products/langarmshirt-gestreift-aus-bio-baumwolle-in-pink-grun?ablyft_preview=75150727_71240292">https://popeia.de/products/langarmshirt-gestreift-aus-bio-baumwolle-in-pink-grun?ablyft_preview=75150727_71240292</a>  <br/>
+V2: <a href="https://popeia.de/products/langarmshirt-gestreift-aus-bio-baumwolle-in-pink-grun?ablyft_preview=75150727_33721227">https://popeia.de/products/langarmshirt-gestreift-aus-bio-baumwolle-in-pink-grun?ablyft_preview=75150727_33721227</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Mohammad Sohag</td></tr><tr><td class="lbl">QA Estimation:</td><td>7.5</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>9.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Review Request:</td><td>Development, QA</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-08-26</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>104400</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/POP-656">POP-656</a> POP-637 | Display product video more prominently in image gallery on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-690">POP-690</a> POP-637 | Display product video more prominently in image gallery on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-724">POP-724</a> POP-637 | Display product video more prominently in image gallery on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/POP-730">POP-730</a> Resolve a new Comment in POP-637 | Display product video more prominently in image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-757">POP-757</a> Resolve a new Comment in POP-637 | Display product video more prominently in image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-767">POP-767</a> POP-637 | Display product video more prominently in image gallery on PDP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-776">POP-776</a> Resolve a new Comment in POP-637 | Display product video more prominently in image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-779">POP-779</a> Resolve a new Comment in POP-637 | Display product video more prominently in image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-781">POP-781</a> Resolve a new Comment in POP-637 | Display product video more prominently in image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-800">POP-800</a> Resolve a new Comment in POP-637 | Display product video more prominently in image gallery on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/POP-801">POP-801</a> POP-637 | Display product video more prominently in image gallery on PDP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-803">POP-803</a> POP-637 | Display product video more prominently in image gallery on PDP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/POP-956">POP-956</a> Implement POP-637<br>relates to <a href="https://driperium.atlassian.net/browse/POP-1138">POP-1138</a> POP-956 implementation missing in Colorful Weeks theme – videos not displayed</td></tr><tr><td class="lbl">Sub-tasks:</td><td>POP-729 Validate POP-637</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Sarder Arif Ahamad, 12/Aug/26 4:01 PM)</li><li>Desktop_Variant.png (Sarder Arif Ahamad, 12/Aug/26 4:01 PM)</li><li>image-20260817-155154.png (Mohammad Sohag, 17/Aug/26 5:52 PM)</li><li>Mobile_Reference.png (Sarder Arif Ahamad, 12/Aug/26 4:01 PM)</li><li>Mobile_Variant.png (Sarder Arif Ahamad, 12/Aug/26 4:01 PM)</li></ul><h3>Comments (18):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 28/Jul/26 3:51 PM<br><p>A/B/C test with variant 1 and 2.2</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 10/Aug/26 12:41 PM<br><p>Sarder Arif Ahamad i left a comment in figma for the version 2 of variant 2</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 12/Aug/26 3:26 PM<br><p>hey Sarder Arif Ahamad </p>
+<p>I commented the final version for v2 in figma</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 13/Aug/26 8:06 AM (edited 13/Aug/26 10:26 AM)<br><p>hi Melina Hess Hope youre doing well. Need the following confirmations:</p>
+<ol>
+	<li>In the control currently, I can see that the video is in the second last position of the slider. Should we keep it as it is or move it to the last position?</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Aug/26 10:56 AM<br><p>Anshara Chowdhury keep it as it is</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 17/Aug/26 5:52 PM<br><p>Hi Melina Hess, Hope you are doing great. Let you know that we set the goal name to "Click ATC"<br/>
+ instead of "Add to Cart". </p>
+<p>[embedded image]</p>
+<p>Thanks.</p>
+<p>CC: Avishek Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Aug/26 11:27 AM<br><p>Mohammad Sohag ok thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 21/Aug/26 11:17 AM<br><p>preview sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Aug/26 1:13 PM<br><p>client feedback:</p>
+<p>V1: perfect!<br/>
+V2 - all devices: Would it be possible for the video to open when it is clicked, but for the slider not to jump all the way to the end instead, to stay at the current position? <em>→ if this is technically feasible</em> <br/>
+V2 Desktop: Can we make the icon just a little bigger?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 24/Aug/26 2:16 PM<br><p>HiMelina Hess, I’m not sure about the first part. if the user click on the teaser currently video slide appear by sliding through it’s position which is at the very end of the slider. But if we not do this then clicking on teaser what should happen? if we want to stay in the current slide then where should the video appear? Can you explain this further? Thanks! </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Aug/26 2:18 PM<br><p>Avishek Chowdhury is there a way it can open over the current slide i am on? so eg I click on the video thumbnail on silde 3 and then the video opens over the image with the video controls? or is this sth that is not possible?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 24/Aug/26 2:32 PM<br><p>Melina Hess okay got it, clicking on teaser will open the video over the current slide and maybe there’s a close button so that he can close the video and see the current slide again. I am checking on it and will let you know if it works.</p>
+<p>Also I’m increasing the teaser size for desktop from 60x60 to 70x70px. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Aug/26 2:59 PM<br><p>Avishek Chowdhury yes exactly, thanks </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Avishek Chowdhury</b> - 24/Aug/26 5:45 PM<br><p>Melina Hess I’ve done the adjustment, Please check the preview link and let me know if this is okay. Qa will then check if all the functionality works or not. Thanks!<br/>
+<a href="https://popeia.de/products/langarmshirt-gestreift-aus-bio-baumwolle-in-pink-grun?ablyft_preview=75150727_33721227">https://popeia.de/products/langarmshirt-gestreift-aus-bio-baumwolle-in-pink-grun?ablyft_preview=75150727_33721227</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Aug/26 6:12 PM<br><p>Avishek Chowdhury checking and will let u know</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Aug/26 12:49 PM<br><p>Avishek Chowdhury checked with client, looks great </p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 26/Aug/26 9:33 AM<br><p>Hi Melina Hess, Hope you are doing great. The experiment is working as expected. We are releasing the ticket.</p>
+<p>Thanks</p>
+<p>CC: Avishek Chowdhury Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Aug/26 10:41 AM<br><p>Mohammad Sohag thanks</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/POP-637</p></body></html>

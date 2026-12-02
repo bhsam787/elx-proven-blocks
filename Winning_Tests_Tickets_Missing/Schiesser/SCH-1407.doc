@@ -1,0 +1,196 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-1407] Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-1407">SCH-1407</a>] Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721</h2><p>Created: 22/May/26 3:31 PM &nbsp; Updated: 24/Aug/26 10:33 AM &nbsp; Resolved: 06/Jul/26 1:56 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria</h3>
+<p>Variation changes:</p>
+<ul>
+	<li>Test will only run on mobile</li>
+	<li>In this test, we will be working on the changes already made in <a href="https://driperium.atlassian.net/browse/SCH-721">https://driperium.atlassian.net/browse/SCH-721</a></li>
+	<li>In sch-721, we redesigned the search modal already</li>
+	<li>In this experiment, we will be changing the content inside the search modal</li>
+	<li>At first, we will remove the section at the top, above the “Beliebte Suchbegriffe:“<br/>
+ss: <a href="https://screenrec.com/share/TGtNRnypQ3">https://screenrec.com/share/TGtNRnypQ3</a>  </li>
+	<li>We will add a new section “Zuletzt Gesucht“ at the top:
+	<ul>
+		<li>If the user is in his new session and does not have cache saved, we will not show this section</li>
+		<li>If the user is a returning user, and has cache saved, we will show this section.</li>
+	</ul>
+	</li>
+	<li>In this “Zuletzt Gesucht“ section, we will show a maximum of two previous searches<br/>
+When user clicks on this keyword, then we will take the user to that search result page with that keyword searched<br/>
+For example:<br/>
+As given in the figma, if user clicks on “Slips“ from the “Zuletzt Gesucht“ section, the user should be taken to  <a href="https://www.schiesser.com/index.php?lang=0&amp;cl=search&amp;searchparam=Slips">https://www.schiesser.com/index.php?lang=0&amp;cl=search&amp;searchparam=Slips</a>  <br/>
+Note: <b>Nabin has done feasibility on this, image is attached at the bottom</b></li>
+	<li>Below “Zuletzt Gesucht“, we will modify the contents inside the section “<b>Beliebte Suchbegriffe:</b>“</li>
+	<li>The tabs will be:
+	<ul>
+		<li>Damen Slips: <a href="https://www.schiesser.com/damenbekleidung-unterwaesche-slips-pants/">https://www.schiesser.com/damenbekleidung-unterwaesche-slips-pants/</a></li>
+		<li>Herren Unterhemden: <a href="https://www.schiesser.com/herrenbekleidung-unterwaesche-unterhemden/">https://www.schiesser.com/herrenbekleidung-unterwaesche-unterhemden/</a></li>
+		<li>Schlafanzüge: <a href="https://www.schiesser.com/damenbekleidung-nachtwaesche-schlafanzuege/">https://www.schiesser.com/damenbekleidung-nachtwaesche-schlafanzuege/</a></li>
+	</ul>
+	</li>
+	<li>Clicking on these tabs will take the user to the respective URLs</li>
+	<li>Below “<b>Beliebte Suchbegriffe:</b>“, we will modify the contents inside the section “Beliebte Kategorien:“</li>
+	<li>The contents will be:
+	<ul>
+		<li>Neu » Neu: <a href="https://www.schiesser.com/neu/">https://www.schiesser.com/neu/</a></li>
+		<li>Damen » Damenbekleidung:<a href="https://www.schiesser.com/damenbekleidung/">https://www.schiesser.com/damenbekleidung/</a></li>
+		<li>Herren » Herrenbekleidung:<a href="https://www.schiesser.com/herrenbekleidung/">https://www.schiesser.com/herrenbekleidung/</a></li>
+	</ul>
+	</li>
+	<li>Below “Beliebte Kategorien:“, we will add a new section “Unsere Empfehlungen:“</li>
+	<li>Here, we will show the first 4 products from the section “EMPFEHLUNGEN FÜR SIE“ from homepage<br/>
+ss: <a href="https://screenrec.com/share/70RrsnzHgI">https://screenrec.com/share/70RrsnzHgI</a>  </li>
+	<li>When user clicks on any one the product tiles, the user should be taken to the respective URL</li>
+	<li>When user clicks on the wishlist icon, the product should be added to wishlist, same behavior as control</li>
+	<li>The slider will be an infinite scroll.</li>
+	<li>When user searches for something, the same UI will show as <a href="https://driperium.atlassian.net/browse/SCH-721">https://driperium.atlassian.net/browse/SCH-721</a></li>
+</ul>
+<p>Consider this:</p>
+<p>[embedded image]</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Sitewide except checkout&#39;&#93;<br/>
+Device: &#91;&#39;Mobile&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>click in search</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue &#91;NEW&#93;<br/>
+Secondary Goal: Conversion Rate &#91;NEW&#93;</p>
+<p>Add the following goals in ABlyft:</p>
+<ul>
+	<li>Visit the search result page (Control, Variant)</li>
+	<li>Click on any search suggestion (Variant → this goal counts all clicks on any search suggestion)</li>
+	<li>Click on any Zuletzt gesucht suggestion</li>
+	<li>Click on any Beliebte Suchbegriffe suggestion</li>
+	<li>Click on any Beliebte Kategorien suggestion</li>
+	<li>Click on any Unsere Empfehlungen suggestion</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we drastically reduce the number of default search suggestions on mobile to 3 popular search terms and 3 popular categories, while adding a compact slider with 4 bestselling products and the user’s last 2 search terms,<br/>
+THEN ARPU will increase,<br/>
+BECAUSE a more focused search modal reduces cognitive overload, while bestsellers and recent searches provide relevant shortcuts that support faster product discovery and purchase intent (Cognitive Ease, Recognition over Recall, Social Proof).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile:<br/>
+&#91;https://www.figma.com/design/gM4jX2XlV6nOOkfcQZdKSK/SCH-1407-|-Display-clear-search-suggestions---Follow-Up-SCH-721-mobile?node-id=8-1866&amp;t=WHW5p1HdmbnyJ9lc-1|https://www.figma.com/design/gM4jX2XlV6nOOkfcQZdKSK/SCH-1407-%7C-Display-clear-search-suggestions---Follow-Up-SCH-721-mobile?node-id=8-1866&amp;t=WHW5p1HdmbnyJ9lc-1&#93;</p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed standalone</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Search modal</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://schiesser.com">https://schiesser.com</a></p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://dpm-hr.dripagency.dev/bugs/e66a0a31-7b20-4c36-b3f3-dd2d36e71ec0">https://dpm-hr.dripagency.dev/bugs/e66a0a31-7b20-4c36-b3f3-dd2d36e71ec0</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>4</td></tr><tr><td class="lbl">Design Time Spent:</td><td>4.25</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Pritam Saha Keerthi</td></tr><tr><td class="lbl">Dev Estimation:</td><td>25</td></tr><tr><td class="lbl">Developer:</td><td>Nabin Krishan Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>28.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-07-10</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-07-01</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Anshara Chowdhury</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>2.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-08-26</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>4</td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>3</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>2</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>2</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-08-03</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/?lang=0&amp;qa=true">https://www.schiesser.com/?lang=0&amp;qa=true</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Mohammad Sohag</td></tr><tr><td class="lbl">QA Estimation:</td><td>23.5</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 3.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>24.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-07-15</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>215100</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-1413">SCH-1413</a> SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1438">SCH-1438</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1446">SCH-1446</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1516">SCH-1516</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1530">SCH-1530</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1548">SCH-1548</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1549">SCH-1549</a> SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721 is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1551">SCH-1551</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1581">SCH-1581</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1584">SCH-1584</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1587">SCH-1587</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1592">SCH-1592</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1601">SCH-1601</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1604">SCH-1604</a> SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721 is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1605">SCH-1605</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1617">SCH-1617</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1625">SCH-1625</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1626">SCH-1626</a> SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721 is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1632">SCH-1632</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1636">SCH-1636</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1646">SCH-1646</a> SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721 is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1655">SCH-1655</a> Resolve a new Comment in SCH-1407 | Display clear search suggestions in search modal state before user starts typing - mobile only - Follow Up of SCH-721<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1732">SCH-1732</a> Adjust line in newsletter - SCH-1407</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-1428 Validate SCH-1407<br>SCH-1619 Validate SCH-1407</td></tr></table><h3>Attachments:</h3><ul><li>image-20260601-094658.png (Pritam Saha Keerthi, 01/Jun/26 11:48 AM)</li><li>image-20260618-080959.png (Mohammad Sohag, 18/Jun/26 10:13 AM)</li><li>image-20260624-083522.png (Mohammad Sohag, 24/Jun/26 10:37 AM)</li><li>image-20260625-141358.png (Melina Hess, 25/Jun/26 4:14 PM)</li><li>image-20260626-165902.png (Melina Hess, 26/Jun/26 6:59 PM)</li><li>image-20260629-093635.png (Pritam Saha Keerthi, 29/Jun/26 11:36 AM)</li><li>image-20260702-035950.png (Pritam Saha Keerthi, 02/Jul/26 5:59 AM)</li><li>image-20260702-104434.png (Klaudia Heinrich, 02/Jul/26 12:50 PM)</li><li>image-20260707-145209.png (Melina Hess, 07/Jul/26 4:54 PM)</li><li>image-20260714-144006.png (Mohammad Sohag, 14/Jul/26 4:41 PM)</li><li>Mobile_Reference.png (Pritam Saha Keerthi, 03/Jun/26 10:56 AM)</li><li>Mobile_Variant.png (Pritam Saha Keerthi, 01/Jun/26 4:33 PM)</li><li>Recording 2026-06-05 165251.mp4 (Nabin Krishan Chowdhury, 05/Jun/26 12:54 PM)</li><li>ScreenRecording_07-07-2026 16-53-00_1.MP4 (Melina Hess, 07/Jul/26 4:54 PM)</li><li>Screenshot 2026-06-01 at 14.17.20.png (Melina Hess, 01/Jun/26 2:17 PM)</li></ul><h3>Comments (48):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Klaudia Heinrich</b> - 28/May/26 11:29 AM<br><p>Pritam Saha Keerthi question from the customer: As aligned in our call, you will check on your backend if var 2 "Zuletzt Gesucht" is possible from you end.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 01/Jun/26 11:43 AM<br><p>Hi Klaudia Heinrich I dont have the access to see the backend. I can ask a developer to check if “Zuletzt Gesucht” from Variant 2 is possible or or not.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 01/Jun/26 11:48 AM<br><p>Myeen Uddin bhai,<br/>
+Can you assign someone to check if this Search history/Recently searched  section can be possible?</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 01/Jun/26 11:58 AM (edited 01/Jun/26 11:59 AM)<br><p>assigning Nabin Krishan Chowdhury  for the feasibility . you can log in here <br/>
+CC: Pritam Saha Keerthi </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 01/Jun/26 2:10 PM<br><p>Hi Klaudia Heinrich, yes, this is feasible. What we can do is store the search text in the cache and display it in that section for each session. <br/>
+cc: Myeen Uddin, Pritam Saha Keerthi </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Jun/26 2:14 PM<br><p>Nabin Krishan Chowdhury sounds great! thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 01/Jun/26 10:10 PM<br><p>Klaudia Heinrich Hi!</p>
+<ol>
+	<li>When the user is in a new session and has not searched anything yet, should we hide “Zuletzt Gesucht“ section?</li>
+	<li>Can you give links of these 3 under “Beliebte Suchbegriffe:“
+	<ol>
+		<li>Damen Slips</li>
+		<li>Herren Unterhemden</li>
+		<li>Schlafanzüge</li>
+	</ol>
+	</li>
+	<li>For “Beliebte Kategorien:“
+	<ol>
+		<li>Can you give us URL for <b>Neu » Neu</b></li>
+		<li>For Damen » Damenbekleidung - <a href="https://www.schiesser.com/damenbekleidung/">https://www.schiesser.com/damenbekleidung/</a></li>
+		<li>Herren » Herrenbekleidung - <a href="https://www.schiesser.com/herrenbekleidung/">https://www.schiesser.com/herrenbekleidung/</a><br/>
+Pls confirm if the above 2 are ok</li>
+	</ol>
+	</li>
+	<li>When user clicks on any of the prev result from “Zuletzt gesucht:“, should we take the user to that search result page with that keyword searched?</li>
+	<li>Will we always show maximum two previous search history in “Zuletzt gesucht:“?</li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-721">https://driperium.atlassian.net/browse/SCH-721</a> is only running 100% on desktop, for our variation we will make the variation of sch-721 the control of our test and the variation will be this one. Correct? So dev QA both has to work on control and variation</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Jun/26 3:07 PM<br><p>Anshara Chowdhury </p>
+<ol>
+	<li>yes. when i understood the dev correctly we can only show zuletzt gesucht if we have cache data / session history we can access</li>
+	<li>
+	<ol>
+		<li>Damen Slips: <a href="https://www.schiesser.com/damenbekleidung-unterwaesche-slips-pants/">https://www.schiesser.com/damenbekleidung-unterwaesche-slips-pants/</a></li>
+		<li>Herren Unterhemden: <a href="https://www.schiesser.com/herrenbekleidung-unterwaesche-unterhemden/">https://www.schiesser.com/herrenbekleidung-unterwaesche-unterhemden/</a></li>
+		<li>Schlafanzüge: <a href="https://www.schiesser.com/damenbekleidung-nachtwaesche-schlafanzuege/">https://www.schiesser.com/damenbekleidung-nachtwaesche-schlafanzuege/</a></li>
+	</ol>
+	</li>
+	<li>x
+	<ol>
+		<li>Neu just has this linking: <a href="https://www.schiesser.com/neu/">https://www.schiesser.com/neu/</a></li>
+		<li><a href="https://www.schiesser.com/damenbekleidung/">https://www.schiesser.com/damenbekleidung/</a></li>
+		<li><a href="https://www.schiesser.com/herrenbekleidung/">https://www.schiesser.com/herrenbekleidung/</a></li>
+	</ol>
+	</li>
+	<li>yes</li>
+	<li>yes, we always show the most recent 2 as otherwise I am afraid the zuletzt gesucht will take too much space</li>
+	<li>this test here is a mobile only test so no need for desktop</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 02/Jun/26 3:11 PM<br><p>Melina Hess going back 2 point no 6. </p>
+<p>What i meant was the screen given in figma currently for control is actually not the control. Do you want us to change the current control so that it looks like figma or keep it as it is?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 03/Jun/26 10:43 AM<br><p>Anshara Chowdhury ah thats what you meanty, yes pls udate the mobile controlm screen to the correct one</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 05/Jun/26 12:54 PM (edited 05/Jun/26 12:56 PM)<br><p>Hi Melina Hess,</p>
+<p>The wishlist add/remove functionality on pages other than the PDP is somewhat buggy on this site. However, I’ve handled that for our test setup.</p>
+<p>But we are facing an issue while the user is in the wishlist: after adding or removing items, the page content does not update dynamically and requires a reload to reflect the changes. While we could technically update the content without a reload, doing so would break some existing functionality.</p>
+<p>Given this, the most stable approach is to redirect the user to the wishlist page. When a user is already on the wishlist page and adds/removes one of our recommended products, we trigger a navigation back to the wishlist page after a 3-second delay. For all other pages, this navigation is not required.</p>
+<p>I’ve attached a video for reference. Hope this approach works for you.</p>
+<p><object classid="clsid:02BF25D5-8C17-4B23-BC80-D3488ABDDC6B" codebase="https://www.apple.com/qtactivex/qtplugin.cab" data="/rest/api/3/attachment/content/67851?stream=true" height="380" type="video/mp4" width="424" ><param name="data" value="/rest/api/3/attachment/content/67851?stream=true"/><param name="src" value="/rest/api/3/attachment/content/67851?stream=true"/><param name="type" value="video/mp4"/><embed height="380" pluginspage="https://www.apple.com/quicktime/download/" src="/rest/api/3/attachment/content/67851?stream=true" type="video/mp4" width="424" /></object></p>
+<p>Thank you!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Jun/26 12:54 PM<br><p>Nabin Krishan Chowdhury sure that works for me thnaks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 18/Jun/26 10:13 AM<br><p>Hi Melina Hess, hope you are doing great. Just cross-checking the returning user scenario.<br/>
+<b>AC:</b> "<b>We will add a new section “Zuletzt Gesucht“ at the top:</b><br/>
+<b>If the user is in his new session and does not have cache saved, we will not show this section</b><br/>
+<b>If the user is a returning user, and has cache saved, we will show this section.</b>"</p>
+<p>The developer has already taken confirmation regarding the scenario.</p>
+<p>[embedded image]</p>
+<p>The user can see the search terms in the same session. When he returns for the 2nd time, he is unable to see the search terms (Recently searched terms) <a href="https://screenrec.com/share/0xwHaknOCK">https://screenrec.com/share/0xwHaknOCK</a> </p>
+<p>I hope this is okay with you.</p>
+<p>Thanks</p>
+<p>CC: Nabin Krishan Chowdhury Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 18/Jun/26 10:14 AM<br><p>Mohammad Sohag ok</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 19/Jun/26 12:28 PM<br><p>Hi Melina Hess Hope you are doing great. Please note that Due to the API response, if a user wants to remove a product from the wishlist by clicking on the wishlist (Product card), it slightly delays. <a href="https://screenrec.com/share/j1cyJYTMPO">https://screenrec.com/share/j1cyJYTMPO</a> </p>
+<p>Here is the preview link: <a href="https://www.schiesser.com/?lang=0&amp;qa=true">https://www.schiesser.com/?lang=0&amp;qa=true</a> </p>
+<p>Thanks</p>
+<p>CC: Nabin Krishan Chowdhury Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Jun/26 11:36 AM<br><p>Mohammad Sohag if there is nothing we can do to further decrease it then that is okay with me.</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 23/Jun/26 4:43 PM<br><p>Hi Melina Hess.<br/>
+Note that:</p>
+<p>Helper test and main test needs to go live simultaneously.</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Jun/26 10:12 AM<br><p>Ricko Shaha okay, the client needs to preview the test variant before the test goes live, can we add a qa cookie or get a preview so that the client can preview the test properly?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 24/Jun/26 10:37 AM<br><p>Hi Melina Hess Hope you are doing great. We do the test live again with QA cookies. After the client review, please confirm to us that we can remove the cookie before going live with the test.<br/>
+Here is the preview: <a href="https://www.schiesser.com/?lang=0&amp;qa=true">https://www.schiesser.com/?lang=0&amp;qa=true</a> </p>
+<p>[embedded image]</p>
+<p>Thanks.</p>
+<p>CC: Nabin Krishan Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Jun/26 1:34 PM<br><p>Mohammad Sohag thank you, I will let you know when the client is done reviewing</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Jun/26 1:38 PM<br><p>preview sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Jun/26 4:14 PM<br><p>Mohammad Sohag Nabin Krishan Chowdhury </p>
+<p>pls adjust the following:</p>
+<ul>
+	<li>instead of Herren Unterhemden -&gt; <a href="https://www.schiesser.com/index.php?lang=0&amp;cl=search&amp;searchparam=herren%20multipack">Herren Multipacks</a></li>
+	<li>Schlafanzüge -&gt; when clicking on it it should link to &#91;190 Treffer für &quot;schlafanzüge&quot; | SCHIESSER|https://www.schiesser.com/index.php?lang=0&amp;cl=search&amp;searchparam=schlafanz%C3%BCge&#93;</li>
+</ul>
+<p>Also, on my real device (iphone 16), the product image, title and price is cropped: → is there a way we can decrease it so thst we see the entire product card in the initial viewport?</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 26/Jun/26 12:01 PM<br><p>HiMelina Hess, adjusted the changes you asked. But the crop you are seeing on your device is not possible to adjust because of the image ratio and the view-width of the device. We can add a fixed height to the image, but in that case, some portion of the image will get cut.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Jun/26 12:33 PM<br><p>Nabin Krishan Chowdhury ok let me forward this to the client and i will let u know in case any other adjustments are needed</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 26/Jun/26 12:34 PM<br><p>Melina Hess sure! will be waiting for your call</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/Jun/26 6:59 PM<br><p>Pritam Saha Keerthi for mobile, can you create a version for me when this slider is decreased even further, maybe by 30-40%?</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 29/Jun/26 9:11 AM<br><p>Melina Hess Sure, I’m on it</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 29/Jun/26 11:31 AM (edited 29/Jun/26 11:36 AM)<br><p>Melina Hess <br/>
+Reduced the height from 258 to 180px. Hope this will fit now.<br/>
+&#91;https://www.figma.com/design/gM4jX2XlV6nOOkfcQZdKSK/SCH-1407-|-Display-clear-search-suggestions---Follow-Up-SCH-721-mobile?node-id=9058-26&amp;t=z7qVLsqrbIPT2PU1-1|https://www.figma.com/design/gM4jX2XlV6nOOkfcQZdKSK/SCH-1407-%7C-Display-clear-search-suggestions---Follow-Up-SCH-721-mobile?node-id=9058-26&amp;t=z7qVLsqrbIPT2PU1-1&#93;</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Klaudia Heinrich</b> - 01/Jul/26 4:42 PM<br><p>Pritam Saha Keerthi just discussed with the customer, she is not happy with the solution so do we have other options? its important the picture shows the face of the women. thank you! 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 02/Jul/26 5:59 AM<br><p>Hi Klaudia Heinrich <br/>
+I’ve resized the images height to 232px so that the faces will be visible. Also adjusted the spacing around. Please checkback with the client with this one.<br/>
+&#91;https://www.figma.com/design/gM4jX2XlV6nOOkfcQZdKSK/SCH-1407-|-Display-clear-search-suggestions---Follow-Up-SCH-721-mobile?node-id=9085-34&amp;t=eDHe6WP5d5NSAO5h-1|https://www.figma.com/design/gM4jX2XlV6nOOkfcQZdKSK/SCH-1407-%7C-Display-clear-search-suggestions---Follow-Up-SCH-721-mobile?node-id=9085-34&amp;t=eDHe6WP5d5NSAO5h-1&#93;</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Klaudia Heinrich</b> - 02/Jul/26 8:16 AM<br><p>Pritam Saha Keerthi thank you! one thing, at the last product cards, the small badges are cut off - can we display this correctly? thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 02/Jul/26 8:19 AM<br><p>Klaudia Heinrich The screen on the right is the iPhone 16 screen reference Melina gave us of the previous design. The new design is the one on the left. Shall I remove the reference image?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Klaudia Heinrich</b> - 02/Jul/26 9:03 AM<br><p>Pritam Saha Keerthi yes we can remove that one - you can leave it in the handoff thanks 🙂 <br/>
+cc:.Melina Hess </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 02/Jul/26 9:28 AM<br><p>Sent it to external review.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Klaudia Heinrich</b> - 02/Jul/26 12:50 PM<br><p>Pritam Saha Keerthi  Nabin Krishan Chowdhury feedback from customer: <br/>
+From my side, I don't want to crop or adjust the product image sizes, as mentioned in the attached email. The issue is caused by the browser's mobile island.</p>
+<p>I checked the preview link Melina shared: <a href="https://www.schiesser.com/?lang=0&amp;qa=true">https://www.schiesser.com/?lang=0&amp;qa=true</a> </p>
+<p>My suggestion would be to add a side scroll indicator so users know they can scroll further. This would avoid the need to block the product title or price while still making the content discoverable.</p>
+<p>[embedded image]</p>
+<p>cc: Melina Hess </p>
+<p>FYI - please consider with melina when shes back on monday</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Pritam Saha Keerthi</b> - 06/Jul/26 9:50 AM<br><p>Hi Melina Hess, Added the scroll bar on the design with the image’s height being unmodified as before, as the client suggested.<br/>
+I’ve slightly changed the spacing around the sections so that the title below the products can be visible slightly on the first fold.  </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Jul/26 12:08 PM<br><p>Pritam Saha Keerthi yes it is good</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Jul/26 12:09 PM<br><p>Pritam Saha Keerthi Nabin Krishan Chowdhury Mohammad Sohag </p>
+<p>design has been adjusted, pls adjust the test (development)</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 06/Jul/26 1:56 PM<br><p>Hi Melina Hess hope you are doing great. We have adjusted the new design. We are releasing the ticket. After the client review, please inform us to remove the QA cookie.</p>
+<p>Preview link: <a href="https://www.schiesser.com/?lang=0&amp;qa=true">https://www.schiesser.com/?lang=0&amp;qa=true</a> </p>
+<p>Thanks</p>
+<p>CC: Nabin Krishan Chowdhury Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Jul/26 12:24 PM<br><p>preview sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Jul/26 4:54 PM<br><p>Nabin Krishan Chowdhury Mohammad Sohag </p>
+<p>client feedback:</p>
+<p>Okay found one bug: When an user types keywords -&gt; directs to SRP -&gt; then delete typing but the cross-selling tiles will not show up correctly</p>
+<p>[embedded image]</p>
+<p>my feedback:</p>
+<p>and on my end - I had the following issue: when i delete everything I typed in then the search doesnt reset to its default state with the search suggestions. I tested on iphone 17 pro, safari, newest ios version</p>
+<p><a href="/rest/api/3/attachment/content/71538">ScreenRecording_07-07-2026 16-53-00_1.MP4<sup>[embedded image]</sup></a></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 07/Jul/26 5:01 PM<br><p>Melina Hess We are looking into it. Will let you know after the investigation.</p>
+<p>Thanks.</p>
+<p>CC: Nabin Krishan Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Jul/26 5:04 PM<br><p>Mohammad Sohag ty</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 09/Jul/26 12:22 PM<br><p>Hi Melina Hess After the investigation, we found that the issue occurs during slow internet service. Anyway, we fixed the issue and checked it with slow 4G or Mid-tier speed. Now it works from my side. Can you please check it on your device also and let us know how it looks to you? <b>If you check it on Android, you will easily detect the issue if it persists.</b></p>
+<p>Here is the preview link: <a href="https://www.schiesser.com/?lang=0&amp;qa=true">https://www.schiesser.com/?lang=0&amp;qa=true</a> </p>
+<p><b>Note</b>: Issue-1 was not during QA: <a href="https://screenrec.com/share/oJeI0EBCnc">https://screenrec.com/share/oJeI0EBCnc</a> <br/>
+Issue -2 is a control issue: <a href="https://screenrec.com/share/O0wA9mzLYk">https://screenrec.com/share/O0wA9mzLYk</a> </p>
+<p>Thanks</p>
+<p>CC: Nabin Krishan Chowdhury Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Jul/26 10:30 AM<br><p>Mohammad Sohag okay thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Jul/26 10:34 AM<br><p>preview sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 14/Jul/26 4:30 PM<br><p>Mohammad Sohag Myeen Uddin </p>
+<p>client approved , can you pls remove the qa parameter so that i can launch the test</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Sohag</b> - 14/Jul/26 4:41 PM<br><p>Melina Hess QA cookie removed. You should move forward with both experiments. </p>
+<p>[embedded image]</p>
+<p>Thanks</p>
+<p>CC: Nabin Krishan Chowdhury </p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-1407</p></body></html>

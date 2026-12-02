@@ -1,0 +1,130 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-84] Display mood images instead of category tiles on 1875 PLP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-84">SCH-84</a>] Display mood images instead of category tiles on 1875 PLP</h2><p>Created: 08/May/25 3:53 PM &nbsp; Updated: 06/Oct/25 11:48 AM &nbsp; Resolved: 13/Aug/25 2:16 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Salma Fariha</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>high-priority-unit, waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to: https://www.schiesser.com/1875/ 
+WHEN the user scrolls below the respective hero banner
+THEN the categories below the image banner are displayed with mood images
+AND
+WHEN the user clicks anywhere on any image
+THEN the user is taken to the respective plp. we will display the same categories as in control, we only change the visual design of them.</pre>
+<p><b>Please note that:</b></p>
+<ul>
+	<li>Just one targeted page - <a href="https://www.schiesser.com/1875/">https://www.schiesser.com/1875/</a></li>
+	<li>Note from Melina - the initial test will only highlight 2 collections (Damen, Herren) - i will have the test adjusted in mid-august because 2 new categories will be launched by then which we will have to display (kinder, wohnen). This is why there are 2 final screens in the design.</li>
+	<li>On desktop, only the right most white dot’s position has been changed in the updated design.<br/>
+On Mobile, all the white dots are removed.</li>
+	<li>In Control Desktop, the texts are actually together with the hero banner image.<br/>
+That is why we have to use new hero banner image (provided in Figma) and then put the header and sub-header texts along with the CTA. The CTA linking remains same as control.<br/>
+In Control Mobile, the sub-header texts are not present so we need to add it.</li>
+</ul>
+<p><b>URLs for subcategories:</b> </p>
+<p><a href="https://www.schiesser.com/1875-damen/">www.schiesser.com/1875-damen/</a><br/>
+<a href="https://www.schiesser.com/1875-herren/">www.schiesser.com/1875-herren/</a><br/>
+<a href="https://www.schiesser.com/1875-wohnen/">www.schiesser.com/1875-wohnen/</a><br/>
+<a href="https://www.schiesser.com/1875-kinder/">www.schiesser.com/1875-kinder/</a></p>
+<p><b>Add the following goals in ablyft (for both control and variant):</b></p>
+<ul>
+	<li>Click on Damen</li>
+	<li>Click on Herren</li>
+	<li>Click on Wohnen</li>
+	<li>Click on Kinder</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93; <br/>
+ Shop Country: &#91;&#39;Germany&#39;&#93; <br/>
+ Language: &#91;&#39;de&#39;&#93;  <br/>
+ Page: &#91;&#39;Product Listing Page&#39;&#93;, <br/>
+ Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>only target the 1 page mentioned in QA URLs</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN die Kategorie-Sektion auf den Männer- und Damen-LPs mit Icons oder kleinen Bildern je Kategorie überarbeitet wird <br/>
+DANN steigt der durchschnittliche Umsatz pro Nutzer (ARPU), <br/>
+WEIL visuelle Elemente die Kategorien klarer und schneller erfassbar machen, das kognitive Verhalten der Nutzer verbessern und emotionale Reaktionen ansprechen, die das Entdeckungsverhalten und das Engagement fördern.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/AciGApGdL7QXSIOlm722Dw/SCH-84-%7C-Display-mood-images-instead-of-category-tiles-on-Bekleidung-LPs?node-id=8-1866&amp;t=MiDGi5ra7YGIM5bs-1">https://www.figma.com/design/AciGApGdL7QXSIOlm722Dw/SCH-84-%7C-Display-mood-images-instead-of-category-tiles-on-Bekleidung-LPs?node-id=8-1866&amp;t=MiDGi5ra7YGIM5bs-1</a> <br/>
+Desktop: <a href="https://www.figma.com/design/AciGApGdL7QXSIOlm722Dw/SCH-84-%7C-Display-mood-images-instead-of-category-tiles-on-Bekleidung-LPs?node-id=103-111&amp;t=MiDGi5ra7YGIM5bs-1">https://www.figma.com/design/AciGApGdL7QXSIOlm722Dw/SCH-84-%7C-Display-mood-images-instead-of-category-tiles-on-Bekleidung-LPs?node-id=103-111&amp;t=MiDGi5ra7YGIM5bs-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-83">https://driperium.atlassian.net/browse/SCH-83</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-95">https://driperium.atlassian.net/browse/SCH-95</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-89">https://driperium.atlassian.net/browse/SCH-89</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-87">https://driperium.atlassian.net/browse/SCH-87</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-86">https://driperium.atlassian.net/browse/SCH-86</a></li>
+</ul>
+<p>100% personalization tests:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-29">https://driperium.atlassian.net/browse/SCH-29</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="https://www.schiesser.com/1875/">https://www.schiesser.com/1875/</a></p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://schiesser.com/">https://schiesser.com</a>&gt; <br/>
+2. navigate to &lt;<a href="https://www.schiesser.com/1875/">https://www.schiesser.com/1875/</a>&gt; <br/>
+3. Look at the hero banner and also below the hero banner</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1lzKANvInGHYVGixZOXAiUr17e6wupaA7/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1lzKANvInGHYVGixZOXAiUr17e6wupaA7/edit?usp=sharing&amp;ouid=117293957047421223689&amp;rtpof=true&amp;sd=true</a></p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: &lt;<a href="https://www.figma.com/design/AciGApGdL7QXSIOlm722Dw/SCH-%7C-Display-mood-images-instead-of-category-tiles-on-Bekleidung-LPs?node-id=1905-29&amp;p=f&amp;t=lUjIKiKrbkizvbL5-0">https://www.figma.com/design/AciGApGdL7QXSIOlm722Dw/SCH-%7C-Display-mood-images-instead-of-category-tiles-on-Bekleidung-LPs?node-id=1905-29&amp;p=f&amp;t=lUjIKiKrbkizvbL5-0</a>&gt; </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>10</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 5.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>8.5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Rajan Roy</td></tr><tr><td class="lbl">Dev Estimation:</td><td>8</td></tr><tr><td class="lbl">Developer:</td><td>Ricko Shaha</td></tr><tr><td class="lbl">Development Time Spent:</td><td>8</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-05-01</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-08-04</td></tr><tr><td class="lbl">End date (test):</td><td>2025-10-13</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>5</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-05-23</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/1875/?ablyft_preview=45790002_21376537">https://www.schiesser.com/1875/?ablyft_preview=45790002_21376537</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Salma Fariha</td></tr><tr><td class="lbl">QA Estimation:</td><td>7</td></tr><tr><td class="lbl">QA Time Spent:</td><td>4.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-08-18</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>75600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-132">SCH-132</a> Resolve a new Comment in SCH-84 | Display mood images instead of category tiles on 1875 PLP<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-134">SCH-134</a> Resolve a new Comment in SCH-84 | Display mood images instead of category tiles on 1875 PLP<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-147">SCH-147</a> Resolve a new Comment in SCH-84 | Display mood images instead of category tiles on 1875 PLP<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-152">SCH-152</a> Resolve a new Comment in SCH-84 | Display mood images instead of category tiles on 1875 PLP<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-153">SCH-153</a> SCH-84 | Display mood images instead of category tiles on 1875 PLP is ready for Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-161">SCH-161</a> Update images in SCH-84 </td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-126 Validate SCH-84</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Rajan Roy, 24/Jul/25 1:58 PM)</li><li>Desktop_Variant.png (Rajan Roy, 24/Jul/25 1:58 PM)</li><li>image-20250723-142519.png (Rajan Roy, 23/Jul/25 4:25 PM)</li><li>image-20250801-092746.png (Ricko Shaha, 01/Aug/25 11:30 AM)</li><li>image-20250808-121438.png (Salma Fariha, 08/Aug/25 2:17 PM)</li><li>image-20250808-121559.png (Salma Fariha, 08/Aug/25 2:17 PM)</li><li>Mobile_Reference.png (Rajan Roy, 24/Jul/25 1:58 PM)</li><li>Mobile_Variant.png (Rajan Roy, 24/Jul/25 1:58 PM)</li><li>SCHIESSER_fall_winter_2025_original_SR_KH25_150Y_183219-100_4_31.12.25_v1.jpg (Melina Hess, 14/Jul/25 12:31 PM)</li><li>SCHIESSER_fall_winter_2025_original_SR_KH25_150Y_183233‐100_2_31.12.25_v1.jpg (Melina Hess, 14/Jul/25 12:31 PM)</li><li>SCHIESSER_fall_winter_2025_original_SR_KH25_150Y_183327-801_183326-801_183324-801_183325_801_31.12.25_v1.jpg (Melina Hess, 14/Jul/25 12:31 PM)</li><li>Screenshot 2025-08-06 at 15.43.11.png (Melina Hess, 06/Aug/25 3:43 PM)</li><li>Wohnen_382x505px.jpg (Melina Hess, 14/Jul/25 12:31 PM)</li></ul><h3>Comments (21):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 14/Jul/25 12:31 PM<br><p>Rajan Roy </p>
+<p>the test should go live on another PLP first, with those 4 images / categories:</p>
+<p>can you do me a favor and add a separate screen for that in the design for mobile + desktop:</p>
+<p>in the following order and the following category names: Damen, Herren, Kinder, Wohnen</p>
+<p>Wohnen image:</p>
+<p>[embedded image]</p>
+<p>Damen image:</p>
+<p>[embedded image]</p>
+<p>Herren image:</p>
+<p>[embedded image]</p>
+<p>Kinder image:</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 14/Jul/25 1:28 PM<br><p>URLs:</p>
+<p><a href="https://www.schiesser.com/1875/">www.schiesser.com/1875/</a></p>
+<p> </p>
+<p>subcategory urls:</p>
+<p> </p>
+<p><a href="https://www.schiesser.com/1875-damen/">www.schiesser.com/1875-damen/</a><br/>
+<a href="https://www.schiesser.com/1875-herren/">www.schiesser.com/1875-herren/</a><br/>
+<a href="https://www.schiesser.com/1875-wohnen/">www.schiesser.com/1875-wohnen/</a><br/>
+<a href="https://www.schiesser.com/1875-kinder/">www.schiesser.com/1875-kinder/</a></p>
+<p> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Jul/25 4:01 PM<br><p>Rajan Roy i commented the final screens in. figma, please also update the landing page screenshot for control + variant: this is the reference page on which the test will run:</p>
+<p><a href="https://www.schiesser.com/1875/">https://www.schiesser.com/1875/</a> </p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rajan Roy</b> - 23/Jul/25 4:25 PM<br><p>Melina Hess could you please let me know that do you also want the changes on the hero banner? Or will it remain the same as control?</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Jul/25 4:47 PM<br><p>Rajan Roy yes</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rajan Roy</b> - 24/Jul/25 10:37 AM<br><p>Hi Melina Hess , I have updated the design. However, for the Desktop Version, it seems a bit imbalanced to me with only two categories, so I created another variant with a wider category section. Please let me know which one you prefer, and you can also check both mobile and desktop variants to see if the design looks right.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 24/Jul/25 2:44 PM<br><p>hey Tamanna Zubairi Sana or Shahan Ali Pranto </p>
+<p>can you please review this ticket with priority?</p>
+<p>the initial test will only highlight 2 collections (Damen, Herren) - i will have the test adjusted in mid-august because 2 new categories will be launched by then which we will have to display (kinder, wohnen). This is why there are 2 final screens in the design,</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 28/Jul/25 4:24 PM<br><p>hey Myeen Uddin </p>
+<p>can you please have this test developed with priority as well?</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 29/Jul/25 4:03 PM<br><p>Hi Melina Hess. Hope you're doing well.</p>
+<p>It looks like the control changed midway through development—initially, there was no slider for intermediate viewports and mobile, but now I see a slider has been introduced.</p>
+<p>How would you like us to proceed with the experiment? Should we remove the slider and implement a hero banner instead, or do you have another workaround in mind?</p>
+<p>Either way, I’ll need some additional hours due to this control change, as the work done so far won’t be very reusable in the current setup.</p>
+<p>Looking forward to your thoughts.</p>
+<p>Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 30/Jul/25 12:29 PM<br><p>Ricko Shaha can you please clarify which slider are your referring to? i currently do not see a slider</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 30/Jul/25 12:37 PM<br><p>Hi Melina Hess.<br/>
+I can’t see the slider either today. But yesterday during development I encountered a slider and stopped development. I had a call with E-com Manager and showed him the issue as well. He suggested me to mention you regarding the issue. May be they tried to test some new feature or something like that on that section that’s why this appeared.<br/>
+Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 30/Jul/25 3:24 PM<br><p>Ricko Shaha ok</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 30/Jul/25 6:13 PM<br><p>Ricko Shaha I talked to the client today accoridng to them that was a mistake that happen yesterday whilst someone tested sth</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ricko Shaha</b> - 01/Aug/25 11:30 AM<br><p>Hi Melina Hess. Hope you’re doing well.<br/>
+The slider can be seen again:</p>
+<p>[embedded image]</p>
+<p>Please let me know how to proceed with this. I’m facing difficulties building the experiment due to this.<br/>
+Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 05/Aug/25 2:06 PM<br><p>hi Melina Hess , can you please help us with this? </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Aug/25 3:43 PM (edited 06/Aug/25 3:45 PM)<br><p>Ricko Shaha yes do me a favor: please only adjust the category images. we ignore the hero banner and will not do any changes to the hero banner. just make sure the 4 categories are displayed correctly - regardless if there is a slider in the hero banner or not.</p>
+<p>please use and follow these screens now, the two new categories were already added to the design.</p>
+<p>also I need a new estimation of a release date as we are overdue.</p>
+<p>thanks</p>
+<p>cc Myeen Uddin </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Aug/25 3:44 PM<br><p>Myeen Uddin yes done see my reply at the top</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 08/Aug/25 2:17 PM<br><p>Hi Melina Hess ,</p>
+<ol>
+	<li>Due to snippet issue, it takes time to load or slight flickering occurs. here it is: <a href="https://screenrec.com/share/RpNKsXPeiM">https://screenrec.com/share/RpNKsXPeiM</a></li>
+	<li>Without changing hero banner For mobile It looks like :<br/>
+[embedded image]</li>
+</ol>
+<p>Desktop:</p>
+<p>[embedded image]</p>
+<ol>
+	<li>We set the goals trigger for every click.</li>
+</ol>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasmi Tamanna</b> - 12/Aug/25 5:59 PM<br><p>Hi Melina Hess A gentle reminder — we are waiting for your confirmation to proceed with the next steps for this ticket.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Aug/25 2:04 PM<br><p>Tasmi Tamanna Salma Fariha </p>
+<p>ok.</p>
+<p>if there is nothing we can do in regards to the loaidng time then thats ok</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 13/Aug/25 2:16 PM<br><p>Hi Ricko Shaha Myeen Uddin , QA is done.</p>
+<p>Thanks.</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-84</p></body></html>

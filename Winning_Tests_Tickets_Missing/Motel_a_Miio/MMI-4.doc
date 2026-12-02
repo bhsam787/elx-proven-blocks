@@ -1,0 +1,62 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[MMI-4] Change CTA color from white to color on PDP - ABC test</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/MMI-4">MMI-4</a>] Change CTA color from white to color on PDP - ABC test</h2><p>Created: 23/Sep/24 6:02 PM &nbsp; Updated: 18/Nov/24 11:28 AM &nbsp; Resolved: 14/Oct/24 2:05 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Motel a Miio Shop </td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Jahid Hasan</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to any pdp
+WHEN the user looks at the atc button
+THEN the atc button has a new color. In variant 1, the color is blue. In variant 2, the color is black.
+AND
+THEN the size of the atc is increased in both variants (see deisgn note regarding wcag criteria)
+AND
+WHEN the user hovers over the atc on the pdp
+THEN the cta has a hover effect
+AND
+WHEN the user clicks onto the atc on the pdp
+THEN the atc has an animation effect (similar to control)
+AND
+WHEN the user navigates to the cart drawer or the cart page
+THEN the cta "checkout" has a new color. In variant 1, the color is blue. In variant 2, the color is black.</pre></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.motelamiio.com/&#39;&#93; <br/>
+Shop Country:  germany<br/>
+Language: &#91;&#39;de&#39;, &#39;en&#39;&#93;  <br/>
+Page: &#91;&#39;Product Detail Page&#39;, &#39;Cart Page&#39;, &#39;Cart Drawer&#39;&#93;, <br/>
+Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF the CTA button color on the Product Detail Page (PDP) is changed from white to a more colorful, eye-catching color,<br/>
+THEN the average revenue per visitor will increase,<br/>
+BECAUSE a colorful CTA button draws more attention, making it more visible and encouraging users to take action. A distinct, vibrant color creates a visual contrast that stands out on the page, reducing hesitation and prompting quicker decision-making (Behavioral Patterns: "Visual Salience" and "Call-to-Action Effectiveness"). By increasing the visibility and attractiveness of the CTA, users are more likely to click and proceed with their purchase, leading to higher conversion rates.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p><a href="https://www.figma.com/design/MAfXu5QSonoSBjopOScxh3/MMI-4%3A-Change-CTA-color-from-white-to-color-on-PDP?node-id=8-1866&amp;node-type=canvas&amp;t=DkIPMZocoOwG8EsZ-0">https://www.figma.com/design/MAfXu5QSonoSBjopOScxh3/MMI-4%3A-Change-CTA-color-from-white-to-color-on-PDP?node-id=8-1866&amp;node-type=canvas&amp;t=DkIPMZocoOwG8EsZ-0</a>  </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with
+	<ul>
+		<li><a href="https://driperium.atlassian.net/browse/MMI-5">https://driperium.atlassian.net/browse/MMI-5</a></li>
+		<li>
+    
+                <a href="https://driperium.atlassian.net/browse/MMI-3">
+            [embedded image]
+            MMI-3
+        </a>
+                                                    Done
+            
+</li>
+		<li><a href="https://driperium.atlassian.net/browse/MMI-7">https://driperium.atlassian.net/browse/MMI-7</a></li>
+	</ul>
+	</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="https://www.motelamiio.com/en/collections/large-plates/products/areia-teller-gross-azur">https://www.motelamiio.com/en/collections/large-plates/products/areia-teller-gross-azur</a> <br/>
+and cart drawer and cart page</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://www.motelamiio.com/">https://www.motelamiio.com/</a>&gt; <br/>
+2. navigate to any PDP<br/>
+3. navigate to the cart drawer</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: &lt;<a href="https://www.figma.com/design/MAfXu5QSonoSBjopOScxh3/template-MAM-(Copy)?node-id=1905-38&amp;node-type=section&amp;t=5suIg89Cmyp0P0ic-0">https://www.figma.com/design/MAfXu5QSonoSBjopOScxh3/template-MAM-(Copy)?node-id=1905-38&amp;node-type=section&amp;t=5suIg89Cmyp0P0ic-0</a>&gt; </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>5</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 3.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>5</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Ariful Islam</td></tr><tr><td class="lbl">Dev Estimation:</td><td>3</td></tr><tr><td class="lbl">Developer:</td><td>Jahid Hasan</td></tr><tr><td class="lbl">Development Time Spent:</td><td>2</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2024-09-13</td></tr><tr><td class="lbl">Due date (Design):</td><td>2024-10-01</td></tr><tr><td class="lbl">End date (test):</td><td>2024-11-14</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>3</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2024-10-07</td></tr><tr><td class="lbl">Preview Link:</td><td><p>Variation #1<br/>
+<a href="https://www.motelamiio.com/collections/geschirr-sets/products/areia-modern-sand-7-teiliges-set?ablyft_preview=97595680_50153391">https://www.motelamiio.com/collections/geschirr-sets/products/areia-modern-sand-7-teiliges-set?ablyft_preview=97595680_50153391</a> </p>
+<p>Variation #2<br/>
+<a href="https://www.motelamiio.com/collections/geschirr-sets/products/areia-modern-sand-7-teiliges-set?ablyft_preview=97595680_98281839">https://www.motelamiio.com/collections/geschirr-sets/products/areia-modern-sand-7-teiliges-set?ablyft_preview=97595680_98281839</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Mohammad Sohag</td></tr><tr><td class="lbl">QA Estimation:</td><td>1.5</td></tr><tr><td class="lbl">QA Time Spent:</td><td>1.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2024-10-15</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>30600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/MSD-20">MSD-20</a> Winner test implementation MMI-4</td></tr><tr><td class="lbl">Sub-tasks:</td><td>MMI-14 Validate MMI-4</td></tr></table><h3>Attachments:</h3><ul><li>Control Desktop PDP.png (Ariful Islam, 11/Oct/24 2:39 PM)</li><li>Control PDP.png (Ariful Islam, 11/Oct/24 2:39 PM)</li><li>Variant Desktop PDP 1.png (Ariful Islam, 11/Oct/24 2:39 PM)</li><li>Variant Desktop PDP 2.png (Ariful Islam, 11/Oct/24 2:39 PM)</li><li>Variant PDP 1.png (Ariful Islam, 11/Oct/24 2:39 PM)</li><li>Variant PDP 2.png (Ariful Islam, 11/Oct/24 2:39 PM)</li></ul><h3>Comments (8):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Sep/24 6:06 PM<br><p>hi Myeen Uddin pls take care of concept review, thx</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ariful Islam</b> - 26/Sep/24 5:19 PM<br><p>Mobile design added to the file</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 27/Sep/24 1:04 PM<br><p>Ariful Islam pls add mobile variants to handoff and create desktop with the blue and black variant - the client will have to compare both colors</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 08/Oct/24 2:16 PM<br><p>Hi Ariful Islam </p>
+<p>the client now wants an abc test.</p>
+<p>however they noted that they also want an animation / hover effect similar to how it is currently in control.</p>
+<p>can you please create / adjust that?</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 09/Oct/24 12:52 PM<br><p>Ariful Islam </p>
+<p>my notes: <a href="https://www.loom.com/share/cb2f5357b4ba4ef483805d5a2ec91ceb?sid=ed1fb63a-a651-4418-bb8d-e75ab4396d75">https://www.loom.com/share/cb2f5357b4ba4ef483805d5a2ec91ceb?sid=ed1fb63a-a651-4418-bb8d-e75ab4396d75</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Ariful Islam</b> - 09/Oct/24 2:09 PM<br><p>Melina Hess hover animation has been added to the design from the very first. i have now added loader animation with cart drawer opening</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Schirmbeck</b> - 09/Oct/24 11:23 PM<br><p>Melina Hess ich überlasse dir das Ticket wegen der Animation 🙂 </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 11/Oct/24 2:11 PM<br><p>Ariful Islam </p>
+<p>please complete the assets and please adjust the playmode mobile/desktop: the cTA in the cart drawer must alos have the respective color (blue/black) when it’s opening. currently it is displaying the control CTA.</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/MMI-4</p></body></html>

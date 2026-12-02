@@ -1,0 +1,62 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[GIE-442] Show different gender specific HP based on gender selection (ABC-Test)</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/GIE-442">GIE-442</a>] Show different gender specific HP based on gender selection (ABC-Test)</h2><p>Created: 08/Oct/24 2:09 PM &nbsp; Updated: 22/Jul/25 9:37 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Giesswein</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user is on the homepage
+WHEN they look above the hero banner
+THEN they will see a new banner which divides by gender accordingly to the prototype
+AND
+WHEN they click on any gender button in hero image
+THEN they will be forwarded to a gender specific homepage with content adjusted for this gender accordingly to the prototype
+AND
+WHEN they look on top of the gender specific homepage
+THEN they see a breadcrumb that allows them to navigate back to the gender neutral homepage
+AND
+WHEN they come back in a second session or are still in the same session and click on the logo
+THEN the last clicked gender button from the new banner will be saved in local storage and the user will be forwarded to the gender specific homepage directly</pre>
+<h2><a name="Eventsetup"></a>Event setup</h2>
+<p>Important: The data for gender should be pushed to <b>Shopify</b> and <b>GA4</b></p>
+<pre>GIVEN the user is on the gender neutral homepage
+WHEN the user clicks on the Damen or Herren button
+THEN the following event will be triggered: gtag('event', 'personalization_hp_buttonclick', { 'target_element': 'Damen or Herren', });</pre></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.giesswein.com/&#39;&#93; <br/>
+ Shop Country: &#91;&#39;Germany&#39;&#93; <br/>
+ Language: &#91;&#39;de&#39;&#93;  <br/>
+ Page: &#91;&#39;Homepage&#39;&#93;, <br/>
+ Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>GIVEN the user is on the homepage<br/>
+WHEN the page initially loads<br/>
+THEN targeting must be triggered</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir eine geschlechtsspezifische Homepage anzeigen, die auf der Auswahl des Geschlechts des Nutzers basiert <br/>
+DANN wird der ARPU steigen <br/>
+WEIL <br/>
+1) diese Personalisierung zu einem relevanteren und ansprechenderen Nutzererlebnis führen kann, was die Kaufwahrscheinlichkeit erhöhen kann (Prinzip der Personalisierung und Relevanz).<br/>
+2) dadurch ein Gefühl der Identität und Zugehörigkeit für den Nutzer geschaffen werden kann, was seine emotionale Bindung an die Marke verstärken und seine Kaufbereitschaft erhöhen kann (Prinzip der sozialen Identität).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p><a href="https://www.figma.com/design/adj183UFSb1z4rxhCMwbxv/GIE-442?node-id=7039-1009&amp;t=x1K8NkDOojdbgQFo-1">https://www.figma.com/design/adj183UFSb1z4rxhCMwbxv/GIE-442?node-id=7039-1009&amp;t=x1K8NkDOojdbgQFo-1</a></p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed standalone</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>Homepage</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://www.giesswein.com/">https://www.giesswein.com/</a>&gt;<br/>
+2. look at the initial viewport</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: &lt;<a href="https://www.figma.com/design/adj183UFSb1z4rxhCMwbxv/GIE-442?node-id=1905-29&amp;t=Hwrsh08XHBu8yKlv-1">https://www.figma.com/design/adj183UFSb1z4rxhCMwbxv/GIE-442?node-id=1905-29&amp;t=Hwrsh08XHBu8yKlv-1</a>&gt; </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>16.5</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 6.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>16.5</td></tr><tr><td class="lbl">Designer:</td><td>Tasneem Qureshi</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2024-10-25</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-02-13</td></tr><tr><td class="lbl">End date (test):</td><td>2025-06-05</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>6</td></tr><tr><td class="lbl">Plan Month:</td><td>2024-11-18</td></tr><tr><td class="lbl">Project Owner:</td><td>Lea Heyse</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-02-27</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>59400</td></tr><tr><td class="lbl">Sub-tasks:</td><td>GIE-453 Validate GIE-442</td></tr></table><h3>Attachments:</h3><ul><li>Control_desktop.png (Tasneem Qureshi, 14/Nov/24 2:20 PM)</li><li>Control_mobile.png (Tasneem Qureshi, 14/Nov/24 2:20 PM)</li><li>image-20241210-084640.png (Lea Heyse, 10/Dec/24 9:51 AM)</li><li>Variant_desktop 1.png (Tasneem Qureshi, 14/Nov/24 2:20 PM)</li><li>Variant_desktop 2.png (Tasneem Qureshi, 14/Nov/24 2:20 PM)</li><li>Variant_desktop Damen.png (Tasneem Qureshi, 14/Nov/24 2:20 PM)</li><li>Variant_mobile 1.png (Tasneem Qureshi, 14/Nov/24 2:20 PM)</li><li>Variant_mobile 2.png (Tasneem Qureshi, 14/Nov/24 2:20 PM)</li><li>Variant_mobile Damen.png (Tasneem Qureshi, 14/Nov/24 2:20 PM)</li></ul><h3>Comments (9):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 11/Oct/24 11:03 AM<br><p>hi Lea Heyse made variations with different images from their image library<br/>
+take a look!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 08/Nov/24 9:19 AM<br><p>hi Lea Heyse made the mobile design <br/>
+once the final one is selected i will create the dsektop design</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 12/Nov/24 10:07 AM<br><p>hi Lea Heyse made the desktop design as you wanted.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 14/Nov/24 1:12 PM<br><p>the desktop design is updated Lea Heyse </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 06/Dec/24 4:04 PM<br><p>Lea Heyse </p>
+<p>B Variante ist größtenteils umgesetzt, fehlt nur noch der Part mit den Reviews, allerdings ist es da schwierig nach männlich/weiblich zu sortieren. Könnten höchstens checken, ob der Produkttitel (sofern vorhanden) Men/Women/Herr/Dame/etc enthält und danach filtern, wenn euch das reicht.</p>
+<p>C Variante fehlt noch, könnt aber trotzdem schonmal reinschauen. Die meisten Sachen müssten dann ja eh für beide Varianten geändert werden.</p>
+<p>Test: <a href="https://app.ablyft.com/experiments/37618778">https://app.ablyft.com/experiments/37618778</a></p>
+<p>Preview: <a href="https://www.giesswein.com/?ablyft_preview=37618778_10789239">https://www.giesswein.com/?ablyft_preview=37618778_10789239</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 10/Dec/24 9:51 AM (edited 10/Dec/24 9:52 AM)<br><p>Hi Marie Mattick </p>
+<ol>
+	<li>Wenn ich auf die Herren HP komme, hat der Hero noch Content für Damen → liegt ggf daran, dass es hier kein Herren Produkt gibt? In dem Fall sollte es später möglich sein hier etwas anderes zu hinterlegen. Oder das letzte neue Herren Produkt sollte hier dann als Hero angezeigt werden.</li>
+</ol>
+<p>[embedded image]</p>
+<ol>
+	<li>Die Produkte im Bestseller Slider verlinken noch nicht direkt auf die Damen/Herren PDP des Produkts</li>
+	<li>Bzgl Reviews → mit <a href="http://reviews.io">reviews.io</a> könnte es möglich sein zwei verschiedene Slider zu bauen und entsprechend zu filtern, z.B. nach Vorname. Wäre das möglich?</li>
+</ol></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 07/Jan/25 12:01 PM<br><p>Lea Heyse </p>
+<p>zu 1.: also laut Figma ändert sich zumindest auf Desktop nur das Bild und der restliche Content bleibt gleich… Soll das angepasst werden?</p>
+<p>zu 2.: laut Figma hat der Slide im Original eine Genderauswahl, dem ist aber nicht so, deswegen hatte ich das erstmal so gelassen. Wäre die Frage, ob ihr das noch anpasst auf live, oder ich die Links einfach so ändere. Dann müsste ich aber einmal wissen worauf verlinkt werden soll.</p>
+<p>zu 3.: Wir könnten das statisch nach Vornamen filtern, ich glaube allerdings, dass sich die Reviews die da drin sind grundsätzlich ändern können, wenn neue reinkommen. Würde alle für neue Reviews nicht mehr funktionieren/müsste angepasst werden.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 22/Jan/25 9:16 AM<br><p>Melina Hess Lea Heyse  Ping</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 30/Jan/25 9:18 PM<br><p>Hi Marie Mattick </p>
+<ol>
+	<li>+ 2. : korrekt. Wenn ich auf der Homepage “Damen” klicke und dadurch auf die Damen Landing Page komme, sollen die Produkte im Bestseller Slider direkt auf die Damen PDP des Produkts führen. Also hier bitte bei allen Produkten die Verlinkund ändern (bei Frauen zu Frauen PDPs linken, bei Herren zu Herren PDPs).</li>
+</ol>
+<p>zu 3.: Können wir die Review Section für den Test erstmal statisch gestalten? Also auf der Damen Landing Page dann nur Reviews anzeigen von Damen Produkten und bei der Herren Landing Page nur Reviews von Herren Produkten?</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/GIE-442</p></body></html>

@@ -1,0 +1,160 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-1004] Show an estimated delivery date instead of a vague delivery range on PDP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-1004">SCH-1004</a>] Show an estimated delivery date instead of a vague delivery range on PDP</h2><p>Created: 04/Mar/26 10:06 AM &nbsp; Updated: 29/Apr/26 10:10 AM &nbsp; Resolved: 01/Apr/26 11:32 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed, waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to the pdp
+WHEN the user is on a product variant which is in stock
+THEN a specific delivery range is displayed instead of the vague current text. the exact dates can be taken from the sheet in assets</pre>
+<p>Add the following goals in ABlyft:</p>
+<ul>
+	<li>Click ATC (control, variant)</li>
+</ul>
+<p>We will follow this sheet <a href="https://docs.google.com/spreadsheets/d/1OWMmRxPRxbDK4O-BJhNtlhyTHlVLscrJAy8e6g8Xnxc/edit?gid=1566631878#gid=1566631878">https://docs.google.com/spreadsheets/d/1OWMmRxPRxbDK4O-BJhNtlhyTHlVLscrJAy8e6g8Xnxc/edit?gid=1566631878#gid=1566631878</a>  till end <a href="https://screenrec.com/share/eQxtVMdv9l">https://screenrec.com/share/eQxtVMdv9l</a> . After  30.06.2026, the test will not be shown.</p>
+<ul>
+	<li>We follow the same format as design <a href="https://screenrec.com/share/S3upvBofij">https://screenrec.com/share/S3upvBofij</a> . For instance; Mo. 4. – Fr. 8. Mai</li>
+	<li>Montag = Mo.<br/>
+Dienstag = Di.<br/>
+Mittwoch = Mi.<br/>
+Donnerstag = Do.<br/>
+Freitag = Fr.<br/>
+Samstag = Sa.<br/>
+Sonntag = So.</li>
+</ul>
+<p>code: </p>
+<p>const formatRange = (start, end) =&gt; {<br/>
+  const fmt = new Intl.DateTimeFormat('de-DE', </p>
+Unknown macro: {    weekday} 
+<p>);</p>
+<p> </p>
+<p>  const startParts = fmt.formatToParts(start);<br/>
+  const endParts = fmt.formatToParts(end);</p>
+<p> </p>
+<p>  const get = (parts, type) =&gt; parts.find(p =&gt; p.type === type).value.replace(',', '');</p>
+<p> </p>
+<p>  const startStr = `$</p>
+Unknown macro: {get(startParts, &#39;weekday&#39;)} 
+<p> $</p>
+Unknown macro: {get(startParts, &#39;day&#39;)} 
+<p>.`;<br/>
+  const endStr = `$</p>
+Unknown macro: {get(endParts, &#39;weekday&#39;)} 
+<p> $</p>
+Unknown macro: {get(endParts, &#39;day&#39;)} 
+<p>.`;</p>
+<p> </p>
+<p>  const month = new Intl.DateTimeFormat('de-DE', </p>
+Unknown macro: { month} 
+<p>).format(start);</p>
+<p> </p>
+<p>  return `$</p>
+Unknown macro: {startStr} 
+<p> – $</p>
+Unknown macro: {endStr} 
+<p> $</p>
+Unknown macro: {month} 
+<p>`;<br/>
+};</p>
+<p> </p>
+<p>console.log(formatRange(<br/>
+  new Date('2026-02-13'),<br/>
+  new Date('2026-02-15')<br/>
+));</p>
+<p> </p>
+<p>// "Fr. 13. – So. 15. Februar"</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: None<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load / when atc section is in viewport</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p>Add the following goals in ABlyft:</p>
+<ul>
+	<li>Click ATC (control, variant)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we replace the generic delivery range (“Lieferzeit 3–5 Werktage”) with a concrete estimated delivery window using specific dates (e.g., “Sofort versandfertig – Lieferung voraussichtlich Di. 13. – Do. 15. Februar”),<br/>
+THEN the ARPU will increase,<br/>
+BECAUSE concrete delivery dates reduce logistics uncertainty, increase perceived reliability and strengthen purchase confidence at a critical decision moment (Uncertainty Reduction, Temporal Concreteness).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile:<br/>
+&#91;https://www.figma.com/design/oNIowVZpudGQe0f0rT8a7b/SCH-1004-|-Show-an-estimated-delivery-date-instead-of-a-vague-delivery-range-on-PDP?node-id=8-1866&amp;t=DXyM7E9B2gajM9Vw-1|https://www.figma.com/design/oNIowVZpudGQe0f0rT8a7b/SCH-1004-%7C-Show-an-estimated-delivery-date-instead-of-a-vague-delivery-range-on-PDP?node-id=8-1866&amp;t=DXyM7E9B2gajM9Vw-1&#93;</p>
+<p>Desktop:<br/>
+&#91;https://www.figma.com/design/oNIowVZpudGQe0f0rT8a7b/SCH-1004-|-Show-an-estimated-delivery-date-instead-of-a-vague-delivery-range-on-PDP?node-id=103-111&amp;t=DXyM7E9B2gajM9Vw-1|https://www.figma.com/design/oNIowVZpudGQe0f0rT8a7b/SCH-1004-%7C-Show-an-estimated-delivery-date-instead-of-a-vague-delivery-range-on-PDP?node-id=103-111&amp;t=DXyM7E9B2gajM9Vw-1&#93;</p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed standalone</li>
+	<li>This Experiment has to be developed to be compatible with</li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1021">https://driperium.atlassian.net/browse/SCH-1021</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-880">https://driperium.atlassian.net/browse/SCH-880</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1025">https://driperium.atlassian.net/browse/SCH-1025</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1026">https://driperium.atlassian.net/browse/SCH-1026</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1051">https://driperium.atlassian.net/browse/SCH-1051</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1084">https://driperium.atlassian.net/browse/SCH-1084</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-818">https://driperium.atlassian.net/browse/SCH-818</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-877">https://driperium.atlassian.net/browse/SCH-877</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-853">https://driperium.atlassian.net/browse/SCH-853</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-760">https://driperium.atlassian.net/browse/SCH-760</a></li>
+</ul>
+<ul>
+	<li>100%Personalisations(All PDP tests):</li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-200">https://driperium.atlassian.net/browse/SCH-200</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-99">https://driperium.atlassian.net/browse/SCH-99</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-335">https://driperium.atlassian.net/browse/SCH-335</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-24">https://driperium.atlassian.net/browse/SCH-24</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-160">https://driperium.atlassian.net/browse/SCH-160</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-760">https://driperium.atlassian.net/browse/SCH-760</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-198">https://driperium.atlassian.net/browse/SCH-198</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>All PDPs </p>
+<p>Example</p>
+<p><a href="https://www.schiesser.com/damenbekleidung-nachtwaesche-schlafanzuege-schlafanzug-lang-blumen-navy-comfort-nightwear.html">https://www.schiesser.com/damenbekleidung-nachtwaesche-schlafanzuege-schlafanzug-lang-blumen-navy-comfort-nightwear.html</a></p>
+<p><a href="https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers-bustier-seamless-herausnehmbare-pads-maple-casual-seamless.html">https://www.schiesser.com/damenbekleidung-unterwaesche-bhs-bustiers-bustier-seamless-herausnehmbare-pads-maple-casual-seamless.html</a></p>
+<p><a href="https://www.schiesser.com/kinderbekleidung-maedchen-nachtwaesche-schlafanzuege-schlafanzug-lang-doppelripp-herzchen-off-white-kids-nightwear.html?listtype=search&amp;searchparam=gutschein">https://www.schiesser.com/kinderbekleidung-maedchen-nachtwaesche-schlafanzuege-schlafanzug-lang-doppelripp-herzchen-off-white-kids-nightwear.html?listtype=search&amp;amp;searchparam=gutschein</a></p>
+<p><a href="https://www.schiesser.com/shorts-intense-pink-personal-fit.html">https://www.schiesser.com/shorts-intense-pink-personal-fit.html</a> </p>
+<p><a href="https://www.schiesser.com/damenbekleidung-nachtwaesche-hosen-hose-lang-heavy-single-jersey-muscheln-multicolor-mix-relax.html?size=34">https://www.schiesser.com/damenbekleidung-nachtwaesche-hosen-hose-lang-heavy-single-jersey-muscheln-multicolor-mix-relax.html?size=34</a></p>
+<p><a href="https://www.schiesser.com/herrenbekleidung-oberbekleidung-shirts-shirt-kurzarm-weiss-revival-karl-heinz-2.html">https://www.schiesser.com/herrenbekleidung-oberbekleidung-shirts-shirt-kurzarm-weiss-revival-karl-heinz-2.html</a></p>
+<p><a href="https://www.schiesser.com/damenbekleidung-unterwaesche-funktionswaesche-sport-bh-aktiv-high-impact-schwarz-schiesser-sport.html">https://www.schiesser.com/damenbekleidung-unterwaesche-funktionswaesche-sport-bh-aktiv-high-impact-schwarz-schiesser-sport.html</a></p>
+<p><a href="https://www.schiesser.com/herrenbekleidung-unterwaesche-socken-struempfe-inshoe-herrensocken-2er-pack-weiss-long-life-cool.html">https://www.schiesser.com/herrenbekleidung-unterwaesche-socken-struempfe-inshoe-herrensocken-2er-pack-weiss-long-life-cool.html</a></p>
+<p><a href="https://www.schiesser.com/herrenbekleidung-unterwaesche-shirts-shirt-kurzarm-doppelripp-cutout-weiss-schiesser-150-years.html">https://www.schiesser.com/herrenbekleidung-unterwaesche-shirts-shirt-kurzarm-doppelripp-cutout-weiss-schiesser-150-years.html</a></p>
+<p><a href="https://www.schiesser.com/kinderbekleidung-jungen-socken-struempfe-jungensocken-5er-pack-mehrfarbig-fussball.html">https://www.schiesser.com/kinderbekleidung-jungen-socken-struempfe-jungensocken-5er-pack-mehrfarbig-fussball.html</a></p>
+<p><a href="https://www.schiesser.com/damenbekleidung-unterwaesche-slips-pants-panty-feinripp-schwarz-revival-paula.html">https://www.schiesser.com/damenbekleidung-unterwaesche-slips-pants-panty-feinripp-schwarz-revival-paula.html</a> </p>
+<p><a href="https://www.schiesser.com/wohnen-bettwaesche-bettlaken-spannbettlaken-jersey-hellgrau-schiesser-home.html">https://www.schiesser.com/wohnen-bettwaesche-bettlaken-spannbettlaken-jersey-hellgrau-schiesser-home.html</a> </p>
+<p><a href="https://www.schiesser.com/herrenbekleidung-oberbekleidung-shirts-shirt-kurzarm-schwarz-revival-karl-heinz-3.html">https://www.schiesser.com/herrenbekleidung-oberbekleidung-shirts-shirt-kurzarm-schwarz-revival-karl-heinz-3.html</a> </p>
+<p><a href="https://www.schiesser.com/wohnen-bademaentel-sauna-kilts-sauna-handtuch-knoepfe-hellgruen-schiesser-home.html">https://www.schiesser.com/wohnen-bademaentel-sauna-kilts-sauna-handtuch-knoepfe-hellgruen-schiesser-home.html</a> </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://schiesser.com">https://schiesser.com</a>&gt;<br/>
+2. navigate to any pdp </p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1B8_E5IOJuj7BBkLr7-RX5flOcYIEuYWr/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1B8_E5IOJuj7BBkLr7-RX5flOcYIEuYWr/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a>  </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Assets 2: Content:</td><td><p>Sheets: <a href="https://docs.google.com/spreadsheets/d/1OWMmRxPRxbDK4O-BJhNtlhyTHlVLscrJAy8e6g8Xnxc/edit?gid=1566631878#gid=1566631878">https://docs.google.com/spreadsheets/d/1OWMmRxPRxbDK4O-BJhNtlhyTHlVLscrJAy8e6g8Xnxc/edit?gid=1566631878#gid=1566631878</a> </p></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">Design Estimation:</td><td>4</td></tr><tr><td class="lbl">Design Time Spent:</td><td>3.75</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Pritam Saha Keerthi</td></tr><tr><td class="lbl">Dev Estimation:</td><td>7</td></tr><tr><td class="lbl">Developer:</td><td>Amirul Islam</td></tr><tr><td class="lbl">Development Time Spent:</td><td>3.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-03-17</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-03-24</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Salma Fariha</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>2.5</td></tr><tr><td class="lbl">End date (test):</td><td>2026-04-28</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>0</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-04-08</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/kinderbekleidung-jungen-nachtwaesche-schlafanzuege-schlafanzug-kurz-karors-atlantikblau-teens-nightwear.html?ablyft_preview=74867370_38285282&amp;ablyft_exclude_running=false">https://www.schiesser.com/kinderbekleidung-jungen-nachtwaesche-schlafanzuege-schlafanzug-kurz-karors-atlantikblau-teens-nightwear.html?ablyft_preview=74867370_38285282&amp;ablyft_exclude_running=false</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Fariha Hasan Tonima</td></tr><tr><td class="lbl">QA Estimation:</td><td>7</td></tr><tr><td class="lbl">QA Time Spent:</td><td>6.5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-04-07</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>58500</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-1036">SCH-1036</a> SCH-1004 | Show an estimated delivery date instead of a vague delivery range on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1069">SCH-1069</a> SCH-1004 | Show an estimated delivery date instead of a vague delivery range on PDP is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1098">SCH-1098</a> Resolve a new Comment in SCH-1004 | Show an estimated delivery date instead of a vague delivery range on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1100">SCH-1100</a> Resolve a new Comment in SCH-1004 | Show an estimated delivery date instead of a vague delivery range on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1132">SCH-1132</a> Resolve a new Comment in SCH-1004 | Show an estimated delivery date instead of a vague delivery range on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1133">SCH-1133</a> Resolve a new Comment in SCH-1004 | Show an estimated delivery date instead of a vague delivery range on PDP<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1134">SCH-1134</a> SCH-1004 | Show an estimated delivery date instead of a vague delivery range on PDP is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1252">SCH-1252</a> Inconsistent Test Variants Within Single Session<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1294">SCH-1294</a> Extend delivery times in 100% Perso of SCH-1004</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-1087 Validate SCH-1004</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Pritam Saha Keerthi, 23/Mar/26 1:27 PM)</li><li>Desktop_Variant.png (Pritam Saha Keerthi, 23/Mar/26 1:27 PM)</li><li>image-20260325-105736.png (Salma Fariha, 25/Mar/26 11:57 AM)</li><li>image-20260325-150658.png (Salma Fariha, 25/Mar/26 4:07 PM)</li><li>Mobile_Reference.png (Pritam Saha Keerthi, 23/Mar/26 1:27 PM)</li><li>Mobile_Variant.png (Pritam Saha Keerthi, 23/Mar/26 1:27 PM)</li></ul><h3>Comments (13):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 23/Mar/26 10:23 AM<br><p>hey Pritam Saha Keerthi </p>
+<p>left a comment in figma, pls complete the assets</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 25/Mar/26 11:57 AM (edited 25/Mar/26 11:59 AM)<br><p>Hi Melina Hess Would you like to provide us with any assets?</p>
+<p>[embedded image]</p>
+<p>Should the timeline be set from the current date to 3–5 working days, excluding Saturdays and Sundays (for example, delivery expected from Wed, 26 to Wed, 1 April considering today’s date)? If there is a public holiday during this period, how should that be handled?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Mar/26 1:45 PM<br><p>Salma Fariha let me create a sheet. usually there is no delivery on sundays so that ca be neglected </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Mar/26 3:30 PM<br><p>Salma Fariha i attached the spreeadsheet</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 25/Mar/26 4:04 PM (edited 25/Mar/26 4:30 PM)<br><p>Melina Hess After june30, the test will not be shown.</p>
+<p>Also , to match with figma we will use first 2 letters of the day Freitag 03.07.2026 - Montag 06.07.2026 ---&gt;Fr. 3. - Mo. 6.<tt>Juli</tt></p>
+<p>Mo. 4. – Fr. 8. Mai</p>
+<p>[embedded image]</p>
+<p>Hope it is okay to you.</p>
+<p>Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Mar/26 4:47 PM<br><p>Salma Fariha yes exactly. i had that table written up just to make it clearer.</p>
+<p>Montag = Mo.</p>
+<p>Dienstag = Di.</p>
+<p>Mittwoch = Mi.</p>
+<p>Donnerstag = Do.</p>
+<p>Freitag = Fr.</p>
+<p>Samstag = Sa.</p>
+<p>Sonntag = So.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Amirul Islam</b> - 01/Apr/26 12:45 PM<br><p>Hi Melina Hess <br/>
+Please start the test using the scheduler and set it to run until <b>30.06.2026</b>. The test will then automatically stop on that date.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Apr/26 12:47 PM<br><p>Amirul Islam oki great</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Apr/26 12:48 PM<br><p>Amirul Islam one more question: my client always needs to preview the test before i can launch it, how do we handle that? can we create preview link with a qa cookie?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Amirul Islam</b> - 01/Apr/26 1:10 PM<br><p>Melina Hess </p>
+<p>You can preview it using this link:<br/>
+<a href="https://www.schiesser.com/kinderbekleidung-jungen-nachtwaesche-schlafanzuege-schlafanzug-kurz-karors-atlantikblau-teens-nightwear.html?ablyft_preview=74867370_38285282&amp;ablyft_exclude_running=false">https://www.schiesser.com/kinderbekleidung-jungen-nachtwaesche-schlafanzuege-schlafanzug-kurz-karors-atlantikblau-teens-nightwear.html?ablyft_preview=74867370_38285282&amp;ablyft_exclude_running=false</a> </p>
+<p>There’s no need for a QA cookie, as today’s date is already included in the sheet.</p>
+<p>If you want to test a specific date, you can manually change your system date and then open the link in a new session.<br/>
+Thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Apr/26 3:08 PM<br><p>Amirul Islam ok thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Apr/26 3:11 PM<br><p>preview link sent to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Apr/26 6:08 PM<br><p>will be launched after easter holidays (next week)</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-1004</p></body></html>

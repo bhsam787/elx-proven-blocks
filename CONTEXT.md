@@ -42,6 +42,9 @@ The app is modelled on the user's earlier app **Chopi** (`/Users/shiam/Shopify/A
 4. Settings forms come from `app/widgets/defs/<section>.json` (Shopify setting format). They were moved out of the block schemas because of the **100 KB Liquid limit** per extension. Total Liquid is now about 83 KB.
 5. **Pricing is UI only** (Starter $0 / Growth $19 / Scale $49). Billing will be wired later.
 6. **Branding** follows ELX Chatbot (elxchatbot.ai, another Echologyx product): orange `#fc4c02`, slate `#0f172a`, green `#43a047`, Roboto. The home page has a welcome hero, an Echologyx byline and an **ELX Chatbot promo** ("our product").
+   - The promo uses the **official ELX Chatbot logo**, taken unchanged from elxchatbot.ai and stored in `public/brand/elx-chatbot-*.svg`, and the site's light look (peach `#fcf5f3`, pill buttons). The logo only exists for light backgrounds, so don't put it on dark.
+   - Its links go to `app.elxchatbot.ai/register/` and `apps.shopify.com/elx-chatbot`.
+   - Don't use the Proven Section mark (`ElxMark`) for the chatbot.
 7. **Custom CSS** works the Chopi way. It's a separate route `app_.css.$widgetId` with CodeMirror, lint and format, and click-to-select layers, opened in an App Bridge `variant="max"` modal from the editor.
 
 ## The 20 sections
@@ -131,7 +134,7 @@ https://{shop}/admin/themes/current/editor?template=…&addAppBlockId={apiKey}/{
 
 ## Open issues / next steps
 
-1. **Neon DB was unreachable** ("Can't reach database server"), so every admin page showed an Application Error. The user needs to check the Neon dashboard (compute suspended or quota) and **restart `shopify app dev`**. The restart also loads the new Prisma client and the `read_locales` scope.
+1. ~~Neon DB was unreachable~~ The DB is reachable again (checked 2026-12-02: migrations up to date, 23 widgets). `shopify app dev` still needs a restart by the user: the dev preview is currently held by another team member's session, and starting it takes the preview over from them.
 2. Not yet visually QA'd: the `/app/tests` explorer, because of the DB outage.
 3. **Proof quality problems (agreed to fix, not done yet):**
    - "Winning tests behind it" and "From our test log" include **remove/hide** tests for sections that *add* things. Example: Trust badges shows "Remove Trusted Shops badge", which confuses merchants. Add-type sections should exclude them.
@@ -139,7 +142,8 @@ https://{shop}/admin/themes/current/editor?template=…&addAppBlockId={apiKey}/{
    - Raw Jira titles and hypotheses use internal jargon ("ARPU", "PDP", "sitewide", "printer PDPs") and contain a real person's name (Andrew Huberman). Scrub them and rewrite in merchant language. Clarify the subtitles.
 4. **Coverage:** only **344 of 682** winning tests map to a section. The other 338 are mostly theme layout changes, navigation, checkout, brand-specific changes or removals. Some are missed by the keyword rules, e.g. "Add new section with feature call outs" isn't counted for Feature callouts.
    - Proposed plan: (a) classify all unmapped tests, (b) the user picks new sections from that list, (c) fix the matching rules.
-   - Candidate new sections: pre-order / "X people bought" counter, free gift in cart, cart/ATC message, exit-intent or timed popup, shop-the-look button, limited-edition highlight, material/"about this" image-text section, subscription option highlight, home category/bestseller section.
+   - (a) is done (2026-12-02), including the 125 new tickets in `Winning_Tests_Tickets_Missing/` (ABlyft archive winners, not in the xlsx, no lift). See **`SECTION_CANDIDATES.md`**: 9 new section candidates ranked by evidence, the proof they add to existing sections, and what can't be a block. Waiting on (b): the user picks.
+   - The new clients need industry labels and `build.py` must read the Missing `index.csv` before their proof shows in the app.
 5. QA left test blocks and widgets on the **live Horizon theme** and the 4 draft themes. Ask the user before removing them.
 6. Translations are untested because the dev store has no second language.
 7. Billing is not wired yet.

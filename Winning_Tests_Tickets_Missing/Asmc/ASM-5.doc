@@ -1,0 +1,91 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[ASM-5] Increase brand prominence on PLPs - ABC test</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/ASM-5">ASM-5</a>] Increase brand prominence on PLPs - ABC test</h2><p>Created: 12/May/25 12:29 AM &nbsp; Updated: 17/Aug/25 11:38 PM &nbsp; Resolved: 17/Jun/25 5:58 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Asmc</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Imtihan Rahman</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/N</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to any PLP
+WHEN the user looks at any product 
+THEN the brand name is displayed more prominently. In variant 1: the logo is displayed. In variant 2: the brand name has the same font color, font size as the product title
+When the user clicks on the logo, we will redirect him to the PDP - as in Control</pre>
+<p><b>NOTE:</b> </p>
+<p>There are many types of brands present on the PLPs. The logo of the brands can be fetched from the PDP</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.asmc.de/&#39;&#93; <br/>
+ Shop Country: &#91;&#39;Germany&#39;&#93; <br/>
+ Language: &#91;&#39;de&#39;&#93;  <br/>
+ Page: &#91;&#39;Product Listing Page&#39;&#93;, <br/>
+ Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p>Add the following goals in ABlyft:</p>
+<ul>
+	<li>Click on a PDP from a PLP</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN die Markennamen auf den Produktlistungsseiten (PLPs) stärker hervorgehoben werden, entweder durch Hinzufügen von Markenlogos oder durch eine auffälligere Schriftfarbe bzw. -größe, <br/>
+DANN steigt der durchschnittliche Umsatz pro Nutzer (ARPU), WEIL eine stärkere visuelle Hervorhebung der Marken die Markenwahrnehmung und Vertrautheit der Nutzer verbessert. Nutzer können sich schneller mit den Marken identifizieren, was das Vertrauen stärkt und die Kaufentscheidung erleichtert (Verhaltensmuster: "Brand Recognition" und "Trust Assurance"). Die klare Darstellung der Marken steigert das Interesse an den Produkten und erhöht somit die Wahrscheinlichkeit von Käufen, was zu einer Steigerung des ARPU führt.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/D4drSvnaNAnWCUDyRW684T/ASM-5-%7C-Increase-brand-prominence-on-PLPs?node-id=8-1866">https://www.figma.com/design/D4drSvnaNAnWCUDyRW684T/ASM-5-%7C-Increase-brand-prominence-on-PLPs?node-id=8-1866</a>  <br/>
+Desktop: <a href="https://www.figma.com/design/D4drSvnaNAnWCUDyRW684T/ASM-5-%7C-Increase-brand-prominence-on-PLPs?node-id=103-111">https://www.figma.com/design/D4drSvnaNAnWCUDyRW684T/ASM-5-%7C-Increase-brand-prominence-on-PLPs?node-id=103-111</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed standalone</p></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="https://www.asmc.de/collections/bundeswehr-stiefel?page=1">https://www.asmc.de/collections/bundeswehr-stiefel?page=1</a> </p>
+<p><a href="https://www.asmc.de/collections/bekleidung">https://www.asmc.de/collections/bekleidung</a></p>
+<p><a href="https://www.asmc.de/collections/herrenbekleidung">https://www.asmc.de/collections/herrenbekleidung</a></p>
+<p><a href="https://www.asmc.de/collections/damen-bekleidung">https://www.asmc.de/collections/damen-bekleidung</a></p>
+<p><a href="https://www.asmc.de/collections/kinder-bekleidung">https://www.asmc.de/collections/kinder-bekleidung</a></p>
+<p><a href="https://www.asmc.de/collections/kopfbedeckungen">https://www.asmc.de/collections/kopfbedeckungen</a></p>
+<p><a href="https://www.asmc.de/collections/feldblusen-combat-shirts">https://www.asmc.de/collections/feldblusen-combat-shirts</a></p>
+<p><a href="https://www.asmc.de/collections/hosentraeger-gummis">https://www.asmc.de/collections/hosentraeger-gummis</a></p>
+<p><a href="https://www.asmc.de/collections/guertel">https://www.asmc.de/collections/guertel</a></p>
+<p><a href="https://www.asmc.de/collections/baseball-caps">https://www.asmc.de/collections/baseball-caps</a></p>
+<p><a href="https://www.asmc.de/collections/kopftuecher">https://www.asmc.de/collections/kopftuecher</a></p>
+<p><a href="https://www.asmc.de/collections/gps-geraete">https://www.asmc.de/collections/gps-geraete</a></p>
+<p><a href="https://www.asmc.de/collections/hoehenmesser">https://www.asmc.de/collections/hoehenmesser</a></p>
+<p><a href="https://www.asmc.de/collections/fuss-handwaermer">https://www.asmc.de/collections/fuss-handwaermer</a></p>
+<p><a href="https://www.asmc.de/collections/dog-tags">https://www.asmc.de/collections/dog-tags</a></p>
+<p><a href="https://www.asmc.de/collections/3-d-rubber-patches">https://www.asmc.de/collections/3-d-rubber-patches</a></p>
+<p><a href="https://www.asmc.de/collections/militaerausruestung">https://www.asmc.de/collections/militaerausruestung</a></p>
+<p><a href="https://www.asmc.de/collections/pouches-magazintaschen">https://www.asmc.de/collections/pouches-magazintaschen</a></p>
+<p><a href="https://www.asmc.de/collections/stiefel">https://www.asmc.de/collections/stiefel</a></p>
+<p><a href="https://www.asmc.de/collections/gelaende-halbschuhe">https://www.asmc.de/collections/gelaende-halbschuhe</a></p>
+<p><a href="https://www.asmc.de/collections/trailrunningschuhe">https://www.asmc.de/collections/trailrunningschuhe</a></p>
+<p><a href="https://www.asmc.de/collections/socken">https://www.asmc.de/collections/socken</a></p>
+<p><a href="https://www.asmc.de/collections/schuhpflege-zubehoer">https://www.asmc.de/collections/schuhpflege-zubehoer</a></p>
+<p><a href="https://www.asmc.de/collections/sandalen-flip-flops">https://www.asmc.de/collections/sandalen-flip-flops</a></p>
+<p><a href="https://www.asmc.de/collections/rucksaecke-mehr">https://www.asmc.de/collections/rucksaecke-mehr</a></p>
+<p><a href="https://www.asmc.de/collections/stau-kompressionssaecke">https://www.asmc.de/collections/stau-kompressionssaecke</a></p>
+<p><a href="https://www.asmc.de/collections/sonstige-taschen">https://www.asmc.de/collections/sonstige-taschen</a></p>
+<p><a href="https://www.asmc.de/collections/schutzhuellen-handytaschen">https://www.asmc.de/collections/schutzhuellen-handytaschen</a></p>
+<p><a href="https://www.asmc.de/collections/aufbewahrung">https://www.asmc.de/collections/aufbewahrung</a></p>
+<p><a href="https://www.asmc.de/collections/trinkrucksaecke">https://www.asmc.de/collections/trinkrucksaecke</a></p>
+<p><a href="https://www.asmc.de/collections/outdoorkueche">https://www.asmc.de/collections/outdoorkueche</a></p>
+<p><a href="https://www.asmc.de/collections/sitz-kopfkissen">https://www.asmc.de/collections/sitz-kopfkissen</a></p>
+<p><a href="https://www.asmc.de/collections/feuer-waerme">https://www.asmc.de/collections/feuer-waerme</a></p>
+<p><a href="https://www.asmc.de/collections/campingstuehle">https://www.asmc.de/collections/campingstuehle</a></p>
+<p><a href="https://www.asmc.de/collections/zelte-tarps">https://www.asmc.de/collections/zelte-tarps</a></p>
+<p><a href="https://www.asmc.de/collections/fallschirmleinen-seile">https://www.asmc.de/collections/fallschirmleinen-seile</a></p>
+<p><a href="https://www.asmc.de/collections/buecher">https://www.asmc.de/collections/buecher</a></p>
+<p><a href="https://www.asmc.de/collections/bundeslaenderflaggen">https://www.asmc.de/collections/bundeslaenderflaggen</a></p>
+<p><a href="https://www.asmc.de/collections/rc-fahrzeuge">https://www.asmc.de/collections/rc-fahrzeuge</a></p>
+<p><a href="https://www.asmc.de/collections/sale">https://www.asmc.de/collections/sale</a>                                                                </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://www.asmc.de/">https://www.asmc.de/</a><br/>
+2. navigate to a PLP<br/>
+3. look at a product card</p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/16TMXjMbusAcfyPV8snFThwYwfQhFgiUi/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/16TMXjMbusAcfyPV8snFThwYwfQhFgiUi/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>0</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: &lt;<a href="https://www.figma.com/design/D4drSvnaNAnWCUDyRW684T/ASM-xx-%7C-Increase-brand-prominence-on-PLPs?node-id=1905-29&amp;p=f&amp;t=ZgETTAqFL0epWAnp-0">https://www.figma.com/design/D4drSvnaNAnWCUDyRW684T/ASM-xx-%7C-Increase-brand-prominence-on-PLPs?node-id=1905-29&amp;p=f&amp;t=ZgETTAqFL0epWAnp-0</a>&gt; </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>6</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 3.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>6</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Arman Hossain</td></tr><tr><td class="lbl">Dev Estimation:</td><td>8</td></tr><tr><td class="lbl">Developer:</td><td>Amirul Islam</td></tr><tr><td class="lbl">Development Time Spent:</td><td>7.5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-05-02</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-06-09</td></tr><tr><td class="lbl">End date (test):</td><td>2025-08-15</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>2</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>1</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>3</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>0</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-05-26</td></tr><tr><td class="lbl">Preview Link:</td><td><p>v1-<a href="https://www.asmc.de/collections/stiefel-schuhe?ablyft_preview=55895829_29720694">https://www.asmc.de/collections/stiefel-schuhe?ablyft_preview=55895829_29720694</a> <br/>
+v2-<a href="https://www.asmc.de/collections/stiefel-schuhe?ablyft_preview=55895829_38685516">https://www.asmc.de/collections/stiefel-schuhe?ablyft_preview=55895829_38685516</a> </p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Imtihan Rahman</td></tr><tr><td class="lbl">QA Estimation:</td><td>5</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 1.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>5</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-06-23</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>66600</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/ASM-24">ASM-24</a> Adjust logo height in variant 1 - ASM-5<br>relates to <a href="https://driperium.atlassian.net/browse/ASM-171">ASM-171</a> Implement ASM-5, Variant 1</td></tr><tr><td class="lbl">Sub-tasks:</td><td>ASM-18 Validate ASM-5</td></tr></table><h3>Attachments:</h3><ul><li>Control_desktop.png (Arman Hossain, 09/Jun/25 11:20 AM)</li><li>Control_mobile.png (Arman Hossain, 09/Jun/25 11:20 AM)</li><li>Desktop__Variant__1.png (Arman Hossain, 09/Jun/25 11:20 AM)</li><li>Mobile__variant__1.png (Arman Hossain, 09/Jun/25 11:20 AM)</li></ul><h3>Comments (4):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 26/May/25 1:35 PM<br><p>Hey Arman Hossain </p>
+<p>I left comments in the figma.</p>
+<p>pls note:</p>
+<ul>
+	<li>we will do an ABC test</li>
+	<li>the control layout of the product cards has changed, please adjust that in the design</li>
+</ul></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 02/Jun/25 4:24 PM<br><p>Arman Hossain </p>
+<p>pls see my comments in figma</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Jun/25 11:09 AM<br><p>Arman Hossain </p>
+<p>pls complete the assets</p>
+<p>cheers</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Imtihan Rahman</b> - 17/Jun/25 5:57 PM<br><p>AC review is done.<br/>
+Myeen Uddin Amirul Islam </p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/ASM-5</p></body></html>

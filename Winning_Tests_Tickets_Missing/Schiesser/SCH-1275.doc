@@ -1,0 +1,173 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[SCH-1275] Filters sticky on scroll</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/SCH-1275">SCH-1275</a>] Filters sticky on scroll</h2><p>Created: 27/Apr/26 4:29 PM &nbsp; Updated: 03/Sep/26 3:32 PM &nbsp; Resolved: 14/Jul/26 10:47 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Schiesser</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed, waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<p>Variation desktop changes:</p>
+<ul>
+	<li>In this test, we will be making changes to all PLPs</li>
+	<li>Currently, there is already a filter section that is not sticky</li>
+	<li>When user scrolls down past this filter section, we will show a sticky filter bar at the top</li>
+	<li>Currently in some pages, there is a section on the left that is sticky.<br/>
+Also in some other pages, this section is not sticky. <br/>
+Wherever it is sticky, we will keep it sticky<br/>
+Wherever it is not sticky, it wont be sticky in our variation<br/>
+ss: <a href="https://screenrec.com/share/jdMzwEgSBZ">https://screenrec.com/share/jdMzwEgSBZ</a> <br/>
+Sticky: <a href="https://www.schiesser.com/herrenbekleidung-nachtwaesche-hosen/">https://www.schiesser.com/herrenbekleidung-nachtwaesche-hosen/</a><br/>
+Non - sticky: <a href="https://www.schiesser.com/sale/?filterSort=relevance_desc">https://www.schiesser.com/sale/</a></li>
+	<li>All the selected filters will be shown below the filter categories.<br/>
+Clicking on “X“ will remove the selected filter.<br/>
+Clicking on “Alle Filter loschen“ will clear all filters.</li>
+	<li>If there are many filters selected, then the selected filters will take the full width of the sticky bar<br/>
+ss: <a href="https://screenrec.com/share/n5Ohju7WYd">https://screenrec.com/share/n5Ohju7WYd</a>  <br/>
+If there are too many selected filters, it will break into two lines</li>
+	<li>When the user scrolls up again and has the control filter section in viewport, our sticky filter will disappear</li>
+	<li>Everything else should have the same behavior as control</li>
+</ul>
+<p>Variation mobile changes:</p>
+<ul>
+	<li>All the changes will be the same</li>
+	<li>The only difference is, we will not be showing the selected filter below the sticky filter for mobile<br/>
+The selected filters will only be shown at the top ( same as control) </li>
+	<li>In control, when the user scrolls up, the sticky header is also shown. Aligning with that, we will have our sticky filter section below this sticky header when the user scrolls up</li>
+</ul></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.schiesser.com&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Listing Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: <br/>
+Currency: &#91;&#39;EUR&#39;&#93;<br/>
+Gender Category: []</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>page load</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR</p>
+<p>Add the following goals in ABlyft:</p>
+<ul>
+	<li>Click on any of the non-sticky filters (control, variant)</li>
+	<li>Click on any of the sticky filters (variant)</li>
+</ul></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF we reduce the visual size of the filter chips and keep them sticky while users scroll on the PLP,<br/>
+THEN the ARPU will increase,<br/>
+BECAUSE persistent filter access lowers navigation friction, supports faster product refinement, and allows users to adjust browsing criteria without needing to scroll back to the top (Interaction Cost Reduction, Progressive Filtering).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile: <a href="https://www.figma.com/design/vqvWHqRLiC9JprgGGjXtaM/SCH-1275-%7C-Filters-sticky-on-scroll?node-id=8-1866&amp;t=TKEsRWl3OMLvwacR-1">https://www.figma.com/design/vqvWHqRLiC9JprgGGjXtaM/SCH-1275-%7C-Filters-sticky-on-scroll?node-id=8-1866&amp;t=TKEsRWl3OMLvwacR-1</a></p>
+<p>Desktop: <a href="https://www.figma.com/design/vqvWHqRLiC9JprgGGjXtaM/SCH-1275-%7C-Filters-sticky-on-scroll?node-id=103-111&amp;t=TKEsRWl3OMLvwacR-1">https://www.figma.com/design/vqvWHqRLiC9JprgGGjXtaM/SCH-1275-%7C-Filters-sticky-on-scroll?node-id=103-111&amp;t=TKEsRWl3OMLvwacR-1</a></p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1023">https://driperium.atlassian.net/browse/SCH-1023</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-953">https://driperium.atlassian.net/browse/SCH-953</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1022">https://driperium.atlassian.net/browse/SCH-1022</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-721">https://driperium.atlassian.net/browse/SCH-721</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-86">https://driperium.atlassian.net/browse/SCH-86</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1080">https://driperium.atlassian.net/browse/SCH-1080</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-1206">https://driperium.atlassian.net/browse/SCH-1206</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-876">https://driperium.atlassian.net/browse/SCH-876</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-879">https://driperium.atlassian.net/browse/SCH-879</a></li>
+</ul>
+<p>100% Personalisations:</p>
+<ul>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-877">https://driperium.atlassian.net/browse/SCH-877</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-875">https://driperium.atlassian.net/browse/SCH-875</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-99">https://driperium.atlassian.net/browse/SCH-99</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-762">https://driperium.atlassian.net/browse/SCH-762</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-89">https://driperium.atlassian.net/browse/SCH-89</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-29">https://driperium.atlassian.net/browse/SCH-29</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-411">https://driperium.atlassian.net/browse/SCH-411</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/SCH-357">https://driperium.atlassian.net/browse/SCH-357</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>All PLPs</p>
+<p>Group 1: Left section is non sticky</p>
+<p><a href="https://www.schiesser.com/sale/?filterSort=SoldAmount_desc">https://www.schiesser.com/sale/?filterSort=SoldAmount_desc</a> </p>
+<p><a href="https://www.schiesser.com/neu/">https://www.schiesser.com/neu/</a></p>
+<p>Group 2: Left section is sticky</p>
+<p><a href="https://www.schiesser.com/damenbekleidung-unterwaesche-slips-pants/">https://www.schiesser.com/damenbekleidung-unterwaesche-slips-pants/</a></p>
+<p><a href="https://www.schiesser.com/damenbekleidung-bademode-bikini/">https://www.schiesser.com/damenbekleidung-bademode-bikini/</a></p>
+<p><a href="https://www.schiesser.com/kinderbekleidung-babys/">https://www.schiesser.com/kinderbekleidung-babys/</a> </p>
+<p><a href="https://www.schiesser.com/revival/">https://www.schiesser.com/revival/</a> </p>
+<p><a href="https://www.schiesser.com/damenbekleidung-themen/">https://www.schiesser.com/damenbekleidung-themen/</a></p>
+<p><a href="https://www.schiesser.com/wohnen-bademaentel-sauna-kilts/">https://www.schiesser.com/wohnen-bademaentel-sauna-kilts/</a></p>
+<p><a href="https://www.schiesser.com/wohnen-handtuecher-handtuecher/">https://www.schiesser.com/wohnen-handtuecher-handtuecher/</a></p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to <a href="https://schiesser.com">https://schiesser.com</a></p></td></tr><tr><td class="lbl">QA Documentation:</td><td><p><a href="https://docs.google.com/spreadsheets/d/1lomUedHFdDqdgM9tLS_0WQ90-4cCxM8w/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true">https://docs.google.com/spreadsheets/d/1lomUedHFdDqdgM9tLS_0WQ90-4cCxM8w/edit?usp=sharing&amp;ouid=100877542367187289044&amp;rtpof=true&amp;sd=true</a> </p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Control Issue:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO Confirmation:</td><td>1</td></tr><tr><td class="lbl">Design Estimation:</td><td>10</td></tr><tr><td class="lbl">Design Time Spent:</td><td>11</td></tr><tr><td class="lbl">Design/Control Update:</td><td>0</td></tr><tr><td class="lbl">Designer:</td><td>Mohammad Shoaib</td></tr><tr><td class="lbl">Dev Estimation:</td><td>21</td></tr><tr><td class="lbl">Developer:</td><td>Abdoon Nur</td></tr><tr><td class="lbl">Development Time Spent:</td><td>29</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2026-05-12</td></tr><tr><td class="lbl">Due date (Design):</td><td>2026-06-30</td></tr><tr><td class="lbl">E-Com Manager:</td><td>Anshara Chowdhury</td></tr><tr><td class="lbl">E-Com Time Spent:</td><td>3</td></tr><tr><td class="lbl">End date (test):</td><td>2026-09-02</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">External Dependency:</td><td>0</td></tr><tr><td class="lbl">Flickering due to API Response:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Content loading:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Snippet:</td><td>0</td></tr><tr><td class="lbl">Flickering due to Targeting:</td><td>0</td></tr><tr><td class="lbl">Functional Issue:</td><td>4</td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Ignored Issues:</td><td>0</td></tr><tr><td class="lbl">Loop Counter:</td><td>7</td></tr><tr><td class="lbl">New CRO Request:</td><td>0</td></tr><tr><td class="lbl">Not matching with Design:</td><td>1</td></tr><tr><td class="lbl">Not matching with given Acceptance Criteria:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2026-06-03</td></tr><tr><td class="lbl">PM Time Spent:</td><td>0</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://www.schiesser.com/damenbekleidung-bademode-bikini?ablyft_preview=58052462_54539259&amp;ablyft_qa_token=2e37cc284a0948e1b31a02cf1cb89357">https://www.schiesser.com/damenbekleidung-bademode-bikini?ablyft_preview=58052462_54539259&amp;ablyft_qa_token=2e37cc284a0948e1b31a02cf1cb89357</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">QA Engineer:</td><td>Rafiul Shan</td></tr><tr><td class="lbl">QA Estimation:</td><td>13</td></tr><tr><td class="lbl">QA Loop Counter:</td><td>qa-loop-counter: 7.0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>16</td></tr><tr><td class="lbl">Random Issue:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2026-07-14</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>1800</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>212400</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/SCH-1327">SCH-1327</a> SCH-1275 | Filters sticky on scroll is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1335">SCH-1335</a> SCH-1275 | Filters sticky on scroll is ready for Client Review<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1340">SCH-1340</a> Resolve a new Comment in SCH-1275 | Filters sticky on scroll<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1415">SCH-1415</a> Resolve a new Comment in SCH-1275 | Filters sticky on scroll<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1471">SCH-1471</a> Resolve a new Comment in SCH-1275 | Filters sticky on scroll<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1500">SCH-1500</a> Resolve a new Comment in SCH-1275 | Filters sticky on scroll<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1519">SCH-1519</a> SCH-1275 | Filters sticky on scroll is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1571">SCH-1571</a> Resolve a new Comment in SCH-1275 | Filters sticky on scroll<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1575">SCH-1575</a> Resolve a new Comment in SCH-1275 | Filters sticky on scroll<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1610">SCH-1610</a> Resolve a new Comment in SCH-1275 | Filters sticky on scroll<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1624">SCH-1624</a> Resolve a new Comment in SCH-1275 | Filters sticky on scroll<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1642">SCH-1642</a> Resolve a new Comment in SCH-1275 | Filters sticky on scroll<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1645">SCH-1645</a> SCH-1275 | Filters sticky on scroll is Ready to Launch.<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1657">SCH-1657</a> Exclude tablet traffic from sch-1275<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1673">SCH-1673</a> SCH-1275: Inlays disappear<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1703">SCH-1703</a> Inlays disappear again SCH-1462 / 1362<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1718">SCH-1718</a> Add &quot;Marke&quot; filter to sticky filter bar - SCH-1275<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1727">SCH-1727</a> Adjust: SCH-1275 no longer displayed on mobile<br>relates to <a href="https://driperium.atlassian.net/browse/SCH-1748">SCH-1748</a> Adjust scroll behavior on PLPs when page count is over 1</td></tr><tr><td class="lbl">Sub-tasks:</td><td>SCH-1347 Validate SCH-1275</td></tr></table><h3>Attachments:</h3><ul><li>Bildschirmfoto 2026-07-01 um 13.21.38.png (Klaudia Heinrich, 01/Jul/26 1:22 PM)</li><li>Bildschirmfoto 2026-07-01 um 13.22.07.png (Klaudia Heinrich, 01/Jul/26 1:22 PM)</li><li>Desktop_Reference.png (Mohammad Shoaib, 12/May/26 12:49 PM)</li><li>Desktop_Variant.png (Mohammad Shoaib, 12/May/26 12:49 PM)</li><li>image-20260610-073208.png (Rafiul Shan, 10/Jun/26 9:42 AM)</li><li>image-20260625-135910.png (Rafiul Shan, 25/Jun/26 4:02 PM)</li><li>image-20260706-090024.png (Melina Hess, 06/Jul/26 11:01 AM)</li><li>image-20260707-145557.png (Melina Hess, 07/Jul/26 4:56 PM)</li><li>image-20260707-145610.png (Melina Hess, 07/Jul/26 4:56 PM)</li><li>Mobile_Reference.png (Mohammad Shoaib, 12/May/26 12:49 PM)</li><li>Mobile_Variant.png (Mohammad Shoaib, 12/May/26 12:49 PM)</li><li>Screenshot 2026-05-11 at 14.15.06.png (Melina Hess, 11/May/26 2:15 PM)</li></ul><h3>Comments (30):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Salma Fariha</b> - 11/May/26 1:51 PM<br><p>Hi Melina Hess Please let us know if there are any updates for this ticket, so that we can move forward to stash review. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 11/May/26 2:15 PM<br><p>Salma Fariha </p>
+<p>no, as i just moved the ticket to external review 2hrs ago</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 26/May/26 5:59 PM<br><p>Hi Melina Hess hope you are doing well. We need a confirmation regarding goal:</p>
+<p>We set the goal only on the filter options, not on sorting. Whenever a user clicks any filter option, the goal fires. Video: <a href="https://screenrec.com/share/vr1cTNe9sG">https://screenrec.com/share/vr1cTNe9sG</a> </p>
+<p>Is this okay? Or, do you want to add the goal to the sorting option as well?</p>
+<p>Please let us know.<br/>
+thanks </p>
+<p>CC: Abdoon Nur </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Klaudia Heinrich</b> - 27/May/26 2:45 PM<br><p>helloRafiul Shan melina is on vacation, so I am covering for her in the meantime. Please also add this goal to the sorting function, it would provide an interesting insight here. Thank you very much.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 01/Jun/26 2:11 PM<br><p>Rafiul Shan to clarify: on mobile (as filter + sort are in one button): the goal fires for any click BUT ond esktop i need a separate click filter goal and a separate click sort goal</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 10/Jun/26 9:42 AM (edited 10/Jun/26 11:27 AM)<br><p>Hi Melina Hess Need some confirmations before releasing the ticket:</p>
+<ol>
+	<li>The goals are adjusted in this way, video: <a href="https://screenrec.com/share/FZLHBxW6cQ">https://screenrec.com/share/FZLHBxW6cQ</a></li>
+</ol>
+<p>Just to ensure regarding your previous comment: “<b><em>to clarify: on mobile (as filter + sort are in one button): the goal fires for any click BUT on desktop I need a separate click filter goal and a separate click sort goal”</em></b></p>
+<p>Did you mean that on desktop, we need to add a separate goal for the sorting option, and that name needs to be different from the filter goal name?</p>
+<p>If so, then for <em>sorting</em>, should we call the goal names:<br/>
+<b>-&gt; Click on any of the non-sticky sorts (control, variant)</b><br/>
+<b>-&gt; Click on any of the sticky sorts (variant)</b></p>
+<ol>
+	<li>In the filter section, there is an option called <b>“Ansicht”</b> from the <b>SCH-89</b> test, which is currently running live. Screenshot:</li>
+</ol>
+<p>[embedded image]<br/>
+2 goals were already added from the <b>SCH-89</b> experiment, SS: <a href="https://prnt.sc/Y1CNKt0X1W1j">https://prnt.sc/Y1CNKt0X1W1j</a><br/>
+So, in our variation test, should we add our goals to this <b>“Ansicht”</b> radio option, or ignore adding goals here?</p>
+<p>Please let us know. Thanks</p>
+<p>CC: Abdoon Nur </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 11/Jun/26 10:54 PM<br><p>Rafiul Shan Abdoon Nur </p>
+<p>pls add the following goals:</p>
+<ul>
+	<li>Click the non-sticky Filter + Sort Button Mobile (control, variant)</li>
+	<li>Click the sticky Filter + Sort Button Mobile (variant)</li>
+	<li>Click any filter Desktop (control, variant)</li>
+	<li>Click any sticky filter Desktop (variant)</li>
+</ul>
+<p>we do not need to show separate goals for the ansicht toggle</p>
+<p>thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 16/Jun/26 8:52 AM (edited 16/Jun/26 9:01 AM)<br><p>Hi Melina Hess , we’ve adjusted the requirements for the goals. Here’s the video for goals: <a href="https://screenrec.com/share/F9eucyBO4U">https://screenrec.com/share/F9eucyBO4U</a> </p>
+<p><b>Estimation update:</b><br/>
+Due to test complexity, compatibility, and several test scenarios; the dev needed 11.5 hours, and QA required an additional 5 hours. </p>
+<p>Hope these are okay with you. <br/>
+Thanks</p>
+<p>CC: Abdoon Nur </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 16/Jun/26 10:22 AM<br><p>Rafiul Shan okay</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Anshara Chowdhury</b> - 25/Jun/26 3:45 PM (edited 25/Jun/26 3:46 PM)<br><p>Hi Melina Hess We have received your amendment request from Mohammad Shoaib . But we have one concern, when the screen is in responsive mode around 1200px, the filters are displayed in two lines in control. In that case, what should we do? <br/>
+ss: <a href="https://screenrec.com/share/2obMWwu69e">https://screenrec.com/share/2obMWwu69e</a></p>
+<p>cc: Abdoon Nur Rafiul Shan Mohammad Shoaib </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Jun/26 3:45 PM<br><p>Abdoon Nur Rafiul Shan Myeen Uddin </p>
+<p>pls adjust the desktop layout - Mohammad Shoaib has provided an updated design</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Jun/26 3:48 PM<br><p>Anshara Chowdhury but thats not the sticky bar is it? i was only referring to the sticky bar</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 25/Jun/26 4:02 PM<br><p>Hi Melina Hess we are concerned about the 1025 desktop viewport. SS:</p>
+<p>[embedded image]</p>
+<p>Due to the smaller screen, the sticky filter options are adjusted to two lines. What should we do in this case?</p>
+<p>Should we ignore this, or do you have any ideas?</p>
+<p>Please let us know. Thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 25/Jun/26 4:12 PM<br><p>Rafiul Shan we can either further decrease the filter chips so that they fit into one line (responsove) or we exclude devices starting at this resolution from targting</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mohammad Shoaib</b> - 25/Jun/26 6:00 PM<br><p>An additional 1 hour is needed due to the new design request, which includes one more filter option and design for the 1025px device breakpoint.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Abdoon Nur</b> - 30/Jun/26 2:02 PM<br><p>Amendments done as per new design. Thanks!</p>
+<p>CC Myeen Uddin </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Klaudia Heinrich</b> - 01/Jul/26 9:42 AM<br><p>Abdoon Nur preview send to customer thanks! </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Klaudia Heinrich</b> - 01/Jul/26 1:22 PM<br><p>Abdoon Nur so if the toggle do not exclude other experiments its not working </p>
+<p>[embedded image]</p>
+<p>[embedded image]</p>
+<p>please have a look into that, thanks</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Abdoon Nur</b> - 01/Jul/26 1:48 PM<br><p>Hi Klaudia Heinrich , thanks for your feedback, right now QA is on going for this task. Hope we will fix all the issues and confirm you soon. Thanks!</p>
+<p>CC Myeen Uddin Rafiul Shan </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 02/Jul/26 2:56 PM<br><p>Hi Klaudia Heinrich We need a confirmation regarding this test:</p>
+<p>On the control site at the 1025 viewport, the filter option breaks alignment, and the sorting option doesn't appear above the filter section. It appears only when we click the cross icon next to the <tt>Filter &amp; Sortieren</tt> section, unlike on larger screens. See control video: <a href="https://screenrec.com/share/Z4kHMODzqs">https://screenrec.com/share/Z4kHMODzqs</a> </p>
+<p>In this variation, due to this control behaviour, the sort option does not appear inside the sticky filter bar. Here’s the variation video: <a href="https://screenrec.com/share/AvPZbGqmIt">https://screenrec.com/share/AvPZbGqmIt</a> </p>
+<p>What should we do in this case? Please let us know.<br/>
+Thanks</p>
+<p>CC: Abdoon Nur </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Klaudia Heinrich</b> - 02/Jul/26 6:34 PM<br><p>Rafiul Shan please wait on Melina Hess to decide, thanks.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Jul/26 9:22 AM<br><p>Rafiul Shan keep it as it currently is, we do not need to add it to the sticky bar</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 06/Jul/26 11:01 AM<br><p>Rafiul Shan Abdoon Nur </p>
+<p>pls adjust this:</p>
+<p>on microsoft edge only. the layout looks like this:</p>
+<p>[embedded image]</p>
+<p>the ansicht toggle is not in line. in case this has sth to do with another ticket, pls create a dev task, external cost</p>
+<p>cc Anshara Chowdhury</p>
+<p>CC Myeen Uddin</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 06/Jul/26 1:15 PM<br><p>Melina Hess , we couldn't reproduce the issue you mentioned in the Microsoft Edge browser. Video: <a href="https://screenrec.com/share/ulKg5prYyh">https://screenrec.com/share/ulKg5prYyh</a> </p>
+<p>Could you please share the steps to reproduce the issue or the scenario where you encountered the issue?</p>
+<p>Thanks</p>
+<p>CC: Abdoon Nur </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Jul/26 12:21 PM<br><p>Rafiul Shan forwarded to client</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 07/Jul/26 4:56 PM<br><p>Rafiul Shan Abdoon Nur </p>
+<p>client feedback:</p>
+<p>Hmmmm, I didn't do so much things but the layout has been there.</p>
+<p> If the screen size is 1680 x 1050 then it will be distorted. </p>
+<p>From the screen 1680 x 1050: Ansicht toggle is on the edge</p>
+<p>[embedded image]</p>
+<p>From the laptop screen 1920 x 1200: Ansicht toggle behaves correctly </p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Rafiul Shan</b> - 10/Jul/26 12:31 PM<br><p>Hi Melina Hess , we rechecked the variation to reproduce the broken toggle issue on the 1680 x 1050 screen size in Microsoft Edge. The <b>Sale toggle</b> gets hidden, so we did not see the <b>Sale</b> and <b>Ansicht</b> toggle buttons together. Thus, we could not reproduce the issue at this screen size. Here’s the video: <a href="https://screenrec.com/share/Rc0u8yIlw2">https://screenrec.com/share/Rc0u8yIlw2</a> </p>
+<p>CC: Abdoon Nur  </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Jul/26 9:51 AM<br><p>Rafiul Shan yes as i stopped the test on friday</p>
+<p>thanks </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Jul/26 10:36 AM<br><p>Rafiul Shan you can move it to ready to launch</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 13/Jul/26 10:36 AM<br><p>preview sent to client</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/SCH-1275</p></body></html>

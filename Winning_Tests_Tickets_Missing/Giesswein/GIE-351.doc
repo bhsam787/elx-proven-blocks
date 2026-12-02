@@ -1,0 +1,58 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[GIE-351] Show story menu when scrolling up on subcollection PLPs</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/GIE-351">GIE-351</a>] Show story menu when scrolling up on subcollection PLPs</h2><p>Created: 12/Feb/24 11:06 AM &nbsp; Updated: 22/Jul/25 9:37 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Giesswein</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Assignee:</td><td>Lea Heyse</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to any plp which currently has a story menu implemented
+WHEN the user scrolls down and then up again
+THEN the story menu will show at the top of the page when scrolling up (it will not show sticky when scrolling down, only when scrolling up)
+AND
+WHEN the user reached the position of the page showing the built in story menu
+THEN the sticky story menu when scrolling up will not show anymore</pre></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.giesswein.com/&#39;&#93; <br/>
+ Shop Country: &#91;&#39;Germany&#39;&#93; <br/>
+ Language: &#91;&#39;de&#39;&#93;  <br/>
+ Page: &#91;&#39;Product Listing Page&#39;&#93;, <br/>
+ Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir das Story Menü anzeigen, wenn auf PLPs nach oben gescrollt wird<br/>
+DANN steigt der durchschnittliche Umsatz je Benutzer<br/>
+WEIL Nutzer durch die verbesserte Navigation und Zugänglichkeit mehr Produkte entdecken und kaufen können. (Principle of Ease of Access)</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p><a href="https://www.figma.com/file/BkukIC29aHlRRNDnJmdh3s/GIE-351?type=design&amp;node-id=0%3A1&amp;mode=design&amp;t=apmVAijsbaEiFIoj-1">https://www.figma.com/file/BkukIC29aHlRRNDnJmdh3s/GIE-351?type=design&amp;node-id=0%3A1&amp;mode=design&amp;t=apmVAijsbaEiFIoj-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-315">
+            [embedded image]
+            GIE-315
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-316">
+            [embedded image]
+            GIE-316
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-329">
+            [embedded image]
+            GIE-329
+        </a>
+                                                    Done
+            
+</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>PLPs with story menus</p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to any PLP which has a story menu eg: &lt;<a href="https://www.giesswein.com/collections/merino-schuhe-damen">https://www.giesswein.com/collections/merino-schuhe-damen</a>&gt; <br/>
+2. look at the story menu</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0</a></p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: &lt;<a href="https://www.figma.com/file/BkukIC29aHlRRNDnJmdh3s/GIE-%3F?type=design&amp;node-id=1905%3A38&amp;mode=design&amp;t=DzEJDXB26D5J0YV1-1">https://www.figma.com/file/BkukIC29aHlRRNDnJmdh3s/GIE-%3F?type=design&amp;node-id=1905%3A38&amp;mode=design&amp;t=DzEJDXB26D5J0YV1-1</a>&gt; </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>5.5</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 1.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>5.5</td></tr><tr><td class="lbl">Designer:</td><td>Tasneem Qureshi</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2024-02-28</td></tr><tr><td class="lbl">Due date (Design):</td><td>2024-03-07</td></tr><tr><td class="lbl">End date (test):</td><td>2024-06-12</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>1</td></tr><tr><td class="lbl">Plan Month:</td><td>2024-03-20</td></tr><tr><td class="lbl">Project Owner:</td><td>Lea Heyse</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2024-03-21</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>19800</td></tr><tr><td class="lbl">Sub-tasks:</td><td>GIE-354 Validate GIE-351</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Tasneem Qureshi, 19/Feb/24 3:04 PM)</li><li>Desktop_Variant.png (Tasneem Qureshi, 19/Feb/24 3:04 PM)</li><li>image-20240305-120123.png (Lea Heyse, 05/Mar/24 1:01 PM)</li><li>image-20240312-110935.png (Lea Heyse, 12/Mar/24 12:09 PM)</li><li>image-20240318-085753.png (Lea Heyse, 18/Mar/24 9:58 AM)</li><li>image-20240318-085802.png (Lea Heyse, 18/Mar/24 9:58 AM)</li><li>Mobile_Reference.png (Tasneem Qureshi, 19/Feb/24 3:04 PM)</li><li>Mobile_Variant.png (Tasneem Qureshi, 19/Feb/24 3:04 PM)</li></ul><h3>Comments (12):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 19/Feb/24 11:29 AM<br><p>hi Lea Heyse there are some limitations in figma for which i was not able to make the prototype exactly as you wanted but I've made it in a way by which you can see the functionality of it.<br/>
+I've also made the desktop design<br/>
+take a look!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 26/Feb/24 12:07 PM<br><p>Test: <a href="https://app.ablyft.com/experiments/37067631">https://app.ablyft.com/experiments/37067631</a></p>
+<p>Preview: <a href="https://www.giesswein.com/collections/merino-schuhe-damen?ablyft_preview=37067631_59471398">https://www.giesswein.com/collections/merino-schuhe-damen?ablyft_preview=37067631_59471398</a> </p>
+<p>Test ist komplett in Ablyft.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 27/Feb/24 3:07 PM<br><p>Hi Marie Mattick Oliver Schönbett wir haben eben gesehen, dass der Test mit der Control von <a href="https://driperium.atlassian.net/browse/GIE-317">https://driperium.atlassian.net/browse/GIE-317</a> entwickelt wurde. Da der Test ein Winner war müssten wir <a href="https://driperium.atlassian.net/browse/GIE-340">https://driperium.atlassian.net/browse/GIE-340</a> zuerst implementieren. Wir können den Test mit dem Design aus der Control nicht live nehmen. Danke! </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 04/Mar/24 11:24 AM<br><p>Hi Oliver Schönbett hier müsste wie unten erwähnt erst <a href="https://driperium.atlassian.net/browse/GIE-340">https://driperium.atlassian.net/browse/GIE-340</a> abgeschlossen werden.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Oliver Schönbett</b> - 04/Mar/24 11:34 AM<br><p>alles klar - der ist schon fertig und sollte morgen mit dem RC live gehen</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 05/Mar/24 1:01 PM<br><p>Hi Oliver Schönbett Marie Mattick top, danke! Jetzt wird es richtig angezeigt. Ich würde noch den Scrollbalken unsichtbar machen und den Abstand/Höhe verringern wie im Design (scrollen nach rechts sollte trotzdem noch möglich sein).</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 07/Mar/24 9:10 AM (edited 07/Mar/24 9:11 AM)<br><p>Lea Heyse Ist angepasst. Änderungen müssen vor Livegang des Tests gemerged werden.<br/>
+Preview: <a href="https://www.giesswein.com/collections/merino-schuhe-damen?preview_theme_id=159100928331&amp;ablyft_preview=37067631_59471398">https://www.giesswein.com/collections/merino-schuhe-damen?preview_theme_id=159100928331&amp;ablyft_preview=37067631_59471398</a></p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 12/Mar/24 12:09 PM<br><p>Hi Marie Mattick passt, danke! Gehört nicht zum Test, aber weiter unten werden die Produkte so angezeigt:</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 12/Mar/24 3:35 PM<br><p>Lea Heyse  mache ich ein extra Ticket für fertig.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Oliver Schönbett</b> - 17/Mar/24 2:13 PM<br><p>Fix ist seit Mittwoch live</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 18/Mar/24 9:58 AM<br><p>Hi Marie Mattick wenn ich den Shopify Preview Parameter aus der URL entferne, sehe ich noch die Version mit dem Scrollbalken und größeren Abstand. Wann könnt ihr das mit dem Live Theme mergen?</p>
+<p>[embedded image]</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 18/Mar/24 10:30 AM<br><p>Lea Heyse gemerged ist es, geht dann mit dem nächsten RC live.</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/GIE-351</p></body></html>

@@ -1,0 +1,101 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[TWE-42] Add scroll back to top button on PDP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/TWE-42">TWE-42</a>] Add scroll back to top button on PDP</h2><p>Created: 12/Jun/25 9:32 AM &nbsp; Updated: 12/Aug/25 10:50 AM &nbsp; Resolved: 25/Jun/25 2:31 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Twentythree</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Nabin Krishan Chowdhury</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>confirmation-completed, waiting-for-cro-confirmation</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user is on any PDP
+WHEN he starts scrolling the page
+THEN he sees that a scroll back to top button is added at the bottom right corner</pre>
+<p><b>Dev note (from Figma handoff):</b> <br/>
+On mobile, the trusted stores badge disappears after a certain scroll depth. From that moment on, the button should be added. On desktop the badge does not disappear, here the button should be inserted under the Trusted stores badge. However, we will see in another test whether we can remove the entire Trusted Shops banner.</p>
+<p><b>Confirmation updates:</b></p>
+<p>It is said in the Figma dev note that:<br/>
+<em>”On mobile, the trusted stores badge disappears after a certain scroll depth. From that moment on, the button should be added. On desktop the badge does not disappear, here the button should be inserted under the Trusted stores badge. However, we will see in another test whether we can remove the entire Trusted Shops banner.”</em></p>
+<p>In the Control site Mobile device, we see that,<br/>
+The trusted stores badge disappears with the very first scroll.<br/>
+Video reference (Control mobile) - <a href="https://screenrec.com/share/dDUKGyA1W0">https://screenrec.com/share/dDUKGyA1W0</a></p>
+<ul>
+	<li>Therefore, shall we set the test trigger to the first scroll?</li>
+	<li>For both Mobile and Desktop?</li>
+</ul>
+<p><b>Confirmation reply:</b></p>
+<p>good point! I've thought about it again and let's do the whole thing from the second section onwards. In my opinion, the button makes no sense before that. I've added the pictures of the second section again. Then on mobile and desktop as soon as the user sees the ''Warum du es lieben wirst.'' section and no longer sees the ATC button. Yes the trigger as soon as the user sees the button. Thank you</p></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://twentythree.de/&#39;&#93;<br/>
+Shop Country: &#91;&#39;Germany&#39;&#93;<br/>
+Language: &#91;&#39;de&#39;&#93;<br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93;<br/>
+Device: &#91;&#39;All Devices&#39;&#93;<br/>
+IP Location: None<br/>
+Currency: None</p></td></tr><tr><td class="lbl">Target Segment 2: Exclude:</td><td><p>Language: N/A <br/>
+URL-Pattern: N/A <br/>
+Page: N/A</p></td></tr><tr><td class="lbl">Target Segment 3: Trigger Condition:</td><td><p>As soon as the user sees the ''Warum du es lieben wirst.'' section and no longer sees the ATC button.</p></td></tr><tr><td class="lbl">Testing Tool Goals:</td><td><p>Primary Goal: Revenue<br/>
+Secondary Goal: CR, CTR on back to top button, CTR on ATC, </p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>IF a scroll back to top button is added on the PDP<br/>
+THEN the ARPU will increase<br/>
+BECAUSE it reduces the cognitive load and effort required for users to navigate back to the top, enhancing the overall user experience and increasing the likelihood of purchase.</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p>Mobile:<a href="https://www.figma.com/design/Owt3mIHZLoPm3Hx9gAPpBV/TWE-42---Add-scroll-back-to-top-button-on-PDP?node-id=8-1866&amp;t=EIfAdSeC3HYm0fRj-1">https://www.figma.com/design/Owt3mIHZLoPm3Hx9gAPpBV/TWE-42---Add-scroll-back-to-top-button-on-PDP?node-id=8-1866&amp;t=EIfAdSeC3HYm0fRj-1</a> <br/>
+Desktop: <a href="https://www.figma.com/design/Owt3mIHZLoPm3Hx9gAPpBV/TWE-42---Add-scroll-back-to-top-button-on-PDP?node-id=103-111&amp;t=EIfAdSeC3HYm0fRj-1">https://www.figma.com/design/Owt3mIHZLoPm3Hx9gAPpBV/TWE-42---Add-scroll-back-to-top-button-on-PDP?node-id=103-111&amp;t=EIfAdSeC3HYm0fRj-1</a> </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><p>This Experiment has to be developed to be compatible with:</p>
+<ul>
+	<li>
+    
+                <a href="https://driperium.atlassian.net/browse/TWE-41">
+            [embedded image]
+            TWE-41
+        </a>
+                                                    Done
+            
+</li>
+	<li><a href="https://driperium.atlassian.net/browse/TWE-32">https://driperium.atlassian.net/browse/TWE-32</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/TWE-18">https://driperium.atlassian.net/browse/TWE-18</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/TWE-11">https://driperium.atlassian.net/browse/TWE-11</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/TWE-46">https://driperium.atlassian.net/browse/TWE-46</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/TWE-45">https://driperium.atlassian.net/browse/TWE-45</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/TWE-37">https://driperium.atlassian.net/browse/TWE-37</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/TWE-21">https://driperium.atlassian.net/browse/TWE-21</a></li>
+	<li><a href="https://driperium.atlassian.net/browse/TWE-33">https://driperium.atlassian.net/browse/TWE-33</a></li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p>All PDPs.<br/>
+Example URLs:</p>
+<ul>
+	<li><a href="https://twentythree.de/products/lyocell-bettwasche-dark-gray">https://twentythree.de/products/lyocell-bettwasche-dark-gray</a></li>
+	<li><a href="https://twentythree.de/products/eukalyptus-spannbettlaken-light-gray">https://twentythree.de/products/eukalyptus-spannbettlaken-light-gray</a></li>
+	<li><a href="https://twentythree.de/products/cloud-bettdecke">https://twentythree.de/products/cloud-bettdecke</a></li>
+	<li><a href="https://twentythree.de/products/eukalyptus-bettwasche-gray-white">https://twentythree.de/products/eukalyptus-bettwasche-gray-white</a></li>
+	<li><a href="https://twentythree.de/products/eukalyptus-kissenbezug-juice-petrol">https://twentythree.de/products/eukalyptus-kissenbezug-juice-petrol</a></li>
+	<li><a href="https://twentythree.de/products/the-everyday-set-ocean-blue">https://twentythree.de/products/the-everyday-set-ocean-blue</a></li>
+	<li><a href="https://twentythree.de/products/lyocell-couple-bundle">https://twentythree.de/products/lyocell-couple-bundle</a></li>
+	<li><a href="https://twentythree.de/products/lyocell-deluxe-bundle">https://twentythree.de/products/lyocell-deluxe-bundle</a></li>
+	<li><a href="https://twentythree.de/products/lyocell-bed-bath-bundle">https://twentythree.de/products/lyocell-bed-bath-bundle</a></li>
+	<li><a href="https://twentythree.de/products/lyocell-starter-bundle">https://twentythree.de/products/lyocell-starter-bundle</a></li>
+	<li><a href="https://twentythree.de/products/the-everyday-set-ocean-blue">https://twentythree.de/products/the-everyday-set-ocean-blue</a></li>
+	<li><a href="https://twentythree.de/products/the-family-set">https://twentythree.de/products/the-family-set</a></li>
+	<li><a href="https://twentythree.de/products/the-standard-set-ocean-blue">https://twentythree.de/products/the-standard-set-ocean-blue</a></li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to &lt;<a href="https://twentythree.de/">https://twentythree.de/</a>&gt;<br/>
+2. navigate to any PDP<br/>
+3. scroll through the page</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">CO Time Spent:</td><td>0</td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">Design Estimation:</td><td>2</td></tr><tr><td class="lbl">Design Time Spent:</td><td>2</td></tr><tr><td class="lbl">Designer:</td><td>Nasir Uddin</td></tr><tr><td class="lbl">Dev Estimation:</td><td>5</td></tr><tr><td class="lbl">Developer:</td><td>Nabin Krishan Chowdhury</td></tr><tr><td class="lbl">Development Time Spent:</td><td>5</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2025-06-16</td></tr><tr><td class="lbl">Due date (Design):</td><td>2025-06-11</td></tr><tr><td class="lbl">End date (test):</td><td>2025-08-13</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">GA4 Goals:</td><td><ol>
+	<li>
+	<ol>
+		<li>
+		<ol>
+			<li></li>
+		</ol>
+		</li>
+	</ol>
+	</li>
+</ol></td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Plan Month:</td><td>2025-07-08</td></tr><tr><td class="lbl">Preview Link:</td><td><p><a href="https://twentythree.de/?ablyft_preview=74680256_76387777">https://twentythree.de/?ablyft_preview=74680256_76387777</a></p></td></tr><tr><td class="lbl">Project Owner:</td><td>Mika Gilles</td></tr><tr><td class="lbl">QA Estimation:</td><td>0</td></tr><tr><td class="lbl">QA Time Spent:</td><td>0</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2025-06-25</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 2</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>25200</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/TWE-83">TWE-83</a> Desktop code for TWE-42</td></tr><tr><td class="lbl">Sub-tasks:</td><td>TWE-50 Validate TWE-42</td></tr></table><h3>Attachments:</h3><ul><li>Desktop_Reference.png (Nasir Uddin, 23/Jun/25 10:54 AM)</li><li>Desktop_Variant.png (Nasir Uddin, 23/Jun/25 10:54 AM)</li><li>image-20250625-104524.png (Nabin Krishan Chowdhury, 25/Jun/25 12:46 PM)</li><li>Mobile_Reference.png (Nasir Uddin, 23/Jun/25 10:54 AM)</li><li>Mobile_Variant.png (Nasir Uddin, 23/Jun/25 10:54 AM)</li></ul><h3>Comments (6):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 23/Jun/25 5:55 PM<br><p>Hi Timo Jüptner , Mika Gilles <br/>
+It is said in the Figma dev note that:<br/>
+<em>”On mobile, the trusted stores badge disappears after a certain scroll depth. From that moment on, the button should be added. On desktop the badge does not disappear, here the button should be inserted under the Trusted stores badge. However, we will see in another test whether we can remove the entire Trusted Shops banner.”</em></p>
+<p>In the Control site Mobile device, we see that,<br/>
+The trusted stores badge disappears with the very first scroll.<br/>
+Video reference (Control mobile) - <a href="https://screenrec.com/share/dDUKGyA1W0">https://screenrec.com/share/dDUKGyA1W0</a>  </p>
+<ul>
+	<li>Therefore, shall we set the test trigger to the first scroll?</li>
+	<li>For both Mobile and Desktop?</li>
+</ul>
+<p>Please let us know, thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Mika Gilles</b> - 24/Jun/25 8:00 AM<br><p>Shahan Ali Pranto good point! I've thought about it again and let's do the whole thing from the second section onwards. In my opinion, the button makes no sense before that. I've added the pictures of the second section again. Then on mobile and desktop as soon as the user sees the ''Warum du es lieben wirst.'' section and no longer sees the ATC button. Yes the trigger as soon as the user sees the button. Thank you</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Shahan Ali Pranto</b> - 24/Jun/25 1:56 PM<br><p>Thank you for the response! Mika Gilles </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Myeen Uddin</b> - 24/Jun/25 5:10 PM<br><p>we will skip QA for this ticket. Nabin Krishan Chowdhury </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 25/Jun/25 12:46 PM<br><p>hi Mika Gilles, I have some info to share:</p>
+<p>Regarding targeting, the ''Warum du es lieben wirst.'' section is not present on all the PDPs. So, we are triggering the test when the user no longer sees the ATC button.</p>
+<p>Regarding the trusted stores badge on mobile: For mobile, the badge disappears when scrolled. But after scrolling, if you reload, the page takes the user to the last scrolled position, and the badge stays. To handle the overlap, kept it like the ss below.</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Nabin Krishan Chowdhury</b> - 25/Jun/25 2:28 PM<br><p>releasing this test to DONE without QA</p>
+<p>Myeen Uddin </p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/TWE-42</p></body></html>

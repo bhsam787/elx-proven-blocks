@@ -1,0 +1,100 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[GIE-317] Re-Test GIE-251: Update layout of story icons on PLPs</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/GIE-317">GIE-317</a>] Re-Test GIE-251: Update layout of story icons on PLPs</h2><p>Created: 09/Nov/23 3:25 AM &nbsp; Updated: 22/Jul/25 9:37 AM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Giesswein</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Assignee:</td><td>Melina Hess</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>GIVEN the user navigates to any plp which currently has a story menu implemented
+WHEN the user looks at the story menu
+THEN the design of the menu is updated
+AND
+WHEN the user clicks on a story menu
+THEN the user is taken to the respective subcollection via jumpmark (same functionality as in control)</pre>
+<ul>
+	<li>All content changes are to be taken from the prototype and implemented accordingly.</li>
+	<li>RE-Test von <a href="https://driperium.atlassian.net/browse/GIE-271">https://driperium.atlassian.net/browse/GIE-271</a> ABER ohne neue Verlinkung der Story Icons, also nur design Update</li>
+</ul>
+<h3><a name="Businessorientedacceptancecriteria"></a>Business-oriented acceptance criteria</h3>
+<pre>GIVEN the user navigates to any targeted plp
+WHEN the user reaches the story menu section
+THEN targeting must be triggered</pre></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Locales: &#91;&#39;de&#39;&#93; <br/>
+Device: &#91;&#39;All Devices&#39;&#93; <br/>
+Page: &#91;&#39;Product Listing Page&#39;&#93;</p>
+<p>→ Bitte nur die folgenden PLPs targetieren:</p>
+<p><a href="https://www.giesswein.com/collections/merino-schuhe-damen">https://www.giesswein.com/collections/merino-schuhe-damen</a> </p>
+<p><a href="https://www.giesswein.com/collections/sportschuhe-damen">https://www.giesswein.com/collections/sportschuhe-damen</a> </p>
+<p><a href="https://www.giesswein.com/collections/damen-vegane-schuhe">https://www.giesswein.com/collections/damen-vegane-schuhe</a> </p>
+<p><a href="https://www.giesswein.com/collections/damen-hausschuhe">https://www.giesswein.com/collections/damen-hausschuhe</a> </p>
+<p><a href="https://www.giesswein.com/collections/damenmuetzen">https://www.giesswein.com/collections/damenmuetzen</a> </p>
+<p><a href="https://www.giesswein.com/collections/damenbekleidung">https://www.giesswein.com/collections/damenbekleidung</a> </p>
+<p><a href="https://www.giesswein.com/collections/kinder-hausschuhe">https://www.giesswein.com/collections/kinder-hausschuhe</a>  </p>
+<p><a href="https://www.giesswein.com/collections/merino-schuhe-herren">https://www.giesswein.com/collections/merino-schuhe-herren</a> </p>
+<p><a href="https://www.giesswein.com/collections/sportschuhe-herren">https://www.giesswein.com/collections/sportschuhe-herren</a> </p>
+<p><a href="https://www.giesswein.com/collections/herren-vegane-schuhe">https://www.giesswein.com/collections/herren-vegane-schuhe</a> </p>
+<p><a href="https://www.giesswein.com/collections/herren-hausschuhe">https://www.giesswein.com/collections/herren-hausschuhe</a> </p>
+<p><a href="https://www.giesswein.com/collections/herrenmuetzen">https://www.giesswein.com/collections/herrenmuetzen</a> </p>
+<p><a href="https://www.giesswein.com/collections/herren-bekleidung">https://www.giesswein.com/collections/herren-bekleidung</a> </p>
+<p><a href="https://www.giesswein.com/collections/eco-collection-women-men">https://www.giesswein.com/collections/eco-collection-women-men</a> </p>
+<p><a href="https://www.giesswein.com/collections/nordic-sweater-women-men">https://www.giesswein.com/collections/nordic-sweater-women-men</a> </p>
+<p><a href="https://www.giesswein.com/collections/geschenkideen-damen">https://www.giesswein.com/collections/geschenkideen-damen</a>  </p>
+<p><a href="https://www.giesswein.com/collections/geschenkideen-fur-damen">https://www.giesswein.com/collections/geschenkideen-fur-damen</a> </p>
+<p><a href="https://www.giesswein.com/collections/geschenkideen-herren">https://www.giesswein.com/collections/geschenkideen-herren</a>  </p>
+<p><a href="https://www.giesswein.com/collections/schuhe-kalte-tage-damen">https://www.giesswein.com/collections/schuhe-kalte-tage-damen</a>  </p>
+<p><a href="https://www.giesswein.com/collections/merino-schuhe-damen-herren">https://www.giesswein.com/collections/merino-schuhe-damen-herren</a>  </p>
+<p><a href="https://www.giesswein.com/collections/hausschuhe">https://www.giesswein.com/collections/hausschuhe</a>  </p>
+<p><a href="https://www.giesswein.com/collections/schuhe-kalte-tage-herren">https://www.giesswein.com/collections/schuhe-kalte-tage-herren</a>  </p>
+<p><a href="https://www.giesswein.com/collections/schuhe-warme-tage-herren">https://www.giesswein.com/collections/schuhe-warme-tage-herren</a>  </p>
+<p><a href="https://www.giesswein.com/collections/schuhe-warme-tage-damen">https://www.giesswein.com/collections/schuhe-warme-tage-damen</a>  </p>
+<p><a href="https://www.giesswein.com/collections/sportkleidung-damen-herren">https://www.giesswein.com/collections/sportkleidung-damen-herren</a> </p>
+<p><a href="https://www.giesswein.com/collections/accessoires-fur-kalte-tage">https://www.giesswein.com/collections/accessoires-fur-kalte-tage</a>  </p>
+<p><a href="https://www.giesswein.com/collections/pullover-damen-herren">https://www.giesswein.com/collections/pullover-damen-herren</a>  </p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><ul>
+	<li>Prototype: <a href="https://www.figma.com/file/jb76Yro9Id639kSKShxHWA/GIE-317?type=design&amp;node-id=2601-402&amp;mode=design&amp;t=pcK8eFSt5BSj3P2Y-0">https://www.figma.com/file/jb76Yro9Id639kSKShxHWA/GIE-317?type=design&amp;node-id=2601-402&amp;mode=design&amp;t=pcK8eFSt5BSj3P2Y-0</a></li>
+</ul></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-277">
+            [embedded image]
+            GIE-277
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-280">
+            [embedded image]
+            GIE-280
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-283">
+            [embedded image]
+            GIE-283
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-271">
+            [embedded image]
+            GIE-271
+        </a>
+                                                    Done
+            
+ AND 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-309">
+            [embedded image]
+            GIE-309
+        </a>
+                                                    Done
+            
+</li>
+</ul></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. navigate to any PLP which has a story menu eg: &lt;<a href="https://www.giesswein.com/collections/merino-schuhe-damen">https://www.giesswein.com/collections/merino-schuhe-damen</a>&gt; <br/>
+2. look at the story menu</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=GcSP1Wcvf71oP894-0</a></p></td></tr><tr><td class="lbl">Designer:</td><td>Melina Hess</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2023-11-14</td></tr><tr><td class="lbl">Due date (Design):</td><td>2023-11-22</td></tr><tr><td class="lbl">End date (test):</td><td>2024-02-04</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Project Owner:</td><td>Melina Hess</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2023-12-06</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/GIE-340">GIE-340</a> GIE-317| implement: Re-Test of GIE-251: Update layout of story icons on PLPs</td></tr><tr><td class="lbl">Sub-tasks:</td><td>GIE-318 Validate GIE-317</td></tr></table><h3>Comments (2):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marvin Loeffler</b> - 05/Dec/23 3:51 PM<br><p>Melina Hess  Preview: <a href="https://www.giesswein.com/collections/merino-schuhe-damen?ablyft_preview=50420534_65428463">https://www.giesswein.com/collections/merino-schuhe-damen?ablyft_preview=50420534_65428463</a> </p>
+<p>Ist Ablyft Only.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Melina Hess</b> - 05/Dec/23 4:13 PM<br><p>super, passt so danke dir Marvin Loeffler </p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/GIE-317</p></body></html>

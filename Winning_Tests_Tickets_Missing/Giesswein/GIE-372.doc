@@ -1,0 +1,132 @@
+﻿<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>[GIE-372] Update sales element on PDP</title><style>body{font-family:Arial,sans-serif;font-size:10pt} table{border-collapse:collapse} td{vertical-align:top} .lbl{font-weight:bold;width:200px;background:#f0f0f0} h2{font-size:14pt} h3{font-size:12pt;margin-top:18px;border-bottom:1px solid #ccc}</style></head><body><h2>[<a href="https://driperium.atlassian.net/browse/GIE-372">GIE-372</a>] Update sales element on PDP</h2><p>Created: 05/Apr/24 2:55 PM &nbsp; Updated: 22/Jul/25 9:34 AM &nbsp; Resolved: 20/Sep/24 1:38 PM</p><table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td class="lbl">Status:</td><td>Done</td></tr><tr><td class="lbl">Project:</td><td>Giesswein</td></tr><tr><td class="lbl">Type:</td><td>experiment</td></tr><tr><td class="lbl">Priority:</td><td>Medium</td></tr><tr><td class="lbl">Resolution:</td><td>Done</td></tr><tr><td class="lbl">Assignee:</td><td>Lea Heyse</td></tr><tr><td class="lbl">Reporter:</td><td>Drip Information</td></tr><tr><td class="lbl">Creator:</td><td>Drip Information</td></tr><tr><td class="lbl">Labels:</td><td>regular-customer</td></tr><tr><td class="lbl">Experiment Type:</td><td><p>A/B/n</p></td></tr><tr><td class="lbl">Acceptance Criteria:</td><td><h3><a name="Userorientedacceptancecriteria"></a>User-oriented acceptance criteria </h3>
+<pre>Variant 1:
+GIVEN there is a sales event with a free product and the user is on any pdp included in the event
+WHEN they look at the element highlighting the currently ongoing sales event above the product title
+THEN the element will stay at the same position and there will be an updated version of the element accordingly to the prototype
+Variant 2:
+GIVEN there is a sales event with a free product and the user is on any pdp included in the event
+WHEN they look at the element highlighting the currently ongoing sales event above the product title
+THEN the element will be moved below the add to cart button and there will be an updated version of the element accordingly to the prototype
+Both Variants:
+GIVEN there is a sales event with a free product and the user is on any pdp included in the event
+WHEN they click on the link "Jetzt einlösen" within the element on the PDP
+THEN a pop-up with text will show and the code will be copiable by clicking on the code and copy icon and there will be a feedback showing that the code is copied accordingly to the prototype
+AND
+GIVEN there is a sales event without any element on the PDP in control
+WHEN they look at any PDP
+THEN the element will not show in both variants like in control as well
+AND
+GIVEN there is a sales event with a free product and the user is on any pdp which is not included in the event
+WHEN they look at the PDP
+THEN the element will now show in both variants like in control as well</pre></td></tr><tr><td class="lbl">Target Segment 1: Include:</td><td><p>Domain: &#91;&#39;https://www.giesswein.com/&#39;&#93; <br/>
+Shop Country: &#91;&#39;Germany&#39;&#93; <br/>
+Language: &#91;&#39;de&#39;&#93;  <br/>
+Page: &#91;&#39;Product Detail Page&#39;&#93; → PDPs mit Sales Element auf PDP<br/>
+Device: &#91;&#39;All Devices&#39;&#93;</p></td></tr><tr><td class="lbl">Hypothesis:</td><td><p>WENN wir die Aktiosnleiste auf der gesamten Website und das Aktionselement auf der PDP aktualisieren <br/>
+DANN wird der durchschnittliche Umsatz pro Nutzer (ARPU) steigen <br/>
+WEIL<br/>
+1) die verbesserte Sichtbarkeit und Hervorhebung von Aktionen das Kaufverhalten der Nutzer anregen kann, indem ein Gefühl der Dringlichkeit und Knappheit geschaffen wird (Knappheitsprinzip &amp; Dringlichkeitsprinzip).<br/>
+2) die verbesserte Klarheit und Präsentation von Aktion die kognitive Belastung verringern kann, so dass es für die Nutzer einfacher wird, das Wertangebot zu verstehen und eine Kaufentscheidung zu treffen (Cognitive Ease &amp; Value Perception).</p></td></tr><tr><td class="lbl">Assets Prototype:</td><td><p><a href="https://www.figma.com/design/2sBc67GtABlGSTrvAhv5OU/GIE-399?node-id=8-1866&amp;t=ADGmq2iYSwnECXmI-1">https://www.figma.com/design/2sBc67GtABlGSTrvAhv5OU/GIE-399?node-id=8-1866&amp;t=ADGmq2iYSwnECXmI-1</a>  </p></td></tr><tr><td class="lbl">Experiment Overlap:</td><td><ul>
+	<li>This Experiment has to be developed to be compatible with all running tests during this time</li>
+</ul></td></tr><tr><td class="lbl">Quality Assurance URLs:</td><td><p><a href="https://www.giesswein.com/">https://www.giesswein.com/</a> <br/>
+<a href="https://www.giesswein.com/products/merino-wool-knit-damen">https://www.giesswein.com/products/merino-wool-knit-damen</a> </p></td></tr><tr><td class="lbl">Scenario:</td><td><p>1. nagivate to any PDP, f.e. &lt;<a href="https://www.giesswein.com/products/merino-wool-knit-damen">https://www.giesswein.com/products/merino-wool-knit-damen</a>&gt;<br/>
+2. look at the element highlighting the current sales event above the product title</p></td></tr><tr><td class="lbl">Actual Result:</td><td><ul>
+	<li>Nothing happens - the price still displays "€19.99"</li>
+</ul></td></tr><tr><td class="lbl">Corporate Identity:</td><td><p><a href="https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0">https://www.figma.com/file/s5dl2dsWvSRAOMQBHxfo15/Corporate-Nexus?type=design&amp;node-id=0-1&amp;mode=design&amp;t=j9OIvn0Lpozz8I5v-0</a></p>
+<p>pw: dripdesignsystem</p></td></tr><tr><td class="lbl">Cost Type:</td><td>External Cost</td></tr><tr><td class="lbl">CRO-Notes:</td><td><p>Sketch: &lt;<a href="https://www.figma.com/file/Jz6doTI0OaA4wAr3kjqVNo/GIE?type=design&amp;node-id=1905%3A29&amp;mode=design&amp;t=gNkArq9UDppSbXg7-1">https://www.figma.com/file/Jz6doTI0OaA4wAr3kjqVNo/GIE?type=design&amp;node-id=1905%3A29&amp;mode=design&amp;t=gNkArq9UDppSbXg7-1</a>&gt; </p></td></tr><tr><td class="lbl">Design Estimation:</td><td>8</td></tr><tr><td class="lbl">Design Loop Counter:</td><td>design-loop-counter: 5.0</td></tr><tr><td class="lbl">Design Time Spent:</td><td>8</td></tr><tr><td class="lbl">Designer:</td><td>Tasneem Qureshi</td></tr><tr><td class="lbl">Discovery Due Date:</td><td>2024-05-09</td></tr><tr><td class="lbl">Due date (Design):</td><td>2024-09-06</td></tr><tr><td class="lbl">End date (test):</td><td>2024-11-19</td></tr><tr><td class="lbl">Environment / System information:</td><td>| Device | iPhone 12 in Portrait mode |<br/>
+| Browser | Chrome (v90) |<br/></td></tr><tr><td class="lbl">Expected Result:</td><td><ul>
+	<li>The price text should now display "€24.99"</li>
+</ul></td></tr><tr><td class="lbl">Loop Counter:</td><td>0</td></tr><tr><td class="lbl">Loop Counter for Design Progress:</td><td>5</td></tr><tr><td class="lbl">Plan Month:</td><td>2024-05-06</td></tr><tr><td class="lbl">Project Owner:</td><td>Lea Heyse</td></tr><tr><td class="lbl">Send Task to Dev:</td><td>No</td></tr><tr><td class="lbl">Start date (test):</td><td>2024-09-20</td></tr><tr><td class="lbl">Steps to Reproduce:</td><td><ol>
+	<li>Go to <a href="https://shop.com/">https://shop.com/</a> &gt; Click on the "New in" CTA within the hero section</li>
+	<li>Click on the product "Boxershorts"</li>
+	<li>Select the gray color option &gt; Switch back to the black color option</li>
+</ol></td></tr><tr><td class="lbl">Support Level:</td><td>Service Tier 3</td></tr><tr><td class="lbl">Σ Remaining Estimate:</td><td>0</td></tr><tr><td class="lbl">Σ Time Spent:</td><td>28800</td></tr><tr><td class="lbl">Issue links:</td><td>relates to <a href="https://driperium.atlassian.net/browse/GIE-399">GIE-399</a> Adjust GIE-372<br>relates to <a href="https://driperium.atlassian.net/browse/GIE-454">GIE-454</a> GIE-372 | implement: Update sales element on PDP</td></tr><tr><td class="lbl">Sub-tasks:</td><td>GIE-378 Validate GIE-372<br>GIE-401 Validate GIE-372</td></tr></table><h3>Attachments:</h3><ul><li>Control_desktop.png (Tasneem Qureshi, 27/Jun/24 9:49 AM)</li><li>Control_mobile.png (Tasneem Qureshi, 27/Jun/24 9:49 AM)</li><li>image-20240515-101043.png (Marie Mattick, 15/May/24 12:12 PM)</li><li>image-20240517-121134.png (Marie Mattick, 17/May/24 2:14 PM)</li><li>image-20240521-072857.png (Lea Heyse, 21/May/24 9:40 AM)</li><li>image-20240521-073254.png (Lea Heyse, 21/May/24 9:40 AM)</li><li>image-20240522-134454.png (Lea Heyse, 22/May/24 3:48 PM)</li><li>image-20240522-134541.png (Lea Heyse, 22/May/24 3:48 PM)</li><li>image-20240719-070644.png (Lea Heyse, 19/Jul/24 9:08 AM)</li><li>image-20240719-070712.png (Lea Heyse, 19/Jul/24 9:08 AM)</li><li>image-20240723-072322.png (Lea Heyse, 23/Jul/24 9:24 AM)</li><li>image-20240723-072337.png (Lea Heyse, 23/Jul/24 9:24 AM)</li><li>image-20240723-080507.png (Lea Heyse, 23/Jul/24 10:05 AM)</li><li>Variant_desktop bottom Popup-1.png (Tasneem Qureshi, 27/Jun/24 9:49 AM)</li><li>Variant_desktop bottom Popup.png (Tasneem Qureshi, 27/Jun/24 9:49 AM)</li><li>Variant_desktop bottom.png (Tasneem Qureshi, 27/Jun/24 9:49 AM)</li><li>Variant_desktop Top Popup copy.png (Tasneem Qureshi, 27/Jun/24 9:49 AM)</li><li>Variant_desktop Top Popup.png (Tasneem Qureshi, 27/Jun/24 9:49 AM)</li><li>Variant_desktop Top.png (Tasneem Qureshi, 27/Jun/24 9:49 AM)</li><li>variant_mobile Bottom Popup copy.png (Tasneem Qureshi, 27/Jun/24 9:49 AM)</li><li>variant_mobile Bottom Popup.png (Tasneem Qureshi, 27/Jun/24 9:49 AM)</li><li>variant_mobile Bottom.png (Tasneem Qureshi, 27/Jun/24 9:49 AM)</li><li>variant_mobile top Popup copy.png (Tasneem Qureshi, 27/Jun/24 9:49 AM)</li><li>variant_mobile top Popup.png (Tasneem Qureshi, 27/Jun/24 9:49 AM)</li><li>variant_mobile top.png (Tasneem Qureshi, 27/Jun/24 9:49 AM)</li></ul><h3>Comments (36):</h3><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 23/Apr/24 5:50 PM<br><p>hi Lea Heyse made the changes to the colors that goes with their primary red color <br/>
+take a look<br/>
+if any changes are needed please let me know</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 25/Apr/24 5:57 PM<br><p>hi Lea Heyse made some other variations please take a look!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 26/Apr/24 11:12 AM<br><p>hi Lea Heyse made the changes that you have wanted<br/>
+take a look!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 02/May/24 11:31 AM<br><p>Lea Heyse added the yellow variations with the texts as you wanted<br/>
+thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 02/May/24 1:36 PM<br><p>made the desktop handoff as well Lea Heyse </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 03/May/24 8:46 AM<br><p>Hi Tasneem Qureshi the yellow design in handoff is approved. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 06/May/24 12:44 PM (edited 06/May/24 12:49 PM)<br><p>Test planned for 2. June sales event “Wool Cross X + Gratis Laufsocken”</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 15/May/24 12:03 PM<br><p>Hi Marie Mattick Oliver Schönbett hier noch eine Info zu den nächsten Sales Events:</p>
+<ul>
+	<li>19. Mai Gratis Socken</li>
+	<li>24. Mai Ballerinas 1+1 Gratis</li>
+	<li>7. Juni Wool Cross + Gratis Laufsocken</li>
+</ul>
+<p>Falls wir den Test für den 24. Mai oder 7. Juni vorbereiten können, wäre das super. Am einfachsten wäre es wenn Markus das Wording in der Variante auch anpassen kann, dann muss der Test nicht mit jeder Aktion geupdatet werden. Ggf über eine Variable aus dem Backend oder einer Theme Kopie?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 15/May/24 12:12 PM<br><p>Test: <a href="https://app.ablyft.com/experiments/68135171">https://app.ablyft.com/experiments/68135171</a></p>
+<p>Theme name: 
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-372">
+            [embedded image]
+            GIE-372
+        </a>
+                                                    Done
+            
+</p>
+<p>Preview: <a href="https://www.giesswein.com/?_ab=0&amp;_fd=0&amp;_sc=1&amp;preview_theme_id=161149092171&amp;ablyft_preview=68135171_77782938">https://www.giesswein.com/?_ab=0&amp;_fd=0&amp;_sc=1&amp;preview_theme_id=161149092171&amp;ablyft_preview=68135171_77782938</a> </p>
+<p>Editor: <a href="https://admin.shopify.com/store/gweude/themes/161149092171/editor">https://admin.shopify.com/store/gweude/themes/161149092171/editor</a></p>
+<p>⚠️ Neue Settings in der Announcementbar (könnt ihr dann für jede Aktion individuell über den Customizer anpassen, ohne dass der Test jedes Fall geupdated werden muss):</p>
+<p>[embedded image]</p>
+<p>Änderungen müssen vor Livegang des Tests gemerged werden.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 15/May/24 1:17 PM<br><p>Hi Marie Mattick top, danke! Ich kann es leider nicht previewen, da der Test dafür gestartet werden muss. Könnt ihr es mergen und dann testen wir es mit der kommenden Aktion?</p>
+<p>Frage: Wenn es eine Aktion mit Code ist, wo muss dann der Code eingegeben werden? Und das Element auf der PDP wird automatisch für sales event = Product oder Code angepasst?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 17/May/24 2:14 PM<br><p>Lea Heyse  Du kannst es schon in der Preview testen. Du siehst die Anpassungen dann nur nicht im Customizer direkt sondern nur in der Testpreview. Sind auch gerade Testwerte drin.</p>
+<p>Darstellung in Abhängigkeit vom Ankündigunstypen:</p>
+<ul>
+	<li>wenn Code: "Link Text" wird mit SVG angezeigt und ist kopierbar</li>
+	<li>wenn Product/Discount: Klick auf den Link öffnet das Popup für mehr Informationen</li>
+	<li>solange nicht 'No': Ankündigung wird ebenfalls auf der PDP angezeigt (anpasst an den Typ)</li>
+</ul>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 21/May/24 9:40 AM<br><p>Marie Mattick hier noch ein paar Kleinigkeiten, die ich gefunden habe:</p>
+<ul>
+	<li>Die Schriftfarbe für das Feedback bei Kopieren des Codes sollte weiß nicht schwarz sein</li>
+	<li>Die Schriftgröße ist noch etwas zu klein, müsste die gleiche aus der USP Header Bar darunter sein</li>
+	<li>Die Schriftgröße für den Link auf der PDP sollte die gleiche sein wie die Schriftgröße des Textes</li>
+	<li>Wenn ein Sales Event mit LP und man klickt auf den Link in der Headerbar, dann sollte man zur LP kommen. Das Pop-up soll sich nur bei Aktionen auf der PDP öffnen, wenn es noch Anweisungen gibt, wie man z.B. das gratis Produkt hinzufügt. → am besten gibt es noch ein Feld mit einer URL und man kann auswählen ob sich das Pop-up oder die URL öffnet.</li>
+</ul>
+<p>[embedded image]</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 22/May/24 1:53 PM<br><p>Lea Heyse ist angepasst</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 22/May/24 3:48 PM<br><p>Marie Mattick danke sieht gut aus! Ich habe es für die aktuelle Aktion angepasst und es müssten noch ein paar kleine Sachen optimiert werden:</p>
+<p>Alle Devices:</p>
+<ul>
+	<li>Wenn das Element auf der PDP angezeigt wird, soll die graue Box über dem Produkttitel mit der neuen unter dem ATC ersetzt werden</li>
+	<li>Etwas mehr Abstand zwischen Text und Link in Headerbar (mobile und Desktop)</li>
+</ul>
+<p>[embedded image]</p>
+<p>Mobile: </p>
+<ul>
+	<li>Link und X überschneiden sich</li>
+</ul>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 24/May/24 9:16 AM<br><p>Lea Heyse ist angepasst</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 24/May/24 2:10 PM<br><p>Marie Mattick Oliver Schönbett bitte nächste Woche mit dem nächsten RC live nehmen. Wir würden den Test dann gern für die nächste Aktion live nehmen.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Oliver Schönbett</b> - 27/May/24 10:28 AM<br><p>top!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Oliver Schönbett</b> - 28/May/24 9:52 AM<br><p>Lea Heyse  ist nun live</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 28/May/24 4:07 PM<br><p>Lea Heyse ist angepasst, gibt nun ein Setting für den Code, Code &amp; Link können nun gleichzeitig angezeigt werden.</p>
+<p>Preview: <a href="https://www.giesswein.com/?preview_theme_id=168792719691&amp;ablyft_preview=68135171_77782938">https://www.giesswein.com/?preview_theme_id=168792719691&amp;ablyft_preview=68135171_77782938</a> </p>
+<p>Anpassungen müssen dann nochmal gemerged werden.</p>
+<p>PR: <a href="https://github.com/eshopguide/giesswein-relaunch-theme/pull/390/files?diff=unified&amp;w=1#diff-3d02ef457cf4218be893a469dddfd8f94bad723b5335bb2adee0c2b8917f9435">https://github.com/eshopguide/giesswein-relaunch-theme/pull/390/files?diff=unified&amp;w=1#diff-3d02ef457cf4218be893a469dddfd8f94bad723b5335bb2adee0c2b8917f9435</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 29/May/24 8:02 AM<br><p>Marie Mattick das passt jetzt, danke!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 29/May/24 11:25 AM<br><p>Marie Mattick wir haben eben noch mit Markus gesprochen. Das Element auf der PDP sollte am besten nur auf den PDPs angezeigt werden, auf denen dann auch das graue in der Control angezeigt wird. Kannst du das noch ändern?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 29/May/24 12:53 PM<br><p>Lea Heyse  ist angepasst.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 29/May/24 1:07 PM<br><p>Marie Mattick passt danke! Könnt ihr das vor Freitag noch mit dem nächsten RC live updaten?</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 27/Jun/24 9:32 AM<br><p>Hi Tasneem Qureshi this is the ticket for the updated design (
+    
+                <a href="https://driperium.atlassian.net/browse/GIE-399">
+            [embedded image]
+            GIE-399
+        </a>
+                                                    Done
+            
+). Please update the assets here too. Thanks!</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Tasneem Qureshi</b> - 27/Jun/24 9:49 AM<br><p>hi Lea Heyse updated the assets</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 27/Jun/24 1:54 PM<br><p>Hi Marie Mattick wir mussten das Konzept und Design des Tests nochmal etwas überarbeiten. Das Ticket und neue Design sind aktualisiert und verlinkt. Es wird jetzt ein ABC Test nur mit Änderung auf der PDP, die Headerbar bleibt wie in der Control. Falls du Fragen hast, melde dich gern.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 05/Jul/24 11:24 AM<br><p>Lea Heyse Test ist überarbeitet.</p>
+<p>Test: <a href="https://app.ablyft.com/experiments/68135171">https://app.ablyft.com/experiments/68135171</a></p>
+<p>Preview Variante 1: <a href="https://www.giesswein.com/?ablyft_preview=68135171_77782938">https://www.giesswein.com/?ablyft_preview=68135171_77782938</a> </p>
+<p>Preview Variante 2: <a href="https://www.giesswein.com/?ablyft_preview=68135171_18294798">https://www.giesswein.com/?ablyft_preview=68135171_18294798</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 19/Jul/24 9:08 AM (edited 19/Jul/24 9:23 AM)<br><p>Hi Marie Mattick aktuell wird noch nicht der Text aus den Themeeinstellungen übernommen.</p>
+<p>Preview:</p>
+<p>[embedded image]</p>
+<p>Themeeinstellungen:</p>
+<p>[embedded image]</p>
+<p>Es sollte folgendes möglich sein: </p>
+<ul>
+	<li>Link zur LP setzen, z.B. in der Announcement Message mit Verlinkung von “Sneaker Snocken”</li>
+	<li>Code anzeigen oder nicht → sollt dann nicht im grauen Element sondern erst im Pop-up angezeigt werden mit Kopiericon und Kopierfunktion (siehe neues Design)</li>
+	<li>Link Text z.B. “Jetzt einlösen” festlegen, der dann das Pop-up öffnet</li>
+</ul></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 19/Jul/24 11:37 AM<br><p>Lea Heyse Achso, ich dachte mit dem überarbeiteten Test soll nur das Design angepasst werden (was die Settings von zuvor hinfällig machen würde). Alles andere kann man ja bereits einstellen (Themesettings → PDP Action Box). Außer ihr wollt explizit unterschiedlichen Content im Test anzeigen.</p>
+<p>→ Gerne einmal Rückmeldung geben.</p>
+<p>Wenn ein Code im Popup hinterlegt ist, wird dieser momentan automatisch kopierbar gemacht:</p>
+<p><a href="https://www.giesswein.com/collections/polo-shirts-herren/products/polo-organic-cotton-men?variant=47377272308043&amp;color=Arctic%20white-011&amp;ablyft_preview=68135171_77782938">https://www.giesswein.com/collections/polo-shirts-herren/products/polo-organic-cotton-men?variant=47377272308043&amp;color=Arctic%20white-011&amp;ablyft_preview=68135171_77782938</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 19/Jul/24 11:41 AM<br><p>Marie Mattick je der Content soll etwas anders sein, also die Einstellungen sollten weiterhin greifen. </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 22/Jul/24 4:38 PM (edited 23/Jul/24 9:55 AM)<br><p>Alles klar, ist angepasst:</p>
+<p>Preview Variante 1: <a href="https://www.giesswein.com/?_ab=0&amp;_fd=0&amp;_sc=1&amp;preview_theme_id=170418635083&amp;ablyft_preview=68135171_77782938">https://www.giesswein.com/?_ab=0&amp;_fd=0&amp;_sc=1&amp;preview_theme_id=170418635083&amp;ablyft_preview=68135171_77782938</a> </p>
+<p>Preview Variante 2: <a href="https://www.giesswein.com/?_ab=0&amp;_fd=0&amp;_sc=1&amp;preview_theme_id=170418635083&amp;ablyft_preview=68135171_18294798">https://www.giesswein.com/?_ab=0&amp;_fd=0&amp;_sc=1&amp;preview_theme_id=170418635083&amp;ablyft_preview=68135171_18294798</a> </p>
+<p>Editor: <a href="https://admin.shopify.com/store/gweude/themes/170418635083/editor?section=announcementbar">https://admin.shopify.com/store/gweude/themes/170418635083/editor?section=announcementbar</a></p>
+<p>Änderungen müssen dann nochmal gemerged werden.</p>
+<p>PR: <a href="https://github.com/eshopguide/giesswein-relaunch-theme/pull/403">https://github.com/eshopguide/giesswein-relaunch-theme/pull/403</a> </p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 23/Jul/24 9:24 AM<br><p>Hi Marie Mattick wir bräuchten in der Variante auch eine Möglichkeit den Text zu verlinken um auf die LP weiterzuleiten. Z.B. wie bei dieser Aktion die Verlinkung von “Sneaker Socken”.</p>
+<p>Control:</p>
+<p>[embedded image]</p>
+<p>Variante:</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 23/Jul/24 10:01 AM<br><p>Lea Heyse ist angepasst</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 23/Jul/24 10:05 AM<br><p>Marie Mattick könntest du den Abstand noch entfernen?</p>
+<p>Damit es so aussieht:</p>
+<p>[embedded image]</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Marie Mattick</b> - 23/Jul/24 10:52 AM<br><p>Lea Heyse  ist angepasst.</p></div><div style="border-top:1px solid #ddd;padding:6px 0"><b>Lea Heyse</b> - 24/Jul/24 12:06 PM<br><p>On hold bis neue Aktion dieser Art live geht → vorerst nicht in den nächsten 2-3 Wochen</p></div><p style="color:#888;font-size:8pt">Generated from Jira (read-only) on 02/Dec/26. Source: https://driperium.atlassian.net/browse/GIE-372</p></body></html>
