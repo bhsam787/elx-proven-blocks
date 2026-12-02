@@ -28,6 +28,9 @@
 }
 .ps-callouts__spot {
   position: absolute;
+  /* Dots at 0% / 100% stay fully on the image. */
+  left: clamp(18px, var(--x, 50%), calc(100% - 18px));
+  top: clamp(18px, var(--y, 50%), calc(100% - 18px));
   z-index: 1;
   transform: translate(-50%, -50%);
 }
@@ -90,6 +93,8 @@
   font-size: 0.82em;
   line-height: 1.4;
   box-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.45);
+  /* Text only: an open tip never blocks the dot under it. */
+  pointer-events: none;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-50%) translateX(-4px);

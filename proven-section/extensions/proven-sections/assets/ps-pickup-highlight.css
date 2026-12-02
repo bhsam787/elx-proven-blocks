@@ -1,0 +1,125 @@
+/* Pick-up in store: availability card for the selected variant. */
+.ps-pik {
+  container-type: inline-size;
+}
+.ps-pik__box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+}
+.ps-pik__box.is-off .ps-icon-badge {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  color: var(--ps-muted);
+}
+.ps-pik__copy {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.ps-pik__main {
+  padding-top: 0.45em;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+.ps-pik__main strong {
+  font-weight: 700;
+}
+.ps-pik__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ps-accent);
+  font-size: 0.86em;
+  font-weight: 600;
+}
+.ps-pik__time .ps-icon {
+  width: 1.05em;
+  height: 1.05em;
+}
+.ps-pik__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.86em;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ps-pik__toggle svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-pik__toggle svg {
+    transition: transform 0.2s ease;
+  }
+}
+.ps-pik__toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.ps-pik__toggle:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.ps-pik__stores {
+  display: grid;
+  width: 100%;
+  margin-top: 4px;
+  border-top: 1px solid var(--ps-line);
+}
+.ps-pik__stores[hidden] {
+  display: none;
+}
+.ps-pik__stores li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ps-line);
+  font-size: 0.86em;
+}
+.ps-pik__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ps-accent);
+}
+.is-out .ps-pik__dot {
+  background: color-mix(in srgb, currentColor 30%, transparent);
+}
+.ps-pik__name {
+  font-weight: 600;
+}
+.ps-pik__status {
+  color: var(--ps-muted);
+  text-align: right;
+}
+.is-in .ps-pik__status {
+  color: var(--ps-accent);
+}
+@container (max-width: 380px) {
+  .ps-pik__stores li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .ps-pik__status {
+    grid-column: 2;
+    text-align: left;
+  }
+}

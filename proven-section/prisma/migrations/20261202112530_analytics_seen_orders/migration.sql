@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "ShopDailyStat" ADD COLUMN     "seenOrders" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "seenRevenue" DECIMAL(12,2) NOT NULL DEFAULT 0;

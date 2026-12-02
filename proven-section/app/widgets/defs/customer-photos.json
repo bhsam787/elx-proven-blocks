@@ -1,0 +1,423 @@
+{
+  "name": "Customer Photo Wall",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Real customers, real results"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Intro line (optional)",
+      "default": "Photos from people who bought it."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "strip",
+          "label": "Scrolling strip"
+        },
+        {
+          "value": "grid",
+          "label": "Grid"
+        }
+      ],
+      "default": "strip",
+      "info": "The strip saves space on product pages. The grid suits the home page and collection pages."
+    },
+    {
+      "type": "select",
+      "id": "captions",
+      "label": "Quotes and names",
+      "options": [
+        {
+          "value": "below",
+          "label": "Below each photo"
+        },
+        {
+          "value": "overlay",
+          "label": "On the photo"
+        },
+        {
+          "value": "hidden",
+          "label": "Only in the enlarged view"
+        }
+      ],
+      "default": "below"
+    },
+    {
+      "type": "checkbox",
+      "id": "lightbox",
+      "label": "Tap a photo to enlarge it",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "verified_label",
+      "label": "Label next to the name",
+      "default": "Verified buyer",
+      "info": "Only use it if these are real buyers. Blank: hidden."
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "\"Shop this\" link text",
+      "default": "Shop this"
+    },
+    {
+      "type": "paragraph",
+      "content": "Use real customers, not paid influencers. In our tests, real buyer photos won, and a page won after removing an influencer section."
+    },
+    {
+      "type": "header",
+      "content": "Photo 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Customer photo",
+      "info": "A photo a customer sent you or posted (with their permission). Blank: this photo is skipped."
+    },
+    {
+      "type": "text",
+      "id": "name_1",
+      "label": "Customer first name",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "quote_1",
+      "label": "What they said (optional)",
+      "default": ""
+    },
+    {
+      "type": "range",
+      "id": "stars_1",
+      "label": "Star rating (0: hidden)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Product in the photo (optional)",
+      "info": "Adds a \"Shop this\" link in the enlarged view."
+    },
+    {
+      "type": "header",
+      "content": "Photo 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "name_2",
+      "label": "Customer first name",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "quote_2",
+      "label": "What they said (optional)",
+      "default": ""
+    },
+    {
+      "type": "range",
+      "id": "stars_2",
+      "label": "Star rating (0: hidden)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Product in the photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Photo 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "name_3",
+      "label": "Customer first name",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "quote_3",
+      "label": "What they said (optional)",
+      "default": ""
+    },
+    {
+      "type": "range",
+      "id": "stars_3",
+      "label": "Star rating (0: hidden)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "product",
+      "id": "product_3",
+      "label": "Product in the photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Photo 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "name_4",
+      "label": "Customer first name",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "quote_4",
+      "label": "What they said (optional)",
+      "default": ""
+    },
+    {
+      "type": "range",
+      "id": "stars_4",
+      "label": "Star rating (0: hidden)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "product",
+      "id": "product_4",
+      "label": "Product in the photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Photo 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "name_5",
+      "label": "Customer first name",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "quote_5",
+      "label": "What they said (optional)",
+      "default": ""
+    },
+    {
+      "type": "range",
+      "id": "stars_5",
+      "label": "Star rating (0: hidden)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "product",
+      "id": "product_5",
+      "label": "Product in the photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Photo 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "name_6",
+      "label": "Customer first name",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "quote_6",
+      "label": "What they said (optional)",
+      "default": ""
+    },
+    {
+      "type": "range",
+      "id": "stars_6",
+      "label": "Star rating (0: hidden)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "product",
+      "id": "product_6",
+      "label": "Product in the photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Photo 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "name_7",
+      "label": "Customer first name",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "quote_7",
+      "label": "What they said (optional)",
+      "default": ""
+    },
+    {
+      "type": "range",
+      "id": "stars_7",
+      "label": "Star rating (0: hidden)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "product",
+      "id": "product_7",
+      "label": "Product in the photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Photo 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "name_8",
+      "label": "Customer first name",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "quote_8",
+      "label": "What they said (optional)",
+      "default": ""
+    },
+    {
+      "type": "range",
+      "id": "stars_8",
+      "label": "Star rating (0: hidden)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "product",
+      "id": "product_8",
+      "label": "Product in the photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    }
+  ]
+}

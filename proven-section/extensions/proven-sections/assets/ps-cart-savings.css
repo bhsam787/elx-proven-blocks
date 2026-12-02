@@ -1,0 +1,88 @@
+/* Cart savings summary: one green line with the total saving, plus an
+   optional breakdown (sale prices, each discount). */
+.ps-csv {
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.ps-csv__box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-csv__box.ps-surface--bordered {
+  border-color: color-mix(in srgb, var(--ps-accent) 28%, transparent);
+}
+.ps-csv__badge {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-csv__badge .ps-icon {
+  color: var(--ps-accent-ink);
+}
+.ps-csv__copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  padding-top: 2px;
+}
+.ps-csv__msg {
+  font-size: 1.02em;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.ps-csv__amount {
+  color: var(--ps-accent);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.ps-csv__sub {
+  color: var(--ps-muted);
+  font-size: 0.86em;
+  line-height: 1.4;
+}
+.ps-csv__rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed color-mix(in srgb, var(--ps-accent) 30%, transparent);
+  font-size: 0.88em;
+}
+.ps-csv__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ps-csv__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ps-csv__value {
+  flex: none;
+  color: var(--ps-accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+@container (max-width: 320px) {
+  .ps-csv__badge {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-csv__box {
+    animation: ps-csv-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@keyframes ps-csv-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

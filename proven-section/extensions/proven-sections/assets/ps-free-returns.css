@@ -1,0 +1,157 @@
+/* Free returns note. Layouts: block (headline, steps, link) and line. */
+.ps-ret {
+  container-type: inline-size;
+}
+.ps-ret[hidden] {
+  display: none;
+}
+.ps-ret__box {
+  display: grid;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--ps-bg, var(--ps-soft));
+}
+.ps-ret__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.ps-ret__badge {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-ret__badge .ps-icon {
+  color: var(--ps-accent-ink);
+}
+.ps-ret__copy {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+.ps-ret__title {
+  font-size: 1.05em;
+  font-weight: 700;
+}
+.ps-ret__text {
+  color: var(--ps-muted);
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+.ps-ret__link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  color: var(--ps-accent);
+  font-size: 0.9em;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.ps-ret__link:hover {
+  text-decoration-thickness: 2px;
+}
+.ps-ret__link:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.ps-ret__arrow {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+/* The 3 steps: a row joined by a line, stacked in narrow columns. */
+.ps-ret__steps {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 10px;
+  counter-reset: ps-ret;
+}
+.ps-ret__step {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  font-size: 0.86em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.ps-ret__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: calc(50% + 20px);
+  width: calc(100% - 30px);
+  border-top: 2px dashed color-mix(in srgb, var(--ps-accent) 40%, transparent);
+}
+.ps-ret__num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--ps-accent);
+  border-radius: 999px;
+  background: var(--ps-bg, #fff);
+  color: var(--ps-accent);
+  font-size: 0.92em;
+  font-weight: 750;
+}
+.ps-ret__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@container (max-width: 340px) {
+  .ps-ret__steps {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    gap: 8px;
+  }
+  .ps-ret__step {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+  .ps-ret__step:not(:last-child)::after {
+    display: none;
+  }
+}
+
+/* One line: icon, headline + text, link on the right. */
+.ps-ret--line .ps-ret__box {
+  padding: 11px 14px;
+}
+.ps-ret--line .ps-ret__title {
+  font-size: 0.98em;
+}
+.ps-ret--line .ps-ret__text {
+  font-size: 0.88em;
+}
+.ps-ret--line .ps-ret__badge {
+  width: 2em;
+  height: 2em;
+}
+.ps-ret--line .ps-ret__link {
+  flex: none;
+  font-size: 0.85em;
+}
+@container (max-width: 420px) {
+  .ps-ret--line .ps-ret__top {
+    flex-wrap: wrap;
+  }
+  .ps-ret--line .ps-ret__link {
+    flex: 1 0 100%;
+    margin-top: -6px;
+  }
+  .ps-ret--line .ps-ret__badge ~ .ps-ret__link {
+    padding-left: calc(2.353em + 12px);
+  }
+}

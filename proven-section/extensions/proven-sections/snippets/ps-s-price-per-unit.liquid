@@ -1,0 +1,62 @@
+{%- liquid
+assign mf = s.metafield_key | split: '.'
+assign ns = mf[0]
+assign key = mf[1]
+assign base = s.default_count
+if s.count_source != 'fixed'
+assign base = product.metafields[ns][key].value | default: base | plus: 0
+endif
+assign v = product.selected_or_first_available_variant
+assign cur = base
+capture data
+for x in product.variants
+assign n = 0
+if s.count_source == 'title'
+assign n = x.title | plus: 0
+elsif s.count_source == 'metafield'
+assign n = x.metafields[ns][key].value | plus: 0
+endif
+if n < 1
+assign n = base
+endif
+if x.id == v.id
+assign cur = n
+endif
+assign e = 0
+if n > 1
+assign e = x.price | times: 1.0 | divided_by: n | round
+endif
+assign m = e | money | json
+assign t = x.title | json
+echo ',"' | append: x.id | append: '":[' | append: e | append: ',' | append: m | append: ',' | append: t | append: ']'
+endfor
+endcapture
+assign price = v.price
+assign each = 0
+if cur > 1
+assign each = price | times: 1.0 | divided_by: cur | round
+endif
+assign each_money = each | money
+assign price_html = '<strong data-ps-ppu-price>' | append: each_money | append: '</strong>'
+assign template = s.message | replace: '{unit}', s.unit | escape
+assign line = template | replace: '{price}', price_html
+-%}
+<div
+  class="ps ps-ppu ps-ppu--{{ s.layout }}"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  data-ps-ppu
+  {% if each <= 0 %}hidden{% endif %}
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <p class="ps-ppu__line" data-template="{{ template }}" aria-live="polite">
+    {%- render 'ps-icon', name: 'tag' -%}
+    <span class="ps-ppu__text">{{ line }}</span>
+  </p>
+  {%- if s.note != blank -%}<p class="ps-ppu__note ps-muted">{{ s.note }}</p>{%- endif -%}
+  {%- if s.show_sizes -%}
+    <ul class="ps-ppu__sizes" data-ps-ppu-sizes data-unit="{{ s.unit | escape }}" data-best="{{ s.best_label | escape }}" hidden></ul>
+  {%- endif -%}
+  <script type="application/json" data-ps-ppu-data>{"0":0{{ data }}}</script>
+</div>

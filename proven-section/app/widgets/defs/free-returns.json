@@ -1,0 +1,149 @@
+{
+  "name": "Free returns note",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Message"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "block", "label": "Highlighted block (proven)" },
+        { "value": "line", "label": "One line" }
+      ],
+      "default": "block",
+      "info": "The highlighted block won in testing right below the Add to cart button. One line fits best above the checkout button in the cart."
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        { "value": "return", "label": "Return arrow" },
+        { "value": "box", "label": "Parcel" },
+        { "value": "shield", "label": "Shield" },
+        { "value": "none", "label": "No icon" }
+      ],
+      "default": "return"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Free returns within 100 days",
+      "info": "Use your real return window. Shoppers trust a specific number more than “easy returns”."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Supporting line",
+      "default": "Changed your mind? Send it back for free, no questions asked.",
+      "info": "Blank: hidden."
+    },
+    {
+      "type": "header",
+      "content": "Steps"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_steps",
+      "label": "Show the 3 return steps",
+      "default": true,
+      "info": "Only in the highlighted block. Shows how simple a return is."
+    },
+    {
+      "type": "text",
+      "id": "step_1",
+      "label": "Step 1",
+      "default": "Send it back for free"
+    },
+    {
+      "type": "text",
+      "id": "step_2",
+      "label": "Step 2",
+      "default": "We check your return"
+    },
+    {
+      "type": "text",
+      "id": "step_3",
+      "label": "Step 3",
+      "default": "Your money is back"
+    },
+    {
+      "type": "header",
+      "content": "Link"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link text",
+      "default": "Read our returns policy",
+      "info": "Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link",
+      "default": "/policies/refund-policy",
+      "info": "Your returns page. Shopify's policy page is /policies/refund-policy."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: soft tint of the accent)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

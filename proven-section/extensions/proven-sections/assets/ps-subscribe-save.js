@@ -1,0 +1,166 @@
+/* Subscribe & Save: two cards, "Subscribe & save 15%" and "One-time
+   purchase", each with a "best for" line; the subscription card lists its
+   benefits and the delivery frequency. Choosing a card sets selling_plan in
+   the theme's product form. Only real selling plans: the plans and prices come
+   from /products/<handle>.js; without a plan the section hides (or shows an
+   explanatory note with a link). Contract: docs/SECTION_CONTRACT.md */
+(() => {
+  async function render(el, data, PS) {
+    const { s, ctx } = data;
+    const product = ctx.product;
+    PS.tokens(el, s);
+    el.classList.add("ps-sub");
+    if (!product) return;
+    const svg = (path, cls = "ps-icon") =>
+      `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+    const CHECK = '<path d="m5 12.5 4.2 4.2L19 7"/>';
+    const REPEAT = '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/>';
+
+    // Selling plans: the store's product JSON (the preview makes a sample plan).
+    let full = null;
+    if (PS.preview) {
+      const off = Math.min(50, Math.max(1, Number(s.preview_discount) || 15));
+      const plans = [30, 60, 90].map((days, i) => ({ id: i + 1, name: (s.preview_plan || "Every {days} days").replace("{days}", days) }));
+      full = {
+        selling_plan_groups: [{ selling_plans: plans }],
+        variants: product.variants.map((v) => ({
+          id: v.id,
+          price: v.price,
+          selling_plan_allocations: plans.map((p) => ({ selling_plan_id: p.id, price: Math.round((v.price * (100 - off)) / 100) })),
+        })),
+      };
+    } else {
+      try {
+        const res = await fetch(`${ctx.routes.products}/${encodeURIComponent(product.handle)}.js`, { headers: { Accept: "application/json" } });
+        full = res.ok ? await res.json() : null;
+      } catch {}
+    }
+    const plans = (full?.selling_plan_groups || []).flatMap((g) => g.selling_plans || []);
+    if (!plans.length) {
+      const callout = s.no_plan === "callout" && s.callout_heading;
+      if (callout) {
+        el.innerHTML = `<div class="ps-sub__callout ps-surface${s.show_border !== false ? " ps-surface--bordered" : ""}"><span class="ps-icon-badge">${svg(REPEAT)}</span><div>
+          <p class="ps-sub__callout-title">${PS.esc(s.callout_heading)}</p>${s.callout_text ? `<p class="ps-sub__callout-text ps-muted">${PS.esc(s.callout_text)}</p>` : ""}
+          ${s.callout_link && s.callout_link_label ? `<a class="ps-sub__callout-link" href="${PS.esc(s.callout_link)}">${PS.esc(s.callout_link_label)}</a>` : ""}</div></div>`;
+      } else if (ctx.design) {
+        el.innerHTML = `<p class="ps-sub__empty ps-muted">${PS.esc(s.empty_note || "This product has no subscription plan, so the section is hidden for shoppers.")}</p>`;
+      }
+      return;
+    }
+
+    const byVariant = (id) => full.variants?.find((v) => v.id === Number(id));
+    const allocFor = (v, planId) => v?.selling_plan_allocations?.find((a) => a.selling_plan_id === Number(planId));
+    const benefits = String(s.benefits || "")
+      .split("\n")
+      .map((b) => b.trim())
+      .filter(Boolean);
+    const name = `${el.id}-mode`;
+    let mode = s.default_choice === "once" && !full.requires_selling_plan ? "once" : "sub";
+    let planId = plans[0].id;
+    let variantId = PS.variantId() || product.variant;
+    let used = false;
+    const use = () => {
+      if (used || PS.preview || ctx.design) return;
+      used = true;
+      PS.track(data, "interact");
+    };
+
+    // The theme's product form (not ours), and its selling_plan field.
+    function apply() {
+      const forms = [...document.querySelectorAll('form[action*="/cart/add"]')].filter((f) => f.querySelector('[name="id"]') && !f.closest(".ps"));
+      const form = window.PS?.productForm?.() || forms.find((f) => f.querySelector('[type="submit"], button:not([type]), [name="add"]')) || forms[0];
+      if (!form) return;
+      const value = mode === "sub" ? String(planId) : "";
+      const fields = [...form.querySelectorAll('[name="selling_plan"]')];
+      const formId = form.getAttribute("id"); // form.id can be the <input name="id">
+      if (formId) fields.push(...document.querySelectorAll(`[name="selling_plan"][form="${CSS.escape(formId)}"]`));
+      const radios = fields.filter((f) => f.type === "radio");
+      if (radios.length) {
+        const radio = radios.find((r) => r.value === value);
+        if (radio && !radio.checked) {
+          radio.checked = true;
+          radio.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        return;
+      }
+      let field = fields.find((f) => f.tagName === "SELECT") || fields[0];
+      if (!field) {
+        field = Object.assign(document.createElement("input"), { type: "hidden", name: "selling_plan" });
+        field.dataset.psSub = "1";
+        form.appendChild(field);
+      }
+      field.value = value;
+      // An empty hidden field we added stays out of the request.
+      if (field.dataset.psSub) field.disabled = !value;
+      field.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    function draw() {
+      const variant = byVariant(variantId) || full.variants?.[0];
+      const price = variant?.price ?? product.price;
+      const alloc = allocFor(variant, planId) || variant?.selling_plan_allocations?.[0];
+      if (!alloc) {
+        el.innerHTML = "";
+        return;
+      }
+      planId = alloc.selling_plan_id;
+      const saved = Math.max(0, price - alloc.price);
+      const pct = price ? Math.round((saved / price) * 100) : 0;
+      const saving = saved ? (s.savings_style === "amount" ? PS.money(saved) : `${pct}%`) : "";
+      const subTitle = saving ? PS.fill(s.sub_title || "Subscribe & save {saving}", { saving }) : PS.esc(s.sub_title_plain || "Subscribe");
+      const card = (key, title, best, priceHtml, extra = "") => `<label class="ps-sub__card${mode === key ? " is-on" : ""}">
+        <input type="radio" class="ps-visually-hidden" name="${name}" value="${key}"${mode === key ? " checked" : ""}>
+        <span class="ps-sub__radio" aria-hidden="true"></span>
+        <span class="ps-sub__main"><span class="ps-sub__title">${title}</span>${best ? `<span class="ps-sub__best">${PS.esc(best)}</span>` : ""}</span>
+        <span class="ps-sub__price">${priceHtml}</span>${extra}</label>`;
+      const freq =
+        plans.length > 1
+          ? `<label class="ps-sub__freq"><span>${PS.esc(s.frequency_label || "Delivery")}</span><select class="ps-sub__select">${plans
+              .filter((p) => allocFor(variant, p.id))
+              .map((p) => `<option value="${p.id}"${p.id === planId ? " selected" : ""}>${PS.esc(p.name)}</option>`)
+              .join("")}</select></label>`
+          : `<p class="ps-sub__freq-one ps-muted">${PS.esc(plans[0].name)}</p>`;
+      const details =
+        mode === "sub"
+          ? `<span class="ps-sub__more">${benefits.length ? `<ul class="ps-sub__benefits">${benefits.map((b) => `<li>${svg(CHECK)}<span>${PS.esc(b)}</span></li>`).join("")}</ul>` : ""}${freq}</span>`
+          : "";
+      const sub = card(
+        "sub",
+        `${subTitle}${saving && s.badge ? ` <em class="ps-sub__badge">${PS.fill(s.badge, { saving })}</em>` : ""}`,
+        s.sub_best,
+        `<strong>${PS.esc(PS.money(alloc.price))}</strong>${saved ? `<s>${PS.esc(PS.money(price))}</s>` : ""}${s.per_delivery ? `<small>${PS.esc(s.per_delivery)}</small>` : ""}`,
+        details,
+      );
+      const once = full.requires_selling_plan
+        ? ""
+        : card("once", PS.esc(s.once_title || "One-time purchase"), s.once_best, `<strong>${PS.esc(PS.money(price))}</strong>`);
+      el.innerHTML = `<div class="ps-sub__box">${s.heading ? `<p class="ps-sub__heading ps-heading">${PS.esc(s.heading)}</p>` : ""}
+        <div class="ps-sub__cards" role="radiogroup"${s.heading ? ` aria-label="${PS.esc(s.heading)}"` : ""}>${s.order === "once_first" ? once + sub : sub + once}</div>
+        ${mode === "once" && saved && s.once_hint ? `<p class="ps-sub__hint">${svg(REPEAT)}<span>${PS.fill(s.once_hint, { amount: PS.money(saved), saving })}</span></p>` : ""}</div>`;
+    }
+
+    el.addEventListener("change", (event) => {
+      const t = event.target;
+      if (t.name === name) mode = t.value;
+      else if (t.classList.contains("ps-sub__select")) planId = Number(t.value);
+      else return;
+      const focus = t.name === name ? `input[value="${mode}"]` : ".ps-sub__select";
+      draw();
+      apply();
+      el.querySelector(focus)?.focus();
+      use();
+    });
+    PS.onVariantChange((id) => {
+      if (!el.isConnected) return;
+      variantId = id;
+      draw();
+      apply();
+    });
+    draw();
+    apply();
+  }
+  (window.PSQ = window.PSQ || []).push([
+    "subscribe-save",
+    (el, data, PS) => render(el, data, PS).catch((error) => console.error("[ELX Proven Section] subscribe-save failed", error)),
+  ]);
+})();

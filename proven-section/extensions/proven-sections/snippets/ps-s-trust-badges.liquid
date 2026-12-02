@@ -1,0 +1,32 @@
+<div
+  class="ps ps-trust ps-trust--{{ s.layout }}"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="ps-trust__box ps-surface{% if s.show_border %} ps-surface--bordered{% endif %}">
+    {%- if s.heading != blank -%}
+      <p class="ps-trust__heading">{% render 'ps-icon', name: 'lock' %}<span>{{ s.heading }}</span></p>
+    {%- endif -%}
+    {%- if s.show_payment and shop.enabled_payment_types.size > 0 -%}
+      <ul class="ps-trust__pay" aria-label="{{ s.payment_label | escape }}">
+        {%- for type in shop.enabled_payment_types limit: s.max_icons -%}
+          <li class="ps-trust__pay-item">{{ type | payment_type_svg_tag: class: 'ps-pay__icon' }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- capture points -%}
+      {%- for i in (1..3) -%}
+        {%- capture text_key -%}point_{{ i }}{%- endcapture -%}
+        {%- capture icon_key -%}point_icon_{{ i }}{%- endcapture -%}
+        {%- if s[text_key] != blank -%}
+          <li class="ps-trust__point">{% render 'ps-icon', name: s[icon_key] %}<span>{{ s[text_key] }}</span></li>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if points != blank -%}
+      <ul class="ps-trust__points">{{ points }}</ul>
+    {%- endif -%}
+  </div>
+</div>

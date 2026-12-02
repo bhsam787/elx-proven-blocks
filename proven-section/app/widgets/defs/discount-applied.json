@@ -1,0 +1,142 @@
+{
+  "name": "Discount applied banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Message"
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Message",
+      "default": "Your code {code} is active: {offer} at checkout.",
+      "info": "{code} is the code from the link, {offer} what it gives (from the list below)."
+    },
+    {
+      "type": "textarea",
+      "id": "offers",
+      "label": "Your codes and what they give",
+      "default": "SAVE15 = 15% off\nWELCOME10 = 10% off your first order",
+      "info": "One per line: CODE = what the shopper gets. Use the real codes from Shopify (Discounts) that you share in links, e.g. yourshop.com/discount/SAVE15."
+    },
+    {
+      "type": "text",
+      "id": "fallback_offer",
+      "label": "{offer} for codes not in the list",
+      "default": "your discount applies"
+    },
+    {
+      "type": "checkbox",
+      "id": "only_listed",
+      "label": "Only show for codes in the list",
+      "default": true,
+      "info": "Recommended: shoppers can type any code into a link, and the banner should only confirm codes you really run."
+    },
+    {
+      "type": "header",
+      "content": "Display"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        {
+          "value": "bar",
+          "label": "Banner at the top (proven)"
+        },
+        {
+          "value": "toast",
+          "label": "Small message at the bottom"
+        }
+      ],
+      "default": "bar",
+      "info": "For the banner, add the section to your header area (above or below the announcement bar)."
+    },
+    {
+      "type": "range",
+      "id": "toast_seconds",
+      "label": "Small message: hide after",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "s",
+      "default": 8,
+      "info": "0 keeps it until the shopper closes it. It shows again on the next page."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_cart",
+      "label": "Also show on the cart page",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "url_param",
+      "label": "Extra link parameter",
+      "default": "",
+      "info": "Optional. If your partner links use something like ?code=SAVE15, enter code here: the banner shows and the code is applied for the shopper. Shopify's own /discount/SAVE15 and ?discount=SAVE15 links always work."
+    },
+    {
+      "type": "text",
+      "id": "close_label",
+      "label": "Close button (for screen readers)",
+      "default": "Close"
+    },
+    {
+      "type": "paragraph",
+      "content": "Nothing shows for shoppers without a code. Once closed, the banner stays away for the rest of the visit."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Banner colour",
+      "default": "#1f7a4d",
+      "info": "Green reads as “success”."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: white)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: the banner colour)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    }
+  ]
+}

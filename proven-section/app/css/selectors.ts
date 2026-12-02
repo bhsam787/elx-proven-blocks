@@ -4,6 +4,25 @@ export interface Layer {
   label: string;
   /** Every element like it, e.g. ".ps-delivery__main". */
   all: string;
+  /** Only this one (by its place among its repeated siblings), when it can be told apart. */
+  one: string | null;
+}
+
+/**
+ * "Just this": the nearest repeated part around (or at) `element` is told
+ * apart by its place among its siblings, e.g. `.ps-alt__item:nth-child(2) .ps-alt__title`.
+ */
+function oneOf(element: Element, all: string, root: Element): string | null {
+  for (let node: Element | null = element; node && node !== root; node = node.parentElement) {
+    const own = partClass(node);
+    const parent = node.parentElement;
+    if (!own || !parent) continue;
+    const alike = [...parent.children].filter((child) => child.classList.contains(own));
+    if (alike.length < 2) continue;
+    const place = `.${own}:nth-child(${[...parent.children].indexOf(node) + 1})`;
+    return node === element ? place : `${place} ${all}`;
+  }
+  return null;
 }
 
 /** Classes that describe a state, not a part. */
@@ -43,7 +62,7 @@ export function layersOf(clicked: Element): Layer[] {
     else if (isTarget && !own && lastClass) all = `.${lastClass} ${element.tagName.toLowerCase()}`;
     if (!all) return;
     if (own) lastClass = own;
-    layers.push({ label: labelFor(all), all });
+    layers.push({ label: labelFor(all), all, one: oneOf(element, all, root) });
   });
   return layers;
 }

@@ -1,0 +1,2311 @@
+{
+ "_note": "Plain-English copy for every winning test that maps to a section, keyed by Jira key or 'name:<test name>'. title: what changed; hypothesis: the idea in shopper language. notFor/alsoFor fix the keyword matching. No client, brand, product-line or person names, no jargon. See README.md.",
+ "OCE-145": {
+  "title": "Suggested similar products when an item is sold out",
+  "hypothesis": "When an item was sold out, we suggested similar alternatives right on the product page, so shoppers found something else instead of leaving. Revenue per visitor went up."
+ },
+ "HOF-84": {
+  "title": "Moved and redesigned the customer reviews section on the home page",
+  "hypothesis": "We redesigned the home page reviews section with three hand-picked customer reviews and moved it higher, so visitors saw real praise early. More of them bought."
+ },
+ "TWE-3": {
+  "title": "Showed \"free shipping\" right next to the price on product pages",
+  "hypothesis": "We put \"free shipping\" right next to the price on the product page, so shoppers saw the full deal at a glance. The offer felt better and revenue per visitor rose."
+ },
+ "BLA-242": {
+  "title": "Added a comparison table to product pages",
+  "hypothesis": "We added a table comparing the product with the other options side by side, so shoppers could see the differences without clicking around. They decided faster and bought more."
+ },
+ "HOR-28": {
+  "title": "Explained the lifetime warranty on product pages",
+  "hypothesis": "We added a clear section explaining the lifetime warranty on the product page. Knowing the product was covered made buying feel risk-free, and revenue per visitor went up."
+ },
+ "SNO-1801": {
+  "title": "Showed bestsellers in a pop-up when shoppers were about to leave",
+  "hypothesis": "When shoppers moved to leave the product or collection page, a pop-up showed four of the best sellers. It caught them at the last moment and more of them kept shopping and bought."
+ },
+ "OCE-249": {
+  "title": "Showed the savings inside the Add to cart button during a sale",
+  "hypothesis": "During a sale we made the Add to cart button stand out and showed the amount saved right inside it, so the deal was impossible to miss. Revenue per visitor went up."
+ },
+ "ONU-79": {
+  "title": "Added feature callouts to product photos on phones",
+  "hypothesis": "We added short feature callouts on the product photos that pointed out the quality details, so shoppers understood what makes the product special at a glance. Conversion rate went up."
+ },
+ "SNO-210": {
+  "title": "Showed \"free shipping & returns\" next to the price on product pages",
+  "hypothesis": "We added \"free shipping & free returns\" right next to the price on the product page, so shoppers knew there were no extra costs or risk. More of them bought.",
+  "notFor": [
+   "fit-confidence"
+  ]
+ },
+ "HOR-8": {
+  "title": "Made shipping and return costs clearer in the cart and checkout",
+  "hypothesis": "We showed shipping and return costs more clearly in the cart and checkout. When shoppers know the final price and delivery terms up front they hesitate less, and revenue per visitor rose."
+ },
+ "RYZ-66": {
+  "title": "Showed the expected delivery date on product pages",
+  "hypothesis": "We showed the expected delivery date on the product page, so shoppers knew exactly when their order would arrive. More of them bought."
+ },
+ "LIV-214": {
+  "title": "Explained what's inside each bundle on the product page",
+  "hypothesis": "We added a clear description of what each bundle contains on the product page. Shoppers saw the full value of the bundle and revenue per visitor went up."
+ },
+ "LUA-77": {
+  "title": "Redesigned the low-stock message in checkout",
+  "hypothesis": "We gave the \"only a few left in stock\" message in checkout a clearer design and wording. Being reminded that stock is limited, more shoppers finished their order."
+ },
+ "SNO-496": {
+  "title": "Showed all color, size and quantity options at once on product pages",
+  "hypothesis": "We replaced the dropdowns with visible buttons for every color, size and quantity on the product page, so shoppers could pick in one tap. More of them added to cart and bought.",
+  "notFor": [
+   "bundle-picker"
+  ]
+ },
+ "HOF-16": {
+  "title": "Showed shipping details for the shopper's country in checkout",
+  "hypothesis": "In checkout we showed shipping and delivery details that matched the country the shopper picked, so they knew exactly what to expect. More of them completed the order."
+ },
+ "TWE-21": {
+  "title": "Showed a discount badge next to the color options",
+  "hypothesis": "We placed a discount badge right next to the color swatches on the product page, so shoppers instantly saw which colors were on sale and how much they'd save. Revenue per visitor rose."
+ },
+ "OCE-158": {
+  "title": "Added a \"final sale\" note to discounted items",
+  "hypothesis": "We marked discounted items with a \"final sale\" message on the product page. Knowing the deal won't come back pushed shoppers to buy now, and revenue per visitor went up.",
+  "notFor": [
+   "savings-price"
+  ]
+ },
+ "LIV-56": {
+  "title": "Added \"cold-pressed\" to the product name",
+  "hypothesis": "We added the word \"cold-pressed\" in green to the product name wherever the juice appeared. That one quality word made the product feel more premium and more people bought."
+ },
+ "JUM-126": {
+  "title": "Added a sticky checkout button to the cart page on phones",
+  "hypothesis": "On phones we made the checkout button sticky on the cart page, so it stayed on screen while shoppers scrolled. The next step was always one tap away and more of them bought."
+ },
+ "SNO-1799": {
+  "title": "Showed bestsellers in a pop-up when shoppers were about to leave (women's pages)",
+  "hypothesis": "When shoppers moved to leave a women's product or collection page, a pop-up showed four best sellers. It won back their attention and more of them kept shopping and bought."
+ },
+ "ONU-262": {
+  "title": "Highlighted the 30-day money-back guarantee in the cart",
+  "hypothesis": "We replaced a small guarantee badge in the cart with a clear block about the 30-day money-back guarantee. Buying felt risk-free, so more shoppers went on to checkout."
+ },
+ "SNO-1796": {
+  "title": "Showed bestsellers in a pop-up when shoppers were about to leave the home page",
+  "hypothesis": "When visitors moved to leave the home page, a pop-up showed four best sellers. Popular picks at the right moment kept more of them shopping, and revenue per visitor went up."
+ },
+ "FEE-3": {
+  "title": "Made the product video stand out in the photo gallery",
+  "hypothesis": "We made the product video more prominent in the product page photo gallery, so shoppers could see the shoe in motion. The product felt more valuable and revenue per visitor rose."
+ },
+ "SNO-1309": {
+  "title": "Moved the product name and price above the photos on phones",
+  "hypothesis": "On phones we moved the product name, subtitle and price above the photos, so shoppers saw the key facts right away without scrolling. Revenue per visitor went up.",
+  "notFor": [
+   "savings-price"
+  ]
+ },
+ "SNO-367": {
+  "title": "Showed the discount badge with a countdown to the end of the sale",
+  "hypothesis": "During a sale we showed the % discount in a badge above the original price, with a countdown showing how long the deal lasts. Seeing the saving and the deadline, more shoppers bought."
+ },
+ "SNO-428": {
+  "title": "Showed how far shoppers were from free shipping across the store",
+  "hypothesis": "We told shoppers on every page that shipping is free from a set order value, and cheered them on as they got closer. More of them added items to reach free shipping."
+ },
+ "SNO-222": {
+  "title": "Showed an encouraging message after adding to cart",
+  "hypothesis": "We showed a short, cheerful message under the Add to cart button before the side cart opened. Shoppers felt good about their choice and kept shopping, so revenue per visitor rose.",
+  "notFor": [
+   "free-shipping-bar"
+  ]
+ },
+ "SNO-1276": {
+  "title": "Crossed out colors that are sold out in the chosen size",
+  "hypothesis": "We crossed out colors that were sold out in the selected size on the product page, so shoppers instantly saw what was in stock and picked another option. Revenue per visitor rose.",
+  "notFor": [
+   "savings-price"
+  ]
+ },
+ "SNO-799": {
+  "title": "Moved bestselling products above trending categories on the home page",
+  "hypothesis": "We swapped the order of the home page sections so best sellers came before trending categories. Visitors saw the most popular products sooner and revenue per visitor rose.",
+  "notFor": [
+   "bestseller-badge",
+   "category-cards"
+  ]
+ },
+ "SNO-724": {
+  "title": "Showed \"coming soon\" products shoppers could sign up for",
+  "hypothesis": "We showed special colors and sizes that weren't available yet, with a sign-up to be told when they arrive. They felt exclusive and in demand, and revenue per visitor went up.",
+  "notFor": [
+   "stock-urgency"
+  ]
+ },
+ "SNO-497": {
+  "title": "Added a savings progress bar above the quantity options",
+  "hypothesis": "We added a progress bar above the quantity options on the product page that filled up as shoppers chose more packs, showing what they'd unlock. More of them bought a bigger quantity."
+ },
+ "LUA-269": {
+  "title": "Added a sticky Add to cart button on product pages",
+  "hypothesis": "We added a sticky Add to cart button that stays on screen while shoppers scroll the product page. Buying was always one tap away, and revenue per visitor went up."
+ },
+ "SNO-333": {
+  "title": "Added a note about bundles on collection pages",
+  "hypothesis": "We added a tile in the collection page grid pointing out that bundles are available, with a button to see them. Shoppers discovered the bundle deals and revenue per visitor went up."
+ },
+ "SNO-1051": {
+  "title": "Tucked shipping costs and subtotal behind a details link in the side cart",
+  "hypothesis": "In the side cart we moved shipping, return costs and the subtotal behind a small details panel, so the cart felt simpler. Fewer cost reminders meant more shoppers checked out.",
+  "notFor": [
+   "details-accordion"
+  ]
+ },
+ "HOF-185": {
+  "title": "Moved and refreshed the category tiles on collection pages",
+  "hypothesis": "On desktop we moved the category tiles on collection pages and gave them a fresh design, so shoppers could jump between categories more easily and find products faster. Revenue per visitor rose."
+ },
+ "SNO-1759": {
+  "title": "Showed sale prices in green instead of red",
+  "hypothesis": "During a sale we showed discounted prices in green instead of red. Green felt positive and made the discount look like a good deal rather than a warning, and revenue per visitor went up.",
+  "notFor": [
+   "sale-countdown"
+  ]
+ },
+ "name:Display size kick when clicking onto Nicht sicher welche Größe instead of size table on WOMEN PDP - Follow Up of SNO-1221": {
+  "title": "Opened a size finder instead of a size table on women's product pages",
+  "hypothesis": "When shoppers clicked \"Not sure which size?\", we opened an interactive size finder instead of a plain size table. Getting a personal size recommendation, more of them bought."
+ },
+ "SNO-1021": {
+  "title": "Redesigned the benefits section on product pages",
+  "hypothesis": "We gave the product benefits section a cleaner, more visual layout. Shoppers took in the key benefits faster, the product felt more valuable, and revenue per visitor went up."
+ },
+ "name:Bestseller/ Lieblingsprodukt Badge": {
+  "title": "Added a \"Bestseller\" / \"Customer favourite\" badge to products",
+  "hypothesis": "We added a \"Bestseller\" or \"Customer favourite\" badge to popular products. Seeing what others love helped shoppers choose with confidence, and more of them bought."
+ },
+ "SNO-814": {
+  "title": "Added banner images to the top of collection pages",
+  "hypothesis": "We added an inspiring banner image at the top of each men's collection page. The emotional pictures made shoppers want to explore the products, and more of them bought."
+ },
+ "NEW-51": {
+  "title": "Added feature callouts to product photos",
+  "hypothesis": "We added callouts on a product photo that pointed out what makes the product special. Shoppers understood its value faster and conversion rate went up."
+ },
+ "BLA-231": {
+  "title": "Showed the product's health benefits in the photo gallery",
+  "hypothesis": "We added images to the product photo gallery that show the health benefits of using the product. Shoppers recognised how it would help them and revenue per visitor went up."
+ },
+ "BLA-319": {
+  "title": "Added videos at the top of selected product pages",
+  "hypothesis": "We added a product video above the product on selected product pages. Seeing it in action made the shopping experience more engaging and revenue per visitor went up."
+ },
+ "NAT-67": {
+  "title": "Reorganised the product details accordion",
+  "hypothesis": "We tidied up the accordion with the product details on the product page, so information was easier to find in neat collapsible tabs. Shoppers decided more easily and revenue per visitor rose."
+ },
+ "FEE-40": {
+  "title": "Showed how the size fits, based on customer reviews",
+  "hypothesis": "We added a fit scale on the product page based on real customer reviews (runs small, true to size, runs large). It took the guesswork out of choosing a size and more shoppers bought.",
+  "notFor": [
+   "review-highlights"
+  ]
+ },
+ "HAP-131": {
+  "title": "Added a \"selling fast\" message above the Add to cart button on phones",
+  "hypothesis": "Above the Add to cart button we showed messages like \"Bought X times today\" or \"Only a few left in stock\". The product felt popular and worth grabbing now, and revenue per visitor went up."
+ },
+ "name:Add the most important product features and unique selling points (USPs) on the PDP": {
+  "title": "Listed the product's key features and benefits on the product page",
+  "hypothesis": "We listed the product's most important features and benefits clearly on the product page, so shoppers saw at a glance why it's worth buying. More of them bought."
+ },
+ "VET-63": {
+  "title": "Showed the products side by side in a comparison on collection pages",
+  "hypothesis": "On phones we showed the different test kits side by side in a comparison overview instead of separate product tiles, so the differences were clear. Revenue per visitor went up."
+ },
+ "VET-215": {
+  "title": "Added an announcement bar at the top of every page",
+  "hypothesis": "We added an announcement bar at the top of every page with key information and trust messages. Shoppers saw reasons to trust the store right away and revenue per visitor went up."
+ },
+ "VET-475": {
+  "title": "Used real product photos for the category section and moved it to the top of the home page",
+  "hypothesis": "We replaced stock photos in the home page category section with real studio photos and moved it to the top. Visitors found their category faster and trusted the store more, so they bought more."
+ },
+ "TOU-37": {
+  "title": "Added a question about trip length to the trip planner",
+  "hypothesis": "We added a step to the trip planner asking how long travellers want to stay at each stop. Thinking about their own trip made them more engaged, and more of them signed up for a call.",
+  "notFor": [
+   "details-accordion"
+  ]
+ },
+ "ONU-570": {
+  "title": "Showed the saving for each size option",
+  "hypothesis": "We showed how much shoppers save when they pick each size option on the product page, so the better value was easy to see. Revenue per visitor went up."
+ },
+ "OCE-627": {
+  "title": "Added \"shop by discount\" links on the home and collection pages during a sale",
+  "hypothesis": "During Black Friday we added a clickable section on the home and collection pages that let shoppers jump straight to products by discount level. Finding the best deals was easier, and they bought more."
+ },
+ "SCH-14": {
+  "title": "Showed a countdown to the end of the sale on product pages",
+  "hypothesis": "We showed on the product page how much time was left in the sale with a countdown timer. Knowing the deal was about to end, shoppers acted sooner and revenue per visitor went up.",
+  "notFor": [
+   "stock-urgency"
+  ]
+ },
+ "SCH-238": {
+  "title": "Marked limited capsule collection products with a badge",
+  "hypothesis": "We added a badge to products from a limited capsule collection on collection pages. The badge drew the eye to these exclusive items and helped shoppers decide faster, so revenue per visitor rose."
+ },
+ "SCH-1004": {
+  "title": "Showed a concrete delivery date instead of \"3–5 working days\"",
+  "hypothesis": "We replaced the vague \"3–5 working days\" with a real delivery window, like \"Arrives Tue 13 – Thu 15 Feb\". Shoppers knew exactly when it would arrive and more of them bought."
+ },
+ "GIE-232": {
+  "title": "Redesigned the product categories section on the home page",
+  "hypothesis": "We redesigned the home page categories section with a women/men toggle and a few products under each main category, so visitors could start shopping right away. Revenue per visitor rose."
+ },
+ "GIE-317": {
+  "title": "Redesigned the round category icons on collection pages",
+  "hypothesis": "We refreshed the design of the round category icons at the top of collection pages, which take shoppers straight to sub-categories. They found the right products faster and bought more."
+ },
+ "GIE-507": {
+  "title": "Added comparison tables to product pages",
+  "hypothesis": "We added a comparison table to product pages, between the product details and the reviews, showing how the product stacks up against similar ones. Shoppers chose with confidence and bought more."
+ },
+ "POP-403": {
+  "title": "Showed quality badges like \"100% organic cotton\" under the price",
+  "hypothesis": "Right under the price we showed quality badges like \"100% organic cotton\", \"Made in EU\" and \"Long-lasting colour\". The price felt worth it next to the quality, and revenue per visitor went up."
+ },
+ "CHE-115": {
+  "title": "Added a product video to the photo gallery",
+  "hypothesis": "We added a short video to the product photo gallery showing how the fabric feels, moves and fits. Shoppers trusted the quality and fit more than with photos alone, and revenue per visitor went up."
+ },
+ "ASM-15": {
+  "title": "Tidied up product pages by moving benefit bullets into a collapsed description",
+  "hypothesis": "We moved the secondary benefit bullets into the description dropdown, collapsed by default, and simplified the in-store availability box. The tidier product page helped shoppers focus and buy.",
+  "notFor": [
+   "benefit-checklist"
+  ]
+ },
+ "XBX-20": {
+  "title": "Changed which product is recommended in the side cart",
+  "hypothesis": "We swapped the product recommended in the side cart for one that goes better with what shoppers had already added. More of them added it, and revenue per visitor went up."
+ },
+ "BLA-92": {
+  "title": "Added round category icons to the home and shop pages",
+  "hypothesis": "We added a row of round category icons at the top of the home and shop pages, so visitors could jump straight to the category they wanted. More of them found products and bought."
+ },
+ "name:Add an ingredients overview to product pages": {
+  "title": "Added an ingredients overview to product pages",
+  "hypothesis": "We added a clear overview of the ingredients to the product page, so shoppers understood what's inside and why it works. More of them bought."
+ },
+ "name:Announce a product launch in the announcement bar": {
+  "title": "Announced a new product in the announcement bar",
+  "hypothesis": "We used the announcement bar at the top of the page to announce a new product launch. Visitors noticed the news on every page and more of them bought."
+ },
+ "name:Add-on button for a matching accessory in the cart": {
+  "title": "Offered a matching accessory with one click in the cart",
+  "hypothesis": "In the cart we added a one-click button to add a matching accessory that goes with the product. Shoppers added it easily and order values went up."
+ },
+ "SNO-1083": {
+  "title": "Used a video instead of a still image in the home page banner",
+  "hypothesis": "We replaced the still image in the home page banner with a high-quality video. The moving picture made the brand feel more alive and drew visitors into shopping."
+ },
+ "OCE-197": {
+  "title": "Improved the \"Goes well with\" recommendations on product pages",
+  "hypothesis": "We replaced a generic top-sellers section on the product page with better \"Goes well with\" recommendations of matching products. Shoppers saw items that complete their outfit and bought more."
+ },
+ "SNO-55": {
+  "title": "Black Friday sale design across the store",
+  "hypothesis": "We ran a dedicated Black Friday sale design across the store that made the limited-time deals stand out. More shoppers took up the offer."
+ },
+ "RYZ-49": {
+  "title": "Added short videos showing how the products fit",
+  "hypothesis": "We added videos on the product page that show how the clothes fit on a real body. Shoppers could judge the size and fit before buying, and more of them bought."
+ },
+ "HOR-15": {
+  "title": "Reminded shoppers of the product's benefits during checkout",
+  "hypothesis": "We listed the key benefits of the product inside checkout. Seeing what they get right before paying made the purchase feel worth it, so more shoppers finished their order."
+ },
+ "TON-202": {
+  "title": "Showed how many shoppers chose compatible products",
+  "hypothesis": "We added a small badge on product pages saying how many shoppers picked a compatible option. Seeing others make the same choice gave shoppers confidence, and revenue per visitor went up.",
+  "notFor": [
+   "review-highlights"
+  ]
+ },
+ "LIV-107": {
+  "title": "Added a short line under the product title",
+  "hypothesis": "We added a short subtitle under the product title that says what the product is and why it is good quality. Shoppers understood it at a glance, and more of them bought."
+ },
+ "SEE-3": {
+  "title": "Listed key benefits right below the Add to cart button",
+  "hypothesis": "We listed the shop's key benefits right below the Add to cart button. Shoppers got quick reassurance at the moment of deciding, and revenue per visitor went up."
+ },
+ "LUA-4": {
+  "title": "Highlighted free shipping in the cart and checkout",
+  "hypothesis": "We pointed out clearly in the side cart and checkout that shipping is free. Shoppers no longer worried about extra costs, and more of them completed their order."
+ },
+ "SNO-59": {
+  "title": "Explained the product with icons in a rich, visual section",
+  "hypothesis": "We turned a long text description into a visual section with icons that shows why the product is loved. Shoppers took in the key points faster, and revenue per visitor went up."
+ },
+ "AG1-4": {
+  "title": "Led the product page with the top benefits before the price",
+  "hypothesis": "We moved the product's top benefits, like ingredients, quality and value per serving, above the price. Shoppers understood the value first, so the price felt fair and conversion rate rose."
+ },
+ "BLA-110": {
+  "title": "Added a section with three key benefits to product pages",
+  "hypothesis": "We added a short 'our promise' section with three key benefits and checkmarks on product pages. Shoppers saw at a glance why to buy, and more of them did."
+ },
+ "SNO-1351": {
+  "title": "Showed matching items from other collections on product pages",
+  "hypothesis": "We added a section on the product page with items from other collections that go well with it. Shoppers discovered more products they liked and added more to their order."
+ },
+ "AG1-165": {
+  "title": "Added a clear product description to the product page",
+  "hypothesis": "We added a fuller product description with the details shoppers look for. It answered their questions before they had to ask, so they bought with more confidence."
+ },
+ "OCE-64": {
+  "title": "Added one line summing up the product's top two benefits",
+  "hypothesis": "We added a single line on the product page that sums up the two biggest benefits. Shoppers saw the main reasons to buy straight away, and revenue per visitor went up."
+ },
+ "OCE-85": {
+  "title": "Added feature callouts on the product images",
+  "hypothesis": "We added small callouts on the product photos that point out key features. Shoppers saw what makes the product special right where they were looking, and more of them bought."
+ },
+ "LUA-121": {
+  "title": "Showed 'free shipping' right below the price",
+  "hypothesis": "We added a green 'free shipping' note directly below the price on product pages. Shoppers knew the price was final, with no extra delivery cost, and more of them bought."
+ },
+ "OCE-42": {
+  "title": "Added a banner at the top of collection pages",
+  "hypothesis": "We added a banner at the top of collection pages that sets the scene for the category. Shoppers got a clear, inviting start and explored more products, so revenue per visitor rose."
+ },
+ "SNO-1324": {
+  "title": "Focused the rich content section on product-specific benefits",
+  "hypothesis": "We changed the visual content section on the product page to show only what makes this product special, like fit and material. Shoppers saw why it's loved, and revenue per visitor went up."
+ },
+ "HOF-374": {
+  "title": "Added payment icons, delivery and return info to the side cart",
+  "hypothesis": "We added payment icons, delivery times and return info to the side cart. Shoppers felt safe and knew what to expect, so more of them went on to checkout and bought."
+ },
+ "LUA-23": {
+  "title": "Listed the benefits of buying on every checkout step",
+  "hypothesis": "We showed three short benefit points below the button on each checkout step. Shoppers were reminded why they were buying, and more of them finished checkout."
+ },
+ "OCE-66": {
+  "title": "Added a rich visual content section to product pages",
+  "hypothesis": "We added a section with images, icons and short texts that explains why the product is loved. Shoppers saw more value in it, and revenue per visitor went up."
+ },
+ "SNO-1352": {
+  "title": "Showed matching items from other collections on product pages",
+  "hypothesis": "We added a section on the product page with matching items from other collections. Shoppers found more things that go well together and spent more per visit."
+ },
+ "BLA-431": {
+  "title": "Compared the product with a cheaper no-name version",
+  "hypothesis": "We added a comparison table on the product page showing how the product differs from a cheap no-name version. Shoppers saw why it's worth more, and revenue per visitor rose."
+ },
+ "LUA-26": {
+  "title": "Put material and size details into clear dropdowns",
+  "hypothesis": "We highlighted the material under the product title and moved material and size details into easy dropdowns. Shoppers found the details they needed without a long page, and more of them bought."
+ },
+ "OCE-87": {
+  "title": "Added customer reviews to product pages",
+  "hypothesis": "We added customer reviews to the product page. Reading what other shoppers said built trust in the quality, so more visitors bought."
+ },
+ "ONU-427": {
+  "title": "Let shoppers pick a variant and add to cart on the collection page",
+  "hypothesis": "We added a variant switch and an Add to cart button right on the collection page. Shoppers could quick-add without opening each product, and revenue per visitor went up."
+ },
+ "SNO-1523": {
+  "title": "Kept the buy box sticky on screen on desktop",
+  "hypothesis": "We made the buy box sticky on desktop, so the price and Add to cart button stayed visible while shoppers scrolled. Buying was always one click away, and revenue per visitor rose."
+ },
+ "OCE-183": {
+  "title": "Replaced the home page hero image with a video",
+  "hypothesis": "We swapped the static image at the top of the home page for a short video. Moving pictures drew shoppers in and made the brand feel real, and revenue per visitor went up."
+ },
+ "SNO-287": {
+  "title": "Made choosing the items in a bundle simpler",
+  "hypothesis": "We showed what's inside each bundle under the title and made picking the items a clear step-by-step choice. Shoppers understood the bundle deal quickly, and more of them bought it."
+ },
+ "ONU-179": {
+  "title": "Added a reviews widget that stays visible on every page",
+  "hypothesis": "We added a small sticky reviews widget across the store. Shoppers could check customer ratings at any moment they hesitated, and both conversion rate and revenue per visitor rose."
+ },
+ "JUM-337": {
+  "title": "Redesigned the benefits section on product pages",
+  "hypothesis": "We made the product benefits stand out more clearly on the product page. Shoppers noticed the benefits and understood the value, so more of them decided to buy."
+ },
+ "HOF-269": {
+  "title": "Highlighted the product warranty on product pages",
+  "hypothesis": "We made the warranty clearly visible on the product page. Knowing the product is covered made it feel durable and low-risk, and revenue per visitor went up."
+ },
+ "BBX-257": {
+  "title": "Told shoppers when a product qualifies for free shipping",
+  "hypothesis": "We showed a free shipping note on product pages for items above the free shipping threshold. Shoppers knew they'd pay no delivery cost, and revenue per visitor rose."
+ },
+ "BLA-513": {
+  "title": "Rewrote product descriptions to be clearer",
+  "hypothesis": "We rewrote the product descriptions so the details and benefits are easier to follow. Shoppers understood the products faster and more of them bought."
+ },
+ "SNO-813": {
+  "title": "Added inspiring banner images to collection pages",
+  "hypothesis": "We added an inspiring banner image at the top of each collection page. The images got shoppers excited to browse the category, and revenue per visitor went up."
+ },
+ "OCE-174": {
+  "title": "Showed a shop-review trust badge on every page",
+  "hypothesis": "We showed a trust badge from an independent shop-review service on every page except checkout. It made the store feel reliable, and revenue per visitor went up."
+ },
+ "TON-26": {
+  "title": "Showed the shop's key benefits at the top of checkout",
+  "hypothesis": "We added a strip with the shop's key benefits above the checkout steps. Shoppers felt safe and reassured, so more of them completed their order.",
+  "notFor": [
+   "announcement-bar"
+  ]
+ },
+ "SNO-1264": {
+  "title": "Redesigned the bundle section on collection landing pages",
+  "hypothesis": "We gave the bundle section on collection landing pages a clearer layout. Shoppers understood the value of the bundles faster and bought more of them."
+ },
+ "name:Change price presentation in cart drawer (nach BFCM)": {
+  "title": "Showed savings more clearly in the side cart",
+  "hypothesis": "We changed how prices appear in the side cart so the original price and the discount are easy to see. Shoppers saw what they were saving, and more of them bought.",
+  "notFor": [
+   "sale-countdown"
+  ]
+ },
+ "name:Cheering V2 + trustbadge": {
+  "title": "Added a trust badge and an encouraging message in the cart",
+  "hypothesis": "We added a trust badge and a short encouraging message to the cart. Shoppers felt reassured that the store is safe to buy from, and more of them checked out.",
+  "notFor": [
+   "free-shipping-bar"
+  ]
+ },
+ "name:Display bundle products on regular PLPs - ABC test [Socken]": {
+  "title": "Showed bundle packs on regular collection pages",
+  "hypothesis": "We mixed bundle packs into regular collection pages. Shoppers who browsed single items found the better-value multi-packs too, and more of them bought a bundle."
+ },
+ "NEW-58": {
+  "title": "Compared the product with a no-name alternative",
+  "hypothesis": "We added a side-by-side comparison of the product against a no-name alternative. Shoppers saw the difference in quality clearly, and conversion rate went up."
+ },
+ "BLA-320": {
+  "title": "Added comparison tables to more product pages",
+  "hypothesis": "We added a comparison table to more product pages, showing how each model differs. Shoppers picked the right one faster and saw more value, so revenue per visitor rose."
+ },
+ "BLA-56": {
+  "title": "Added a short subtitle under the product title",
+  "hypothesis": "We added a short subtitle under each product title that says what the product does best. Shoppers understood the product quality at a glance, and more of them bought."
+ },
+ "NAT-65": {
+  "title": "Turned the quantity selector into a clearer bundle picker",
+  "hypothesis": "We replaced the plain quantity selector with a simple bundle picker with a clear layout and savings per pack. Shoppers saw the value quickly and bought more per order."
+ },
+ "TWE-59": {
+  "title": "Added a cart reservation timer to the side cart",
+  "hypothesis": "We showed a timer in the side cart saying how long the items are reserved. The sense of urgency nudged shoppers to check out before stock ran out, and fewer left their cart.",
+  "notFor": [
+   "sale-countdown"
+  ]
+ },
+ "HAP-178": {
+  "title": "Filled the announcement bar with trust messages instead of discounts",
+  "hypothesis": "We filled the announcement bar at the top of every page with trust messages like ratings, customer numbers and warranty instead of discounts. Shoppers trusted the brand sooner and bought more."
+ },
+ "name:Place the Reco-Container in a more prominent position within the Buy Box": {
+  "title": "Moved product recommendations higher up next to the buy button",
+  "hypothesis": "We moved the recommended matching products to a more visible spot near the buy button. More shoppers noticed items that go well together and added them to their order."
+ },
+ "VET-218": {
+  "title": "Explained the subscription option in the product page FAQ",
+  "hypothesis": "We added a question about the subscription option to the FAQ on the product page. Shoppers got clear answers about how it works, and revenue per visitor went up."
+ },
+ "VET-483": {
+  "title": "Replaced the home page hero image with a lab video",
+  "hypothesis": "We swapped the home page hero image for a video showing the product being made in the lab. Seeing the real process built trust, and revenue per visitor went up."
+ },
+ "TOU-129": {
+  "title": "Added 'as seen in' media logos and trust badges to the enquiry form",
+  "hypothesis": "We showed trust badges and logos of well-known media at the top of the enquiry form. First-time visitors felt safer, and more of them signed up."
+ },
+ "ONU-571": {
+  "title": "Improved the key benefits in the top banner",
+  "hypothesis": "We rewrote the key benefits in the banner at the top of every page to be clearer and more valuable. Shoppers saw the reasons to buy right away, and revenue per visitor rose."
+ },
+ "OCE-448": {
+  "title": "Showed the shop's customer rating in the top bar",
+  "hypothesis": "We showed the shop's customer reviews and star rating in the header bar at the top of every page on phones. Shoppers trusted the brand sooner, and revenue per visitor went up."
+ },
+ "SCH-24": {
+  "title": "Warned shoppers when a product might sell out soon",
+  "hypothesis": "We showed a note on product pages when an item was at risk of selling out soon. The scarcity made shoppers act faster instead of waiting, and revenue per visitor rose."
+ },
+ "SCH-333": {
+  "title": "Showed sale prices the same way on every page",
+  "hypothesis": "We showed the sale price before the crossed-out original price on product pages, just like on collection pages. Shoppers saw their saving clearly, and revenue per visitor rose."
+ },
+ "SCH-1080": {
+  "title": "Let shoppers switch between model and product photos on collection pages",
+  "hypothesis": "We added a switch on phone collection pages to show photos on a model or the product alone. Shoppers chose the view that helped them most, and revenue per visitor went up.",
+  "notFor": [
+   "details-accordion"
+  ]
+ },
+ "GIE-253": {
+  "title": "Showed a fit scale from customer reviews next to the size picker",
+  "hypothesis": "We replaced the fit text with a fit scale based on what reviewers said about the size. Shoppers knew whether to size up or down, and more of them bought."
+ },
+ "GIE-351": {
+  "title": "Showed category icons again when shoppers scroll up",
+  "hypothesis": "We brought back the row of round category icons when shoppers scrolled up on collection pages. They could jump to other categories easily and discovered more products."
+ },
+ "GIE-512": {
+  "title": "Showed key product facts like weight on collection pages",
+  "hypothesis": "We showed key product facts, like weight and stability, right on the collection page. Shoppers could compare the products' quality and benefits faster, and revenue per visitor went up."
+ },
+ "POP-439": {
+  "title": "Added round sub-category icons to collection pages",
+  "hypothesis": "We added a row of round sub-category icons with product photos above the filters on collection pages. Shoppers found the right category faster and revenue per visitor rose."
+ },
+ "CHE-269": {
+  "title": "Showed star ratings on the home page and collection pages",
+  "hypothesis": "We showed star ratings and review counts on product cards on the home page and collection pages. Shoppers saw early that others loved the products, and revenue per visitor rose."
+ },
+ "ASM-115": {
+  "title": "Showed discounted variants with a sale badge on product pages",
+  "hypothesis": "We grouped the discounted variants on the product page and marked them with a sale badge. Shoppers spotted the savings straight away, and revenue per visitor rose."
+ },
+ "XBX-35": {
+  "title": "Redesigned the key benefits and added new ones on product pages",
+  "hypothesis": "We redesigned the key benefits next to the price and added a couple of new ones, like a free gift. Shoppers saw more reasons to buy, and more of them did."
+ },
+ "name:Show a low stock flag in the cart drawer": {
+  "title": "Showed a low stock flag in the side cart",
+  "hypothesis": "We flagged items in the side cart that were low in stock. Shoppers saw they might miss out, so more of them checked out right away."
+ },
+ "name:Add a social proof section to program pages": {
+  "title": "Added a customer reviews section to program pages",
+  "hypothesis": "We added a section with customer reviews and results to the program pages. Seeing what other customers said built trust, and more visitors bought."
+ },
+ "name:Add an announcement bar": {
+  "title": "Added an announcement bar at the top of the store",
+  "hypothesis": "We added an announcement bar at the top of every page with the shop's main offers and benefits. Shoppers saw the key message right away, and more of them bought."
+ },
+ "name:Test new messages in the announcement bar": {
+  "title": "Tried new messages in the announcement bar",
+  "hypothesis": "We tried new, clearer messages in the announcement bar at the top of every page. The winning message gave shoppers a better reason to buy, and revenue per visitor rose."
+ },
+ "OCE-107": {
+  "title": "Added a 'shop by color' section to the home page",
+  "hypothesis": "We added a section on the home page that lets shoppers browse products by color. They found what they liked faster with fewer choices to sort through."
+ },
+ "SNO-1038": {
+  "title": "Changed the 'sold more than X times' period under the buy button",
+  "hypothesis": "We changed the period behind the 'sold more than X times' note under the Add to cart button, from all-time to the last year. The figure felt more current to shoppers.",
+  "notFor": [
+   "comparison-table"
+  ]
+ },
+ "SNO-1025": {
+  "title": "Changed the layout of the bestseller and bundle sections on landing pages",
+  "hypothesis": "We redesigned the bestseller and bundle sections on the landing pages to draw more attention to them, so shoppers would explore more products.",
+  "notFor": [
+   "bestseller-badge",
+   "bundle-picker"
+  ]
+ },
+ "HOF-106": {
+  "title": "Swapped the category tiles for a row of round category icons on phones",
+  "hypothesis": "On phones we replaced the big category tiles on the collection page with a compact row of round category icons, so shoppers reached the products faster. Revenue per visitor went up."
+ },
+ "LUA-168": {
+  "title": "Sorted collection pages by best sellers first",
+  "hypothesis": "We changed the default order on collection pages to show the best sellers first, so shoppers saw the most popular pieces right away. Revenue per visitor went up.",
+  "notFor": [
+   "bestseller-badge"
+  ]
+ },
+ "RYZ-67": {
+  "title": "Let shoppers pick men or women first on the bundle collection page",
+  "hypothesis": "On the bundle collection page shoppers first chose men or women, so they only saw the bundles that fit them. Revenue per visitor went up.",
+  "notFor": [
+   "bundle-picker"
+  ]
+ },
+ "JUM-34": {
+  "title": "Simplified the key benefits in the top bar",
+  "hypothesis": "We cut the bar at the top of every page down to a few short key benefits, so shoppers took them in at a glance. Revenue per visitor went up."
+ },
+ "SEE-56": {
+  "title": "Offered small add-on packs in the cart drawer",
+  "hypothesis": "We suggested small, low-cost packs as an add-on in the cart drawer, an easy extra item to grab at the last step. Revenue per visitor went up."
+ },
+ "HOF-17": {
+  "title": "Showed three key benefits with icons in checkout",
+  "hypothesis": "We showed three key benefits with icons on every checkout step, reminding shoppers why to buy from the store. Revenue per visitor went up."
+ },
+ "SEE-23": {
+  "title": "Told shoppers about bulk discounts in the cart",
+  "hypothesis": "We showed in the cart how much shoppers save when they buy more, so each item felt cheaper. Shoppers added more and revenue per visitor went up."
+ },
+ "LUA-51": {
+  "title": "Added a scarcity message to the cart drawer",
+  "hypothesis": "We showed a short message in the cart drawer that popular items are selling out and are not reserved, so shoppers didn't wait. Revenue per visitor went up."
+ },
+ "TON-326": {
+  "title": "Made the Black Friday sale badge stand out on every page",
+  "hypothesis": "We showed a bold Black Friday sale badge across the store, reminding shoppers the deal is limited. More of them bought during the sale."
+ },
+ "LUC-18": {
+  "title": "Added category cards to collection pages",
+  "hypothesis": "We added image cards for each category at the top of collection pages, so shoppers found the right products faster. Revenue per visitor went up."
+ },
+ "SNO-324": {
+  "title": "Grouped colours by discount with tabs on the product page",
+  "hypothesis": "We added tabs that group the colours by how big their discount is, so shoppers could quickly find the best savings. Revenue per visitor went up."
+ },
+ "BLA-19": {
+  "title": "Showed the delivery time on every checkout step",
+  "hypothesis": "We added a short line with the delivery time under the price on each checkout step, so shoppers knew when their order would arrive. More of them finished the purchase."
+ },
+ "LIV-38": {
+  "title": "Added a short line under the product title",
+  "hypothesis": "We added a one-line subtitle under the product title that sums up what the product is and why it's good. Shoppers understood it faster and revenue per visitor went up."
+ },
+ "SNO-207": {
+  "title": "Showed the price per pair under the price",
+  "hypothesis": "Under the price of multi-packs we showed the price per pair, so shoppers saw how little each pair costs. Revenue per visitor went up."
+ },
+ "SNO-43": {
+  "title": "Tested a new top bar with key benefits",
+  "hypothesis": "We changed the announcement bar at the top of the page to show the store's key benefits more clearly. Revenue per visitor went up."
+ },
+ "RYZ-33": {
+  "title": "Showed the money saved in euros with a small animation on Add to cart",
+  "hypothesis": "When shoppers added a discounted item to cart, a small animation showed the exact amount they saved. Seeing the saving made them buy more."
+ },
+ "SNO-424": {
+  "title": "Reordered the Details dropdown so material comes first",
+  "hypothesis": "In the Details dropdown on the product page we put the material first, then care, fit and colours, in a cleaner layout. Shoppers found what they needed and revenue per visitor went up."
+ },
+ "SNO-1833": {
+  "title": "Offered a discount on a second item on the product page",
+  "hypothesis": "We showed a \"get x% off your second item\" offer on the product page, a clear reason to buy more than one. Revenue per visitor went up."
+ },
+ "SNO-1207": {
+  "title": "Highlighted the best price and the saving during a sale",
+  "hypothesis": "During a sale event we redesigned the price area to show the discount and the money saved clearly, so shoppers felt they got a good deal. Revenue per visitor went up."
+ },
+ "LUA-69": {
+  "title": "Added a section with store reviews and the overall rating to the product page",
+  "hypothesis": "We added a section with the store's average rating and eight real customer reviews to the product page, so shoppers could see others trusted the store. Revenue per visitor went up."
+ },
+ "SNO-1277": {
+  "title": "Made it clearer when a colour is sold out in the chosen size",
+  "hypothesis": "We crossed out colours that are sold out in the size the shopper picked, so they saw right away to choose another option. Revenue per visitor went up.",
+  "notFor": [
+   "savings-price"
+  ]
+ },
+ "OCE-189": {
+  "title": "Showed the sticky Add to cart bar only after shoppers scrolled past the button",
+  "hypothesis": "On phones the sticky Add to cart bar appeared only once shoppers scrolled past the main button, so the page stayed clean at first. Revenue per visitor went up."
+ },
+ "SNO-924": {
+  "title": "Redesigned the sections below the benefits on the product page",
+  "hypothesis": "We restyled the content below the benefits section on the product page so the information was easier to scan. Shoppers valued the products more and revenue per visitor went up.",
+  "notFor": [
+   "benefit-checklist"
+  ]
+ },
+ "SNO-1346": {
+  "title": "Showed a pop-up with matching products after Add to cart",
+  "hypothesis": "After shoppers clicked Add to cart, a pop-up confirmed it and recommended matching products, instead of opening the side cart. Revenue per visitor went up."
+ },
+ "LUA-282": {
+  "title": "Made the free gift in the cart drawer look more valuable",
+  "hypothesis": "We redesigned how the free gift shows in the cart drawer so its value was clear. Getting something for free made the order feel better and revenue per visitor went up."
+ },
+ "BBX-90": {
+  "title": "Added a top banner with key benefits and the current sale",
+  "hypothesis": "We added a banner at the top of every page with the store's key benefits and the current sale, so shoppers saw the reasons to buy right away. Revenue per visitor went up."
+ },
+ "SNO-377": {
+  "title": "Preselected PayPal as the payment option in checkout",
+  "hypothesis": "We put PayPal first and preselected it on the checkout payment step, so most shoppers had one less choice to make. More of them finished checkout.",
+  "notFor": [
+   "trust-badges"
+  ]
+ },
+ "ONU-263": {
+  "title": "Made the key benefits at the top of checkout clearer",
+  "hypothesis": "We redesigned the key benefits at the top of checkout to be bolder and more credible, which made shoppers more confident. Fewer left checkout and revenue per visitor went up."
+ },
+ "SNO-1656": {
+  "title": "Showed bundles as options next to the colours",
+  "hypothesis": "We showed bundle packs as equal options right next to the colours on the product page, so more shoppers noticed them. Revenue per visitor went up."
+ },
+ "OCE-92": {
+  "title": "Showed the free shipping threshold next to the price",
+  "hypothesis": "We showed how much shoppers need to spend for free shipping right next to the price, so there were no surprise costs later. Revenue per visitor went up."
+ },
+ "SNO-822": {
+  "title": "Added a \"Complete the look\" section to the product page",
+  "hypothesis": "We showed a complete outfit with matching items on the product page, so shoppers saw what goes with their pick. More of them bought several items."
+ },
+ "SNO-1939": {
+  "title": "Added a moving sale banner below Add to cart during Black Friday",
+  "hypothesis": "During the Black Friday sale we showed a scrolling banner with the limited-time offer below the Add to cart button, drawing eyes to the deal. Revenue per visitor went up.",
+  "notFor": [
+   "stock-urgency"
+  ]
+ },
+ "SNO-1580": {
+  "title": "Put the content under the guarantee into dropdowns",
+  "hypothesis": "On the product page we tucked the long content below the guarantee into dropdowns, so shoppers could open just the details they wanted. Revenue per visitor went up.",
+  "notFor": [
+   "guarantee-seal"
+  ]
+ },
+ "SNO-1073": {
+  "title": "Redesigned the sale countdown bar",
+  "hypothesis": "We gave the sale countdown bar a cleaner, more eye-catching design, so shoppers noticed when the offer ends. Revenue per visitor went up.",
+  "notFor": [
+   "stock-urgency"
+  ]
+ },
+ "LUC-51": {
+  "title": "Changed the home page button to \"Discover best sellers\"",
+  "hypothesis": "We changed the main home page button from the lookbook to the best sellers, sending shoppers straight to the most popular products. Revenue per visitor went up.",
+  "notFor": [
+   "bestseller-badge"
+  ]
+ },
+ "SNO-1233": {
+  "title": "Added a \"Shop by style\" section to the home page",
+  "hypothesis": "We added a section to the home page that lets shoppers shop by style, with a card for each category. They found what they wanted faster and revenue per visitor went up."
+ },
+ "SNO-1265": {
+  "title": "Redesigned the bundle section on collection pages",
+  "hypothesis": "We made the bundle section on collection pages clearer, so shoppers quickly understood the value of each bundle. More of them bought packs."
+ },
+ "name:Add Product is almost never returned note to PDP (Re-Test  SNO-268) UNISEX": {
+  "title": "Added a note that the product is almost never returned",
+  "hypothesis": "We showed a short note on the product page that this item is almost never sent back, so shoppers trusted the size and fit. More of them bought."
+ },
+ "name:Passt wie erwartet in %": {
+  "title": "Showed what share of buyers say it fits as expected",
+  "hypothesis": "We showed the percentage of buyers who said the item fits as expected, so shoppers felt sure about their size. More of them bought."
+ },
+ "SNO-926": {
+  "title": "Added mood images to the top of collection pages",
+  "hypothesis": "We added an inspiring hero image banner at the top of each collection page, which made shoppers want to explore the products. Revenue per visitor went up."
+ },
+ "NEW-90": {
+  "title": "Added an installation video to the product builder",
+  "hypothesis": "We added a short video showing how to mount the product in the fitting step, so shoppers felt sure they could install it themselves. Revenue per visitor went up."
+ },
+ "BLA-84": {
+  "title": "Showed \"Pay in 30 days with PayPal\" under the price",
+  "hypothesis": "We showed a PayPal \"pay in 30 days\" note with the logo under the price and offered PayPal express in checkout, so paying felt safe and easy. Revenue per visitor went up."
+ },
+ "BLA-174": {
+  "title": "Added a row of category icons to collection pages",
+  "hypothesis": "We added a swipeable row of category icons, most relevant first, to collection pages, so shoppers saw all categories at a glance. Revenue per visitor went up."
+ },
+ "NAT-139": {
+  "title": "Added a countdown timer that holds the order in checkout",
+  "hypothesis": "We showed a countdown in checkout for how long the items stay reserved, giving shoppers a reason to finish now. Revenue per visitor went up."
+ },
+ "CHR-21": {
+  "title": "Told shoppers that items in the cart aren't reserved",
+  "hypothesis": "We showed a subtle note in the cart that items aren't reserved until the order is placed, so shoppers didn't put it off. Revenue per visitor went up."
+ },
+ "HAP-182": {
+  "title": "Added a short benefit caption under each product image",
+  "hypothesis": "Under each product photo we added a short benefit line with an icon that explains what the picture shows. Shoppers grasped the key benefits faster and bought more."
+ },
+ "VET-15": {
+  "title": "Showed quantity options as image tiles instead of a dropdown",
+  "hypothesis": "We replaced the quantity dropdown with picture tiles for each pack size, so shoppers could compare options at a glance. Revenue per visitor went up.",
+  "notFor": [
+   "details-accordion"
+  ]
+ },
+ "VET-173": {
+  "title": "Added a quick Add to cart button on collection pages",
+  "hypothesis": "We added a quick add to cart button on each product in the collection page, so shoppers could buy without opening the product page. Revenue per visitor went up."
+ },
+ "VET-275": {
+  "title": "Added a trust seal to a test kit product",
+  "hypothesis": "We added a quality trust seal to the test kit's product page, which made the product feel safer and better. Revenue per visitor went up."
+ },
+ "VET-590": {
+  "title": "Added an AI summary of customer reviews to the product page",
+  "hypothesis": "Right under the star rating we showed a short summary of what customers say in their reviews, so shoppers understood others' experiences fast. Revenue per visitor went up."
+ },
+ "TOU-124": {
+  "title": "Asked how well travellers know the destination in the enquiry form",
+  "hypothesis": "We replaced the last question of the trip enquiry form with one asking how well the traveller knows the destination, making the advice feel personal. More people signed up.",
+  "notFor": [
+   "details-accordion"
+  ]
+ },
+ "OCE-53": {
+  "title": "Added more benefits to the announcement bar",
+  "hypothesis": "We showed extra benefits in the announcement bar at the top and gave its slider a cleaner layout, so shoppers noticed the reasons to buy. Revenue per visitor went up."
+ },
+ "AG1-401": {
+  "title": "Showed the price per day instead of per serving",
+  "hypothesis": "On the landing page we showed the price per day instead of per serving, which made the cost feel small and easy to justify. Revenue per visitor went up."
+ },
+ "SCH-45": {
+  "title": "Added pictures to the category buttons on collection pages",
+  "hypothesis": "On phones we added small images to the category buttons at the top of collection pages, so shoppers saw each category at a glance. Revenue per visitor went up."
+ },
+ "SCH-504": {
+  "title": "Moved the rich product content into a dropdown on phones",
+  "hypothesis": "On phones we put the long rich content of the product page inside the product details dropdown, so the page felt less cluttered. Revenue per visitor went up.",
+  "notFor": [
+   "why-loved"
+  ]
+ },
+ "SCH-1279": {
+  "title": "Grouped discounted colours apart from full-price ones",
+  "hypothesis": "On the product page we grouped the discounted colours separately, so shoppers found the deals and their savings faster. Revenue per visitor went up."
+ },
+ "GIE-276": {
+  "title": "Swapped express shipping for free returns in the benefits list",
+  "hypothesis": "In the benefits list on the product page we replaced express shipping with free returns, a stronger reason to buy. Revenue per visitor went up."
+ },
+ "GIE-372": {
+  "title": "Updated the sale banner and the sale element on the product page",
+  "hypothesis": "We made the sale banner on every page and the sale box on the product page more visible, so shoppers noticed the limited-time offer. Revenue per visitor went up."
+ },
+ "POP-4": {
+  "title": "Added a quick Add to cart button on collection pages",
+  "hypothesis": "We gave every product on collection pages a quick add to cart button, so shoppers who knew what they wanted didn't have to open each product. Conversion rate went up."
+ },
+ "POP-637": {
+  "title": "Showed the product video earlier in the image gallery",
+  "hypothesis": "We moved the product video further up in the image gallery, so more shoppers saw the item in motion and judged fit and fabric better. Revenue per visitor went up."
+ },
+ "CHE-362": {
+  "title": "Added benefit image cards between product rows on collection pages",
+  "hypothesis": "Every few rows on the collection page we showed an image card with a key benefit and the bundle deal, reminding shoppers why the products suit them. Revenue per visitor went up."
+ },
+ "MMI-3": {
+  "title": "Added a cheering message to the cart",
+  "hypothesis": "We added a friendly, encouraging message in the cart drawer that cheers shoppers on, which made them feel good about their choice. More of them went on to checkout.",
+  "notFor": [
+   "free-shipping-bar"
+  ]
+ },
+ "XBX-51": {
+  "title": "Added a quick Add to cart button on collection pages",
+  "hypothesis": "We added a quick add to cart button to each product on collection pages, so shoppers could buy in one click. Revenue per visitor went up."
+ },
+ "name:Add a free gift to the cart": {
+  "title": "Added a free gift to the cart",
+  "hypothesis": "We added a free gift to shoppers' carts, which made every order feel like more value. Revenue per visitor went up."
+ },
+ "name:New design for the quantity selector": {
+  "title": "Gave the quantity selector a new design",
+  "hypothesis": "We redesigned the quantity selector on the product page to make the pack options and their value clearer. More shoppers picked larger quantities."
+ },
+ "name:Show the ingredients in a compact view on product pages": {
+  "title": "Showed the ingredients in a compact overview",
+  "hypothesis": "We showed the ingredients in a short, compact overview on the product page, so shoppers quickly saw what's inside and why it's good. Revenue per visitor went up."
+ },
+ "name:Quantity selector: show the discount as a minus amount instead of \"save\"": {
+  "title": "Showed the bulk discount as a minus amount in the quantity selector",
+  "hypothesis": "In the quantity selector we showed the discount on bigger packs as a minus amount instead of a \"save\" label, which made the saving clearer. Revenue per visitor went up."
+ },
+ "SNO-1655": {
+  "title": "Showed bundles as options next to the colours",
+  "hypothesis": "We showed bundle packs as equal options next to the colours on the product page, so more shoppers noticed them and bought in packs."
+ },
+ "ONU-264": {
+  "title": "Added a one-click upsell carousel to the cart drawer",
+  "hypothesis": "We added a carousel of matching products to the cart drawer that shoppers can add in one click, an easy way to complete their order. Revenue per visitor went up."
+ },
+ "RYZ-7": {
+  "title": "Gave the size guide link a clearer name on the product page",
+  "hypothesis": "We renamed the size guide link so shoppers instantly saw where to check their size and fit. More of them found the right size and bought."
+ },
+ "LUC-73": {
+  "title": "Tested a clearer 'added to cart' pop-up on the product page",
+  "hypothesis": "We made the pop-up that appears after Add to cart clearer, so shoppers knew what to do next. More of them went on to buy.",
+  "notFor": [
+   "comparison-table"
+  ]
+ },
+ "AG1-2": {
+  "title": "Added a line of customer praise below the cart button",
+  "hypothesis": "Right below the buy button we added what real customers say they get from the product. Seeing other shoppers' results gave visitors the confidence to buy."
+ },
+ "RYZ-9": {
+  "title": "Showed crossed-out original prices in the cart",
+  "hypothesis": "We showed the original price crossed out next to the sale price in the cart, so shoppers saw how much they save. More of them checked out."
+ },
+ "LIV-247": {
+  "title": "Explained the quantity choice better with clearer button text",
+  "hypothesis": "We rewrote the button text so shoppers understood exactly what quantity or pack size they were choosing. With less confusion, more of them bought."
+ },
+ "BLA-260": {
+  "title": "Added the founder's product video to the product page images",
+  "hypothesis": "We put a short video of the founder explaining the product into the image gallery. The video made the benefits easy to understand and built trust, so revenue per visitor rose."
+ },
+ "SEE-19": {
+  "title": "Offered WhatsApp and email newsletter side by side in the sign-up pop-up",
+  "hypothesis": "We gave the WhatsApp and email newsletter equal space in the pop-up and showed what each one offers. Shoppers picked the one they liked and more of them signed up.",
+  "notFor": [
+   "comparison-table"
+  ]
+ },
+ "TON-94": {
+  "title": "Showed key compatibility benefits right at the top of the product page",
+  "hypothesis": "We listed the key benefits, like guaranteed compatibility with the shopper's printer, at the top of the product page. Answering doubts early meant more shoppers bought."
+ },
+ "BBX-217": {
+  "title": "Collapsed long bullet point lists on the product page",
+  "hypothesis": "We folded the long list of bullet points into a short, expandable block. The product page felt less cluttered, shoppers focused on the key details, and more of them bought."
+ },
+ "SNO-483": {
+  "title": "Refreshed the bestselling products section on the home page",
+  "hypothesis": "We cleaned up the layout and text of the bestselling products section on the home page so shoppers could scan it more easily. More of them clicked through and bought."
+ },
+ "LUA-56": {
+  "title": "Showed new benefits in a static top bar on phones",
+  "hypothesis": "On phones we replaced the sliding header bar at the top of every page with a static one showing new key benefits and the review score. Shoppers saw all the reasons to buy at once and revenue rose."
+ },
+ "SNO-91": {
+  "title": "Tested flat product photos against photos on a model shape",
+  "hypothesis": "We tried laying products flat in the photos instead of showing them shaped as if worn. The new photos helped shoppers judge the product and more of them bought.",
+  "notFor": [
+   "comparison-table"
+  ]
+ },
+ "LUA-156": {
+  "title": "Remembered the shopper's colour filter across collection pages",
+  "hypothesis": "When a shopper picked a colour filter, we kept it selected on every other collection page. They didn't have to set it again, found what they liked faster and bought more.",
+  "notFor": [
+   "savings-price"
+  ]
+ },
+ "OCE-17": {
+  "title": "Showed the original price next to sale prices",
+  "hypothesis": "We showed the original price next to each discounted price on collection and product pages and in the cart drawer. Seeing the saving made the deal feel better and revenue per visitor rose."
+ },
+ "KRO-17": {
+  "title": "Rewrote product descriptions and bullet points to focus on benefits",
+  "hypothesis": "We rewrote product titles, descriptions and bullet points in short, clear, benefit-first language. Shoppers understood the product's value faster and more of them bought."
+ },
+ "LUA-185": {
+  "title": "Told returning visitors that popular products may sell out soon",
+  "hypothesis": "We showed returning visitors a message that a product is in high demand and may soon be sold out. Fear of missing out nudged them to stop waiting and buy."
+ },
+ "SNO-1205": {
+  "title": "Added a product comparison table to the product page",
+  "hypothesis": "We added a table comparing similar products side by side on features and price. Shoppers could see the difference at a glance, chose faster and spent more."
+ },
+ "ONU-488": {
+  "title": "Removed payment icons in the side cart and showed two key benefits instead",
+  "hypothesis": "We swapped the payment icons in the side cart for a short strip with two key benefits. Clear reasons to buy right before checkout got more shoppers to continue.",
+  "notFor": [
+   "trust-badges"
+  ]
+ },
+ "LUA-281": {
+  "title": "Showed how much shoppers save on discounted products",
+  "hypothesis": "On discounted product pages we showed the saving next to the original price. Comparing the two made the deal feel more valuable, so more shoppers bought."
+ },
+ "OCE-185": {
+  "title": "Showed discount prices in green instead of red",
+  "hypothesis": "We coloured sale prices green instead of red. Green feels positive and makes the discount look like a good deal rather than a warning, and revenue per visitor rose."
+ },
+ "SNO-340": {
+  "title": "Added a PayPal badge below the Add to cart button",
+  "hypothesis": "We showed a PayPal badge right below the Add to cart button on the product page. Seeing a familiar, secure payment option reassured shoppers and more of them bought."
+ },
+ "SNO-175": {
+  "title": "Added 'made from organic cotton' after every product title",
+  "hypothesis": "We added a short line after each product title saying it is made from organic cotton. Shoppers saw the quality of the material at a glance and more of them bought."
+ },
+ "SNO-2397": {
+  "title": "Showed product videos instead of photos in the collection grid",
+  "hypothesis": "On some collection pages we replaced static photos with short product videos. The movement caught shoppers' eyes, showed the product better and led to more clicks and sales."
+ },
+ "ONU-265": {
+  "title": "Added a one-click 'add this too' carousel below Add to cart",
+  "hypothesis": "Right below the Add to cart button we showed matching products that shoppers could add with one click. Easy, well-picked add-ons led to bigger orders."
+ },
+ "OCE-45": {
+  "title": "Added round category icons to the top of collection pages",
+  "hypothesis": "We added a row of round category icons at the top of collection pages, like story bubbles. Shoppers found the category they wanted faster and revenue per visitor rose."
+ },
+ "BLA-371": {
+  "title": "Showed the saving as an amount of money on the product page",
+  "hypothesis": "We showed exactly how much money shoppers save, not just a percentage. A clear saving amount made the deal easy to grasp, so more of them bought."
+ },
+ "OCE-39": {
+  "title": "Changed price endings from .00 to .99",
+  "hypothesis": "We rounded prices down to end in .99 instead of .00. The price felt lower to shoppers and revenue per visitor rose.",
+  "notFor": [
+   "savings-price"
+  ]
+ },
+ "KRO-64": {
+  "title": "Simplified the address form and login step in checkout",
+  "hypothesis": "We simplified the shipping address fields and the login section in checkout. With less effort to fill in, more shoppers finished their order.",
+  "notFor": [
+   "delivery-promise"
+  ]
+ },
+ "SNO-494": {
+  "title": "Added a home page section to browse products by category and gender",
+  "hypothesis": "We added a home page section with tabs for men, women and unisex that show product categories and products. Shoppers found relevant products faster and bought more."
+ },
+ "SNO-660": {
+  "title": "Showed discount badges on discounted colours during a big sale",
+  "hypothesis": "During the Black Friday sale we added a small discount badge to the colour options that were on sale. Shoppers spotted the deals instantly and revenue per visitor rose."
+ },
+ "SNO-908": {
+  "title": "Redesigned the bundle section on the product page",
+  "hypothesis": "We made the bundle section more visual and easier to understand. Shoppers noticed the bundles, saw the value of buying more at once and spent more."
+ },
+ "OCE-495": {
+  "title": "Added a 'shop the look' section with matching items on bestseller pages",
+  "hypothesis": "On bestselling product pages we added a 'shop the look' section with items that go together. Ready-made outfits made it easy to buy more in one order.",
+  "notFor": [
+   "bestseller-badge",
+   "bundle-picker"
+  ],
+  "alsoFor": [
+   "complete-the-look"
+  ]
+ },
+ "HOF-233": {
+  "title": "Added a 'complete the set' section to product pages",
+  "hypothesis": "We added a section on product pages suggesting matching products that are often bought together as a set. Shoppers added more items and conversion rate rose."
+ },
+ "SNO-901": {
+  "title": "Showed key benefits like 100-day returns in the side cart",
+  "hypothesis": "In the side cart we reminded shoppers of key benefits: 100-day returns and a 6-month guarantee. Buying felt risk-free, so more of them went to checkout."
+ },
+ "LUC-326": {
+  "title": "Shortened the product description and added a 'read more' link",
+  "hypothesis": "We showed a short product description with a 'read more' link for the full details. Shoppers got the key points quickly without a wall of text, and more of them bought."
+ },
+ "SNO-2310": {
+  "title": "Offered a percentage off a second item on the product page",
+  "hypothesis": "We told shoppers they get a discount when they add a second item. Buying more than one felt like a good deal, so order values went up."
+ },
+ "SNO-1041": {
+  "title": "Made the category icons on collection pages more visual",
+  "hypothesis": "We replaced plain category icons at the top of the collection page with more emotional, image-led category tiles. Shoppers found their way faster and revenue per visitor rose."
+ },
+ "SNO-783": {
+  "title": "Told shoppers the product is almost never returned",
+  "hypothesis": "Next to the size selector we noted that this product is rarely returned. Shoppers felt sure the size and fit would work out, so more of them bought."
+ },
+ "name:Lieferung bis - Sneaker Socken": {
+  "title": "Showed the expected delivery date on a product page",
+  "hypothesis": "We told shoppers by which date their order would arrive. Knowing when it would be delivered made the decision easier and more of them bought."
+ },
+ "SNO-925": {
+  "title": "Showed the saving inside a highlighted Add to cart button during a sale",
+  "hypothesis": "During the Black Friday sale we made the Add to cart button stand out and showed the saving right inside it. The deal was impossible to miss, so more shoppers bought."
+ },
+ "NEW-104": {
+  "title": "Showed the chosen size right on the product image",
+  "hypothesis": "When shoppers entered their measurements, we showed the size right on the product image. Seeing how it would fit their space made them confident to buy."
+ },
+ "BLA-122": {
+  "title": "Added feature callouts to the product images",
+  "hypothesis": "We added a short feature callout to each image in the product gallery. Pairing pictures with clear benefits showed what makes the product special, and revenue per visitor rose."
+ },
+ "BLA-7": {
+  "title": "Added a benefits section below the Add to cart button",
+  "hypothesis": "Right below the Add to cart button we listed the key benefits of buying. Reasons to buy at the moment of decision led more shoppers to buy."
+ },
+ "NAT-252": {
+  "title": "Added a sticky Add to cart button on the product page",
+  "hypothesis": "We added an Add to cart button that stays on screen while shoppers scroll the product page. They could buy at any moment without scrolling back up, so more of them did."
+ },
+ "TON-11": {
+  "title": "Added customer reviews to the home page",
+  "hypothesis": "We showed customer reviews on the home page, right below the product finder. Hearing from other customers built trust and revenue per visitor rose."
+ },
+ "LUA-234": {
+  "title": "Showed a 24-hour countdown timer on sale products",
+  "hypothesis": "On phones we showed a countdown timer on sale product pages saying the offer ends soon. The urgency pushed shoppers to buy before the deal was gone."
+ },
+ "VET-51": {
+  "title": "Added a reservation timer to the side cart",
+  "hypothesis": "On phones we showed a timer in the side cart saying the items are reserved for a limited time. Shoppers didn't want to lose their reserved stock and bought sooner."
+ },
+ "VET-286": {
+  "title": "Added a short how-it-works video to the product images",
+  "hypothesis": "We added a short video to the product gallery showing the whole process step by step. Seeing how simple it is removed doubts and more shoppers bought."
+ },
+ "VET-485": {
+  "title": "Added guidance on how much to buy below the quantity selector",
+  "hypothesis": "Below the quantity selector we added a short guide on how many to buy for different needs. Instead of defaulting to the smallest pack, more shoppers chose larger quantities."
+ },
+ "TOU-23": {
+  "title": "Let shoppers set a minimum and maximum budget in the trip planner",
+  "hypothesis": "We let shoppers enter a budget range and explained what a trip budget usually covers. Feeling better informed, more of them finished the planner and booked.",
+  "notFor": [
+   "details-accordion"
+  ]
+ },
+ "OCE-102": {
+  "title": "Showed discounts as a money amount instead of a percentage",
+  "hypothesis": "We showed sale discounts as the amount saved in money instead of a percentage. Shoppers could judge the real saving more easily and more of them bought.",
+  "notFor": [
+   "comparison-table"
+  ]
+ },
+ "AG1-402": {
+  "title": "Added payment icons to the landing page",
+  "hypothesis": "We showed familiar payment icons on the landing page. Seeing trusted, secure ways to pay reassured shoppers and revenue per visitor rose."
+ },
+ "SCH-84": {
+  "title": "Showed mood images instead of plain category tiles on a collection page",
+  "hypothesis": "We replaced the plain category tiles with appealing images for each category. Shoppers grasped the categories faster, explored more and revenue per visitor rose."
+ },
+ "SCH-818": {
+  "title": "Added mood images and a collection video to product pages",
+  "hypothesis": "We added mood photos and a short video about the new collection to the product images. The story made the products feel more special, so more shoppers bought."
+ },
+ "SCH-1458": {
+  "title": "Announced newly added sale items in the sale banner",
+  "hypothesis": "We used the sale banner to say how many new products had just been added to the sale. Fresh deals tempted shoppers to browse further and revenue per visitor rose.",
+  "notFor": [
+   "savings-price"
+  ]
+ },
+ "GIE-277": {
+  "title": "Added a women / men toggle to collection pages",
+  "hypothesis": "We added a simple women / men switch at the top of some collection pages. Shoppers only saw products meant for them and found the right one faster."
+ },
+ "GIE-391": {
+  "title": "Added a women / men toggle to the home page bestseller slider",
+  "hypothesis": "We added a women / men toggle to the bestseller slider on the home page and linked each product straight to its product page. Shoppers found relevant products faster and bought more."
+ },
+ "POP-6": {
+  "title": "Showed shipping cost and delivery time in the side cart",
+  "hypothesis": "In the side cart we clearly showed the delivery time, like 2 to 4 working days, and the shipping cost or free shipping. With no surprises left, more shoppers went on to checkout."
+ },
+ "POP-786": {
+  "title": "Tested different campaign banners for a birthday sale",
+  "hypothesis": "We tried three versions of the campaign banner at the top of collection pages: product-led, message-led and model photos. The winning banner got more shoppers browsing and buying."
+ },
+ "CHE-370": {
+  "title": "Showed subcategories as small image chips on collection pages",
+  "hypothesis": "We replaced text-only subcategory links with small chips showing a product photo and the category name. Shoppers found the right category faster and revenue per visitor rose."
+ },
+ "MMI-6": {
+  "title": "Added a 'loved by thousands of customers' badge to the product page",
+  "hypothesis": "We showed the review count and a badge saying how many customers love the shop. Seeing so many happy customers built trust and revenue per visitor rose.",
+  "notFor": [
+   "bestseller-badge"
+  ]
+ },
+ "MOF-6": {
+  "title": "Added a box with the shop's key benefits next to the buy button",
+  "hypothesis": "We added a box listing the shop's key benefits, like fast shipping and easy returns, near the buy button. Clear reasons to buy sped up decisions and revenue rose."
+ },
+ "name:Add a social proof section to product pages": {
+  "title": "Added a customer reviews section to product pages",
+  "hypothesis": "We added a section to product pages showing what other customers say. Reviews from real people built trust and more shoppers bought."
+ },
+ "name:Show USP boxes below the ATC button on program pages": {
+  "title": "Showed key benefit boxes below the Add to cart button",
+  "hypothesis": "Right below the Add to cart button we added small boxes with the product's key benefits. Shoppers saw why to buy at the decisive moment and more of them did."
+ },
+ "name:Quantity selector: show the discount as a minus amount instead of \"save\" (second store)": {
+  "title": "Showed the multi-pack discount as a minus amount in the quantity selector",
+  "hypothesis": "In the quantity selector we showed the discount for larger packs as a minus amount instead of the word 'save'. The deal for buying more was clearer, so order values rose."
+ },
+ "name:Add a \"who it's for\" section to product pages": {
+  "title": "Added a 'who it's for' section to product pages",
+  "hypothesis": "We added a short section explaining who the product is for. Shoppers quickly saw that it fits their needs, so more of them bought."
+ },
+ "OCE-95": {
+  "title": "Showed the fit on different body types in the product images",
+  "hypothesis": "We added photos showing how the product fits different body types. Shoppers could picture the fit on themselves and felt more confident about their size."
+ },
+ "BLA-318": {
+  "title": "Showed the price difference between sizes on the product page",
+  "hypothesis": "We showed how little more the bigger size costs compared to the smaller one. The small price difference felt like a good deal, so more shoppers picked the larger size."
+ },
+ "SNO-229": {
+  "title": "Added a Black Friday discount section to the home and collection pages",
+  "hypothesis": "We added a clear Black Friday section showing the discount on the home page and collection pages. Shoppers saw the savings right away, and revenue per visitor went up.",
+  "notFor": [
+   "sale-countdown"
+  ]
+ },
+ "SEE-12": {
+  "title": "Showed the original price before the sale price on collection pages",
+  "hypothesis": "We put the crossed-out original price first and the discounted price after it. Seeing the old price first made the saving feel bigger, so more shoppers bought."
+ },
+ "SEE-30": {
+  "title": "Added a quality promise section to the product page",
+  "hypothesis": "We added a short section on phones explaining the brand's quality promise. Shoppers saw why the products are worth the price, and revenue per visitor went up."
+ },
+ "ONU-3": {
+  "title": "Explained the product's quality right under the product title",
+  "hypothesis": "We added one short line under the product title explaining what makes the material premium, like why a thicker towel feels softer. Shoppers understood the quality and bought more."
+ },
+ "HOF-222": {
+  "title": "Added a section with feature callouts on the product page",
+  "hypothesis": "We added a new section that points out the product's standout features with short callouts. Shoppers noticed what makes it special, so the product felt more valuable and conversion rate went up."
+ },
+ "LIV-273": {
+  "title": "Added an image with the key benefits to the product page",
+  "hypothesis": "We added an image showing the main benefits of a juice cleanse on its product page. Seeing the benefits at a glance made the product feel more valuable, and more shoppers bought."
+ },
+ "SVD-4": {
+  "title": "Filled the top banner with trust messages instead of discounts",
+  "hypothesis": "We replaced the discount-only messages in the bar at the top of every page with trust messages like reviews and fast delivery. The store felt more reliable, so more shoppers added to cart and bought."
+ },
+ "SEE-247": {
+  "title": "Added a promo tile inside the collection page product grid",
+  "hypothesis": "We placed a promo tile between the products in the collection grid that pointed shoppers to a better-value option. More shoppers picked the bigger items, and revenue per visitor went up."
+ },
+ "LUA-20": {
+  "title": "Added a Complete the look button to the outfit photo on the product page",
+  "hypothesis": "On the photo of the styled look, we added a button that shows every piece in that look so shoppers can add them together. More shoppers bought matching items."
+ },
+ "SEE-14": {
+  "title": "Showed review stars on collection pages",
+  "hypothesis": "We showed each product's star rating right in the collection page. Shoppers could see at a glance which products other customers love, which built trust and lifted revenue per visitor."
+ },
+ "LUA-85": {
+  "title": "Showed how many people viewed the product, above Add to cart",
+  "hypothesis": "Above the Add to cart button we showed how many people recently looked at the product. Seeing others interested made shoppers more confident, and more of them bought.",
+  "notFor": [
+   "review-highlights"
+  ]
+ },
+ "SNO-283": {
+  "title": "Replaced the payment badge with a key benefits section under Add to cart",
+  "hypothesis": "Under the Add to cart button we swapped the payment and shipping badges for a short section listing the product's key benefits. Shoppers saw why to buy, and more of them did.",
+  "notFor": [
+   "trust-badges"
+  ]
+ },
+ "JUM-39": {
+  "title": "Made it clearer in checkout that loyalty points can pay for shipping",
+  "hypothesis": "In checkout we made it easier to see that loyalty points can be used to pay the shipping cost. Shoppers noticed the perk and used it, and revenue per visitor went up.",
+  "notFor": [
+   "free-shipping-bar"
+  ]
+ },
+ "SNO-423": {
+  "title": "Suggested other products when a product is sold out",
+  "hypothesis": "When a product was sold out, we showed similar products right on the product page instead of a dead end. Shoppers found an alternative quickly, and more of them bought.",
+  "notFor": [
+   "stock-urgency"
+  ],
+  "alsoFor": [
+   "complete-the-look"
+  ]
+ },
+ "HOF-377": {
+  "title": "Told shoppers in the cart drawer that their items aren't reserved",
+  "hypothesis": "We added a short note in the side cart saying the items aren't reserved until checkout. Knowing stock could run out, shoppers finished their order sooner."
+ },
+ "KRO-38": {
+  "title": "Made the category tiles on collection pages smaller",
+  "hypothesis": "We made the category tiles at the top of collection pages more compact. Shoppers could still jump to a category but reached the products sooner, so more of them bought."
+ },
+ "LIV-9": {
+  "title": "Added a customer testimonial to the product page",
+  "hypothesis": "We added a short quote from a happy customer to the product page. Hearing from real customers built trust, and more shoppers bought."
+ },
+ "SNO-1177": {
+  "title": "Reorganised the dropdown details section on the product page",
+  "hypothesis": "We regrouped the product details into clearer dropdowns, so shoppers could quickly open the part they cared about. Finding answers got easier, and revenue per visitor went up."
+ },
+ "SNO-702": {
+  "title": "Offered a free gift voucher in the cart drawer",
+  "hypothesis": "We offered a gift voucher as a free extra inside the side cart. Getting something for free made the order feel more valuable, and shoppers spent more.",
+  "notFor": [
+   "free-shipping-bar"
+  ]
+ },
+ "SNO-2303": {
+  "title": "Sorted collection pages automatically by what sells best",
+  "hypothesis": "We sorted collection pages automatically by clicks, sales, stock and discount instead of by hand. Shoppers saw the most popular products first and bought more.",
+  "notFor": [
+   "comparison-table"
+  ]
+ },
+ "SNO-181": {
+  "title": "Added a short subtitle under each product name",
+  "hypothesis": "We added a short line under each product name saying what makes it special. Shoppers understood each product's quality at a glance, and more of them bought."
+ },
+ "SNO-1938": {
+  "title": "Added a moving sale message under Add to cart during Black Friday",
+  "hypothesis": "During the Black Friday sale we showed a scrolling banner under the Add to cart button reminding shoppers the offer is limited. It drew eyes to the deal and the button, and revenue per visitor went up.",
+  "notFor": [
+   "stock-urgency"
+  ]
+ },
+ "SNO-51": {
+  "title": "Showed the average customer rating on collection pages",
+  "hypothesis": "We showed each product's average star rating from reviews on collection pages. Shoppers trusted products other customers rated well, and more of them bought."
+ },
+ "SNO-354": {
+  "title": "Made the crossed-out original price stand out on sale products",
+  "hypothesis": "We put the crossed-out original price in front of the sale price and made it bigger, on collection pages, product pages and in the cart. The saving looked clearer, and more shoppers bought."
+ },
+ "HOF-166": {
+  "title": "Added a tappable key benefits section under the product images on phones",
+  "hypothesis": "On phones we added a key benefits section under the product images, where each benefit can be tapped for more detail. Shoppers understood why the product stands out, and more bought."
+ },
+ "NAE-56": {
+  "title": "Added a same-day shipping timer to the product page",
+  "hypothesis": "We showed a timer saying how long is left to order for same-day shipping. Knowing their order would ship today, shoppers decided faster and bought more.",
+  "notFor": [
+   "stock-urgency",
+   "sale-countdown"
+  ]
+ },
+ "SNO-916": {
+  "title": "Redesigned the benefits section on the product page",
+  "hypothesis": "We redesigned the product's benefits section into a cleaner, easier-to-read layout. Shoppers took in the benefits faster and trusted the quality more, so revenue per visitor went up."
+ },
+ "SNO-1326": {
+  "title": "Focused the rich content on the product page on product-specific benefits",
+  "hypothesis": "In the rich content section we showed only benefits about this product, like fit and material, and dropped generic store promises. Shoppers saw why this product is loved, and bought more."
+ },
+ "NAE-58": {
+  "title": "Showed how many times a product was bought in the last 30 days",
+  "hypothesis": "We showed how many times the product was bought in the last 30 days, once it passed a set number. Seeing it was popular made shoppers more confident, and revenue per visitor went up.",
+  "notFor": [
+   "free-shipping-bar"
+  ]
+ },
+ "SVD-80": {
+  "title": "Added a one-click add-on product in the cart drawer",
+  "hypothesis": "In the side cart we suggested one matching accessory that shoppers can add with a single click. It felt like a natural extra for their order, and order value went up."
+ },
+ "SNO-2004": {
+  "title": "Showed bundles in the cart drawer with one image and a list of what's inside",
+  "hypothesis": "We showed each bundle in the side cart as one item with a bundle image and a list of what it contains. Shoppers understood their bundle better, removed fewer items and spent more."
+ },
+ "SNO-554": {
+  "title": "Showed bundle options on the product page",
+  "hypothesis": "We offered ready-made bundles right on the product page next to the single item. Buying more at once looked like a better deal, and shoppers spent more."
+ },
+ "LIV-188": {
+  "title": "Marked the longer cleanse as the bestseller instead of the shorter one",
+  "hypothesis": "We put the bestseller badge on the 7-day cleanse instead of the 5-day one. Shoppers followed what others chose, picked the longer option more often, and revenue per visitor went up."
+ },
+ "SNO-1203": {
+  "title": "Showed the savings next to Add to cart and simplified the quantity choice",
+  "hypothesis": "We showed how much shoppers save when they buy more right next to the Add to cart button, and moved the quantity choice into a simple dropdown. The bigger packs looked like a better deal."
+ },
+ "SNO-1919": {
+  "title": "Showed sale prices and badges in a bright sale colour during Black Friday",
+  "hypothesis": "During Black Friday we showed discounted prices and sale badges in a bright, eye-catching colour. The savings were impossible to miss, so shoppers acted faster and spent more.",
+  "notFor": [
+   "sale-countdown"
+  ]
+ },
+ "SNO-1043": {
+  "title": "Made the category story icons on collection pages more visual",
+  "hypothesis": "We swapped the plain category icons at the top of collection pages for more emotional photos. Shoppers found the right category more easily, and revenue per visitor went up."
+ },
+ "SNO-416": {
+  "title": "Switched to a different reviews provider for star ratings",
+  "hypothesis": "We pulled review stars from a different reviews service on collection and product pages, keeping the total review count per product. Shoppers saw more trusted ratings and bought more.",
+  "notFor": [
+   "comparison-table"
+  ]
+ },
+ "name:Lieferung bis - Boxershorts": {
+  "title": "Showed a \"delivered by\" date on underwear product pages",
+  "hypothesis": "We told shoppers the date their order would be delivered by, right on the product page. Knowing when it would arrive made the decision easier, and more of them bought."
+ },
+ "NEW-27": {
+  "title": "Added an installation video to the product page",
+  "hypothesis": "We added a video showing the different ways to install the product. Shoppers could see how it works without reading, so the product felt more valuable and revenue per visitor went up."
+ },
+ "BLA-187": {
+  "title": "Announced a new product in the header bar",
+  "hypothesis": "We used the announcement bar at the top of every page to show a new product. The word \"new\" made shoppers curious, and revenue per visitor went up."
+ },
+ "BLA-153": {
+  "title": "Added a \"Made in Germany\" seal to product images",
+  "hypothesis": "We added a \"Made in Germany\" seal to the images of selected products. It signalled quality and origin, so shoppers trusted the product more and revenue per visitor went up."
+ },
+ "NAT-1": {
+  "title": "Replaced the quantity selector with bundle options on the product page",
+  "hypothesis": "Instead of a plain quantity selector, we offered ready-made bundles of 1, 2 or 3 with a better price for more. The bundle felt like a better deal, and shoppers spent more."
+ },
+ "HAP-1": {
+  "title": "Improved the key benefits section below Add to cart",
+  "hypothesis": "We made the short list of key benefits under the Add to cart button clearer. Reminding shoppers why the product is worth it, right at the moment of buying, lifted revenue per visitor."
+ },
+ "JUM-455": {
+  "title": "Made the product benefits section on the product page clearer",
+  "hypothesis": "We redesigned the benefits section so each product benefit stands out more clearly. Shoppers noticed the benefits and more of them decided to buy."
+ },
+ "VET-32": {
+  "title": "Showed what each test covers in a comparison table and image",
+  "hypothesis": "We added an image showing what the test covers and turned the coverage of the different test types into a clear comparison table. Shoppers could pick the right test, and revenue per visitor went up.",
+  "notFor": [
+   "details-accordion"
+  ],
+  "alsoFor": [
+   "comparison-table"
+  ]
+ },
+ "VET-187": {
+  "title": "Highlighted reviews about the pet's health on the product page",
+  "hypothesis": "We highlighted customer reviews that talk about keeping their dog healthy without unneeded treatments. Shoppers related to those reviews, and revenue per visitor went up."
+ },
+ "VET-359": {
+  "title": "Added a trust badge to the allergy and DNA test pages",
+  "hypothesis": "We added a trust seal to the allergy and DNA test product pages. It made the tests feel higher quality and safer to buy, and revenue per visitor went up."
+ },
+ "VET-654": {
+  "title": "Added Halloween sale banners to collection pages and the menu",
+  "hypothesis": "We promoted the Halloween sale with eye-catching banners on collection pages and in the menu. Shoppers noticed the limited-time discount everywhere, and revenue per visitor went up."
+ },
+ "TOU-544": {
+  "title": "Replaced the home page hero image with a short emotional video",
+  "hypothesis": "We swapped the static home page image for a muted, autoplaying video with a shorter height. The video drew shoppers in, and more of them signed up and enquired."
+ },
+ "OCE-125": {
+  "title": "Added customer photos and reviews to the product page",
+  "hypothesis": "We added a social proof section with photos from real customers to the product page. Seeing others wearing the product built trust, and revenue per visitor went up."
+ },
+ "AG1-54": {
+  "title": "Added a reservation timer in checkout",
+  "hypothesis": "In checkout we showed a timer for how long the order is reserved. Shoppers didn't want to lose their items, so more of them completed the purchase.",
+  "notFor": [
+   "sale-countdown"
+  ]
+ },
+ "SCH-194": {
+  "title": "Made the sticky Add to cart bar smaller on phones",
+  "hypothesis": "On phones we made the sticky Add to cart bar that stays on screen while scrolling smaller. It got in the way less and left more room for the product, and revenue per visitor went up."
+ },
+ "SCH-876": {
+  "title": "Added category story icons to more detailed collection pages",
+  "hypothesis": "We added the round category icons to deeper collection pages, like specific bra and brief styles. Shoppers understood the differences and found their style faster, so revenue per visitor went up."
+ },
+ "SCH-1459": {
+  "title": "Showed the summer sale banners in red instead of purple",
+  "hypothesis": "During the summer sale we coloured the promo banners across the store red instead of purple. Red grabbed attention and felt like a sale, so revenue per visitor went up."
+ },
+ "GIE-281": {
+  "title": "Showed an encouraging message after shoppers click Add to cart",
+  "hypothesis": "After shoppers clicked Add to cart, we showed a short, friendly message above the button praising their choice. Feeling good about the pick, more of them went on to buy.",
+  "notFor": [
+   "free-shipping-bar"
+  ]
+ },
+ "GIE-442": {
+  "title": "Showed a women's or men's home page based on the shopper's choice",
+  "hypothesis": "We let shoppers choose women or men and then showed a home page with products for that choice. The store felt more relevant to them, and revenue per visitor went up."
+ },
+ "POP-9": {
+  "title": "Added category tiles to the home page",
+  "hypothesis": "Next to the featured products, we added clear category tiles to the home page, like socks, sweaters and shirts. Shoppers got a quick overview of the range and found their way faster, so conversion rate went up."
+ },
+ "CHE-7": {
+  "title": "Replaced a broken size tool with a working one next to the size picker",
+  "hypothesis": "We replaced a broken fit tool with a working one and put a single size guide link right next to the size choice. Shoppers felt sure about their size, so more of them bought."
+ },
+ "CHE-416": {
+  "title": "Replaced the home page image banner with a video banner",
+  "hypothesis": "We swapped the static banner on the home page for a video. Shoppers got a feel for the products and brand faster and moved on to shop, so revenue per visitor went up."
+ },
+ "MMI-9": {
+  "title": "Showed the savings clearly in the cart",
+  "hypothesis": "We showed clearly in the cart how much shoppers save on their order. Seeing the saving reassured them they got a good deal, and more of them completed the purchase."
+ },
+ "LUA-88": {
+  "title": "Reworked the benefits section and highlighted water resistance",
+  "hypothesis": "Below the Add to cart button we reworked the benefits section and highlighted that the jewelry is water resistant. Shoppers saw a key reason to buy, and more of them did."
+ },
+ "name:Add a text section on how products combine well": {
+  "title": "Added a section explaining how products combine well",
+  "hypothesis": "We added a short section on the product page explaining how the products combine well together. Shoppers understood why they work as a set, and revenue per visitor went up."
+ },
+ "name:Show personalised cross-sells in the cart drawer": {
+  "title": "Showed personalised product recommendations in the cart drawer",
+  "hypothesis": "In the side cart we recommended other products that match what the shopper already added. Relevant extras were easy to add, and order value went up."
+ },
+ "name:Add story highlights to collection pages": {
+  "title": "Added round category icons to the top of collection pages",
+  "hypothesis": "We added round category icons at the top of collection pages so shoppers can jump straight to what they want. Finding the right products got easier, and revenue per visitor went up."
+ },
+ "OCE-155": {
+  "title": "Showed better matching products in the Complete the look section",
+  "hypothesis": "We made the Complete the look section on the product page suggest items that really go with the product. Shoppers found matching pieces and added more to their order."
+ },
+ "SNO-2396": {
+  "title": "Showed some products as videos on collection pages",
+  "hypothesis": "On selected collection pages we showed some products as short videos instead of still photos. The video tiles caught the eye and explained the product faster, so more shoppers clicked."
+ },
+ "OCE-191": {
+  "title": "Showed an \"added to cart\" pop-up with matching products",
+  "hypothesis": "After shoppers clicked Add to cart, we showed a pop-up confirming it was added, with a few matching products to add too. Shoppers often grabbed an extra item."
+ },
+ "HOR-5": {
+  "title": "Added an encouraging message in the side cart",
+  "hypothesis": "We added a short, upbeat line in the side cart reminding shoppers how long the products last. It confirmed they had made a good choice, and revenue per visitor went up.",
+  "notFor": [
+   "free-shipping-bar"
+  ]
+ },
+ "OCE-314": {
+  "title": "Swapped the size chart for an interactive size finder on the product page",
+  "hypothesis": "Instead of a size chart, the \"Find my size\" link opened a size finder that suggests the right fit. Shoppers found their size faster and with less doubt, so more of them bought."
+ },
+ "TON-16": {
+  "title": "Offered free shipping on a popular toner range",
+  "hypothesis": "We offered free shipping on one toner range across the store. With no surprise shipping cost at the end, buying felt less risky and revenue per visitor rose."
+ },
+ "LUC-170": {
+  "title": "Shortened the product description on the product page",
+  "hypothesis": "We cut the product description down to the key details. Shoppers could take in what mattered without wading through long text, and more of them bought."
+ },
+ "SNO-2101": {
+  "title": "Grouped the product details into dropdowns on the product page",
+  "hypothesis": "We put the long content under the buy area into tidy dropdowns. Shoppers could open just the details they cared about without losing track, and revenue per visitor went up.",
+  "notFor": [
+   "guarantee-seal"
+  ]
+ },
+ "TWE-37": {
+  "title": "Collapsed the bullet points on the product page",
+  "hypothesis": "We folded the long bullet list on the product page into a collapsed section that opens on tap. Less clutter kept shoppers focused on the key details, and more of them bought."
+ },
+ "OCE-161": {
+  "title": "Suggested other available options when a size is sold out",
+  "hypothesis": "When a size was sold out, the product page showed similar items still in stock. Shoppers had an alternative instead of a dead end, and revenue per visitor rose.",
+  "notFor": [
+   "stock-urgency"
+  ]
+ },
+ "SNO-2304": {
+  "title": "Sorted collection pages automatically by popularity and stock",
+  "hypothesis": "Collection pages were sorted by what shoppers click and buy most, stock and discount. People saw the most relevant products first and decided faster.",
+  "notFor": [
+   "comparison-table"
+  ]
+ },
+ "LUC-277": {
+  "title": "Added a promo tile with a button inside the collection page grid",
+  "hypothesis": "We placed an eye-catching promo tile with a clear button between the products on the collection page. It grabbed attention and moved shoppers on, lifting revenue per visitor."
+ },
+ "HOF-57": {
+  "title": "Trimmed the product page accordions to four clear sections",
+  "hypothesis": "We cut the product page accordions down to four, with shorter text and clearer names. Shoppers found the details they needed faster, and more of them bought."
+ },
+ "OCE-97": {
+  "title": "Added an urgency message in the side cart",
+  "hypothesis": "The side cart reminded shoppers that items in the cart are not reserved and can sell out. That nudge to check out before stock runs out lifted revenue per visitor.",
+  "notFor": [
+   "sale-countdown"
+  ]
+ },
+ "SNO-1250": {
+  "title": "Showed only the top 2–3 reviews by default on the product page",
+  "hypothesis": "Instead of a long wall of reviews, the product page showed the 2–3 most useful ones, with the rest one tap away. The key reviews stood out and revenue per visitor rose."
+ },
+ "HOF-246": {
+  "title": "Added a personal, encouraging message during shopping",
+  "hypothesis": "We added a friendly message that acknowledged each shopper's progress toward their order. Feeling noticed made them more ready to buy, and the conversion rate rose.",
+  "notFor": [
+   "free-shipping-bar"
+  ]
+ },
+ "SNO-649": {
+  "title": "Offered a free gift in the side cart above a set order value",
+  "hypothesis": "During a big sale the side cart showed a free gift unlocked at a set order value. Shoppers added more to reach it, so revenue per visitor went up.",
+  "notFor": [
+   "sale-countdown"
+  ]
+ },
+ "BLA-188": {
+  "title": "Moved \"goes well with\" products right under the Add to cart button",
+  "hypothesis": "We moved the matching-products slider directly under the Add to cart button and titled it \"Goes well with\". Shoppers discovered useful extras and added them to their order."
+ },
+ "LIV-226": {
+  "title": "Marked the most popular option with a Bestseller badge",
+  "hypothesis": "We put a Bestseller badge on the option most people choose. It made the decision easier, since shoppers like to pick what others buy, and revenue per visitor rose."
+ },
+ "OCE-68": {
+  "title": "Added a Bestseller badge on collection and product pages",
+  "hypothesis": "Popular products got a Bestseller badge on collection pages, product pages and search results. Seeing what others love built trust in the product, and revenue per visitor rose."
+ },
+ "OCE-2": {
+  "title": "Showed accepted payment icons under the button in the side cart",
+  "hypothesis": "We added a row of payment method icons below the checkout button in the side cart. Shoppers felt safe about paying, and revenue per visitor went up."
+ },
+ "LUA-24": {
+  "title": "Redesigned the category tiles on the home page",
+  "hypothesis": "We redesigned the home page category tiles so more categories fit on screen at once. Shoppers found their way into the right category faster, and more of them bought."
+ },
+ "RYZ-51": {
+  "title": "Added a customer-favourite badge on the product page",
+  "hypothesis": "We added a badge showing that a product is a customer favourite. Knowing that others love it gave shoppers confidence, and more of them bought."
+ },
+ "SNO-922": {
+  "title": "Redesigned the content sections lower on the product page",
+  "hypothesis": "We restructured and restyled the sections further down the product page. The clearer layout made the products feel more valuable and easier to understand.",
+  "notFor": [
+   "benefit-checklist"
+  ]
+ },
+ "SNO-411": {
+  "title": "Added a highlighted Sale category to the menu during a big sale",
+  "hypothesis": "During a big sale event we added a coloured Sale link at the top of the menu. Deal hunters found the discounts straight away, and revenue per visitor rose.",
+  "notFor": [
+   "sale-countdown"
+  ]
+ },
+ "RYZ-25": {
+  "title": "Told shoppers in the cart that items are not reserved",
+  "hypothesis": "The cart showed a short note that items in it are not reserved and may sell out. That gentle urgency got more shoppers to finish their order."
+ },
+ "SNO-1066": {
+  "title": "Marked selected products with a Best Deal badge during a sale",
+  "hypothesis": "During a sale event, selected products got a Best Deal badge on collection and product pages. Shoppers saw a limited offer worth acting on, and revenue per visitor rose."
+ },
+ "SNO-1086": {
+  "title": "Showed that buying more items unlocks free shipping",
+  "hypothesis": "Next to the quantity selector we showed that choosing a higher quantity unlocks free shipping. Shoppers picked more items to reach it, and revenue per visitor went up."
+ },
+ "SNO-817": {
+  "title": "Added a \"Complete the look\" section on product pages",
+  "hypothesis": "We showed the full outfit the product is part of, with the matching items to add. Shoppers saw how pieces go together and bought more of them."
+ },
+ "LIV-171": {
+  "title": "Showed payment method badges on the checkout contact step",
+  "hypothesis": "On the first checkout step we showed the accepted payment method badges and a note that more options follow. Shoppers felt sure they could pay their way, and more of them finished."
+ },
+ "SNO-992": {
+  "title": "Showed free shipping on the product page based on price and quantity",
+  "hypothesis": "The product page showed when the chosen product and quantity qualify for free shipping. Knowing there is no extra cost made the purchase feel cheaper, so revenue per visitor rose."
+ },
+ "KRO-7": {
+  "title": "Improved the free shipping progress bar in the cart",
+  "hypothesis": "We made the free shipping progress bar in the side cart and cart page easier to read. Shoppers saw at a glance how close they were to free shipping, and revenue per visitor rose."
+ },
+ "SNO-1068": {
+  "title": "Marked selected women's products with a Best Deal badge during a sale",
+  "hypothesis": "During a sale event, selected products got a Best Deal badge on collection and product pages. The limited offer stood out, and shoppers acted before the deal was gone."
+ },
+ "LIV-138": {
+  "title": "Showed the price per day on a juice cleanse collection page",
+  "hypothesis": "Next to each juice cleanse we showed what it costs per day. A small daily amount felt more affordable than the full price, and more shoppers bought."
+ },
+ "LIV-212": {
+  "title": "Added feature callouts on the product images",
+  "hypothesis": "We labelled the key features right on the product images. Shoppers grasped what makes the product special in seconds, and revenue per visitor rose."
+ },
+ "SNO-180": {
+  "title": "Added a personal founder's guarantee on the product page",
+  "hypothesis": "We added a guarantee from the founder on the product page. Knowing the company stands behind the product took the risk out of buying, and more shoppers ordered."
+ },
+ "SNO-1078": {
+  "title": "Added a \"Complete the look\" slide in the product image gallery",
+  "hypothesis": "One of the product images showed the full outfit, with the matching items to add. Shoppers saw how the pieces go together and bought more items."
+ },
+ "SNO-1467": {
+  "title": "Opened a size finder when shoppers weren't sure of their size",
+  "hypothesis": "When shoppers clicked \"Not sure which size?\", a size finder asked a few questions instead of showing a size chart. They chose the right fit with more confidence."
+ },
+ "SNO-1019": {
+  "title": "Redesigned the benefits section on the product page",
+  "hypothesis": "We gave the product benefits a cleaner, more visual layout on the product page. The benefits were easier to take in and the products felt more valuable."
+ },
+ "name:Bandwagon Effekt": {
+  "title": "Showed how popular products are with other shoppers",
+  "hypothesis": "We highlighted how many other people choose the product. Shoppers like to follow others, so this made the decision easier.",
+  "notFor": [
+   "bestseller-badge"
+  ]
+ },
+ "name:Display bundle products on regular PLPs - ABC test [Frauen]": {
+  "title": "Showed bundles alongside single products on collection pages",
+  "hypothesis": "We mixed money-saving bundles into the regular collection pages. Shoppers who browse there discovered the multi-packs and bought more per order."
+ },
+ "NEW-34": {
+  "title": "Added a second Add to cart button under the product description on phones",
+  "hypothesis": "On phones we added an Add to cart button right after the product description. Shoppers who just finished reading could buy straight away.",
+  "notFor": [
+   "details-accordion"
+  ]
+ },
+ "BLA-113": {
+  "title": "Added a low stock message in the cart",
+  "hypothesis": "The side cart and cart page warned when an item was running low in stock. Shoppers didn't want to miss out, so more of them checked out."
+ },
+ "BLA-8": {
+  "title": "Showed the original price crossed out before the sale price",
+  "hypothesis": "On discounted products we put the crossed-out original price in front of the sale price. Seeing the saving first made the deal clearer, and more shoppers bought."
+ },
+ "NAT-22": {
+  "title": "Rewrote the benefits next to Add to cart around top buying reasons",
+  "hypothesis": "We swapped minor benefits for the ones shoppers care most about, like lab-tested, all natural and a 30-day money-back guarantee. Shoppers felt sure of the quality and bought more."
+ },
+ "FEE-35": {
+  "title": "Added tappable feature callouts on the product images",
+  "hypothesis": "We added tappable callouts on the product images that explain each key feature. Shoppers got the details right where they were looking, and revenue per visitor rose."
+ },
+ "HAP-8": {
+  "title": "Added a row of key benefits with icons at the top of collection pages",
+  "hypothesis": "Under the collection page heading we showed the main benefits with simple icons. Shoppers saw why the products are worth it before browsing, and revenue per visitor rose."
+ },
+ "JUM-856": {
+  "title": "Showed the delivery options in the cart",
+  "hypothesis": "The cart page let shoppers see and compare the delivery options before checkout. With less uncertainty about delivery, more of them went on to buy.",
+  "notFor": [
+   "details-accordion"
+  ]
+ },
+ "VET-106": {
+  "title": "Added FAQs as tabs under the Add to cart button",
+  "hypothesis": "We put answers to common questions in tabs right under the Add to cart button. Shoppers got their doubts cleared without leaving the page, and revenue per visitor rose."
+ },
+ "VET-350": {
+  "title": "Added a second product photo showing the opened box",
+  "hypothesis": "Product cards got a second photo showing the open box and what is inside. Seeing the real contents removed doubt, and the conversion rate went up.",
+  "notFor": [
+   "bundle-picker"
+  ]
+ },
+ "BBX-491": {
+  "title": "Added customer review images to the product photo gallery",
+  "hypothesis": "We added images with customer quotes to the product gallery. Real reviews right where shoppers decide broke up the gallery and built trust, so more of them bought.",
+  "notFor": [
+   "category-cards"
+  ]
+ },
+ "TOU-724": {
+  "title": "Added a free rebooking and cancellation badge on the offer page",
+  "hypothesis": "We showed a badge promising free rebooking and cancellation right where travellers commit. Knowing they could change plans made the next step feel safe, and more of them booked."
+ },
+ "OCE-217": {
+  "title": "Adjusted the alignment of the top header bar",
+  "hypothesis": "We tidied up the alignment of the bar at the top of every page. The cleaner look made the store easier to scan.",
+  "notFor": [
+   "announcement-bar"
+  ]
+ },
+ "SCH-10": {
+  "title": "Added an urgency message in the cart",
+  "hypothesis": "The cart told shoppers that the items in it are in demand and not reserved. Worried about missing out, more of them checked out quickly.",
+  "notFor": [
+   "sale-countdown"
+  ]
+ },
+ "SCH-196": {
+  "title": "Moved payment method badges right under the cart button",
+  "hypothesis": "On desktop we moved the accepted payment badges from the bottom of the cart to just under the checkout button. Trust signals at the moment of decision got more shoppers to check out."
+ },
+ "SCH-953": {
+  "title": "Used large category images instead of small tiles on landing pages",
+  "hypothesis": "On the women's, men's and kids' pages we replaced small category tiles with large, attractive category images. Shoppers found their way faster and with more confidence."
+ },
+ "SCH-1466": {
+  "title": "Showed how much period underwear absorbs",
+  "hypothesis": "We clearly showed how much each pair absorbs, for example compared with tampons or by flow level. Shoppers could pick the right product with confidence, and revenue per visitor rose."
+ },
+ "GIE-284": {
+  "title": "Added a \"Why our shoes are so loved\" section on product pages",
+  "hypothesis": "We added a section of four tap-to-open reasons why customers love the shoes. Shoppers quickly saw what makes them special, and more of them bought."
+ },
+ "GIE-474": {
+  "title": "Updated the women's and men's category images on the home page",
+  "hypothesis": "We refreshed the layout of the women's and men's category images on the home page. The more appealing entry points drew shoppers in, and revenue per visitor rose."
+ },
+ "POP-138": {
+  "title": "Added round category icons at the top of the shop-all page",
+  "hypothesis": "At the top of the shop-all collection page we showed every category as a round story-style icon. Shoppers jumped straight to what they wanted, and the conversion rate rose."
+ },
+ "CHE-10": {
+  "title": "Added a sticky Add to cart button after the buy area",
+  "hypothesis": "Once shoppers scrolled past the buy area, a sticky Add to cart button appeared. They could buy while reading the details without scrolling back up, so more added to cart."
+ },
+ "ASM-8": {
+  "title": "Added a trust bar at the top of every page",
+  "hypothesis": "A bar at the top of every page showed the store rating, free shipping over a set amount and a 31-day satisfaction guarantee. It answered key doubts early, and revenue per visitor rose."
+ },
+ "XBX-10": {
+  "title": "Showed the price per portion next to the price",
+  "hypothesis": "Next to the price we showed what one portion costs. A small per-portion price made the product feel better value, and more shoppers bought."
+ },
+ "LUC-3": {
+  "title": "Showed key benefits and payment icons under the Add to cart button",
+  "hypothesis": "Right under the Add to cart button we listed the store's key benefits and accepted payment icons. Shoppers got instant reassurance and decided faster."
+ },
+ "name:Show USP icon boxes on program product pages": {
+  "title": "Showed key benefits as icon boxes on product pages",
+  "hypothesis": "We presented the main benefits as small boxes with icons on the product page. Shoppers took in the reasons to buy at a glance, and more of them did."
+ },
+ "name:Upsell matching sets on product pages": {
+  "title": "Suggested matching sets on product pages",
+  "hypothesis": "Product pages suggested sets that go well with the item being viewed. Shoppers discovered matching pieces and added them to their order.",
+  "notFor": [
+   "bundle-picker"
+  ]
+ },
+ "name:Add a 30-day money-back guarantee to a product set": {
+  "title": "Added a 30-day money-back guarantee to a product set",
+  "hypothesis": "We promised a 30-day money-back guarantee on a product set. Trying it felt risk-free, so more shoppers bought."
+ },
+ "BLA-380": {
+  "title": "Showed the delivery time on the product page",
+  "hypothesis": "We showed how long delivery takes right on the product page. Shoppers knew when their order would arrive, which made the decision easier."
+ },
+ "TON-51": {
+  "title": "Offered a one-click extra item in the cart on phones",
+  "hypothesis": "The cart on phones offered a matching extra item that can be added with one tap. Making it effortless to add one more thing encouraged bigger orders."
+ },
+ "OCE-331": {
+  "title": "Added a fit filter for leggings on collection pages",
+  "hypothesis": "Shoppers could filter leggings by shape and fit on collection pages. They found styles that fit their preferences faster, with less choice overload."
+ },
+ "HOF-312": {
+  "title": "Added a safety-certification logo to product pages",
+  "hypothesis": "We showed an independent safety-certification logo on the product page, so shoppers trusted the quality and safety of what they were buying. Revenue per visitor went up."
+ },
+ "HOF-314": {
+  "title": "Added a cleaning guide to product pages",
+  "hypothesis": "We added a short, foldable guide on how to clean and care for the product, so shoppers stopped worrying about how long it would last. Revenue per visitor went up."
+ },
+ "SNO-1945": {
+  "title": "Added a \"Shop the look\" button below Add to cart",
+  "hypothesis": "We put a \"Shop the look\" button right under Add to cart, so shoppers could get the whole outfit in one go. Revenue per visitor went up."
+ },
+ "SNO-2002": {
+  "title": "Showed back-view photos of every model on a collection page"
+ },
+ "SNO-1949": {
+  "title": "Showed a personal message after adding to cart",
+  "hypothesis": "After shoppers added something to the cart, we showed them a short personal message, so the moment felt warmer and more rewarding. It won the test."
+ },
+ "SNO-1581": {
+  "title": "Changed the add-to-cart button text to a more personal wording"
+ },
+ "SNO-1354": {
+  "title": "Greeted returning shoppers by their first name",
+  "hypothesis": "We greeted known shoppers by their first name across the store, so the visit felt personal from the first second. Revenue per visitor went up."
+ },
+ "SNO-1157": {
+  "title": "Showed how many pre-orders a product already has",
+  "hypothesis": "We showed the real number of pre-orders placed for a product, so shoppers saw that others had already decided to buy. Revenue per visitor went up."
+ },
+ "SNO-1158": {
+  "title": "Showed how many pre-orders a product already has (another range)",
+  "hypothesis": "We showed the real number of pre-orders on another range of product pages, so shoppers saw how many people had already ordered. Revenue per visitor went up."
+ },
+ "SNO-1159": {
+  "title": "Showed how many pre-orders a product already has (third range)"
+ },
+ "SNO-1085": {
+  "title": "Added a \"Shop the look\" section to a collection page",
+  "hypothesis": "We added a section showing complete looks on the collection page, so shoppers found matching items without searching. Revenue per visitor went up."
+ },
+ "SNO-846": {
+  "title": "Offered a subscription at a discount on selected product pages",
+  "hypothesis": "We let shoppers choose between buying once or subscribing at a lower price, so regular buyers got a better deal for coming back. Revenue per visitor went up."
+ },
+ "SNO-763": {
+  "title": "Showed limited-edition colours in their own area on product pages",
+  "hypothesis": "We grouped the limited-edition colours in their own area, apart from the regular ones, so shoppers noticed they wouldn't be around for long. It won the test."
+ },
+ "SNO-722": {
+  "title": "Showed the leaving-the-store pop-up later",
+  "hypothesis": "We waited longer before showing the pop-up for shoppers about to leave, so it no longer interrupted people who were still browsing. Revenue per visitor went up."
+ },
+ "SNO-606": {
+  "title": "Highlighted limited-edition products on product pages",
+  "hypothesis": "We clearly marked limited-edition products on the product page, so shoppers knew these were special and wouldn't come back. Revenue per visitor went up."
+ },
+ "SNO-452": {
+  "title": "Applied a partner discount automatically and confirmed it with a message",
+  "hypothesis": "When shoppers arrived through a partner discount link, we applied the code for them and showed a short success message, so they knew the discount was waiting. Revenue per visitor went up."
+ },
+ "SNO-495": {
+  "title": "Added a hat as a free gift in the side cart",
+  "hypothesis": "We added a hat as a free gift in the side cart, so shoppers felt rewarded for their order. Revenue per visitor went up."
+ },
+ "SNO-380": {
+  "title": "Added new sections to the home page"
+ },
+ "SNO-381": {
+  "title": "Added new sections to the main collection pages"
+ },
+ "SNO-256": {
+  "title": "Showed \"free returns\" in the cart",
+  "hypothesis": "We told shoppers in the cart that returns are free, so ordering felt risk-free right before checkout. Revenue per visitor went up."
+ },
+ "SNO-187": {
+  "title": "Showed how many people bought a product (mobile)",
+  "hypothesis": "On mobile product pages we showed how many people had bought the product, so shoppers felt safe following others. It won the test."
+ },
+ "SNO-53": {
+  "title": "Added a \"more than X sold\" badge to product pages",
+  "hypothesis": "We added a badge with the real number of items sold, so shoppers saw that many others had bought it. Revenue per visitor went up."
+ },
+ "SNO-90": {
+  "title": "New mobile menu"
+ },
+ "name:PDP mit Tooltipps": {
+  "title": "Added info tooltips to product pages",
+  "hypothesis": "We added small info icons that explain key terms right where shoppers read them, so questions got answered without leaving the page. It won the test."
+ },
+ "SNO-1114": {
+  "title": "Added an \"As seen on TV\" badge to products on the home page",
+  "hypothesis": "We marked products that had been on TV, so shoppers saw them as well known and popular. Revenue per visitor went up."
+ },
+ "SNO-818": {
+  "title": "Showed how often a product was bought in the last 24 hours (one range)"
+ },
+ "SNO-829": {
+  "title": "Showed how often a product was bought in the last 24 hours",
+  "hypothesis": "We showed how many times a product had been bought in the last day, so shoppers saw it was in demand. It won for part of the shoppers."
+ },
+ "NEW-120": {
+  "title": "Showed fewer products per page in one category and in search"
+ },
+ "NEW-200": {
+  "title": "Added \"Top\" badges to products on desktop",
+  "hypothesis": "We added \"Top\" badges to the most popular products, so shoppers had a quick hint about what others chose. It won the test."
+ },
+ "NEW-424": {
+  "title": "Made the \"back\" button return to the last product viewed"
+ },
+ "BLA-335": {
+  "title": "Highlighted the firmness options instead of the trial on product pages",
+  "hypothesis": "We explained the different firmness options more clearly and gave the trial less space, so shoppers picked the right option with confidence. Revenue per visitor went up."
+ },
+ "BLA-191": {
+  "title": "Added a picture of the correct spine position to product pages",
+  "hypothesis": "We added a picture showing how the product supports the spine in each position, so shoppers could see the benefit for their own sleep. It won the test."
+ },
+ "BLA-249": {
+  "title": "Marked the best posture on each sleep-position picture",
+  "hypothesis": "On the pictures of each sleep position we added a small badge showing the right posture, so shoppers saw it works for the way they sleep. Revenue per visitor went up."
+ },
+ "BLA-22": {
+  "title": "Made the shipping and return costs clearer in the cart",
+  "hypothesis": "We reworded the shipping and return costs in the cart so they were short and clear, so nothing about the order felt uncertain. It won the test."
+ },
+ "BLA-355": {
+  "title": "Improved the sleep-position slider on product pages",
+  "hypothesis": "We simplified the slider that shows each sleep position, so shoppers quickly understood how the product helps in their position. Revenue per visitor went up."
+ },
+ "BLA-428": {
+  "title": "Explained every included attachment on the product page",
+  "hypothesis": "We explained each attachment that comes in the box, so shoppers understood everything they would get. Revenue per visitor went up."
+ },
+ "BLA-323": {
+  "title": "Added an expert's recommendation to selected product pages",
+  "hypothesis": "We showed a short recommendation from an expert on the product page, so unsure shoppers could lean on someone who knows. It won the test."
+ },
+ "BLA-328": {
+  "title": "Added a short summary to the top of blog articles",
+  "hypothesis": "We added a short summary at the top of blog articles, so readers got the key points fast and moved on to the products mentioned. More of them added to cart."
+ },
+ "LUC-44": {
+  "title": "Improved the add-to-cart notification",
+  "hypothesis": "We made the message shown after adding to cart clearer and more engaging, so shoppers felt sure it worked and went on to buy. Revenue per visitor went up."
+ },
+ "LIV-213": {
+  "title": "Showed an official certificate on the main product image",
+  "hypothesis": "We added an official certificate to the main product image, so shoppers trusted the product's quality from the first look. Revenue per visitor went up."
+ },
+ "LIV-191": {
+  "title": "Changed the main button text to describe the actual next step"
+ },
+ "LIV-190": {
+  "title": "Replaced \"in stock\" with \"freshly pressed\""
+ },
+ "LIV-187": {
+  "title": "Opened the discount code field in the cart by default",
+  "hypothesis": "We showed the discount code field open in the cart, so shoppers with a code could use it without hunting for it. Revenue per visitor went up."
+ },
+ "LIV-106": {
+  "title": "Split the home page hero into product sections",
+  "hypothesis": "We split the big home page banner into smaller sections, one per main product, so visitors found their product straight away. Revenue per visitor went up."
+ },
+ "LIV-88": {
+  "title": "Reworked the day-by-day timeline on product pages",
+  "hypothesis": "We reworked the timeline that shows what happens day by day, so shoppers knew what to expect. Revenue per visitor went up."
+ },
+ "LIV-83": {
+  "title": "Featured the main product line right under the home page hero",
+  "hypothesis": "We showed the main product line right under the top banner, so visitors reached the bestsellers in one scroll. Revenue per visitor went up."
+ },
+ "NAE-9": {
+  "title": "Moved the \"What's your goal?\" section right under the home page hero",
+  "hypothesis": "We moved the section that asks visitors about their goal right under the top banner, so they were guided to the right products sooner. Revenue per visitor went up."
+ },
+ "TWE-38": {
+  "title": "Highlighted the 100-day trial in the cart",
+  "hypothesis": "We highlighted the 100-day trial in the cart, so buying felt risk-free at the last step. Revenue per visitor went up."
+ },
+ "TON-1": {
+  "title": "Highlighted compatibility on collection pages",
+  "hypothesis": "We made it clear on collection pages which device each product fits, so shoppers picked the right one without opening every product. Revenue per visitor went up."
+ },
+ "TON-3": {
+  "title": "Used a centred cart pop-up instead of the side cart on desktop",
+  "hypothesis": "After adding to cart on desktop, we showed a centred pop-up with two clear buttons instead of the side cart, so the next step was obvious. Revenue per visitor went up."
+ },
+ "TON-109": {
+  "title": "Added a \"fill level shown\" badge to product images"
+ },
+ "TON-200": {
+  "title": "Added a \"find the right product\" section to the bottom of info pages",
+  "hypothesis": "At the end of info pages we added a short section leading readers to the right products, so they had a clear next step. It won the test."
+ },
+ "TON-481": {
+  "title": "Added use-case chips to collection pages",
+  "hypothesis": "We added quick chips like \"fast delivery\" or \"best value\" on collection pages, so shoppers jumped straight to the products that fit their need. It won the test."
+ },
+ "TON-646": {
+  "title": "Added a \"why this fits your device\" note near Add to cart",
+  "hypothesis": "Near Add to cart we explained in one line why the product fits the shopper's device, so they bought without fear of a wrong fit. It won the test."
+ },
+ "TON-479": {
+  "title": "Added explainer tooltips to the badges on collection pages",
+  "hypothesis": "We added short tooltips explaining badges such as compatible, guarantee, delivery and returns, so shoppers understood them without leaving the page. It won the test."
+ },
+ "HAP-4": {
+  "title": "Split the home page hero into two or three product sections",
+  "hypothesis": "We split the big home page banner into two or three product sections, so visitors found the product they wanted right away. It won the test."
+ },
+ "HAP-184": {
+  "title": "Moved the expert section higher on the home page and added logos and seals",
+  "hypothesis": "We moved the expert section higher on the home page and added expert profiles, quotes, media logos and test-winner seals, so visitors trusted the products sooner. It won the test."
+ },
+ "HAP-185": {
+  "title": "Showed the differences between models in the top banner",
+  "hypothesis": "We showed how the models differ right in the top banner, so shoppers knew which one to pick without comparing pages. It won the test."
+ },
+ "HAP-309": {
+  "title": "Showed a bold \"100-day risk-free trial\" block below Add to cart",
+  "hypothesis": "Below Add to cart we showed a clear, high-contrast block about the 100-day risk-free trial, so buying felt like no risk at all. It won the test."
+ },
+ "LUA-276": {
+  "title": "Added styled look photos to collection pages",
+  "hypothesis": "We showed photos of products being worn on the collection page, so shoppers could picture them in real life. Revenue per visitor went up."
+ },
+ "LUA-251": {
+  "title": "Confirmed with a message when a discount code from a link was applied",
+  "hypothesis": "When shoppers arrived with a discount link, we applied the code for them and showed a short success message, so they knew the saving was waiting. Revenue per visitor went up."
+ },
+ "LUA-157": {
+  "title": "Showed recently viewed products on product pages",
+  "hypothesis": "We showed the products shoppers had looked at before, so they could get back to their favourites in one tap. Revenue per visitor went up."
+ },
+ "JUM-335": {
+  "title": "Made store pick-up more prominent in the buy box",
+  "hypothesis": "We made the store pick-up option stand out next to the buy button, so shoppers who wanted their item today saw it at once. Revenue per visitor went up."
+ },
+ "JUM-596": {
+  "title": "Made switching to store pick-up easier in the cart",
+  "hypothesis": "We made it simple to switch from home delivery to store pick-up in the cart, so shoppers could choose the faster option without frustration. It won the test."
+ },
+ "JUM-808": {
+  "title": "Simplified the add-to-cart overlay",
+  "hypothesis": "We made the overlay shown after adding to cart simpler and clearer, so shoppers understood their next step at a glance. It won the test."
+ },
+ "JUM-923": {
+  "title": "Put quick store pick-up right in the buy box",
+  "hypothesis": "We built the quick pick-up option into the buy box, so shoppers saw and understood it right next to the buy button. Revenue per visitor went up."
+ },
+ "JUM-957": {
+  "title": "Showed more product photos on collection page cards"
+ },
+ "JUM-958": {
+  "title": "Showed a quantity selector right after adding to cart",
+  "hypothesis": "Right after a product was added to cart we offered a quantity selector, so shoppers buying for a project could add more without extra steps. Revenue per visitor went up."
+ },
+ "VET-42": {
+  "title": "Highlighted the brand's own lab on product pages",
+  "hypothesis": "We highlighted the brand's own testing lab on the product page, so shoppers trusted the results they would get. It won the test."
+ },
+ "VET-62": {
+  "title": "Added a progress bar to a free product in the cart",
+  "hypothesis": "We added a progress bar in the cart showing how close shoppers were to a free product, so many added a little more to earn it. It won the test."
+ },
+ "VET-146": {
+  "title": "Confirmed with a message when a discount code from a link was applied (desktop)",
+  "hypothesis": "When desktop shoppers arrived with a discount link, we applied the code and showed a short success message, so they knew the saving was waiting. It won the test."
+ },
+ "VET-148": {
+  "title": "Showed an updated \"what's inside\" picture in the product gallery",
+  "hypothesis": "We added a clearer picture of everything in the package to the product gallery, so shoppers knew exactly what they would get. It won the test."
+ },
+ "VET-214": {
+  "title": "Offered an upgrade to a subscription in the cart",
+  "hypothesis": "In the cart we offered shoppers to switch to a subscription, so the better-value option was one tap away. It won the test."
+ },
+ "VET-348": {
+  "title": "Added entry points to a product finder on the home page, menu and collections",
+  "hypothesis": "We added clear links to a product finder that matches needs to products, so shoppers found the right one without knowing its name. It won the test."
+ },
+ "VET-412": {
+  "title": "Added a preview of a sample report to product pages",
+  "hypothesis": "We showed a sample of the report customers receive, so shoppers knew exactly what they would get. It won the test."
+ },
+ "VET-632": {
+  "title": "Added a sticky jump menu to product pages",
+  "hypothesis": "We opened all product page sections and added a sticky menu that jumps to each one, so shoppers found the details they cared about fast. It won the test."
+ },
+ "BBX-14": {
+  "title": "Showed the key product facts right under the price",
+  "hypothesis": "We moved the key facts, like size and piece count, right under the price and buy button, so shoppers had what they needed in the first view. Revenue per visitor went up."
+ },
+ "BBX-436": {
+  "title": "Added a \"why choose us\" table to product pages"
+ },
+ "BBX-434": {
+  "title": "Added an honest \"last chance\" note near the price",
+  "hypothesis": "Near the price and Add to cart we told shoppers when an item would not come back, so they acted before it was gone. Revenue per visitor went up."
+ },
+ "BBX-492": {
+  "title": "Added a staff expert's quote with photo to product pages",
+  "hypothesis": "We added a photo and a personal quote from a staff specialist for that kind of product, so shoppers got advice from someone who knows. Revenue per visitor went up."
+ },
+ "BBX-7": {
+  "title": "Added a \"journey\" section showing how a set builds up",
+  "hypothesis": "We showed how the pieces of a set build on each other and what the end result looks like, so shoppers saw the full picture and planned more. It won the test."
+ },
+ "SEE-29": {
+  "title": "Made the subscription option clearer on selected product pages",
+  "hypothesis": "We made the subscription option simpler and easier to understand, so more shoppers chose to buy regularly. Revenue per visitor went up."
+ },
+ "TOU-15": {
+  "title": "Added a \"back\" button to a multi-step form"
+ },
+ "TOU-123": {
+  "title": "Explained why contact details are needed, right at the input",
+  "hypothesis": "Right where people entered their contact details, we explained what they would get in return, so they felt in control and finished the step. It won the test."
+ },
+ "TOU-611": {
+  "title": "Explained what the budget includes in a multi-step enquiry",
+  "notFor": [
+   "whats-inside"
+  ]
+ },
+ "TOU-531": {
+  "title": "Showed \"free and non-binding\" right above the main button",
+  "hypothesis": "Right above the main button we said the request is free and non-binding, so people tapped it without fear of commitment. It won the test."
+ },
+ "TOU-581": {
+  "title": "Showed a richer expert card with credentials and a personal quote",
+  "hypothesis": "We replaced a plain expert byline with a card showing credentials, experience and a personal quote, so visitors trusted the advice and got in touch. It won the test."
+ },
+ "TOU-863": {
+  "title": "Let customers send a personal message to their expert",
+  "hypothesis": "We let customers write a short personal message to their expert before sending, so the advice felt personal from the start. It won the test."
+ },
+ "ONU-569": {
+  "title": "Added an add-to-cart pop-up on collection pages",
+  "hypothesis": "When shoppers added a product from the collection page, we confirmed it in a clear pop-up, so they could keep shopping or check out with confidence. It won the test."
+ },
+ "OCE-136": {
+  "title": "Added a \"Shop the look\" section to the home page"
+ },
+ "OCE-297": {
+  "title": "Showed the support level of each sports bra on product pages",
+  "hypothesis": "We added a clear support level to each sports bra, so shoppers could tell at once which one suits their sport. Revenue per visitor went up."
+ },
+ "OCE-458": {
+  "title": "Showed recently viewed products on product pages"
+ },
+ "OCE-671": {
+  "title": "Changed the add-to-cart button text to a more personal wording"
+ },
+ "OCE-311": {
+  "title": "Added customer photos to collection pages",
+  "hypothesis": "We showed photos from real customers on collection pages, so shoppers saw the products on people like them. It won the test."
+ },
+ "OCE-777": {
+  "title": "Showed the support level of sports bras on collection and home pages",
+  "hypothesis": "We showed each sports bra's support level right on collection pages, so shoppers found the right one without opening every product. It won the test."
+ },
+ "OCE-629": {
+  "title": "Showed fewer products in the \"complete the look\" section"
+ },
+ "AG1-5": {
+  "title": "Added a \"Your first 30 days\" timeline to the product page",
+  "hypothesis": "We showed a timeline of what changes to expect in the first 30 days, so shoppers had clear, realistic expectations and committed. Revenue per visitor went up."
+ },
+ "AG1-368": {
+  "title": "Added \"best for\" lines to the subscription and one-time options",
+  "hypothesis": "We added a short \"best for\" line to each purchase option, one for daily use and one for trying it first, so shoppers picked the right one quickly. It won the test."
+ },
+ "BLA-154": {
+  "title": "Moved the sleep-positions section higher on selected product pages",
+  "hypothesis": "We showed the section about sleep positions more prominently, so shoppers saw sooner that the product suits the way they sleep. It won the test."
+ },
+ "FJN-38": {
+  "title": "Removed the extra payment options below Add to cart"
+ },
+ "KIC-93": {
+  "title": "Added a playful animation when a product is added to cart",
+  "hypothesis": "We played a short, playful animation when a product went into the cart, so adding felt fun and clearly confirmed. Revenue per visitor went up."
+ },
+ "LUA-316": {
+  "title": "Showed the total savings in the cart",
+  "hypothesis": "We showed shoppers in the cart how much they were saving, so the deal stayed in mind right before checkout. It won the test."
+ },
+ "POP-719": {
+  "title": "Showed the leaving-the-store pop-up later on mobile",
+  "hypothesis": "We waited longer before showing the pop-up for shoppers about to leave, so it reached engaged shoppers instead of interrupting new ones. Revenue per visitor went up."
+ },
+ "POP-440": {
+  "title": "Showed the coupon code field in the side cart",
+  "hypothesis": "We showed the coupon code field openly in the side cart, so shoppers could use their code right away instead of leaving to look for one. Revenue per visitor went up."
+ },
+ "SCH-33": {
+  "title": "Opened the discount code field on the cart page",
+  "hypothesis": "We showed the discount code field open on the cart page, so shoppers with a code used it on the spot. It won the test."
+ },
+ "SCH-1276": {
+  "title": "Showed the active promotion and its code prominently on the cart page",
+  "hypothesis": "We repeated the running promotion and its code on the cart page, with a one-tap copy button, so shoppers didn't forget to use it. Revenue per visitor went up."
+ },
+ "TWE-42": {
+  "title": "Added a \"back to top\" button to product pages",
+  "hypothesis": "We added a button that scrolls back to the top of long product pages, so shoppers got back to the buy button with one tap. It won the test."
+ },
+ "VET-76": {
+  "title": "Made the subscription benefits clearer and the choice simpler",
+  "hypothesis": "We explained the subscription benefits better and made the choice simpler, so shoppers felt they got a good deal. It won the test."
+ },
+ "XBX-37": {
+  "title": "Added a \"recommended by experts\" badge on selected product pages",
+  "hypothesis": "We added a badge showing the product is recommended by experts, so shoppers trusted it more. Revenue per visitor went up."
+ },
+ "name:Show how to take it (intake and dosage) on product pages": {
+  "title": "Showed how to take the product (intake and dosage) on product pages",
+  "hypothesis": "We explained clearly how and how much to take, so shoppers knew exactly how the product fits their day. Revenue per visitor went up."
+ }
+}

@@ -1,3 +1,4 @@
+import { DESIGN_KEY } from "./design";
 /**
  * Widget types and their settings forms. Each definition is the settings
  * list the theme block used to have (Shopify schema format), now edited in
@@ -62,6 +63,9 @@ export function cleanSettings(type: string, input: Settings): Settings {
   for (const key of Object.keys(base)) {
     if (key in input) base[key] = input[key];
   }
+  // The Design tab's styles ride along with the settings.
+  const design = input?.[DESIGN_KEY];
+  if (design && typeof design === "object") base[DESIGN_KEY] = design;
   return base;
 }
 
@@ -97,4 +101,47 @@ export const CODE_PREFIX: Record<string, string> = {
   "guarantee-seal": "GUA",
   "sticky-atc": "STY",
   "sale-countdown": "CNT",
+  "quality-highlights": "QLT",
+  "why-loved": "WHY",
+  "promo-banner": "PRM",
+  "price-per-unit": "PPU",
+  "product-tabs": "TAB",
+  "store-rating": "RTG",
+  "popularity-badge": "POP",
+  "purchase-counter": "SLD",
+  "press-logos": "PRS",
+  "certified-seals": "SEA",
+  "limited-edition": "LTD",
+  "pickup-highlight": "PIK",
+  "sale-tiles": "OFF",
+  "expert-pick": "EXP",
+  "customer-photos": "UGC",
+  "results-timeline": "TML",
+  "whats-inside": "BOX",
+  "care-guide": "CAR",
+  "article-summary": "SUM",
+  "spec-meters": "MTR",
+  "info-tooltips": "TIP",
+  "option-guide": "OPT",
+  "scenario-switcher": "SCN",
+  "compatibility-check": "CHK",
+  "size-guide": "SIZ",
+  "subscribe-save": "SUB",
+  "free-gift-progress": "GFT",
+  "cart-savings": "CSV",
+  "cart-timer": "HLD",
+  "promo-code-box": "COD",
+  "free-returns": "RET",
+  "second-item-offer": "DUO",
+  "added-popup": "ADD",
+  "atc-cheer": "YAY",
+  "exit-intent": "EXI",
+  "discount-applied": "DSC",
+  "personal-welcome": "HEY",
+  "jump-nav": "JMP",
+  "sold-out-alternatives": "ALT",
+  "recently-viewed": "RCV",
+  "shop-the-look": "LOK",
+  "product-finder": "FND",
+  "split-hero": "HRO",
 };

@@ -1,4 +1,8 @@
 (() => {
+  // Loaded once per page, even when several blocks of this type add the script.
+  const loaded = (window.__psLoaded = window.__psLoaded || {});
+  if (loaded["feature-callouts"]) return;
+  loaded["feature-callouts"] = 1;
   function setup(root) {
     if (root.dataset.psReady) return;
     root.dataset.psReady = "1";

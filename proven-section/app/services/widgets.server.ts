@@ -11,6 +11,7 @@ import {
 } from "../widgets/registry";
 import { findSection } from "../sections/catalog";
 import { scopeCss } from "../css/scope.server";
+import { DESIGN_KEY, designCss } from "../widgets/design";
 import { CUSTOM_CSS_MAX } from "../css/cssTools";
 
 /** Where the storefront reads widgets: app.metafields.proven.widgets.value */
@@ -53,7 +54,28 @@ export async function getWidget(shopId: string, id: string) {
   return prisma.widget.findFirst({ where: { shopId, id } });
 }
 
-/** A new widget of this type with its default settings (the first one is the default). */
+/** A new widget of this type with its default settings. */
+/**
+ * Default settings for a new widget. A fixed date default would expire (a
+ * countdown made next year would hide itself), so date settings start 7 days out.
+ */
+const EXAMPLE_CODES: [string, string][] = [
+  ["promo-code-box", "code"],
+  ["discount-applied", "offers"],
+];
+
+function freshDefaults(type: string) {
+  const settings = defaultSettings(type);
+  if (typeof settings.end_at === "string" && /^\d{4}-\d{2}-\d{2}/.test(settings.end_at)) {
+    const end = new Date(Date.now() + 7 * 864e5);
+    settings.end_at = `${end.toISOString().slice(0, 10)} 23:59`;
+  }
+  // Example discount codes show in the library preview only: a new widget starts
+  // blank so a merchant never publishes a code their store doesn't have.
+  for (const [forType, key] of EXAMPLE_CODES) if (type === forType) settings[key] = "";
+  return settings;
+}
+
 export async function createWidget(
   shopId: string,
   type: string,
@@ -72,9 +94,8 @@ export async function createWidget(
           name:
             from?.name ??
             `${section?.name ?? WIDGET_DEFS[type].name}${existing ? ` ${existing + 1}` : ""}`,
-          settings: (from?.settings ?? defaultSettings(type)) as Prisma.InputJsonValue,
+          settings: (from?.settings ?? freshDefaults(type)) as Prisma.InputJsonValue,
           translations: (from?.translations ?? {}) as Prisma.InputJsonValue,
-          isDefault: existing === 0,
         },
       });
       if (from?.customCss) await setCustomCss(created.id, from.customCss);
@@ -129,23 +150,6 @@ export async function deleteWidget(shopId: string, id: string) {
   const widget = await getWidget(shopId, id);
   if (!widget) return;
   await prisma.widget.delete({ where: { id: widget.id } });
-  // Another widget of the same type takes over as default.
-  if (widget.isDefault) {
-    const next = await prisma.widget.findFirst({
-      where: { shopId, type: widget.type },
-      orderBy: { createdAt: "asc" },
-    });
-    if (next) await prisma.widget.update({ where: { id: next.id }, data: { isDefault: true } });
-  }
-}
-
-export async function makeDefault(shopId: string, id: string) {
-  const widget = await getWidget(shopId, id);
-  if (!widget) return;
-  await prisma.$transaction([
-    prisma.widget.updateMany({ where: { shopId, type: widget.type }, data: { isDefault: false } }),
-    prisma.widget.update({ where: { id: widget.id }, data: { isDefault: true } }),
-  ]);
 }
 
 export async function duplicateWidget(shopId: string, id: string) {
@@ -163,27 +167,35 @@ export async function duplicateWidget(shopId: string, id: string) {
  * The storefront copy of every widget: settings per widget, plus a full copy
  * per translated language (Liquid can't merge objects).
  */
-export function compileWidgets(widgets: Widget[], cssById: Record<string, string> = {}) {
-  const defaults: Record<string, string> = {};
-  const compiled: Record<string, { type: string; s: Settings; l?: Record<string, Settings>; css?: string }> = {};
+export function compileWidgets(
+  widgets: Widget[],
+  cssById: Record<string, string> = {},
+  /** Widgets in an on-store A/B test: id -> % of visitors who see it (`t`). */
+  testSplitById: Record<string, number> = {},
+) {
+  const compiled: Record<
+    string,
+    { type: string; s: Settings; l?: Record<string, Settings>; css?: string; t?: number }
+  > = {};
   for (const widget of widgets) {
-    const settings = cleanSettings(widget.type, widget.settings as Settings);
+    const { [DESIGN_KEY]: design, ...settings } = cleanSettings(widget.type, widget.settings as Settings);
     const translations = (widget.translations ?? {}) as Record<string, Settings>;
     const locales = Object.fromEntries(
       Object.entries(translations)
         .filter(([, values]) => values && Object.keys(values).length)
         .map(([locale, values]) => [locale, { ...settings, ...values }]),
     );
-    const css = scopeCss(cssById[widget.id] ?? "", widget.code);
+    // Design tab styles first, custom CSS after them (it wins).
+    const css = scopeCss([designCss(design), cssById[widget.id] ?? ""].filter(Boolean).join("\n"), widget.code);
     compiled[widget.code] = {
       type: widget.type,
       s: settings,
       ...(css ? { css } : {}),
       ...(Object.keys(locales).length ? { l: locales } : {}),
+      ...(testSplitById[widget.id] ? { t: testSplitById[widget.id] } : {}),
     };
-    if (widget.isDefault) defaults[widget.type] = widget.code;
   }
-  return { v: 1, defaults, widgets: compiled };
+  return { v: 1, widgets: compiled };
 }
 
 const INSTALLATION = `#graphql
@@ -212,16 +224,36 @@ async function installationId(admin: AdminApiContext, shopId: string) {
 export async function publishWidgets(admin: AdminApiContext, shopId: string) {
   const [widgets, cssRows, ownerId] = await Promise.all([
     prisma.widget.findMany({ where: { shopId } }),
-    prisma.$queryRaw<{ id: string; customCss: string }[]>`
-      SELECT "id", "customCss" FROM "Widget" WHERE "shopId" = ${shopId}`,
+    prisma.$queryRaw<{ id: string; customCss: string; testMode: boolean; testSplit: number }[]>`
+      SELECT "id", "customCss", "testMode", "testSplit" FROM "Widget" WHERE "shopId" = ${shopId}`,
     installationId(admin, shopId),
   ]);
   const cssById = Object.fromEntries(cssRows.map((row) => [row.id, row.customCss ?? ""]));
-  const value = JSON.stringify(compileWidgets(widgets, cssById));
+  const testSplitById = Object.fromEntries(
+    cssRows.filter((row) => row.testMode).map((row) => [row.id, row.testSplit || 50]),
+  );
+  const value = JSON.stringify(compileWidgets(widgets, cssById, testSplitById));
   const response = await admin.graphql(SET, {
     variables: {
       metafields: [{ ownerId, namespace: NAMESPACE, key: KEY, type: "json", value }],
     },
+  });
+  const result = await response.json();
+  const errors = result.data?.metafieldsSet?.userErrors ?? [];
+  if (errors.length) throw new Error(errors.map((e: { message: string }) => e.message).join("; "));
+}
+
+/**
+ * "Add to theme" helper: remembers the section the merchant is adding, so an
+ * empty ELX block in the theme editor can preview it and show its ID to
+ * paste (Shopify deep links can't fill block settings). App-data metafield
+ * proven.pending = { c: code, at: unix seconds }. Storefront never uses it.
+ */
+export async function setPendingWidget(admin: AdminApiContext, shopId: string, code: string) {
+  const ownerId = await installationId(admin, shopId);
+  const value = JSON.stringify({ c: code, at: Math.floor(Date.now() / 1000) });
+  const response = await admin.graphql(SET, {
+    variables: { metafields: [{ ownerId, namespace: NAMESPACE, key: "pending", type: "json", value }] },
   });
   const result = await response.json();
   const errors = result.data?.metafieldsSet?.userErrors ?? [];

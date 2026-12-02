@@ -1,0 +1,34 @@
+<div
+  class="ps ps-bar ps-bar--{{ s.mode }} ps-bar--{{ s.text_size }}"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  data-ps-bar
+  data-interval="{{ s.interval }}"
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; padding-top: {{ s.padding_top }}px; padding-bottom: {{ s.padding_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="ps-bar__inner">
+    {%- if s.show_arrows -%}
+      <button type="button" class="ps-bar__arrow ps-bar__arrow--prev" data-ps-bar-prev aria-label="Previous message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+    {%- endif -%}
+    <ul class="ps-bar__track" role="list">
+      {%- assign shown = 0 -%}
+      {%- for i in (1..3) -%}
+        {%- capture t_key -%}text_{{ i }}{%- endcapture -%}
+        {%- capture i_key -%}icon_{{ i }}{%- endcapture -%}
+        {%- capture l_key -%}link_{{ i }}{%- endcapture -%}
+        {%- if s[t_key] != blank -%}
+          <li class="ps-bar__msg{% if shown == 0 %} is-active{% endif %}" data-ps-bar-msg>
+            {%- if s[l_key] != blank -%}<a href="{{ s[l_key] }}">{%- endif -%}
+            {% render 'ps-icon', name: s[i_key] %}<span>{{ s[t_key] }}</span>
+            {%- if s[l_key] != blank -%}</a>{%- endif -%}
+          </li>
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+    {%- if s.show_arrows -%}
+      <button type="button" class="ps-bar__arrow ps-bar__arrow--next" data-ps-bar-next aria-label="Next message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+    {%- endif -%}
+  </div>
+</div>

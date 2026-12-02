@@ -1,0 +1,188 @@
+{
+  "name": "Compatibility checker",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Checker"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Does it fit your device?"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Line under the heading",
+      "default": "Checked for {count} models. Type yours to be sure.",
+      "info": "{count} is the number of models in the list. Blank: hidden."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Search field hint",
+      "default": "Model, e.g. PX-2720"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Check"
+    },
+    {
+      "type": "text",
+      "id": "yes_text",
+      "label": "When it fits",
+      "default": "Yes, it fits your {model}",
+      "info": "{model} is the matching model from your list."
+    },
+    {
+      "type": "text",
+      "id": "more_text",
+      "label": "More matches",
+      "default": "+{count} similar models"
+    },
+    {
+      "type": "text",
+      "id": "no_text",
+      "label": "When it's not in the list",
+      "default": "“{query}” isn't on the list for this product.",
+      "info": "{query} is what the shopper typed."
+    },
+    {
+      "type": "text",
+      "id": "not_listed_label",
+      "label": "Link after a no",
+      "default": "Find the right one",
+      "info": "Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "not_listed_link",
+      "label": "Link address",
+      "default": "/search?q={query}",
+      "info": "{query} is replaced with what the shopper typed, so your store search opens with their model."
+    },
+    {
+      "type": "text",
+      "id": "short_text",
+      "label": "When the search is too short",
+      "default": "Type a bit more of your model name."
+    },
+    {
+      "type": "header",
+      "content": "Compatible models"
+    },
+    {
+      "type": "textarea",
+      "id": "models",
+      "label": "Models",
+      "default": "PX-2720\nPX-2730\nPX-3760\nPX-4100 Pro\nPX-6020",
+      "info": "One model per line. Per product: a product metafield proven.fits (one model per line) or product tags like “fits:PX-2720” replace this list."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_list",
+      "label": "Show the full list (folded)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "list_label",
+      "label": "List link text",
+      "default": "All compatible models ({count})"
+    },
+    {
+      "type": "text",
+      "id": "empty_note",
+      "label": "Theme editor note when there are no models",
+      "default": "Add the compatible models (metafield, tags or this widget's list) to show this section."
+    },
+    {
+      "type": "header",
+      "content": "Why it fits"
+    },
+    {
+      "type": "text",
+      "id": "why_heading",
+      "label": "Heading",
+      "default": "Why it fits",
+      "info": "Three short reasons, shown under the checker. This block of reasons won on its own in testing."
+    },
+    {
+      "type": "text",
+      "id": "why_1",
+      "label": "Reason 1",
+      "default": "Made to the exact size and connection of the original"
+    },
+    {
+      "type": "text",
+      "id": "why_2",
+      "label": "Reason 2",
+      "default": "Checked against every model on the list"
+    },
+    {
+      "type": "text",
+      "id": "why_3",
+      "label": "Reason 3",
+      "default": "Unsure? Ask us and we'll find the right one for you"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: soft tint of the accent)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { Icon } from "../components/Icon";
 import { PreviewFrame } from "../components/PreviewFrame";
-import { pct, type LibraryEntry, type Proof } from "./proof";
+import { isEarlyEvidence, pct, type LibraryEntry, type Proof } from "./proof";
 
 export function TierChip({ tier }: { tier: "FREE" | "GROWTH" }) {
   return tier === "FREE" ? (
@@ -15,6 +15,20 @@ export function TrendingChip() {
   return (
     <span className="pv-chip pv-chip--trending">
       <Icon name="fire" /> Trending
+    </span>
+  );
+}
+
+/** Shown when the proof is thin (see isEarlyEvidence): honest, not hidden. */
+export function EarlyEvidenceChip({ proof }: { proof: Pick<Proof, "wins" | "brands"> }) {
+  if (!isEarlyEvidence(proof)) return null;
+  const why =
+    proof.brands <= 1
+      ? `All ${proof.wins} winning tests come from one brand so far.`
+      : `Only ${proof.wins} winning tests so far.`;
+  return (
+    <span className="pv-chip pv-chip--early" title={`${why} Promising, but the evidence is still early.`}>
+      Early evidence · {proof.wins} {proof.wins === 1 ? "test" : "tests"}
     </span>
   );
 }
@@ -64,6 +78,7 @@ export function SectionCard({
           <span className="pv-chip">{entry.page}</span>
           <span className="pv-chip">{entry.goal}</span>
           <TierChip tier={entry.tier} />
+          <EarlyEvidenceChip proof={proof} />
         </div>
         <h3 className="pv-card__name">{entry.name}</h3>
         <p className="pv-card__tagline">{entry.tagline}</p>

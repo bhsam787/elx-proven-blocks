@@ -1,0 +1,284 @@
+{
+  "name": "Spec Meters",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (optional)",
+      "default": "At a glance"
+    },
+    {
+      "type": "header",
+      "content": "Look"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Meter style",
+      "options": [
+        {
+          "value": "segments",
+          "label": "Segments"
+        },
+        {
+          "value": "slider",
+          "label": "Slider with a marker"
+        },
+        {
+          "value": "dots",
+          "label": "Dots"
+        },
+        {
+          "value": "drops",
+          "label": "Drops (absorbency, hydration)"
+        }
+      ],
+      "default": "segments",
+      "info": "A support slider and a 1-to-5 drops scale both won our tests."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_ends",
+      "label": "Show the low and high end labels (segments and slider)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "compact",
+      "label": "Compact (for under the title or price)",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "levels",
+      "label": "Level words (1 to 5, comma separated)",
+      "default": "Very light, Light, Medium, Strong, Very strong",
+      "info": "Shown next to each meter, e.g. \"Strong\". Blank: hidden."
+    },
+    {
+      "type": "header",
+      "content": "Meter 1"
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "Label",
+      "default": "Support",
+      "info": "Blank: this meter is hidden."
+    },
+    {
+      "type": "range",
+      "id": "value_1",
+      "label": "Level",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "low_1",
+      "label": "Low end",
+      "default": "Light"
+    },
+    {
+      "type": "text",
+      "id": "high_1",
+      "label": "High end",
+      "default": "Strong"
+    },
+    {
+      "type": "text",
+      "id": "word_1",
+      "label": "Level word (optional)",
+      "default": "",
+      "info": "Blank: the level word from the list below."
+    },
+    {
+      "type": "header",
+      "content": "Meter 2"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Label",
+      "default": "Stretch"
+    },
+    {
+      "type": "range",
+      "id": "value_2",
+      "label": "Level",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "low_2",
+      "label": "Low end",
+      "default": "Firm"
+    },
+    {
+      "type": "text",
+      "id": "high_2",
+      "label": "High end",
+      "default": "Very stretchy"
+    },
+    {
+      "type": "text",
+      "id": "word_2",
+      "label": "Level word (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Meter 3"
+    },
+    {
+      "type": "text",
+      "id": "label_3",
+      "label": "Label",
+      "default": "Warmth"
+    },
+    {
+      "type": "range",
+      "id": "value_3",
+      "label": "Level",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "text",
+      "id": "low_3",
+      "label": "Low end",
+      "default": "Cool"
+    },
+    {
+      "type": "text",
+      "id": "high_3",
+      "label": "High end",
+      "default": "Warm"
+    },
+    {
+      "type": "text",
+      "id": "word_3",
+      "label": "Level word (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Meter 4"
+    },
+    {
+      "type": "text",
+      "id": "label_4",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "range",
+      "id": "value_4",
+      "label": "Level",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "low_4",
+      "label": "Low end",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "high_4",
+      "label": "High end",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "word_4",
+      "label": "Level word (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Key facts"
+    },
+    {
+      "type": "textarea",
+      "id": "facts",
+      "label": "Key facts (one per line, optional)",
+      "default": "",
+      "info": "Short facts shown as chips, e.g. \"1,240 pieces\", \"38 × 22 cm\"."
+    },
+    {
+      "type": "paragraph",
+      "content": "Per product: add a product metafield proven.specs (JSON list) like [{\"label\": \"Support\", \"value\": 4, \"low\": \"Light\", \"high\": \"Strong\"}], and proven.facts (list or text). They replace the meters and facts above on that product."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    }
+  ]
+}

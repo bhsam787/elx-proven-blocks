@@ -62,3 +62,11 @@
   padding-top: 0;
   border-top: 0;
 }
+/* Nothing above the points (no heading, payment icons off): no divider. */
+.ps-trust__points:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.ps-trust__box:empty {
+  display: none;
+}

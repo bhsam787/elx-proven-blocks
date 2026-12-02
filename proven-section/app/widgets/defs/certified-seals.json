@@ -1,0 +1,265 @@
+{
+  "name": "Certified quality seals",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Seals"
+    },
+    {
+      "type": "paragraph",
+      "content": "Only show certificates and awards you actually hold."
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "row",
+          "label": "Row of seals"
+        },
+        {
+          "value": "feature",
+          "label": "One seal with story"
+        }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (blank: hidden)",
+      "default": "Tested and certified"
+    },
+    {
+      "type": "checkbox",
+      "id": "popovers",
+      "label": "Explain each seal on tap (“What does this mean?”)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "more_label",
+      "label": "Explain button text",
+      "default": "What does this mean?"
+    },
+    {
+      "type": "range",
+      "id": "size",
+      "label": "Seal size",
+      "min": 40,
+      "max": 96,
+      "step": 4,
+      "default": 56,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Seal 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Seal image",
+      "info": "The certificate or award logo. Without an image a simple seal icon is shown."
+    },
+    {
+      "type": "text",
+      "id": "caption_1",
+      "label": "Caption (blank: hidden)",
+      "default": "Lab tested"
+    },
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "What it means",
+      "default": "Every batch is checked by an independent lab for quality and safety before it goes on sale."
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Learn more link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "tag_1",
+      "label": "Only on products tagged (blank: all)",
+      "default": "",
+      "info": "e.g. “seal:tuv” to show this seal on some products only."
+    },
+    {
+      "type": "header",
+      "content": "Seal 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Seal image",
+      "info": "The certificate or award logo. Without an image a simple seal icon is shown."
+    },
+    {
+      "type": "text",
+      "id": "caption_2",
+      "label": "Caption (blank: hidden)",
+      "default": "Safety certified"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "What it means",
+      "default": "Certified by an independent testing body against the official safety standard for this product."
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Learn more link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "tag_2",
+      "label": "Only on products tagged (blank: all)",
+      "default": "",
+      "info": "e.g. “seal:tuv” to show this seal on some products only."
+    },
+    {
+      "type": "header",
+      "content": "Seal 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Seal image",
+      "info": "The certificate or award logo. Without an image a simple seal icon is shown."
+    },
+    {
+      "type": "text",
+      "id": "caption_3",
+      "label": "Caption (blank: hidden)",
+      "default": "Quality guarantee"
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "What it means",
+      "default": "Made to last: if something isn't right, we replace it or refund you."
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Learn more link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "tag_3",
+      "label": "Only on products tagged (blank: all)",
+      "default": "",
+      "info": "e.g. “seal:tuv” to show this seal on some products only."
+    },
+    {
+      "type": "header",
+      "content": "Seal 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Seal image",
+      "info": "The certificate or award logo. Without an image a simple seal icon is shown."
+    },
+    {
+      "type": "text",
+      "id": "caption_4",
+      "label": "Caption (blank: hidden)",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "text_4",
+      "label": "What it means",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Learn more link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "tag_4",
+      "label": "Only on products tagged (blank: all)",
+      "default": "",
+      "info": "e.g. “seal:tuv” to show this seal on some products only."
+    },
+    {
+      "type": "header",
+      "content": "Story layout"
+    },
+    {
+      "type": "textarea",
+      "id": "story",
+      "label": "Story text",
+      "default": "Every product is checked against strict standards before it reaches you, so you know exactly what you're getting."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link text",
+      "default": "Learn more"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#1d4ed8"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    }
+  ]
+}

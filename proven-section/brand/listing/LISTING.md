@@ -7,13 +7,13 @@ ELX - Proven Section
 Store sections that already won real A/B tests
 
 ## Introduction (max 100 characters)
-Add sections proven in 682 winning A/B tests. Customize with a live preview, add to your theme in a click.
+Add sections proven in 846 winning A/B tests. Customize with a live preview, add it to your theme in minutes.
 
 ## Details (max 500 characters)
-Stop guessing what to put on your product page. Every section in ELX - Proven Section is a pattern that won controlled A/B tests on live stores: delivery dates, fit meters, review highlights, bundles, guarantees and more. Each one shows the tests behind it and the typical revenue lift. Make it yours in a visual editor with a live preview of your own products, then add it to any Online Store 2.0 theme in one click. No code, no theme edits.
+Stop guessing what to put on your product page. Every section in ELX - Proven Section is a pattern that won controlled A/B tests on live stores: delivery dates, fit meters, review highlights, bundles, guarantees and more. Each one shows the tests behind it and the typical revenue lift. Make it yours in a visual editor with a live preview of your own products, then add it to any Online Store 2.0 theme: one block, one pasted ID. No code, no theme edits.
 
 ## Features (max 80 characters each)
-- 20 sections, each backed by real winning A/B tests and their results
+- 63 sections, each backed by real winning A/B tests and their results
 - See the proof: tests won, brands, typical revenue lift, the original hypothesis
 - Visual editor with live preview on a sample store or your own products
 - Quick styles, undo, and one-click reset to the settings that won
@@ -28,7 +28,7 @@ Stop guessing what to put on your product page. Every section in ELX - Proven Se
 
 ## Screenshots (1600 × 900) and alt text
 1. Home: “Add the sections that already won real A/B tests” with the proof stats.
-2. Section library: 20 proven sections with tests won and typical lift.
+2. Section library: 63 proven sections with tests won and typical lift.
 3. Section page: preview on a sample store, the proof panel and the winning tests.
 4. Editor: settings with quick styles and a live preview of the section.
 5. Custom CSS studio: code editor with click-to-select on the live section.
@@ -45,5 +45,5 @@ A/B testing, conversion, product page, trust badges, delivery date, bundles, rev
 
 ## Notes for the reviewer
 - No billing yet: every section is free during early access.
-- To test: open any section in the library, click “Customize & add to my store”, then “Add to theme”. The block appears in the theme editor and reads its settings from the app.
+- To test: open any section in the library, click “Customize & add to my store”, then “Add to theme”. The block appears in the theme editor with the section ID ready to paste; save, and it reads its settings from the app.
 - Development store password: provided separately.

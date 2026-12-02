@@ -1,11 +1,20 @@
 (() => {
+  // Loaded once per page, even when several blocks of this type add the script.
+  const loaded = (window.__psLoaded = window.__psLoaded || {});
+  if (loaded["free-shipping-bar"]) return;
+  loaded["free-shipping-bar"] = 1;
   const roots = () => [...document.querySelectorAll("[data-ps-ship]")];
   const escape = (text) => text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-  function format(cents, currency) {
+  /** The shop's money format (PS.money), as Liquid's money filter shows it. Other market currencies: Intl. */
+  function money(cents, root) {
+    const currency = root.dataset.currency || "USD";
+    const rate = Number(window.Shopify?.currency?.rate || 1);
+    const ctx = { currency, money_format: rate === 1 ? root.dataset.money : "" };
+    if (window.PS?.money) return window.PS.money(cents, ctx);
     try {
-      return new Intl.NumberFormat(document.documentElement.lang || "en", { style: "currency", currency }).format(cents / 100);
-    } catch {
+      return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: "currency", currency }).format(cents / 100);
+    } catch (error) {
       return (cents / 100).toFixed(2);
     }
   }
@@ -17,6 +26,7 @@
   }
 
   function update(root, total, currency) {
+    if (currency) root.dataset.currency = currency;
     const goal = threshold(root);
     const left = Math.max(0, goal - total);
     const percent = goal > 0 ? Math.min(100, (total / goal) * 100) : 100;
@@ -28,7 +38,7 @@
     const message = root.querySelector(".ps-ship__msg--progress");
     const template = message?.dataset.template;
     if (message && template) {
-      message.innerHTML = escape(template).replace("{amount}", `<strong data-ps-ship-amount>${escape(format(left, currency))}</strong>`);
+      message.innerHTML = escape(template).replace("{amount}", `<strong data-ps-ship-amount>${escape(money(left, root))}</strong>`);
     }
   }
 
@@ -55,7 +65,7 @@
 
   // Themes announce cart changes in different ways: listen to the common
   // events, and watch the theme's own requests to the cart endpoints.
-  ["cart:updated", "cart:refresh", "cart:change", "cart-drawer:open", "ajaxProduct:added"].forEach((name) =>
+  ["cart:updated", "cart:update", "cart:refresh", "cart:change", "cart-drawer:open", "ajaxProduct:added"].forEach((name) =>
     document.addEventListener(name, refresh),
   );
   if (!window.__psShipFetch && window.fetch) {

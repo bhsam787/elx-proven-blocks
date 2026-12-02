@@ -109,3 +109,9 @@
     display: none;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .ps-bar__msg {
+    transform: none;
+    transition: opacity 0.2s linear, visibility 0.2s;
+  }
+}

@@ -7,21 +7,32 @@ import { sectionPreview, showcaseContext, thumbStage } from "../services/preview
 import {
   deleteWidget,
   duplicateWidget,
-  makeDefault,
   publishWidgets,
 } from "../services/widgets.server";
 import { addToThemeUrl, findSection } from "../sections/catalog";
+import { Pager } from "../components/Pager";
 import { PreviewFrame } from "../components/PreviewFrame";
 import { Icon } from "../components/Icon";
+import { PageHero } from "../components/PageHero";
 import { useActiveBlocks } from "../components/useActiveBlocks";
+import { AddToThemeLink, WidgetIdBox } from "../components/WidgetId";
 import type { Settings } from "../widgets/registry";
+import { getAnalyticsSummary } from "../services/analytics.server";
+
+const PER_PAGE = 10;
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
   const shop = await shopWithWidgets(session.shop);
   const context = showcaseContext();
+  // Pagination: render previews only for the current page.
+  const total = shop.widgets.length;
+  const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+  const asked = Number(new URL(request.url).searchParams.get("page")) || 1;
+  const page = Math.min(pages, Math.max(1, Math.floor(asked)));
+  const start = (page - 1) * PER_PAGE;
   const widgets = await Promise.all(
-    shop.widgets.map(async (widget) => {
+    shop.widgets.slice(start, start + PER_PAGE).map(async (widget) => {
       const section = findSection(widget.type);
       return {
         id: widget.id,
@@ -29,7 +40,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
         name: widget.name,
         type: widget.type,
         typeName: section?.name ?? widget.type,
-        isDefault: widget.isDefault,
         updatedAt: widget.updatedAt.toISOString(),
         addUrl: section ? addToThemeUrl(session.shop, process.env.SHOPIFY_API_KEY || "", section) : null,
         thumb: await sectionPreview(widget.type, context, {
@@ -40,7 +50,23 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       };
     }),
   );
-  return { widgets };
+  // Views and orders per widget, last 30 days (none before real data).
+  const stats = await getAnalyticsSummary(shop.id, "30d")
+    .then((summary) =>
+      summary.hasData
+        ? Object.fromEntries(
+            summary.widgets.map((w) => [w.id, { views: w.totals.views, orders: w.totals.orders }]),
+          )
+        : {},
+    )
+    .catch(() => ({}) as Record<string, { views: number; orders: number }>);
+  return {
+    widgets: widgets.map((widget) => ({ ...widget, stats: stats[widget.id] ?? null })),
+    page,
+    pages,
+    total,
+    start,
+  };
 };
 
 export const action = async ({ request }: ActionFunctionArgs) => {
@@ -51,7 +77,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   const intent = form.get("intent");
   if (intent === "delete") await deleteWidget(shop.id, id);
   else if (intent === "duplicate") await duplicateWidget(shop.id, id);
-  else if (intent === "default") await makeDefault(shop.id, id);
   else return { ok: false as const, error: "Unknown action" };
   try {
     await publishWidgets(admin, shop.id);
@@ -74,29 +99,9 @@ function timeAgo(iso: string) {
   return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }
 
-export function CopyCode({ code }: { code: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <button
-      type="button"
-      className="pv-code"
-      title="Copy widget ID"
-      onClick={() => {
-        navigator.clipboard?.writeText(code).then(() => {
-          setCopied(true);
-          shopify.toast.show(`Copied ${code}`);
-          setTimeout(() => setCopied(false), 1600);
-        });
-      }}
-    >
-      {code}
-      <Icon name={copied ? "check" : "copy"} size={14} />
-    </button>
-  );
-}
-
+/** Page numbers to show: first, last, current ±1, with gaps as null. */
 export default function Widgets() {
-  const { widgets } = useLoaderData<typeof loader>();
+  const { widgets, page, pages, total, start } = useLoaderData<typeof loader>();
   const fetcher = useFetcher<typeof action>();
   const blocks = useActiveBlocks();
   const [deleting, setDeleting] = useState<(typeof widgets)[number] | null>(null);
@@ -113,43 +118,71 @@ export default function Widgets() {
   const submit = (intent: string, id: string) => fetcher.submit({ intent, id }, { method: "post" });
 
   return (
-    <s-page heading="My sections" inlineSize="large">
+    <s-page heading="My sections">
       <s-button slot="primary-action" variant="primary" href="/app/library">
         Add a section
       </s-button>
       <div className="pv-stack">
-        {widgets.length === 0 ? (
-          <div className="pv-hero" style={{ padding: 0 }}>
-            <div className="pv-hero__main" style={{ gridTemplateColumns: "minmax(0,1fr)" }}>
-              <div className="pv-hero__copy">
-                <span className="pv-eyebrow">
-                  <span className="pv-eyebrow__dot" /> Nothing here yet
-                </span>
-                <h2 className="pv-hero__title">
-                  Your first <span className="pv-serif">proven</span> <span className="pv-brand">winner</span> is a click away
-                </h2>
-                <p className="pv-hero__lead">
-                  Pick a section from the library. We set it up with the defaults that won, you make it yours, then add it
-                  to your theme.
-                </p>
-                <div className="pv-hero__actions">
-                  <Link to="/app/library" className="pv-btn pv-btn--primary">
-                    Browse the library <Icon name="arrow" size={16} />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
+        {total === 0 ? (
+          <PageHero
+            id="pv-widgets-title"
+            eyebrow="Nothing here yet"
+            title={
+              <>
+                Your first <em>proven winner</em> is a click away
+              </>
+            }
+            lead="Pick a section from the library. We set it up with the defaults that won, you make it yours, then add it to your theme."
+            lines={[
+              { text: "Let's add your first section! I'll help you every step of the way.", pose: "wave" },
+              { text: "Not sure where to start? Trust badges and delivery dates win almost everywhere.", pose: "point" },
+            ]}
+          >
+            <Link to="/app/library" className="pv-pill pv-pill--primary">
+              Browse the library <Icon name="arrow" size={16} />
+            </Link>
+          </PageHero>
         ) : (
           <>
-            <s-banner tone="info">
-              Each section has an ID. A theme block with no ID shows your <strong>default</strong> section of that type,
-              so most stores never need it. To show a different one, paste its ID into the block&apos;s “Widget ID” field
-              in the theme editor.
+            <PageHero
+              id="pv-widgets-title"
+              eyebrow="My sections"
+              title={
+                <>
+                  Your <em>winning lineup</em>
+                </>
+              }
+              lead={`${total} proven ${total === 1 ? "section" : "sections"}, ready to sell. Put one on your theme or add your next winner.`}
+              lines={[
+                { text: "Click Add to theme and I'll copy the section ID for you!", pose: "point" },
+                { text: "One block, many sections: paste a different ID into each block.", pose: "music" },
+                { text: "Curious how they do? The Analytics page shows views, orders and revenue.", pose: "flip" },
+              ]}
+            >
+              <Link to="/app/library" className="pv-pill pv-pill--primary">
+                Add a section <Icon name="plus" size={15} />
+              </Link>
+              <Link to="/app/analytics" className="pv-pill pv-pill--secondary">
+                See analytics
+              </Link>
+            </PageHero>
+            <s-banner tone={blocks.state === "ready" && !blocks.onTheme ? "warning" : "info"}>
+              {blocks.state === "ready" &&
+                (blocks.onTheme ? (
+                  <>
+                    <strong>The ELX Proven Section block is on your theme.</strong>{" "}
+                  </>
+                ) : (
+                  <>
+                    <strong>The ELX Proven Section block isn&apos;t on your live theme yet.</strong>{" "}
+                  </>
+                ))}
+              Every section shows through one theme block, “ELX Proven Section”. Click <strong>Add to theme</strong>: we
+              copy the section&apos;s ID and open your theme editor with the block added. Paste the ID into the block and
+              save. Add the block once per section you want to show.
             </s-banner>
             <div className="pv-wlist">
               {widgets.map((widget, index) => {
-                const onTheme = blocks.active.has(widget.type);
                 return (
                   <article key={widget.id} className="pv-witem" style={{ animationDelay: `${index * 40}ms` }}>
                     <Link to={`/app/widgets/${widget.id}`} className="pv-witem__thumb" aria-label={`Edit ${widget.name}`}>
@@ -158,20 +191,20 @@ export default function Widgets() {
                     <div className="pv-witem__main">
                       <div className="pv-chips">
                         <span className="pv-chip">{widget.typeName}</span>
-                        {widget.isDefault && <span className="pv-chip pv-chip--growth">Default</span>}
-                        {blocks.state === "ready" &&
-                          (onTheme ? (
-                            <span className="pv-chip pv-chip--live">On your theme</span>
-                          ) : (
-                            <span className="pv-chip">Not on theme yet</span>
-                          ))}
                       </div>
                       <Link to={`/app/widgets/${widget.id}`} className="pv-witem__name">
                         {widget.name}
                       </Link>
+                      <WidgetIdBox code={widget.code} compact />
                       <div className="pv-witem__meta">
-                        <CopyCode code={widget.code} />
                         <span>Edited {timeAgo(widget.updatedAt)}</span>
+                        {widget.stats && (
+                          <Link to="/app/analytics" className="pv-an-mini" title="Last 30 days">
+                            <Icon name="trend" size={13} />
+                            {widget.stats.views.toLocaleString("en-US")} views · {widget.stats.orders.toLocaleString("en-US")}{" "}
+                            {widget.stats.orders === 1 ? "order" : "orders"}
+                          </Link>
+                        )}
                       </div>
                     </div>
                     <div className="pv-witem__actions">
@@ -179,21 +212,7 @@ export default function Widgets() {
                         Edit
                       </Link>
                       {widget.addUrl && (
-                        <a
-                          href={widget.addUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="pv-btn pv-btn--sm"
-                          onClick={() => {
-                            if (widget.isDefault) return;
-                            navigator.clipboard?.writeText(widget.code).catch(() => {});
-                            shopify.toast.show(`ID ${widget.code} copied: paste it into the block's Widget ID field`, {
-                              duration: 8000,
-                            });
-                          }}
-                        >
-                          Add to theme <Icon name="external" size={14} />
-                        </a>
+                        <AddToThemeLink code={widget.code} href={widget.addUrl} className="pv-btn pv-btn--sm" />
                       )}
                       <s-button variant="tertiary" icon="menu-horizontal" commandFor={`more-${widget.id}`} accessibilityLabel="More actions" />
                       <s-popover id={`more-${widget.id}`}>
@@ -201,11 +220,6 @@ export default function Widgets() {
                           <s-button variant="tertiary" onClick={() => submit("duplicate", widget.id)}>
                             Duplicate
                           </s-button>
-                          {!widget.isDefault && (
-                            <s-button variant="tertiary" onClick={() => submit("default", widget.id)}>
-                              Make default
-                            </s-button>
-                          )}
                           <s-button
                             variant="tertiary"
                             tone="critical"
@@ -223,14 +237,15 @@ export default function Widgets() {
                 );
               })}
             </div>
+            {pages > 1 && <Pager hrefFor={(n) => (n === 1 ? "/app/widgets" : `/app/widgets?page=${n}`)} page={page} pages={pages} total={total} start={start} shown={widgets.length} />}
           </>
         )}
       </div>
 
       <s-modal id="delete-widget" heading={deleting ? `Delete “${deleting.name}”?` : "Delete section?"} ref={modal}>
         <s-paragraph>
-          Theme blocks showing this section ({deleting?.code}) will show nothing
-          {deleting?.isDefault ? ", or your next section of this type if you have one" : ""}. You can&apos;t undo this.
+          ELX Proven Section blocks with the ID {deleting?.code} will show nothing on your store. You can&apos;t undo
+          this.
         </s-paragraph>
         <s-button
           slot="primary-action"

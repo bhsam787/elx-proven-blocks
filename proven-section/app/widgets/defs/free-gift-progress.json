@@ -1,0 +1,170 @@
+{
+  "name": "Free gift progress",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Gift"
+    },
+    {
+      "type": "number",
+      "id": "threshold",
+      "label": "Gift unlocks at (in your store currency)",
+      "default": 100,
+      "info": "The cart value the shopper must reach. Set it a little above your average order: winning tests used 65 to 70 €."
+    },
+    {
+      "type": "product",
+      "id": "gift_product",
+      "label": "Gift product",
+      "info": "The product shoppers get for free. Make it free in Shopify: Discounts → Create discount → “Buy X get Y” or “Amount off products” (100% off this product, minimum purchase = the amount above). Without a gift product the section only shows the progress."
+    },
+    {
+      "type": "text",
+      "id": "gift_name",
+      "label": "Gift name",
+      "default": "",
+      "info": "How you call it in the messages, e.g. “a cosy beanie”. Blank: the gift product's title."
+    },
+    {
+      "type": "text",
+      "id": "gift_options",
+      "label": "Gift options shoppers can pick",
+      "default": "",
+      "info": "Variant names of the gift product, separated by commas, e.g. “S, M”. Blank: every available variant (up to 3)."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_value",
+      "label": "Show what the gift is worth",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "value_text",
+      "label": "Worth text",
+      "default": "worth {value}",
+      "info": "{value}: the gift product's normal price."
+    },
+    {
+      "type": "header",
+      "content": "Messages"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Label",
+      "default": "Free gift"
+    },
+    {
+      "type": "text",
+      "id": "progress_text",
+      "label": "Before the gift is unlocked",
+      "default": "Spend {amount} more and get {gift} for free",
+      "info": "{amount}: what's left to spend. {gift}: the gift name."
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "For an empty cart",
+      "default": "Get {gift} for free on orders over {threshold}",
+      "info": "{threshold}: the amount above."
+    },
+    {
+      "type": "text",
+      "id": "unlocked_text",
+      "label": "Once unlocked",
+      "default": "Unlocked! Add {gift} to your order for free"
+    },
+    {
+      "type": "text",
+      "id": "choose_text",
+      "label": "Asking for an option",
+      "default": "Choose your option:"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "Add for free"
+    },
+    {
+      "type": "text",
+      "id": "added_text",
+      "label": "Once the gift is in the cart",
+      "default": "Your free gift is in the cart 🎁"
+    },
+    {
+      "type": "header",
+      "content": "Cart rules"
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_add",
+      "label": "Add the gift automatically",
+      "default": false,
+      "info": "Only works with a gift product that has one option. Off: shoppers add it with a tap, as in the winning tests. A gift the shopper removed is never added again."
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_remove",
+      "label": "Remove the gift when the cart drops below the amount",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#9d174d"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: soft tint of the accent)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

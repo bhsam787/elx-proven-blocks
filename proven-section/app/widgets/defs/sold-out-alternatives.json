@@ -1,0 +1,162 @@
+{
+  "name": "Sold-out alternatives",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows only when the size or colour a shopper picked is sold out, and hides again when they pick one in stock. Place it right below the buy button."
+    },
+    {
+      "type": "header",
+      "content": "Message"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Sold out, but these are in stock"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Supporting text",
+      "default": "Similar picks you can get right now.",
+      "info": "Blank: hidden."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_options",
+      "label": "First show this product's other sizes and colours that are in stock",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "options_label",
+      "label": "Label above those options",
+      "default": "Still in stock:"
+    },
+    {
+      "type": "header",
+      "content": "Similar products"
+    },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Where the products come from",
+      "options": [
+        {
+          "value": "related",
+          "label": "Shopify's similar products"
+        },
+        {
+          "value": "collection",
+          "label": "A collection you choose"
+        }
+      ],
+      "default": "related",
+      "info": "Similar products come from Shopify's product recommendations (you can fine-tune them in the free Search & Discovery app)."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Used when the products come from a collection."
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products shown",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2,
+      "info": "Two won in testing. Products that are sold out, or sold out in the shopper's size, are skipped."
+    },
+    {
+      "type": "text",
+      "id": "stock_label",
+      "label": "In-stock note",
+      "default": "In stock"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_add",
+      "label": "Show quick add button",
+      "default": true,
+      "info": "Quick add appears when the shopper's size is clear. Otherwise the button opens the product."
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Add button",
+      "default": "Add"
+    },
+    {
+      "type": "text",
+      "id": "added_label",
+      "label": "Added text",
+      "default": "Added"
+    },
+    {
+      "type": "text",
+      "id": "view_label",
+      "label": "Button when a size must be chosen",
+      "default": "View"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    }
+  ]
+}

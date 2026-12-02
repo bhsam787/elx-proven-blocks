@@ -57,6 +57,8 @@
   gap: 1px;
 }
 .ps-cats__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-weight: 650;
   letter-spacing: -0.01em;
   line-height: 1.3;
@@ -85,10 +87,20 @@
   color: #fff;
 }
 .ps-cats--overlay .ps-cats__title {
+  display: -webkit-box;
+  overflow: hidden;
   font-size: 1.1em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
+/* Long titles or count labels stay on the dark part of the photo. */
 .ps-cats--overlay .ps-cats__count {
+  overflow: hidden;
   color: rgba(255, 255, 255, 0.82);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .ps-cats--overlay .ps-cats__go {
   position: absolute;
@@ -141,11 +153,11 @@
     grid-auto-flow: column;
     grid-auto-columns: 62%;
     gap: 12px;
-    margin-inline: -16px;
-    padding: 4px 16px 6px;
+    margin-inline: -12px;
+    padding: 4px 12px 6px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: 16px;
+    scroll-padding-inline: 12px;
     scrollbar-width: none;
   }
   .ps-cats__list::-webkit-scrollbar {

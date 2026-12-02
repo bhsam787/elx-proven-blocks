@@ -1,5 +1,8 @@
-// Renders the theme extension's real Liquid blocks outside Shopify, so the
-// admin previews (and the QA screenshots) show exactly what shoppers get.
+// Renders the theme extension's real Liquid block (blocks/proven-section.liquid,
+// the one app block) outside Shopify, so the admin previews (and the QA
+// screenshots) show exactly what shoppers get. Each widget type is a Liquid
+// snippet (snippets/ps-s-<type>.liquid) or a JS section type
+// (assets/ps-<type>.js on top of assets/ps-core.js): docs/SECTION_CONTRACT.md.
 // Shopify-only filters and objects are imitated with sample data, or with
 // the merchant's own product when the admin passes one in.
 import fs from "node:fs";
@@ -15,18 +18,32 @@ const CANDIDATES = [
 ];
 export const EXTENSION_DIR =
   CANDIDATES.find((dir) => fs.existsSync(dir)) ?? CANDIDATES[1];
-const BLOCKS_DIR = path.join(EXTENSION_DIR, "blocks");
+const BLOCK_FILE = path.join(EXTENSION_DIR, "blocks", "proven-section.liquid");
+const SNIPPETS_DIR = path.join(EXTENSION_DIR, "snippets");
 const ASSETS_DIR = path.join(EXTENSION_DIR, "assets");
 const DEFS_CANDIDATES = [
   path.resolve(here, "../widgets/defs"),
   path.resolve(process.cwd(), "app/widgets/defs"),
 ];
 const DEFS_DIR = DEFS_CANDIDATES.find((dir) => fs.existsSync(dir)) ?? DEFS_CANDIDATES[1];
+/**
+ * Development only: extra folders with section types that aren't in the
+ * extension yet (PS_EXTRA_DIRS="/a:/b", each with defs/<type>.json and
+ * assets/ps-<type>.js|css, optionally snippets/). Lets a new type render in
+ * previews and QA before it ships.
+ */
+const EXTRA_DIRS = (process.env.PS_EXTRA_DIRS ?? "")
+  .split(path.delimiter)
+  .filter((dir) => dir && fs.existsSync(dir));
+const defsDirs = () => [DEFS_DIR, ...EXTRA_DIRS.map((dir) => path.join(dir, "defs"))];
+const assetDirs = () => [ASSETS_DIR, ...EXTRA_DIRS.map((dir) => path.join(dir, "assets"))];
+const snippetDirs = () => [SNIPPETS_DIR, ...EXTRA_DIRS.map((dir) => path.join(dir, "snippets"))];
+const findFile = (dirs, name) => dirs.map((dir) => path.join(dir, name)).find((file) => fs.existsSync(file)) ?? null;
 
 const SCHEMA_RE = /{%-?\s*schema\s*-?%}([\s\S]*?){%-?\s*endschema\s*-?%}/;
 
 const engine = new Liquid({
-  root: [path.join(EXTENSION_DIR, "snippets")],
+  root: snippetDirs(),
   extname: ".liquid",
   cache: process.env.NODE_ENV === "production",
   strictFilters: false,
@@ -100,6 +117,10 @@ engine.registerFilter("asset_url", (name) => `ps-asset:${name}`);
 engine.registerFilter("stylesheet_tag", () => "");
 engine.registerFilter("script_tag", () => "");
 engine.registerFilter("t", (key) => String(key));
+// Shopify's json escapes "<" and ">", so JSON can sit inside <script>.
+engine.registerFilter("json", (value) =>
+  (JSON.stringify(value ?? null) ?? "null").replace(/</g, "\\u003c").replace(/>/g, "\\u003e"),
+);
 engine.registerFilter("handleize", (text) =>
   String(text ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
 );
@@ -140,25 +161,54 @@ export function sampleImage(seed = "product", label = "") {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
-/** Every block in the extension with its parsed schema. */
-export function listBlocks() {
-  return fs
-    .readdirSync(BLOCKS_DIR)
-    .filter((file) => file.endsWith(".liquid"))
-    .map((file) => readBlock(file.replace(/\.liquid$/, "")));
+/** The generic app block's source (blocks/proven-section.liquid). */
+export function blockSource() {
+  return fs.readFileSync(BLOCK_FILE, "utf8");
 }
 
+/** A Liquid type's snippet (snippets/ps-s-<type>.liquid), or null for JS types. */
+function snippetFile(type) {
+  return findFile(snippetDirs(), `ps-s-${type}.liquid`);
+}
+
+/** True when the type renders in the browser (assets/ps-<type>.js on ps-core.js). */
+export function isJsType(type) {
+  return !snippetFile(type) && !!findFile(assetDirs(), `ps-${type}.js`);
+}
+
+/** Every section type that can render: a defs file plus a snippet or a JS renderer. */
+export function listTypes() {
+  const types = new Set();
+  for (const dir of defsDirs()) {
+    if (!fs.existsSync(dir)) continue;
+    for (const file of fs.readdirSync(dir)) if (file.endsWith(".json")) types.add(file.replace(/\.json$/, ""));
+  }
+  return [...types].filter((type) => snippetFile(type) || isJsType(type)).sort();
+}
+
+/** Every section type with its schema-like info (QA scripts). */
+export function listBlocks() {
+  return listTypes().map((type) => readBlock(type));
+}
+
+/**
+ * One section type: `source` is its markup source (the Liquid snippet, or the
+ * JS renderer for JS types), `schema` names its stylesheet and script, `defs`
+ * is its settings form (app/widgets/defs/<type>.json).
+ */
 export function readBlock(handle) {
-  const file = path.join(BLOCKS_DIR, `${handle}.liquid`);
-  const source = fs.readFileSync(file, "utf8");
-  const match = source.match(SCHEMA_RE);
-  const schema = match ? JSON.parse(match[1]) : { name: handle, settings: [] };
-  // The real settings live in the app (app/widgets/defs); the theme block
-  // itself only has a widget ID.
-  const defsFile = path.join(DEFS_DIR, `${handle}.json`);
-  const defs = fs.existsSync(defsFile)
-    ? JSON.parse(fs.readFileSync(defsFile, "utf8"))
-    : { name: schema.name, settings: schema.settings ?? [] };
+  const snippet = snippetFile(handle);
+  const script = findFile(assetDirs(), `ps-${handle}.js`);
+  const style = findFile(assetDirs(), `ps-${handle}.css`);
+  const source = snippet ? fs.readFileSync(snippet, "utf8") : script ? fs.readFileSync(script, "utf8") : "";
+  const defsFile = findFile(defsDirs(), `${handle}.json`);
+  const defs = defsFile ? JSON.parse(fs.readFileSync(defsFile, "utf8")) : { name: handle, settings: [] };
+  const schema = {
+    name: defs.name ?? handle,
+    stylesheet: style ? `ps-${handle}.css` : undefined,
+    javascript: script ? `ps-${handle}.js` : undefined,
+    js: !snippet && !!script,
+  };
   return { handle, source, schema, defs };
 }
 
@@ -174,8 +224,8 @@ export function defaultSettings(schema) {
 }
 
 function readAsset(name) {
-  const file = path.join(ASSETS_DIR, name);
-  return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
+  const file = findFile(assetDirs(), name);
+  return file ? fs.readFileSync(file, "utf8") : "";
 }
 
 // Curated sample photos (public/samples), served by the app at /samples/.
@@ -183,112 +233,118 @@ const SAMPLES_DIR = [path.resolve(here, "../../public/samples"), path.resolve(pr
   fs.existsSync(dir),
 );
 /**
- * The sample stores merchants can preview sections in (photos in
- * public/samples[/<store>]). Fashion is the default.
+ * The one demo store every preview uses ("Northwind", photos in public/samples).
+ * Extra photos for sections live in public/samples/demo/ (prompts in
+ * public/samples/IMAGE_PROMPTS.md); until they exist, previews fall back to
+ * the product photos.
  */
-export const SAMPLE_STORES = {
-  fashion: {
-    label: "Fashion",
-    shop: "Northwind",
-    dir: "",
-    product: { title: "Everyday Merino Hoodie", type: "Hoodie", price: 5900, compare: 7900, variant: "M / Forest", option: ["Size", ["S", "M", "L", "XL"], 1] },
-    recs: [
-      ["Merino Beanie", 2900, null, "rec-beanie.jpg"],
-      ["Trail Joggers", 6900, 8900, "rec-joggers.jpg"],
-      ["Organic Tee", 3500, null, "rec-tee.jpg"],
-      ["Wool Socks 3-pack", 1900, 2400, "rec-socks.jpg"],
-    ],
-    collections: [
-      ["Hoodies", "col-hoodies.jpg"],
-      ["T-shirts", "col-tshirts.jpg"],
-      ["Joggers", "col-joggers.jpg"],
-      ["Accessories", "col-accessories.jpg"],
-      ["New in", "col-new-in.jpg"],
-      ["Sale", "col-sale.jpg"],
-    ],
-    description: "Soft, breathable merino you can wear every day. Free shipping over €50 and free 30-day returns.",
-    callouts: null,
-  },
-  beauty: {
-    label: "Beauty",
-    shop: "Lumea",
-    dir: "beauty/",
-    product: { title: "Glow Renewal Serum", type: "Serum", price: 4200, compare: 5600, variant: "30 ml", option: ["Size", ["15 ml", "30 ml", "50 ml"], 1] },
-    recs: [
-      ["Barrier Repair Cream", 3800, null, "rec-1.jpg"],
-      ["Pink Clay Mask", 2600, 3200, "rec-2.jpg"],
-      ["Tinted Lip Balm Duo", 1800, null, "rec-3.jpg"],
-      ["Jade Facial Roller", 2400, null, "rec-4.jpg"],
-    ],
-    collections: [
-      ["Serums", "col-1.jpg"],
-      ["Moisturisers", "col-2.jpg"],
-      ["Masks", "col-3.jpg"],
-      ["Body care", "col-4.jpg"],
-      ["New in", "col-5.jpg"],
-      ["Gift sets", "col-6.jpg"],
-    ],
-    description: "15% vitamin C with hyaluronic acid for brighter, plumper skin in four weeks. Vegan and cruelty-free.",
-    callouts: {
-      eyebrow: "Made to work",
-      heading: "Every detail, designed for your skin",
-      spots: [
-        [48, 15, "Precision dropper", "One squeeze, exactly the right dose. No waste."],
-        [56, 30, "Airtight collar", "Keeps the vitamin C fresh for months after opening."],
-        [37, 53, "UV-filter glass", "Frosted glass protects the formula from light."],
-        [58, 72, "Fully recyclable", "Glass, cap and box all go in household recycling."],
-      ],
-    },
-  },
-  home: {
-    label: "Home",
-    shop: "Haven",
-    dir: "home/",
-    product: { title: "Sage Ceramic Table Lamp", type: "Lamp", price: 8900, compare: 11900, variant: "Sage / EU plug", option: ["Colour", ["Sage", "Oat", "Terracotta"], 0] },
-    recs: [
-      ["Linen Cushion", 3900, null, "rec-1.jpg"],
-      ["Terracotta Vase", 4500, 5900, "rec-2.jpg"],
-      ["Amber Soy Candle", 2800, null, "rec-3.jpg"],
-      ["Chunky Knit Throw", 7900, null, "rec-4.jpg"],
-    ],
-    collections: [
-      ["Lighting", "col-1.jpg"],
-      ["Textiles", "col-2.jpg"],
-      ["Ceramics", "col-3.jpg"],
-      ["Candles", "col-4.jpg"],
-      ["New in", "col-5.jpg"],
-      ["Sale", "col-6.jpg"],
-    ],
-    description: "Hand-thrown stoneware with a speckled sage glaze and a natural linen shade. Each one is unique.",
-    callouts: {
-      eyebrow: "Made by hand",
-      heading: "Every detail, designed to last",
-      spots: [
-        [47, 21, "Natural linen shade", "Diffuses a warm, soft glow that's easy on the eyes."],
-        [67, 26, "Tapered drum", "Throws light down onto the table and up to the ceiling."],
-        [41, 63, "Glazed stoneware", "Thrown by hand with a speckled glaze: no two are alike."],
-        [68, 88, "Inline dimmer", "Set the mood with the dimmer on the cord."],
-      ],
-    },
-  },
+export const DEMO_STORE = {
+  shop: "Northwind",
+  product: { title: "Everyday Merino Hoodie", type: "Hoodie", price: 5900, compare: 7900, variant: "M", option: ["Size", ["S", "M", "L", "XL"], 1], soldOut: [3] },
+  recs: [
+    ["Merino Beanie", 2900, null, "rec-beanie.jpg"],
+    ["Trail Joggers", 6900, 8900, "rec-joggers.jpg"],
+    ["Organic Tee", 3500, null, "rec-tee.jpg"],
+    ["Wool Socks 3-pack", 1900, 2400, "rec-socks.jpg"],
+  ],
+  collections: [
+    ["Hoodies", "col-hoodies.jpg"],
+    ["T-shirts", "col-tshirts.jpg"],
+    ["Joggers", "col-joggers.jpg"],
+    ["Accessories", "col-accessories.jpg"],
+    ["New in", "col-new-in.jpg"],
+    ["Sale", "col-sale.jpg"],
+  ],
+  description: "Soft, breathable merino you can wear every day. Free shipping over €50 and free 30-day returns.",
 };
 
 /** A sample photo's path (relative: previews set <base>), or an illustration. */
 function photo(file, seed) {
-  return SAMPLES_DIR && fs.existsSync(path.join(SAMPLES_DIR, file)) ? `samples/${file}` : sampleImage(seed);
+  const list = Array.isArray(file) ? file : [file];
+  const found = SAMPLES_DIR && list.find((name) => fs.existsSync(path.join(SAMPLES_DIR, name)));
+  return found ? `samples/${found}` : sampleImage(seed ?? String(list[0]));
 }
 /** Media settings a sample preview fills in when the merchant left them blank. */
 const SAMPLE_MEDIA = {
   "video-spotlight": { poster: "video-poster.jpg" },
   "feature-callouts": { image: "callouts.jpg" },
+  "why-loved": { image_1: "product-2.jpg", image_2: "product-3.jpg", image_3: "product-4.jpg", image_4: "callouts.jpg" },
   "review-highlights": { avatar_1: "avatars/avatar-5.jpg", avatar_2: "avatars/avatar-2.jpg", avatar_3: "avatars/avatar-3.jpg" },
+  "expert-pick": { portrait: ["demo/expert.jpg", "avatars/avatar-5.jpg"] },
+  "customer-photos": {
+    image_1: ["demo/ugc-1.jpg", "product-2.jpg"],
+    image_2: ["demo/ugc-2.jpg", "product-3.jpg"],
+    image_3: ["demo/ugc-3.jpg", "callouts.jpg"],
+    image_4: ["demo/ugc-4.jpg", "product-4.jpg"],
+    image_5: ["demo/ugc-5.jpg", "video-poster.jpg"],
+    image_6: ["demo/ugc-6.jpg", "product-1.jpg"],
+  },
+  "scenario-switcher": {
+    image_1: ["demo/scene-1.jpg", "product-2.jpg"],
+    image_2: ["demo/scene-2.jpg", "product-3.jpg"],
+    image_3: ["demo/scene-3.jpg", "product-4.jpg"],
+    image_4: ["demo/scene-4.jpg", "callouts.jpg"],
+  },
+  "shop-the-look": { image: ["demo/look.jpg", "video-poster.jpg"] },
+  "split-hero": { image_1: ["demo/hero-original.jpg", "product-2.jpg"], image_2: ["demo/hero-pro.jpg", "product-4.jpg"] },
+  "promo-banner": { image: ["demo/promo-banner.jpg"] },
+  "whats-inside": {
+    hero_image: ["demo/inside-hero.jpg"],
+    image_1: ["demo/inside-1.jpg"],
+    image_2: ["demo/inside-2.jpg"],
+    image_3: ["demo/inside-3.jpg"],
+    image_4: ["demo/inside-4.jpg"],
+  },
+  "product-finder": {
+    tile_1_image: ["demo/finder-1.jpg"],
+    tile_2_image: ["demo/finder-2.jpg"],
+    tile_3_image: ["demo/finder-3.jpg"],
+    tile_4_image: ["demo/finder-4.jpg"],
+  },
 };
+
+const MONEY_FORMATS = {
+  EUR: "{{amount_with_comma_separator}} €",
+  USD: "${{amount}}",
+  GBP: "£{{amount}}",
+  CHF: "CHF {{amount_with_apostrophe_separator}}",
+  CAD: "${{amount}}",
+  AUD: "${{amount}}",
+};
+
+/**
+ * Variants for JS section types (Liquid types keep the sample product's
+ * empty variant list, so their previews stay as they were).
+ */
+function sampleVariants(context) {
+  const product = context.product;
+  const [, values = [], selected = 0] = context.option ?? [];
+  const base = product.selected_or_first_available_variant ?? {};
+  // Stock like the selected variant (7 left) so stock-aware sections show; sold-out sizes have 0.
+  const stock = { inventory_management: base.inventory_management ?? "shopify", inventory_policy: "deny" };
+  if (!values.length) return [{ id: base.id ?? 11, title: base.title ?? "Default Title", price: product.price, compare_at_price: product.compare_at_price, available: true, option1: base.title ?? "Default Title", option2: null, option3: null, ...stock, inventory_quantity: base.inventory_quantity ?? 7 }];
+  return values.map((value, index) => {
+    const soldOut = (DEMO_STORE.product.soldOut ?? []).includes(index) && index !== selected;
+    return {
+    ...stock,
+    inventory_quantity: index === selected ? (base.inventory_quantity ?? 7) : soldOut ? 0 : 12 + index * 5,
+    id: index === selected ? (base.id ?? 11) : 20 + index,
+    title: value,
+    price: product.price,
+    compare_at_price: product.compare_at_price,
+    available: !soldOut,
+    option1: value,
+    option2: null,
+    option3: null,
+    };
+  });
+}
 
 /** Sample store data; `overrides` swaps in the merchant's own product. */
 export function sampleContext(overrides = {}) {
-  const store = SAMPLE_STORES[overrides.store] ?? SAMPLE_STORES.fashion;
+  const store = DEMO_STORE;
   const images = [1, 2, 3, 4].map((n) => ({
-    src: photo(`${store.dir}product-${n}.jpg`, `product-${n}`),
+    src: photo(`product-${n}.jpg`, `product-${n}`),
     alt: "Product photo",
     width: 600,
     height: 600,
@@ -326,12 +382,12 @@ export function sampleContext(overrides = {}) {
       handle: title.toLowerCase().replace(/\W+/g, "-"),
       url: "#",
       products_count: 12 + index * 7,
-      featured_image: { src: photo(`${store.dir}${file}`, `collection-${title}`), alt: title, width: 800, height: 1000 },
-      image: { src: photo(`${store.dir}${file}`, `collection-${title}`), alt: title, width: 800, height: 1000 },
+      featured_image: { src: photo(file, `collection-${title}`), alt: title, width: 800, height: 1000 },
+      image: { src: photo(file, `collection-${title}`), alt: title, width: 800, height: 1000 },
     }),
   );
   const recommendations = store.recs
-    .map(([title, price, compare, file]) => ({ title, price, compare_at_price: compare, seed: title, file: `${store.dir}${file}` }))
+    .map(([title, price, compare, file]) => ({ title, price, compare_at_price: compare, seed: title, file }))
     .map((item, index) => ({
     id: 100 + index,
     title: item.title,
@@ -346,12 +402,12 @@ export function sampleContext(overrides = {}) {
   return {
     /** Sample data (not the merchant's store): previews may fill in media. */
     isSample: !overrides.product && !overrides.shopName,
-    sampleStore: overrides.store && SAMPLE_STORES[overrides.store] ? overrides.store : "fashion",
     description: store.description,
     option: store.product.option,
     shop: {
       name: overrides.shopName ?? store.shop,
       currency: overrides.currency ?? "EUR",
+      money_format: MONEY_FORMATS[overrides.currency ?? "EUR"] ?? `{{amount}} ${overrides.currency ?? "EUR"}`,
       enabled_payment_types: ["visa", "master", "american_express", "paypal", "apple_pay", "google_pay", "klarna"],
     },
     product,
@@ -366,40 +422,25 @@ export function sampleContext(overrides = {}) {
       ],
     },
     request: { page_type: "product", locale: { iso_code: "en" }, design_mode: false },
-    routes: { cart_url: "#", cart_add_url: "#", root_url: "/" },
+    routes: { cart_url: "#", cart_add_url: "#", root_url: "/", product_recommendations_url: "/recommendations/products" },
   };
 }
 
-function withSampleMedia(handle, settings, context, defaults = {}) {
+function withSampleMedia(handle, settings, context) {
   if (!context.isSample || !SAMPLE_MEDIA[handle]) return settings;
-  const store = SAMPLE_STORES[context.sampleStore] ?? SAMPLE_STORES.fashion;
   const filled = { ...settings };
   for (const [key, file] of Object.entries(SAMPLE_MEDIA[handle])) {
-    const shared = file.startsWith("avatars/");
-    if (!filled[key]) filled[key] = photo(shared ? file : `${store.dir}${file}`, file);
-  }
-  // Callout dots and texts that the merchant hasn't changed follow the
-  // sample store's photo.
-  if (handle === "feature-callouts" && store.callouts) {
-    const untouched = (key) => filled[key] === defaults[key];
-    if (untouched("eyebrow")) filled.eyebrow = store.callouts.eyebrow;
-    if (untouched("heading")) filled.heading = store.callouts.heading;
-    store.callouts.spots.forEach(([x, y, title, text], index) => {
-      const n = index + 1;
-      if (untouched(`x_${n}`) && untouched(`y_${n}`)) {
-        filled[`x_${n}`] = x;
-        filled[`y_${n}`] = y;
-      }
-      if (untouched(`title_${n}`)) filled[`title_${n}`] = title;
-      if (untouched(`text_${n}`)) filled[`text_${n}`] = text;
-    });
+    if (filled[key]) continue;
+    const src = photo(file);
+    // Optional photos that don't exist yet stay empty (the section's own fallback).
+    if (!src.startsWith("data:") || !Array.isArray(file) || file.length > 1) filled[key] = src;
   }
   return filled;
 }
 
 /** The block's markup with the given settings (as saved in the app). */
 export async function renderBlockHtml(handle, { settings = {}, context = sampleContext(), css = "" } = {}) {
-  const { source, schema, defs } = readBlock(handle);
+  const { schema, defs } = readBlock(handle);
   currentCurrency = context.shop?.currency ?? "EUR";
   const code = "PREVIEW";
   // What the storefront reads from the app metafield, for this one widget.
@@ -408,11 +449,10 @@ export async function renderBlockHtml(handle, { settings = {}, context = sampleC
       proven: {
         widgets: {
           value: {
-            defaults: { [handle]: code },
             widgets: {
               [code]: {
                 type: handle,
-                s: withSampleMedia(handle, { ...defaultSettings(defs), ...settings }, context, defaultSettings(defs)),
+                s: withSampleMedia(handle, { ...defaultSettings(defs), ...settings }, context),
                 css,
               },
             },
@@ -421,15 +461,25 @@ export async function renderBlockHtml(handle, { settings = {}, context = sampleC
       },
     },
   };
-  const block = { id: `preview-${handle}`, type: handle, shopify_attributes: "", settings: { widget_id: "" } };
-  const html = await engine.parseAndRender(source, { ...context, app, block });
+  const block = { id: `preview-${handle}`, type: "proven-section", shopify_attributes: "", settings: { widget_id: code } };
+  let scope = { ...context, app, block };
+  // Like the storefront: every type sees the product's variants.
+  if (!context.product?.variants?.length) {
+    scope = { ...scope, product: { ...context.product, variants: sampleVariants(context), options: [context.option?.[0] ?? "Title"], tags: [] } };
+  }
+  // Shopify objects (shop, cart, request, routes…) are global: snippets see them too.
+  const rendered = await engine.parseAndRender(blockSource(), scope, { globals: scope });
+  // Stylesheets and scripts are inlined into the preview document instead.
+  const html = rendered.replace(/<script src="ps-asset:[^"]*"[^>]*><\/script>/g, "");
   return { html, schema, defs };
 }
 
-/** CSS and JS a block needs (base + its own files). */
+/** CSS and JS a block needs: base CSS, ps-core.js and the type's own files. */
 export function blockAssets(schema) {
   const css = readAsset("ps-base.css") + "\n" + (schema.stylesheet ? readAsset(schema.stylesheet) : "");
-  const js = schema.javascript ? readAsset(schema.javascript) : "";
+  const own = schema.javascript ? readAsset(schema.javascript) : "";
+  // The storefront block always loads ps-core.js (analytics, PS helpers), Liquid types too.
+  const js = `${readAsset("ps-core.js")}\n;\n${own}`;
   return { css, js };
 }
 
@@ -437,60 +487,143 @@ const STAGE_CSS = `
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:#1c1b1f;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
-.stage{padding:28px 32px}
+body.is-demo{min-height:560px}
+a{color:inherit}
+.stage{display:block;padding:28px 32px}
 .stage--bare{padding:20px}
+.demo-head{border-bottom:1px solid #eeedf0;background:#fff}
+.demo-head__in{display:flex;align-items:center;gap:28px;max-width:1120px;margin:0 auto;padding:14px 32px}
+.demo-logo{font-weight:800;font-size:19px;letter-spacing:-.03em;text-decoration:none;color:#14231b}
+.demo-logo--sm{font-size:15px}
+.demo-nav{display:flex;gap:22px;font-size:13.5px;color:#56525e}
+.demo-nav a{text-decoration:none}
+.demo-nav a:hover{color:#1c1b1f}
+.demo-head__icons{display:flex;gap:4px;margin-left:auto}
+.demo-icon{position:relative;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:#1c1b1f;cursor:pointer;text-decoration:none;font:inherit}
+.demo-icon:hover{background:#f3f3f1}
+.demo-head__menu{display:none}
+.demo-cart__count{position:absolute;top:2px;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#14231b;color:#fff;font-size:10.5px;font-weight:700;line-height:17px;text-align:center}
+.demo-cart__count[hidden]{display:none}
+.demo-cart__count.is-bump{animation:demo-bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes demo-bump{40%{transform:scale(1.45)}}
+.demo-foot{border-top:1px solid #eeedf0;background:#faf9f7;color:#77737f;font-size:12.5px}
+.demo-foot__in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;max-width:1120px;margin:0 auto;padding:16px 32px}
 .pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;max-width:1040px;margin:0 auto;align-items:start}
 .pdp__media{border-radius:14px;overflow:hidden;background:#f3f3f1;aspect-ratio:1}
-.pdp__media img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp__media img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s}
 .pdp__thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
-.pdp__thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
-.pdp__info{display:flex;flex-direction:column;gap:10px}
+.pdp__thumb{padding:0;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer;overflow:hidden;transition:border-color .15s}
+.pdp__thumb.is-on{border-color:#1c1b1f}
+.pdp__thumbs img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.pdp__info{display:flex;flex-direction:column;gap:10px;min-width:0}
 .pdp__vendor{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#77737f}
 .pdp__title{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:650}
 .pdp__stars{display:flex;align-items:center;gap:6px;font-size:13px;color:#56525e}
 .pdp__stars b{color:#e0a100;letter-spacing:1px}
 .pdp__price{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:600}
 .pdp__price s{font-size:15px;color:#8d8994;font-weight:400}
-.pdp__label{font-size:13px;font-weight:600;margin-top:4px}
+.pdp__form{display:flex;flex-direction:column;gap:10px;margin:0}
+.pdp__opts{margin:0;padding:0;border:0;min-width:0}
+.pdp__label{padding:0;margin-bottom:8px;font-size:13px;font-weight:600}
+.pdp__label span{font-weight:400;color:#56525e}
 .pdp__pills{display:flex;gap:8px;flex-wrap:wrap}
-.pdp__pills span{padding:7px 14px;border:1px solid #d8d6dc;border-radius:999px;font-size:13px}
-.pdp__pills span.on{border-color:#1c1b1f;background:#1c1b1f;color:#fff}
-.pdp__atc{margin-top:6px;padding:14px;border-radius:10px;background:#1c1b1f;color:#fff;text-align:center;font-weight:600;font-size:15px}
+.pdp__pill{position:relative;cursor:pointer}
+.pdp__pill input{position:absolute;opacity:0;pointer-events:none}
+.pdp__pill span{display:inline-block;min-width:44px;padding:7px 14px;border:1px solid #d8d6dc;border-radius:999px;font-size:13px;text-align:center;transition:border-color .15s,background .15s,color .15s}
+.pdp__pill:hover span{border-color:#1c1b1f}
+.pdp__pill input:checked+span{border-color:#1c1b1f;background:#1c1b1f;color:#fff}
+.pdp__pill input:focus-visible+span{outline:2px solid #1c1b1f;outline-offset:2px}
+.pdp__pill.is-out span{color:#a19ea8;text-decoration:line-through}
+.pdp__buy{display:flex;gap:10px;margin-top:6px}
+.pdp__qty{display:flex;align-items:center;border:1px solid #d8d6dc;border-radius:10px}
+.pdp__qty button{width:36px;height:100%;border:0;background:none;font-size:17px;cursor:pointer;color:#1c1b1f}
+.pdp__qty input{width:34px;border:0;background:none;font:inherit;font-weight:600;text-align:center;-moz-appearance:textfield}
+.pdp__qty input::-webkit-inner-spin-button{display:none}
+.pdp__atc{display:block;flex:1;padding:14px;border:0;border-radius:10px;background:#1c1b1f;color:#fff;text-align:center;font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:opacity .15s,transform .1s}
+.pdp__atc:active{transform:scale(.99)}
+.pdp__atc:disabled{background:#c9c7cd;cursor:not-allowed}
+.pdp__atc.is-busy{opacity:.6}
 .pdp__desc{color:#6a6672;font-size:13.5px}
-.page-head{display:flex;justify-content:space-between;align-items:center;padding:14px 32px;border-bottom:1px solid #eeedf0;font-weight:700;letter-spacing:-.01em}
-.page-head span{display:flex;gap:18px;font-weight:500;font-size:13px;color:#6a6672}
 .cart{max-width:760px;margin:0 auto;display:grid;gap:14px}
 .cart h1{margin:0;font-size:24px;letter-spacing:-.02em}
-.cart__line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
+.cart__line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
+.cart__line>span{display:grid;gap:2px}
+.cart__line small{color:#77737f}
 .cart__line img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.cart__qty{display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+.cart__qty button{width:26px;height:26px;border:1px solid #d8d6dc;border-radius:50%;background:#fff;cursor:pointer;font:inherit;line-height:1}
+.cart__qty em{min-width:16px;font-style:normal;text-align:center}
 .cart__total{display:flex;justify-content:space-between;font-weight:650;font-size:16px}
-.ps-highlight{position:relative;outline:2px dashed color-mix(in srgb,#7c5cff 55%,transparent);outline-offset:6px;border-radius:10px}
+.demo-empty{margin:18px 0;color:#77737f;text-align:center}
+.demo-drawer{position:fixed;inset:0;z-index:30}
+.demo-drawer[hidden]{display:none}
+.demo-drawer__scrim{position:absolute;inset:0;background:rgba(20,20,24,.4);opacity:0;transition:opacity .2s}
+.demo-drawer__panel{position:absolute;top:0;right:0;bottom:0;display:flex;flex-direction:column;width:min(380px,92%);background:#fff;box-shadow:-20px 0 40px -20px rgba(0,0,0,.35);transform:translateX(100%);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.demo-drawer.is-open .demo-drawer__scrim{opacity:1}
+.demo-drawer.is-open .demo-drawer__panel{transform:none}
+.demo-drawer__head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #eeedf0;font-size:16px}
+.demo-drawer__lines{flex:1;overflow:auto;padding:0 18px;max-height:420px}
+.demo-drawer__foot{display:grid;gap:10px;padding:16px 18px;border-top:1px solid #eeedf0}
+.demo-drawer__view{text-align:center;font-size:13px;color:#56525e}
+.demo-toast{position:absolute;left:50%;z-index:40;max-width:min(420px,90%);padding:10px 16px;border-radius:999px;background:#14231b;color:#fff;font-size:13px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);transform:translate(-50%,8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.demo-toast.is-on{opacity:1;transform:translate(-50%,0)}
+.ps-highlight{position:relative;outline:1.5px dashed rgba(252,76,2,.45);outline-offset:6px;border-radius:10px}
+.ps-highlight--flush{outline-offset:-2px;border-radius:0}
 .section-page{max-width:1120px;margin:0 auto}
 .mini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
 .mini__img{width:150px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
 .mini .pdp__info{gap:8px}
+.mini .pdp__atc{flex:none}
 .mini__block{position:relative;margin-top:4px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #fc4c02,0 12px 26px -14px rgba(252,76,2,.55)}
-@media (max-width:700px){.stage{padding:16px}.pdp{grid-template-columns:1fr;gap:18px}.page-head{padding:12px 16px}.page-head span{display:none}.pdp__title{font-size:22px}}
+@media (max-width:700px){.stage{padding:16px}.pdp{grid-template-columns:1fr;gap:18px}.demo-head__in{gap:10px;padding:10px 12px}.demo-nav,.demo-head__user{display:none}.demo-head__menu{display:inline-grid}.demo-logo{font-size:17px}.demo-foot__in{padding:14px 16px}.pdp__title{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 `;
+
+const esc = (text) => String(text ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+/** The demo product's variants (the same ids the section types see). */
+function demoVariants(context) {
+  return context.product.variants?.length ? context.product.variants : sampleVariants(context);
+}
 
 function productStage(context, blockHtml, highlight) {
   const p = context.product;
   const money = (cents) => moneyIn(context, cents);
-  const img = (image) => `<img src="${imageSrc(image)}" alt="">`;
+  const [optionName = "Size", values = ["S", "M", "L", "XL"], selected = 1] = context.option ?? [];
+  const variants = demoVariants(context);
+  const current = variants[selected] ?? variants[0];
+  const images = p.images.slice(0, 4);
   return `<div class="pdp">
-  <div><div class="pdp__media">${img(p.featured_image)}</div><div class="pdp__thumbs">${p.images.slice(0, 4).map(img).join("")}</div></div>
+  <div class="pdp__gallery"><div class="pdp__media"><img data-demo-main src="${imageSrc(p.featured_image)}" alt="${esc(p.title)}" width="800" height="800"></div><div class="pdp__thumbs">${images
+    .map(
+      (image, index) =>
+        `<button type="button" class="pdp__thumb${index === 0 ? " is-on" : ""}" data-demo-thumb="${imageSrc(image)}" aria-label="Photo ${index + 1}"><img src="${imageSrc(image)}" alt="" width="200" height="200"></button>`,
+    )
+    .join("")}</div></div>
   <div class="pdp__info">
-    <div class="pdp__vendor">${p.vendor ?? ""}</div>
-    <h1 class="pdp__title">${p.title}</h1>
+    <div class="pdp__vendor">${esc(p.vendor ?? "")}</div>
+    <h1 class="pdp__title">${esc(p.title)}</h1>
     <div class="pdp__stars"><b>★★★★★</b> 4.8 · 1,284 reviews</div>
-    <div class="pdp__price">${money(p.price)}${p.compare_at_price > p.price ? ` <s>${money(p.compare_at_price)}</s>` : ""}</div>
-    <div class="pdp__label">${(context.option ?? ["Size"])[0]}</div>
-    <div class="pdp__pills">${((context.option ?? ["Size", ["S", "M", "L", "XL"], 1])[1])
-      .map((value, index) => `<span${index === (context.option ?? [0, 0, 1])[2] ? ' class="on"' : ""}>${value}</span>`)
-      .join("")}</div>
-    <div class="pdp__atc">Add to cart</div>
-    <div class="${highlight ? "ps-highlight" : ""}">${blockHtml}</div>
-    <p class="pdp__desc">${context.description ?? "Thoughtfully made and built to last. Free shipping on orders over €50 and free 30-day returns."}</p>
+    <div class="pdp__price" data-demo-price>${money(current?.price ?? p.price)}${p.compare_at_price > p.price ? ` <s>${money(p.compare_at_price)}</s>` : ""}</div>
+    <form class="pdp__form" action="/cart/add" method="post" data-demo-form>
+      <input type="hidden" name="id" value="${current?.id ?? 11}">
+      <fieldset class="pdp__opts" data-variant-picker>
+        <legend class="pdp__label">${esc(optionName)}: <span data-demo-option>${esc(values[selected] ?? "")}</span></legend>
+        <div class="pdp__pills">${values
+          .map((value, index) => {
+            const variant = variants[index];
+            const out = variant && variant.available === false;
+            return `<label class="pdp__pill${out ? " is-out" : ""}"><input type="radio" name="${esc(optionName)}" value="${esc(value)}" data-variant="${variant?.id ?? ""}"${index === selected ? " checked" : ""}><span>${esc(value)}</span></label>`;
+          })
+          .join("")}</div>
+      </fieldset>
+      <div class="pdp__buy">
+        <div class="pdp__qty"><button type="button" data-demo-qty="-1" aria-label="Fewer">−</button><input name="quantity" type="number" min="1" value="1" aria-label="Quantity"><button type="button" data-demo-qty="1" aria-label="More">+</button></div>
+        <button type="submit" name="add" class="pdp__atc" data-demo-atc>Add to cart</button>
+      </div>
+    </form>
+    ${blockHtml ? `<div class="${highlight ? "ps-highlight" : ""}">${blockHtml}</div>` : ""}
+    <p class="pdp__desc">${esc(context.description ?? "Thoughtfully made and built to last. Free shipping on orders over €50 and free 30-day returns.")}</p>
   </div>
 </div>`;
 }
@@ -507,24 +640,41 @@ function miniStage(context, blockHtml) {
   </div></div>`;
 }
 
-function cartStage(context, blockHtml, highlight) {
+function cartLines(context) {
   const money = (cents) => moneyIn(context, cents);
-  const lines = context.cart.items
+  return context.cart.items
     .map(
-      (item) =>
-        `<div class="cart__line"><img src="${imageSrc(item.image)}" alt=""><span>${item.title}<br><small style="color:#77737f">Qty ${item.quantity}</small></span><b>${money(item.final_line_price)}</b></div>`,
+      (item, index) =>
+        `<div class="cart__line"><img src="${imageSrc(item.image)}" alt="" width="64" height="64"><span><b>${esc(item.title)}</b><small>${esc(item.variant_title ?? "")}</small><span class="cart__qty"><button type="button" data-demo-line="${index + 1}" data-demo-step="-1" aria-label="Fewer">−</button><em>${item.quantity}</em><button type="button" data-demo-line="${index + 1}" data-demo-step="1" aria-label="More">+</button></span></span><b>${money(item.final_line_price)}</b></div>`,
     )
     .join("");
-  return `<div class="cart"><h1>Your cart</h1>${lines}<div class="${highlight ? "ps-highlight" : ""}">${blockHtml}</div><div class="cart__total"><span>Subtotal</span><span>${money(context.cart.total_price)}</span></div><div class="pdp__atc">Check out</div></div>`;
+}
+
+function cartStage(context, blockHtml, highlight) {
+  const money = (cents) => moneyIn(context, cents);
+  return `<div class="cart"><h1>Your cart</h1><div data-demo-lines>${cartLines(context)}</div><div class="${highlight ? "ps-highlight" : ""}">${blockHtml}</div><div class="cart__total"><span>Subtotal</span><span data-demo-subtotal>${money(context.cart.total_price)}</span></div><a href="/checkout" class="pdp__atc" data-demo-checkout>Check out</a></div>`;
 }
 
 const moneyIn = (context, cents) => money(cents, { currency: context.shop?.currency ?? "EUR" });
 
+const ICONS = {
+  search: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
+  user: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4"/></svg>',
+  bag: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke-linecap="round"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+};
+
 const PAGE_HEAD = (context) =>
-  `<div class="page-head">${context.shop.name}<span>${(context.collections ?? [])
+  `<header class="demo-head"><div class="demo-head__in"><button type="button" class="demo-icon demo-head__menu" aria-label="Menu">${ICONS.menu}</button><a href="/" class="demo-logo">${esc(context.shop.name)}</a><nav class="demo-nav">${(context.collections ?? [])
     .slice(0, 4)
-    .map((collection) => `<a>${collection.title}</a>`)
-    .join("")}</span></div>`;
+    .map((collection) => `<a href="/collections/${collection.handle}">${esc(collection.title)}</a>`)
+    .join("")}</nav><div class="demo-head__icons"><button type="button" class="demo-icon" aria-label="Search">${ICONS.search}</button><button type="button" class="demo-icon demo-head__user" aria-label="Account">${ICONS.user}</button><a href="/cart" class="demo-icon demo-cart" data-demo-cart-open aria-label="Cart">${ICONS.bag}<span class="demo-cart__count" data-demo-count>${context.cart.item_count}</span></a></div></div></header>`;
+
+const PAGE_FOOT = (context) =>
+  `<footer class="demo-foot"><div class="demo-foot__in"><span class="demo-logo demo-logo--sm">${esc(context.shop.name)}</span><span>Free shipping over €50 · 30-day returns · Secure checkout</span></div></footer>`;
+
+/** The cart drawer of the interactive demo (filled by the demo runtime). */
+const CART_DRAWER = `<div class="demo-drawer cart-drawer" id="CartDrawer" hidden><div class="demo-drawer__scrim" data-demo-close></div><aside class="demo-drawer__panel" role="dialog" aria-modal="true" aria-label="Your cart"><div class="demo-drawer__head"><strong>Your cart</strong><button type="button" class="demo-icon" data-demo-close aria-label="Close">✕</button></div><div class="demo-drawer__lines" data-demo-drawer-lines></div><div class="demo-drawer__foot"><div class="cart__total"><span>Subtotal</span><span data-demo-subtotal></span></div><a href="/checkout" class="pdp__atc" data-demo-checkout>Check out</a><a href="/cart" class="demo-drawer__view" data-demo-close>Continue shopping</a></div></aside></div><div class="demo-toast" data-demo-toast role="status" aria-live="polite"></div>`;
 
 /**
  * A complete HTML document showing the block, for an iframe's srcdoc.
@@ -533,21 +683,32 @@ const PAGE_HEAD = (context) =>
  */
 /**
  * @param {string} handle
- * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, highlight?: boolean, assetBase?: string, css?: string }} [options]
+ * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, highlight?: boolean, assetBase?: string, css?: string, interactive?: boolean }} [options]
  *   css: the widget's custom CSS, already scoped to data-ps-widget="PREVIEW".
  */
-export async function previewDocument(handle, { settings = {}, context = sampleContext(), stage = "product", highlight = false, assetBase = "/", css = "" } = {}) {
+export async function previewDocument(handle, { settings = {}, context = sampleContext(), stage = "product", highlight = false, assetBase = "/", css = "", interactive = false } = {}) {
   const { html, schema } = await renderBlockHtml(handle, { settings, context, css });
   const { css: assetCss, js } = blockAssets(schema);
+  const head = PAGE_HEAD(context);
+  const foot = PAGE_FOOT(context);
   let body;
-  if (stage === "product") body = `<div class="stage">${productStage(context, html, highlight)}</div>`;
+  if (stage === "product") body = `${head}<main class="stage">${productStage(context, html, highlight)}</main>${foot}`;
   else if (stage === "mini") body = `<div class="stage stage--bare">${miniStage(context, html)}</div>`;
-  else if (stage === "cart") body = `<div class="stage">${cartStage(context, html, highlight)}</div>`;
-  else if (stage === "header") body = `${html}${PAGE_HEAD(context)}<div class="stage">${productStage(context, "", false)}</div>`;
-  else if (stage === "section") body = `${PAGE_HEAD(context)}<div class="stage"><div class="section-page">${html}</div></div>`;
+  else if (stage === "cart") body = `${head}<main class="stage">${cartStage(context, html, highlight)}</main>${foot}`;
+  else if (stage === "header") body = `<div class="${highlight ? "ps-highlight ps-highlight--flush" : ""}">${html}</div>${head}<main class="stage">${productStage(context, "", false)}</main>${foot}`;
+  else if (stage === "section") body = `${head}<main class="stage"><div class="section-page${highlight ? " ps-highlight" : ""}">${html}</div></main>${foot}`;
   else body = `<div class="stage stage--bare">${html}</div>`;
+  if (interactive) body += CART_DRAWER;
   // Blocks that load data in the browser (product recommendations, the cart)
   // read it from here in previews instead of the store's endpoints.
+  const cartItems = context.cart.items.map((item) => ({
+    title: item.title,
+    product_title: item.title,
+    quantity: item.quantity,
+    price: item.final_line_price / (item.quantity || 1),
+    final_line_price: item.final_line_price,
+    image: imageSrc(item.image),
+  }));
   const previewData = {
     currency: context.shop.currency,
     recommendations: context.recommendations.products.map((item) => ({
@@ -559,10 +720,67 @@ export async function previewDocument(handle, { settings = {}, context = sampleC
       image: imageSrc(item.featured_image),
       variant_id: item.selected_or_first_available_variant?.id,
     })),
-    cart: { item_count: context.cart.item_count, total_price: context.cart.total_price },
+    cart: { item_count: context.cart.item_count, total_price: context.cart.total_price, items: cartItems },
   };
   const data = JSON.stringify(previewData).replace(/</g, "\\u003c");
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${STAGE_CSS}</style><style>${assetCss}</style></head><body>${body}<script>window.PS_PREVIEW_DATA=${data};<\/script><script>${js}<\/script></body></html>`;
+  // Sample photos are "samples/…": make them absolute against assetBase, so
+  // they never depend on how the frame resolves <base> (an about:srcdoc frame
+  // can fall back to the admin page's URL, e.g. /app/samples/…).
+  const absolute = (text) => text.replace(/(["'(\s,])samples\//g, `$1${assetBase}samples/`);
+  body = absolute(body);
+  const previewJson = absolute(data);
+  const demo = interactive ? `<script>window.PS_DEMO=${absolute(JSON.stringify(demoData(context)).replace(/</g, "\\u003c"))};<\/script><script>${readDemoRuntime()}<\/script>` : "";
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${STAGE_CSS}</style><style>${assetCss}</style></head><body class="${interactive ? "is-demo" : ""}">${body}<script>window.PS_PREVIEW_DATA=${previewJson};<\/script>${demo}<script>${js}<\/script></body></html>`;
+}
+
+/** The demo store's catalog and cart for the runtime (app/preview/demo-store.js). */
+function demoData(context) {
+  const p = context.product;
+  const variants = demoVariants(context);
+  const handleOf = (title) => String(title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const main = {
+    id: p.id ?? 1,
+    handle: p.handle || handleOf(p.title),
+    title: p.title,
+    vendor: p.vendor,
+    type: p.type,
+    featured_image: imageSrc(p.featured_image),
+    images: p.images.map(imageSrc),
+    options: [context.option?.[0] ?? "Title"],
+    available: true,
+    variants: variants.map((variant) => ({ ...variant, price: variant.price ?? p.price, compare_at_price: variant.compare_at_price ?? p.compare_at_price })),
+  };
+  const recs = context.recommendations.products.map((item) => ({
+    id: item.id,
+    handle: handleOf(item.title),
+    title: item.title,
+    vendor: context.shop.name,
+    type: "",
+    featured_image: imageSrc(item.featured_image),
+    images: [imageSrc(item.featured_image)],
+    options: ["Title"],
+    available: true,
+    variants: [
+      { id: item.selected_or_first_available_variant?.id ?? item.id + 100, title: "Default Title", option1: "Default Title", price: item.price, compare_at_price: item.compare_at_price, available: true },
+    ],
+  }));
+  const selected = variants[context.option?.[2] ?? 0] ?? variants[0];
+  return {
+    currency: context.shop.currency ?? "EUR",
+    locale: CURRENCY_LOCALE[context.shop.currency ?? "EUR"] ?? "en-US",
+    products: [main, ...recs],
+    // Starts like the sample cart: the hoodie and a beanie.
+    cart: [
+      { id: selected.id, quantity: 1 },
+      ...(recs[0] ? [{ id: recs[0].variants[0].id, quantity: 1 }] : []),
+    ],
+  };
+}
+
+const RUNTIME_CANDIDATES = [path.resolve(here, "demo-store.js"), path.resolve(process.cwd(), "app/preview/demo-store.js")];
+function readDemoRuntime() {
+  const file = RUNTIME_CANDIDATES.find((candidate) => fs.existsSync(candidate));
+  return file ? fs.readFileSync(file, "utf8").replace(/<\/script/gi, "<\\/script") : "";
 }
 
 /** The configured Liquid engine (tests). */

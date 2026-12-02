@@ -1,0 +1,37 @@
+{%- comment -%} Mount for a JS section type: ps-core.js reads the JSON and calls the renderer from ps-TYPE.js {%- endcomment -%}
+{%- liquid
+assign v = product.selected_or_first_available_variant
+if product.featured_image
+assign img = product.featured_image | image_url: width: 800
+endif
+-%}
+<div class="ps ps-js" id="ps-{{ block.id }}" data-ps-type="{{ t }}" data-ps-widget="{{ ps_code }}" data-ps-js="{{ 'ps-' | append: t | append: '.js' | asset_url }}" {{ block.shopify_attributes }}>
+<script type="application/json" data-ps-data>{"type":{{ t | json }},"code":{{ ps_code | json }},"block":{{ block.id | json }},"s":{{ s | json }},"ctx":{"currency":{{ cart.currency.iso_code | default: shop.currency | json }},"money_format":{{ shop.money_format | json }},"locale":{{ request.locale.iso_code | json }},"page":{{ request.page_type | json }},"design":{{ request.design_mode | json }},"routes":{"root":{{ routes.root_url | json }},"cart":{{ routes.cart_url | json }},"cart_add":{{ routes.cart_add_url | json }},"recommendations":{{ routes.product_recommendations_url | json }} },"template":{{ template.name | json }},"template_suffix":{{ template.suffix | json }},"cart":{"item_count":{{ cart.item_count | json }},"total_price":{{ cart.total_price | json }},"total_discount":{{ cart.total_discount | json }}
+{%- if request.page_type == 'cart' -%},"items":[
+{%- for x in cart.items -%}
+{%- unless forloop.first -%},{%- endunless -%}
+{"product_id":{{ x.product_id | json }},"variant_id":{{ x.variant_id | json }},"quantity":{{ x.quantity | json }},"final_line_price":{{ x.final_line_price | json }},"title":{{ x.product.title | json }} }
+{%- endfor -%}
+]{%- endif -%} }
+{%- if customer -%},"customer":{"first_name":{{ customer.first_name | json }} }{%- endif -%}
+{%- if collection -%},"collection":{"handle":{{ collection.handle | json }},"title":{{ collection.title | json }} }{%- endif -%}
+{%- if product -%},"product":{"id":{{ product.id | json }},"handle":{{ product.handle | json }},"title":{{ product.title | json }},"url":{{ product.url | json }},"vendor":{{ product.vendor | json }},"type":{{ product.type | json }},"tags":{{ product.tags | json }},"price":{{ product.price | json }},"compare_at_price":{{ product.compare_at_price | json }},"available":{{ product.available | json }},"image":{{ img | json }},"variant":{{ v.id | json }},"options":{{ product.options | json }},"mf":{
+{%- for f in product.metafields.proven -%}
+{%- if f.first != blank -%}
+{%- if n -%},{%- endif -%}
+{%- assign n = true -%}
+{{ f.first | json }}:{{ f.last.value | default: f.last | json }}
+{%- endif -%}
+{%- endfor -%}
+},"pickup":[
+{%- for a in v.store_availabilities limit: 3 -%}
+{%- unless forloop.first -%},{%- endunless -%}
+{"location":{{ a.location.name | json }},"available":{{ a.available | json }},"pick_up_enabled":{{ a.pick_up_enabled | json }},"pick_up_time":{{ a.pick_up_time | json }} }
+{%- endfor -%}
+],"variants":[
+{%- for x in product.variants -%}
+{%- unless forloop.first -%},{%- endunless -%}
+{"id":{{ x.id | json }},"title":{{ x.title | json }},"price":{{ x.price | json }},"compare_at_price":{{ x.compare_at_price | json }},"available":{{ x.available | json }},"option1":{{ x.option1 | json }},"option2":{{ x.option2 | json }},"option3":{{ x.option3 | json }} }
+{%- endfor -%}
+]}{%- endif -%} } }</script>
+</div>

@@ -41,6 +41,14 @@ const PATHS: Record<string, JSX.Element> = {
   "arrow-right": <path d="M4.5 12h15M13.5 6l6 6-6 6" />,
   search: <><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /></>,
   bolt: <path d="M13 2.8 4.8 13.5H11l-1 7.7 8.2-10.7H12z" />,
+  type: <><path d="M5 7V5h14v2M12 5v14M9 19h6" /></>,
+  cursor: <path d="m5 3.5 13.5 6.2-5.6 1.7 3.6 6.3-2.4 1.4-3.6-6.3-4 4.1z" />,
+  image: <><rect x="3.5" y="5" width="17" height="14" rx="2.2" /><circle cx="9" cy="10" r="1.6" /><path d="m4 17.5 5-4.5 3.5 3 3-2.5 4.5 4" /></>,
+  square: <rect x="4.5" y="4.5" width="15" height="15" rx="3" />,
+  grid: <><rect x="4" y="4" width="7" height="7" rx="1.4" /><rect x="13" y="4" width="7" height="7" rx="1.4" /><rect x="4" y="13" width="7" height="7" rx="1.4" /><rect x="13" y="13" width="7" height="7" rx="1.4" /></>,
+  alignLeft: <path d="M4 6h16M4 10h10M4 14h16M4 18h10" />,
+  alignCenter: <path d="M4 6h16M7 10h10M4 14h16M7 18h10" />,
+  alignRight: <path d="M4 6h16M10 10h10M4 14h16M10 18h10" />,
 };
 
 /** Whether the admin can draw this icon (icon pickers). */

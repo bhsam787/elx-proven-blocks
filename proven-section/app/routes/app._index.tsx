@@ -7,10 +7,15 @@ import { previewError, sectionPreview, showcaseContext, storeContext, thumbStage
 import { libraryEntries, pct, SUMMARY } from "../sections/proof";
 import { GOALS } from "../sections/catalog";
 import { SectionCard } from "../sections/ui";
+import { ReviewCard, SupportHub } from "../components/HomeSupport";
 import { Icon } from "../components/Icon";
 import { ElxLogo, ElxMark } from "../components/ElxLogo";
 import { ElxChatDemo } from "../components/ElxChatDemo";
+import { CountUp, WinTicker } from "../components/HeroMotion";
+import { ElxBotStage } from "../components/ElxBot";
 import { useActiveBlocks } from "../components/useActiveBlocks";
+import { ResultsCard, type HomeResults } from "../components/ResultsCard";
+import { getAnalyticsSummary } from "../services/analytics.server";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -18,6 +23,19 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     shopWithWidgets(session.shop),
     storeContext(admin, session.shop),
   ]);
+  // "Your results": the last 30 days, or null before any shopper saw a section.
+  const results: HomeResults | null = await getAnalyticsSummary(shop.id, "30d")
+    .then((summary) =>
+      summary.hasData
+        ? {
+            revenue: summary.totals.revenue,
+            orders: summary.totals.orders,
+            views: summary.totals.views,
+            currency: summary.currency,
+          }
+        : null,
+    )
+    .catch(() => null);
   const entries = libraryEntries();
   const trending = entries.filter((entry) => entry.trending).slice(0, 3);
   const thumbs = Object.fromEntries(
@@ -56,68 +74,32 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     leaders,
     goals,
     summary: SUMMARY,
-    showcase: leaders.slice(0, 3),
+    // The hero's "most proven": the sections with the most winning tests.
+    showcase: [...entries]
+      .sort((a, b) => b.proof.wins - a.proof.wins)
+      .slice(0, 3)
+      .map((entry) => ({
+        id: entry.id,
+        name: entry.name,
+        wins: entry.proof.wins,
+        brands: entry.proof.brands,
+        median: entry.proof.medianLift,
+      })),
+    // The hero ticker: each section's best winning test, by industry only.
+    ticker: entries
+      .flatMap((entry) =>
+        entry.proof.examples
+          .filter((example) => example.lift > 0)
+          .slice(0, 2)
+          .map((example) => ({ industry: example.industry, section: entry.name, lift: example.lift })),
+      )
+      .sort((a, b) => b.lift - a.lift)
+      .slice(0, 16),
     sectionCount: entries.length,
+    results,
     diagnostics: process.env.NODE_ENV === "development" ? previewError(session.shop) : null,
   };
 };
-
-export const STORE_KEY = "elx-proven:store";
-
-/** "What do you sell?": previews across the app use a matching sample store. */
-function StorePicker() {
-  const [store, setStore] = useState<string | null>(null);
-  useEffect(() => {
-    try {
-      setStore(localStorage.getItem(STORE_KEY));
-    } catch {
-      // No storage: the picker just doesn't remember.
-    }
-  }, []);
-  const choose = (id: string) => {
-    setStore(id);
-    try {
-      localStorage.setItem(STORE_KEY, id);
-    } catch {
-      // Not remembered; links below still carry the choice.
-    }
-  };
-  const options = [
-    { id: "fashion", label: "Fashion & apparel", icon: "tag" },
-    { id: "beauty", label: "Beauty & care", icon: "sparkle" },
-    { id: "home", label: "Home & living", icon: "box" },
-  ];
-  return (
-    <section className="pv-picker" aria-labelledby="pv-picker-title">
-      <div>
-        <h2 id="pv-picker-title" className="pv-head__title" style={{ fontSize: 16 }}>
-          What do you sell?
-        </h2>
-        <p className="pv-head__sub">We&apos;ll preview every section on a store like yours.</p>
-      </div>
-      <div className="pv-picker__options" role="radiogroup" aria-label="Your store type">
-        {options.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            role="radio"
-            aria-checked={store === option.id}
-            className={`pv-picker__option${store === option.id ? " is-on" : ""}`}
-            onClick={() => choose(option.id)}
-          >
-            <Icon name={option.icon} size={16} />
-            {option.label}
-          </button>
-        ))}
-      </div>
-      {store && (
-        <Link to={`/app/library${store === "fashion" ? "" : `?store=${store}`}`} className="pv-link">
-          See sections on your kind of store <Icon name="arrow" size={15} />
-        </Link>
-      )}
-    </section>
-  );
-}
 
 function useGreeting() {
   const [greeting, setGreeting] = useState("Hello");
@@ -129,21 +111,21 @@ function useGreeting() {
 }
 
 const GOAL_LOOK: Record<string, { icon: string; color: string }> = {
-  "Build trust": { icon: "shield", color: "linear-gradient(140deg,#ff6f43,#fc4c02)" },
-  "Remove doubt": { icon: "check-circle", color: "linear-gradient(140deg,#66bb6a,#43a047)" },
-  "Create urgency": { icon: "clock", color: "linear-gradient(140deg,#ffb74d,#ff9800)" },
-  "Raise order value": { icon: "trend", color: "linear-gradient(140deg,#475569,#1e293b)" },
-  "Help shoppers find": { icon: "search", color: "linear-gradient(140deg,#38bdf8,#0084cc)" },
+  "Build trust": { icon: "shield", color: "#fbe9e6" },
+  "Remove doubt": { icon: "check-circle", color: "#fbe9e6" },
+  "Create urgency": { icon: "clock", color: "#fbe9e6" },
+  "Raise order value": { icon: "trend", color: "#fbe9e6" },
+  "Help shoppers find": { icon: "search", color: "#fbe9e6" },
 };
 
 export default function Home() {
-  const { shopName, widgets, trending, thumbs, leaders, goals, summary, showcase, diagnostics, sectionCount } =
+  const { shopName, widgets, trending, thumbs, leaders, goals, summary, showcase, ticker, diagnostics, sectionCount, results } =
     useLoaderData<typeof loader>();
   const greeting = useGreeting();
   const blocks = useActiveBlocks();
   const usedTypes = new Set(widgets.map((widget) => widget.type));
   const hasWidget = widgets.length > 0;
-  const onTheme = blocks.active.size > 0;
+  const onTheme = blocks.onTheme;
   const steps = [
     {
       title: "Pick a proven section",
@@ -159,7 +141,7 @@ export default function Home() {
     },
     {
       title: "Add it to your theme",
-      text: "One click opens your theme editor with the section ready to place. Save the theme and it's live.",
+      text: "Add to theme copies the section ID and opens your theme editor with the ELX Proven Section block. Paste the ID, save, and it's live.",
       done: onTheme,
       checking: blocks.state === "loading",
       action: { label: "Open my sections", href: "/app/widgets" },
@@ -173,96 +155,133 @@ export default function Home() {
       <s-button slot="primary-action" variant="primary" href="/app/library">
         Browse sections
       </s-button>
-      <div className="pv-stack">
+      <div className="pv-home pv-home--top">
         {diagnostics && (
           <s-banner tone="warning" heading="Dev: store data for previews didn't load">
             <span data-qa="diagnostics" style={{ wordBreak: "break-word" }}>{diagnostics}</span>
           </s-banner>
         )}
-        <section className="pv-hero" aria-labelledby="pv-hero-title">
-          <div className="pv-hero__main">
-            <div className="pv-hero__copy">
-              <ElxLogo height={22} />
-              <span className="pv-eyebrow">
-                <span className="pv-eyebrow__dot" />
+        <section className="pv-hero2" aria-labelledby="pv-hero-title">
+          <div className="pv-hero2__main">
+            <div className="pv-hero2__copy">
+              <ElxLogo height={24} />
+              <span className="pv-hero2__hello">
+                <i aria-hidden="true" />
                 {greeting}
-                {shopName ? `, ${shopName}` : ""} · Welcome to ELX - Proven Section
+                {shopName ? `, ${shopName}` : ""}
               </span>
-              <h2 id="pv-hero-title" className="pv-hero__title">
-                Add the sections that <span className="pv-serif">already won</span>{" "}
-                <span className="pv-brand">real A/B tests</span>
+              <h2 id="pv-hero-title" className="pv-hero2__title">
+                Add the sections that <span>already won</span> real A/B tests
               </h2>
-              <p className="pv-hero__lead">
-                Every section here comes from {summary.winningTests} winning experiments we ran for{" "}
-                {summary.brands} online brands. Pick one, make it yours with a live preview of your store,
-                and add it to your theme in a click. No code, no guesswork.
+              <p className="pv-hero2__lead">
+                Every section comes from {summary.winningTests} winning experiments we ran for {summary.brands} online
+                brands. Make it yours with a live preview, then add it to your theme in minutes.
               </p>
-              <div className="pv-hero__actions">
-                <Link to="/app/library" className="pv-btn pv-btn--primary">
-                  Explore proven sections <Icon name="arrow" size={16} />
+              <div className="pv-hero2__actions">
+                <Link to="/app/library" className="pv-pill pv-pill--primary">
+                  Explore proven sections <Icon name="arrow" size={15} />
                 </Link>
-                <Link to="/app/widgets" className="pv-btn">
+                <Link to="/app/widgets" className="pv-pill pv-pill--secondary">
                   My sections{widgets.length ? ` (${widgets.length})` : ""}
                 </Link>
               </div>
-              <span className="pv-hero__note">
-                <Icon name="shield" size={16} /> Works with any Online Store 2.0 theme. Your theme code stays untouched.
-              </span>
+              <ul className="pv-hero2__trust">
+                <li>
+                  <Icon name="check" size={14} /> Every Online Store 2.0 theme
+                </li>
+                <li>
+                  <Icon name="check" size={14} /> No code
+                </li>
+                <li>
+                  <Icon name="check" size={14} /> Your theme stays untouched
+                </li>
+              </ul>
             </div>
-            <div className="pv-proofstack" aria-hidden="true">
-              <div className="pv-proofstack__glow" />
-              {showcase.map((item) => (
-                <div className="pv-pcard" key={item.id}>
-                  <span className="pv-pcard__icon">
-                    <Icon name="trophy" size={18} />
+            <div className="pv-hero2__stage">
+              <ElxBotStage
+                lines={[
+                  { text: "Every section here won a real A/B test. Pick one and I'll show you the proof!", pose: "wave" },
+                  ...(showcase[0]
+                    ? [
+                        {
+                          text: `${showcase[0].name} is our most proven: it won ${showcase[0].wins} tests for ${showcase[0].brands} brands.`,
+                          pose: "celebrate" as const,
+                        },
+                      ]
+                    : []),
+                  {
+                    text: `A typical winning test lifted revenue per visitor by ${pct(summary.medianLift)}.`,
+                    pose: "point",
+                  },
+                  {
+                    text: `${summary.winningTests} winning tests from ${summary.brands} brands in ${summary.industries} industries. All anonymous.`,
+                    pose: "cheer",
+                  },
+                  { text: "Not sure where to start? Pick a goal below and I'll show you what moved it.", pose: "think" },
+                  { text: "No code needed, and your theme stays untouched. Remove a section any time.", pose: "jump" },
+                ]}
+              />
+              {showcase.map((item, index) => (
+                <Link
+                  key={item.id}
+                  to={`/app/library/${item.id}`}
+                  className={`pv-hero2__chip pv-hero2__chip--${index + 1}`}
+                >
+                  <span className="pv-hero2__rank">{index + 1}</span>
+                  <span className="pv-hero2__win">
+                    <b>{item.name}</b>
+                    <small>
+                      Won {item.wins} tests · <em>{pct(item.median)}</em>
+                    </small>
                   </span>
-                  <span>
-                    <span className="pv-pcard__name">{item.name}</span>
-                    <br />
-                    <span className="pv-pcard__meta">
-                      Won {item.wins} tests · {item.brands} brands
-                    </span>
-                  </span>
-                  <span className="pv-pcard__lift">{pct(item.median)}</span>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
-          <div className="pv-hero__by">
-            <span className="pv-hero__by-badge">
-              <ElxMark size={16} inverted />
+          <dl className="pv-hero2__stats">
+            <div>
+              <dt>winning A/B tests</dt>
+              <dd>
+                <CountUp value={summary.winningTests} format={(n) => Math.round(n).toLocaleString("en-US")} />
+              </dd>
+            </div>
+            <div>
+              <dt>experiments since {summary.since}</dt>
+              <dd>
+                <CountUp value={summary.testsRun} format={(n) => Math.round(n).toLocaleString("en-US")} />
+              </dd>
+            </div>
+            <div>
+              <dt>brands in {summary.industries} industries</dt>
+              <dd>
+                <CountUp value={summary.brands} format={(n) => String(Math.round(n))} />
+              </dd>
+            </div>
+            <div>
+              <dt>typical revenue lift</dt>
+              <dd className="is-green">
+                <CountUp value={summary.medianLift} format={(n) => pct(n)} />
+              </dd>
+            </div>
+          </dl>
+          <WinTicker items={ticker} format={(n) => pct(n)} />
+          <div className="pv-hero2__by">
+            <span className="pv-hero2__by-badge">
+              <ElxMark size={14} inverted />
             </span>
             <span>
-              Built by <strong>Echologyx</strong>, the A/B testing, CRO and Shopify development team behind experimentation
-              for brands like Diptyque, Douglas and Wax London.
+              Built by <strong>Echologyx</strong>, the A/B testing, CRO and Shopify team behind experiments for fashion,
+              beauty, home and nutrition brands.
             </span>
-            <a href="https://echologyx.com" target="_blank" rel="noreferrer" className="pv-link">
-              Meet Echologyx <Icon name="external" size={13} />
+            <a href="https://echologyx.com" target="_blank" rel="noreferrer">
+              Meet Echologyx <Icon name="external" size={12} />
             </a>
           </div>
-          <div className="pv-hero__stats">
-            <div className="pv-stat">
-              <span className="pv-stat__value">{summary.winningTests}</span>
-              <span className="pv-stat__label">winning A/B tests behind the library</span>
-            </div>
-            <div className="pv-stat">
-              <span className="pv-stat__value">{summary.testsRun.toLocaleString("en-US")}</span>
-              <span className="pv-stat__label">experiments run since {summary.since}</span>
-            </div>
-            <div className="pv-stat">
-              <span className="pv-stat__value">{summary.brands}</span>
-              <span className="pv-stat__label">brands in {summary.industries} industries</span>
-            </div>
-            <div className="pv-stat">
-              <span className="pv-stat__value is-green">{pct(summary.medianLift)}</span>
-              <span className="pv-stat__label">typical revenue lift per winning test</span>
-            </div>
-            <div className="pv-stat">
-              <span className="pv-stat__value">{sectionCount}</span>
-              <span className="pv-stat__label">ready-made sections, more every month</span>
-            </div>
-          </div>
         </section>
+      </div>
+      <div className="pv-stack pv-home pv-home--body">
+
+        {hasWidget && <ResultsCard results={results} />}
 
         <s-section heading="Get your first winner live">
           <div className="pv-guide">
@@ -303,20 +322,20 @@ export default function Home() {
           </div>
         </s-section>
 
-        <StorePicker />
 
         <div className="pv-head">
           <div>
-            <h2 className="pv-head__title">
-              <Icon name="fire" size={20} style={{ color: "#fc4c02" }} /> Trending proven sections
-            </h2>
+            <span className="pv-head__eyebrow">
+              <Icon name="fire" size={13} /> Trending
+            </span>
+            <h2 className="pv-head__title">Winning right now</h2>
             <p className="pv-head__sub">Winning most often in our latest experiments.</p>
           </div>
           <Link to="/app/library" className="pv-link">
             See all {sectionCount} <Icon name="arrow" size={15} />
           </Link>
         </div>
-        <div className="pv-grid">
+        <div className="pv-grid pv-grid--trio">
           {trending.map((entry, index) => (
             <SectionCard
               key={entry.id}
@@ -330,6 +349,7 @@ export default function Home() {
 
         <div className="pv-head">
           <div>
+            <span className="pv-head__eyebrow">Your goal</span>
             <h2 className="pv-head__title">What do you want to improve?</h2>
             <p className="pv-head__sub">Start from your goal. We'll show the sections that moved it.</p>
           </div>
@@ -342,18 +362,28 @@ export default function Home() {
               </span>
               <span className="pv-goal__name">{goal}</span>
               <span className="pv-goal__meta">
-                {count} sections · {wins} winning tests
+                {count} {count === 1 ? "section" : "sections"} · {wins} winning tests
               </span>
             </Link>
           ))}
+          <Link to="/app/library" className="pv-goal pv-goal--all">
+            <span className="pv-goal__icon">
+              <Icon name="layers" size={20} />
+            </span>
+            <span className="pv-goal__name">Not sure? See them all</span>
+            <span className="pv-goal__meta">
+              {sectionCount} sections · {summary.winningTests} winning tests
+            </span>
+          </Link>
         </div>
 
         <div className="pv-head">
           <div>
-            <h2 className="pv-head__title">
-              <Icon name="trophy" size={20} style={{ color: "#ff9800" }} /> Leaderboard
-            </h2>
-            <p className="pv-head__sub">The sections with the biggest typical revenue lift.</p>
+            <span className="pv-head__eyebrow">
+              <Icon name="trophy" size={13} /> Leaderboard
+            </span>
+            <h2 className="pv-head__title">Biggest typical revenue lift</h2>
+            <p className="pv-head__sub">Median lift in revenue per visitor across each section&apos;s winning tests.</p>
           </div>
         </div>
         <div className="pv-board">
@@ -441,22 +471,8 @@ export default function Home() {
           <ElxChatDemo />
         </section>
 
-        <div className="pv-method" aria-label="How the sections are proven">
-          {[
-            { icon: "flask", title: "Real experiments", text: "Every section is a pattern that won controlled A/B tests on live stores, not a design trend." },
-            { icon: "users", title: "Real shoppers", text: "Tests ran for about six weeks each, on tens of thousands of visitors per store." },
-            { icon: "trend", title: "Revenue first", text: "We measure revenue per visitor, not clicks. A winner has to make the store more money." },
-            { icon: "shield", title: "Private by design", text: "Results are shown by industry only. Brand names and store data never leave our test log." },
-          ].map((item) => (
-            <div key={item.title} className="pv-method__item">
-              <span className="pv-method__icon">
-                <Icon name={item.icon} size={18} />
-              </span>
-              <span className="pv-method__title">{item.title}</span>
-              <span className="pv-method__text">{item.text}</span>
-            </div>
-          ))}
-        </div>
+        <SupportHub />
+        <ReviewCard />
       </div>
     </s-page>
   );

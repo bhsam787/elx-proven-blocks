@@ -1,0 +1,119 @@
+{
+  "name": "Pick-up in store",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Message"
+    },
+    {
+      "type": "paragraph",
+      "content": "Uses your Shopify local pick-up locations (Settings → Shipping and delivery → Local pick-up). It shows the selected variant's stock and hides when no store offers pick-up."
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Available",
+      "default": "Free pick-up at {store}",
+      "info": "{store}: the nearest store that has it."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_time",
+      "label": "Show when it's ready (“Usually ready in 2 hours”)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "unavailable",
+      "label": "Not in any store (blank: hidden)",
+      "default": "Not available for pick-up right now, delivery only"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_list",
+      "label": "Show other stores",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "list_label",
+      "label": "Other stores button",
+      "default": "Check other stores"
+    },
+    {
+      "type": "text",
+      "id": "in_stock",
+      "label": "In stock text",
+      "default": "In stock"
+    },
+    {
+      "type": "text",
+      "id": "out_stock",
+      "label": "Out of stock text",
+      "default": "Out of stock"
+    },
+    {
+      "type": "text",
+      "id": "cart_note",
+      "label": "Cart page note (blank: hidden)",
+      "default": "Prefer to collect? Choose free store pick-up at checkout.",
+      "info": "Shown when the section is on the cart page."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#15803d"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    }
+  ]
+}

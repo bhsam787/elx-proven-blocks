@@ -5,6 +5,7 @@ import prisma from "../db.server";
 import { SECTIONS } from "../sections/catalog";
 import { SUMMARY } from "../sections/proof";
 import { Icon } from "../components/Icon";
+import { PageHero } from "../components/PageHero";
 
 /**
  * Plans (UI only for now). Billing isn't wired up: during early access every
@@ -64,9 +65,10 @@ export default function Pricing() {
       name: "Starter",
       price: "$0",
       per: "forever",
-      tagline: "Three proven essentials for every store",
+      tagline: `${freeSections.length} proven sections, free for every store`,
       features: [
-        ...freeSections.map((name) => ({ text: name })),
+        ...freeSections.slice(0, 5).map((name) => ({ text: name })),
+        ...(freeSections.length > 5 ? [{ text: `+ ${freeSections.length - 5} more free sections` }] : []),
         { text: "Live preview editor and translations" },
         { text: "Unlimited versions of each section" },
         { text: `The other ${total - freeSections.length} sections`, muted: true },
@@ -95,8 +97,8 @@ export default function Pricing() {
       tagline: "Measure and test, with Echologyx experts",
       features: [
         { text: "Everything in Growth" },
-        { text: "Section analytics: views, clicks, revenue", soon: true },
-        { text: "A/B test any section on your own traffic", soon: true },
+        { text: "Section analytics: views, clicks, revenue" },
+        { text: "A/B test any section on your own traffic" },
         { text: "Early access to new winners" },
         { text: "Monthly call with an Echologyx CRO expert" },
       ],
@@ -104,29 +106,26 @@ export default function Pricing() {
   ];
 
   return (
-    <s-page heading="Pricing" inlineSize="large">
+    <s-page heading="Pricing">
       <s-link slot="breadcrumb-actions" href="/app">
         Home
       </s-link>
       <div className="pv-stack">
-        <section className="pv-hero" aria-labelledby="pv-pricing-title">
-          <div className="pv-hero__main" style={{ gridTemplateColumns: "minmax(0,1fr)" }}>
-            <div className="pv-hero__copy" style={{ maxWidth: 680 }}>
-              <span className="pv-eyebrow">
-                <span className="pv-eyebrow__dot" /> Early access: everything unlocked
-              </span>
-              <h2 id="pv-pricing-title" className="pv-hero__title">
-                Pay for sections that <span className="pv-serif">already</span>{" "}
-                <span className="pv-brand">pay for themselves</span>
-              </h2>
-              <p className="pv-hero__lead">
-                The patterns in this library won {summary.winningTests} A/B tests, with a typical lift of{" "}
-                {(summary.medianLift * 100).toFixed(1)}% in revenue per visitor. On a store making $20,000 a month, one
-                winner like that covers a year of Growth in weeks.
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          id="pv-pricing-title"
+          eyebrow="Early access: everything unlocked"
+          title={
+            <>
+              Pay for sections that <em>already pay for themselves</em>
+            </>
+          }
+          lead={`The patterns in this library won ${summary.winningTests} A/B tests, with a typical lift of ${(summary.medianLift * 100).toFixed(1)}% in revenue per visitor. On a store making $20,000 a month, one winner like that covers a year of Growth in weeks.`}
+          lines={[
+            { text: "Right now everything is unlocked. Try every section for free!", pose: "celebrate" },
+            { text: "One proven winner can pay for a whole year of Growth.", pose: "rocket" },
+            { text: "No surprises: you can change or cancel your plan any time.", pose: "salute" },
+          ]}
+        />
 
         <div className="pv-plans">
           {plans.map((card) => {

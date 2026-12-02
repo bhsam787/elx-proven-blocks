@@ -8,6 +8,7 @@ import { PrismaSessionStorage } from "@shopify/shopify-app-session-storage-prism
 import prisma from "./db.server";
 import { syncShop } from "./models/shop.server";
 import { publishWidgets } from "./services/widgets.server";
+import { ensurePixel } from "./services/pixel.server";
 
 const shopify = shopifyApp({
   apiKey: process.env.SHOPIFY_API_KEY,
@@ -32,6 +33,8 @@ const shopify = shopifyApp({
           select: { id: true, _count: { select: { widgets: true } } },
         });
         if (shop?._count.widgets) await publishWidgets(admin, shop.id);
+        // Analytics: point the web pixel at this app URL (never throws).
+        if (shop) await ensurePixel(admin, session.shop, shop.id);
       } catch (error) {
         console.error(`Republishing sections failed for ${session.shop}`, error);
       }

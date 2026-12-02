@@ -1,4 +1,8 @@
 (() => {
+  // Loaded once per page, even when several blocks of this type add the script.
+  const loaded = (window.__psLoaded = window.__psLoaded || {});
+  if (loaded["sale-countdown"]) return;
+  loaded["sale-countdown"] = 1;
   const pad = (n) => String(n).padStart(2, "0");
 
   /** "2026-12-31 23:59" in the shopper's time, or the next midnight. */
@@ -9,14 +13,22 @@
       return end;
     }
     const match = (root.dataset.end || "").trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);
-    if (!match) return null;
-    const [, y, m, d, h = "23", min = "59"] = match;
-    return new Date(Number(y), Number(m) - 1, Number(d), Number(h), Number(min), 0);
+    const end = match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), Number(match[4] ?? 23), Number(match[5] ?? 59), 0) : null;
+    // Admin previews always show a running timer (a past or missing date would show nothing).
+    if (window.PS_PREVIEW_DATA && !(end > Date.now())) {
+      root.psDemoEnd = root.psDemoEnd || new Date(Date.now() + ((2 * 24 + 7) * 60 + 42) * 60000);
+      return root.psDemoEnd;
+    }
+    return end;
   }
 
   function tick(root) {
     const end = deadline(root);
-    if (!end) return;
+    if (!end) {
+      // No valid end date: nothing to count down to (the theme editor shows the timer at zero).
+      if (!window.Shopify?.designMode) root.hidden = true;
+      return false;
+    }
     const left = Math.max(0, end.getTime() - Date.now());
     if (left === 0) {
       const ended = root.dataset.ended;
@@ -34,6 +46,9 @@
     root.querySelectorAll("[data-u]").forEach((el) => {
       el.textContent = pad(parts[el.dataset.u]);
     });
+    // Under a day left: the days box steps aside.
+    const days = root.querySelector('[data-u="d"]')?.parentElement;
+    if (days) days.hidden = parts.d === 0;
     const inline = root.querySelector("[data-ps-count-inline]");
     if (inline) {
       const hours = parts.d * 24 + parts.h;

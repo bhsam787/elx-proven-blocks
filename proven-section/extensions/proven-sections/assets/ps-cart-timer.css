@@ -1,0 +1,102 @@
+/* Cart reservation timer. Layouts: bar (solid accent) and inline (soft box). */
+.ps-hld {
+  container-type: inline-size;
+}
+.ps-hld__box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+.ps-hld__icon {
+  width: 1.5em;
+  height: 1.5em;
+}
+.ps-hld__copy {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+  min-width: 0;
+}
+.ps-hld__msg {
+  font-weight: 650;
+  line-height: 1.35;
+}
+.ps-hld__sub {
+  font-size: 0.86em;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+.ps-hld__time {
+  display: inline-block;
+  min-width: 3.6ch;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* Bar: solid colour, white text. */
+.ps-hld--bar .ps-hld__box {
+  background: var(--ps-accent);
+  color: var(--ps-text, var(--ps-accent-ink));
+}
+.ps-hld--bar .ps-hld__icon {
+  color: currentColor;
+}
+.ps-hld--bar .ps-hld__time {
+  background: color-mix(in srgb, #fff 22%, transparent);
+}
+
+/* Soft box */
+.ps-hld--inline .ps-hld__box {
+  border: 1px solid color-mix(in srgb, var(--ps-accent) 22%, transparent);
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-hld--inline .ps-hld__time {
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-hld--inline .ps-hld__sub {
+  color: var(--ps-muted);
+  opacity: 1;
+}
+
+/* Ended: calmer, no clock. */
+.ps-hld--bar.is-expired .ps-hld__box {
+  background: color-mix(in srgb, var(--ps-accent) 12%, var(--ps-bg, #fff));
+  color: var(--ps-text, inherit);
+}
+.ps-hld--bar.is-expired .ps-hld__icon {
+  color: var(--ps-accent);
+}
+.ps-hld.is-expired .ps-hld__msg {
+  font-weight: 550;
+}
+@container (max-width: 360px) {
+  .ps-hld__box {
+    align-items: flex-start;
+    padding: 11px 13px;
+  }
+  .ps-hld__msg {
+    font-size: 0.95em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-hld__icon {
+    transform-origin: 50% 50%;
+    animation: ps-hld-pulse 2s ease-in-out infinite;
+  }
+  .ps-hld.is-expired .ps-hld__icon {
+    animation: none;
+  }
+}
+@keyframes ps-hld-pulse {
+  50% {
+    transform: scale(1.12);
+  }
+}
+.ps-hld.is-empty {
+  display: none;
+}

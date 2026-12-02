@@ -1,0 +1,47 @@
+{%- capture head -%}
+  {%- if s.eyebrow != blank -%}<p class="ps-why__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+  {%- if s.heading != blank -%}<h2 class="ps-why__heading ps-heading">{{ s.heading }}</h2>{%- endif -%}
+  {%- if s.subheading != blank -%}<p class="ps-why__sub ps-muted">{{ s.subheading }}</p>{%- endif -%}
+{%- endcapture -%}
+<div
+  class="ps ps-why ps-why--{{ s.layout }} ps-why--{{ s.ratio }} ps-why--{{ s.align }}{% if s.show_border %} ps-why--bordered{% endif %}"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="ps-why__box ps-surface">
+    {%- if s.collapse_mobile -%}
+      <details class="ps-why__fold" data-ps-why open>
+      <summary class="ps-why__head"><div>{{ head }}</div><span class="ps-why__chev" aria-hidden="true"></span></summary>
+    {%- elsif head != blank -%}
+      <div class="ps-why__head">{{ head }}</div>
+    {%- endif -%}
+    <ul class="ps-why__items">
+      {%- for i in (1..4) -%}
+        {%- capture k -%}title_{{ i }}{%- endcapture -%}
+        {%- assign title = s[k] -%}
+        {%- if title != blank -%}
+          {%- capture k -%}image_{{ i }}{%- endcapture -%}
+          {%- assign img = s[k] -%}
+          {%- capture k -%}icon_{{ i }}{%- endcapture -%}
+          <li class="ps-why__item{% if img == blank %} ps-why__item--icon{% endif %}">
+            <div class="ps-why__media">
+            {%- if img != blank -%}
+              <img src="{{ img }}" width="800" height="600" alt="" loading="lazy">
+            {%- else -%}
+              {% render 'ps-icon', name: s[k] %}
+            {%- endif -%}
+            </div>
+            <div class="ps-why__copy">
+              <h3 class="ps-why__title ps-heading">{{ title }}</h3>
+              {%- capture k -%}text_{{ i }}{%- endcapture -%}
+              {%- if s[k] != blank -%}<p class="ps-why__text ps-muted">{{ s[k] }}</p>{%- endif -%}
+            </div>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+    {%- if s.collapse_mobile -%}</details>{%- endif -%}
+  </div>
+</div>

@@ -1,0 +1,59 @@
+{%- liquid
+assign position = s.position | plus: 0
+if product.metafields.custom.fit_score != blank
+assign position = product.metafields.custom.fit_score.value | default: product.metafields.custom.fit_score | plus: 0 | round
+endif
+if position < 1
+assign position = 1
+endif
+if position > 5
+assign position = 5
+endif
+assign percent = s.percent
+if product.metafields.custom.fit_percent != blank
+assign percent = product.metafields.custom.fit_percent.value | default: product.metafields.custom.fit_percent
+endif
+assign left = position | minus: 1 | times: 20 | plus: 10
+case position
+when 1
+assign verdict = s.label_1
+when 2
+assign verdict = s.label_2
+when 3
+assign verdict = s.label_3
+when 4
+assign verdict = s.label_4
+else
+assign verdict = s.label_5
+endcase
+-%}
+<div
+  class="ps ps-fit"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="ps-fit__box ps-surface{% if s.show_border %} ps-surface--bordered{% endif %}">
+    <div class="ps-fit__head">
+      <span class="ps-icon-badge">{% render 'ps-icon', name: 'ruler' %}</span>
+      <span class="ps-fit__title ps-heading">{{ s.heading }}</span>
+      <span class="ps-fit__verdict">{{ verdict }}</span>
+    </div>
+    <div class="ps-fit__scale" role="img" aria-label="{{ s.heading | escape }}: {{ verdict | escape }}">
+      <div class="ps-fit__track">
+        {%- for i in (1..5) -%}<span class="ps-fit__step{% if i == position %} is-active{% endif %}"></span>{%- endfor -%}
+        <span class="ps-fit__marker" style="left: {{ left }}%"></span>
+      </div>
+      <div class="ps-fit__labels ps-muted" aria-hidden="true">
+        <span>{{ s.label_1 }}</span><span>{{ s.label_3 }}</span><span>{{ s.label_5 }}</span>
+      </div>
+    </div>
+    {%- if s.show_stat -%}
+      <p class="ps-fit__stat"><strong>{{ percent }}%</strong> <span>{{ s.stat_text }}</span></p>
+    {%- endif -%}
+    {%- if s.show_returns and s.returns_text != blank -%}
+      <p class="ps-fit__note">{% render 'ps-icon', name: 'return' %}<span>{{ s.returns_text }}</span></p>
+    {%- endif -%}
+  </div>
+</div>

@@ -1,0 +1,344 @@
+import { Prisma } from "@prisma/client";
+import prisma from "../db.server";
+
+/**
+ * Turns pixel batches (POST /api/events) into daily counters. Stores no
+ * personal data: widget codes, day, counts, order ids (for dedupe only, kept
+ * 60 days) and order totals. Raw SQL so it works with any generated Prisma
+ * client and every counter update is an atomic upsert.
+ */
+
+export const MAX_BODY_BYTES = 16 * 1024;
+const MAX_EVENTS = 50;
+const MAX_CODES = 30;
+const SHOP_DOMAIN = /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/;
+const CODE = /^[A-Z0-9]{2,6}-[A-Z0-9]{3,8}$/;
+const ACTIONS = new Set(["view", "interact", "add_to_cart", "holdout_view"]);
+/** Store-level, no widget code: one per visitor per day (deduped by the pixel). */
+const STORE_ACTIONS = new Set(["visit", "seen_visit"]);
+const DAY_MS = 864e5;
+const dayKey = (date: Date) => date.toISOString().slice(0, 10);
+
+export interface IngestResult {
+  ok: boolean;
+  status: number;
+  accepted: number;
+  order: "counted" | "duplicate" | "none";
+}
+
+/* ---------------- shop + widget cache ---------------- */
+
+interface WidgetMeta {
+  type: string;
+  testMode: boolean;
+}
+interface ShopEntry {
+  id: string | null; // null: unknown or uninstalled shop
+  at: number;
+  widgets: Map<string, WidgetMeta>;
+}
+const SHOP_TTL = 60_000;
+const shops = new Map<string, ShopEntry>();
+
+async function loadShop(domain: string): Promise<ShopEntry> {
+  const rows = await prisma.$queryRaw<{ id: string }[]>`
+    SELECT "id" FROM "Shop" WHERE "shop" = ${domain} AND "uninstalledAt" IS NULL`;
+  const id = rows[0]?.id ?? null;
+  const widgets = new Map<string, WidgetMeta>();
+  if (id) {
+    const list = await prisma.$queryRaw<{ code: string; type: string; testMode: boolean }[]>`
+      SELECT "code", "type", "testMode" FROM "Widget" WHERE "shopId" = ${id}`;
+    for (const w of list) widgets.set(w.code, { type: w.type, testMode: w.testMode });
+  }
+  const entry = { id, at: Date.now(), widgets };
+  shops.set(domain, entry);
+  if (shops.size > 5000) shops.delete(shops.keys().next().value as string);
+  return entry;
+}
+
+async function shopFor(domain: string, codes: string[]): Promise<ShopEntry> {
+  const cached = shops.get(domain);
+  const age = cached ? Date.now() - cached.at : Infinity;
+  if (cached && age < SHOP_TTL) {
+    // A widget made a moment ago: refresh (at most every 10 s).
+    const unknown = cached.id && codes.some((code) => !cached.widgets.has(code));
+    if (!unknown || age < 10_000) return cached;
+  }
+  return loadShop(domain);
+}
+
+/** For tests and after widget changes. */
+export function forgetShop(domain?: string) {
+  if (domain) shops.delete(domain);
+  else shops.clear();
+}
+
+/* ---------------- rate limits (per process, fixed 1-minute window) ---------------- */
+
+const SHOP_LIMIT = 1200; // requests per shop per minute
+const IP_LIMIT = 120; // requests per visitor IP per minute
+const windows = new Map<string, { start: number; count: number }>();
+
+export function rateLimited(key: string, limit: number): boolean {
+  const now = Date.now();
+  const w = windows.get(key);
+  if (!w || now - w.start >= 60_000) {
+    windows.set(key, { start: now, count: 1 });
+    if (windows.size > 20_000) {
+      for (const [k, v] of windows) if (now - v.start >= 60_000) windows.delete(k);
+    }
+    return false;
+  }
+  w.count += 1;
+  return w.count > limit;
+}
+export const LIMITS = { SHOP_LIMIT, IP_LIMIT };
+
+/* ---------------- parsing ---------------- */
+
+function cleanCode(value: unknown): string | null {
+  const code = String(value ?? "").trim().toUpperCase();
+  return CODE.test(code) ? code : null;
+}
+
+/** The client's day if it's today or yesterday (UTC), else today. */
+function pickDay(value: unknown, today: Date): Date {
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const yesterday = dayKey(new Date(today.getTime() - DAY_MS));
+    if (value === dayKey(today) || value === yesterday) return new Date(`${value}T00:00:00Z`);
+  }
+  return today;
+}
+
+function utcToday() {
+  const now = new Date();
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+}
+
+interface Counter {
+  code: string;
+  type: string;
+  day: Date;
+  variant: "all" | "show" | "holdout";
+  views: number;
+  interactions: number;
+  addToCarts: number;
+  orders: number;
+  revenue: number;
+}
+
+/* ---------------- pruning ---------------- */
+
+let lastPrune = 0;
+async function pruneOrders() {
+  if (Date.now() - lastPrune < 60 * 60 * 1000) return;
+  lastPrune = Date.now();
+  await prisma.$executeRaw`
+    DELETE FROM "AttributedOrder" WHERE "day" < (CURRENT_DATE - INTERVAL '60 days')`;
+}
+
+/* ---------------- main ---------------- */
+
+export async function ingestEvents(body: unknown): Promise<IngestResult> {
+  const none: IngestResult = { ok: false, status: 400, accepted: 0, order: "none" };
+  if (!body || typeof body !== "object") return none;
+  const input = body as { shop?: unknown; events?: unknown; order?: unknown };
+  const domain = String(input.shop ?? "").toLowerCase();
+  if (!SHOP_DOMAIN.test(domain)) return none;
+  if (rateLimited(`shop:${domain}`, SHOP_LIMIT)) return { ...none, status: 429 };
+
+  const rawEvents = Array.isArray(input.events) ? input.events.slice(0, MAX_EVENTS) : [];
+  const rawOrder =
+    input.order && typeof input.order === "object"
+      ? (input.order as Record<string, unknown>)
+      : null;
+
+  const seen = new Set<string>();
+  const held = new Set<string>();
+  if (rawOrder) {
+    for (const c of (Array.isArray(rawOrder.codesSeen) ? rawOrder.codesSeen : []).slice(0, MAX_CODES)) {
+      const code = cleanCode(c);
+      if (code) seen.add(code);
+    }
+    for (const c of (Array.isArray(rawOrder.codesHeld) ? rawOrder.codesHeld : []).slice(0, MAX_CODES)) {
+      const code = cleanCode(c);
+      if (code) held.add(code);
+    }
+  }
+  const eventCodes = rawEvents
+    .map((e) => cleanCode((e as { code?: unknown })?.code))
+    .filter((c): c is string => Boolean(c));
+
+  const shop = await shopFor(domain, [...eventCodes, ...seen, ...held]);
+  if (!shop.id) return { ...none, status: 404 };
+  const shopId = shop.id;
+
+  const today = utcToday();
+  const counters = new Map<string, Counter>();
+  const bump = (
+    code: string,
+    meta: WidgetMeta,
+    day: Date,
+    variant: Counter["variant"],
+    field: "views" | "interactions" | "addToCarts" | "orders",
+    revenue = 0,
+  ) => {
+    const key = `${code}|${dayKey(day)}|${variant}`;
+    let c = counters.get(key);
+    if (!c) {
+      c = { code, type: meta.type, day, variant, views: 0, interactions: 0, addToCarts: 0, orders: 0, revenue: 0 };
+      counters.set(key, c);
+    }
+    c[field] += 1;
+    c.revenue += revenue;
+  };
+
+  let accepted = 0;
+  // Store visitors per day: { day: { visitors, seenVisitors } }.
+  const visits = new Map<string, { day: Date; visitors: number; seenVisitors: number }>();
+  for (const raw of rawEvents) {
+    if (!raw || typeof raw !== "object") continue;
+    const e = raw as Record<string, unknown>;
+    const action = String(e.action ?? "");
+    if (STORE_ACTIONS.has(action)) {
+      const day = pickDay(e.day, today);
+      const key = dayKey(day);
+      const v = visits.get(key) ?? { day, visitors: 0, seenVisitors: 0 };
+      if (action === "visit") v.visitors += 1;
+      else v.seenVisitors += 1;
+      visits.set(key, v);
+      accepted += 1;
+      continue;
+    }
+    const code = cleanCode(e.code);
+    if (!code || !ACTIONS.has(action)) continue;
+    const meta = shop.widgets.get(code);
+    if (!meta) continue;
+    const day = pickDay(e.day, today);
+    const inTest = meta.testMode;
+    const variant = e.variant === "show" || e.variant === "holdout" ? e.variant : null;
+
+    if (action === "holdout_view") {
+      if (inTest) bump(code, meta, day, "holdout", "views");
+      else continue;
+    } else {
+      const field = action === "view" ? "views" : action === "interact" ? "interactions" : "addToCarts";
+      bump(code, meta, day, "all", field);
+      if (inTest && variant === "show") bump(code, meta, day, "show", field);
+    }
+    accepted += 1;
+  }
+
+  // Order: counted once per order id, credited to every section the shopper saw.
+  let orderResult: IngestResult["order"] = "none";
+  let shopRow: { orders: number; revenue: number; seenOrders: number; seenRevenue: number; currency: string | null } | null =
+    null;
+  if (rawOrder) {
+    const orderId = String(rawOrder.id ?? "").slice(0, 120);
+    const total = Number(rawOrder.total);
+    const currency = typeof rawOrder.currency === "string" ? rawOrder.currency.slice(0, 3).toUpperCase() : null;
+    const shopCurrency =
+      typeof rawOrder.shopCurrency === "string" ? rawOrder.shopCurrency.slice(0, 3).toUpperCase() : null;
+    if (orderId && Number.isFinite(total) && total >= 0 && total < 1e7) {
+      const inserted = await prisma.$queryRaw<{ id: string }[]>`
+        INSERT INTO "AttributedOrder" ("id", "shopId", "orderId", "day")
+        VALUES (gen_random_uuid()::text, ${shopId}, ${orderId}, ${today}::date)
+        ON CONFLICT ("shopId", "orderId") DO NOTHING
+        RETURNING "id"`;
+      if (!inserted.length) {
+        orderResult = "duplicate";
+      } else {
+        orderResult = "counted";
+        // Presentment currency != shop currency: count the order, not the
+        // amount (we have no exchange rate; mixing currencies would lie).
+        const revenue = shopCurrency && currency && shopCurrency !== currency ? 0 : Math.round(total * 100) / 100;
+        const seenCodes = [...seen].filter((code) => shop.widgets.has(code));
+        for (const code of seenCodes) {
+          const meta = shop.widgets.get(code)!;
+          bump(code, meta, today, "all", "orders", revenue);
+          if (meta.testMode && !held.has(code)) bump(code, meta, today, "show", "orders", revenue);
+        }
+        for (const code of held) {
+          const meta = shop.widgets.get(code);
+          if (!meta?.testMode || seen.has(code)) continue; // saw it anyway: not a clean holdout
+          bump(code, meta, today, "holdout", "orders", revenue);
+        }
+        shopRow = {
+          orders: 1,
+          revenue,
+          seenOrders: seenCodes.length ? 1 : 0,
+          seenRevenue: seenCodes.length ? revenue : 0,
+          currency: shopCurrency ?? currency,
+        };
+      }
+    }
+  }
+
+  try {
+    await writeCounters(shopId, today, counters, shopRow);
+    await writeVisits(shopId, [...visits.values()]);
+  } catch (error) {
+    // Let a retry of the same order count it: undo the dedupe mark.
+    if (orderResult === "counted" && rawOrder) {
+      await prisma.$executeRaw`
+        DELETE FROM "AttributedOrder" WHERE "shopId" = ${shopId} AND "orderId" = ${String(rawOrder.id ?? "").slice(0, 120)}`.catch(
+        () => {},
+      );
+    }
+    throw error;
+  }
+
+  pruneOrders().catch(() => {});
+  return { ok: true, status: 202, accepted, order: orderResult };
+}
+
+async function writeVisits(
+  shopId: string,
+  visits: { day: Date; visitors: number; seenVisitors: number }[],
+) {
+  for (const v of visits) {
+    await prisma.$executeRaw`
+      INSERT INTO "ShopDailyStat" ("id", "shopId", "day", "visitors", "seenVisitors")
+      VALUES (gen_random_uuid()::text, ${shopId}, ${v.day}::date, ${v.visitors}, ${v.seenVisitors})
+      ON CONFLICT ("shopId", "day") DO UPDATE SET
+        "visitors" = "ShopDailyStat"."visitors" + EXCLUDED."visitors",
+        "seenVisitors" = "ShopDailyStat"."seenVisitors" + EXCLUDED."seenVisitors"`;
+  }
+}
+
+async function writeCounters(
+  shopId: string,
+  today: Date,
+  counters: Map<string, Counter>,
+  shopRow: { orders: number; revenue: number; seenOrders: number; seenRevenue: number; currency: string | null } | null,
+) {
+  if (counters.size) {
+    const values = [...counters.values()].map(
+      (c) => Prisma.sql`(gen_random_uuid()::text, ${shopId}, ${c.code}, ${c.type}, ${c.day}::date, ${c.variant},
+        ${c.views}, ${c.interactions}, ${c.addToCarts}, ${c.orders}, ${c.revenue.toFixed(2)}::numeric)`,
+    );
+    await prisma.$executeRaw`
+      INSERT INTO "WidgetDailyStat"
+        ("id", "shopId", "widgetCode", "type", "day", "variant", "views", "interactions", "addToCarts", "orders", "revenue")
+      VALUES ${Prisma.join(values)}
+      ON CONFLICT ("shopId", "widgetCode", "day", "variant") DO UPDATE SET
+        "views" = "WidgetDailyStat"."views" + EXCLUDED."views",
+        "interactions" = "WidgetDailyStat"."interactions" + EXCLUDED."interactions",
+        "addToCarts" = "WidgetDailyStat"."addToCarts" + EXCLUDED."addToCarts",
+        "orders" = "WidgetDailyStat"."orders" + EXCLUDED."orders",
+        "revenue" = "WidgetDailyStat"."revenue" + EXCLUDED."revenue"`;
+  }
+
+  if (shopRow) {
+    await prisma.$executeRaw`
+      INSERT INTO "ShopDailyStat" ("id", "shopId", "day", "orders", "revenue", "seenOrders", "seenRevenue", "currency")
+      VALUES (gen_random_uuid()::text, ${shopId}, ${today}::date, ${shopRow.orders}, ${shopRow.revenue.toFixed(2)}::numeric,
+        ${shopRow.seenOrders}, ${shopRow.seenRevenue.toFixed(2)}::numeric, ${shopRow.currency})
+      ON CONFLICT ("shopId", "day") DO UPDATE SET
+        "orders" = "ShopDailyStat"."orders" + EXCLUDED."orders",
+        "revenue" = "ShopDailyStat"."revenue" + EXCLUDED."revenue",
+        "seenOrders" = "ShopDailyStat"."seenOrders" + EXCLUDED."seenOrders",
+        "seenRevenue" = "ShopDailyStat"."seenRevenue" + EXCLUDED."seenRevenue",
+        "currency" = COALESCE(EXCLUDED."currency", "ShopDailyStat"."currency")`;
+  }
+}

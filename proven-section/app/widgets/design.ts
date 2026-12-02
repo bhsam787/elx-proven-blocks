@@ -1,0 +1,357 @@
+/**
+ * Visual design for one widget, on top of its own settings: the whole section
+ * and each of its parts (heading, card, button…) can be styled one by one,
+ * like a page builder (typography, spacing, background, border, shadow, hover,
+ * device visibility, entrance animation). Stored in the widget's settings
+ * under `__design`; compiled to CSS that is scoped to the widget like custom
+ * CSS (custom CSS still wins). Shared by the server (storefront + previews)
+ * and the editor (instant preview).
+ */
+
+export const DESIGN_KEY = "__design";
+
+export type StyleValue = string | number | boolean;
+/** One part's style. Missing keys keep the section's own look. */
+export type PartStyle = Partial<Record<StyleKey, StyleValue>> & {
+  /** Phone overrides (≤749px) of the size and spacing keys; the rest is shared. */
+  m?: Partial<Record<StyleKey, StyleValue>>;
+};
+export interface Design {
+  /** The whole section. */
+  root?: PartStyle;
+  /** By part class, e.g. ".ps-alt__title". */
+  parts?: Record<string, PartStyle>;
+}
+
+export type StyleKey =
+  // text
+  | "font"
+  | "size"
+  | "weight"
+  | "italic"
+  | "color"
+  | "transform"
+  | "align"
+  | "ls"
+  | "lh"
+  // box
+  | "bg"
+  | "padY"
+  | "padX"
+  | "gap"
+  | "radius"
+  | "bw"
+  | "bs"
+  | "bc"
+  | "shadow"
+  | "opacity"
+  // size (images, icons)
+  | "w"
+  | "h"
+  | "fit"
+  // hover
+  | "hoverBg"
+  | "hoverColor"
+  | "hoverBc"
+  | "hoverLift"
+  // visibility
+  | "hide"
+  | "hideMobile"
+  | "hideDesktop"
+  // whole section only
+  | "mt"
+  | "mb"
+  | "maxw"
+  | "place"
+  | "accent"
+  | "text"
+  | "muted"
+  | "line"
+  | "anim";
+
+/** What can differ on phones: sizes, spacing, alignment. Colors and fonts are shared. */
+export const MOBILE_KEYS = new Set<StyleKey>(["size", "ls", "lh", "align", "padY", "padX", "gap", "radius", "bw", "w", "h", "mt", "mb", "maxw", "place"]);
+export const PHONE_MEDIA = "(max-width: 749px)";
+
+export type PartKind = "section" | "text" | "button" | "media" | "box" | "layout";
+
+export const FONTS: { value: string; label: string; css: string }[] = [
+  { value: "heading", label: "Theme heading font", css: "var(--font-heading-family, var(--font-heading--family, inherit))" },
+  { value: "body", label: "Theme body font", css: "var(--font-body-family, var(--font-body--family, inherit))" },
+  { value: "system", label: "System sans", css: 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' },
+  { value: "rounded", label: "Rounded", css: 'ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif' },
+  { value: "serif", label: "Serif", css: 'Georgia, "Times New Roman", serif' },
+  { value: "mono", label: "Monospace", css: "ui-monospace, Menlo, Consolas, monospace" },
+];
+
+export const SHADOWS: { value: string; label: string; css: string }[] = [
+  { value: "none", label: "None", css: "none" },
+  { value: "soft", label: "Soft", css: "0 2px 10px rgba(15, 23, 42, 0.08)" },
+  { value: "medium", label: "Medium", css: "0 10px 28px -6px rgba(15, 23, 42, 0.18)" },
+  { value: "strong", label: "Strong", css: "0 22px 48px -12px rgba(15, 23, 42, 0.32)" },
+  { value: "glow", label: "Glow", css: "0 0 0 4px color-mix(in srgb, var(--ps-accent, #111) 18%, transparent)" },
+];
+
+export const ANIMATIONS: { value: string; label: string }[] = [
+  { value: "", label: "None" },
+  { value: "fade", label: "Fade in" },
+  { value: "up", label: "Slide up" },
+  { value: "zoom", label: "Zoom in" },
+];
+
+/* ---------- Parts: friendly names and kinds from the class name ---------- */
+
+const KIND_BY_SUFFIX: Record<string, PartKind> = {};
+const mark = (kind: PartKind, words: string) => words.split(/\s+/).forEach((word) => (KIND_BY_SUFFIX[word] = kind));
+mark(
+  "button",
+  "add btn button go cta apply claim shop close x toggle more all play choose pick clear back restart arrow chev nav tab chip pill radio opt link copy-btn submit next prev buy view see",
+);
+mark(
+  "text",
+  "title heading text msg label note sub eyebrow price name quote count code info hint tip term unit time num value word answer question stat rating author by date meta cap cred worth was now amount verdict status error ok lbl ptitle empty summary why intro story who source desc description lead days ends timer copy",
+);
+mark("media", "media img image thumb photo poster avatar logo art icon ico mark seal stars face initials dot check tick swatch flag");
+mark(
+  "box",
+  "box card panel item tile dialog pop cell field input select form badge tag track fill bar progress ring step offer feature fact callout hero result drawer tier quiz addon slot pane player",
+);
+
+const NAMES: Record<string, string> = {
+  add: "Add button",
+  btn: "Button",
+  go: "Go button",
+  cta: "Call to action",
+  claim: "Claim button",
+  close: "Close button",
+  x: "Close (×)",
+  chev: "Arrow icon",
+  ico: "Icon",
+  img: "Image",
+  msg: "Message",
+  sub: "Subtitle",
+  eyebrow: "Small label above",
+  note: "Small print",
+  box: "Card",
+  bar: "Bar",
+  track: "Progress track",
+  fill: "Progress fill",
+  opt: "Option",
+  opts: "Options",
+  num: "Number",
+  lbl: "Label",
+  ptitle: "Product title",
+  cp: "Code",
+  qty: "Quantity",
+  pop: "Popup",
+  toc: "Contents list",
+  q: "Question",
+  n: "Number",
+  i: "Icon",
+  xi: "Icon",
+  ph: "Placeholder",
+  cred: "Credentials",
+  freq: "Frequency",
+  addon: "Add-on",
+  addons: "Add-ons",
+  dot: "Dot",
+  tick: "Tick",
+};
+
+const LAYOUT_SUFFIX = new Set(
+  "list grid wrap inner row rows top head body main foot actions items tiles chips cards steps points tabs cols col left right side stage viewport scroll content details fields facts lines labels options products answers slides stores titles units sizes benefits tiers quotes dots outer layer base backdrop".split(
+    " ",
+  ),
+);
+
+/** ".ps-alt__add-text" → "add-text". */
+export function partSuffix(selector: string) {
+  return selector.replace(/^\.ps-[a-z0-9-]+?__/, "");
+}
+
+export function partKind(selector: string): PartKind {
+  const suffix = partSuffix(selector);
+  if (LAYOUT_SUFFIX.has(suffix)) return "layout";
+  const words = suffix.split("-");
+  // "shop-price" is a price (text), "addon-name" a name: the last word decides.
+  for (const word of [words[words.length - 1], ...words]) {
+    if (KIND_BY_SUFFIX[word]) return KIND_BY_SUFFIX[word];
+  }
+  return "box";
+}
+
+export function partLabel(selector: string): string {
+  const suffix = partSuffix(selector);
+  if (NAMES[suffix]) return NAMES[suffix];
+  const text = suffix.replace(/-/g, " ");
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** Which control groups a part shows. */
+export function groupsFor(kind: PartKind): ("text" | "box" | "size" | "hover" | "show")[] {
+  switch (kind) {
+    case "text":
+      return ["text", "box", "show"];
+    case "button":
+      return ["text", "box", "hover", "show"];
+    case "media":
+      return ["size", "box", "show"];
+    case "layout":
+      return ["box", "show"];
+    default:
+      return ["box", "text", "show"];
+  }
+}
+
+/* ---------- CSS ---------- */
+
+const num = (value: StyleValue | undefined) =>
+  value === undefined || value === "" || value === null || Number.isNaN(Number(value)) ? null : Number(value);
+const str = (value: StyleValue | undefined) => (typeof value === "string" && value.trim() ? value.trim() : null);
+/** Only safe CSS values reach the stylesheet. */
+const color = (value: StyleValue | undefined) => {
+  const text = str(value);
+  return text && /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\)|hsla?\([\d\s.,%deg]+\)|transparent|[a-z]{3,20})$/i.test(text) ? text : null;
+};
+
+function declarations(style: PartStyle): string[] {
+  const out: string[] = [];
+  const add = (prop: string, value: string | number | null, unit = "") => {
+    if (value !== null && value !== undefined) out.push(`${prop}:${value}${unit}`);
+  };
+  const font = FONTS.find((item) => item.value === style.font);
+  if (font) add("font-family", font.css);
+  add("font-size", num(style.size), "px");
+  add("font-weight", num(style.weight));
+  if (style.italic) add("font-style", "italic");
+  add("color", color(style.color));
+  if (["uppercase", "lowercase", "capitalize", "none"].includes(String(style.transform))) add("text-transform", String(style.transform));
+  if (["left", "center", "right"].includes(String(style.align))) add("text-align", String(style.align));
+  add("letter-spacing", num(style.ls), "em");
+  add("line-height", num(style.lh));
+  const bg = color(style.bg);
+  if (bg) add("background", bg);
+  const padY = num(style.padY);
+  const padX = num(style.padX);
+  if (padY !== null) {
+    add("padding-top", padY, "px");
+    add("padding-bottom", padY, "px");
+  }
+  if (padX !== null) {
+    add("padding-left", padX, "px");
+    add("padding-right", padX, "px");
+  }
+  add("gap", num(style.gap), "px");
+  add("border-radius", num(style.radius), "px");
+  const bw = num(style.bw);
+  if (bw !== null) {
+    add("border-width", bw, "px");
+    add("border-style", ["solid", "dashed", "dotted"].includes(String(style.bs)) ? String(style.bs) : "solid");
+  } else if (["solid", "dashed", "dotted"].includes(String(style.bs))) add("border-style", String(style.bs));
+  add("border-color", color(style.bc));
+  const shadow = SHADOWS.find((item) => item.value === style.shadow);
+  if (shadow) add("box-shadow", shadow.css);
+  const opacity = num(style.opacity);
+  if (opacity !== null) add("opacity", Math.max(0, Math.min(100, opacity)) / 100);
+  const w = num(style.w);
+  if (w !== null) {
+    add("width", w, "px");
+    add("max-width", "100%");
+    add("flex-basis", w, "px");
+  }
+  const h = num(style.h);
+  if (h !== null) add("height", h, "px");
+  if (["cover", "contain"].includes(String(style.fit))) add("object-fit", String(style.fit));
+  if (style.hide) add("display", "none !important");
+  return out;
+}
+
+function rootDeclarations(style: PartStyle): string[] {
+  const out = declarations({ ...style, hide: false });
+  const vars: [StyleKey, string][] = [
+    ["accent", "--ps-accent"],
+    ["text", "--ps-text"],
+    ["muted", "--ps-muted"],
+    ["line", "--ps-line"],
+  ];
+  for (const [key, name] of vars) {
+    const value = color(style[key]);
+    if (value) out.push(`${name}:${value} !important`);
+  }
+  const mt = num(style.mt);
+  const mb = num(style.mb);
+  if (mt !== null) out.push(`margin-top:${mt}px !important`);
+  if (mb !== null) out.push(`margin-bottom:${mb}px !important`);
+  const maxw = num(style.maxw);
+  if (maxw !== null) {
+    out.push(`max-width:${maxw}px`);
+    const place = String(style.place ?? "center");
+    out.push(place === "left" ? "margin-left:0;margin-right:auto" : place === "right" ? "margin-left:auto;margin-right:0" : "margin-left:auto;margin-right:auto");
+  }
+  if (style.anim && ANIMATIONS.some((item) => item.value === style.anim)) out.push(`animation:psd-${style.anim} .7s cubic-bezier(.2,.8,.2,1) both`);
+  return out;
+}
+
+const KEYFRAMES = `@keyframes psd-fade{from{opacity:0}}@keyframes psd-up{from{opacity:0;transform:translateY(18px)}}@keyframes psd-zoom{from{opacity:0;transform:scale(.94)}}`;
+
+/** Selector parts must be plain section classes (never anything a merchant typed). */
+const SAFE_PART = /^\.ps-[a-z0-9-]+__[a-z0-9-]+$/;
+
+/**
+ * The design as CSS for one widget, written for `scopeCss` (`:root` is the
+ * section itself). Part selectors are doubled so they win over the section's
+ * own rules without !important.
+ */
+export function designCss(design: unknown): string {
+  if (!design || typeof design !== "object") return "";
+  const { root = {}, parts = {} } = design as Design;
+  const rules: string[] = [];
+  const rootDecl = rootDeclarations(root);
+  if (rootDecl.length) rules.push(`:root{${rootDecl.join(";")}}`);
+  const phone: string[] = [];
+  const rootPhone = root.m ? rootDeclarations({ ...onlyMobile(root.m), ...(root.m.maxw !== undefined ? { place: root.m.place ?? root.place } : {}) }) : [];
+  if (rootPhone.length) phone.push(`:root{${rootPhone.join(";")}}`);
+  if (root.hideMobile) rules.push(`@media (max-width: 749px){:root{display:none !important}}`);
+  if (root.hideDesktop) rules.push(`@media (min-width: 750px){:root{display:none !important}}`);
+  for (const [selector, style] of Object.entries(parts)) {
+    if (!SAFE_PART.test(selector) || !style) continue;
+    const doubled = `${selector}${selector}`;
+    const decl = declarations(style);
+    if (decl.length) rules.push(`${doubled}{${decl.join(";")}}`);
+    const declPhone = style.m ? declarations(onlyMobile(style.m)) : [];
+    if (declPhone.length) phone.push(`${doubled}{${declPhone.join(";")}}`);
+    const hover = [
+      color(style.hoverBg) && `background:${color(style.hoverBg)}`,
+      color(style.hoverColor) && `color:${color(style.hoverColor)}`,
+      color(style.hoverBc) && `border-color:${color(style.hoverBc)}`,
+      style.hoverLift && "transform:translateY(-2px)",
+    ].filter(Boolean);
+    if (hover.length) rules.push(`${doubled}:hover{${hover.join(";")};transition:all .18s ease}`);
+    if (style.hideMobile) rules.push(`@media (max-width: 749px){${doubled}{display:none !important}}`);
+    if (style.hideDesktop) rules.push(`@media (min-width: 750px){${doubled}{display:none !important}}`);
+  }
+  // After the desktop rules, so the phone values win on phones.
+  if (phone.length) rules.push(`@media ${PHONE_MEDIA}{${phone.join("")}}`);
+  if (!rules.length) return "";
+  if (root.anim) rules.unshift(KEYFRAMES);
+  if (root.anim) rules.push(`@media (prefers-reduced-motion: reduce){:root{animation:none !important}}`);
+  return rules.join("\n");
+}
+
+function onlyMobile(style: PartStyle["m"]): PartStyle {
+  const out: PartStyle = {};
+  for (const [key, value] of Object.entries(style ?? {})) if (MOBILE_KEYS.has(key as StyleKey)) out[key as StyleKey] = value;
+  return out;
+}
+
+const counted = (value: unknown) => value !== "" && value !== undefined && value !== null && value !== false && typeof value !== "object";
+
+/** How many settings a style has (for the "edited" dots); phone overrides not included. */
+export function styleCount(style: PartStyle | undefined) {
+  return style ? Object.values(style).filter(counted).length : 0;
+}
+
+/** How many phone overrides a style has. */
+export function phoneCount(style: PartStyle | undefined) {
+  return style?.m ? Object.values(style.m).filter(counted).length : 0;
+}

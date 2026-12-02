@@ -1,0 +1,151 @@
+/* As seen on logos: logo strip (marquee when it doesn't fit) or one badge. */
+.ps-prs {
+  container-type: inline-size;
+  --ps-prs-h: 28px;
+}
+.ps-prs__box {
+  display: grid;
+  gap: 14px;
+  padding: 18px 0;
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+}
+.ps-prs__eyebrow {
+  color: var(--ps-muted);
+  font-size: 0.74em;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.ps-prs__viewport {
+  overflow: hidden;
+}
+.ps-prs__track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 6cqi, 56px);
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+}
+.ps-prs__item {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.ps-prs__item a {
+  display: flex;
+  text-decoration: none;
+}
+.ps-prs__item a:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 4px;
+}
+.ps-prs__item img {
+  width: auto;
+  max-width: 150px;
+  height: var(--ps-prs-h);
+  object-fit: contain;
+}
+.ps-prs--grey .ps-prs__item {
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+.ps-prs--grey .ps-prs__item img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-prs__item img {
+    transition: filter 0.2s ease, opacity 0.2s ease;
+  }
+}
+.ps-prs--grey .ps-prs__item a:hover img {
+  filter: none;
+  opacity: 1;
+}
+
+/* Text logos (a name without an image): typeset like a masthead. */
+.ps-prs__word {
+  font-size: calc(var(--ps-prs-h) * 0.72);
+  line-height: 1;
+  white-space: nowrap;
+}
+.ps-prs__word--0 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-style: italic;
+}
+.ps-prs__word--1 {
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.ps-prs__word--2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.ps-prs__word--3 {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.ps-prs__word--4 {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant: small-caps;
+}
+
+/* Wrap (motion off) or marquee (too many logos for the width). */
+.ps-prs.is-wrap .ps-prs__track {
+  flex-wrap: wrap;
+  row-gap: 16px;
+  width: auto;
+}
+.ps-prs.is-marquee .ps-prs__viewport {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ps-prs.is-marquee .ps-prs__track {
+  justify-content: flex-start;
+  min-width: 0;
+  padding-right: clamp(24px, 6cqi, 56px);
+  animation: ps-prs-scroll var(--ps-prs-speed) linear infinite;
+}
+.ps-prs.is-marquee .ps-prs__viewport:hover .ps-prs__track,
+.ps-prs.is-marquee .ps-prs__viewport:focus-within .ps-prs__track {
+  animation-play-state: paused;
+}
+@keyframes ps-prs-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Single badge */
+.ps-prs__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 6px 13px 6px 10px;
+  border-radius: max(var(--ps-radius), 6px);
+  background: var(--ps-bg, var(--ps-accent));
+  color: var(--ps-text, var(--ps-accent-ink));
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+.ps-prs__badge .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+  color: currentColor;
+}
+.ps-prs__note {
+  padding: 8px 12px;
+  border: 1px dashed var(--ps-line);
+  border-radius: 8px;
+  color: var(--ps-muted);
+  font-size: 0.85em;
+}

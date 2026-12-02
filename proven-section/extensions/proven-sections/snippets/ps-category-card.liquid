@@ -1,7 +1,4 @@
-{%- comment -%}
-  One card of the Category cards block. Params: collection, index,
-  show_count, count_label.
-{%- endcomment -%}
+{%- comment -%} One card of the Category cards block {%- endcomment -%}
 {%- assign image = collection.featured_image | default: collection.image -%}
 <li class="ps-cats__item">
   <a class="ps-cats__card" href="{{ collection.url }}">

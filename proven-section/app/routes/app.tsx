@@ -9,8 +9,13 @@ import { AppProvider } from "@shopify/shopify-app-react-router/react";
 import { authenticate } from "../shopify.server";
 import { ensureShop } from "../models/shop.server";
 import appStyles from "../styles/app.css?url";
+import elxBotStyles from "../components/elx-bot.css?url";
 
-export const links: LinksFunction = () => [{ rel: "stylesheet", href: appStyles }];
+export const links: LinksFunction = () => [
+  { rel: "stylesheet", href: appStyles },
+  // ELX, the helper bot: on the home hero and, later, beside previews.
+  { rel: "stylesheet", href: elxBotStyles },
+];
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session, admin } = await authenticate.admin(request);
@@ -28,7 +33,8 @@ export default function App() {
         </s-link>
         <s-link href="/app/library">Section library</s-link>
         <s-link href="/app/widgets">My sections</s-link>
-        <s-link href="/app/tests">Winning tests</s-link>
+        <s-link href="/app/analytics">Analytics</s-link>
+        <s-link href="/app/ab-tests">A/B tests</s-link>
         <s-link href="/app/pricing">Pricing</s-link>
         <s-link href="/app/help">Help</s-link>
       </s-app-nav>

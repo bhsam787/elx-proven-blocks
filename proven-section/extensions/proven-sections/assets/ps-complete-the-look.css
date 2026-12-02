@@ -3,14 +3,17 @@
 }
 .ps-ctl__box {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   padding: 15px 16px;
 }
 .ps-ctl__heading {
+  overflow-wrap: anywhere;
   font-size: 0.98em;
 }
 .ps-ctl__list {
   display: grid;
+  min-width: 0;
   gap: 10px;
 }
 .ps-ctl__item {
@@ -81,6 +84,7 @@
   font-size: 0.82em;
   font-weight: 650;
   white-space: nowrap;
+  max-width: 9em;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -97,11 +101,21 @@
   outline: 2px solid var(--ps-accent);
   outline-offset: 2px;
 }
+.ps-ctl__add-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .ps-ctl__plus {
   font-size: 1.15em;
   line-height: 1;
 }
-.ps-ctl__add.is-added .ps-ctl__plus {
+.ps-ctl__add.is-added .ps-ctl__add-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ps-ctl__plus {
   display: none;
 }
 /* Cards: a row of small product cards (scrolls sideways on phones). */
@@ -124,6 +138,7 @@
 }
 .ps-ctl--cards .ps-ctl__add {
   width: 100%;
+  max-width: none;
 }
 /* Loading */
 .ps-ctl__item--skeleton .ps-ctl__media,
@@ -145,4 +160,7 @@
 @keyframes ps-ctl-shimmer {
   0% { background-position: 100% 0; }
   100% { background-position: -100% 0; }
+}
+.ps-ctl--list .ps-ctl__list {
+  grid-template-columns: minmax(0, 1fr);
 }

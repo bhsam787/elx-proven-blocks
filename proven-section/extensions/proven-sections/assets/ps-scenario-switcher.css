@@ -1,0 +1,218 @@
+/* Use-Case Switcher: tabs of situations, each with an image (badge on it)
+   and a few lines on how the product helps. Side by side in wide columns. */
+.ps-scn {
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.ps-scn__box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: clamp(0px, 2cqi, 20px);
+}
+.ps-scn__box.ps-surface--bordered,
+.ps-scn[style*="--ps-bg"] .ps-scn__box {
+  padding: clamp(14px, 3cqi, 28px);
+}
+.ps-scn__head {
+  display: grid;
+  gap: 4px;
+}
+.ps-scn__heading {
+  font-size: clamp(1.25em, 3.4cqi, 1.75em);
+}
+.ps-scn__intro {
+  font-size: 0.95em;
+}
+
+/* Tabs: a row of chips that scrolls sideways on narrow columns. */
+.ps-scn__tabs {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: -4px;
+  padding: 4px;
+  scrollbar-width: none;
+}
+.ps-scn__tabs::-webkit-scrollbar {
+  display: none;
+}
+.ps-scn__tab {
+  flex: none;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--ps-line);
+  border-radius: 999px;
+  background: var(--ps-bg, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 0.92em;
+  font-weight: 600;
+  line-height: 1.2;
+  max-width: min(16em, 85cqi);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.ps-scn__tab:hover {
+  border-color: color-mix(in srgb, var(--ps-accent) 50%, transparent);
+}
+.ps-scn__tab[aria-selected="true"] {
+  border-color: var(--ps-accent);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-scn :is(.ps-scn__tab, .ps-scn__arrow, .ps-scn__pick):focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+
+/* Panel: image + copy. */
+.ps-scn__panel {
+  display: grid;
+  gap: 16px;
+  align-items: center;
+}
+.ps-scn__panel[hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-scn__panel:not([hidden]) {
+    animation: ps-scn-in 0.35s ease both;
+  }
+}
+@keyframes ps-scn-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.ps-scn__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--ps-radius);
+  background: var(--ps-soft);
+}
+.ps-scn__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ps-scn__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 24px);
+  padding: 6px 12px 6px 9px;
+  border-radius: 999px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 0.82em;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.45);
+}
+.ps-scn__badge .ps-icon {
+  width: 1.05em;
+  height: 1.05em;
+  color: currentColor;
+}
+.ps-scn__badge--inline {
+  position: static;
+  justify-self: start;
+  box-shadow: none;
+}
+.ps-scn__copy {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.ps-scn__title {
+  font-size: clamp(1.1em, 2.8cqi, 1.4em);
+}
+.ps-scn__points {
+  display: grid;
+  gap: 10px;
+}
+.ps-scn__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.45;
+}
+.ps-scn__points .ps-icon {
+  width: 1.25em;
+  height: 1.25em;
+  margin-top: 0.05em;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--ps-soft);
+}
+.ps-scn__pick {
+  justify-self: start;
+  min-height: 42px;
+  padding: 9px 18px;
+  border: 1.5px solid var(--ps-accent);
+  border-radius: min(var(--ps-radius), 999px);
+  background: transparent;
+  color: var(--ps-accent);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.ps-scn__pick:hover {
+  background: var(--ps-soft);
+}
+
+/* Slider layout: arrows and a counter under the panel. */
+.ps-scn__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.ps-scn__arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--ps-line);
+  border-radius: 50%;
+  background: var(--ps-bg, transparent);
+  color: inherit;
+  cursor: pointer;
+}
+.ps-scn__arrow:hover {
+  border-color: var(--ps-accent);
+  color: var(--ps-accent);
+}
+.ps-scn__arrow .ps-icon {
+  color: currentColor;
+}
+.ps-scn__count {
+  min-width: 3.5em;
+  color: var(--ps-muted);
+  font-size: 0.88em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+@container (min-width: 620px) {
+  .ps-scn__panel {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(20px, 4cqi, 44px);
+  }
+  .ps-scn__panel--text {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ps-scn__media {
+    aspect-ratio: 5 / 4;
+  }
+}

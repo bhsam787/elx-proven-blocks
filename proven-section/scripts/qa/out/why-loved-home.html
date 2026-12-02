@@ -1,0 +1,433 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1c1b1f;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+.stage{padding:28px 32px}
+.stage--bare{padding:20px}
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;max-width:1040px;margin:0 auto;align-items:start}
+.pdp__media{border-radius:14px;overflow:hidden;background:#f3f3f1;aspect-ratio:1}
+.pdp__media img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp__thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pdp__thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.pdp__info{display:flex;flex-direction:column;gap:10px}
+.pdp__vendor{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#77737f}
+.pdp__title{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:650}
+.pdp__stars{display:flex;align-items:center;gap:6px;font-size:13px;color:#56525e}
+.pdp__stars b{color:#e0a100;letter-spacing:1px}
+.pdp__price{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:600}
+.pdp__price s{font-size:15px;color:#8d8994;font-weight:400}
+.pdp__label{font-size:13px;font-weight:600;margin-top:4px}
+.pdp__pills{display:flex;gap:8px;flex-wrap:wrap}
+.pdp__pills span{padding:7px 14px;border:1px solid #d8d6dc;border-radius:999px;font-size:13px}
+.pdp__pills span.on{border-color:#1c1b1f;background:#1c1b1f;color:#fff}
+.pdp__atc{margin-top:6px;padding:14px;border-radius:10px;background:#1c1b1f;color:#fff;text-align:center;font-weight:600;font-size:15px}
+.pdp__desc{color:#6a6672;font-size:13.5px}
+.page-head{display:flex;justify-content:space-between;align-items:center;padding:14px 32px;border-bottom:1px solid #eeedf0;font-weight:700;letter-spacing:-.01em}
+.page-head span{display:flex;gap:18px;font-weight:500;font-size:13px;color:#6a6672}
+.cart{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.cart h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.cart__line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
+.cart__line img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.cart__total{display:flex;justify-content:space-between;font-weight:650;font-size:16px}
+.ps-highlight{position:relative;outline:2px dashed color-mix(in srgb,#7c5cff 55%,transparent);outline-offset:6px;border-radius:10px}
+.section-page{max-width:1120px;margin:0 auto}
+.mini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.mini__img{width:150px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.mini .pdp__info{gap:8px}
+.mini__block{position:relative;margin-top:4px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #fc4c02,0 12px 26px -14px rgba(252,76,2,.55)}
+@media (max-width:700px){.stage{padding:16px}.pdp{grid-template-columns:1fr;gap:18px}.page-head{padding:12px 16px}.page-head span{display:none}.pdp__title{font-size:22px}}
+</style><style>/* Proven Section: shared tokens for every block. Each block's own look is
+   in ps-<block>.css. Blocks inherit the theme's font and text color, so
+   they sit in any theme without looking pasted in. */
+.ps {
+  --ps-accent: #2f6b4f;
+  --ps-accent-ink: #ffffff;
+  --ps-radius: 12px;
+  --ps-line: color-mix(in srgb, currentColor 13%, transparent);
+  --ps-soft: color-mix(in srgb, var(--ps-accent) 9%, transparent);
+  --ps-softer: color-mix(in srgb, var(--ps-accent) 5%, transparent);
+  --ps-muted: color-mix(in srgb, currentColor 66%, transparent);
+  --ps-heading-font: var(--font-heading-family, inherit);
+  position: relative;
+  display: block;
+  color: var(--ps-text, inherit);
+  font: inherit;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.ps *,
+.ps *::before,
+.ps *::after {
+  box-sizing: border-box;
+}
+.ps :where(h2, h3, h4, p, ul, ol, figure, blockquote) {
+  margin: 0;
+}
+.ps :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.ps :where(img, svg, video) {
+  display: block;
+  max-width: 100%;
+}
+.ps :where(a) {
+  color: inherit;
+}
+.ps-heading {
+  font-family: var(--ps-heading-font);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ps-surface {
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+}
+.ps-surface--bordered {
+  border: 1px solid var(--ps-line);
+}
+.ps-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--ps-accent);
+}
+.ps-icon-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25em;
+  height: 2.25em;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-icon-badge .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ps-muted {
+  color: var(--ps-muted);
+}
+.ps-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps *,
+  .ps *::before,
+  .ps *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Some themes (Horizon) lay app blocks out in a flex column aligned to the
+   start, which would shrink a section to its content: always take the full
+   width of the place it's put in. */
+.shopify-app-block:has(> .ps) {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+.ps {
+  width: 100%;
+}
+
+.ps-why {
+  container-type: inline-size;
+  --ps-why-ratio: 4 / 3;
+}
+.ps-why--square {
+  --ps-why-ratio: 1 / 1;
+}
+.ps-why--portrait {
+  --ps-why-ratio: 4 / 5;
+}
+.ps-why__box {
+  display: grid;
+  gap: 28px;
+}
+.ps-why[style*="--ps-bg"] .ps-why__box {
+  padding: clamp(20px, 4cqi, 44px);
+}
+.ps-why__fold {
+  display: grid;
+  gap: 28px;
+}
+.ps-why__fold:not([open]) {
+  gap: 0;
+}
+
+/* Heading */
+.ps-why__head {
+  display: grid;
+  gap: 8px;
+  max-width: 40em;
+}
+.ps-why--center .ps-why__head {
+  justify-self: center;
+  text-align: center;
+}
+.ps-why__head > div {
+  display: grid;
+  gap: 8px;
+}
+.ps-why__eyebrow {
+  color: var(--ps-accent);
+  font-size: 0.78em;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ps-why__heading {
+  font-size: clamp(1.35em, 3.4cqi, 1.9em);
+}
+.ps-why__sub {
+  font-size: 0.95em;
+}
+
+/* Dropdown (phones only; on wider screens it stays open, see JS) */
+summary.ps-why__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: none;
+  list-style: none;
+  cursor: default;
+}
+summary.ps-why__head::-webkit-details-marker {
+  display: none;
+}
+.ps-why--left summary.ps-why__head {
+  justify-content: flex-start;
+}
+.ps-why__chev {
+  display: none;
+}
+
+/* Items */
+.ps-why__items {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  max-width: 1100px;
+  justify-self: center;
+}
+.ps-why__item {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  align-content: start;
+}
+.ps-why__media {
+  overflow: hidden;
+  aspect-ratio: var(--ps-why-ratio);
+  border-radius: var(--ps-radius);
+  background: var(--ps-soft);
+}
+.ps-why__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ps-why__item--icon .ps-why__media {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  aspect-ratio: auto;
+  border-radius: min(var(--ps-radius), 16px);
+}
+.ps-why__item--icon .ps-icon {
+  width: 26px;
+  height: 26px;
+}
+.ps-why__copy {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+.ps-why__title {
+  font-size: 1.08em;
+}
+.ps-why__text {
+  font-size: 0.92em;
+  line-height: 1.55;
+}
+.ps-why--bordered .ps-why__item {
+  padding: 14px;
+  border: 1px solid var(--ps-line);
+  border-radius: calc(var(--ps-radius) + 4px);
+}
+.ps-why--bordered .ps-why__item--icon {
+  padding: 18px;
+}
+
+/* Two cards per row from a buy-box width up */
+@container (min-width: 440px) {
+  .ps-why--grid .ps-why__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Wide: alternating rows */
+@container (min-width: 620px) {
+  .ps-why--rows .ps-why__items {
+    gap: 36px;
+    max-width: 1040px;
+  }
+  .ps-why--rows .ps-why__item {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 5cqi, 56px);
+    align-items: center;
+  }
+  .ps-why--rows .ps-why__item:nth-child(even) .ps-why__media {
+    order: 2;
+  }
+  .ps-why--rows .ps-why__item--icon {
+    grid-template-columns: 72px minmax(0, 1fr);
+    max-width: 640px;
+    width: 100%;
+    justify-self: center;
+    gap: 20px;
+  }
+  .ps-why--rows .ps-why__item--icon .ps-why__media {
+    order: 0 !important;
+    width: 72px;
+    height: 72px;
+  }
+  .ps-why--rows .ps-why__item--icon .ps-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .ps-why--rows .ps-why__title {
+    font-size: clamp(1.1em, 2.4cqi, 1.4em);
+  }
+  .ps-why--rows .ps-why__text {
+    font-size: 1em;
+  }
+  .ps-why--rows .ps-why__copy {
+    max-width: 30em;
+  }
+  .ps-why--featured .ps-why__items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ps-why--featured .ps-why__item:first-child {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(20px, 4cqi, 40px);
+    align-items: center;
+  }
+  .ps-why--featured .ps-why__item--icon:first-child {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+  .ps-why--featured .ps-why__item:first-child .ps-why__title {
+    font-size: 1.35em;
+  }
+}
+@container (min-width: 900px) {
+  .ps-why--grid .ps-why__items {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+/* Phones: optional dropdown */
+@media (max-width: 749px) {
+  .ps-why__fold > summary.ps-why__head {
+    justify-content: space-between;
+    justify-self: stretch;
+    padding: 14px 0;
+    border-block: 1px solid var(--ps-line);
+    text-align: start;
+    cursor: pointer;
+  }
+  .ps-why__fold .ps-why__heading {
+    font-size: 1.1em;
+  }
+  .ps-why__fold .ps-why__eyebrow,
+  .ps-why__fold .ps-why__sub {
+    display: none;
+  }
+  .ps-why__chev {
+    display: block;
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin: -4px 4px 0 0;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+  .ps-why__fold[open] .ps-why__chev {
+    margin-top: 4px;
+    transform: rotate(-135deg);
+  }
+  .ps-why__fold[open] {
+    gap: 20px;
+  }
+}
+</style></head><body><div class="page-head">Haven<span><a>Lighting</a><a>Textiles</a><a>Ceramics</a><a>Candles</a></span></div><div class="stage"><div class="section-page"><script>(function(a){(window.PSA=window.PSA||[]).push(a);if(a[3]==null)return;var c=a[1],k='elx_ps_ab',m;try{try{m=JSON.parse(localStorage[k])}catch(e){}if(!m||typeof m!='object')m={};if(typeof m[c]!='number'){m[c]=Math.random();localStorage[k]=JSON.stringify(m)}a[4]=m[c]*100<a[3]?'show':'holdout'}catch(e){}if(a[4]=='holdout')document.head.appendChild(document.createElement('style')).textContent='[data-ps-widget="'+c+'"]{display:none!important}'})(["ps-preview-why-loved","PREVIEW","why-loved",null,null,document.currentScript])</script><div
+  class="ps ps-why ps-why--rows ps-why--landscape ps-why--center"
+  id="ps-preview-why-loved"
+  data-ps-widget="PREVIEW"
+  style="--ps-accent: #2f6b4f; --ps-radius: 14px; margin-top: 24px; margin-bottom: 24px;"
+  
+>
+  <div class="ps-why__box ps-surface"><div class="ps-why__head"><h2 class="ps-why__heading ps-heading">Why customers love it</h2></div><ul class="ps-why__items"><li class="ps-why__item">
+            <div class="ps-why__media"><img src="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/product-2.jpg" width="800" height="600" alt="" loading="lazy"></div>
+            <div class="ps-why__copy">
+              <h3 class="ps-why__title ps-heading">Feels good from day one</h3><p class="ps-why__text ps-muted">Soft, comfortable materials you'll want to use every single day.</p></div>
+          </li><li class="ps-why__item">
+            <div class="ps-why__media"><img src="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/product-3.jpg" width="800" height="600" alt="" loading="lazy"></div>
+            <div class="ps-why__copy">
+              <h3 class="ps-why__title ps-heading">Made to last</h3><p class="ps-why__text ps-muted">Quality materials and careful finishing, built for years of use.</p></div>
+          </li><li class="ps-why__item">
+            <div class="ps-why__media"><img src="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/product-4.jpg" width="800" height="600" alt="" loading="lazy"></div>
+            <div class="ps-why__copy">
+              <h3 class="ps-why__title ps-heading">Designed down to the detail</h3><p class="ps-why__text ps-muted">Every seam, size and finish has a purpose, so it simply works.</p></div>
+          </li><li class="ps-why__item">
+            <div class="ps-why__media"><img src="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/callouts.jpg" width="800" height="600" alt="" loading="lazy"></div>
+            <div class="ps-why__copy">
+              <h3 class="ps-why__title ps-heading">Better for the planet</h3><p class="ps-why__text ps-muted">Responsibly sourced materials and less waste in every step.</p></div>
+          </li></ul></div>
+</div>
+
+</div></div><script>window.PS_PREVIEW_DATA={"currency":"EUR","recommendations":[{"id":100,"title":"Linen Cushion","url":"#","price":3900,"compare_at_price":null,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/rec-1.jpg","variant_id":200},{"id":101,"title":"Terracotta Vase","url":"#","price":4500,"compare_at_price":5900,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/rec-2.jpg","variant_id":201},{"id":102,"title":"Amber Soy Candle","url":"#","price":2800,"compare_at_price":null,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/rec-3.jpg","variant_id":202},{"id":103,"title":"Chunky Knit Throw","url":"#","price":7900,"compare_at_price":null,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/rec-4.jpg","variant_id":203}],"cart":{"item_count":2,"total_price":8800}};</script><script>// Why It's Loved: the "fold on phones" option. The section is a <details>;
+// it starts closed on phones and is always open (not foldable) on wider screens.
+(() => {
+  // Loaded once per page, even when several blocks of this type add the script.
+  const loaded = (window.__psLoaded = window.__psLoaded || {});
+  if (loaded["why-loved"]) return;
+  loaded["why-loved"] = 1;
+  const phone = window.matchMedia("(max-width: 749px)");
+
+  function init(root = document) {
+    root.querySelectorAll("[data-ps-why]").forEach((fold) => {
+      const summary = fold.querySelector("summary");
+      fold.open = !phone.matches;
+      // Not a control on wide screens: keep it out of the tab order.
+      if (phone.matches) summary.removeAttribute("tabindex");
+      else summary.tabIndex = -1;
+      if (fold.dataset.psReady) return;
+      fold.dataset.psReady = "1";
+      summary.addEventListener("click", (event) => {
+        if (!phone.matches) event.preventDefault();
+      });
+    });
+  }
+
+  init();
+  phone.addEventListener("change", () => init());
+  document.addEventListener("shopify:section:load", (event) => init(event.target));
+})();
+</script></body></html>

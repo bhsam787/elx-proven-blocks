@@ -1,0 +1,179 @@
+/* Second-item offer: a "2×" badge, the offer and the price for two, with
+   an "Add 2 to cart" button; in the cart, one nudge row per product. */
+.ps-duo {
+  container-type: inline-size;
+}
+.ps-duo__box {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 14px 16px;
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-duo__box.ps-surface--bordered {
+  border-color: color-mix(in srgb, var(--ps-accent) 25%, transparent);
+}
+.ps-duo__badge {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 1.05em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.ps-duo__copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.ps-duo__eyebrow {
+  color: var(--ps-accent);
+  font-size: 0.74em;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ps-duo__title {
+  font-size: 1.05em;
+  font-weight: 700;
+}
+.ps-duo__price {
+  font-size: 0.92em;
+}
+.ps-duo__pair {
+  color: var(--ps-accent);
+  font-weight: 750;
+}
+.ps-duo__was {
+  color: var(--ps-muted);
+}
+.ps-duo__note {
+  color: var(--ps-muted);
+  font-size: 0.8em;
+}
+.ps-duo__btn,
+.ps-duo__more {
+  margin: 0;
+  border: 0;
+  border-radius: calc(var(--ps-radius) * 0.6);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font: inherit;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ps-duo__btn {
+  max-width: 14em;
+  min-height: 42px;
+  padding: 10px 18px;
+  font-size: 0.92em;
+  line-height: 1.25;
+  white-space: normal;
+  text-wrap: balance;
+}
+.ps-duo__btn.is-added {
+  background: color-mix(in srgb, var(--ps-accent) 82%, #000);
+}
+.ps-duo__btn[aria-busy],
+.ps-duo__more[aria-busy] {
+  opacity: 0.65;
+  cursor: progress;
+}
+.ps-duo__btn:focus-visible,
+.ps-duo__more:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+.ps-duo__error {
+  grid-column: 1 / -1;
+  color: #b42318;
+  font-size: 0.85em;
+}
+.ps-duo__error:empty {
+  display: none;
+}
+
+/* Cart nudges */
+.ps-duo__box:has(.ps-duo__lines) {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.ps-duo__lines {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ps-duo__line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: calc(var(--ps-radius) * 0.7);
+  background: var(--ps-bg, #fff);
+  box-shadow: 0 0 0 1px var(--ps-line);
+}
+.ps-duo__img {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.ps-duo__msg {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.86em;
+  line-height: 1.35;
+}
+.ps-duo__name {
+  display: block;
+  overflow: hidden;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ps-duo__msg strong {
+  color: var(--ps-accent);
+}
+.ps-duo__more {
+  flex: none;
+  padding: 8px 12px;
+  font-size: 0.82em;
+}
+
+@container (max-width: 460px) {
+  .ps-duo__box {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .ps-duo__btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .ps-duo__badge {
+    width: 40px;
+    height: 40px;
+    font-size: 0.95em;
+  }
+}
+@container (max-width: 340px) {
+  .ps-duo__line {
+    flex-wrap: wrap;
+  }
+  .ps-duo__more {
+    flex: 1 0 100%;
+  }
+}
+@container (max-width: 460px) {
+  .ps-duo__box:has(.ps-duo__lines) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ps-duo__box:has(.ps-duo__lines) .ps-duo__badge {
+    display: none;
+  }
+}

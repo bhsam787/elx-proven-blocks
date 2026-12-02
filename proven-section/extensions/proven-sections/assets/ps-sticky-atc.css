@@ -70,6 +70,10 @@
 }
 .ps-sticky__btn {
   flex: none;
+  max-width: 58%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   min-height: 44px;
   padding: 0 20px;
   border: 0;

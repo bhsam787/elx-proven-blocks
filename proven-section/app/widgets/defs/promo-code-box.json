@@ -1,0 +1,140 @@
+{
+  "name": "Promo code box",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Code"
+    },
+    {
+      "type": "text",
+      "id": "code",
+      "label": "Discount code",
+      "default": "WELCOME10",
+      "info": "Must be an active code in Shopify (Discounts). The box only shows a real code with a Copy button, never an empty code field: an empty field made shoppers leave to hunt for codes in testing. Blank: the box is hidden."
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Big value",
+      "default": "10% OFF",
+      "info": "The saving in a few characters, e.g. 10% OFF or €5. Blank: hidden."
+    },
+    {
+      "type": "text",
+      "id": "offer",
+      "label": "Offer",
+      "default": "10% off your whole order"
+    },
+    {
+      "type": "text",
+      "id": "details",
+      "label": "Small print",
+      "default": "Use it at checkout. One code per order.",
+      "info": "Conditions in plain words, e.g. “From 2 items” or “Until Sunday”. Blank: hidden."
+    },
+    {
+      "type": "text",
+      "id": "end_at",
+      "label": "Hide after (shopper's local time)",
+      "default": "",
+      "info": "Format: YYYY-MM-DD HH:MM, e.g. 2026-12-31 23:59. The box disappears when the campaign ends, so shoppers never copy an expired code. Blank: always shown."
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "copy_label",
+      "label": "Copy button",
+      "default": "Copy"
+    },
+    {
+      "type": "text",
+      "id": "copied_label",
+      "label": "After copying",
+      "default": "Copied ✓",
+      "info": "Shown for 3 seconds after a tap."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_apply",
+      "label": "Show “Apply now” link",
+      "default": true,
+      "info": "Applies the code for the shopper (Shopify takes it to checkout) and brings them back to the same page."
+    },
+    {
+      "type": "text",
+      "id": "apply_label",
+      "label": "Apply link text",
+      "default": "Apply now"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "coupon", "label": "Coupon (proven)" },
+        { "value": "bar", "label": "Slim bar" }
+      ],
+      "default": "coupon",
+      "info": "Coupon is a dashed ticket with the code. Slim bar is one compact row."
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#c2410c"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: soft tint of the accent)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show dashed border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

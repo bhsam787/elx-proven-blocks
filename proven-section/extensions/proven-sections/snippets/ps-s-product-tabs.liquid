@@ -1,0 +1,38 @@
+{%- liquid
+assign limit = s.limit | plus: 0
+-%}
+<div class="ps ps-tabs ps-tabs--{{ s.image_ratio }}" id="ps-{{ block.id }}" data-ps-widget="{{ ps_code }}" data-ps-tabs data-added="{{ s.added_label | escape }}" data-prev="{{ s.prev_label | escape }}" data-next="{{ s.next_label | escape }}" style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; --ps-cols: {{ s.columns }}; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;" {{ block.shopify_attributes }}>
+<div class="ps-tabs__box ps-surface{% if s.show_border %} ps-surface--bordered{% endif %}">
+{% if s.heading != blank %}<h2 class="ps-heading">{{ s.heading }}</h2>{% endif %}
+{% for t in (1..3) %}
+{%- liquid
+assign k = 'tab_' | append: t
+assign lk = k | append: '_label'
+assign ck = k | append: '_collection'
+if s[lk] == blank
+continue
+endif
+assign c = collections[s[ck]]
+assign items = c.products | default: collections.all.products | default: recommendations.products
+if c == blank and t > 1
+assign items = items | reverse
+endif
+-%}
+<div data-label="{{ s[lk] | escape }}">
+<ul>
+{% for item in items limit: limit %}
+{% assign r = item.metafields.reviews.rating.value %}
+<li>
+<a href="{{ item.url }}">{% if item.featured_image %}<img src="{{ item.featured_image | image_url: width: 600 }}" alt="" loading="lazy" width="600" height="750">{% endif %}
+<span class="ps-tabs__title">{{ item.title }}</span>
+{% if s.show_rating and r.rating %}<span class="ps-tabs__rating" style="--r: {{ r.rating | divided_by: r.scale_max | times: 100 }}%"><i aria-hidden="true">★★★★★</i>{{ r.rating | round: 1 }}</span>{% endif %}
+<span class="ps-tabs__price">{% if item.compare_at_price > item.price %}<s>{{ item.compare_at_price | money }}</s>{% endif %}<strong>{{ item.price | money }}</strong></span></a>
+{% if s.show_add and item.available %}<button type="button" class="ps-tabs__add" data-id="{{ item.selected_or_first_available_variant.id }}"{% if item.variants.size > 1 %} data-url="{{ item.url }}"{% endif %}>+ <span>{{ s.add_label }}</span></button>{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% if c and s.view_all_label != blank %}<a class="ps-tabs__all" href="{{ c.url }}">{{ s.view_all_label }}</a>{% endif %}
+</div>
+{% endfor %}
+</div>
+</div>

@@ -1,4 +1,8 @@
 (() => {
+  // Loaded once per page, even when several blocks of this type add the script.
+  const loaded = (window.__psLoaded = window.__psLoaded || {});
+  if (loaded["video-spotlight"]) return;
+  loaded["video-spotlight"] = 1;
   function embedUrl(type, id) {
     if (type === "youtube") return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1`;
     if (type === "vimeo") return `https://player.vimeo.com/video/${encodeURIComponent(id)}?autoplay=1`;

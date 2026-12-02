@@ -1,0 +1,180 @@
+{
+  "name": "Expert Pick",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "card",
+          "label": "Card with portrait and quote"
+        },
+        {
+          "value": "compact",
+          "label": "One line (for under Add to cart)"
+        }
+      ],
+      "default": "card",
+      "info": "The card won as a section below the buy box or on the home page. The one-line version won right under Add to cart."
+    },
+    {
+      "type": "header",
+      "content": "The expert"
+    },
+    {
+      "type": "paragraph",
+      "content": "Use a real person who agreed to be quoted: a specialist, a staff expert or a partner. Shoppers trust a real face and name."
+    },
+    {
+      "type": "image_picker",
+      "id": "portrait",
+      "label": "Portrait photo",
+      "info": "A square, friendly head shot works best. Blank: their initials in a circle."
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "Name",
+      "default": "Mara Lindqvist"
+    },
+    {
+      "type": "text",
+      "id": "credential",
+      "label": "Credential or role",
+      "default": "Textile designer · 15 years",
+      "info": "Why they know: profession, title, years of experience."
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Quote",
+      "default": "I've worn a lot of merino. This one keeps its shape wash after wash and never feels itchy.",
+      "info": "One to three sentences in their own words. Say who it's for and what it does."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show the check badge on the portrait",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_label",
+      "label": "Badge text (card)",
+      "default": "Expert approved",
+      "info": "Shown next to the name on the card."
+    },
+    {
+      "type": "header",
+      "content": "Card details"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the quote",
+      "default": "Expert pick"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo (optional)",
+      "info": "A clinic, association or certificate logo. Shown small and greyed."
+    },
+    {
+      "type": "text",
+      "id": "logo_alt",
+      "label": "Logo name (for screen readers)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text (optional)",
+      "default": "",
+      "info": "Blank: no button."
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "",
+      "info": "Blank: the button scrolls to Add to cart on product pages."
+    },
+    {
+      "type": "header",
+      "content": "One-line version"
+    },
+    {
+      "type": "text",
+      "id": "compact_text",
+      "label": "Text",
+      "default": "Recommended by {name}",
+      "info": "{name} is replaced with the expert's name in bold. The credential follows on a second line."
+    },
+    {
+      "type": "paragraph",
+      "content": "Per product: add a product metafield proven.expert (JSON) like {\"name\": \"…\", \"credential\": \"…\", \"quote\": \"…\", \"image\": \"https://…\"}. It replaces the expert above on that product."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    }
+  ]
+}

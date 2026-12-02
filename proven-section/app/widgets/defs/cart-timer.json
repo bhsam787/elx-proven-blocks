@@ -1,0 +1,158 @@
+{
+  "name": "Cart reservation timer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Message"
+    },
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "Type",
+      "options": [
+        {
+          "value": "timer",
+          "label": "Countdown timer (proven)"
+        },
+        {
+          "value": "note",
+          "label": "Note without a timer"
+        }
+      ],
+      "default": "note",
+      "info": "Timer: a real countdown that starts the first time the shopper's cart has items, and never restarts for that cart. Note: a calm reminder with no clock. Shopify doesn't hold stock for carts, so only promise a reservation you keep, or use the note."
+    },
+    {
+      "type": "range",
+      "id": "minutes",
+      "label": "Timer length",
+      "min": 5,
+      "max": 60,
+      "step": 5,
+      "unit": "min",
+      "default": 10
+    },
+    {
+      "type": "text",
+      "id": "timer_text",
+      "label": "Timer text",
+      "default": "Your items are reserved for {time}",
+      "info": "{time}: the running countdown, e.g. 09:59."
+    },
+    {
+      "type": "text",
+      "id": "timer_subtext",
+      "label": "Line under the timer",
+      "default": "Popular items sell out fast. Check out to secure your order.",
+      "info": "Blank: hidden."
+    },
+    {
+      "type": "text",
+      "id": "expired_text",
+      "label": "When the timer ends",
+      "default": "Your timer has ended. Items in your cart can still sell out.",
+      "info": "Says honestly what happens next. The timer doesn't start again for the same cart."
+    },
+    {
+      "type": "text",
+      "id": "note_text",
+      "label": "Note text",
+      "default": "Items in your cart aren't reserved",
+      "info": "Used by the “Note” type."
+    },
+    {
+      "type": "text",
+      "id": "note_subtext",
+      "label": "Line under the note",
+      "default": "Popular items sell out fast. Check out soon to get yours.",
+      "info": "Blank: hidden."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "bar",
+          "label": "Coloured bar (proven)"
+        },
+        {
+          "value": "inline",
+          "label": "Soft box"
+        }
+      ],
+      "default": "bar",
+      "info": "The coloured bar at the top of the cart won in testing."
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "fire",
+          "label": "Flame"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "clock"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#b42318"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color, white on the bar)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background of the soft box (blank: soft tint of the accent)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    }
+  ]
+}

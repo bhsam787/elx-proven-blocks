@@ -4,6 +4,7 @@ import { Icon } from "../components/Icon";
 import { CssCodeEditor, type CssEditorHandle, type CssVocabulary, type EditorTheme } from "./CssCodeEditor";
 import { CUSTOM_CSS_MAX, type CssProblem } from "./cssTools";
 import { countMatches, layersOf, type Layer } from "./selectors";
+import { scopeCss } from "./scope";
 
 const THEME_KEY = "elx-proven:css-theme";
 
@@ -11,13 +12,23 @@ export interface PreviewDevice {
   id: string;
   label: string;
   width: number;
+  height: number;
 }
+/** Chopi's phones (CSS viewport sizes), then bigger screens. */
 export const PREVIEW_DEVICES: PreviewDevice[] = [
-  { id: "desktop", label: "Desktop", width: 1280 },
-  { id: "laptop", label: "MacBook", width: 1024 },
-  { id: "tablet", label: "Tablet", width: 768 },
-  { id: "mobile", label: "Mobile", width: 390 },
+  { id: "iphone-se", label: "iPhone SE", width: 375, height: 667 },
+  { id: "iphone-14", label: "iPhone 13 / 14", width: 390, height: 844 },
+  { id: "iphone-16", label: "iPhone 15 / 16", width: 393, height: 852 },
+  { id: "iphone-16-pro-max", label: "iPhone 15 / 16 Pro Max", width: 430, height: 932 },
+  { id: "pixel-8", label: "Google Pixel 8", width: 412, height: 915 },
+  { id: "galaxy-s24", label: "Samsung Galaxy S24", width: 360, height: 780 },
+  { id: "android-small", label: "Small Android", width: 360, height: 640 },
+  { id: "tablet", label: "iPad", width: 768, height: 1024 },
+  { id: "laptop", label: "Laptop", width: 1024, height: 768 },
+  { id: "desktop", label: "Desktop", width: 1280, height: 800 },
 ];
+export const DEFAULT_DEVICE = PREVIEW_DEVICES[1];
+export const deviceLabel = (device: PreviewDevice) => `${device.label} (${device.width} × ${device.height})`;
 
 export const starterCss = (root: string) => `/* Custom CSS for this section only. It never touches your theme.
    Type "." to see the section's parts, or "var(--" for its colors.
@@ -43,7 +54,6 @@ export function CustomCssPanel({
   root,
   previewHtml,
   device,
-  updating,
   onChange,
 }: {
   value: string;
@@ -51,7 +61,6 @@ export function CustomCssPanel({
   root: string;
   previewHtml: string;
   device: PreviewDevice;
-  updating: boolean;
   onChange: (css: string) => void;
 }) {
   const starter = starterCss(root);
@@ -59,7 +68,7 @@ export function CustomCssPanel({
   const [problems, setProblems] = useState<CssProblem[]>([]);
   const [theme, setTheme] = useState<EditorTheme>("light");
   const [mode, setMode] = useState<"preview" | "select">("select");
-  const [picked, setPicked] = useState<{ layers: Layer[]; index: number } | null>(null);
+  const [picked, setPicked] = useState<{ layers: Layer[]; index: number; scope: "all" | "one" } | null>(null);
   const [copied, setCopied] = useState(false);
   const editor = useRef<CssEditorHandle | null>(null);
   const doc = useRef<Document | null>(null);
@@ -82,7 +91,10 @@ export function CustomCssPanel({
     }
   };
 
-  const selector = picked ? picked.layers[picked.index].all : null;
+  const layer = picked ? picked.layers[picked.index] : null;
+  const selector = picked && layer ? (picked.scope === "one" && layer.one ? layer.one : layer.all) : null;
+  const selectorRef = useRef(selector);
+  selectorRef.current = selector;
 
   // Outline every element the current selector matches.
   const markMatches = useCallback((current: string | null) => {
@@ -98,9 +110,43 @@ export function CustomCssPanel({
   }, []);
   useEffect(() => markMatches(selector), [selector, mode, markMatches]);
 
+  // The CSS goes straight into the preview (scoped like on the store): no
+  // reload, so the section keeps its state and the picked part stays marked.
+  const liveCss = useRef("");
+  liveCss.current = scopeCss(value, "PREVIEW");
+  const paint = useCallback((target: Document | null) => {
+    if (!target?.body) return;
+    let style = target.getElementById("pv-live-css");
+    if (!style) {
+      style = target.createElement("style");
+      style.id = "pv-live-css";
+      target.body.appendChild(style);
+    }
+    if (style.textContent !== liveCss.current) style.textContent = liveCss.current;
+  }, []);
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      paint(doc.current);
+      markMatches(selectorRef.current);
+    }, 60);
+    return () => window.clearTimeout(id);
+  }, [value, paint]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const attach = useCallback(
     (target: Document) => {
       doc.current = target;
+      paint(target);
+      // The same page can be reported twice (load + hydration catch-up): wire it once.
+      const marked = target as Document & { __pvPick?: boolean };
+      if (marked.__pvPick) return;
+      marked.__pvPick = true;
+      // The preview is a whole page: start the screen at the section.
+      const screen = (target.defaultView?.frameElement as HTMLElement | null)?.closest<HTMLElement>(".pv-css__screen");
+      const section = target.querySelector<HTMLElement>("[data-ps-widget]");
+      if (screen && section && screen.scrollTop === 0) {
+        const top = section.getBoundingClientRect().top;
+        if (top > screen.clientHeight * 0.5) screen.scrollTop = Math.max(0, top - 80);
+      }
       const style = target.createElement("style");
       style.textContent = PICK_STYLE;
       target.head.appendChild(style);
@@ -122,23 +168,46 @@ export function CustomCssPanel({
           event.stopPropagation();
           const layers = layersOf(element);
           if (!layers.length) return;
-          const next = { layers, index: layers.length - 1 };
+          const next = { layers, index: layers.length - 1, scope: "all" as const };
           setPicked(next);
           editor.current?.addRule(layers[next.index].all);
         },
         true,
       );
-      markMatches(selector);
+      markMatches(selectorRef.current);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [markMatches],
+    [markMatches, paint],
   );
 
-  const repick = (index: number) => {
+  /** Another layer or scope: the rule just added follows. */
+  const repick = (patch: Partial<{ index: number; scope: "all" | "one" }>) => {
     if (!picked) return;
-    setPicked({ ...picked, index });
-    editor.current?.changeRule(picked.layers[index].all);
+    const next = { ...picked, ...patch };
+    setPicked(next);
+    const nextLayer = next.layers[next.index];
+    editor.current?.changeRule(next.scope === "one" && nextLayer.one ? nextLayer.one : nextLayer.all);
   };
+
+  // ↑ / ↓ step through the layers while selecting (not while typing).
+  useEffect(() => {
+    if (mode !== "select" || !picked) return;
+    const onKey = (event: KeyboardEvent) => {
+      const typing = (event.target as HTMLElement).closest?.(".cm-editor, input, textarea, select");
+      if (typing || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) return;
+      event.preventDefault();
+      const index = Math.max(0, Math.min(picked.layers.length - 1, picked.index + (event.key === "ArrowUp" ? -1 : 1)));
+      if (index !== picked.index) repick({ index });
+    };
+    // Also inside the preview: focus stays there after a pick.
+    const frameDoc = doc.current;
+    window.addEventListener("keydown", onKey);
+    frameDoc?.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      frameDoc?.removeEventListener("keydown", onKey);
+    };
+  });
 
   const copy = async (text: string) => {
     try {
@@ -150,6 +219,8 @@ export function CustomCssPanel({
     }
   };
 
+  // The phone fills the stage's height (tools sit beside it), like Chopi.
+  const phoneScale = Math.min(0.8, 680 / (device.height + 24));
   const errors = problems.filter((problem) => problem.severity === "error");
   const warnings = problems.length - errors.length;
 
@@ -223,7 +294,6 @@ export function CustomCssPanel({
             <button type="button" role="radio" aria-checked={mode === "select"} onClick={() => setMode("select")}>
               <Icon name="wand" size={14} /> Select
             </button>
-            {updating && <s-spinner size="base" accessibilityLabel="Updating preview" />}
           </div>
           {mode === "preview" ? (
             <div className="pv-css__card pv-css__card--quiet">
@@ -239,6 +309,7 @@ export function CustomCssPanel({
             <div className="pv-css__card">
               <div className="pv-css__card-head">
                 <span>Layers</span>
+                <kbd title="Press ↑ ↓ to move between layers">↑↓</kbd>
               </div>
               <ol className="pv-css__tree" aria-label="Layers">
                 {picked.layers.map((item, index) => (
@@ -248,7 +319,7 @@ export function CustomCssPanel({
                       aria-pressed={index === picked.index}
                       title={item.all}
                       style={{ paddingInlineStart: 8 + Math.min(index, 6) * 10 }}
-                      onClick={() => repick(index)}
+                      onClick={() => repick({ index })}
                     >
                       <span className="pv-css__node" aria-hidden="true" />
                       {item.label}
@@ -257,7 +328,22 @@ export function CustomCssPanel({
                 ))}
               </ol>
               <div className="pv-css__card-head">
-                <span>Applies to {doc.current ? countMatches(doc.current, selector) : 0} element(s)</span>
+                <span>Applies to</span>
+              </div>
+              <div className="pv-css__scope" role="radiogroup" aria-label="Which ones">
+                <button type="button" role="radio" aria-checked={picked.scope === "all"} onClick={() => repick({ scope: "all" })}>
+                  All alike <span>{doc.current && layer ? countMatches(doc.current, layer.all) : 0}</span>
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={picked.scope === "one"}
+                  disabled={!layer?.one}
+                  title={layer?.one ? "Only this one" : "This part can't be told apart from the others like it"}
+                  onClick={() => repick({ scope: "one" })}
+                >
+                  Just this
+                </button>
               </div>
               <div className="pv-css__selector-box">
                 <code className="pv-css__selector">{selector}</code>
@@ -273,25 +359,28 @@ export function CustomCssPanel({
             </div>
           )}
         </div>
-        <div className="pv-css__device">
+        <div className="pv-css__device" style={{ ["--pv-dev-w" as string]: `${device.width > 500 ? 560 : Math.round((device.width + 24) * phoneScale)}px` }}>
           {device.width > 500 ? (
-            <div className="pv-browser" style={{ width: "100%" }} key={device.id}>
+            <div className="pv-browser" key={device.id}>
               <div className="pv-browser__bar">
                 <span className="pv-browser__dots">
                   <i />
                   <i />
                   <i />
                 </span>
-                <span className="pv-browser__url">
-                  {device.label} · {device.width}px
-                </span>
+                <span className="pv-browser__url">{deviceLabel(device)}</span>
               </div>
-              <PreviewFrame html={previewHtml} width={device.width} live title="Section preview" onDocument={attach} />
+              <div className="pv-css__screen" style={{ height: Math.round(device.height * (536 / device.width)) }}>
+                <PreviewFrame html={previewHtml} width={device.width} live title="Section preview" onDocument={attach} />
+              </div>
             </div>
           ) : (
-            <div className="pv-phone" style={{ width: device.width + 24 }} key={device.id}>
-              <div className="pv-phone__screen">
-                <PreviewFrame html={previewHtml} width={device.width} fit={false} live title="Section preview" onDocument={attach} />
+            // A real phone screen (its own height, scrolls inside), scaled to fit like Chopi's.
+            <div className="pv-css__phonebox" style={{ height: Math.round((device.height + 24) * phoneScale) }}>
+              <div className="pv-phone" key={device.id} style={{ width: device.width + 24, boxSizing: "border-box", transform: `scale(${phoneScale})` }}>
+                <div className="pv-phone__screen pv-css__screen" style={{ height: device.height }}>
+                  <PreviewFrame html={previewHtml} width={device.width} fit={false} live minHeight={device.height} title="Section preview" onDocument={attach} />
+                </div>
               </div>
             </div>
           )}

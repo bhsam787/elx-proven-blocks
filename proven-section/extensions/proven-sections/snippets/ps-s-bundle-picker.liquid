@@ -1,0 +1,63 @@
+{%- liquid
+assign v = product.selected_or_first_available_variant
+assign price = v.price | default: product.price
+assign default_tier = s.default_tier | plus: 0
+-%}
+<div
+  class="ps ps-bundle"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  data-ps-bundle
+  data-price="{{ price }}"
+  data-currency="{{ cart.currency.iso_code | default: shop.currency }}"
+  data-money="{{ shop.money_format | escape }}"
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  {%- if s.heading != blank -%}
+  <p class="ps-bundle__heading">
+  <span class="ps-bundle__rule" aria-hidden="true"></span><span>{{ s.heading }}</span><span class="ps-bundle__rule" aria-hidden="true"></span>
+  </p>
+  {%- endif -%}
+  <div class="ps-bundle__tiers" role="radiogroup" aria-label="{{ s.heading | default: 'Quantity' | escape }}">
+  {%- for i in (1..3) -%}
+  {%- capture qty_key -%}qty_{{ i }}{%- endcapture -%}
+  {%- capture label_key -%}label_{{ i }}{%- endcapture -%}
+  {%- capture discount_key -%}discount_{{ i }}{%- endcapture -%}
+  {%- capture badge_key -%}badge_{{ i }}{%- endcapture -%}
+  {%- assign qty = s[qty_key] | plus: 0 -%}
+  {%- if s[label_key] != blank and qty > 0 -%}
+  {%- liquid
+assign discount = s[discount_key] | plus: 0
+assign full = price | times: qty
+assign total = 100 | minus: discount | times: full | divided_by: 100.0 | round
+assign each = total | divided_by: qty | round
+assign discount_text = discount | append: ''
+assign save_label = s.save_text | replace: '{percent}', discount_text
+-%}
+  <label class="ps-bundle__tier{% if s[badge_key] != blank %} has-badge{% endif %}" data-qty="{{ qty }}" data-discount="{{ discount }}">
+  <input class="ps-visually-hidden" type="radio" name="ps-bundle-tier" value="{{ qty }}" {% if i == default_tier %}checked{% endif %}>
+  {%- if s[badge_key] != blank -%}<span class="ps-bundle__badge">{{ s[badge_key] }}</span>{%- endif -%}
+  <span class="ps-bundle__radio" aria-hidden="true"></span>
+  <span class="ps-bundle__main">
+  <span class="ps-bundle__title"><strong class="ps-bundle__label">{{ s[label_key] }}</strong>{% if discount > 0 %}<span class="ps-bundle__save">{{ save_label }}</span>{% endif %}</span>
+  <span class="ps-bundle__each ps-muted"><span data-ps-each>{{ each | money }}</span> {{ s.each_text }}</span>
+  </span>
+  <span class="ps-bundle__price">
+  <strong data-ps-total>{{ total | money }}</strong>
+  {%- if discount > 0 -%}
+  <s class="ps-muted" data-ps-full>{{ full | money }}</s>
+  {%- endif -%}
+  </span>
+  </label>
+  {%- endif -%}
+  {%- endfor -%}
+  </div>
+  <script type="application/json" data-ps-bundle-data>
+  {
+  {%- for variant in product.variants -%}
+  "{{ variant.id }}": {{ variant.price }}{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  }
+  </script>
+</div>

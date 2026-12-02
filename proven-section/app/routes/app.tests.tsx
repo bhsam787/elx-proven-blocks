@@ -6,6 +6,8 @@ import tests from "../data/tests.json";
 import { SECTIONS } from "../sections/catalog";
 import { pct, SUMMARY } from "../sections/proof";
 import { Icon } from "../components/Icon";
+import { PageHero } from "../components/PageHero";
+import { Pager } from "../components/Pager";
 
 interface Test {
   t: string;
@@ -28,18 +30,24 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   };
 };
 
-const PAGE_SIZE = 40;
+const PAGE_SIZE = 20;
+
 
 export default function Tests() {
   const { tests: all, sections, summary } = useLoaderData<typeof loader>();
   const [query, setQuery] = useState("");
   const [industry, setIndustry] = useState("");
   const [page, setPage] = useState("");
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const [section, setSection] = useState(params.get("section") ?? "");
   const [fullOnly, setFullOnly] = useState(false);
   const [sort, setSort] = useState<"lift" | "new">("lift");
-  const [shown, setShown] = useState(PAGE_SIZE);
+  const [current, setCurrent] = useState(1);
+  // Any filter change starts again on page 1.
+  const reset = <T,>(set: (value: T) => void) => (value: T) => {
+    set(value);
+    setCurrent(1);
+  };
 
   const industries = useMemo(() => [...new Set(all.map((test) => test.i))].sort(), [all]);
   const pages = useMemo(() => [...new Set(all.map((test) => test.p))], [all]);
@@ -60,98 +68,172 @@ export default function Tests() {
   }, [all, query, industry, page, section, fullOnly, sort]);
 
   const measured = list.filter((test) => test.l !== null && test.l > 0).map((test) => test.l as number).sort((a, b) => a - b);
+  const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  const safePage = Math.min(current, totalPages);
+  const start = (safePage - 1) * PAGE_SIZE;
+  const pageCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const test of all) counts[test.p] = (counts[test.p] ?? 0) + 1;
+    return counts;
+  }, [all]);
   const median = measured.length ? measured[Math.floor(measured.length / 2)] : null;
 
   return (
-    <s-page heading="Winning tests" inlineSize="large">
+    <s-page heading="Winning tests">
       <s-link slot="breadcrumb-actions" href="/app">
         Home
       </s-link>
       <div className="pv-stack">
-        <div className="pv-head">
-          <div>
-            <h2 className="pv-head__title">
-              {summary.winningTests} experiments that <span className="pv-serif">beat the original</span>
-            </h2>
-            <p className="pv-head__sub">
-              Every winning A/B test behind the library, from {summary.brands} brands. Brand names stay private:
-              tests are shown by industry.
-            </p>
-          </div>
-        </div>
+        <PageHero
+          id="pv-tests-title"
+          eyebrow="Our test log"
+          title={
+            <>
+              {summary.winningTests} experiments that <em>beat the original</em>
+            </>
+          }
+          lead={`Every winning A/B test behind the library, from ${summary.brands} brands. Brand names stay private: tests are shown by industry.`}
+          lines={[
+            { text: `I dug through ${summary.winningTests} winning tests so you don't have to!`, pose: "celebrate" },
+            { text: "Search a topic like shipping or reviews to see what won.", pose: "radar" },
+            { text: "Every test here was a real experiment on a real store.", pose: "moonwalk" },
+          ]}
+        />
 
-        <div className="pv-filters">
-          <div className="pv-filters__row">
-            <input
-              className="pv-search"
-              type="search"
-              placeholder="Search tests, e.g. shipping, reviews, bundle"
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setShown(PAGE_SIZE);
-              }}
-              aria-label="Search tests"
-            />
-            <select className="pv-select" value={industry} onChange={(event) => setIndustry(event.target.value)} aria-label="Industry">
-              <option value="">All industries</option>
-              {industries.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-            <select className="pv-select" value={section} onChange={(event) => setSection(event.target.value)} aria-label="Section">
-              <option value="">All sections</option>
-              {sections.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
-            <select className="pv-select" value={sort} onChange={(event) => setSort(event.target.value as "lift" | "new")} aria-label="Sort">
-              <option value="lift">Sort: Biggest lift</option>
-              <option value="new">Sort: Newest</option>
-            </select>
-          </div>
-          <div className="pv-filters__row">
-            <span className="pv-filters__label">Page</span>
-            <button type="button" className={`pv-pill${!page ? " is-on" : ""}`} onClick={() => setPage("")}>
-              All
-            </button>
-            {pages.map((item) => (
-              <button key={item} type="button" className={`pv-pill${page === item ? " is-on" : ""}`} onClick={() => setPage(page === item ? "" : item)}>
-                {item}
-              </button>
-            ))}
-            <label className="pv-switch" style={{ marginLeft: "auto" }}>
-              <input type="checkbox" checked={fullOnly} onChange={(event) => setFullOnly(event.target.checked)} />
-              <span className="pv-switch__track" aria-hidden="true" />
-              <span className="pv-switch__label">Full winners only</span>
+        <div className="pv-lf">
+          <div className="pv-lf__top">
+            <label className="pv-lf__search">
+              <Icon name="search" size={17} />
+              <input
+                type="search"
+                placeholder="Search tests, e.g. shipping, reviews, bundle"
+                value={query}
+                onChange={(event) => reset(setQuery)(event.target.value)}
+                aria-label="Search tests"
+              />
+              {query && (
+                <button type="button" className="pv-lf__clear" onClick={() => reset(setQuery)("")} aria-label="Clear search">
+                  <Icon name="x" size={14} />
+                </button>
+              )}
             </label>
+            <div className="pv-lf__tools">
+              <label className="pv-lf__sort">
+                <Icon name="globe" size={15} />
+                <select value={industry} onChange={(event) => reset(setIndustry)(event.target.value)} aria-label="Industry">
+                  <option value="">All industries</option>
+                  {industries.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="pv-lf__sort">
+                <Icon name="layers" size={15} />
+                <select
+                  value={section}
+                  onChange={(event) => {
+                    reset(setSection)(event.target.value);
+                    const next = new URLSearchParams(params);
+                    if (event.target.value) next.set("section", event.target.value);
+                    else next.delete("section");
+                    setParams(next, { replace: true, preventScrollReset: true });
+                  }}
+                  aria-label="Section"
+                >
+                  <option value="">All sections</option>
+                  {sections.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="pv-lf__sort">
+                <span>Sort</span>
+                <select value={sort} onChange={(event) => reset(setSort)(event.target.value as "lift" | "new")} aria-label="Sort">
+                  <option value="lift">Biggest lift</option>
+                  <option value="new">Newest</option>
+                </select>
+              </label>
+              <button
+                type="button"
+                className={`pv-lf__saved${fullOnly ? " is-on" : ""}`}
+                onClick={() => reset(setFullOnly)(!fullOnly)}
+                aria-pressed={fullOnly}
+                title="Hide tests that won for one device or audience only"
+              >
+                <Icon name="trophy" size={15} />
+                Full winners only
+              </button>
+            </div>
+          </div>
+          <div className="pv-lf__bottom">
+            <div className="pv-lf__group">
+              <span className="pv-lf__label">Page</span>
+              <div className="pv-seg pv-seg--scroll" role="group" aria-label="Filter by page">
+                <button type="button" className={!page ? "is-on" : ""} onClick={() => reset(setPage)("")} aria-pressed={!page}>
+                  All
+                </button>
+                {pages.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    className={page === item ? "is-on" : ""}
+                    onClick={() => reset(setPage)(page === item ? "" : item)}
+                    aria-pressed={page === item}
+                  >
+                    {item}
+                    <span className="pv-seg__count">{pageCounts[item] ?? 0}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="pv-tstats">
+        <div className="pv-lf-result">
           <span>
-            <b>{list.length}</b> tests
+            <strong>{list.length.toLocaleString("en-US")}</strong> of {all.length.toLocaleString("en-US")} tests
           </span>
+          <span className="pv-tres__dot" aria-hidden="true">·</span>
           <span>
-            <b className="is-green">{pct(median)}</b> typical revenue lift
+            <strong className="pv-tres__lift">{pct(median)}</strong> typical revenue lift
           </span>
+          <span className="pv-tres__dot" aria-hidden="true">·</span>
           <span>
-            <b>{new Set(list.map((test) => test.i)).size}</b> industries
+            <strong>{new Set(list.map((test) => test.i)).size}</strong> industries
           </span>
+          {(query || industry || page || section || fullOnly) && (
+            <button
+              type="button"
+              className="pv-lf-result__clear"
+              onClick={() => {
+                setQuery("");
+                setIndustry("");
+                setPage("");
+                setSection("");
+                setFullOnly(false);
+                setCurrent(1);
+                const next = new URLSearchParams(params);
+                next.delete("section");
+                setParams(next, { replace: true, preventScrollReset: true });
+              }}
+            >
+              <Icon name="x" size={12} /> Clear filters
+            </button>
+          )}
         </div>
 
-        <div className="pv-board">
+        <div className="pv-board" id="pv-tests-list">
           <div className="pv-tests-row pv-board__row--head">
             <span>Test</span>
             <span>Industry</span>
             <span>Page</span>
             <span>Lift</span>
           </div>
-          {list.slice(0, shown).map((test, index) => (
+          {list.slice(start, start + PAGE_SIZE).map((test, index) => (
             <div key={`${test.t}-${index}`} className="pv-tests-row">
               <span className="pv-tests-row__title">
                 {test.t}
@@ -178,12 +260,19 @@ export default function Tests() {
             </div>
           )}
         </div>
-        {shown < list.length && (
-          <div style={{ display: "flex", justifyContent: "center" }}>
-            <button type="button" className="pv-btn" onClick={() => setShown(shown + PAGE_SIZE)}>
-              Show more ({list.length - shown} left)
-            </button>
-          </div>
+        {totalPages > 1 && (
+          <Pager
+            page={safePage}
+            pages={totalPages}
+            total={list.length}
+            start={start}
+            shown={Math.min(PAGE_SIZE, list.length - start)}
+            noun="tests"
+            onPage={(n) => {
+              setCurrent(n);
+              document.getElementById("pv-tests-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+          />
         )}
         <s-text color="subdued">
           Lift is the change in revenue per visitor measured in the test (where it was measured). Segment winners won for

@@ -24,6 +24,9 @@
   font-weight: 650;
   color: var(--ps-accent);
 }
+.ps-delivery__date {
+  white-space: nowrap;
+}
 .ps-delivery__note {
   font-size: 0.85em;
 }

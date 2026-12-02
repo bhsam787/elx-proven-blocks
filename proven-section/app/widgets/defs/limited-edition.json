@@ -1,0 +1,178 @@
+{
+  "name": "Limited edition label",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Label"
+    },
+    {
+      "type": "paragraph",
+      "content": "Shows only on products with the tags below, so the label is always true. Tag products in Shopify (Products → Tags)."
+    },
+    {
+      "type": "text",
+      "id": "tags",
+      "label": "Limited tags",
+      "default": "limited, limited-edition",
+      "info": "Separate tags with commas."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Limited edition"
+    },
+    {
+      "type": "text",
+      "id": "line",
+      "label": "Line",
+      "default": "Once it's gone, it's gone"
+    },
+    {
+      "type": "text",
+      "id": "last_tags",
+      "label": "Last chance tags",
+      "default": "last-chance, discontinued"
+    },
+    {
+      "type": "text",
+      "id": "last_label",
+      "label": "Last chance label",
+      "default": "Last chance"
+    },
+    {
+      "type": "text",
+      "id": "last_line",
+      "label": "Last chance line",
+      "default": "This piece is being retired and won't be restocked"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Style",
+      "options": [
+        {
+          "value": "ribbon",
+          "label": "Ribbon"
+        },
+        {
+          "value": "pill",
+          "label": "Pill"
+        },
+        {
+          "value": "banner",
+          "label": "Banner"
+        }
+      ],
+      "default": "ribbon"
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        }
+      ],
+      "default": "sparkle"
+    },
+    {
+      "type": "header",
+      "content": "Other limited pieces"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_more",
+      "label": "Show other limited pieces",
+      "default": true
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection with your limited pieces"
+    },
+    {
+      "type": "text",
+      "id": "more_heading",
+      "label": "Heading",
+      "default": "Other limited pieces"
+    },
+    {
+      "type": "range",
+      "id": "more_count",
+      "label": "Products",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#7c2d12"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 10,
+      "unit": "px"
+    }
+  ]
+}

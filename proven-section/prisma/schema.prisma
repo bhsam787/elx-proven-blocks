@@ -38,39 +38,53 @@ enum Plan {
 
 /// One row per installed shop. Every app-owned row hangs off this.
 model Shop {
-  id            String         @id @default(cuid())
-  shop          String         @unique /// myshopify domain
-  plan          Plan           @default(FREE)
-  isDevStore    Boolean        @default(false)
-  installedAt   DateTime       @default(now())
-  uninstalledAt DateTime?
-  updatedAt     DateTime       @updatedAt
-  saved         SavedSection[]
-  activity      SectionEvent[]
-  widgets       Widget[]
+  id             String            @id @default(cuid())
+  shop           String            @unique /// myshopify domain
+  plan           Plan              @default(FREE)
+  isDevStore     Boolean           @default(false)
+  installedAt    DateTime          @default(now())
+  uninstalledAt  DateTime?
+  updatedAt      DateTime          @updatedAt
+  /// The app's web pixel (analytics): "active" | "missing" | "error".
+  pixelStatus    String            @default("missing")
+  /// The endpoint the pixel was last configured with (the app URL).
+  pixelEndpoint  String?
+  pixelError     String?
+  pixelCheckedAt DateTime?
+  saved          SavedSection[]
+  activity       SectionEvent[]
+  widgets        Widget[]
+  widgetStats    WidgetDailyStat[]
+  shopStats      ShopDailyStat[]
+  orders         AttributedOrder[]
+  supportRequests SupportRequest[]
 }
 
 /// A configured section the merchant made in the app. The theme block shows
 /// it by `code` (blank block setting: the shop's default widget of its type).
 /// Saving rewrites the storefront metafield with every widget.
 model Widget {
-  id           String   @id @default(cuid())
-  shopId       String
-  shop         Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  id            String    @id @default(cuid())
+  shopId        String
+  shop          Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
   /// What merchants paste into the theme block, e.g. "DLV-4K2P".
-  code         String
+  code          String
   /// The theme block handle (section type), e.g. "delivery-promise".
-  type         String
-  name         String
-  settings     Json
+  type          String
+  name          String
+  settings      Json
   /// Per-language overrides: { "de": { "message": "…" } }.
-  translations Json     @default("{}")
+  translations  Json      @default("{}")
   /// The merchant's own CSS for this widget (scoped to it on the storefront).
-  customCss    String   @default("")
+  customCss     String    @default("")
   /// Shown by blocks that have no widget ID set.
-  isDefault    Boolean  @default(false)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  isDefault     Boolean   @default(false)
+  /// On-store A/B holdout test: when on, `testSplit`% of visitors see it.
+  testMode      Boolean   @default(false)
+  testSplit     Int       @default(50)
+  testStartedAt DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 
   @@unique([shopId, code])
   @@index([shopId, type])
@@ -95,6 +109,79 @@ model SectionEvent {
   sectionId String
   kind      String /// "add_click"
   createdAt DateTime @default(now())
+
+  @@index([shopId, createdAt])
+}
+
+/// Daily counters per widget, from the web pixel (no personal data).
+/// variant "all": everyone who saw it; "show"/"holdout": the two groups of an
+/// on-store test (holdout views = visitors who would have seen it).
+model WidgetDailyStat {
+  id           String   @id @default(cuid())
+  shopId       String
+  shop         Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  widgetCode   String
+  type         String
+  day          DateTime @db.Date
+  variant      String   @default("all")
+  views        Int      @default(0)
+  interactions Int      @default(0)
+  addToCarts   Int      @default(0)
+  orders       Int      @default(0)
+  revenue      Decimal  @default(0) @db.Decimal(12, 2)
+
+  @@unique([shopId, widgetCode, day, variant])
+  @@index([shopId, day])
+}
+
+/// Every order the pixel saw that day (to show the share ELX sections touched).
+model ShopDailyStat {
+  id          String   @id @default(cuid())
+  shopId      String
+  shop        Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  day         DateTime @db.Date
+  sessions    Int?
+  /// Unique store visitors that day (one per browser per day, from the pixel).
+  visitors     Int     @default(0)
+  /// Of those, visitors who saw at least one ELX section that day.
+  seenVisitors Int     @default(0)
+  orders      Int      @default(0)
+  revenue     Decimal  @default(0) @db.Decimal(12, 2)
+  /// Unique orders where the shopper saw at least one ELX section (a shopper
+  /// who saw three sections counts once here, once per widget in WidgetDailyStat).
+  seenOrders  Int      @default(0)
+  seenRevenue Decimal  @default(0) @db.Decimal(12, 2)
+  /// The shop currency the revenue is in.
+  currency    String?
+
+  @@unique([shopId, day])
+}
+
+/// Order ids already counted (dedupe). Rows older than 60 days are pruned.
+model AttributedOrder {
+  id      String   @id @default(cuid())
+  shopId  String
+  shop    Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  orderId String
+  day     DateTime @db.Date
+
+  @@unique([shopId, orderId])
+  @@index([day])
+}
+
+/// A message from the Help page support form.
+model SupportRequest {
+  id         String   @id @default(cuid())
+  shopId     String
+  shop       Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  topic      String
+  email      String
+  name       String   @default("")
+  widgetCode String?
+  message    String
+  status     String   @default("open") /// open | sent | failed
+  error      String?
+  createdAt  DateTime @default(now())
 
   @@index([shopId, createdAt])
 }

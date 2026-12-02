@@ -1,4 +1,8 @@
 (() => {
+  // Loaded once per page, even when several blocks of this type add the script.
+  const loaded = (window.__psLoaded = window.__psLoaded || {});
+  if (loaded["announcement-bar"]) return;
+  loaded["announcement-bar"] = 1;
   const inline = window.matchMedia("(min-width: 990px)");
 
   function setup(root) {
@@ -12,7 +16,10 @@
     const seconds = Math.max(2, Number(root.dataset.interval || 4));
     const allShown = () => root.classList.contains("ps-bar--inline") && inline.matches;
 
-    const show = (next) => {
+    // Screen readers: announce a message only when the shopper asks for it (arrows), not every few seconds.
+    const track = root.querySelector(".ps-bar__track");
+    const show = (next, user) => {
+      track?.setAttribute("aria-live", user ? "polite" : "off");
       index = (next + messages.length) % messages.length;
       messages.forEach((msg, i) => msg.classList.toggle("is-active", i === index));
     };
@@ -27,11 +34,11 @@
     };
 
     root.querySelector("[data-ps-bar-prev]")?.addEventListener("click", () => {
-      show(index - 1);
+      show(index - 1, true);
       start();
     });
     root.querySelector("[data-ps-bar-next]")?.addEventListener("click", () => {
-      show(index + 1);
+      show(index + 1, true);
       start();
     });
     const pause = () => {

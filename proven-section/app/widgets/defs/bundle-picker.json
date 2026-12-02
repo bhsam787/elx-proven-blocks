@@ -76,7 +76,8 @@
       "max": 60,
       "step": 1,
       "unit": "%",
-      "default": 0
+      "default": 0,
+      "info": "Shown prices only: create the matching automatic discount in Shopify (Discounts › Amount off products, minimum quantity), or the cart charges full price."
     },
     {
       "type": "text",

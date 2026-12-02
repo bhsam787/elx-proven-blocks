@@ -6,6 +6,8 @@
 }
 .ps-count__copy {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: break-word;
   gap: 3px;
   flex: 1;
   min-width: 0;
@@ -33,6 +35,7 @@
 }
 .ps-count__unit {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   min-width: 48px;
   padding: 7px 4px 5px;
@@ -47,6 +50,10 @@
   font-variant-numeric: tabular-nums;
 }
 .ps-count__unit small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   margin-top: 4px;
   font-size: 0.66em;
   font-weight: 700;
@@ -117,4 +124,11 @@
   .ps-count--banner .ps-count__box {
     justify-content: center;
   }
+}
+.ps-count[hidden],
+.ps-count__unit[hidden] {
+  display: none;
+}
+.ps-count__msg {
+  text-wrap: pretty;
 }

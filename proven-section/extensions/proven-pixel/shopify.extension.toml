@@ -1,0 +1,33 @@
+name = "proven-pixel"
+type = "web_pixel_extension"
+uid = "b82f9dc6-a976-b47b-ccc3-616bc82e4918f5236818"
+
+runtime_context = "strict"
+
+# Anonymous, aggregated section analytics only: loads with analytics consent,
+# never for marketing, and isn't a sale of data.
+[customer_privacy]
+analytics = true
+marketing = false
+preferences = false
+sale_of_data = "disabled"
+
+# Set by the app (webPixelCreate/webPixelUpdate), not by the merchant.
+[settings]
+type = "object"
+
+[settings.fields.endpoint]
+name = "App endpoint"
+description = "Where the pixel sends section events (the app URL)."
+type = "single_line_text_field"
+validations = [
+  { name = "min", value = "8" }
+]
+
+[settings.fields.shop]
+name = "Shop"
+description = "The shop's myshopify domain."
+type = "single_line_text_field"
+validations = [
+  { name = "min", value = "3" }
+]

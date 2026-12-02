@@ -63,6 +63,14 @@ const EMPTY: Proof = {
   hypotheses: [],
 };
 
+/**
+ * Thin evidence: fewer than 3 winning tests, or every win from one brand.
+ * Such sections stay in the library with an honest "Early evidence" label.
+ */
+export function isEarlyEvidence(proof: Pick<Proof, "wins" | "brands">) {
+  return proof.wins < 3 || proof.brands <= 1;
+}
+
 export function proofFor(id: string): Proof {
   return data.sections[id] ?? EMPTY;
 }

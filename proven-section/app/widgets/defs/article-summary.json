@@ -1,0 +1,175 @@
+{
+  "name": "Article Summary",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Key takeaways"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "In short"
+    },
+    {
+      "type": "textarea",
+      "id": "point_1",
+      "label": "Point 1",
+      "default": "",
+      "info": "Blank points: the box takes them from the article (a \"Key takeaways\" list, or the first line of each part)."
+    },
+    {
+      "type": "textarea",
+      "id": "point_2",
+      "label": "Point 2",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "point_3",
+      "label": "Point 3",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "point_4",
+      "label": "Point 4",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "point_5",
+      "label": "Point 5",
+      "default": ""
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_points",
+      "label": "Take points from the article when the ones above are blank",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Reading help"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reading_time",
+      "label": "Show reading time",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "reading_label",
+      "label": "Reading time text",
+      "default": "{minutes} min read"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_toc",
+      "label": "Show the article's contents (jump links)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "toc_title",
+      "label": "Contents title",
+      "default": "In this article"
+    },
+    {
+      "type": "header",
+      "content": "Products"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_products",
+      "label": "Show products",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "products_heading",
+      "label": "Products heading",
+      "default": "Shop the products from this article"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Products (up to 3)",
+      "limit": 3,
+      "info": "Shoppers can add them to the cart right from the article."
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Add button text",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "added_label",
+      "label": "Added text",
+      "default": "Added"
+    },
+    {
+      "type": "text",
+      "id": "options_label",
+      "label": "Text for products with options",
+      "default": "Choose options"
+    },
+    {
+      "type": "paragraph",
+      "content": "Put this block at the top of your blog post template. In our test a summary box at the top of blog articles raised add-to-carts by 26%."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    }
+  ]
+}

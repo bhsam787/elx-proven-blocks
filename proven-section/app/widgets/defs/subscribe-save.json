@@ -1,0 +1,263 @@
+{
+  "name": "Subscribe & save",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Cards"
+    },
+    {
+      "type": "paragraph",
+      "content": "Uses your real subscription plans (from a subscription app such as Shopify Subscriptions). On products without a plan the section stays hidden, or shows the note below. If your theme or subscription app already shows its own plan picker, use one or the other, not both."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Choose how you buy",
+      "info": "Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "default_choice",
+      "label": "Selected at first",
+      "options": [
+        {
+          "value": "sub",
+          "label": "Subscription"
+        },
+        {
+          "value": "once",
+          "label": "One-time purchase"
+        }
+      ],
+      "default": "sub",
+      "info": "The choice is always visible, and shoppers can switch before adding to cart."
+    },
+    {
+      "type": "select",
+      "id": "order",
+      "label": "Card order",
+      "options": [
+        {
+          "value": "sub_first",
+          "label": "Subscription first"
+        },
+        {
+          "value": "once_first",
+          "label": "One-time first"
+        }
+      ],
+      "default": "sub_first"
+    },
+    {
+      "type": "text",
+      "id": "sub_title",
+      "label": "Subscription title",
+      "default": "Subscribe & save",
+      "info": "You can add {saving}: the plan's real saving (e.g. 15% or €4.50)."
+    },
+    {
+      "type": "text",
+      "id": "sub_title_plain",
+      "label": "Subscription title without a saving",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Saving badge",
+      "default": "Save {saving}",
+      "info": "Blank: no badge."
+    },
+    {
+      "type": "text",
+      "id": "sub_best",
+      "label": "Subscription: best for",
+      "default": "Best for building a daily habit",
+      "info": "A “best for” line on each card won in testing: it helps shoppers pick themselves."
+    },
+    {
+      "type": "textarea",
+      "id": "benefits",
+      "label": "Subscription benefits",
+      "default": "Skip, pause or cancel anytime\nDelivered to your door on your schedule\nNever run out",
+      "info": "One per line. Only promise what your subscription really offers."
+    },
+    {
+      "type": "text",
+      "id": "frequency_label",
+      "label": "Frequency label",
+      "default": "Delivery"
+    },
+    {
+      "type": "text",
+      "id": "per_delivery",
+      "label": "Price suffix",
+      "default": "per delivery"
+    },
+    {
+      "type": "select",
+      "id": "savings_style",
+      "label": "Show the saving as",
+      "options": [
+        {
+          "value": "percent",
+          "label": "Percent (15%)"
+        },
+        {
+          "value": "amount",
+          "label": "Amount (€4.50)"
+        }
+      ],
+      "default": "percent"
+    },
+    {
+      "type": "text",
+      "id": "once_title",
+      "label": "One-time title",
+      "default": "One-time purchase"
+    },
+    {
+      "type": "text",
+      "id": "once_best",
+      "label": "One-time: best for",
+      "default": "Best if you want to try it first"
+    },
+    {
+      "type": "text",
+      "id": "once_hint",
+      "label": "Hint under one-time",
+      "default": "Subscribe instead and save {amount} on every delivery",
+      "info": "Shown while one-time is selected. {amount} is the saving per delivery. Blank: hidden."
+    },
+    {
+      "type": "header",
+      "content": "Products without a plan"
+    },
+    {
+      "type": "select",
+      "id": "no_plan",
+      "label": "When a product has no subscription",
+      "options": [
+        {
+          "value": "hide",
+          "label": "Hide the section"
+        },
+        {
+          "value": "callout",
+          "label": "Show a note"
+        }
+      ],
+      "default": "hide"
+    },
+    {
+      "type": "text",
+      "id": "callout_heading",
+      "label": "Note heading",
+      "default": "Save with a subscription",
+      "info": "For a note that points to products or a page where subscriptions are offered."
+    },
+    {
+      "type": "text",
+      "id": "callout_text",
+      "label": "Note text",
+      "default": "Many of our products are available on a subscription with a member price. Skip or cancel anytime."
+    },
+    {
+      "type": "text",
+      "id": "callout_link_label",
+      "label": "Note link text",
+      "default": "How subscriptions work"
+    },
+    {
+      "type": "url",
+      "id": "callout_link",
+      "label": "Note link",
+      "default": "",
+      "info": "e.g. /pages/subscriptions. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "empty_note",
+      "label": "Theme editor note",
+      "default": "This product has no subscription plan, so the section is hidden for shoppers."
+    },
+    {
+      "type": "header",
+      "content": "Preview"
+    },
+    {
+      "type": "range",
+      "id": "preview_discount",
+      "label": "Sample saving in this app's preview",
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "unit": "%",
+      "default": 15,
+      "info": "Only for the preview here. Your store always shows your real plans and prices."
+    },
+    {
+      "type": "text",
+      "id": "preview_plan",
+      "label": "Sample plan name",
+      "default": "Every {days} days"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: soft tint of the accent)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

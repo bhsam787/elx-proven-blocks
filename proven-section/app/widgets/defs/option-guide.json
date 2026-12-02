@@ -1,0 +1,153 @@
+{
+  "name": "Option guide",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Options"
+    },
+    {
+      "type": "text",
+      "id": "option_name",
+      "label": "Option to explain",
+      "default": "",
+      "info": "The option name as it appears on your product, e.g. Size, Firmness or Pack. Blank: the product's first option."
+    },
+    {
+      "type": "textarea",
+      "id": "notes",
+      "label": "“Best for” notes",
+      "default": "Best if you want to try it first\nBest for building a daily habit\nBest value if you use it every day\nMost saving: never run out",
+      "info": "One line per option. Write “Value: note” to tie a note to an option (e.g. “Medium: Best for side sleepers”), or just the note to follow your options in order. Per product: a product metafield proven.options replaces these notes."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "",
+      "info": "Optional, e.g. “Which one is right for me?”. Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "info",
+          "label": "Info"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        }
+      ],
+      "default": "sparkle"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Text when an option has no note",
+      "default": "",
+      "info": "Blank: the line is hidden for that option."
+    },
+    {
+      "type": "header",
+      "content": "Help me choose"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_all",
+      "label": "Show the “Help me choose” list",
+      "default": true,
+      "info": "Lists every option with its note. Shoppers can pick an option straight from the list."
+    },
+    {
+      "type": "text",
+      "id": "help_label",
+      "label": "List link text",
+      "default": "Help me choose"
+    },
+    {
+      "type": "checkbox",
+      "id": "help_open",
+      "label": "Open the list by default",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "popular_value",
+      "label": "Highlight this option",
+      "default": "",
+      "info": "An option value to tag, e.g. “2 packs”. Blank: no tag."
+    },
+    {
+      "type": "text",
+      "id": "popular_label",
+      "label": "Tag text",
+      "default": "Most popular"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: soft tint of the accent)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

@@ -253,6 +253,7 @@ export function CssCodeEditor({
       state: EditorState.create({
         doc: value,
         extensions: [
+          EditorView.lineWrapping,
           lineNumbers(),
           highlightActiveLineGutter(),
           highlightSpecialChars(),

@@ -1,7 +1,12 @@
 (() => {
+  // Loaded once per page, even when several blocks of this type add the script.
+  const loaded = (window.__psLoaded = window.__psLoaded || {});
+  if (loaded["stock-urgency"]) return;
+  loaded["stock-urgency"] = 1;
   const escape = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   function variantId() {
+    if (window.PS?.variantId) return window.PS.variantId();
     const url = new URL(window.location.href).searchParams.get("variant");
     const input = document.querySelector('form[action*="/cart/add"] [name="id"]');
     return (input && input.value) || url || null;
@@ -23,7 +28,7 @@
     if (!low) return;
     const text = root.querySelector(".ps-stock__low");
     if (text?.dataset.template) {
-      text.innerHTML = escape(text.dataset.template).replace("{count}", `<strong data-ps-stock-count>${variant.q}</strong>`);
+      text.innerHTML = escape(text.dataset.template).split("{count}").join(`<strong data-ps-stock-count>${variant.q}</strong>`);
     }
     const bar = root.querySelector(".ps-stock__bar span");
     if (bar) bar.style.width = `${Math.min(100, Math.max(8, Math.round((variant.q / threshold) * 100)))}%`;
@@ -42,6 +47,8 @@
     });
     document.addEventListener("variant:change", later);
     window.addEventListener("popstate", later);
+    // Themes that only write ?variant= (history.replaceState).
+    window.PS?.onVariant?.(later);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

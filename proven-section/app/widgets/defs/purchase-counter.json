@@ -1,0 +1,163 @@
+{
+  "name": "Recent purchases counter",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Counter"
+    },
+    {
+      "type": "paragraph",
+      "content": "Shows a real, rounded-down number of orders. Set it per product: a number metafield proven.sold, or a tag like “sold:1200”. Products without a number, or below the minimum, show nothing. No live or simulated counters."
+    },
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "Message",
+      "options": [
+        {
+          "value": "bought",
+          "label": "Bought"
+        },
+        {
+          "value": "preorder",
+          "label": "Pre-ordered"
+        }
+      ],
+      "default": "bought"
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Bought message",
+      "default": "{count} bought in the last 30 days",
+      "info": "{count}: the rounded number, e.g. “1,000+”. Match the period to your number."
+    },
+    {
+      "type": "text",
+      "id": "preorder_message",
+      "label": "Pre-order message",
+      "default": "{count} already pre-ordered",
+      "info": "Pre-order counts can also come from the metafield proven.preorders or a tag like “preorders:250”."
+    },
+    {
+      "type": "text",
+      "id": "thresholds",
+      "label": "Round down to",
+      "default": "50, 100, 250, 500, 1000, 2500, 5000, 10000",
+      "info": "1,284 sales show as “1,000+”. Separate numbers with commas."
+    },
+    {
+      "type": "number",
+      "id": "min_count",
+      "label": "Minimum to show",
+      "default": 50,
+      "info": "Below this number the section stays hidden."
+    },
+    {
+      "type": "number",
+      "id": "count",
+      "label": "Same number for every product (optional)",
+      "info": "Only if this section is used for a single product. Leave blank to use each product's own number."
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_sold_out",
+      "label": "Hide on sold-out variants",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "fire",
+          "label": "Fire"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "trend",
+          "label": "Trend"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        }
+      ],
+      "default": "fire"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Style",
+      "options": [
+        {
+          "value": "line",
+          "label": "Line"
+        },
+        {
+          "value": "pill",
+          "label": "Pill"
+        }
+      ],
+      "default": "pill"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#c2410c"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 8,
+      "unit": "px"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{%- liquid
+assign limit = s.limit | plus: 0
+-%}
+<div
+  class="ps ps-ctl ps-ctl--{{ s.layout }}"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  data-ps-ctl
+  data-product-id="{{ product.id }}"
+  data-limit="{{ limit }}"
+  data-intent="{{ s.intent }}"
+  data-currency="{{ cart.currency.iso_code | default: shop.currency }}"
+  data-money="{{ shop.money_format | escape }}"
+  data-add="{{ s.add_label | escape }}"
+  data-added="{{ s.added_label | escape }}"
+  data-show-add="{{ s.show_add }}"
+  {% if s.products == blank %}data-fetch{% endif %}
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="ps-ctl__box ps-surface{% if s.show_border %} ps-surface--bordered{% endif %}">
+  {%- if s.heading != blank -%}
+  <p class="ps-ctl__heading ps-heading">{{ s.heading }}</p>
+  {%- endif -%}
+  <ul class="ps-ctl__list" data-ps-ctl-list>
+  {%- if s.products != blank -%}
+  {%- for entry in s.products limit: limit -%}
+  {%- if entry.id -%}{%- assign item = entry -%}{%- else -%}{%- assign item = all_products[entry] -%}{%- endif -%}
+  {%- if item.id and item.id != product.id -%}
+  {%- assign variant = item.selected_or_first_available_variant -%}
+  <li class="ps-ctl__item">
+  <a class="ps-ctl__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+  {%- if item.featured_image -%}
+  <img src="{{ item.featured_image | image_url: width: 320 }}" alt="" loading="lazy" width="160" height="160">
+  {%- endif -%}
+  </a>
+  <span class="ps-ctl__info">
+  <a class="ps-ctl__title" href="{{ item.url }}">{{ item.title }}</a>
+  <span class="ps-ctl__price">
+  <strong>{{ item.price | money }}</strong>
+  {%- if item.compare_at_price > item.price -%}<s class="ps-muted">{{ item.compare_at_price | money }}</s>{%- endif -%}
+  </span>
+  </span>
+  {%- if s.show_add and item.available -%}
+  <button type="button" class="ps-ctl__add" data-variant-id="{{ variant.id }}" aria-label="{{ s.add_label | escape }}: {{ item.title | escape }}">
+  <span class="ps-ctl__plus" aria-hidden="true">+</span><span class="ps-ctl__add-text">{{ s.add_label }}</span>
+  </button>
+  {%- endif -%}
+  </li>
+  {%- endif -%}
+  {%- endfor -%}
+  {%- else -%}
+  {%- for i in (1..limit) -%}
+  <li class="ps-ctl__item ps-ctl__item--skeleton" aria-hidden="true">
+  <span class="ps-ctl__media"></span>
+  <span class="ps-ctl__info"><span class="ps-ctl__bone"></span><span class="ps-ctl__bone ps-ctl__bone--short"></span></span>
+  </li>
+  {%- endfor -%}
+  {%- endif -%}
+  </ul>
+  <p class="ps-ctl__status ps-visually-hidden" role="status" aria-live="polite"></p>
+  </div>
+</div>

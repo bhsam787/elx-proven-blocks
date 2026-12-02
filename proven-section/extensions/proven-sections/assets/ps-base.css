@@ -100,4 +100,20 @@
 }
 .ps {
   width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Portal layers (popups, toasts) are fixed to the viewport: padding stays inside. */
+.ps.ps-portal {
+  width: auto;
+  box-sizing: border-box;
+}
+/* A JS section that chose to render nothing keeps no margins. */
+.ps-js:not(:has(> :not(script))) {
+  margin: 0 !important;
+}
+/* A section that hid itself takes no room in the theme's block layout (Horizon gaps). */
+.shopify-app-block:has(> .ps[hidden]),
+.shopify-app-block:has(> .ps-js:not(:has(> :not(script)))) {
+  display: none;
 }

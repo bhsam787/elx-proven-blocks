@@ -17,7 +17,6 @@
 .ps-guarantee__ring {
   width: 100%;
   height: 100%;
-  animation: ps-seal-spin 40s linear infinite;
 }
 .ps-guarantee__outer {
   fill: var(--ps-softer);
@@ -55,8 +54,11 @@
 }
 .ps-guarantee__copy {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 1 auto;
   gap: 5px;
   min-width: 0;
+  overflow-wrap: break-word;
 }
 .ps-guarantee__title {
   display: flex;
@@ -72,7 +74,8 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  width: max-content;
+  justify-self: start;
+  max-width: 100%;
   color: var(--ps-accent);
   font-size: 0.85em;
   font-weight: 600;
@@ -82,6 +85,7 @@
   text-decoration: underline;
 }
 .ps-guarantee__link .ps-icon {
+  flex: none;
   width: 1em;
   height: 1em;
 }
@@ -129,5 +133,10 @@
   .ps-guarantee--card .ps-guarantee__seal {
     width: 76px;
     height: 76px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-guarantee__ring {
+    animation: ps-seal-spin 40s linear infinite;
   }
 }

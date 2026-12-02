@@ -1,0 +1,39 @@
+<div class="ps ps-promo ps-promo--{{ s.layout }} ps-promo--{{ s.image_side }} ps-promo--{{ s.heading_size }}" id="ps-{{ block.id }}" data-ps-widget="{{ ps_code }}" data-ps-promo data-end="{{ s.end_at | escape }}" data-hide="{{ s.hide_after_end }}"
+ style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+ {{ block.shopify_attributes }}
+>
+ <div class="ps-promo__box ps-surface{% if s.show_border %} ps-surface--bordered{% endif %}">
+  {%- if s.layout == 'split' -%}
+   <div class="ps-promo__media">
+    {%- if s.image != blank -%}
+     <img class="ps-promo__img" src="{{ s.image }}" width="1200" height="900" alt="{{ s.image_alt | escape }}" loading="lazy">
+    {%- else -%}
+     <span class="ps-promo__art" aria-hidden="true">{{ s.badge | default: '%' }}</span>
+    {%- endif -%}
+   </div>
+  {%- endif -%}
+  <div class="ps-promo__copy">
+   {%- if s.badge != blank -%}<span class="ps-promo__badge">{{ s.badge }}</span>{%- endif -%}
+   <h2 class="ps-promo__heading ps-heading">{{ s.heading }}</h2>
+   {%- if s.new_text != blank -%}
+    <p class="ps-promo__new">{% render 'ps-icon', name: 'sparkle' %}<span>{{ s.new_text }}</span></p>
+   {%- endif -%}
+   {%- if s.text != blank -%}<p class="ps-promo__text">{{ s.text }}</p>{%- endif -%}
+   <div class="ps-promo__actions">
+    {%- if s.button_label != blank -%}
+     <a class="ps-promo__btn" href="{{ s.button_link | default: '/collections/all' }}">{{ s.button_label }}{% render 'ps-icon', name: 'arrow-right' %}</a>
+    {%- endif -%}
+    {%- if s.promo_code != blank -%}
+     <button type="button" class="ps-promo__code" data-ps-copy="{{ s.promo_code | escape }}" data-done="{{ s.copied_label | escape }}">
+      {%- if s.code_label != blank -%}<span class="ps-promo__lbl">{{ s.code_label }}</span>{%- endif -%}
+      <b>{{ s.promo_code }}</b><span class="ps-promo__cp">{{ s.copy_label }}</span>
+     </button>
+    {%- endif -%}
+   </div>
+   {%- if s.end_at != blank -%}
+    <p class="ps-promo__timer" hidden>{% render 'ps-icon', name: 'clock' %}<span>{{ s.ends_label }} <strong></strong></span></p>
+   {%- endif -%}
+   <span class="ps-visually-hidden" aria-live="polite"></span>
+  </div>
+ </div>
+</div>

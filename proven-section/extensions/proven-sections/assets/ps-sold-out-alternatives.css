@@ -1,0 +1,202 @@
+/* Sold-Out Alternatives: a calm box right below the (disabled) buy button. */
+.ps-alt {
+  container-type: inline-size;
+}
+.ps-alt[hidden] {
+  display: none;
+}
+.ps-alt__box {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-alt__note {
+  padding: 6px 10px;
+  border-radius: calc(var(--ps-radius) * 0.5);
+  background: var(--ps-soft);
+  font-size: 0.78em;
+}
+.ps-alt__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+.ps-alt__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-alt__heading {
+  font-size: 1em;
+}
+.ps-alt__text {
+  margin-top: 2px;
+  font-size: 0.86em;
+}
+.ps-alt__options {
+  display: grid;
+  gap: 7px;
+}
+.ps-alt__label {
+  font-size: 0.82em;
+  font-weight: 600;
+}
+.ps-alt__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ps-alt__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid var(--ps-line);
+  border-radius: 999px;
+  background: var(--ps-bg, #fff);
+  font-size: 0.84em;
+  font-weight: 550;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.ps-alt__chip:hover,
+.ps-alt__chip:focus-visible {
+  border-color: var(--ps-accent);
+  color: var(--ps-accent);
+}
+.ps-alt__list {
+  display: grid;
+  gap: 10px;
+}
+.ps-alt__item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: calc(var(--ps-radius) * 0.8);
+  background: var(--ps-bg, #fff);
+  box-shadow: 0 0 0 1px var(--ps-line);
+}
+.ps-alt__media {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: calc(var(--ps-radius) * 0.6);
+  background: var(--ps-softer);
+}
+.ps-alt__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ps-alt__info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ps-alt__title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.ps-alt__title:hover {
+  text-decoration: underline;
+}
+.ps-alt__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.86em;
+}
+.ps-alt__price strong {
+  font-weight: 650;
+}
+.ps-alt__stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ps-accent);
+  font-size: 0.76em;
+  font-weight: 600;
+}
+.ps-alt__stock::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ps-alt__add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font: inherit;
+  font-size: 0.84em;
+  font-weight: 650;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ps-alt__add--link {
+  border: 1.5px solid var(--ps-accent);
+  background: transparent;
+  color: var(--ps-accent);
+}
+.ps-alt__add:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+.ps-alt__add:focus-visible,
+.ps-alt__chip:focus-visible,
+.ps-alt__title:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+/* Wide columns: products side by side. */
+@container (min-width: 620px) {
+  .ps-alt__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 340px) {
+  .ps-alt__item {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+  .ps-alt__add {
+    grid-column: 1 / -1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-alt__box {
+    animation: ps-alt-in 0.25s ease-out;
+  }
+}
+@keyframes ps-alt-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+/* No heading and no text: no lone icon. */
+.ps-alt__head:not(:has(.ps-alt__heading:not(:empty), .ps-alt__text)) {
+  display: none;
+}

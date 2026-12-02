@@ -1,0 +1,291 @@
+{
+  "name": "As seen on logos",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Press"
+    },
+    {
+      "type": "paragraph",
+      "content": "Only show claims and numbers that are true for your store: invented popularity, press or scarcity claims break consumer law and Shopify's terms."
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Style",
+      "options": [
+        {
+          "value": "strip",
+          "label": "Logo strip"
+        },
+        {
+          "value": "badge",
+          "label": "Single badge"
+        }
+      ],
+      "default": "strip"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Label",
+      "default": "As seen in"
+    },
+    {
+      "type": "checkbox",
+      "id": "greyscale",
+      "label": "Show logos in grey",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "marquee",
+      "label": "Scroll logos on small screens when they don't fit",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Scroll speed",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "default": 28,
+      "unit": "s",
+      "info": "Seconds for one full loop. Higher is calmer."
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "Logo height",
+      "min": 16,
+      "max": 56,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Logo 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_1",
+      "label": "Logo image",
+      "info": "A transparent PNG or SVG works best. Without an image the name is shown as text."
+    },
+    {
+      "type": "text",
+      "id": "name_1",
+      "label": "Name (blank: hidden)",
+      "default": "",
+      "info": "Shown as text when there is no image, and read by screen readers."
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Logo 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_2",
+      "label": "Logo image",
+      "info": "A transparent PNG or SVG works best. Without an image the name is shown as text."
+    },
+    {
+      "type": "text",
+      "id": "name_2",
+      "label": "Name (blank: hidden)",
+      "default": "",
+      "info": "Shown as text when there is no image, and read by screen readers."
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Logo 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_3",
+      "label": "Logo image",
+      "info": "A transparent PNG or SVG works best. Without an image the name is shown as text."
+    },
+    {
+      "type": "text",
+      "id": "name_3",
+      "label": "Name (blank: hidden)",
+      "default": "",
+      "info": "Shown as text when there is no image, and read by screen readers."
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Logo 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_4",
+      "label": "Logo image",
+      "info": "A transparent PNG or SVG works best. Without an image the name is shown as text."
+    },
+    {
+      "type": "text",
+      "id": "name_4",
+      "label": "Name (blank: hidden)",
+      "default": "",
+      "info": "Shown as text when there is no image, and read by screen readers."
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Logo 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_5",
+      "label": "Logo image",
+      "info": "A transparent PNG or SVG works best. Without an image the name is shown as text."
+    },
+    {
+      "type": "text",
+      "id": "name_5",
+      "label": "Name (blank: hidden)",
+      "default": "",
+      "info": "Shown as text when there is no image, and read by screen readers."
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Logo 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_6",
+      "label": "Logo image",
+      "info": "A transparent PNG or SVG works best. Without an image the name is shown as text."
+    },
+    {
+      "type": "text",
+      "id": "name_6",
+      "label": "Name (blank: hidden)",
+      "default": "",
+      "info": "Shown as text when there is no image, and read by screen readers."
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Single badge"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "As seen on TV"
+    },
+    {
+      "type": "select",
+      "id": "badge_icon",
+      "label": "Badge icon",
+      "options": [
+        {
+          "value": "play",
+          "label": "TV / play"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "chat",
+          "label": "Press"
+        }
+      ],
+      "default": "play"
+    },
+    {
+      "type": "text",
+      "id": "badge_tag",
+      "label": "Only on products tagged (blank: all)",
+      "default": "",
+      "info": "e.g. “as-seen-on-tv”. Products without this tag don't show the badge."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#1f2937"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    }
+  ]
+}

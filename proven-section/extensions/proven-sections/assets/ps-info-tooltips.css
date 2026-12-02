@@ -1,0 +1,156 @@
+/* Info Tooltips: a row (or list) of terms with an (i); each opens a small
+   popover placed under it, kept inside the section's width. */
+.ps-tip {
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.ps-tip__heading {
+  margin-bottom: 8px;
+  font-size: 0.95em;
+}
+.ps-tip__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ps-tip--stacked .ps-tip__list {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.ps-tip__item {
+  min-width: 0;
+  max-width: 100%;
+}
+.ps-tip__term {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 12px 6px 10px;
+  border: 1px solid var(--ps-line);
+  border-radius: min(var(--ps-radius), 999px);
+  background: var(--ps-bg, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 0.88em;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+}
+.ps-tip--stacked .ps-tip__term {
+  min-height: 32px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+}
+button.ps-tip__term {
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+button.ps-tip__term:hover,
+button.ps-tip__term[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--ps-accent) 60%, transparent);
+  background: var(--ps-softer);
+}
+.ps-tip--stacked button.ps-tip__term:hover,
+.ps-tip--stacked button.ps-tip__term[aria-expanded="true"] {
+  background: none;
+}
+button.ps-tip__term:focus-visible,
+.ps-tip__x:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+.ps-tip__term .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ps-tip__label {
+  min-width: 0;
+}
+.ps-tip--stacked .ps-tip__label {
+  text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 4px;
+}
+.ps-tip__i {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  color: var(--ps-muted);
+}
+button.ps-tip__term[aria-expanded="true"] .ps-tip__i {
+  color: var(--ps-accent);
+}
+
+/* Popover */
+.ps-tip__pop {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 10px 12px 14px;
+  border: 1px solid var(--ps-line);
+  border-radius: calc(min(var(--ps-radius), 16px));
+  background: var(--ps-bg, #fff);
+  color: var(--ps-text, #1f2328);
+  box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.28);
+  font-size: 0.86em;
+  line-height: 1.5;
+}
+.ps-tip__pop[hidden] {
+  display: none;
+}
+.ps-tip__pop::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: calc(var(--ps-x, 24px) - 6px);
+  width: 11px;
+  height: 11px;
+  border-top: 1px solid var(--ps-line);
+  border-left: 1px solid var(--ps-line);
+  background: inherit;
+  transform: rotate(45deg);
+}
+.ps-tip__pop p {
+  flex: 1;
+  min-width: 0;
+}
+.ps-tip__pop b {
+  font-weight: 700;
+}
+.ps-tip__x {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: -4px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ps-muted);
+  cursor: pointer;
+}
+.ps-tip__x:hover {
+  background: var(--ps-soft);
+}
+.ps-tip__xi {
+  width: 16px;
+  height: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-tip__pop:not([hidden]) {
+    animation: ps-tip-in 0.16s ease-out;
+  }
+}
+@keyframes ps-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

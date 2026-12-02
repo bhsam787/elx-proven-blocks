@@ -1,0 +1,149 @@
+/* Discount Applied Banner: a full-width success bar (header group) or a
+   small toast at the bottom of the screen (PS.portal). */
+.ps-dsc {
+  container-type: inline-size;
+  --ps-dsc-ink: var(--ps-accent-ink);
+}
+.ps-dsc[hidden],
+.ps-dsc.ps-dsc--toast:not(.ps-portal):not(:has(.ps-dsc__bar)) {
+  display: none;
+}
+.ps-dsc__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 9px 48px 9px 16px;
+  overflow: hidden;
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, var(--ps-accent));
+  color: var(--ps-text, var(--ps-dsc-ink));
+  line-height: 1.35;
+  text-align: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.ps-dsc__bar.is-closing {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+.ps-dsc__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.ps-dsc__icon svg {
+  width: 17px;
+  height: 17px;
+}
+.ps-dsc__text {
+  min-width: 0;
+  font-size: 0.95em;
+  font-weight: 500;
+}
+.ps-dsc__code {
+  display: inline-block;
+  margin-inline: 2px;
+  padding: 1px 8px;
+  border: 1.5px dashed color-mix(in srgb, currentColor 70%, transparent);
+  border-radius: 6px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.ps-dsc__x {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.ps-dsc__x:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.ps-dsc__x:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+@container (max-width: 520px) {
+  .ps-dsc__bar {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+/* First page of the visit: a short shine across the bar. */
+@media (prefers-reduced-motion: no-preference) {
+  .ps-dsc__bar.is-new {
+    animation: ps-dsc-in 0.4s ease-out both;
+  }
+  .ps-dsc__bar.is-new::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: ps-dsc-shine 1.4s 0.3s ease-in-out both;
+    pointer-events: none;
+  }
+  .ps-dsc__bar.is-new .ps-dsc__icon {
+    animation: ps-dsc-pop 0.5s 0.2s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  }
+}
+@keyframes ps-dsc-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes ps-dsc-shine {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes ps-dsc-pop {
+  from {
+    transform: scale(0.4) rotate(-20deg);
+  }
+}
+
+/* Toast: floats at the bottom centre of the screen. */
+.ps-portal.ps-dsc--toast {
+  position: fixed;
+  right: 0;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 0;
+  z-index: 45;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  width: auto;
+  padding-inline: 16px;
+  pointer-events: none;
+}
+.ps-dsc--toast .ps-dsc__bar {
+  width: min(560px, 100%);
+  box-shadow: 0 16px 40px -14px rgba(15, 23, 42, 0.45);
+  pointer-events: auto;
+}
+.ps-dsc--toast:not(.ps-portal) {
+  margin: 0 !important;
+}
+.ps-dsc--toast:not(.ps-portal):has(.ps-dsc__bar) {
+  display: flex;
+  justify-content: center;
+}

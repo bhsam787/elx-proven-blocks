@@ -1,0 +1,297 @@
+/* Exit-Intent Popup: a modal layer on <body> (PS.portal). Bestsellers in a
+   row of cards (2 × 2 on phones) or an offer code. */
+.ps-exit-mount:not(.ps-exit--inline) {
+  margin: 0 !important;
+}
+.ps-exit {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  box-sizing: border-box;
+  width: auto;
+  padding: 16px;
+  container-type: inline-size;
+}
+.ps-exit[hidden] {
+  display: none;
+}
+.ps-exit__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.52);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.ps-exit__dialog {
+  position: relative;
+  width: min(820px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: clamp(24px, 4cqi, 36px);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, #fff);
+  color: var(--ps-text, #1a1a1a);
+  text-align: center;
+  box-shadow: 0 30px 70px -20px rgba(15, 23, 42, 0.5);
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  transition: opacity 0.22s ease, transform 0.24s ease;
+  outline: none;
+}
+.ps-exit__dialog--offer {
+  width: min(460px, 100%);
+}
+.ps-exit.is-open .ps-exit__backdrop {
+  opacity: 1;
+}
+.ps-exit.is-open .ps-exit__dialog {
+  opacity: 1;
+  transform: none;
+}
+.ps-exit__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.ps-exit__close:hover {
+  background: var(--ps-line);
+}
+.ps-exit__close .ps-icon {
+  color: currentColor;
+}
+.ps-exit__eyebrow {
+  margin-bottom: 6px;
+  color: var(--ps-accent);
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ps-exit__title {
+  padding-inline: 32px;
+  font-size: clamp(1.45em, 3.6cqi, 1.9em);
+}
+.ps-exit__text {
+  max-width: 48ch;
+  margin: 8px auto 0;
+}
+.ps-exit__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--ps-exit-cols, 4), minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+  text-align: left;
+}
+.ps-exit__grid[data-count="3"] {
+  --ps-exit-cols: 3;
+}
+.ps-exit__grid[data-count="2"] {
+  --ps-exit-cols: 2;
+}
+.ps-exit__grid[data-count="1"] {
+  --ps-exit-cols: 1;
+  max-width: 240px;
+  margin-inline: auto;
+}
+.ps-exit__card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ps-exit__media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: calc(var(--ps-radius) * 0.6);
+  background: var(--ps-softer);
+}
+.ps-exit__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.ps-exit__card:hover .ps-exit__media img {
+  transform: scale(1.04);
+}
+.ps-exit__name {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 4px;
+  font-size: 0.94em;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.ps-exit__name:hover {
+  text-decoration: underline;
+}
+.ps-exit__price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  font-size: 0.92em;
+}
+.ps-exit__price s {
+  font-size: 0.92em;
+}
+.ps-exit__add,
+.ps-exit__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin-top: auto;
+  padding: 9px 12px;
+  border: 1.5px solid var(--ps-accent);
+  border-radius: min(var(--ps-radius), 999px);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink) !important;
+  font: inherit;
+  font-size: 0.9em;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.ps-exit__add:hover,
+.ps-exit__btn:hover {
+  transform: translateY(-1px);
+}
+.ps-exit__add.is-added {
+  background: transparent;
+  color: var(--ps-accent) !important;
+}
+.ps-exit__offer {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+.ps-exit__code {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 16px;
+  border: 2px dashed color-mix(in srgb, var(--ps-accent) 70%, transparent);
+  border-radius: calc(var(--ps-radius) * 0.75);
+  background: var(--ps-softer);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.ps-exit__code b {
+  font-size: 1.6em;
+  letter-spacing: 0.1em;
+}
+.ps-exit__code-label {
+  font-size: 0.85em;
+}
+.ps-exit__copy {
+  color: var(--ps-accent);
+  font-size: 0.9em;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ps-exit__code.is-copied {
+  border-style: solid;
+}
+.ps-exit__btn {
+  min-height: 48px;
+  font-size: 1em;
+}
+.ps-exit__no {
+  margin-top: 16px;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: var(--ps-muted);
+  font: inherit;
+  font-size: 0.9em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ps-exit :is(a, button):focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+/* Phones: one compact row per product (photo, name and price, button). */
+@container (max-width: 640px) {
+  .ps-exit__grid,
+  .ps-exit__grid[data-count] {
+    --ps-exit-cols: 1;
+    max-width: none;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .ps-exit__card {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px 10px;
+  }
+  .ps-exit__media {
+    grid-row: span 2;
+  }
+  .ps-exit__name {
+    align-self: end;
+    margin: 0;
+  }
+  .ps-exit__price {
+    align-self: start;
+    gap: 0 6px;
+  }
+  .ps-exit__price s {
+    font-size: 0.85em;
+  }
+  .ps-exit__add {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    min-height: 40px;
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 0.85em;
+    white-space: nowrap;
+  }
+}
+
+/* Admin preview: in place, open, on a dimmed stage. */
+.ps-exit--inline {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  padding: 28px 16px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.ps-exit--inline .ps-exit__dialog {
+  max-height: none;
+}
+html.ps-exit-lock,
+html.ps-exit-lock body {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-exit__dialog,
+  .ps-exit__backdrop {
+    transition: none;
+  }
+}

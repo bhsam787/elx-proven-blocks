@@ -1,0 +1,95 @@
+{%- comment -%} ELX Proven Section: the one app block. It finds the widget by its ID and renders its type: a Liquid snippet (ps-s-TYPE) or, for JS types, a mount filled by ps-core.js + ps-TYPE.js. See docs/SECTION_CONTRACT.md {%- endcomment -%}
+{%- liquid
+assign ps_code = block.settings.widget_id | strip | upcase
+assign s = nil
+assign ps_hint = false
+if ps_code == blank and request.design_mode
+assign ps_p = app.metafields.proven.pending.value
+if ps_p.c != blank and app.metafields.proven.widgets.value.widgets[ps_p.c]
+assign ps_age = 'now' | date: '%s' | plus: 0 | minus: ps_p.at
+if ps_age < 1800
+assign ps_code = ps_p.c
+assign ps_hint = true
+endif
+endif
+endif
+if ps_code != blank
+assign ps_widget = app.metafields.proven.widgets.value.widgets[ps_code]
+assign s = ps_widget.l[request.locale.iso_code] | default: ps_widget.s
+endif
+assign t = ps_widget.type
+-%}
+{%- if s and t != blank -%}
+{%- liquid
+assign ps_asset = 'ps-' | append: t
+assign ps_key = ' ' | append: t | append: ' '
+echo ps_asset | append: '.css' | asset_url | stylesheet_tag
+-%}
+{%- if ps_widget.css != blank -%}<style>{{ ps_widget.css }}</style>{%- endif -%}
+{%- comment -%} Analytics + holdout test (docs/ANALYTICS.md): registers the block for ps-core.js; a holdout visitor's block is hidden before paint {%- endcomment -%}
+{%- unless request.design_mode -%}<script>(function(a){(window.PSA=window.PSA||[]).push(a);if(a[3]==null)return;var c=a[1],k='elx_ps_ab',m;try{try{m=JSON.parse(localStorage[k])}catch(e){}if(!m||typeof m!='object')m={};if(typeof m[c]!='number'){m[c]=Math.random();localStorage[k]=JSON.stringify(m)}a[4]=m[c]*100<a[3]?'show':'holdout'}catch(e){}if(a[4]=='holdout')document.head.appendChild(document.createElement('style')).textContent='[data-ps-widget="'+c+'"]{display:none!important}'})([{{ 'ps-' | append: block.id | json }},{{ ps_code | json }},{{ t | json }},{{ ps_widget.t | json }},null,document.currentScript])</script>{%- endunless -%}
+{%- if ps_hint -%}{%- render 'ps-paste', code: ps_code -%}{%- endif -%}
+{%- liquid
+case t
+when 'announcement-bar'
+render 'ps-s-announcement-bar', s: s, ps_code: ps_code, block: block, product: product
+when 'benefit-checklist'
+render 'ps-s-benefit-checklist', s: s, ps_code: ps_code, block: block, product: product
+when 'bestseller-badge'
+render 'ps-s-bestseller-badge', s: s, ps_code: ps_code, block: block, product: product
+when 'bundle-picker'
+render 'ps-s-bundle-picker', s: s, ps_code: ps_code, block: block, product: product
+when 'category-cards'
+render 'ps-s-category-cards', s: s, ps_code: ps_code, block: block, product: product
+when 'comparison-table'
+render 'ps-s-comparison-table', s: s, ps_code: ps_code, block: block, product: product
+when 'complete-the-look'
+render 'ps-s-complete-the-look', s: s, ps_code: ps_code, block: block, product: product
+when 'delivery-promise'
+render 'ps-s-delivery-promise', s: s, ps_code: ps_code, block: block, product: product
+when 'details-accordion'
+render 'ps-s-details-accordion', s: s, ps_code: ps_code, block: block, product: product
+when 'feature-callouts'
+render 'ps-s-feature-callouts', s: s, ps_code: ps_code, block: block, product: product
+when 'fit-confidence'
+render 'ps-s-fit-confidence', s: s, ps_code: ps_code, block: block, product: product
+when 'free-shipping-bar'
+render 'ps-s-free-shipping-bar', s: s, ps_code: ps_code, block: block, product: product
+when 'guarantee-seal'
+render 'ps-s-guarantee-seal', s: s, ps_code: ps_code, block: block, product: product
+when 'price-per-unit'
+render 'ps-s-price-per-unit', s: s, ps_code: ps_code, block: block, product: product
+when 'product-tabs'
+render 'ps-s-product-tabs', s: s, ps_code: ps_code, block: block, product: product
+when 'promo-banner'
+render 'ps-s-promo-banner', s: s, ps_code: ps_code, block: block, product: product
+when 'quality-highlights'
+render 'ps-s-quality-highlights', s: s, ps_code: ps_code, block: block, product: product
+when 'review-highlights'
+render 'ps-s-review-highlights', s: s, ps_code: ps_code, block: block, product: product
+when 'sale-countdown'
+render 'ps-s-sale-countdown', s: s, ps_code: ps_code, block: block, product: product
+when 'savings-price'
+render 'ps-s-savings-price', s: s, ps_code: ps_code, block: block, product: product
+when 'sticky-atc'
+render 'ps-s-sticky-atc', s: s, ps_code: ps_code, block: block, product: product
+when 'stock-urgency'
+render 'ps-s-stock-urgency', s: s, ps_code: ps_code, block: block, product: product
+when 'trust-badges'
+render 'ps-s-trust-badges', s: s, ps_code: ps_code, block: block, product: product
+when 'video-spotlight'
+render 'ps-s-video-spotlight', s: s, ps_code: ps_code, block: block, product: product
+when 'why-loved'
+render 'ps-s-why-loved', s: s, ps_code: ps_code, block: block, product: product
+else
+render 'ps-js', t: t, s: s, ps_code: ps_code, block: block, product: product, collection: collection
+endcase
+-%}
+<script src="{{ 'ps-core.js' | asset_url }}" defer></script>
+{%- unless ' benefit-checklist category-cards comparison-table fit-confidence guarantee-seal quality-highlights review-highlights trust-badges ' contains ps_key -%}<script src="{{ ps_asset | append: '.js' | asset_url }}" defer></script>{%- endunless -%}
+{%- elsif request.design_mode -%}
+{%- render 'ps-missing', code: ps_code -%}
+{%- endif -%}
+{% schema %}
+{"name":"ELX Proven Section","target":"section","stylesheet":"ps-base.css","settings":[{"type":"text","id":"widget_id","label":"Section ID","placeholder":"e.g. DLV-4K2P","info":"Paste the section ID from the ELX - Proven Section app (My sections). All settings are edited in the app."}]}
+{% endschema %}

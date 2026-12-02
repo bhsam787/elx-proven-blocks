@@ -1,6 +1,10 @@
-// QA: renders every block (or the ones named) at desktop and phone width,
-// saves screenshots to scripts/qa/out, and reports console errors and
-// horizontal overflow.   node scripts/qa/render-blocks.mjs [handle...]
+// QA: renders every section type (or the ones named) through the one app
+// block (blocks/proven-section.liquid) at desktop and phone width, saves
+// screenshots to scripts/qa/out, and reports console errors and horizontal
+// overflow.   node scripts/qa/render-blocks.mjs [type...]
+// INTERACTIVE=0         the static preview (default: the interactive demo store)
+// CHROMIUM=/path/to/chrome-headless-shell   a Chromium binary for Playwright
+// PS_EXTRA_DIRS=/dir    section types not in the extension yet (docs/SECTION_CONTRACT.md)
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,13 +18,13 @@ const stages = JSON.parse(fs.readFileSync(path.join(here, "../../app/sections/st
 const only = process.argv.slice(2);
 const blocks = listBlocks().filter((b) => !only.length || only.includes(b.handle));
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 let problems = 0;
 for (const { handle } of blocks) {
   const assetBase = `file://${path.resolve(here, "../../public")}/`;
-  const store = process.env.STORE ?? "fashion";
-  const html = await previewDocument(handle, { stage: stages[handle] ?? "bare", highlight: false, assetBase, context: sampleContext({ store }) });
-  const file = path.join(out, `${handle}${store === "fashion" ? "" : `-${store}`}.html`);
+  const interactive = process.env.INTERACTIVE !== "0";
+  const html = await previewDocument(handle, { stage: stages[handle] ?? "bare", highlight: false, assetBase, context: sampleContext(), interactive });
+  const file = path.join(out, `${handle}.html`);
   fs.writeFileSync(file, html);
   for (const [label, width] of [["desktop", 1280], ["mobile", 390]]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
@@ -29,10 +33,16 @@ for (const { handle } of blocks) {
     page.on("pageerror", (err) => errors.push(err.message));
     await page.goto(`file://${file}`, { waitUntil: "load" });
     await page.waitForTimeout(400);
+    // JS section types must have mounted (ps-core.js + ps-<type>.js).
+    const unmounted = await page.evaluate(() => document.querySelectorAll(".ps-js[data-ps-type]:not([data-ps-mounted])").length);
+    if (unmounted) errors.push(`${unmounted} JS section(s) not mounted`);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     const block = await page.$(".ps");
-    const target = block ?? page;
-    const tag = store === "fashion" ? "" : `-${store}`;
+    // A section that hides itself (e.g. a rule not met) is reported, not a crash.
+    const hidden = block ? !(await block.isVisible()) : false;
+    if (hidden) errors.push("section is hidden");
+    const target = block && !hidden ? block : page;
+    const tag = "";
     await target.screenshot({ path: path.join(out, `${handle}${tag}-${label}.png`) });
     await page.screenshot({ path: path.join(out, `${handle}${tag}-${label}-page.png`), fullPage: true });
     const issues = [...errors, ...(overflow > 1 ? [`horizontal overflow ${overflow}px`] : []), ...(block ? [] : ["no .ps root"])];

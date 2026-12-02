@@ -1,0 +1,194 @@
+/* Care & Use Guide: a dropdown (or open box) with numbered steps, or a
+   row of short how-to-use facts. Sizes follow the column it sits in. */
+.ps-care {
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.ps-care__box {
+  overflow: hidden;
+}
+.ps-care__box:not(.ps-surface--bordered) {
+  border-block: 1px solid var(--ps-line);
+  border-radius: 0;
+}
+.ps-care[style*="--ps-bg"] .ps-care__box:not(.ps-surface--bordered) {
+  border: 0;
+  border-radius: var(--ps-radius);
+}
+.ps-care__summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 1em;
+  list-style: none;
+}
+.ps-care:not([style*="--ps-bg"]) .ps-care__box:not(.ps-surface--bordered) .ps-care__summary {
+  padding-inline: 0;
+}
+summary.ps-care__summary {
+  cursor: pointer;
+}
+summary.ps-care__summary::-webkit-details-marker {
+  display: none;
+}
+summary.ps-care__summary:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: -2px;
+  border-radius: var(--ps-radius);
+}
+.ps-care__badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-care__badge .ps-icon {
+  width: 18px;
+  height: 18px;
+}
+.ps-care__heading {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.02em;
+}
+.ps-care__chev {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease;
+}
+details[open] > summary .ps-care__chev {
+  transform: rotate(180deg);
+}
+.ps-care__body {
+  display: grid;
+  gap: 14px;
+  padding: 0 16px 18px;
+}
+.ps-care:not([style*="--ps-bg"]) .ps-care__box:not(.ps-surface--bordered) .ps-care__body {
+  padding-inline: 0;
+}
+.ps-care[style*="--ps-bg"] .ps-care__body {
+  padding-inline: 16px;
+}
+.ps-care__intro {
+  color: var(--ps-muted);
+  font-size: 0.92em;
+}
+
+/* Steps */
+.ps-care__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
+  gap: 10px;
+}
+.ps-care__step {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: calc(var(--ps-radius) * 0.75);
+  background: var(--ps-softer);
+}
+.ps-care__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ps-bg, #fff);
+  color: var(--ps-accent);
+  box-shadow: 0 0 0 1px var(--ps-line);
+}
+.ps-care__icon .ps-icon {
+  width: 22px;
+  height: 22px;
+}
+.ps-care__num {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 0.7em;
+  font-weight: 700;
+  line-height: 1;
+}
+.ps-care__copy {
+  display: grid;
+  gap: 3px;
+}
+.ps-care__title {
+  font-size: 0.95em;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.ps-care__text {
+  color: var(--ps-muted);
+  font-size: 0.86em;
+  line-height: 1.45;
+}
+@container (max-width: 419px) {
+  .ps-care--steps .ps-care__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ps-care--steps .ps-care__step {
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+  }
+}
+
+/* How to use: a row of short facts with dividers. */
+.ps-care--dosage .ps-care__list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  gap: 0;
+  border-radius: calc(var(--ps-radius) * 0.75);
+  background: var(--ps-softer);
+}
+.ps-care--dosage .ps-care__step {
+  justify-items: center;
+  gap: 8px;
+  padding: 16px 10px;
+  border-radius: 0;
+  background: none;
+  text-align: center;
+}
+.ps-care--dosage .ps-care__step + .ps-care__step {
+  box-shadow: -1px 0 0 var(--ps-line);
+}
+.ps-care--dosage .ps-care__icon {
+  width: 40px;
+  height: 40px;
+}
+@container (max-width: 359px) {
+  .ps-care--dosage .ps-care__step + .ps-care__step {
+    box-shadow: 0 -1px 0 var(--ps-line);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  details[open] > .ps-care__body {
+    animation: ps-care-in 0.25s ease-out;
+  }
+}
+@keyframes ps-care-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

@@ -1,0 +1,135 @@
+/* Personal Welcome: a slim strip (header area) or a small toast bottom left. */
+.ps-hey {
+  container-type: inline-size;
+}
+.ps-hey[hidden],
+.ps-hey.ps-hey--toast:not(.ps-portal):not(:has(.ps-hey__bar)) {
+  display: none;
+}
+.ps-hey__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, var(--ps-soft));
+  color: var(--ps-text, inherit);
+  line-height: 1.35;
+  text-align: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.ps-hey__bar.is-closing {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.ps-hey__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--ps-accent);
+}
+.ps-hey__icon svg {
+  width: 18px;
+  height: 18px;
+}
+.ps-hey__text {
+  min-width: 0;
+  font-size: 0.95em;
+}
+.ps-hey__msg {
+  font-weight: 700;
+}
+.ps-hey__sub {
+  color: var(--ps-muted);
+}
+.ps-hey__link {
+  margin-left: 6px;
+  color: var(--ps-accent);
+  font-size: 0.92em;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.ps-hey__link:focus-visible,
+.ps-hey__x:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-hey__bar {
+    animation: ps-hey-in 0.35s ease-out both;
+  }
+  .ps-hey__icon {
+    animation: ps-hey-beat 0.9s 0.3s ease-in-out both;
+  }
+}
+@keyframes ps-hey-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes ps-hey-beat {
+  30% {
+    transform: scale(1.25);
+  }
+  60% {
+    transform: scale(0.95);
+  }
+}
+
+/* Toast */
+.ps-portal.ps-hey--toast {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 16px;
+  z-index: 45;
+  width: min(380px, calc(100vw - 32px));
+}
+.ps-hey--toast .ps-hey__bar {
+  justify-content: flex-start;
+  padding: 14px 48px 14px 16px;
+  background: var(--ps-bg, #fff);
+  text-align: left;
+  box-shadow: 0 16px 40px -14px rgba(15, 23, 42, 0.4), 0 0 0 1px var(--ps-line);
+}
+.ps-hey--toast .ps-hey__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--ps-soft);
+}
+.ps-hey--toast .ps-hey__text {
+  flex: 1;
+}
+.ps-hey__x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.ps-hey__x:hover {
+  background: var(--ps-line);
+}
+@container (max-width: 520px) {
+  .ps-hey__bar {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+.ps-hey--toast:not(.ps-portal) {
+  max-width: 380px;
+}

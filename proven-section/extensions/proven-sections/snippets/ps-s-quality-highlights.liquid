@@ -1,0 +1,65 @@
+{%- liquid
+if s
+assign line = ''
+assign raw = ''
+if s.use_metafields and product
+assign k = s.line_metafield | split: '.'
+assign line = product.metafields[k[0]][k[1]].value | strip
+assign k = s.badges_metafield | split: '.'
+assign mf = product.metafields[k[0]][k[1]]
+if mf.type contains 'list'
+assign raw = mf.value | join: '¦'
+elsif mf.value != blank
+assign raw = mf.value | newline_to_br | strip_newlines | replace: '<br />', '¦'
+endif
+endif
+assign icons = ''
+assign texts = raw
+for i in (1..4)
+assign t = 'text_' | append: i
+assign c = 'icon_' | append: i
+if raw != blank or s[t] != blank
+assign icons = icons | append: s[c] | append: '¦'
+endif
+if raw == blank and s[t] != blank
+assign texts = texts | append: s[t] | append: '¦'
+endif
+endfor
+endif
+if s and line == blank and raw == blank and s.fallback == 'hide'
+assign hide = true
+endif
+if s and hide != true
+assign icons = icons | split: '¦'
+assign items = texts | split: '¦'
+if line == blank
+assign line = s.line
+endif
+if s.layout == 'subtitle' and line == blank
+assign line = items | join: ' · '
+endif
+assign show_line = s.show_line
+if s.layout == 'subtitle'
+assign show_line = true
+endif
+endif
+-%}
+{%- if s and hide != true -%}
+<div
+  class="ps ps-quality ps-quality--{{ s.layout }} ps-quality--{{ s.badge_style }} ps-quality--{{ s.line_color }} ps-quality--{{ s.alignment }}"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  {%- if show_line and line != blank -%}<p class="ps-quality__line">{{ line | escape }}</p>{%- endif -%}
+  {%- if s.layout == 'badges' and items.size > 0 -%}
+    <ul class="ps-quality__list" aria-label="{{ s.list_label | escape }}">
+      {%- for t in items limit: 6 -%}
+        {%- assign ic = icons[forloop.index0] | default: 'check' -%}
+        <li class="ps-quality__badge">{% render 'ps-icon', name: ic %}<span>{{ t | strip | escape }}</span></li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
+{%- endif -%}

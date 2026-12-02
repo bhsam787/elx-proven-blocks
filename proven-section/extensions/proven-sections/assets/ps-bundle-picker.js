@@ -1,22 +1,33 @@
 (() => {
-  function money(cents, currency) {
-    const amount = cents / 100;
+  // Loaded once per page, even when several blocks of this type add the script.
+  const loaded = (window.__psLoaded = window.__psLoaded || {});
+  if (loaded["bundle-picker"]) return;
+  loaded["bundle-picker"] = 1;
+  /** The shop's money format (PS.money), as Liquid's money filter shows it. Other market currencies: Intl. */
+  function money(cents, root) {
+    const currency = root.dataset.currency || "USD";
+    const rate = Number(window.Shopify?.currency?.rate || 1);
+    const ctx = { currency, money_format: rate === 1 ? root.dataset.money : "" };
+    if (window.PS?.money) return window.PS.money(cents, ctx);
     try {
-      return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: "currency", currency }).format(amount);
+      return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: "currency", currency }).format(cents / 100);
     } catch (error) {
-      return amount.toFixed(2);
+      return (cents / 100).toFixed(2);
     }
   }
 
   function productForm() {
-    const forms = [...document.querySelectorAll('form[action*="/cart/add"]')];
-    return forms.find((form) => form.querySelector('[name="id"]') && !form.closest(".ps")) || forms[0] || null;
+    if (window.PS?.productForm) return window.PS.productForm();
+    const forms = [...document.querySelectorAll('form[action*="/cart/add"]')].filter((f) => f.querySelector('[name="id"]') && !f.closest(".ps"));
+    return forms.find((f) => f.querySelector('[type="submit"], button:not([type]), [name="add"]')) || forms[0] || null;
   }
 
   /** The theme's quantity input: inside the form, or linked with form="…" (Dawn). */
   function quantityInputs(form) {
     const inputs = [...form.querySelectorAll('[name="quantity"]')];
-    if (form.id) inputs.push(...document.querySelectorAll(`[name="quantity"][form="${CSS.escape(form.id)}"]`));
+    // getAttribute: form.id would return an <input name="id"> inside the form.
+    const formId = form.getAttribute("id");
+    if (formId) inputs.push(...document.querySelectorAll(`[name="quantity"][form="${CSS.escape(formId)}"]`));
     if (!inputs.length) {
       const hidden = document.createElement("input");
       hidden.type = "hidden";
@@ -39,7 +50,6 @@
   }
 
   function reprice(root, price) {
-    const currency = root.dataset.currency || "USD";
     root.querySelectorAll(".ps-bundle__tier").forEach((tier) => {
       const qty = Number(tier.dataset.qty);
       const discount = Number(tier.dataset.discount);
@@ -47,7 +57,7 @@
       const total = Math.round((full * (100 - discount)) / 100);
       const set = (selector, value) => {
         const el = tier.querySelector(selector);
-        if (el) el.textContent = money(value, currency);
+        if (el) el.textContent = money(value, root);
       };
       set("[data-ps-total]", total);
       set("[data-ps-full]", full);
@@ -56,7 +66,7 @@
   }
 
   function onVariant() {
-    const id = productForm()?.querySelector('[name="id"]')?.value;
+    const id = window.PS?.variantId?.() || productForm()?.querySelector('[name="id"]')?.value;
     document.querySelectorAll("[data-ps-bundle]").forEach((root) => {
       let prices = {};
       try {
@@ -105,6 +115,8 @@
       if (event.target.closest?.('form[action*="/cart/add"], variant-selects, variant-radios, [data-variant-picker]')) setTimeout(onVariant, 80);
     });
     document.addEventListener("variant:change", () => setTimeout(onVariant, 80));
+    // Themes that only write ?variant= (history.replaceState).
+    window.PS?.onVariant?.(() => setTimeout(onVariant, 80));
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

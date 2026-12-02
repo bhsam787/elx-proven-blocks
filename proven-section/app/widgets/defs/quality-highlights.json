@@ -1,0 +1,567 @@
+{
+  "name": "Quality highlights",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "badges",
+          "label": "Badges (proven)"
+        },
+        {
+          "value": "subtitle",
+          "label": "Subtitle line"
+        }
+      ],
+      "default": "badges",
+      "info": "Badges: 2-4 small quality badges under the price. Subtitle line: one short line under the title, like \"Cold-pressed, no added sugar\"."
+    },
+    {
+      "type": "text",
+      "id": "line",
+      "label": "Value line",
+      "default": "Natural materials, made in Europe to last for years",
+      "info": "One short sentence about why this product is good. Subtitle line shows it; Badges shows it only if you turn on the switch below."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_line",
+      "label": "Show the value line above the badges",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "list_label",
+      "label": "Badge list name (screen readers)",
+      "default": "Product quality"
+    },
+    {
+      "type": "header",
+      "content": "Badge 1"
+    },
+    {
+      "type": "select",
+      "id": "icon_1",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Text (blank: hidden)",
+      "default": "Natural materials",
+      "info": "Keep it short and checkable: \"100% organic cotton\", \"Made in Portugal\", \"Colour-fast\"."
+    },
+    {
+      "type": "header",
+      "content": "Badge 2"
+    },
+    {
+      "type": "select",
+      "id": "icon_2",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        }
+      ],
+      "default": "globe"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Text (blank: hidden)",
+      "default": "Made in Europe"
+    },
+    {
+      "type": "header",
+      "content": "Badge 3"
+    },
+    {
+      "type": "select",
+      "id": "icon_3",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        }
+      ],
+      "default": "award"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Text (blank: hidden)",
+      "default": "Built to last"
+    },
+    {
+      "type": "header",
+      "content": "Badge 4"
+    },
+    {
+      "type": "select",
+      "id": "icon_4",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        }
+      ],
+      "default": "check-circle"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Text (blank: hidden)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Per-product text"
+    },
+    {
+      "type": "paragraph",
+      "content": "Show different highlights on each product with product metafields (Settings > Custom data > Products). Products without them show the texts above."
+    },
+    {
+      "type": "checkbox",
+      "id": "use_metafields",
+      "label": "Use product metafields",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "line_metafield",
+      "label": "Value line metafield",
+      "default": "custom.quality_line",
+      "info": "namespace.key of a single line text metafield. Replaces the value line on that product."
+    },
+    {
+      "type": "text",
+      "id": "badges_metafield",
+      "label": "Badges metafield",
+      "default": "custom.quality_badges",
+      "info": "namespace.key of a list of single line text, or a multi-line text with one badge per line. Up to 6 badges; they use the icons above in order."
+    },
+    {
+      "type": "select",
+      "id": "fallback",
+      "label": "Products without metafields",
+      "options": [
+        {
+          "value": "settings",
+          "label": "Show the texts above"
+        },
+        {
+          "value": "hide",
+          "label": "Hide the section"
+        }
+      ],
+      "default": "settings"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "select",
+      "id": "badge_style",
+      "label": "Badge style",
+      "options": [
+        {
+          "value": "soft",
+          "label": "Soft pill"
+        },
+        {
+          "value": "outline",
+          "label": "Outline pill"
+        },
+        {
+          "value": "plain",
+          "label": "Icon and text"
+        }
+      ],
+      "default": "soft"
+    },
+    {
+      "type": "select",
+      "id": "line_color",
+      "label": "Value line color",
+      "options": [
+        {
+          "value": "muted",
+          "label": "Muted"
+        },
+        {
+          "value": "accent",
+          "label": "Accent"
+        },
+        {
+          "value": "text",
+          "label": "Text color"
+        }
+      ],
+      "default": "muted"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Badge corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

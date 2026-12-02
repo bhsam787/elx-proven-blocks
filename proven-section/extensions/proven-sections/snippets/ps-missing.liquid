@@ -1,9 +1,9 @@
-{%- comment -%} Shown only in the theme editor when a block has no widget to show. {%- endcomment -%}
-<div class="ps ps-missing" style="padding:14px 16px;border:1px dashed rgba(98,72,255,.45);border-radius:12px;background:rgba(98,72,255,.05);font-size:13px;line-height:1.5;">
-  <strong>{{ name }}</strong><br>
+{%- comment -%} Theme editor only: the block has no section ID, or the ID matches no section {%- endcomment -%}
+<div class="ps ps-missing" style="padding:14px 16px;border:1px dashed rgba(252,76,2,.5);border-radius:12px;background:rgba(252,76,2,.05);font-size:13px;line-height:1.5;">
+  <strong>ELX Proven Section</strong><br>
   {%- if code != blank -%}
-    No section with the ID “{{ code }}” was found. Check the ID in the ELX - Proven Section app.
+    No section with the ID “{{ code }}” was found. Copy the ID again from My sections in the ELX - Proven Section app, and make sure the section is saved.
   {%- else -%}
-    Create this section in the ELX - Proven Section app, then save it. It shows up here automatically.
+    Paste your section ID from the ELX - Proven Section app in this block's settings.
   {%- endif -%}
 </div>

@@ -1,0 +1,310 @@
+/* Sale & Promo Banner. Layouts: split (copy + image), full (solid colour),
+   strip (one compact row). Sizes follow the column it sits in. */
+.ps-promo {
+  container-type: inline-size;
+  --ps-promo-ink: var(--ps-accent-ink);
+}
+.ps-promo[hidden] {
+  display: none;
+}
+.ps-promo__box {
+  display: grid;
+  overflow: hidden;
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-promo__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(22px, 5cqi, 52px);
+}
+
+/* Badge, heading, "new in sale" line */
+.ps-promo__badge {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: calc(var(--ps-radius) * 0.35);
+  background: var(--ps-accent);
+  color: var(--ps-promo-ink);
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.ps-promo__heading {
+  max-width: 18ch;
+  font-size: clamp(1.9em, 6.4cqi, 3.5em);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+.ps-promo--medium .ps-promo__heading {
+  font-size: clamp(1.5em, 4.4cqi, 2.4em);
+  line-height: 1.1;
+}
+.ps-promo__new {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px 6px 10px;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+  font-size: 0.92em;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.ps-promo__new .ps-icon {
+  width: 1.1em;
+  height: 1.1em;
+  color: currentColor;
+}
+.ps-promo__text {
+  max-width: 46ch;
+  color: var(--ps-muted);
+  font-size: 0.98em;
+  line-height: 1.5;
+}
+
+/* Button, promo code, countdown */
+.ps-promo__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 6px;
+}
+.ps-promo__actions:empty {
+  display: none;
+}
+.ps-promo__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 22px;
+  border-radius: min(var(--ps-radius), 999px);
+  background: var(--ps-accent);
+  color: var(--ps-promo-ink) !important;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ps-promo__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--ps-accent) 70%, transparent);
+}
+.ps-promo__btn .ps-icon {
+  width: 1.1em;
+  height: 1.1em;
+  color: currentColor;
+  transition: transform 0.15s ease;
+}
+.ps-promo__btn:hover .ps-icon {
+  transform: translateX(3px);
+}
+.ps-promo__code {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-height: 46px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1.5px dashed color-mix(in srgb, var(--ps-accent) 70%, transparent);
+  border-radius: min(var(--ps-radius), 999px);
+  background: var(--ps-bg, #fff);
+  color: inherit;
+  font: inherit;
+  font-size: 0.9em;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.ps-promo__code:hover {
+  border-color: var(--ps-accent);
+  background: var(--ps-soft);
+}
+.ps-promo__code b {
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+.ps-promo__lbl {
+  color: var(--ps-muted);
+}
+.ps-promo__cp {
+  color: var(--ps-accent);
+  font-size: 0.86em;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ps-promo__code.is-copied {
+  border-style: solid;
+  border-color: var(--ps-accent);
+}
+.ps-promo__code.is-copied .ps-promo__cp {
+  text-decoration: none;
+}
+.ps-promo__btn:focus-visible,
+.ps-promo__code:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 3px;
+}
+.ps-promo__timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.9em;
+}
+.ps-promo__timer[hidden] {
+  display: none;
+}
+.ps-promo__timer .ps-icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+.ps-promo__timer strong {
+  color: var(--ps-accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* Split: copy beside an image (or a bold colour panel without one). */
+.ps-promo__media {
+  position: relative;
+  overflow: hidden;
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  background: var(--ps-accent);
+}
+.ps-promo__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ps-promo__art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 22%, color-mix(in srgb, #fff 22%, transparent) 0 14%, transparent 14.5%),
+    radial-gradient(circle at 86% 84%, color-mix(in srgb, #000 14%, transparent) 0 24%, transparent 24.5%),
+    repeating-linear-gradient(135deg, color-mix(in srgb, #fff 7%, transparent) 0 14px, transparent 14px 28px);
+  color: var(--ps-promo-ink);
+  font-family: var(--ps-heading-font);
+  font-size: clamp(56px, 13cqi, 150px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: rotate(-6deg) scale(1.08);
+}
+@container (min-width: 640px) {
+  .ps-promo--split .ps-promo__box {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .ps-promo--split .ps-promo__media {
+    aspect-ratio: auto;
+    min-height: 340px;
+  }
+  .ps-promo--split.ps-promo--right .ps-promo__media {
+    order: 2;
+  }
+}
+
+/* Full: the whole banner in the sale colour. */
+.ps-promo--full .ps-promo__box {
+  --ps-muted: color-mix(in srgb, currentColor 82%, transparent);
+  background: var(--ps-bg, var(--ps-accent));
+  color: var(--ps-text, var(--ps-promo-ink));
+}
+.ps-promo--full .ps-promo__copy {
+  align-items: center;
+  text-align: center;
+  padding-block: clamp(30px, 6cqi, 64px);
+}
+.ps-promo--full .ps-promo__heading {
+  max-width: 22ch;
+}
+.ps-promo--full .ps-promo__actions {
+  justify-content: center;
+}
+.ps-promo--full .ps-promo__badge,
+.ps-promo--full .ps-promo__btn {
+  background: var(--ps-promo-ink);
+  color: var(--ps-accent) !important;
+}
+.ps-promo--full .ps-promo__new {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  color: inherit;
+}
+.ps-promo--full .ps-promo__code {
+  border-color: color-mix(in srgb, currentColor 70%, transparent);
+  background: transparent;
+}
+.ps-promo--full .ps-promo__code:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.ps-promo--full .ps-promo__cp,
+.ps-promo--full .ps-promo__timer strong,
+.ps-promo--full .ps-icon {
+  color: inherit;
+}
+.ps-promo--full :is(.ps-promo__btn, .ps-promo__code):focus-visible {
+  outline-color: currentColor;
+}
+
+/* Strip: one compact row, for the top of a collection grid. */
+.ps-promo--strip .ps-promo__copy {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 14px 18px;
+}
+.ps-promo--strip .ps-promo__heading {
+  max-width: none;
+  font-size: 1.3em;
+  line-height: 1.2;
+}
+.ps-promo--strip .ps-promo__new {
+  padding: 4px 10px 4px 8px;
+  font-size: 0.85em;
+}
+.ps-promo--strip .ps-promo__text {
+  display: none;
+}
+.ps-promo--strip .ps-promo__actions {
+  margin: 0 0 0 auto;
+}
+.ps-promo--strip :is(.ps-promo__btn, .ps-promo__code) {
+  min-height: 40px;
+  padding-block: 7px;
+}
+@container (max-width: 560px) {
+  .ps-promo--strip .ps-promo__actions {
+    margin-left: 0;
+  }
+}
+@container (max-width: 420px) {
+  .ps-promo__actions,
+  .ps-promo__btn,
+  .ps-promo__code {
+    width: 100%;
+  }
+  .ps-promo__btn,
+  .ps-promo__code {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,1052 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1c1b1f;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+.stage{padding:28px 32px}
+.stage--bare{padding:20px}
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;max-width:1040px;margin:0 auto;align-items:start}
+.pdp__media{border-radius:14px;overflow:hidden;background:#f3f3f1;aspect-ratio:1}
+.pdp__media img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp__thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pdp__thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.pdp__info{display:flex;flex-direction:column;gap:10px}
+.pdp__vendor{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#77737f}
+.pdp__title{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:650}
+.pdp__stars{display:flex;align-items:center;gap:6px;font-size:13px;color:#56525e}
+.pdp__stars b{color:#e0a100;letter-spacing:1px}
+.pdp__price{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:600}
+.pdp__price s{font-size:15px;color:#8d8994;font-weight:400}
+.pdp__label{font-size:13px;font-weight:600;margin-top:4px}
+.pdp__pills{display:flex;gap:8px;flex-wrap:wrap}
+.pdp__pills span{padding:7px 14px;border:1px solid #d8d6dc;border-radius:999px;font-size:13px}
+.pdp__pills span.on{border-color:#1c1b1f;background:#1c1b1f;color:#fff}
+.pdp__atc{margin-top:6px;padding:14px;border-radius:10px;background:#1c1b1f;color:#fff;text-align:center;font-weight:600;font-size:15px}
+.pdp__desc{color:#6a6672;font-size:13.5px}
+.page-head{display:flex;justify-content:space-between;align-items:center;padding:14px 32px;border-bottom:1px solid #eeedf0;font-weight:700;letter-spacing:-.01em}
+.page-head span{display:flex;gap:18px;font-weight:500;font-size:13px;color:#6a6672}
+.cart{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.cart h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.cart__line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
+.cart__line img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.cart__total{display:flex;justify-content:space-between;font-weight:650;font-size:16px}
+.ps-highlight{position:relative;outline:2px dashed color-mix(in srgb,#7c5cff 55%,transparent);outline-offset:6px;border-radius:10px}
+.section-page{max-width:1120px;margin:0 auto}
+.mini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.mini__img{width:150px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.mini .pdp__info{gap:8px}
+.mini__block{position:relative;margin-top:4px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #fc4c02,0 12px 26px -14px rgba(252,76,2,.55)}
+@media (max-width:700px){.stage{padding:16px}.pdp{grid-template-columns:1fr;gap:18px}.page-head{padding:12px 16px}.page-head span{display:none}.pdp__title{font-size:22px}}
+</style><style>/* Proven Section: shared tokens for every block. Each block's own look is
+   in ps-<block>.css. Blocks inherit the theme's font and text color, so
+   they sit in any theme without looking pasted in. */
+.ps {
+  --ps-accent: #2f6b4f;
+  --ps-accent-ink: #ffffff;
+  --ps-radius: 12px;
+  --ps-line: color-mix(in srgb, currentColor 13%, transparent);
+  --ps-soft: color-mix(in srgb, var(--ps-accent) 9%, transparent);
+  --ps-softer: color-mix(in srgb, var(--ps-accent) 5%, transparent);
+  --ps-muted: color-mix(in srgb, currentColor 66%, transparent);
+  --ps-heading-font: var(--font-heading-family, inherit);
+  position: relative;
+  display: block;
+  color: var(--ps-text, inherit);
+  font: inherit;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.ps *,
+.ps *::before,
+.ps *::after {
+  box-sizing: border-box;
+}
+.ps :where(h2, h3, h4, p, ul, ol, figure, blockquote) {
+  margin: 0;
+}
+.ps :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.ps :where(img, svg, video) {
+  display: block;
+  max-width: 100%;
+}
+.ps :where(a) {
+  color: inherit;
+}
+.ps-heading {
+  font-family: var(--ps-heading-font);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ps-surface {
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+}
+.ps-surface--bordered {
+  border: 1px solid var(--ps-line);
+}
+.ps-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--ps-accent);
+}
+.ps-icon-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25em;
+  height: 2.25em;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-icon-badge .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ps-muted {
+  color: var(--ps-muted);
+}
+.ps-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps *,
+  .ps *::before,
+  .ps *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Some themes (Horizon) lay app blocks out in a flex column aligned to the
+   start, which would shrink a section to its content: always take the full
+   width of the place it's put in. */
+.shopify-app-block:has(> .ps) {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+.ps {
+  width: 100%;
+}
+
+/* Store rating badge: badge (with reviews), wide strip, floating tab. */
+.ps-rtg {
+  --ps-rtg-star: var(--ps-accent);
+  container-type: inline-size;
+}
+.ps-rtg__box {
+  display: grid;
+  gap: 14px;
+  padding: 16px 18px;
+}
+.ps-rtg__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.ps-rtg__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.ps-rtg__score {
+  font-family: var(--ps-heading-font);
+  font-size: 2.1em;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.ps-rtg__meta {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.ps-rtg__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.ps-rtg__word {
+  font-weight: 700;
+}
+.ps-rtg__count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 5px;
+  color: var(--ps-muted);
+  font-size: 0.86em;
+  line-height: 1.35;
+}
+.ps-rtg__source {
+  color: var(--ps-text, currentColor);
+  font-weight: 650;
+}
+.ps-rtg__logo {
+  width: auto;
+  height: 18px;
+  object-fit: contain;
+}
+.ps-rtg__claim {
+  flex: 1 1 220px;
+  min-width: 0;
+  font-size: 0.92em;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.ps-rtg__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 0.88em;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.ps-rtg__link svg,
+.ps-rtg__close svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ps-rtg__link:focus-visible,
+.ps-rtg__tab:focus-visible,
+.ps-rtg__close:focus-visible,
+.ps-rtg__dots button:focus-visible,
+.ps-rtg__quotes:focus-visible {
+  outline: 2px solid var(--ps-rtg-star);
+  outline-offset: 2px;
+}
+
+/* Stars: a grey row with a coloured row clipped to the score on top. */
+.ps-rtg__stars {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  line-height: 0;
+}
+.ps-rtg__stars-base,
+.ps-rtg__stars-on {
+  display: inline-flex;
+  gap: 2px;
+}
+.ps-rtg__stars svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.ps-rtg__stars-base svg {
+  fill: color-mix(in srgb, currentColor 16%, transparent);
+}
+.ps-rtg__stars-on svg {
+  fill: var(--ps-rtg-star);
+}
+.ps-rtg__stars-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+}
+.ps-rtg__stars--sm svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Reviews: a swipeable row in the badge, a grid in the strip. */
+.ps-rtg__quotes {
+  display: grid;
+  grid-auto-columns: min(80%, 250px);
+  grid-auto-flow: column;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin: 0 -2px;
+  padding: 2px;
+}
+.ps-rtg__quotes::-webkit-scrollbar {
+  display: none;
+}
+.ps-rtg__quote {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: max(calc(var(--ps-radius) - 4px), 0px);
+  background: var(--ps-softer);
+  scroll-snap-align: start;
+}
+.ps-rtg__quote blockquote {
+  margin: 0;
+  font-size: 0.88em;
+  line-height: 1.45;
+}
+.ps-rtg__quote figcaption {
+  color: var(--ps-muted);
+  font-size: 0.8em;
+  font-weight: 600;
+}
+@container (min-width: 760px) {
+  .ps-rtg--inline .ps-rtg__quotes {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  }
+}
+@container (max-width: 380px) {
+  .ps-rtg__quotes {
+    grid-auto-columns: 82%;
+  }
+  .ps-rtg__link {
+    margin-left: 0;
+  }
+}
+
+/* Strip: one wide, centred band. */
+.ps-rtg--strip .ps-rtg__box {
+  padding: 12px 20px;
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-rtg--strip .ps-rtg__top {
+  justify-content: center;
+  text-align: left;
+}
+.ps-rtg--strip .ps-rtg__score {
+  font-size: 1.6em;
+}
+.ps-rtg--strip .ps-rtg__claim {
+  flex: 0 1 auto;
+  padding-left: 18px;
+  border-left: 1px solid var(--ps-line);
+}
+.ps-rtg--strip .ps-rtg__link {
+  margin-left: 0;
+}
+.ps-rtg--strip .ps-rtg__quotes {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  overflow: visible;
+}
+@container (max-width: 560px) {
+  .ps-rtg--strip .ps-rtg__claim {
+    flex-basis: 100%;
+    padding-left: 0;
+    border-left: 0;
+    text-align: center;
+  }
+  .ps-rtg--strip .ps-rtg__quotes {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    overflow-x: auto;
+  }
+}
+
+/* Floating tab (in a page-level layer). */
+.ps.ps-rtg-float {
+  container-type: normal;
+  position: fixed;
+  bottom: 16px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  width: auto;
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
+}
+.ps-rtg-float > * {
+  pointer-events: auto;
+}
+.ps-rtg-float--right {
+  right: 16px;
+}
+.ps-rtg-float--left {
+  left: 16px;
+  align-items: flex-start;
+}
+.ps-rtg__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--ps-line);
+  border-radius: 999px;
+  background: var(--ps-bg, #fff);
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.35);
+  color: var(--ps-text, #1c1b1f);
+  font: inherit;
+  font-size: 0.88em;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.ps-rtg__tab-score {
+  font-weight: 750;
+}
+.ps-rtg__tab-count {
+  color: var(--ps-muted);
+}
+.ps-rtg__panel {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  width: min(340px, calc(100vw - 32px));
+  padding: 18px;
+  border: 1px solid var(--ps-line);
+  border-radius: max(var(--ps-radius), 10px);
+  background: var(--ps-bg, #fff);
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.4);
+  color: var(--ps-text, #1c1b1f);
+}
+.ps-rtg__panel[hidden] {
+  display: none;
+}
+.ps-rtg__panel .ps-rtg__head {
+  padding-right: 28px;
+}
+.ps-rtg__panel .ps-rtg__claim {
+  flex: none;
+}
+.ps-rtg__panel .ps-rtg__link {
+  margin-left: 0;
+  justify-self: start;
+}
+.ps-rtg__slides .ps-rtg__quote[hidden] {
+  display: none;
+}
+.ps-rtg__slides .ps-rtg__quote {
+  min-height: 112px;
+}
+.ps-rtg__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.ps-rtg__close:hover {
+  background: var(--ps-softer);
+}
+.ps-rtg__dots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.ps-rtg__dots button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ps-rtg__dots button::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: auto;
+  border-radius: 999px;
+  background: var(--ps-line);
+}
+.ps-rtg__dots button[aria-current="true"]::before {
+  width: 18px;
+  background: var(--ps-rtg-star);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-rtg-float.is-open .ps-rtg__panel {
+    animation: ps-rtg-pop 0.22s ease-out;
+  }
+  .ps-rtg__dots button::before {
+    transition: width 0.2s ease;
+  }
+}
+@keyframes ps-rtg-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@media (max-width: 749px) {
+  .ps-rtg-float--hide-mobile {
+    display: none;
+  }
+}
+/* Admin preview: shown in place, opened. */
+.ps.ps-rtg-float--preview {
+  position: relative;
+  inset: auto;
+  max-width: 100%;
+  padding: 8px 0;
+}
+.ps-rtg__note {
+  padding: 8px 12px;
+  border: 1px dashed var(--ps-line);
+  border-radius: 8px;
+  color: var(--ps-muted);
+  font-size: 0.85em;
+}
+</style></head><body><div class="stage"><div class="pdp">
+  <div><div class="pdp__media"><img src="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/beauty/product-1.jpg" alt=""></div><div class="pdp__thumbs"><img src="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/beauty/product-1.jpg" alt=""><img src="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/beauty/product-2.jpg" alt=""><img src="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/beauty/product-3.jpg" alt=""><img src="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/beauty/product-4.jpg" alt=""></div></div>
+  <div class="pdp__info">
+    <div class="pdp__vendor">Lumea</div>
+    <h1 class="pdp__title">Glow Renewal Serum</h1>
+    <div class="pdp__stars"><b>★★★★★</b> 4.8 · 1,284 reviews</div>
+    <div class="pdp__price">42,00 € <s>56,00 €</s></div>
+    <div class="pdp__label">Size</div>
+    <div class="pdp__pills"><span>15 ml</span><span class="on">30 ml</span><span>50 ml</span></div>
+    <div class="pdp__atc">Add to cart</div>
+    <div class=""><script>(function(a){(window.PSA=window.PSA||[]).push(a);if(a[3]==null)return;var c=a[1],k='elx_ps_ab',m;try{try{m=JSON.parse(localStorage[k])}catch(e){}if(!m||typeof m!='object')m={};if(typeof m[c]!='number'){m[c]=Math.random();localStorage[k]=JSON.stringify(m)}a[4]=m[c]*100<a[3]?'show':'holdout'}catch(e){}if(a[4]=='holdout')document.head.appendChild(document.createElement('style')).textContent='[data-ps-widget="'+c+'"]{display:none!important}'})(["ps-preview-store-rating","PREVIEW","store-rating",null,null,document.currentScript])</script><div class="ps ps-js" id="ps-preview-store-rating" data-ps-type="store-rating" data-ps-widget="PREVIEW" data-ps-js="ps-asset:ps-store-rating.js" >
+<script type="application/json" data-ps-data>{"type":"store-rating","code":"PREVIEW","block":"preview-store-rating","s":{"mode":"inline","score":"4.8","rating_label":"Excellent","count":"12,400","summary":"{count} reviews on {source}","source":"Trustpilot","source_logo":"","claim":"What customers say: great quality and fast, friendly service","link_label":"Read reviews","link_url":"","show_quotes":true,"quote_1":"Ordered on Monday, arrived on Wednesday. Lovely quality and the fit is perfect.","name_1":"Sophie M.","quote_2":"Friendly service and an easy exchange when I needed another size. Will order again.","name_2":"Daniel K.","quote_3":"Exactly as described and beautifully packed. My third order here and never disappointed.","name_3":"Laura P.","side":"right","hide_mobile":false,"close_label":"Close","accent_color":"#00b67a","star_color":"#00b67a","text_color":"","background_color":"","show_border":true,"corner_radius":12,"margin_top":12,"margin_bottom":12},"ctx":{"currency":"EUR","money_format":"€{{amount_with_comma_separator}}","locale":"en","page":"product","design":false,"routes":{"root":"/","cart":"#","cart_add":"#","recommendations":"/recommendations/products" },"template":null,"template_suffix":null,"cart":{"item_count":2,"total_price":8800,"total_discount":null},"product":{"id":1,"handle":"glow-renewal-serum","title":"Glow Renewal Serum","url":"#","vendor":"Lumea","type":"Serum","tags":[],"price":4200,"compare_at_price":5600,"available":true,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/beauty/product-1.jpg?width=800","variant":11,"options":["Size"],"mf":{},"pickup":[],"variants":[{"id":20,"title":"15 ml","price":4200,"compare_at_price":5600,"available":true,"option1":"15 ml","option2":null,"option3":null },{"id":11,"title":"30 ml","price":4200,"compare_at_price":5600,"available":true,"option1":"30 ml","option2":null,"option3":null },{"id":22,"title":"50 ml","price":4200,"compare_at_price":5600,"available":true,"option1":"50 ml","option2":null,"option3":null }]}} }</script>
+</div>
+
+</div>
+    <p class="pdp__desc">15% vitamin C with hyaluronic acid for brighter, plumper skin in four weeks. Vegan and cruelty-free.</p>
+  </div>
+</div></div><script>window.PS_PREVIEW_DATA={"currency":"EUR","recommendations":[{"id":100,"title":"Barrier Repair Cream","url":"#","price":3800,"compare_at_price":null,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/beauty/rec-1.jpg","variant_id":200},{"id":101,"title":"Pink Clay Mask","url":"#","price":2600,"compare_at_price":3200,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/beauty/rec-2.jpg","variant_id":201},{"id":102,"title":"Tinted Lip Balm Duo","url":"#","price":1800,"compare_at_price":null,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/beauty/rec-3.jpg","variant_id":202},{"id":103,"title":"Jade Facial Roller","url":"#","price":2400,"compare_at_price":null,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/beauty/rec-4.jpg","variant_id":203}],"cart":{"item_count":2,"total_price":8800}};</script><script>/* ELX Proven Section core: mounts JS section types and shares small helpers.
+   A type registers a renderer from assets/ps-<type>.js:
+     (window.PSQ = window.PSQ || []).push(["my-type", (el, data, PS) => { ... }]);
+   The renderer gets the mount element (.ps.ps-js), the block's data
+   ({ type, code, block, s, ctx }) and this helper object.
+   Contract: proven-section/docs/SECTION_CONTRACT.md */
+(() => {
+  if (window.PS && window.PS.core) return;
+  const PS = (window.PS = window.PS || {});
+  PS.core = 1;
+  const renderers = {};
+  const requested = {};
+  const doc = document;
+  PS.preview = !!window.PS_PREVIEW_DATA;
+
+  const ENT = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  /** Text safe for innerHTML. */
+  PS.esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ENT[c]);
+  /** "Only {count} left" + { count: 3 } → "Only 3 left" (values escaped). */
+  PS.fill = (template, values = {}) =>
+    PS.esc(template).replace(/\{(\w+)\}/g, (all, key) => (key in values ? PS.esc(values[key]) : all));
+  PS.reducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+  /** Calls fn(entry) once the element is on screen (once, or every time with { once: false }). */
+  PS.inView = (el, fn, { once = true, threshold = 0.25, rootMargin = "0px" } = {}) => {
+    if (!("IntersectionObserver" in window)) return fn(null);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        if (once) io.disconnect();
+        fn(entry);
+      }),
+      { threshold, rootMargin },
+    );
+    io.observe(el);
+    return io;
+  };
+
+  /* Money, in the shop's money_format ({{amount}}, {{amount_with_comma_separator}}…). */
+  function group(cents, decimals, thousands, mark) {
+    const fixed = (Math.round(Number(cents) || 0) / 100).toFixed(decimals);
+    const [whole, part] = fixed.split(".");
+    return whole.replace(/\B(?=(\d{3})+(?!\d))/g, thousands) + (part ? mark + part : "");
+  }
+  const STYLES = {
+    amount: [2, ",", "."],
+    amount_no_decimals: [0, ",", "."],
+    amount_with_comma_separator: [2, ".", ","],
+    amount_no_decimals_with_comma_separator: [0, ".", ","],
+    amount_with_apostrophe_separator: [2, "'", "."],
+    amount_no_decimals_with_space_separator: [0, " ", ","],
+    amount_with_space_separator: [2, " ", ","],
+    amount_with_period_and_space_separator: [2, " ", "."],
+  };
+  PS.money = (cents, ctx = PS.ctx || {}) => {
+    const format = String(ctx.money_format || "").replace(/<[^>]*>/g, "");
+    const match = format.match(/\{\{\s*(\w+)\s*\}\}/);
+    if (match && STYLES[match[1]]) return format.replace(match[0], group(cents, ...STYLES[match[1]]));
+    try {
+      return new Intl.NumberFormat(doc.documentElement.lang || undefined, { style: "currency", currency: ctx.currency || "USD" }).format(
+        (Number(cents) || 0) / 100,
+      );
+    } catch {
+      return group(cents, 2, ",", ".");
+    }
+  };
+
+  /** Applies the shared style settings (accent, text, background, radius, margins) as ps-base.css tokens. */
+  PS.tokens = (el, s = {}) => {
+    const set = (name, value) => value !== undefined && value !== null && value !== "" && el.style.setProperty(name, value);
+    set("--ps-accent", s.accent_color);
+    set("--ps-text", s.text_color);
+    set("--ps-bg", s.background_color);
+    if (s.corner_radius !== undefined) set("--ps-radius", `${s.corner_radius}px`);
+    if (s.margin_top !== undefined) el.style.marginTop = `${s.margin_top}px`;
+    if (s.margin_bottom !== undefined) el.style.marginBottom = `${s.margin_bottom}px`;
+  };
+
+  /* Variants: the theme's product form, or ?variant= in the URL. */
+  const productForm = () =>
+    [...doc.querySelectorAll('form[action*="/cart/add"]')].find((form) => form.querySelector('[name="id"]') && !form.closest(".ps")) || null;
+  PS.variantId = () => {
+    const field = productForm()?.querySelector('[name="id"]');
+    return Number(field?.value || new URLSearchParams(location.search).get("variant") || 0) || null;
+  };
+  let watching = false;
+  const variantListeners = [];
+  /** Calls fn(variantId) whenever the shopper picks another variant (any theme). */
+  PS.onVariant = (fn) => {
+    variantListeners.push(fn);
+    if (watching) return;
+    watching = true;
+    let last = PS.variantId();
+    const check = () =>
+      setTimeout(() => {
+        const id = PS.variantId();
+        if (id && id !== last) {
+          last = id;
+          variantListeners.forEach((listener) => listener(id));
+        }
+      }, 60);
+    doc.addEventListener("change", (event) => {
+      if (event.target.closest?.('form[action*="/cart/add"], variant-selects, variant-radios, variant-picker, [data-variant-picker]')) check();
+    });
+    ["variant:change", "variant:update", "variant:changed"].forEach((name) => doc.addEventListener(name, check));
+    window.addEventListener("popstate", check);
+    // Themes write ?variant= with history.replaceState.
+    ["pushState", "replaceState"].forEach((method) => {
+      const original = history[method];
+      history[method] = function (...args) {
+        const result = original.apply(this, args);
+        check();
+        return result;
+      };
+    });
+  };
+
+  PS.onVariantChange = PS.onVariant;
+
+  /* Add-to-cart observer: theme forms (plain submits), fetch/XHR calls to
+     /cart/add (themes' AJAX and PS.addToCart). */
+  let addHooked = false;
+  const addListeners = [];
+  const isAdd = (url) => /\/cart\/add(\.js|\.json)?(\?|$)/.test(String(url || ""));
+  const fireAdd = (detail) => addListeners.forEach((listener) => {
+    try {
+      listener(detail);
+    } catch (error) {
+      console.error(error);
+    }
+  });
+  /** Calls fn({ source: "fetch"|"xhr"|"form", item }) after anything is added to the cart. */
+  PS.onAddToCart = (fn) => {
+    addListeners.push(fn);
+    if (addHooked) return;
+    addHooked = true;
+    if (window.fetch) {
+      const original = window.fetch;
+      window.fetch = function (...args) {
+        const result = original.apply(this, args);
+        if (isAdd(args[0]?.url || args[0])) {
+          result.then((response) => {
+            if (!response.ok) return;
+            response.clone().json().catch(() => null).then((item) => fireAdd({ source: "fetch", item }));
+          }, () => {});
+        }
+        return result;
+      };
+    }
+    const open = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+      if (isAdd(url)) {
+        this.addEventListener("load", () => {
+          if (this.status >= 200 && this.status < 300) {
+            let item = null;
+            try {
+              item = JSON.parse(this.responseText);
+            } catch {}
+            fireAdd({ source: "xhr", item });
+          }
+        });
+      }
+      return open.call(this, method, url, ...rest);
+    };
+    // A plain form post (no AJAX theme): the page is about to go to the cart.
+    doc.addEventListener("submit", (event) => {
+      const form = event.target;
+      if (!event.defaultPrevented && form?.matches?.('form[action*="/cart/add"]')) fireAdd({ source: "form", item: null, form });
+    });
+  };
+
+  /**
+   * Page-level overlays (popups, floating buttons, bars): a fixed layer on
+   * <body>, outside the theme's section (transforms and overflow there would
+   * clip position: fixed). It keeps the widget's data-ps-widget (custom CSS
+   * still applies) and style tokens, and goes away with its block.
+   */
+  const portals = [];
+  PS.portal = (el, className = "") => {
+    const layer = doc.createElement("div");
+    layer.className = `ps ps-portal ${className}`.trim();
+    layer.dataset.psWidget = el.dataset.psWidget || "";
+    layer.dataset.psType = el.dataset.psType || "";
+    layer.style.cssText = el.style.cssText;
+    layer.style.margin = "0";
+    doc.body.appendChild(layer);
+    portals.push([el, layer]);
+    return layer;
+  };
+  doc.addEventListener("shopify:section:unload", () =>
+    setTimeout(() => {
+      for (let i = portals.length - 1; i >= 0; i--) {
+        if (!portals[i][0].isConnected) portals.splice(i, 1)[0][1].remove();
+      }
+    }, 0),
+  );
+
+  /** The variant object from ctx.product for an id (or the current one). */
+  PS.variant = (ctx = PS.ctx || {}, id = PS.variantId() || ctx.product?.variant) =>
+    ctx.product?.variants?.find((variant) => variant.id === Number(id)) || ctx.product?.variants?.[0] || null;
+
+  const root = () => window.Shopify?.routes?.root || PS.ctx?.routes?.root || "/";
+  const withSlash = (path) => (path.endsWith("/") ? path : `${path}/`);
+
+  /** Adds items ({ id, quantity, properties }) to the cart and tells the theme. Resolves with the cart. */
+  PS.addToCart = async (items) => {
+    const list = Array.isArray(items) ? items : [items];
+    if (PS.preview) return { item_count: 1, items: list };
+    const response = await fetch(`${withSlash(root())}cart/add.js`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ items: list.map((item) => ({ quantity: 1, ...item })) }),
+    });
+    if (!response.ok) throw new Error((await response.json().catch(() => ({}))).description || "Could not add to cart");
+    const cart = await fetch(`${withSlash(root())}cart.js`, { headers: { Accept: "application/json" } })
+      .then((r) => r.json())
+      .catch(() => null);
+    const detail = { resource: cart, sourceId: "elx-proven-section", data: { source: "elx-proven-section", itemCount: cart?.item_count } };
+    // Fired on <html>: they bubble to document too, so either listener hears them once.
+    ["cart:refresh", "cart:update", "cart:updated"].forEach((name) =>
+      doc.documentElement.dispatchEvent(new CustomEvent(name, { bubbles: true, detail })),
+    );
+    return cart;
+  };
+
+  /*
+   * Analytics (docs/ANALYTICS.md). The block prints, before its markup (never in
+   * the theme editor), an inline script that pushes [rootId, code, type, t,
+   * variant, script] to window.PSA and, for a holdout visitor of a widget in a
+   * test (t set), already hides [data-ps-widget=CODE] with a <style> so nothing
+   * flashes. Here: holdout roots are swapped for a zero-height sentinel (so the
+   * type's scripts never run on them), "view" / "holdout_view" fire when the
+   * root (or its portal, or the sentinel) is ≥ 50% on screen for 1 continuous
+   * second, and Liquid types get a generic "interact" on a click or change of a
+   * control inside them. Only Shopify.analytics.publish (the pixel, which
+   * respects consent); nothing in previews or the theme editor.
+   */
+  const widgets = {}; // code -> { type, v: "show"|"holdout"|null, js, els: [], done }
+  const sent = {};
+  const off = () => PS.preview || !!window.Shopify?.designMode;
+  /** Publishes "elx_section" { code, type, action, variant } once per page per code and action (add_to_cart: each time). */
+  const emit = (data, action) => {
+    const code = data?.code;
+    const w = widgets[code] || {};
+    if (!code || off() || (w.v === "holdout") !== (action === "holdout_view")) return;
+    const key = `${code} ${action}`;
+    if (sent[key]) return;
+    if (action !== "add_to_cart") sent[key] = 1;
+    const event = { code, type: data.type || w.type, action };
+    if (w.v) event.variant = w.v;
+    try {
+      window.Shopify?.analytics?.publish?.("elx_section", event);
+    } catch {}
+  };
+  /** For types: "interact" and "add_to_cart" ("view" / "holdout_view" are measured by the core and ignored here). */
+  PS.track = (data, action) => /^(interact|add_to_cart)$/.test(action) && emit(data, action);
+
+  // The element to measure: el itself, else its first child box (fixed bars sit in an empty root).
+  const box = (el) => {
+    const sized = (node) => {
+      const r = node.getBoundingClientRect();
+      return r.width * r.height > 0 && r;
+    };
+    let r = sized(el);
+    if (!r && !el.dataset.psSentinel) for (const node of el.querySelectorAll("*")) if ((r = sized(node))) break;
+    return r || (el.dataset.psSentinel && el.isConnected && el.getBoundingClientRect());
+  };
+  const shown = (el) => {
+    const r = box(el);
+    if (!r) return false;
+    const vw = innerWidth, vh = innerHeight;
+    if (!r.width || !r.height) return r.top >= 0 && r.top <= vh && r.left >= 0 && r.left <= vw; // sentinel: on screen
+    const w = Math.min(r.right, vw) - Math.max(r.left, 0);
+    const h = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    return w > 0 && h > 0 && (w * h) / (r.width * r.height) >= 0.5;
+  };
+  let ticker = 0;
+  const tick = () => {
+    const now = Date.now();
+    let left = 0;
+    for (const code in widgets) {
+      const w = widgets[code];
+      if (w.done) continue;
+      left++;
+      if (doc.visibilityState === "hidden" || !w.els.some(shown)) w.since = 0;
+      else if (!w.since) w.since = now;
+      else if (now - w.since >= 1000) {
+        w.done = 1;
+        emit({ code }, w.v === "holdout" ? "holdout_view" : "view");
+      }
+    }
+    if (!left) ticker = clearInterval(ticker);
+  };
+  const add = ([id, code, type, t, v, script]) => {
+    if (off() || !code) return;
+    const w = (widgets[code] = widgets[code] || { type, v: t == null ? null : v, els: [] });
+    let el = doc.getElementById(id);
+    if (w.v === "holdout") {
+      const sentinel = doc.createElement("div");
+      sentinel.dataset.psSentinel = code;
+      sentinel.setAttribute("aria-hidden", "true");
+      sentinel.style.cssText = "display:block;height:0;margin:0;padding:0;border:0";
+      if (script?.parentNode) script.after(sentinel);
+      else el?.before(sentinel);
+      el?.remove();
+      el = sentinel;
+    } else if (el?.classList.contains("ps-js")) w.js = 1;
+    if (el) w.els.push(el);
+    if (!ticker) ticker = setInterval(tick, 200);
+  };
+  const portal = PS.portal;
+  PS.portal = (el, className) => {
+    const layer = portal(el, className);
+    widgets[layer.dataset.psWidget]?.els.push(layer);
+    return layer;
+  };
+  /* Generic "interact" for Liquid types (JS types call PS.track themselves). */
+  const CONTROL = "a,button,summary,input,select,textarea,label,[role=button],[role=tab]";
+  const interact = (event) => {
+    const root = event.target.closest?.("[data-ps-widget]");
+    const w = root && widgets[root.dataset.psWidget];
+    if (w && !w.js && !root.classList.contains("ps-portal") && event.target.closest(CONTROL) && root.contains(event.target.closest(CONTROL)))
+      PS.track({ code: root.dataset.psWidget }, "interact");
+  };
+  ["click", "change"].forEach((name) => doc.addEventListener(name, interact, true));
+
+  function readData(el) {
+    let data = {};
+    try {
+      data = JSON.parse(el.querySelector("script[data-ps-data]")?.textContent || "{}");
+    } catch {}
+    const ctx = (data.ctx = data.ctx || {});
+    ctx.routes = ctx.routes || {};
+    ctx.routes.root = ctx.routes.root || root();
+    ctx.routes.products = `${withSlash(ctx.routes.root)}products`;
+    data.s = data.s || {};
+    return data;
+  }
+
+  function mount(el) {
+    if (el.dataset.psMounted) return;
+    const type = el.dataset.psType;
+    const render = renderers[type];
+    if (widgets[el.dataset.psWidget]?.v === "holdout") return;
+    if (!render) return load(el);
+    el.dataset.psMounted = "1";
+    const data = readData(el);
+    PS.ctx = PS.ctx || data.ctx;
+    try {
+      render(el, data, PS);
+    } catch (error) {
+      console.error(`[ELX Proven Section] ${type} failed`, error);
+    }
+  }
+
+  // A block added in the theme editor may come without its type's script.
+  function load(el) {
+    const src = el.dataset.psJs;
+    if (!src || requested[src] || !/^(https?:)?\//.test(src)) return;
+    requested[src] = 1;
+    if ([...doc.scripts].some((script) => script.getAttribute("src") === src)) return;
+    const script = doc.createElement("script");
+    script.src = src;
+    script.defer = true;
+    doc.head.appendChild(script);
+  }
+
+  const ready = () => doc.readyState !== "loading";
+  /** Mounts every JS section inside root that isn't mounted yet. */
+  PS.mountAll = (scope = doc) => scope.querySelectorAll?.(".ps-js[data-ps-type]").forEach(mount);
+  /** Registers a type's renderer and mounts its sections already on the page. */
+  PS.register = (type, render) => {
+    renderers[type] = render;
+    if (ready()) doc.querySelectorAll(`.ps-js[data-ps-type="${type}"]`).forEach(mount);
+  };
+
+  const blocks = Array.isArray(window.PSA) ? window.PSA : [];
+  window.PSA = { push: add };
+  blocks.forEach(add);
+
+  const queue = Array.isArray(window.PSQ) ? window.PSQ : [];
+  window.PSQ = { push: (entry) => PS.register(entry[0], entry[1]) };
+  queue.forEach(window.PSQ.push);
+
+  const all = () => PS.mountAll();
+  if (ready()) all();
+  else doc.addEventListener("DOMContentLoaded", all);
+  ["shopify:section:load", "shopify:block:select"].forEach((name) =>
+    doc.addEventListener(name, (event) => PS.mountAll(event.target?.querySelectorAll ? event.target : doc)),
+  );
+})();
+
+;
+/* Store rating badge: the shop's overall score ("4.8 ★★★★★ Excellent ·
+   12,400 reviews on Trustpilot"), typed in by the merchant. Modes: badge
+   (below Add to cart, with up to 3 reviews), wide strip, or a floating tab in
+   the bottom corner of every page that opens the reviews (PS.portal). */
+(window.PSQ = window.PSQ || []).push([
+  "store-rating",
+  (el, data, PS) => {
+    const { s, ctx } = data;
+    const esc = PS.esc;
+    const text = (value) => String(value ?? "").trim();
+    const score = Math.max(0, Math.min(5, parseFloat(text(s.score).replace(",", ".")) || 0));
+    const quotes = [1, 2, 3].map((n) => [text(s[`quote_${n}`]), text(s[`name_${n}`])]).filter(([q]) => q);
+    const mode = ["strip", "floating"].includes(s.mode) ? s.mode : "inline";
+    PS.tokens(el, s);
+    if (s.star_color) el.style.setProperty("--ps-rtg-star", s.star_color);
+
+    const STAR = '<path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/>';
+    const stars = (value, size = "") => {
+      const row = (cls) =>
+        `<span class="${cls}">${'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'.concat(STAR, "</svg>").repeat(5)}</span>`;
+      return `<span class="ps-rtg__stars ${size}" role="img" aria-label="${esc(`${text(s.score) || value} / 5`)}">${row("ps-rtg__stars-base")}<span class="ps-rtg__stars-fill" style="width:${(value / 5) * 100}%">${row("ps-rtg__stars-on")}</span></span>`;
+    };
+    const source = () => {
+      if (s.source_logo) return `<img class="ps-rtg__logo" src="${esc(s.source_logo)}" alt="${esc(text(s.source) || "Reviews")}" width="88" height="20" loading="lazy">`;
+      return text(s.source) ? `<b class="ps-rtg__source">${esc(s.source)}</b>` : "";
+    };
+    const summary = () => {
+      let template = text(s.summary) || "{count}";
+      const src = source();
+      if (!src) template = template.replace(/\s*\S*\s*\{source\}/, "");
+      return PS.fill(template, { count: text(s.count), source: "\u0001" }).replace("\u0001", src);
+    };
+    const link = () =>
+      text(s.link_label) && text(s.link_url)
+        ? `<a class="ps-rtg__link" href="${esc(s.link_url)}">${esc(s.link_label)}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>`
+        : "";
+    const head = () => `<div class="ps-rtg__head">
+        <span class="ps-rtg__score">${esc(text(s.score))}</span>
+        <span class="ps-rtg__meta">
+          <span class="ps-rtg__line">${text(s.rating_label) ? `<strong class="ps-rtg__word">${esc(s.rating_label)}</strong>` : ""}${stars(score)}</span>
+          <span class="ps-rtg__count">${summary()}</span>
+        </span>
+      </div>`;
+    const quote = ([q, name]) =>
+      `<figure class="ps-rtg__quote">${stars(5, "ps-rtg__stars--sm")}<blockquote>${esc(q)}</blockquote>${name ? `<figcaption>${esc(name)}</figcaption>` : ""}</figure>`;
+    const track = (root) =>
+      root.addEventListener("click", (event) => {
+        if (event.target.closest("a, button")) PS.track(data, "interact");
+      });
+
+    if (mode !== "floating") {
+      el.classList.add("ps-rtg", `ps-rtg--${mode}`);
+      const showQuotes = s.show_quotes !== false && quotes.length;
+      el.innerHTML = `<div class="ps-rtg__box ps-surface${s.show_border !== false ? " ps-surface--bordered" : ""}">
+        <div class="ps-rtg__top">${head()}${text(s.claim) ? `<p class="ps-rtg__claim">${esc(s.claim)}</p>` : ""}${link()}</div>
+        ${showQuotes ? `<div class="ps-rtg__quotes" tabindex="0" role="group" aria-label="${esc(text(s.rating_label) || "Reviews")}">${quotes.map(quote).join("")}</div>` : ""}
+      </div>`;
+      track(el);
+      return;
+    }
+
+    /* Floating tab: one per page, in a page-level layer. In the admin preview
+       it sits in the block, opened, so the merchant sees the whole thing. */
+    el.classList.add("ps-rtg");
+    if (!PS.preview && document.querySelector('.ps-portal[data-ps-type="store-rating"]')) return;
+    if (ctx.design && !PS.preview) {
+      el.innerHTML = '<p class="ps-rtg__note">Store rating: the floating tab shows in the bottom corner of the page.</p>';
+    }
+    const layer = PS.preview ? el : PS.portal(el, "ps-rtg ps-rtg-float");
+    if (PS.preview) el.classList.add("ps-rtg-float", "ps-rtg-float--preview");
+    layer.classList.add(`ps-rtg-float--${s.side === "left" ? "left" : "right"}`);
+    if (s.hide_mobile) layer.classList.add("ps-rtg-float--hide-mobile");
+    const id = `${el.id || "ps-rtg"}-panel`;
+    layer.innerHTML = `<div class="ps-rtg__panel" id="${id}" role="dialog" aria-label="${esc(text(s.rating_label) || "Reviews")}" hidden>
+        <button type="button" class="ps-rtg__close" aria-label="${esc(text(s.close_label) || "Close")}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+        ${head()}
+        ${text(s.claim) ? `<p class="ps-rtg__claim">${esc(s.claim)}</p>` : ""}
+        ${quotes.length ? `<div class="ps-rtg__slides" aria-live="polite">${quotes.map(quote).join("")}</div>` : ""}
+        ${quotes.length > 1 ? `<div class="ps-rtg__dots">${quotes.map((_, i) => `<button type="button" aria-label="${i + 1} / ${quotes.length}"></button>`).join("")}</div>` : ""}
+        ${link()}
+      </div>
+      <button type="button" class="ps-rtg__tab" aria-expanded="false" aria-controls="${id}">
+        ${stars(score, "ps-rtg__stars--sm")}<span class="ps-rtg__tab-score">${esc(text(s.score))}</span><span class="ps-rtg__tab-count">${PS.fill(text(s.summary).replace(/\s*\S*\s*\{source\}/, "") || "{count}", { count: text(s.count) })}</span>
+      </button>`;
+    const panel = layer.querySelector(".ps-rtg__panel");
+    const tab = layer.querySelector(".ps-rtg__tab");
+    const slides = [...layer.querySelectorAll(".ps-rtg__quote")];
+    const dots = [...layer.querySelectorAll(".ps-rtg__dots button")];
+    let current = 0;
+    let timer = null;
+    const show = (index) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => (slide.hidden = i !== current));
+      dots.forEach((dot, i) => dot.setAttribute("aria-current", i === current ? "true" : "false"));
+    };
+    const stop = () => clearInterval(timer);
+    const start = () => {
+      stop();
+      if (slides.length > 1 && !PS.reducedMotion()) timer = setInterval(() => show(current + 1), 10000);
+    };
+    const open = (yes, focus = true) => {
+      panel.hidden = !yes;
+      tab.setAttribute("aria-expanded", String(yes));
+      layer.classList.toggle("is-open", yes);
+      if (yes) {
+        start();
+        if (focus) panel.querySelector(".ps-rtg__close").focus();
+      } else {
+        stop();
+        if (focus) tab.focus();
+      }
+    };
+    if (slides.length) show(0);
+    dots.forEach((dot, i) => dot.addEventListener("click", () => (show(i), start())));
+    panel.addEventListener("mouseenter", stop);
+    panel.addEventListener("mouseleave", () => !panel.hidden && start());
+    tab.addEventListener("click", () => open(panel.hidden));
+    panel.querySelector(".ps-rtg__close").addEventListener("click", () => open(false));
+    layer.addEventListener("keydown", (event) => event.key === "Escape" && !panel.hidden && open(false));
+    document.addEventListener("click", (event) => {
+      if (!panel.hidden && !layer.contains(event.target) && !PS.preview) open(false, false);
+    });
+    track(layer);
+    if (PS.preview) open(true, false);
+  },
+]);
+</script></body></html>

@@ -1,0 +1,267 @@
+{
+  "name": "Results Timeline",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the heading (optional)",
+      "default": "What to expect"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your first 30 days"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Intro line (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "orientation",
+      "label": "Direction",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatic (across on wide screens, down on phones)"
+        },
+        {
+          "value": "vertical",
+          "label": "Always top to bottom"
+        },
+        {
+          "value": "horizontal",
+          "label": "Across (down on phones)"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "marker",
+      "label": "Dots show",
+      "options": [
+        {
+          "value": "number",
+          "label": "Step number"
+        },
+        {
+          "value": "check",
+          "label": "Check mark"
+        },
+        {
+          "value": "plain",
+          "label": "Nothing"
+        }
+      ],
+      "default": "number"
+    },
+    {
+      "type": "header",
+      "content": "Milestone 1"
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "When",
+      "default": "Day 1",
+      "info": "\"Day 1\", \"Week 2\", \"After 1 month\". Blank: this milestone is hidden."
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "What changes",
+      "default": "Feel the difference"
+    },
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "One line about it",
+      "default": "A lighter, fresher start to your day from the very first serving."
+    },
+    {
+      "type": "header",
+      "content": "Milestone 2"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "When",
+      "default": "Week 1"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "What changes",
+      "default": "More energy"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "One line about it",
+      "default": "Your body settles into the routine and the afternoon slump fades."
+    },
+    {
+      "type": "header",
+      "content": "Milestone 3"
+    },
+    {
+      "type": "text",
+      "id": "label_3",
+      "label": "When",
+      "default": "Week 2"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "What changes",
+      "default": "Steady routine"
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "One line about it",
+      "default": "It becomes a habit you look forward to, no willpower needed."
+    },
+    {
+      "type": "header",
+      "content": "Milestone 4"
+    },
+    {
+      "type": "text",
+      "id": "label_4",
+      "label": "When",
+      "default": "Day 30"
+    },
+    {
+      "type": "text",
+      "id": "title_4",
+      "label": "What changes",
+      "default": "A new you"
+    },
+    {
+      "type": "textarea",
+      "id": "text_4",
+      "label": "One line about it",
+      "default": "Better focus, better mood and a routine that lasts."
+    },
+    {
+      "type": "header",
+      "content": "Milestone 5"
+    },
+    {
+      "type": "text",
+      "id": "label_5",
+      "label": "When",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "title_5",
+      "label": "What changes",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "text_5",
+      "label": "One line about it",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Bottom"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Small print",
+      "default": "Individual results vary.",
+      "info": "Keep promises realistic. A believable timeline won our tests; over-promising erodes trust."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text (optional)",
+      "default": "",
+      "info": "Blank: no button."
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "",
+      "info": "Blank: the button scrolls to Add to cart on product pages."
+    },
+    {
+      "type": "paragraph",
+      "content": "Per product: add a product metafield proven.timeline (JSON list) like [{\"label\": \"Day 1\", \"title\": \"…\", \"text\": \"…\"}]. It replaces the milestones above on that product."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    }
+  ]
+}

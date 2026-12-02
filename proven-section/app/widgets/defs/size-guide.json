@@ -1,0 +1,248 @@
+{
+  "name": "Size guide drawer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Link"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link text",
+      "default": "Not sure about your size?",
+      "info": "A clear question won in testing over a plain “Size guide” link."
+    },
+    {
+      "type": "text",
+      "id": "link_sub",
+      "label": "Second line",
+      "default": "Find it in 30 seconds",
+      "info": "Blank: hidden."
+    },
+    {
+      "type": "text",
+      "id": "result_link",
+      "label": "Link after the finder",
+      "default": "Your size: {size}",
+      "info": "Shown once a shopper used the finder (remembered on their device). {size} is the recommended size."
+    },
+    {
+      "type": "text",
+      "id": "details_label",
+      "label": "“Details” text",
+      "default": "Details"
+    },
+    {
+      "type": "text",
+      "id": "drawer_title",
+      "label": "Drawer title",
+      "default": "Find your size"
+    },
+    {
+      "type": "header",
+      "content": "Size finder"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_finder",
+      "label": "Show the size finder",
+      "default": true,
+      "info": "Two quick questions and a fit preference recommend a size from your ranges below."
+    },
+    {
+      "type": "textarea",
+      "id": "finder_ranges",
+      "label": "Size ranges",
+      "default": "XS | 150-160 | 40-52\nS | 158-168 | 50-62\nM | 165-176 | 60-74\nL | 172-184 | 72-86\nXL | 178-192 | 84-100",
+      "info": "One size per line: size | height in cm | weight in kg, smallest size first. Use your own fit data: the finder is only as good as these ranges."
+    },
+    {
+      "type": "text",
+      "id": "tab_finder",
+      "label": "Finder tab",
+      "default": "Find my size"
+    },
+    {
+      "type": "text",
+      "id": "height_label",
+      "label": "Height label",
+      "default": "Height"
+    },
+    {
+      "type": "text",
+      "id": "weight_label",
+      "label": "Weight label",
+      "default": "Weight"
+    },
+    {
+      "type": "text",
+      "id": "fit_label",
+      "label": "Fit question",
+      "default": "How do you like it to fit?"
+    },
+    {
+      "type": "text",
+      "id": "fit_snug",
+      "label": "Fit: snug",
+      "default": "Snug"
+    },
+    {
+      "type": "text",
+      "id": "fit_regular",
+      "label": "Fit: regular",
+      "default": "Regular"
+    },
+    {
+      "type": "text",
+      "id": "fit_loose",
+      "label": "Fit: loose",
+      "default": "Loose"
+    },
+    {
+      "type": "text",
+      "id": "finder_button",
+      "label": "Finder button",
+      "default": "Show my size"
+    },
+    {
+      "type": "text",
+      "id": "missing_text",
+      "label": "When nothing is entered",
+      "default": "Enter your height or weight."
+    },
+    {
+      "type": "text",
+      "id": "result_heading",
+      "label": "Result heading",
+      "default": "We recommend"
+    },
+    {
+      "type": "text",
+      "id": "result_note",
+      "label": "Result note",
+      "default": "Based on your height, weight and fit preference.",
+      "info": "Blank: hidden."
+    },
+    {
+      "type": "checkbox",
+      "id": "select_size",
+      "label": "Offer “Select this size”",
+      "default": true,
+      "info": "Selects the recommended size in your product's size picker, when the product has that size."
+    },
+    {
+      "type": "text",
+      "id": "select_label",
+      "label": "Select button",
+      "default": "Select size {size}"
+    },
+    {
+      "type": "header",
+      "content": "Size chart"
+    },
+    {
+      "type": "textarea",
+      "id": "chart",
+      "label": "Size chart",
+      "default": "Size | Chest | Waist | Hip\nXS | 80-84 | 62-66 | 86-90\nS | 85-89 | 67-71 | 91-95\nM | 90-95 | 72-77 | 96-101\nL | 96-101 | 78-83 | 102-107\nXL | 102-108 | 84-90 | 108-114",
+      "info": "First line: column names. Then one size per line, values in cm separated by |. Shoppers can switch to inches."
+    },
+    {
+      "type": "text",
+      "id": "tab_chart",
+      "label": "Chart tab",
+      "default": "Size chart"
+    },
+    {
+      "type": "select",
+      "id": "units",
+      "label": "Show first in",
+      "options": [
+        {
+          "value": "cm",
+          "label": "cm / kg"
+        },
+        {
+          "value": "in",
+          "label": "inches / lb"
+        }
+      ],
+      "default": "cm"
+    },
+    {
+      "type": "text",
+      "id": "chart_note",
+      "label": "Note under the chart",
+      "default": "Measure around the fullest part of your chest and hips, and around your natural waist.",
+      "info": "Blank: hidden."
+    },
+    {
+      "type": "text",
+      "id": "units_label",
+      "label": "Unit switch (screen readers)",
+      "default": "Units"
+    },
+    {
+      "type": "text",
+      "id": "close_label",
+      "label": "Close button (screen readers)",
+      "default": "Close"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: soft tint of the accent)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

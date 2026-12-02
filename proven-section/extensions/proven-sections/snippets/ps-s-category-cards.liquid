@@ -1,0 +1,45 @@
+{%- liquid
+assign picked = 0
+for i in (1..6)
+capture key
+echo 'collection_' | append: i
+endcapture
+if s[key] != blank
+assign picked = picked | plus: 1
+endif
+endfor
+-%}
+<div
+  class="ps ps-cats ps-cats--{{ s.style }}"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="ps-cats__inner" style="--ps-cols: {{ s.columns }};">
+    {%- if s.heading != blank or s.subheading != blank -%}
+      <div class="ps-cats__head">
+        {%- if s.heading != blank -%}<h2 class="ps-cats__heading ps-heading">{{ s.heading }}</h2>{%- endif -%}
+        {%- if s.subheading != blank -%}<p class="ps-muted">{{ s.subheading }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <ul class="ps-cats__list" role="list">
+      {%- if picked > 0 -%}
+        {%- for i in (1..6) -%}
+          {%- capture key -%}collection_{{ i }}{%- endcapture -%}
+          {%- if s[key] != blank -%}
+            {%- assign c = s[key] -%}
+            {%- if c.title == blank -%}{%- assign c = collections[c] -%}{%- endif -%}
+            {%- if c.title != blank -%}
+            {% render 'ps-category-card', collection: c, index: i, show_count: s.show_count, count_label: s.count_label %}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for c in collections limit: s.columns -%}
+          {% render 'ps-category-card', collection: c, index: forloop.index, show_count: s.show_count, count_label: s.count_label %}
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</div>

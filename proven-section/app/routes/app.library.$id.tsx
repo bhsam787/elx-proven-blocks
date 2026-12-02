@@ -1,23 +1,23 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
-import { Form, Link, redirect, useLoaderData, useNavigation, useSearchParams } from "react-router";
+import { Form, Link, redirect, useLoaderData, useNavigation } from "react-router";
 import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
-import { SAMPLE_STORE_LIST, sectionPreview, showcaseContext, storeParam } from "../services/preview.server";
+import { sectionPreview, showcaseContext } from "../services/preview.server";
 import { createWidget, publishWidgets } from "../services/widgets.server";
 import { findSection } from "../sections/catalog";
-import { libraryEntries, pct, proofFor } from "../sections/proof";
-import { ProofPanel, TierChip, TrendingChip } from "../sections/ui";
-import { PreviewFrame } from "../components/PreviewFrame";
+import { isEarlyEvidence, libraryEntries, pct, proofFor } from "../sections/proof";
+import { EarlyEvidenceChip, ProofPanel, TierChip, TrendingChip } from "../sections/ui";
+import { DevicePreview } from "../components/DevicePreview";
 import { Icon } from "../components/Icon";
+import { ElxBotTip } from "../components/PageHero";
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const section = findSection(params.id ?? "");
   if (!section) throw new Response("Not found", { status: 404 });
   const { session } = await authenticate.admin(request);
   const shop = await shopWithWidgets(session.shop);
-  const sampleStore = storeParam(new URL(request.url).searchParams.get("store"));
-  const context = showcaseContext(sampleStore);
+  const context = showcaseContext();
   const entry = libraryEntries().find((item) => item.id === section.id)!;
   const related = libraryEntries()
     .filter((item) => item.goal === section.goal && item.id !== section.id)
@@ -27,13 +27,11 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     section,
     trending: entry.trending,
     proof: proofFor(section.id),
-    preview: await sectionPreview(section.id, context),
+    preview: await sectionPreview(section.id, context, { interactive: true }),
     widgets: shop.widgets
       .filter((widget) => widget.type === section.id)
       .map((widget) => ({ id: widget.id, name: widget.name, code: widget.code })),
     related,
-    sampleStore,
-    stores: SAMPLE_STORE_LIST,
   };
 };
 
@@ -53,21 +51,11 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
 };
 
 export default function SectionDetail() {
-  const { section, trending, proof, preview, widgets, related, sampleStore, stores } = useLoaderData<typeof loader>();
-  const [params, setParams] = useSearchParams();
-  useEffect(() => {
-    if (params.get("store")) return;
-    try {
-      const remembered = localStorage.getItem("elx-proven:store");
-      if (remembered === "beauty" || remembered === "home") setParams({ store: remembered }, { replace: true, preventScrollReset: true });
-    } catch {
-      // No storage.
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const { section, trending, proof, preview, widgets, related } = useLoaderData<typeof loader>();
   const navigation = useNavigation();
   const creating = navigation.state !== "idle" && navigation.formMethod === "POST";
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
+  const early = isEarlyEvidence(proof);
 
   return (
     <s-page heading={section.name} inlineSize="large">
@@ -86,6 +74,7 @@ export default function SectionDetail() {
                 <span className="pv-chip">{section.page}</span>
                 <span className="pv-chip">{section.goal}</span>
                 <TierChip tier={section.tier} />
+                <EarlyEvidenceChip proof={proof} />
               </div>
               <h2 className="pv-intro__title">{section.tagline}</h2>
               <p className="pv-intro__pitch">{section.pitch}</p>
@@ -102,6 +91,26 @@ export default function SectionDetail() {
                   </Link>
                 )}
               </div>
+              <div className="pv-intro__bot">
+                <ElxBotTip pose={early ? "think" : proof.medianLift && proof.medianLift > 0.03 ? "celebrate" : "point"} size={60}>
+                  {early ? (
+                    <>
+                      Honest note: this one has <strong>{proof.wins} winning test{proof.wins === 1 ? "" : "s"}</strong> so far. Early, but
+                      the idea behind it keeps winning elsewhere. Try it and watch it in Analytics.
+                    </>
+                  ) : (
+                    <>
+                      This one won <strong>{proof.wins} tests</strong> for <strong>{proof.brands} brands</strong>
+                      {proof.medianLift != null && proof.medianLift > 0 ? (
+                        <>
+                          , with a typical revenue lift of <strong>{pct(proof.medianLift)}</strong>
+                        </>
+                      ) : null}
+                      . Click around the demo below, it works like a real store!
+                    </>
+                  )}
+                </ElxBotTip>
+              </div>
             </section>
 
             <section className="pv-stage" aria-label="Preview">
@@ -114,42 +123,11 @@ export default function SectionDetail() {
                     <Icon name="phone" size={15} /> Mobile
                   </button>
                 </div>
-                <div className="pv-seg" role="group" aria-label="Sample store">
-                  {stores.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className={sampleStore === item.id ? "is-on" : ""}
-                      onClick={() => setParams(item.id === "fashion" ? {} : { store: item.id }, { preventScrollReset: true, replace: true })}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
                 <span className="pv-stage__hint">
-                  <i /> Sample store. See it with your own products in the editor
+                  <i /> Demo store: click around, pick a size, add to cart. See it with your own products in the editor
                 </span>
               </div>
-              {preview &&
-                (device === "desktop" ? (
-                  <div className="pv-browser">
-                    <div className="pv-browser__bar">
-                      <span className="pv-browser__dots">
-                        <i />
-                        <i />
-                        <i />
-                      </span>
-                      <span className="pv-browser__url">your-store.com</span>
-                    </div>
-                    <PreviewFrame html={preview} width={1180} title={`${section.name} on desktop`} />
-                  </div>
-                ) : (
-                  <div className="pv-phone">
-                    <div className="pv-phone__screen">
-                      <PreviewFrame html={preview} width={366} fit={false} title={`${section.name} on mobile`} />
-                    </div>
-                  </div>
-                ))}
+              {preview && <DevicePreview html={preview} device={device} title={section.name} />}
             </section>
 
             <section className="pv-panel">
@@ -220,7 +198,7 @@ export default function SectionDetail() {
                 {section.setup.slice(0, 1).map((step) => (
                   <li key={step}>{step} in the editor, with a live preview</li>
                 ))}
-                <li>Add it to your theme in one click and save</li>
+                <li>Click Add to theme: we copy its ID, you paste it into the ELX Proven Section block and save</li>
               </ol>
               <Form method="post">
                 <button type="submit" className="pv-btn pv-btn--dark pv-btn--block" disabled={creating}>

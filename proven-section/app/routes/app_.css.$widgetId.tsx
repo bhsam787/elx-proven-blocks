@@ -4,14 +4,13 @@ import { useFetcher, useLoaderData, useRouteError } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { AppProvider } from "@shopify/shopify-app-react-router/react";
 import { authenticate } from "../shopify.server";
-import { shopWithWidgets } from "../services/shop-data.server";
-import { customCssOf, getWidget, publishWidgets, updateWidget } from "../services/widgets.server";
+import prisma from "../db.server";
+import { customCssOf, publishWidgets, updateWidget } from "../services/widgets.server";
 import { sectionPreview, showcaseContext } from "../services/preview.server";
 import { cleanSettings, type Settings } from "../widgets/registry";
 import { findSection } from "../sections/catalog";
-import { CustomCssPanel, PREVIEW_DEVICES, type PreviewDevice } from "../css/CustomCssPanel";
+import { CustomCssPanel, DEFAULT_DEVICE, PREVIEW_DEVICES, deviceLabel, type PreviewDevice } from "../css/CustomCssPanel";
 import { cssVocabulary } from "../css/vocabulary.server";
-import { scopeCss } from "../css/scope.server";
 import { CUSTOM_CSS_MAX } from "../css/cssTools";
 import appStyles from "../styles/app.css?url";
 import studioStyles from "../css/cssEditor.css?url";
@@ -28,12 +27,16 @@ export const links: LinksFunction = () => [
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
-  const widget = await getWidget(shop.id, params.widgetId ?? "");
+  // One lookup for the widget (scoped to this shop) and its CSS, side by side: the studio opens faster.
+  const id = params.widgetId ?? "";
+  const [widget, cssById] = await Promise.all([
+    prisma.widget.findFirst({ where: { id, shop: { shop: session.shop } } }),
+    customCssOf([id]),
+  ]);
   if (!widget) throw new Response("Section not found", { status: 404 });
   const settings = cleanSettings(widget.type, widget.settings as Settings);
   const vocabulary = cssVocabulary(widget.type);
-  const customCss = (await customCssOf([widget.id]))[widget.id] ?? "";
+  const customCss = cssById[widget.id] ?? "";
   return {
     apiKey: process.env.SHOPIFY_API_KEY || "",
     widget: { id: widget.id, code: widget.code, name: widget.name, type: widget.type, customCss },
@@ -43,8 +46,8 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     preview:
       (await sectionPreview(widget.type, showcaseContext(), {
         settings,
-        stage: "bare",
-        css: scopeCss(customCss, "PREVIEW"),
+        // On a real page, like the store (picking still only takes the section's parts).
+        interactive: true,
       })) ?? "",
   };
 };
@@ -52,7 +55,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
 /** Saves the CSS and updates the storefront. */
 export const action = async ({ request, params }: ActionFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
+  const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop }, select: { id: true } });
   const css = (await request.formData()).get("css");
   if (typeof css !== "string" || css.length > CUSTOM_CSS_MAX)
     return { ok: false, error: `Custom CSS can be at most ${CUSTOM_CSS_MAX.toLocaleString()} characters.` };
@@ -75,35 +78,13 @@ function notifyDone() {
 function CssStudio() {
   const data = useLoaderData<typeof loader>();
   const fetcher = useFetcher<typeof action>();
-  const render = useFetcher<{ html: string | null }>();
   const [css, setCss] = useState(data.widget.customCss);
   const [saved, setSaved] = useState(data.widget.customCss);
-  const [device, setDevice] = useState<PreviewDevice>(PREVIEW_DEVICES[2]);
-  const [html, setHtml] = useState(data.preview);
+  // A phone by default (Chopi's studio); bigger screens are in the list too.
+  const [device, setDevice] = useState<PreviewDevice>(DEFAULT_DEVICE);
   const [closing, setClosing] = useState(false);
   const dirty = css !== saved;
   const busy = fetcher.state !== "idle";
-
-  // The preview follows the CSS shortly after typing stops.
-  const first = useRef(true);
-  useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    const timer = setTimeout(() => {
-      render.submit(JSON.stringify({ type: data.widget.type, settings: data.settings, stage: "bare", css }), {
-        method: "post",
-        action: "/app/api/preview",
-        encType: "application/json",
-      });
-    }, 250);
-    return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [css]);
-  useEffect(() => {
-    if (render.data?.html) setHtml(render.data.html);
-  }, [render.data]);
 
   // What was sent: typing goes on during the save, and only this is saved.
   const submitted = useRef(css);
@@ -163,11 +144,11 @@ function CssStudio() {
             <span className="ps-visually-hidden">Preview size</span>
             <select
               value={device.id}
-              onChange={(event) => setDevice(PREVIEW_DEVICES.find((item) => item.id === event.target.value) ?? PREVIEW_DEVICES[0])}
+              onChange={(event) => setDevice(PREVIEW_DEVICES.find((item) => item.id === event.target.value) ?? DEFAULT_DEVICE)}
             >
               {PREVIEW_DEVICES.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.label} ({item.width}px)
+                  {deviceLabel(item)}
                 </option>
               ))}
             </select>
@@ -185,9 +166,8 @@ function CssStudio() {
           value={css}
           vocabulary={data.vocabulary}
           root={data.vocabulary.root}
-          previewHtml={html}
+          previewHtml={data.preview}
           device={device}
-          updating={render.state !== "idle"}
           onChange={setCss}
         />
       </main>
@@ -210,6 +190,5 @@ export function ErrorBoundary() {
 
 export const headers: HeadersFunction = (headersArgs) => boundary.headers(headersArgs);
 
-/** Live preview renders (the preview API) don't change this page's data. */
-export const shouldRevalidate: ShouldRevalidateFunction = ({ formAction, defaultShouldRevalidate }) =>
-  formAction?.startsWith("/app/api/preview") ? false : defaultShouldRevalidate;
+/** A CSS save doesn't change what this page shows. */
+export const shouldRevalidate: ShouldRevalidateFunction = () => false;

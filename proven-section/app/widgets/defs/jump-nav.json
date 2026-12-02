@@ -1,0 +1,148 @@
+{
+  "name": "Jump menu",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Links"
+    },
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "Links come from",
+      "options": [
+        {
+          "value": "auto",
+          "label": "The page's headings (automatic)"
+        },
+        {
+          "value": "manual",
+          "label": "My list below"
+        }
+      ],
+      "default": "auto",
+      "info": "Automatic uses the section headings that come after this menu on the page."
+    },
+    {
+      "type": "textarea",
+      "id": "links",
+      "label": "My list",
+      "default": "Details\nHow to use\nReviews | Reviews\nFAQ | Questions",
+      "info": "One link per line. “Reviews” jumps to the first heading that contains “Reviews”. To use another label: Label | heading text. You can also give a CSS selector: Reviews | #reviews"
+    },
+    {
+      "type": "range",
+      "id": "max_links",
+      "label": "Most links",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "text",
+      "id": "nav_label",
+      "label": "Menu name (for screen readers)",
+      "default": "On this page"
+    },
+    {
+      "type": "header",
+      "content": "Behaviour"
+    },
+    {
+      "type": "checkbox",
+      "id": "inline",
+      "label": "Show the menu where the section is placed",
+      "default": true,
+      "info": "As in the winning test: the menu sits in the page (e.g. below the buy box), then sticks to the top when shoppers scroll past it. Off: only the sticky bar."
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_desktop",
+      "label": "Sticky bar on computers",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "mobile_position",
+      "label": "Sticky bar on phones",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top of the screen (proven)"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom of the screen"
+        }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "checkbox",
+      "id": "back_to_top",
+      "label": "Show a back-to-top button",
+      "default": true,
+      "info": "A round button bottom right, after one screen of scrolling. It won its own test on product pages."
+    },
+    {
+      "type": "text",
+      "id": "top_label",
+      "label": "Back-to-top button (for screen readers)",
+      "default": "Back to top"
+    },
+    {
+      "type": "paragraph",
+      "content": "The sticky bar sits under your theme's sticky header, highlights the part being read, and hides again after the last link's part."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Active link colour",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text colour)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Bar background (blank: white)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Link corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

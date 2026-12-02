@@ -1,0 +1,129 @@
+{
+  "name": "Add-to-cart cheer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Message"
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Message",
+      "default": "Great choice!",
+      "info": "Shown right after a shopper adds to cart. {product} is the product's name."
+    },
+    {
+      "type": "text",
+      "id": "message_named",
+      "label": "Message for logged-in customers",
+      "default": "Great choice, {first_name}!",
+      "info": "{first_name} is the customer's first name from their account. Only their first name is used. Blank: everyone sees the message above."
+    },
+    {
+      "type": "text",
+      "id": "subline",
+      "label": "Second line",
+      "default": "It's on its way to you soon.",
+      "info": "A short reassurance, e.g. “Free shipping and free returns”. Only promise what your shop really offers. Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "animation",
+      "label": "Animation",
+      "options": [
+        {
+          "value": "check",
+          "label": "Tick mark"
+        },
+        {
+          "value": "confetti",
+          "label": "Little confetti"
+        },
+        {
+          "value": "bounce",
+          "label": "Bounce"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "check",
+      "info": "Shoppers who ask their device for less motion never see animations."
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position",
+      "options": [
+        {
+          "value": "above",
+          "label": "Above the Add to cart button (proven)"
+        },
+        {
+          "value": "below",
+          "label": "Below the Add to cart button"
+        }
+      ],
+      "default": "above",
+      "info": "The message places itself next to your theme's Add to cart button. Put the section anywhere on the product page."
+    },
+    {
+      "type": "header",
+      "content": "Behaviour"
+    },
+    {
+      "type": "range",
+      "id": "delay_ms",
+      "label": "Hold the theme's cart drawer back for",
+      "min": 0,
+      "max": 4000,
+      "step": 250,
+      "unit": "ms",
+      "default": 1500,
+      "info": "Gives shoppers a moment to see the message before your theme's cart drawer slides in. 0 lets it open right away. If an Added-to-cart popup is also on the page, the popup takes care of the cart and shows this message inside it, so shoppers never get two."
+    },
+    {
+      "type": "range",
+      "id": "hide_after",
+      "label": "Hide after",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "s",
+      "default": 0,
+      "info": "0 keeps the message until the shopper does something else, like picking another size. That's how it won."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Cheer colour",
+      "default": "#2e7d32",
+      "info": "Green says “done, all good”."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: dark shade of the cheer colour)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: light tint of the cheer colour)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

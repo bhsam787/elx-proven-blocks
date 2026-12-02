@@ -1,0 +1,159 @@
+/* Jump Menu: chips in place, a sticky copy under the theme's header
+   (PS.portal) and a round back-to-top button. */
+.ps-jump {
+  container-type: inline-size;
+}
+.ps-jump:not(:has(.ps-jump__nav, .ps-jump__bar)) {
+  margin: 0 !important;
+}
+.ps-jump__chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+.ps-jump__chips.is-more {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+}
+.ps-jump__chips::-webkit-scrollbar {
+  display: none;
+}
+.ps-jump__chips li {
+  flex: none;
+  scroll-snap-align: start;
+}
+.ps-jump__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--ps-line);
+  border-radius: min(var(--ps-radius), 999px);
+  background: var(--ps-bg, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 0.92em;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.ps-jump__chip:hover {
+  border-color: var(--ps-accent);
+}
+.ps-jump__chip.is-active {
+  border-color: var(--ps-accent);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-jump__chip:focus-visible,
+.ps-jump__top:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+
+/* Sticky bar: under the theme's sticky header (or at the very top). */
+.ps-jump__bar {
+  position: fixed;
+  top: var(--ps-jump-top, 0px);
+  right: 0;
+  left: 0;
+  z-index: 40;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--ps-line);
+  background: var(--ps-bg, #fff);
+  color: var(--ps-text, #1a1a1a);
+  box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+}
+.ps-jump__bar .ps-jump__chips {
+  justify-content: safe center;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.ps-jump__bar .ps-jump__chip:not(.is-active) {
+  background: transparent;
+}
+.ps-jump__bar.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+@media (max-width: 749px) {
+  .ps-jump__bar--bottom {
+    top: auto;
+    bottom: 0;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--ps-line);
+    border-bottom: 0;
+    box-shadow: 0 -8px 24px -16px rgba(15, 23, 42, 0.35);
+    transform: translateY(8px);
+  }
+  .ps-jump__top--raised {
+    bottom: 76px;
+  }
+}
+
+/* Back to top */
+.ps-jump__top {
+  position: fixed;
+  right: 16px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--ps-line);
+  border-radius: 999px;
+  background: var(--ps-bg, #fff);
+  color: var(--ps-text, #1a1a1a);
+  box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.45);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+.ps-jump__top .ps-icon {
+  color: currentColor;
+}
+.ps-jump__top.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.ps-jump__top:hover {
+  border-color: var(--ps-accent);
+  color: var(--ps-accent);
+}
+
+/* Previews (and the theme editor without headings): the sticky look in place. */
+.ps-jump--inline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ps-jump--inline .ps-jump__bar,
+.ps-jump--inline .ps-jump__top {
+  position: static;
+}
+.ps-jump--inline .ps-jump__bar {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--ps-line);
+  border-radius: calc(var(--ps-radius) + 4px);
+}
+.ps-jump--inline .ps-jump__top {
+  flex: none;
+}

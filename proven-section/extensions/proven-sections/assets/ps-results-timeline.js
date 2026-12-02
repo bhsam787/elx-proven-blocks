@@ -1,0 +1,84 @@
+/* Results Timeline: 3 to 5 milestones ("Day 1 · Feel the difference" …),
+   across on wide columns, top to bottom on narrow ones. Per product, the
+   proven.timeline metafield ([{ label, title, text }]) wins over the
+   widget's settings. Contract: docs/SECTION_CONTRACT.md */
+(window.PSQ = window.PSQ || []).push([
+  "results-timeline",
+  (el, data, PS) => {
+    const { s, ctx } = data;
+    let meta = ctx.product?.mf?.timeline;
+    if (typeof meta === "string") {
+      try {
+        meta = JSON.parse(meta);
+      } catch {
+        meta = null;
+      }
+    }
+    let steps = Array.isArray(meta)
+      ? meta.map((m) => ({ label: m.label || m.when || "", title: m.title || "", text: m.text || "" }))
+      : [1, 2, 3, 4, 5].map((i) => ({ label: s[`label_${i}`] || "", title: s[`title_${i}`] || "", text: s[`text_${i}`] || "" }));
+    steps = steps.filter((m) => m.label || m.title).slice(0, 6);
+    if (!steps.length) return;
+
+    PS.tokens(el, s);
+    const dir = ["vertical", "horizontal"].includes(s.orientation) ? s.orientation : "auto";
+    el.classList.add("ps-tml", `ps-tml--${dir}`);
+    const esc = PS.esc;
+    const tick =
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 12.4 3.6 3.6 7.4-7.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const dot = (i) => (s.marker === "check" ? tick : s.marker === "plain" ? "" : String(i + 1));
+
+    const buyButton = () =>
+      [...document.querySelectorAll('form[action*="/cart/add"] [type="submit"], form[action*="/cart/add"] [name="add"]')].find(
+        (node) => !node.closest(".ps"),
+      );
+    let action = "";
+    if (s.button_label && s.button_link) action = `<a class="ps-tml__btn" href="${esc(s.button_link)}">${esc(s.button_label)}</a>`;
+    else if (s.button_label && (buyButton() || PS.preview)) action = `<button type="button" class="ps-tml__btn">${esc(s.button_label)}</button>`;
+
+    el.innerHTML = `<div class="ps-tml__wrap ps-surface${s.show_border ? " ps-surface--bordered" : ""}">
+${
+  s.eyebrow || s.heading || s.subheading
+    ? `<div class="ps-tml__head">${s.eyebrow ? `<p class="ps-tml__eyebrow">${esc(s.eyebrow)}</p>` : ""}${
+        s.heading ? `<h3 class="ps-tml__heading ps-heading">${esc(s.heading)}</h3>` : ""
+      }${s.subheading ? `<p class="ps-tml__sub">${esc(s.subheading)}</p>` : ""}</div>`
+    : ""
+}
+<ol class="ps-tml__list" style="--ps-n:${steps.length}">${steps
+      .map(
+        (m, i) => `<li class="ps-tml__step${i === steps.length - 1 ? " is-goal" : ""}" style="--ps-i:${i}">
+<span class="ps-tml__dot" aria-hidden="true">${dot(i)}</span>
+<span class="ps-tml__copy">${m.label ? `<span class="ps-tml__label">${esc(m.label)}</span>` : ""}${
+          m.title ? `<b class="ps-tml__title">${esc(m.title)}</b>` : ""
+        }${m.text ? `<span class="ps-tml__text">${esc(m.text)}</span>` : ""}</span>
+</li>`,
+      )
+      .join("")}</ol>
+${s.note || action ? `<div class="ps-tml__foot">${s.note ? `<p class="ps-tml__note">${esc(s.note)}</p>` : ""}${action}</div>` : ""}
+</div>`;
+
+    // Across when the column is wide enough for the milestones, else down.
+    const min = dir === "horizontal" ? 480 : Math.max(560, steps.length * 150);
+    const fit = () => el.classList.toggle("is-row", dir !== "vertical" && el.clientWidth >= min);
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(el);
+
+    // The line fills in once the timeline is on screen.
+    const list = el.querySelector(".ps-tml__list");
+    if (PS.reducedMotion() || PS.preview) list.classList.add("is-in");
+    else {
+      list.classList.add("is-armed");
+      PS.inView(list, () => list.classList.add("is-in"), { threshold: 0.35 });
+    }
+
+    const btn = el.querySelector(".ps-tml__btn");
+    btn?.addEventListener("click", () => {
+      if (!PS.preview && !ctx.design) PS.track(data, "interact");
+      if (btn.tagName !== "BUTTON") return;
+      const target = buyButton();
+      if (!target) return;
+      target.scrollIntoView({ behavior: PS.reducedMotion() ? "auto" : "smooth", block: "center" });
+      setTimeout(() => target.focus({ preventScroll: true }), 450);
+    });
+  },
+]);

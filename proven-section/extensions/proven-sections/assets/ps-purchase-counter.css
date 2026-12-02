@@ -1,0 +1,57 @@
+/* Recent purchases counter: a calm line or pill with a rounded number. */
+.ps-sld {
+  container-type: inline-size;
+}
+.ps-sld[hidden] {
+  display: none;
+}
+.ps-sld__box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  font-size: 0.92em;
+  line-height: 1.35;
+}
+.ps-sld__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--ps-accent);
+}
+.ps-sld__icon .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+  color: currentColor;
+}
+.ps-sld__text {
+  min-width: 0;
+}
+.ps-sld__text strong {
+  font-weight: 750;
+  color: color-mix(in srgb, var(--ps-accent) 85%, var(--ps-text, #000));
+}
+.ps-sld--pill .ps-sld__box {
+  padding: 6px 14px 6px 10px;
+  border: 1px solid color-mix(in srgb, var(--ps-accent) 22%, transparent);
+  border-radius: max(var(--ps-radius), 8px);
+  background: var(--ps-bg, var(--ps-softer));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-sld__icon .ps-icon {
+    animation: ps-sld-in 0.6s ease-out both;
+  }
+}
+@keyframes ps-sld-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+.ps-sld__note {
+  padding: 8px 12px;
+  border: 1px dashed var(--ps-line);
+  border-radius: 8px;
+  color: var(--ps-muted);
+  font-size: 0.85em;
+}

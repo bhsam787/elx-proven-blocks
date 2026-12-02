@@ -1,0 +1,230 @@
+{
+  "name": "Store rating badge",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Rating"
+    },
+    {
+      "type": "paragraph",
+      "content": "Shows your shop's overall rating (not one product's). Type in the score and count from your review platform and keep them current."
+    },
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "Display",
+      "options": [
+        {
+          "value": "inline",
+          "label": "Badge"
+        },
+        {
+          "value": "strip",
+          "label": "Wide strip"
+        },
+        {
+          "value": "floating",
+          "label": "Floating tab"
+        }
+      ],
+      "default": "inline",
+      "info": "Floating tab: a small rating tab in the bottom corner of every page that opens your top reviews. Put this section once, e.g. in the footer."
+    },
+    {
+      "type": "text",
+      "id": "score",
+      "label": "Average rating (out of 5)",
+      "default": "4.8"
+    },
+    {
+      "type": "text",
+      "id": "rating_label",
+      "label": "Rating word",
+      "default": "Excellent"
+    },
+    {
+      "type": "text",
+      "id": "count",
+      "label": "Number of reviews",
+      "default": "12,400"
+    },
+    {
+      "type": "text",
+      "id": "summary",
+      "label": "Review count text",
+      "default": "{count} reviews on {source}",
+      "info": "{count}: the number of reviews. {source}: the platform name or logo (without a platform, “on {source}” is left out)."
+    },
+    {
+      "type": "text",
+      "id": "source",
+      "label": "Review platform (blank: hidden)",
+      "default": "Trustpilot"
+    },
+    {
+      "type": "image_picker",
+      "id": "source_logo",
+      "label": "Platform logo (optional)",
+      "info": "Shown instead of the platform name."
+    },
+    {
+      "type": "text",
+      "id": "claim",
+      "label": "Customer claim (blank: hidden)",
+      "default": "What customers say: great quality and fast, friendly service",
+      "info": "One line that sums up what your reviews say."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link text (blank: hidden)",
+      "default": "Read reviews"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link to your reviews page"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quotes",
+      "label": "Show the reviews below the badge",
+      "default": true,
+      "info": "Badge and strip only. The floating tab always shows them in its panel."
+    },
+    {
+      "type": "header",
+      "content": "Reviews"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_1",
+      "label": "Review 1 (blank: hidden)",
+      "default": "Ordered on Monday, arrived on Wednesday. Lovely quality and the fit is perfect."
+    },
+    {
+      "type": "text",
+      "id": "name_1",
+      "label": "Name",
+      "default": "Sophie M."
+    },
+    {
+      "type": "textarea",
+      "id": "quote_2",
+      "label": "Review 2 (blank: hidden)",
+      "default": "Friendly service and an easy exchange when I needed another size. Will order again."
+    },
+    {
+      "type": "text",
+      "id": "name_2",
+      "label": "Name",
+      "default": "Daniel K."
+    },
+    {
+      "type": "textarea",
+      "id": "quote_3",
+      "label": "Review 3 (blank: hidden)",
+      "default": "Exactly as described and beautifully packed. My third order here and never disappointed."
+    },
+    {
+      "type": "text",
+      "id": "name_3",
+      "label": "Name",
+      "default": "Laura P."
+    },
+    {
+      "type": "header",
+      "content": "Floating tab"
+    },
+    {
+      "type": "select",
+      "id": "side",
+      "label": "Corner",
+      "options": [
+        {
+          "value": "right",
+          "label": "Bottom right"
+        },
+        {
+          "value": "left",
+          "label": "Bottom left"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mobile",
+      "label": "Hide on phones",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "close_label",
+      "label": "Close button name for screen readers",
+      "default": "Close"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#00b67a"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Stars",
+      "default": "#00b67a"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    }
+  ]
+}

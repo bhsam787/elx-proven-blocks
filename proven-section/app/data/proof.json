@@ -1,19 +1,19 @@
 {
  "summary": {
-  "winningTests": 682,
-  "brands": 27,
-  "industries": 22,
-  "testsRun": 1242,
-  "medianLift": 0.0287,
-  "measured": 465,
+  "winningTests": 846,
+  "brands": 39,
+  "industries": 31,
+  "testsRun": 1406,
+  "medianLift": 0.0302,
+  "measured": 588,
   "since": 2020,
-  "generatedAt": "2026-11-29"
+  "generatedAt": "2026-12-02"
  },
  "sections": {
   "stock-urgency": {
-   "wins": 26,
-   "fullWins": 26,
-   "brands": 13,
+   "wins": 20,
+   "fullWins": 20,
+   "brands": 14,
    "industries": [
     "Activewear",
     "Apparel basics",
@@ -24,53 +24,46 @@
     "Nutrition",
     "Oral care",
     "Pet health",
+    "Sneakers & streetwear",
     "Sports apparel",
-    "Supplements"
+    "Supplements",
+    "Underwear & nightwear"
    ],
-   "recentWins": 13,
-   "measured": 18,
-   "medianLift": 0.0278,
-   "bestLift": 0.217,
+   "recentWins": 8,
+   "measured": 11,
+   "medianLift": 0.031,
+   "bestLift": 0.2154,
    "medianDays": 49,
    "latest": "2026-05-19",
    "pages": {
-    "Product page": 11,
-    "Cart": 9,
-    "Checkout": 3,
-    "Sitewide": 2,
-    "Collection page": 1
+    "Cart": 11,
+    "Product page": 6,
+    "Checkout": 3
    },
    "liftSeries": [
-    0.0083,
-    0.011,
-    0.0139,
+    0.004,
     0.0162,
-    0.0167,
     0.0201,
     0.0202,
-    0.0214,
     0.0245,
     0.031,
     0.0321,
-    0.0333,
     0.0391,
     0.0393,
-    0.0423,
-    0.0557,
     0.0569,
-    0.217
+    0.2154
    ],
    "examples": [
     {
-     "title": "Display alternative product suggestion for sold out products",
-     "industry": "Activewear",
-     "lift": 0.217,
+     "title": "Showed a low stock flag in the side cart",
+     "industry": "Sneakers & streetwear",
+     "lift": 0.2154,
      "device": "All devices",
-     "days": 160,
-     "year": 2025
+     "days": null,
+     "year": null
     },
     {
-     "title": "Add scarcity messaging to cart drawer",
+     "title": "Added a scarcity message to the cart drawer",
      "industry": "Jewelry",
      "lift": 0.0569,
      "device": "All devices",
@@ -78,15 +71,15 @@
      "year": 2023
     },
     {
-     "title": "Display products suggestions if a product is sold out - product page",
-     "industry": "Apparel basics",
-     "lift": 0.0333,
+     "title": "Added an urgency message in the side cart",
+     "industry": "Activewear",
+     "lift": 0.0393,
      "device": "All devices",
-     "days": 29,
-     "year": 2023
+     "days": 42,
+     "year": 2025
     },
     {
-     "title": "Add cart not reserved message in cart drawer",
+     "title": "Told shoppers in the cart drawer that their items aren't reserved",
      "industry": "Home & garden",
      "lift": 0.031,
      "device": "All devices",
@@ -94,61 +87,61 @@
      "year": 2025
     },
     {
-     "title": "Add No Reservation Notice (Cart)",
+     "title": "Made it clearer when a colour is sold out in the chosen size",
+     "industry": "Apparel basics",
+     "lift": 0.0245,
+     "device": "All devices",
+     "days": 42,
+     "year": 2025
+    },
+    {
+     "title": "Told shoppers in the cart that items are not reserved",
      "industry": "Sports apparel",
      "lift": 0.0202,
      "device": "All devices",
      "days": 103,
      "year": 2024
-    },
-    {
-     "title": "Add same day shipping timer on product page",
-     "industry": "Supplements",
-     "lift": 0.0167,
-     "device": "All devices",
-     "days": 49,
-     "year": 2025
     }
    ],
    "hypotheses": [
-    "IF alternative product suggestions are displayed for sold-out products, THEN the ARPU will increase, BECAUSE it reduces the frustration of unavailability and leverages the principle of choice architecture, guiding users to make a purchase decision without leaving the site.",
-    "IF we show available options when a size is sold out on the PDP, THEN the ARPU will increase, BECAUSE it reduces the frustration and decision paralysis that users experience when their preferred option is unavailable, encouraging them to make an alternative purchase (Choice Architecture).",
-    "IF urgency messaging is added to the cart drawer, THEN the ARPU will increase, BECAUSE it leverages the scarcity principle, prompting users to make quicker purchasing decisions to avoid missing out."
+    "We flagged items in the side cart that were low in stock. Shoppers saw they might miss out, so more of them checked out right away.",
+    "We showed a short message in the cart drawer that popular items are selling out and are not reserved, so shoppers didn't wait. Revenue per visitor went up.",
+    "The side cart reminded shoppers that items in the cart are not reserved and can sell out. That nudge to check out before stock runs out lifted revenue per visitor."
    ]
   },
   "fit-confidence": {
-   "wins": 13,
-   "fullWins": 12,
-   "brands": 5,
+   "wins": 10,
+   "fullWins": 9,
+   "brands": 7,
    "industries": [
     "Activewear",
     "Apparel basics",
     "Footwear",
     "Home & living",
+    "Lingerie",
     "Sports apparel"
    ],
-   "recentWins": 7,
-   "measured": 6,
-   "medianLift": 0.1253,
+   "recentWins": 5,
+   "measured": 5,
+   "medianLift": 0.0201,
    "bestLift": 0.2161,
-   "medianDays": 36,
-   "latest": "2025-10-06",
+   "medianDays": 33,
+   "latest": "2026-06-26",
    "pages": {
-    "Product page": 10,
+    "Product page": 7,
     "Sitewide": 2,
     "Collection page": 1
    },
    "liftSeries": [
     -0.0454,
     -0.0129,
-    0.0553,
-    0.1,
-    0.1505,
+    0.0052,
+    0.0201,
     0.2161
    ],
    "examples": [
     {
-     "title": "Add Videos about Fit of Products (product page)",
+     "title": "Added short videos showing how the products fit",
      "industry": "Sports apparel",
      "lift": 0.2161,
      "device": "All devices",
@@ -156,67 +149,84 @@
      "year": 2024
     },
     {
-     "title": "Display size kick size guide tool instead of size table when clicking on Meine Größe finden on product page",
-     "industry": "Activewear",
-     "lift": 0.1,
+     "title": "Replaced a broken size tool with a working one next to the size picker",
+     "industry": "Lingerie",
+     "lift": 0.0201,
      "device": "All devices",
-     "days": 42,
-     "year": 2025
+     "days": 28,
+     "year": 2026
     },
     {
-     "title": "Add kostenloser Versand & Retouren next to price on product page",
-     "industry": "Apparel basics",
-     "lift": 0.0553,
+     "title": "Showed a fit scale from customer reviews next to the size picker",
+     "industry": "Footwear",
+     "lift": 0.0052,
      "device": "All devices",
-     "days": 8,
-     "year": 2021
+     "days": 42,
+     "year": 2023
     }
    ],
    "hypotheses": [
-    "IF we integrate dynamic sizing input in the image in the configurator, THEN the ARPU will increase, BECAUSE it creates a more interactive and engaging experience, leading to higher user satisfaction and a greater likelihood of completing a purchase (Engagement Effect).",
-    "IF we display images highlighting the product fit for different body types in the image slider on PDP THEN the ARPU will increase BECAUSE users can better visualize how the product will look on them, reducing uncertainty and enhancing purchase confidence.",
-    "IF we add a filter option for the shape/fit of leggings on PLPs, THEN the ARPU will increase, BECAUSE it enhances user experience by allowing customers to find products that match their preferences more efficiently, reducing decision fatigue (Choice Overload Effect)."
+    "We added videos on the product page that show how the clothes fit on a real body. Shoppers could judge the size and fit before buying, and more of them bought.",
+    "We replaced a broken fit tool with a working one and put a single size guide link right next to the size choice. Shoppers felt sure about their size, so more of them bought.",
+    "We replaced the fit text with a fit scale based on what reviewers said about the size. Shoppers knew whether to size up or down, and more of them bought."
    ]
   },
   "delivery-promise": {
-   "wins": 11,
-   "fullWins": 11,
-   "brands": 8,
+   "wins": 12,
+   "fullWins": 12,
+   "brands": 9,
    "industries": [
     "Apparel basics",
     "Fitness equipment",
-    "Food & snacks",
     "Home & garden",
     "Lifestyle",
     "Retail",
     "Sports apparel",
-    "Supplements"
+    "Supplements",
+    "Underwear & nightwear"
    ],
-   "recentWins": 4,
-   "measured": 8,
-   "medianLift": 0.0349,
-   "bestLift": 0.0518,
-   "medianDays": 49,
+   "recentWins": 6,
+   "measured": 9,
+   "medianLift": 0.0437,
+   "bestLift": 0.0676,
+   "medianDays": 48,
    "latest": "2026-07-13",
    "pages": {
-    "Checkout": 5,
-    "Product page": 3,
+    "Checkout": 4,
+    "Product page": 4,
     "Sitewide": 2,
-    "Cart": 1
+    "Cart": 2
    },
    "liftSeries": [
     -0.0022,
-    0.0153,
     0.0167,
     0.0298,
     0.0349,
     0.0405,
     0.0469,
-    0.0518
+    0.0518,
+    0.0583,
+    0.0676
    ],
    "examples": [
     {
-     "title": "Update shipping information in cart and checkout",
+     "title": "Showed shipping cost and delivery time in the side cart",
+     "industry": "Apparel basics",
+     "lift": 0.0676,
+     "device": "All devices",
+     "days": 35,
+     "year": 2026
+    },
+    {
+     "title": "Showed a concrete delivery date instead of \"3–5 working days\"",
+     "industry": "Underwear & nightwear",
+     "lift": 0.0583,
+     "device": "All devices",
+     "days": 21,
+     "year": 2026
+    },
+    {
+     "title": "Made shipping and return costs clearer in the cart and checkout",
      "industry": "Lifestyle",
      "lift": 0.0518,
      "device": "All devices",
@@ -224,7 +234,7 @@
      "year": 2023
     },
     {
-     "title": "Show expected Delivery Date (product page)",
+     "title": "Showed the expected delivery date on product pages",
      "industry": "Sports apparel",
      "lift": 0.0469,
      "device": "All devices",
@@ -232,7 +242,7 @@
      "year": 2025
     },
     {
-     "title": "Add Delivery Time in Checkout",
+     "title": "Showed the delivery time on every checkout step",
      "industry": "Fitness equipment",
      "lift": 0.0405,
      "device": "All devices",
@@ -240,40 +250,24 @@
      "year": 2022
     },
     {
-     "title": "Alter communication of shipping information on contact information page in checkout",
+     "title": "Showed shipping details for the shopper's country in checkout",
      "industry": "Home & garden",
      "lift": 0.0349,
      "device": "All devices",
      "days": 61,
      "year": 2022
-    },
-    {
-     "title": "Add same day shipping timer on product page",
-     "industry": "Supplements",
-     "lift": 0.0167,
-     "device": "All devices",
-     "days": 49,
-     "year": 2025
-    },
-    {
-     "title": "Optimize Shipping Information Form Fields and Login Section in Checkout",
-     "industry": "Food & snacks",
-     "lift": 0.0153,
-     "device": "All devices",
-     "days": 33,
-     "year": 2025
     }
    ],
    "hypotheses": [
-    "IF we communicate shipping and return costs more prominently THEN the ARPU increases BECAUSE customers tend to avoid (purchase) decisions when the end result (price) is unclear (ambiguity).",
-    "IF we add payment icons, delivery, and return info to the cart drawer, THEN the ARPU will increase, BECAUSE it enhances user trust and reduces uncertainty, leading to a smoother decision-making process.",
-    "IF we add a same day shipping timer on the PDP THEN the ARPU will increase, BECAUSE it creates a sense of urgency, leveraging the scarcity principle, which encourages quicker purchase decisions."
+    "In the side cart we clearly showed the delivery time, like 2 to 4 working days, and the shipping cost or free shipping. With no surprises left, more shoppers went on to checkout.",
+    "We replaced the vague \"3–5 working days\" with a real delivery window, like \"Arrives Tue 13 – Thu 15 Feb\". Shoppers knew exactly when it would arrive and more of them bought.",
+    "We showed shipping and return costs more clearly in the cart and checkout. When shoppers know the final price and delivery terms up front they hesitate less, and revenue per visitor rose."
    ]
   },
   "benefit-checklist": {
-   "wins": 35,
-   "fullWins": 34,
-   "brands": 16,
+   "wins": 41,
+   "fullWins": 40,
+   "brands": 21,
    "industries": [
     "Activewear",
     "Apparel basics",
@@ -282,9 +276,13 @@
     "Food & drink",
     "Food & recipes",
     "Food & snacks",
+    "Footwear",
     "Home & garden",
     "Jewelry",
     "Lifestyle",
+    "Lingerie",
+    "Luxury fashion",
+    "Moped parts",
     "Nutrition",
     "Office supplies",
     "Oral care",
@@ -292,21 +290,22 @@
     "Supplements",
     "Toys & hobby"
    ],
-   "recentWins": 13,
-   "measured": 23,
-   "medianLift": 0.0283,
-   "bestLift": 0.1253,
+   "recentWins": 14,
+   "measured": 28,
+   "medianLift": 0.045,
+   "bestLift": 0.175,
    "medianDays": 49,
-   "latest": "2026-04-24",
+   "latest": "2026-06-06",
    "pages": {
-    "Product page": 19,
-    "Checkout": 7,
+    "Product page": 22,
+    "Checkout": 8,
     "Sitewide": 5,
+    "Collection page": 3,
     "Navigation": 2,
-    "Cart": 1,
-    "Collection page": 1
+    "Cart": 1
    },
    "liftSeries": [
+    -0.0123,
     0.0018,
     0.0078,
     0.0139,
@@ -314,26 +313,38 @@
     0.0154,
     0.0181,
     0.0187,
-    0.0222,
-    0.023,
-    0.0246,
     0.0276,
     0.0283,
     0.0381,
+    0.0385,
     0.0413,
+    0.0444,
     0.045,
+    0.0483,
+    0.0486,
     0.0552,
     0.0568,
     0.0574,
     0.0591,
+    0.0623,
     0.0664,
     0.0718,
     0.0809,
-    0.1253
+    0.109,
+    0.1253,
+    0.175
    ],
    "examples": [
     {
-     "title": "Add benefits of purchasing a product in checkout",
+     "title": "Showed key benefits as icon boxes on product pages",
+     "industry": "Supplements",
+     "lift": 0.175,
+     "device": "All devices",
+     "days": null,
+     "year": null
+    },
+    {
+     "title": "Reminded shoppers of the product's benefits during checkout",
      "industry": "Lifestyle",
      "lift": 0.1253,
      "device": "All devices",
@@ -341,7 +352,15 @@
      "year": 2023
     },
     {
-     "title": "Change the key benefits in the header bar - sitewide desktop only, A/B/C test",
+     "title": "Added a box with the shop's key benefits next to the buy button",
+     "industry": "Moped parts",
+     "lift": 0.109,
+     "device": "All devices",
+     "days": 21,
+     "year": 2025
+    },
+    {
+     "title": "Simplified the key benefits in the top bar",
      "industry": "Retail",
      "lift": 0.0809,
      "device": "Desktop",
@@ -349,7 +368,7 @@
      "year": 2024
     },
     {
-     "title": "Add key benefits below add to cart on product page",
+     "title": "Listed key benefits right below the Add to cart button",
      "industry": "Food & snacks",
      "lift": 0.0718,
      "device": "Mobile",
@@ -357,90 +376,66 @@
      "year": 2025
     },
     {
-     "title": "Show key benefits in checkout - Desktop",
+     "title": "Showed three key benefits with icons in checkout",
      "industry": "Home & garden",
      "lift": 0.0664,
      "device": "Desktop",
      "days": 89,
      "year": 2022
-    },
-    {
-     "title": "Add key benefit image to foodclense pdp",
-     "industry": "Food & drink",
-     "lift": 0.0591,
-     "device": "All devices",
-     "days": 91,
-     "year": 2024
-    },
-    {
-     "title": "Change subheadline to benefits above the fold on landing page",
-     "industry": "Nutrition",
-     "lift": 0.0574,
-     "device": "All devices",
-     "days": 36,
-     "year": 2025
     }
    ],
    "hypotheses": [
-    "IF we show users the benefits of buying a product during checkout THEN the average revenue per visitor increases BECAUSE users experience a higher perceived value of the product by showing the benefits, which increases their willingness to buy. (Principle of Perceived Value)",
-    "IF we add USPs below the ATC on PDPs, THEN the ARPU will increase, BECAUSE it provides immediate reassurance and justification for the purchase, leveraging the Principle of Authority and Trust, which can lead to higher conversion rates.",
-    "IF we restructure the top section of the PDP to highlight the brand’s top benefits (ingredients, scientific support, value per serving) before showing pricing, THEN CR will increase, BECAUSE this format aligns better with the audience’s decision-making process by clarifying value, reducing hesitation, and…"
+    "We presented the main benefits as small boxes with icons on the product page. Shoppers took in the reasons to buy at a glance, and more of them did.",
+    "We listed the key benefits of the product inside checkout. Seeing what they get right before paying made the purchase feel worth it, so more shoppers finished their order.",
+    "We added a box listing the shop's key benefits, like fast shipping and easy returns, near the buy button. Clear reasons to buy sped up decisions and revenue rose."
    ]
   },
   "review-highlights": {
-   "wins": 26,
-   "fullWins": 23,
-   "brands": 14,
+   "wins": 17,
+   "fullWins": 15,
+   "brands": 12,
    "industries": [
     "Activewear",
     "Apparel basics",
-    "Fashion accessories",
     "Food & drink",
     "Food & snacks",
-    "Footwear",
     "Home & garden",
-    "Jewelry",
+    "Lingerie",
     "Nutrition",
     "Office supplies",
-    "Oral care",
     "Pet health",
-    "Retail",
+    "Supplements",
+    "Tableware",
     "Toys & hobby"
    ],
-   "recentWins": 13,
-   "measured": 15,
-   "medianLift": 0.0324,
+   "recentWins": 6,
+   "measured": 10,
+   "medianLift": 0.0376,
    "bestLift": 0.1255,
-   "medianDays": 48,
+   "medianDays": 38,
    "latest": "2026-09-30",
    "pages": {
-    "Product page": 14,
-    "Collection page": 4,
-    "Sitewide": 4,
+    "Product page": 9,
+    "Collection page": 3,
     "Home page": 2,
-    "Navigation": 1,
+    "Sitewide": 2,
     "Cart": 1
    },
    "liftSeries": [
-    -0.0004,
-    0.0148,
-    0.0149,
+    -0.0416,
     0.0203,
     0.0225,
-    0.0227,
-    0.0254,
     0.0273,
+    0.0315,
     0.0376,
-    0.0393,
+    0.0382,
     0.0448,
-    0.0456,
     0.0938,
-    0.0995,
     0.1255
    ],
    "examples": [
     {
-     "title": "Homepage Redesign: Reposition and redesign Review Section",
+     "title": "Moved and redesigned the customer reviews section on the home page",
      "industry": "Home & garden",
      "lift": 0.1255,
      "device": "All devices",
@@ -448,15 +443,7 @@
      "year": 2023
     },
     {
-     "title": "Add social proof badge on printer product page (share of users choosing compatible products)",
-     "industry": "Office supplies",
-     "lift": 0.0995,
-     "device": "All devices",
-     "days": 49,
-     "year": 2025
-    },
-    {
-     "title": "Add social proof below the cart button on landing page",
+     "title": "Added a line of customer praise below the cart button",
      "industry": "Nutrition",
      "lift": 0.0938,
      "device": "All devices",
@@ -464,15 +451,7 @@
      "year": 2025
     },
     {
-     "title": "Remove reviews if no reviews are available",
-     "industry": "Retail",
-     "lift": 0.0456,
-     "device": "All devices",
-     "days": 49,
-     "year": 2026
-    },
-    {
-     "title": "Show Review Stars on collection page",
+     "title": "Showed review stars on collection pages",
      "industry": "Food & snacks",
      "lift": 0.0448,
      "device": "All devices",
@@ -480,24 +459,40 @@
      "year": 2025
     },
     {
-     "title": "Add social proof nudge to product page",
-     "industry": "Jewelry",
-     "lift": 0.0393,
+     "title": "Showed star ratings on the home page and collection pages",
+     "industry": "Lingerie",
+     "lift": 0.0382,
      "device": "All devices",
-     "days": 48,
-     "year": 2023
+     "days": 25,
+     "year": 2026
+    },
+    {
+     "title": "Showed only the top 2–3 reviews by default on the product page",
+     "industry": "Apparel basics",
+     "lift": 0.0376,
+     "device": "All devices",
+     "days": 42,
+     "year": 2025
+    },
+    {
+     "title": "Added a customer reviews section to product pages",
+     "industry": "Supplements",
+     "lift": 0.0315,
+     "device": "All devices",
+     "days": null,
+     "year": null
     }
    ],
    "hypotheses": [
-    "IF we add a social proof badge to the printer PDPs, THEN ARPU will increase BECAUSE the bandwagon effect makes customers feel more confident in their purchase decision when they see that others have chosen similar products.",
-    "IF we display rating stars on the product listing page THEN the average revenue per user increases BECAUSE the rating stars serve as social proof and strengthen users' trust in the quality of the products (social proof).",
-    "IF the size of preview thumbnails on mobile is decreased, THEN the ARPU will increase BECAUSE users will experience less cognitive overload, allowing them to focus more on the main product image and details, enhancing their decision-making process."
+    "We redesigned the home page reviews section with three hand-picked customer reviews and moved it higher, so visitors saw real praise early. More of them bought.",
+    "Right below the buy button we added what real customers say they get from the product. Seeing other shoppers' results gave visitors the confidence to buy.",
+    "We showed each product's star rating right in the collection page. Shoppers could see at a glance which products other customers love, which built trust and lifted revenue per visitor."
    ]
   },
   "savings-price": {
-   "wins": 36,
-   "fullWins": 31,
-   "brands": 9,
+   "wins": 32,
+   "fullWins": 29,
+   "brands": 12,
    "industries": [
     "Activewear",
     "Apparel basics",
@@ -506,63 +501,71 @@
     "Food & snacks",
     "Jewelry",
     "Lifestyle",
-    "Pet health",
-    "Sports apparel"
+    "Outdoor & tactical gear",
+    "Sports apparel",
+    "Supplements",
+    "Tableware",
+    "Underwear & nightwear"
    ],
-   "recentWins": 14,
-   "measured": 29,
-   "medianLift": 0.0285,
-   "bestLift": 0.1433,
-   "medianDays": 42,
-   "latest": "2026-04-01",
+   "recentWins": 13,
+   "measured": 26,
+   "medianLift": 0.0295,
+   "bestLift": 0.407,
+   "medianDays": 35,
+   "latest": "2026-06-02",
    "pages": {
-    "Product page": 14,
-    "Sitewide": 10,
-    "Cart": 9,
+    "Product page": 12,
+    "Cart": 11,
+    "Sitewide": 6,
     "Collection page": 3
    },
    "liftSeries": [
+    -0.0761,
     0.0,
     0.0018,
-    0.0041,
+    0.0055,
     0.0133,
-    0.0162,
     0.0173,
     0.0183,
+    0.0186,
     0.0196,
     0.0201,
-    0.0214,
-    0.0245,
+    0.0229,
     0.0254,
     0.0267,
     0.0267,
-    0.0268,
-    0.0302,
     0.0324,
     0.0332,
     0.0356,
-    0.0385,
-    0.0408,
     0.0451,
+    0.0505,
     0.0617,
     0.0625,
     0.0625,
     0.0786,
     0.0864,
     0.1062,
-    0.1433
+    0.407
    ],
    "examples": [
     {
-     "title": "Display success message & apply discount code when sovendus discount code has been activated",
-     "industry": "Apparel basics",
-     "lift": 0.1433,
+     "title": "Showed sale prices the same way on every page",
+     "industry": "Underwear & nightwear",
+     "lift": 0.407,
      "device": "All devices",
-     "days": 43,
-     "year": 2023
+     "days": 26,
+     "year": 2025
     },
     {
-     "title": "Change Display of Discounted Prices on collection page",
+     "title": "Added a Black Friday discount section to the home and collection pages",
+     "industry": "Apparel basics",
+     "lift": 0.1062,
+     "device": "All devices",
+     "days": 3,
+     "year": 2021
+    },
+    {
+     "title": "Showed the original price before the sale price on collection pages",
      "industry": "Food & snacks",
      "lift": 0.0864,
      "device": "All devices",
@@ -570,7 +573,7 @@
      "year": 2025
     },
     {
-     "title": "Add Strike Prices (Cart)",
+     "title": "Showed crossed-out original prices in the cart",
      "industry": "Sports apparel",
      "lift": 0.0786,
      "device": "All devices",
@@ -578,7 +581,7 @@
      "year": 2024
     },
     {
-     "title": "Highlight add to cart button and savings inside add to cart button on product page - Sales Event Test",
+     "title": "Showed the savings inside the Add to cart button during a sale",
      "industry": "Activewear",
      "lift": 0.0625,
      "device": "All devices",
@@ -586,202 +589,141 @@
      "year": 2025
     },
     {
-     "title": "Show success message when discount code was applied sitewide",
-     "industry": "Jewelry",
-     "lift": 0.0408,
+     "title": "Showed discounted variants with a sale badge on product pages",
+     "industry": "Outdoor & tactical gear",
+     "lift": 0.0505,
      "device": "All devices",
-     "days": 45,
-     "year": 2024
-    },
-    {
-     "title": "Show Discount Badge Near Color Swatches on product page",
-     "industry": "Lifestyle",
-     "lift": 0.0332,
-     "device": "All devices",
-     "days": 49,
-     "year": 2025
+     "days": 39,
+     "year": 2026
     }
    ],
    "hypotheses": [
-    "IF we swap the position of prices on PLPs to show the original price before the discounted price, THEN the ARPU will increase, BECAUSE it employs the anchoring effect, where users perceive the discount as more significant, thus increasing the likelihood of purchase.",
-    "IF we highlight the add to cart button and display savings inside the ATC button on the PDP during a sales event, THEN the ARPU will increase, BECAUSE the increased visibility and perceived value enhance the urgency and attractiveness of the purchase, leveraging the scarcity and urgency principles.",
-    "IF we communicate bulk discounts in the cart, THEN the ARPU will increase, BECAUSE it motivates users to add more products to their cart and it reduces the perceived cost per unit, making the purchase seem more economical and increasing the likelihood of larger purchases (Price Perception)."
+    "We showed the sale price before the crossed-out original price on product pages, just like on collection pages. Shoppers saw their saving clearly, and revenue per visitor rose.",
+    "We added a clear Black Friday section showing the discount on the home page and collection pages. Shoppers saw the savings right away, and revenue per visitor went up.",
+    "We put the crossed-out original price first and the discounted price after it. Seeing the old price first made the saving feel bigger, so more shoppers bought."
    ]
   },
   "trust-badges": {
-   "wins": 48,
-   "fullWins": 40,
-   "brands": 17,
+   "wins": 18,
+   "fullWins": 16,
+   "brands": 13,
    "industries": [
     "Activewear",
     "Apparel basics",
-    "Fashion accessories",
     "Fitness equipment",
     "Food & drink",
     "Home & garden",
-    "Home & living",
     "Jewelry",
-    "Lifestyle",
     "Luxury fashion",
     "Nutrition",
-    "Office supplies",
+    "Outdoor & tactical gear",
     "Pet health",
-    "Retail",
-    "Sports apparel",
-    "Travel"
+    "Sneakers & streetwear",
+    "Travel",
+    "Underwear & nightwear"
    ],
-   "recentWins": 24,
-   "measured": 35,
-   "medianLift": 0.0251,
-   "bestLift": 0.1117,
-   "medianDays": 42,
+   "recentWins": 11,
+   "measured": 9,
+   "medianLift": 0.0254,
+   "bestLift": 0.0559,
+   "medianDays": 48,
    "latest": "2026-07-02",
    "pages": {
-    "Product page": 17,
-    "Sitewide": 15,
-    "Checkout": 13,
-    "Collection page": 2,
-    "Navigation": 1
+    "Checkout": 9,
+    "Sitewide": 6,
+    "Navigation": 2,
+    "Product page": 1
    },
    "liftSeries": [
-    -0.0128,
-    -0.0034,
-    -0.0034,
-    -0.003,
+    -0.0382,
+    -0.0123,
     0.0046,
-    0.0086,
-    0.009,
-    0.0092,
-    0.0099,
-    0.0107,
-    0.0115,
-    0.0133,
-    0.0142,
     0.0151,
-    0.0153,
-    0.0175,
-    0.0195,
-    0.0241,
     0.0243,
-    0.0251,
     0.0254,
     0.026,
-    0.0272,
-    0.0276,
     0.0298,
-    0.0332,
-    0.0355,
-    0.0357,
-    0.0381,
-    0.0454,
-    0.0544,
-    0.0559,
-    0.0694,
-    0.0995,
-    0.1117
+    0.0559
    ],
    "examples": [
     {
-     "title": "Hide influencer andrew huberman in authority trust slider sitewide",
-     "industry": "Nutrition",
-     "lift": 0.1117,
-     "device": "All devices",
-     "days": 23,
-     "year": 2026
-    },
-    {
-     "title": "Add social proof badge on printer product page (share of users choosing compatible products)",
-     "industry": "Office supplies",
-     "lift": 0.0995,
-     "device": "All devices",
-     "days": 49,
-     "year": 2025
-    },
-    {
-     "title": "Remove trusted shops badge on product page",
-     "industry": "Lifestyle",
-     "lift": 0.0694,
-     "device": "All devices",
-     "days": 54,
-     "year": 2025
-    },
-    {
-     "title": "Remove PayPal as Payment Option Sitewide",
-     "industry": "Luxury fashion",
-     "lift": 0.0454,
-     "device": "All devices",
-     "days": 49,
-     "year": 2025
-    },
-    {
-     "title": "Replace payment badge with key benefit badges product page",
-     "industry": "Apparel basics",
-     "lift": 0.0381,
+     "title": "Filled the top banner with trust messages instead of discounts",
+     "industry": "Sneakers & streetwear",
+     "lift": 0.0559,
      "device": "All devices",
      "days": 28,
+     "year": 2025
+    },
+    {
+     "title": "Added payment icons, delivery and return info to the side cart",
+     "industry": "Home & garden",
+     "lift": 0.0298,
+     "device": "All devices",
+     "days": 48,
+     "year": 2025
+    },
+    {
+     "title": "Showed accepted payment icons under the button in the side cart",
+     "industry": "Activewear",
+     "lift": 0.026,
+     "device": "All devices",
+     "days": 60,
+     "year": 2024
+    },
+    {
+     "title": "Added a PayPal badge below the Add to cart button",
+     "industry": "Apparel basics",
+     "lift": 0.0243,
+     "device": "All devices",
+     "days": 29,
      "year": 2022
     },
     {
-     "title": "Add badges to collection page and product page",
-     "industry": "Jewelry",
-     "lift": 0.0357,
+     "title": "Showed payment method badges on the checkout contact step",
+     "industry": "Food & drink",
+     "lift": 0.0151,
      "device": "All devices",
-     "days": 72,
+     "days": 70,
      "year": 2023
     }
    ],
    "hypotheses": [
-    "IF we hide influencer Andrew Huberman in the authority trust slider sitewide THEN the ARPU will increase BECAUSE users might rely more on their own judgment and experience, leading to a stronger personal connection with the product (Self-Determination Theory).",
-    "IF we add a social proof badge to the printer PDPs, THEN ARPU will increase BECAUSE the bandwagon effect makes customers feel more confident in their purchase decision when they see that others have chosen similar products.",
-    "IF we remove the Trusted Shops badge from the product detail page THEN ARPU increases BECAUSE trust in the brand is strengthened by other elements such as customer reviews and detailed product descriptions, which reduces the need for an external trust seal."
+    "We replaced the discount-only messages in the bar at the top of every page with trust messages like reviews and fast delivery. The store felt more reliable, so more shoppers added to cart and bought.",
+    "We added payment icons, delivery times and return info to the side cart. Shoppers felt safe and knew what to expect, so more of them went on to checkout and bought.",
+    "We added a row of payment method icons below the checkout button in the side cart. Shoppers felt safe about paying, and revenue per visitor went up."
    ]
   },
   "comparison-table": {
-   "wins": 15,
-   "fullWins": 13,
-   "brands": 7,
+   "wins": 10,
+   "fullWins": 9,
+   "brands": 5,
    "industries": [
-    "Activewear",
     "Apparel basics",
     "Fitness equipment",
-    "Food & snacks",
+    "Footwear",
     "Home & living",
-    "Luxury fashion",
     "Pet health"
    ],
-   "recentWins": 6,
-   "measured": 9,
-   "medianLift": 0.0461,
-   "bestLift": 0.1153,
-   "medianDays": 48,
-   "latest": "2026-02-20",
+   "recentWins": 3,
+   "measured": 4,
+   "medianLift": 0.0267,
+   "bestLift": 0.0834,
+   "medianDays": 43,
+   "latest": "2026-02-03",
    "pages": {
-    "Product page": 6,
-    "Sitewide": 5,
-    "Collection page": 4
+    "Product page": 7,
+    "Collection page": 2,
+    "Sitewide": 1
    },
    "liftSeries": [
-    -0.0187,
-    0.0242,
+    0.0133,
     0.0248,
     0.0287,
-    0.0402,
-    0.0521,
-    0.0599,
-    0.0834,
-    0.1153
+    0.0834
    ],
    "examples": [
     {
-     "title": "Re-test: add to cart Pupups V1 vs V2",
-     "industry": "Luxury fashion",
-     "lift": 0.1153,
-     "device": "All devices",
-     "days": 64,
-     "year": 2025
-    },
-    {
-     "title": "Add Comparison Section(table) on Faszienrollen product page",
+     "title": "Added a comparison table to product pages",
      "industry": "Fitness equipment",
      "lift": 0.0834,
      "device": "All devices",
@@ -789,64 +731,65 @@
      "year": 2024
     },
     {
-     "title": "Show Whatsapp Newsletter versus Email Newsletter in Popup Sitewide",
-     "industry": "Food & snacks",
-     "lift": 0.0599,
+     "title": "Added comparison tables to product pages",
+     "industry": "Footwear",
+     "lift": 0.0133,
      "device": "All devices",
-     "days": 49,
-     "year": 2025
-    },
-    {
-     "title": "Manual vs automatic sorting on UNISEX collection page",
-     "industry": "Apparel basics",
-     "lift": 0.0521,
-     "device": "All devices",
-     "days": 49,
+     "days": 77,
      "year": 2026
     }
    ],
    "hypotheses": [
-    "IF we optimize the Add-to-Cart notification on PDPs, THEN the ARPU will increase, BECAUSE a clearer and more engaging notification can reduce decision-making friction, making it easier for users to proceed with their purchase, thus enhancing the user experience and increasing conversion rates.",
-    "IF we give equal visibility to both the email and WhatsApp newsletter in the popup on mobile and highlight the distinct benefits of each, THEN the newsletter sign-up rate will increase, BECAUSE making both options equally visible and clearly communicating their value (e.g., hot deals via WhatsApp vs. seasonal…",
-    "IF we display product comparison tables on PDPs THEN ARPU will increase, BECAUSE it simplifies the decision-making process for users by providing a clear and direct comparison of features and prices, reducing cognitive load and enhancing perceived value."
+    "We added a table comparing the product with the other options side by side, so shoppers could see the differences without clicking around. They decided faster and bought more.",
+    "We added a comparison table to product pages, between the product details and the reviews, showing how the product stacks up against similar ones. Shoppers chose with confidence and bought more.",
+    "We added a table comparing similar products side by side on features and price. Shoppers could see the difference at a glance, chose faster and spent more."
    ]
   },
   "announcement-bar": {
-   "wins": 11,
-   "fullWins": 11,
-   "brands": 8,
+   "wins": 14,
+   "fullWins": 14,
+   "brands": 11,
    "industries": [
     "Activewear",
     "Apparel basics",
     "Fashion accessories",
     "Fitness equipment",
-    "Lifestyle",
-    "Office supplies",
+    "Jewelry",
     "Oral care",
-    "Retail"
+    "Outdoor & tactical gear",
+    "Pet health",
+    "Retail",
+    "Sneakers & streetwear",
+    "Supplements"
    ],
    "recentWins": 6,
    "measured": 5,
-   "medianLift": 0.0346,
-   "bestLift": 0.0809,
-   "medianDays": 49,
+   "medianLift": 0.0559,
+   "bestLift": 0.0955,
+   "medianDays": 48,
    "latest": "2026-04-01",
    "pages": {
-    "Sitewide": 5,
-    "Navigation": 3,
-    "Checkout": 2,
-    "Collection page": 1
+    "Navigation": 7,
+    "Sitewide": 7
    },
    "liftSeries": [
-    0.0018,
-    0.0258,
     0.0346,
+    0.045,
     0.0559,
-    0.0809
+    0.0809,
+    0.0955
    ],
    "examples": [
     {
-     "title": "Change the key benefits in the header bar - sitewide desktop only, A/B/C test",
+     "title": "Added an announcement bar at the top of the store",
+     "industry": "Supplements",
+     "lift": 0.0955,
+     "device": "All devices",
+     "days": null,
+     "year": null
+    },
+    {
+     "title": "Simplified the key benefits in the top bar",
      "industry": "Retail",
      "lift": 0.0809,
      "device": "Desktop",
@@ -854,105 +797,68 @@
      "year": 2024
     },
     {
-     "title": "Trust-Infused Top Banner (Sitewide)",
-     "industry": "Lifestyle",
+     "title": "Filled the top banner with trust messages instead of discounts",
+     "industry": "Sneakers & streetwear",
      "lift": 0.0559,
      "device": "All devices",
      "days": 28,
      "year": 2025
     },
     {
-     "title": "Header Bar Test",
+     "title": "Showed new benefits in a static top bar on phones",
+     "industry": "Jewelry",
+     "lift": 0.045,
+     "device": "All devices",
+     "days": 50,
+     "year": 2023
+    },
+    {
+     "title": "Tested a new top bar with key benefits",
      "industry": "Apparel basics",
      "lift": 0.0346,
      "device": "All devices",
      "days": 16,
      "year": 2020
-    },
-    {
-     "title": "DRP - Show key benefit Bar Above Progress Bar in druckerpatronen Checkout",
-     "industry": "Office supplies",
-     "lift": 0.0018,
-     "device": "All devices",
-     "days": 49,
-     "year": 2025
     }
    ],
    "hypotheses": [
-    "IF the global header replaces discount-only rotations with trust-driven claims. THEN ARPU and ATC CTR will increas BECAUSE these cues activate Trust Bias and Cognitive Ease, reducing uncertainty and reframing the brand as a reliable, premium multi-category retailer rather than a discount shop.",
-    "IF we hide the mail collection announcement bar, THEN the ARPU will increase, BECAUSE users experience less distraction and can focus more on the purchasing process",
-    "IF we show shop USPs above the progress bar in the checkout THEN the ARPU increases BECAUSE feelings of trust, safety and security are created, leading to a higher chance of completing the checkout and converting. (Uncertainty Reduction Theory)"
+    "We added an announcement bar at the top of every page with the shop's main offers and benefits. Shoppers saw the key message right away, and more of them bought.",
+    "We cut the bar at the top of every page down to a few short key benefits, so shoppers took them in at a glance. Revenue per visitor went up.",
+    "We replaced the discount-only messages in the bar at the top of every page with trust messages like reviews and fast delivery. The store felt more reliable, so more shoppers added to cart and bought."
    ]
   },
   "bestseller-badge": {
-   "wins": 18,
-   "fullWins": 15,
-   "brands": 6,
+   "wins": 6,
+   "fullWins": 6,
+   "brands": 5,
    "industries": [
     "Activewear",
     "Apparel basics",
     "Food & drink",
-    "Jewelry",
-    "Luxury fashion",
-    "Sports apparel"
+    "Sports apparel",
+    "Underwear & nightwear"
    ],
-   "recentWins": 5,
-   "measured": 16,
-   "medianLift": 0.0256,
-   "bestLift": 0.1159,
-   "medianDays": 41,
-   "latest": "2025-12-15",
+   "recentWins": 1,
+   "measured": 5,
+   "medianLift": 0.0241,
+   "bestLift": 0.0285,
+   "medianDays": 65,
+   "latest": "2025-09-18",
    "pages": {
-    "Product page": 7,
-    "Sitewide": 6,
-    "Collection page": 4,
-    "Home page": 1
+    "Product page": 3,
+    "Sitewide": 2,
+    "Collection page": 1
    },
    "liftSeries": [
-    -0.0699,
-    0.0044,
     0.0074,
-    0.011,
-    0.015,
-    0.0153,
-    0.0238,
+    0.0119,
     0.0241,
-    0.0256,
     0.0272,
-    0.0285,
-    0.042,
-    0.042,
-    0.042,
-    0.0675,
-    0.1159
+    0.0285
    ],
    "examples": [
     {
-     "title": "Change default sorting to bestseller on collection page",
-     "industry": "Jewelry",
-     "lift": 0.1159,
-     "device": "All devices",
-     "days": 11,
-     "year": 2023
-    },
-    {
-     "title": "Add exit intent pop up featuring bestseller products on unisex product page&collection page",
-     "industry": "Apparel basics",
-     "lift": 0.0675,
-     "device": "All devices",
-     "days": 35,
-     "year": 2025
-    },
-    {
-     "title": "Move bestseller slider below product category section on home page - FR",
-     "industry": "Activewear",
-     "lift": 0.042,
-     "device": "All devices",
-     "days": 86,
-     "year": 2024
-    },
-    {
-     "title": "Add \"Bestseller\" to runtime of cleanse on pdp",
+     "title": "Marked the most popular option with a Bestseller badge",
      "industry": "Food & drink",
      "lift": 0.0285,
      "device": "All devices",
@@ -960,7 +866,15 @@
      "year": 2024
     },
     {
-     "title": "Add Liking Badge (product page)",
+     "title": "Added a Bestseller badge on collection and product pages",
+     "industry": "Activewear",
+     "lift": 0.0272,
+     "device": "All devices",
+     "days": 42,
+     "year": 2025
+    },
+    {
+     "title": "Added a customer-favourite badge on the product page",
      "industry": "Sports apparel",
      "lift": 0.0241,
      "device": "All devices",
@@ -968,76 +882,72 @@
      "year": 2024
     },
     {
-     "title": "Change Hero button from Discover Lookbook to Discover Best Sellers on Homepage",
-     "industry": "Luxury fashion",
-     "lift": 0.0044,
+     "title": "Marked limited capsule collection products with a badge",
+     "industry": "Underwear & nightwear",
+     "lift": 0.0119,
      "device": "All devices",
-     "days": 49,
+     "days": 57,
      "year": 2025
     }
    ],
    "hypotheses": [
-    "IF we add a \"shop the look\" section highlighting bundle products on bestseller PDPs THEN ARPU will increase, BECAUSE it reduces decision fatigue by providing curated options, making it easier for users to make purchasing decisions, thus increasing the likelihood of higher spending.",
-    "IF we change the Hero CTA from Discover Lookbook to Discover Best Sellers on the Homepage THEN the ARPU will increase BECAUSE users are more likely to be drawn to popular and trending products, leveraging the Personal Relevance Effect, which can increase their likelihood of making a purchase."
+    "We put a Bestseller badge on the option most people choose. It made the decision easier, since shoppers like to pick what others buy, and revenue per visitor rose.",
+    "Popular products got a Bestseller badge on collection pages, product pages and search results. Seeing what others love built trust in the product, and revenue per visitor rose.",
+    "We added a badge showing that a product is a customer favourite. Knowing that others love it gave shoppers confidence, and more of them bought."
    ]
   },
   "bundle-picker": {
-   "wins": 30,
-   "fullWins": 24,
-   "brands": 7,
+   "wins": 27,
+   "fullWins": 22,
+   "brands": 5,
    "industries": [
-    "Activewear",
     "Apparel basics",
-    "Fashion accessories",
     "Food & drink",
     "Pet health",
-    "Sports apparel",
     "Supplements"
    ],
-   "recentWins": 15,
-   "measured": 19,
-   "medianLift": 0.0146,
-   "bestLift": 0.0985,
-   "medianDays": 42,
+   "recentWins": 12,
+   "measured": 17,
+   "medianLift": 0.0153,
+   "bestLift": 0.0719,
+   "medianDays": 44,
    "latest": "2026-07-27",
    "pages": {
-    "Product page": 18,
-    "Collection page": 6,
-    "Sitewide": 5,
+    "Product page": 15,
+    "Sitewide": 6,
+    "Collection page": 5,
     "Cart": 1
    },
    "liftSeries": [
-    -0.0699,
     -0.0101,
     0.0021,
     0.0091,
     0.0103,
     0.0109,
-    0.011,
     0.0116,
     0.0121,
     0.0143,
     0.0146,
     0.016,
     0.018,
-    0.0193,
+    0.0186,
+    0.0229,
     0.0278,
-    0.0367,
     0.042,
     0.0713,
-    0.0985
+    0.0719
    ],
    "examples": [
     {
-     "title": "Bundle collection page - Select Men/Women and hide Bundles",
-     "industry": "Sports apparel",
-     "lift": 0.0985,
+     "title": "Gave the quantity selector a new design",
+     "industry": "Supplements",
+     "lift": 0.0719,
      "device": "All devices",
-     "days": 40,
-     "year": 2025
+     "days": null,
+     "year": null
     },
     {
-     "title": "Clarify quantity selection in food cleanse configurator via button text",
+     "title": "Explained the quantity choice better with clearer button text",
      "industry": "Food & drink",
      "lift": 0.0713,
      "device": "All devices",
@@ -1045,87 +955,70 @@
      "year": 2024
     },
     {
-     "title": "Expose color, size and quantity options on product page",
+     "title": "Offered a discount on a second item on the product page",
      "industry": "Apparel basics",
-     "lift": 0.0367,
+     "lift": 0.0278,
      "device": "All devices",
-     "days": 57,
-     "year": 2023
-    },
-    {
-     "title": "Hide bundle selector on product page",
-     "industry": "Fashion accessories",
-     "lift": 0.0193,
-     "device": "All devices",
-     "days": 20,
+     "days": 35,
      "year": 2025
     }
    ],
    "hypotheses": [
-    "IF we display \"get x%\" off a second product on the PDP THEN ARPU will increase, BECAUSE the offer leverages the principle of reciprocity, encouraging users to make an additional purchase to gain a perceived benefit.",
-    "IF the entire bundle selector is hidden and only the main 16pcs bundle is shown as the default purchase path, THEN ARPU will increase, BECAUSE reducing visible options removes comparison friction via Paradox of Choice, activates Hick’s Law simplicity gains, and strengthens decisiveness through Cognitive Ease.",
-    "IF we indicate that selecting a higher quantity qualifies for free shipping on the PDP, THEN ARPU will increase, BECAUSE it utilizes the principle of goal gradient effect, where users are more likely to increase their purchase quantity to reach the goal of free shipping."
+    "We redesigned the quantity selector on the product page to make the pack options and their value clearer. More shoppers picked larger quantities.",
+    "We rewrote the button text so shoppers understood exactly what quantity or pack size they were choosing. With less confusion, more of them bought.",
+    "We showed a \"get x% off your second item\" offer on the product page, a clear reason to buy more than one. Revenue per visitor went up."
    ]
   },
   "free-shipping-bar": {
-   "wins": 19,
-   "fullWins": 18,
-   "brands": 11,
+   "wins": 12,
+   "fullWins": 12,
+   "brands": 8,
    "industries": [
     "Activewear",
     "Apparel basics",
     "Food & snacks",
-    "Home & garden",
     "Jewelry",
     "Lifestyle",
     "Office supplies",
-    "Retail",
-    "Supplements",
     "Toys & hobby"
    ],
    "recentWins": 2,
-   "measured": 18,
-   "medianLift": 0.0191,
-   "bestLift": 0.1275,
+   "measured": 12,
+   "medianLift": 0.0278,
+   "bestLift": 0.0997,
    "medianDays": 42,
-   "latest": "2026-02-05",
+   "latest": "2026-03-04",
    "pages": {
-    "Product page": 8,
-    "Cart": 5,
-    "Sitewide": 4,
-    "Checkout": 2
+    "Product page": 7,
+    "Sitewide": 2,
+    "Cart": 2,
+    "Checkout": 1
    },
    "liftSeries": [
-    -0.0048,
     0.0112,
     0.0127,
-    0.0132,
     0.0137,
     0.0143,
-    0.0176,
-    0.0176,
     0.018,
     0.0191,
-    0.0354,
-    0.0355,
     0.0366,
     0.0553,
     0.0672,
+    0.0676,
     0.0854,
-    0.0997,
-    0.1275
+    0.0997
    ],
    "examples": [
     {
-     "title": "Add cheering to cart drawer",
+     "title": "Showed \"free shipping\" right next to the price on product pages",
      "industry": "Lifestyle",
-     "lift": 0.1275,
+     "lift": 0.0997,
      "device": "All devices",
-     "days": 46,
-     "year": 2023
+     "days": 42,
+     "year": 2025
     },
     {
-     "title": "Offer Free Shipping Sitewide on HD-Toner",
+     "title": "Offered free shipping on a popular toner range",
      "industry": "Office supplies",
      "lift": 0.0854,
      "device": "All devices",
@@ -1133,7 +1026,15 @@
      "year": 2025
     },
     {
-     "title": "Highlight free shipping in cart drawer and checkout contact information",
+     "title": "Showed shipping cost and delivery time in the side cart",
+     "industry": "Apparel basics",
+     "lift": 0.0676,
+     "device": "All devices",
+     "days": 35,
+     "year": 2026
+    },
+    {
+     "title": "Highlighted free shipping in the cart and checkout",
      "industry": "Jewelry",
      "lift": 0.0672,
      "device": "All devices",
@@ -1141,74 +1042,74 @@
      "year": 2022
     },
     {
-     "title": "Add kostenloser Versand & Retouren next to price on product page",
-     "industry": "Apparel basics",
-     "lift": 0.0553,
+     "title": "Showed the free shipping threshold next to the price",
+     "industry": "Activewear",
+     "lift": 0.0137,
      "device": "All devices",
-     "days": 8,
-     "year": 2021
+     "days": 42,
+     "year": 2025
     },
     {
-     "title": "Make the communication regarding paying shipping costs with \"Superpunkten\" more prominent - Checkout Payment Page",
-     "industry": "Retail",
-     "lift": 0.0355,
-     "device": "Desktop",
-     "days": 40,
-     "year": 2024
-    },
-    {
-     "title": "Add personalized cheering message",
-     "industry": "Home & garden",
-     "lift": 0.0354,
-     "device": "All devices",
-     "days": 48,
-     "year": 2024
+     "title": "Improved the free shipping progress bar in the cart",
+     "industry": "Food & snacks",
+     "lift": 0.0127,
+     "device": "Mobile",
+     "days": 77,
+     "year": 2023
     }
    ],
    "hypotheses": [
-    "IF the user reads a behavior-enhancing sentence in the cart emphazising on the lifetime use of the products THEN the ARPU increases BECAUSE the user is positively reinforced in his decision and the quality and longevity of the products (Confirmation bias).",
-    "IF we display free shipping directly with the price on the PDP THEN the ARPU increases BECAUSE the free shipping is directly linked to the price, which increases the perceived attractiveness of the offer and increases the willingness to buy (perceived value).",
-    "IF we offer free shipping sitewide on HD-Toner, THEN the ARPU will increase, BECAUSE it reduces the perceived risk and uncertainty associated with additional costs, leading to a higher likelihood of purchase (Risk Aversion)."
+    "We put \"free shipping\" right next to the price on the product page, so shoppers saw the full deal at a glance. The offer felt better and revenue per visitor rose.",
+    "We offered free shipping on one toner range across the store. With no surprise shipping cost at the end, buying felt less risky and revenue per visitor rose.",
+    "In the side cart we clearly showed the delivery time, like 2 to 4 working days, and the shipping cost or free shipping. With no surprises left, more shoppers went on to checkout."
    ]
   },
   "video-spotlight": {
-   "wins": 13,
-   "fullWins": 11,
-   "brands": 8,
+   "wins": 18,
+   "fullWins": 16,
+   "brands": 12,
    "industries": [
     "Activewear",
     "Apparel basics",
     "Fitness equipment",
     "Footwear",
     "Home & living",
+    "Jewelry",
+    "Lingerie",
     "Pet health",
     "Sports apparel",
-    "Travel"
+    "Travel",
+    "Underwear & nightwear"
    ],
-   "recentWins": 6,
-   "measured": 7,
-   "medianLift": 0.0229,
+   "recentWins": 10,
+   "measured": 12,
+   "medianLift": 0.0455,
    "bestLift": 0.2161,
    "medianDays": 42,
-   "latest": "2026-06-26",
+   "latest": "2026-08-26",
    "pages": {
-    "Product page": 6,
-    "Home page": 4,
+    "Product page": 9,
+    "Home page": 5,
     "Collection page": 2,
-    "Sitewide": 1
+    "Sitewide": 2
    },
    "liftSeries": [
     -0.0153,
     -0.0049,
+    0.0094,
     0.019,
     0.0221,
     0.0229,
+    0.0399,
+    0.0511,
+    0.0646,
     0.0664,
+    0.1663,
     0.2161
    ],
    "examples": [
     {
-     "title": "Add Videos about Fit of Products (product page)",
+     "title": "Added short videos showing how the products fit",
      "industry": "Sports apparel",
      "lift": 0.2161,
      "device": "All devices",
@@ -1216,7 +1117,15 @@
      "year": 2024
     },
     {
-     "title": "Add CEO video on BASE product page",
+     "title": "Add video in hero banner on homepage",
+     "industry": "Jewelry",
+     "lift": 0.1663,
+     "device": "All devices",
+     "days": null,
+     "year": null
+    },
+    {
+     "title": "Added the founder's product video to the product page images",
      "industry": "Fitness equipment",
      "lift": 0.0664,
      "device": "All devices",
@@ -1224,76 +1133,89 @@
      "year": 2024
     },
     {
-     "title": "Highlight video of shoe on product page",
+     "title": "Added mood images and a collection video to product pages",
+     "industry": "Underwear & nightwear",
+     "lift": 0.0646,
+     "device": "All devices",
+     "days": 49,
+     "year": 2026
+    },
+    {
+     "title": "Added a product video to the photo gallery",
+     "industry": "Lingerie",
+     "lift": 0.0511,
+     "device": "All devices",
+     "days": 23,
+     "year": 2026
+    },
+    {
+     "title": "Made the product video stand out in the photo gallery",
      "industry": "Footwear",
      "lift": 0.0229,
      "device": "All devices",
      "days": 49,
      "year": 2024
-    },
-    {
-     "title": "Add product videos to MEN collection page",
-     "industry": "Apparel basics",
-     "lift": 0.0221,
-     "device": "All devices",
-     "days": 42,
-     "year": 2026
-    },
-    {
-     "title": "Add video to hero section / hero banner on home page",
-     "industry": "Activewear",
-     "lift": 0.019,
-     "device": "All devices",
-     "days": 55,
-     "year": 2025
     }
    ],
    "hypotheses": [
-    "IF we display a high-quality video in the hero banner on the homepage instead of a static image, THEN the ARPU will increase, BECAUSE dynamic content like videos can create a more immersive experience, fostering emotional connections with the brand and increasing purchase intent (Emotional Engagement).",
-    "IF we add videos above the product on selected PDPs, THEN the ARPU will increase, BECAUSE videos can create a more immersive shopping experience, triggering emotional responses and increasing the perceived value of the product (Emotional Engagement Theory).",
-    "IF we integrate a short, informative video into the image slider on the test kit PDP that visually explains the entire process (ordering → sample collection → laboratory analysis → results), THEN Conversion Rate and ARPU will increase, BECAUSE the video reduces uncertainty, lowers perceived effort, and builds trust…"
+    "We added videos on the product page that show how the clothes fit on a real body. Shoppers could judge the size and fit before buying, and more of them bought.",
+    "We put a short video of the founder explaining the product into the image gallery. The video made the benefits easy to understand and built trust, so revenue per visitor rose.",
+    "We added mood photos and a short video about the new collection to the product images. The story made the products feel more special, so more shoppers bought."
    ]
   },
   "category-cards": {
-   "wins": 14,
-   "fullWins": 11,
-   "brands": 9,
+   "wins": 26,
+   "fullWins": 24,
+   "brands": 13,
    "industries": [
     "Activewear",
     "Apparel basics",
     "Fitness equipment",
     "Food & snacks",
+    "Footwear",
     "Home & garden",
     "Jewelry",
+    "Lingerie",
     "Luxury fashion",
     "Pet health",
-    "Toys & hobby"
+    "Supplements",
+    "Underwear & nightwear"
    ],
-   "recentWins": 3,
-   "measured": 9,
-   "medianLift": 0.0225,
+   "recentWins": 9,
+   "measured": 19,
+   "medianLift": 0.0251,
    "bestLift": 0.1577,
-   "medianDays": 42,
-   "latest": "2026-09-30",
+   "medianDays": 43,
+   "latest": "2026-07-29",
    "pages": {
-    "Collection page": 10,
+    "Collection page": 22,
     "Sitewide": 3,
-    "Product page": 1
+    "Home page": 1
    },
    "liftSeries": [
+    -0.0311,
     -0.0088,
     0.0008,
+    0.0019,
     0.0051,
-    0.015,
+    0.0053,
+    0.0072,
+    0.0114,
+    0.0143,
     0.0198,
     0.0251,
     0.0287,
+    0.0312,
+    0.0436,
     0.0488,
+    0.0565,
+    0.0664,
+    0.1428,
     0.1577
    ],
    "examples": [
     {
-     "title": "Add story menu and remove category tiles on cast-aluminium collection page - mobile only",
+     "title": "Swapped the category tiles for a row of round category icons on phones",
      "industry": "Home & garden",
      "lift": 0.1577,
      "device": "Mobile",
@@ -1301,7 +1223,31 @@
      "year": 2023
     },
     {
-     "title": "Show Category Cards on collection page",
+     "title": "Added round sub-category icons to collection pages",
+     "industry": "Apparel basics",
+     "lift": 0.1428,
+     "device": "All devices",
+     "days": 36,
+     "year": 2026
+    },
+    {
+     "title": "Redesigned the round category icons on collection pages",
+     "industry": "Footwear",
+     "lift": 0.0664,
+     "device": "All devices",
+     "days": 60,
+     "year": 2023
+    },
+    {
+     "title": "Used large category images instead of small tiles on landing pages",
+     "industry": "Underwear & nightwear",
+     "lift": 0.0565,
+     "device": "All devices",
+     "days": 30,
+     "year": 2026
+    },
+    {
+     "title": "Added category cards to collection pages",
      "industry": "Luxury fashion",
      "lift": 0.0488,
      "device": "All devices",
@@ -1309,72 +1255,60 @@
      "year": 2025
     },
     {
-     "title": "Make Category Overview on collection page Smaller",
-     "industry": "Food & snacks",
-     "lift": 0.0287,
-     "device": "All devices",
-     "days": 40,
-     "year": 2024
-    },
-    {
-     "title": "Alter design of category tiles on Homepage",
-     "industry": "Jewelry",
-     "lift": 0.0251,
-     "device": "All devices",
-     "days": 103,
-     "year": 2022
-    },
-    {
-     "title": "Add category icons to collection page (story menu)",
-     "industry": "Activewear",
-     "lift": 0.0198,
-     "device": "All devices",
-     "days": 42,
-     "year": 2025
-    },
-    {
-     "title": "Change order of \"Trending Kategorien\" and \"Bestselling Produkte\" on home page",
-     "industry": "Apparel basics",
-     "lift": 0.015,
+     "title": "Showed subcategories as small image chips on collection pages",
+     "industry": "Lingerie",
+     "lift": 0.0312,
      "device": "All devices",
      "days": 35,
-     "year": 2024
+     "year": 2026
     }
    ],
    "hypotheses": [
-    "IF we display category cards on PLPs THEN the ARPU will increase BECAUSE it enhances the user's ability to navigate and find desired products quickly, reducing decision fatigue (Cognitive Load Theory).",
-    "IF we change the category overview display from boxed images to a container with smaller height THEN the APRU will increase BECAUSE users will have access to the products earlier, which reduces friction and decreases choice paralysis.",
-    "IF we add category icons to the PLP (story menu) THEN the ARPU will increase BECAUSE users can more easily identify and navigate to their desired categories, enhancing their shopping experience (Cognitive Ease)."
+    "On phones we replaced the big category tiles on the collection page with a compact row of round category icons, so shoppers reached the products faster. Revenue per visitor went up.",
+    "We added a row of round sub-category icons with product photos above the filters on collection pages. Shoppers found the right category faster and revenue per visitor rose.",
+    "We refreshed the design of the round category icons at the top of collection pages, which take shoppers straight to sub-categories. They found the right products faster and bought more."
    ]
   },
   "feature-callouts": {
-   "wins": 5,
-   "fullWins": 5,
-   "brands": 5,
+   "wins": 7,
+   "fullWins": 7,
+   "brands": 7,
    "industries": [
     "Activewear",
     "Fashion accessories",
     "Fitness equipment",
     "Food & drink",
-    "Footwear"
+    "Footwear",
+    "Home & garden",
+    "Home & living"
    ],
    "recentWins": 2,
-   "measured": 3,
-   "medianLift": 0.0391,
-   "bestLift": 0.0574,
+   "measured": 4,
+   "medianLift": 0.0483,
+   "bestLift": 0.0645,
    "medianDays": 49,
    "latest": "2025-10-16",
    "pages": {
-    "Product page": 5
+    "Product page": 6,
+    "Sitewide": 1
    },
    "liftSeries": [
     0.0091,
     0.0391,
-    0.0574
+    0.0574,
+    0.0645
    ],
    "examples": [
     {
-     "title": "Feature callout in images on product page (Mobile)",
+     "title": "Added a section with feature callouts on the product page",
+     "industry": "Home & garden",
+     "lift": 0.0645,
+     "device": "All devices",
+     "days": 49,
+     "year": 2024
+    },
+    {
+     "title": "Added feature callouts to product photos on phones",
      "industry": "Fashion accessories",
      "lift": 0.0574,
      "device": "Mobile",
@@ -1382,7 +1316,7 @@
      "year": 2025
     },
     {
-     "title": "Add feature callouts to images on product page",
+     "title": "Added feature callouts on the product images",
      "industry": "Activewear",
      "lift": 0.0391,
      "device": "All devices",
@@ -1390,7 +1324,7 @@
      "year": 2025
     },
     {
-     "title": "Add Feature Callouts for Product Images on product page",
+     "title": "Added feature callouts on the product images",
      "industry": "Food & drink",
      "lift": 0.0091,
      "device": "All devices",
@@ -1399,15 +1333,15 @@
     }
    ],
    "hypotheses": [
-    "IF feature callouts are added to PDP images (highlighting luxury attributes and quality differentiators), THEN Conversion Rate and ARPU will increase, BECAUSE high-visibility benefits reduce friction, build trust instantly, and ensure that key product value drivers are understood by all users (Behavioral Triggers:…",
-    "IF we add feature callouts to images on the PDP THEN ARPU will increase BECAUSE it leverages the principle of visual salience, drawing attention to key product features and facilitating quicker decision-making.",
-    "IF we add clickable feature callouts to the image slider on the PDP THEN the ARPU will increase BECAUSE users can quickly access detailed information about product features, reducing cognitive load and enhancing decision-making efficiency."
+    "We added a new section that points out the product's standout features with short callouts. Shoppers noticed what makes it special, so the product felt more valuable and conversion rate went up.",
+    "We added short feature callouts on the product photos that pointed out the quality details, so shoppers understood what makes the product special at a glance. Conversion rate went up.",
+    "We added small callouts on the product photos that point out key features. Shoppers saw what makes the product special right where they were looking, and more of them bought."
    ]
   },
   "complete-the-look": {
-   "wins": 25,
-   "fullWins": 18,
-   "brands": 12,
+   "wins": 24,
+   "fullWins": 17,
+   "brands": 11,
    "industries": [
     "Activewear",
     "Apparel basics",
@@ -1417,24 +1351,22 @@
     "Food & snacks",
     "Home & garden",
     "Jewelry",
-    "Lifestyle",
     "Office supplies",
-    "Pet health",
-    "Sports apparel"
+    "Sneakers & streetwear",
+    "Supplements"
    ],
-   "recentWins": 16,
-   "measured": 23,
-   "medianLift": 0.0254,
-   "bestLift": 0.217,
-   "medianDays": 45,
+   "recentWins": 12,
+   "measured": 21,
+   "medianLift": 0.0204,
+   "bestLift": 0.0716,
+   "medianDays": 42,
    "latest": "2026-02-23",
    "pages": {
-    "Product page": 13,
-    "Cart": 11,
-    "Sitewide": 1
+    "Product page": 15,
+    "Cart": 9
    },
    "liftSeries": [
-    -0.0445,
+    -0.191,
     -0.0262,
     -0.0262,
     -0.0162,
@@ -1442,41 +1374,23 @@
     -0.0006,
     0.0021,
     0.0091,
+    0.011,
     0.0116,
     0.0117,
+    0.0131,
     0.0164,
     0.0204,
-    0.0206,
     0.0252,
     0.0254,
     0.0302,
-    0.0405,
+    0.0333,
     0.0478,
     0.0512,
-    0.0557,
-    0.0716,
-    0.0839,
-    0.217
+    0.0716
    ],
    "examples": [
     {
-     "title": "Display alternative product suggestion for sold out products",
-     "industry": "Activewear",
-     "lift": 0.217,
-     "device": "All devices",
-     "days": 160,
-     "year": 2025
-    },
-    {
-     "title": "Mini Cart - Remove Upsell",
-     "industry": "Sports apparel",
-     "lift": 0.0839,
-     "device": "All devices",
-     "days": 81,
-     "year": 2023
-    },
-    {
-     "title": "Add upsell for small product packages in cart drawer",
+     "title": "Offered small add-on packs in the cart drawer",
      "industry": "Food & snacks",
      "lift": 0.0716,
      "device": "All devices",
@@ -1484,7 +1398,7 @@
      "year": 2026
     },
     {
-     "title": "Display items of other collections as cross-sells in a separate section on WOMEN product page",
+     "title": "Showed matching items from other collections on product pages",
      "industry": "Apparel basics",
      "lift": 0.0512,
      "device": "All devices",
@@ -1492,7 +1406,7 @@
      "year": 2026
     },
     {
-     "title": "Add complete the look option to product page",
+     "title": "Added a Complete the look button to the outfit photo on the product page",
      "industry": "Jewelry",
      "lift": 0.0478,
      "device": "All devices",
@@ -1500,70 +1414,93 @@
      "year": 2023
     },
     {
-     "title": "Remove upsell section in Cart drawer",
-     "industry": "Home & garden",
-     "lift": 0.0405,
+     "title": "Moved \"goes well with\" products right under the Add to cart button",
+     "industry": "Fitness equipment",
+     "lift": 0.0302,
      "device": "All devices",
-     "days": 56,
-     "year": 2023
+     "days": 51,
+     "year": 2024
+    },
+    {
+     "title": "Added a one-click 'add this too' carousel below Add to cart",
+     "industry": "Fashion accessories",
+     "lift": 0.0204,
+     "device": "All devices",
+     "days": 49,
+     "year": 2026
+    },
+    {
+     "title": "Offered a matching accessory with one click in the cart",
+     "industry": "Supplements",
+     "lift": 0.0131,
+     "device": "All devices",
+     "days": null,
+     "year": null
     }
    ],
    "hypotheses": [
-    "IF alternative product suggestions are displayed for sold-out products, THEN the ARPU will increase, BECAUSE it reduces the frustration of unavailability and leverages the principle of choice architecture, guiding users to make a purchase decision without leaving the site.",
-    "IF we introduce an upsell for small product packages in the cart drawer THEN the ARPU will increase, BECAUSE it leverages the principle of impulse buying by presenting additional options at the point of purchase, reducing decision fatigue and encouraging spontaneous purchases.",
-    "IF we show available options when a size is sold out on the PDP, THEN the ARPU will increase, BECAUSE it reduces the frustration and decision paralysis that users experience when their preferred option is unavailable, encouraging them to make an alternative purchase (Choice Architecture)."
+    "We suggested small, low-cost packs as an add-on in the cart drawer, an easy extra item to grab at the last step. Revenue per visitor went up.",
+    "We added a section on the product page with items from other collections that go well with it. Shoppers discovered more products they liked and added more to their order.",
+    "On the photo of the styled look, we added a button that shows every piece in that look so shoppers can add them together. More shoppers bought matching items."
    ]
   },
   "details-accordion": {
-   "wins": 25,
-   "fullWins": 23,
-   "brands": 14,
+   "wins": 18,
+   "fullWins": 17,
+   "brands": 13,
    "industries": [
     "Apparel basics",
     "Fitness equipment",
     "Food & snacks",
     "Home & garden",
-    "Home & living",
     "Jewelry",
     "Lifestyle",
     "Luxury fashion",
     "Nutrition",
+    "Outdoor & tactical gear",
     "Pet health",
-    "Retail",
     "Supplements",
     "Toys & hobby",
-    "Travel"
+    "Underwear & nightwear"
    ],
-   "recentWins": 14,
-   "measured": 14,
-   "medianLift": 0.0314,
-   "bestLift": 0.0764,
-   "medianDays": 39,
-   "latest": "2026-07-13",
+   "recentWins": 12,
+   "measured": 15,
+   "medianLift": 0.0336,
+   "bestLift": 0.18,
+   "medianDays": 47,
+   "latest": "2026-05-19",
    "pages": {
-    "Product page": 19,
-    "Sitewide": 4,
-    "Cart": 2
+    "Product page": 17,
+    "Sitewide": 1
    },
    "liftSeries": [
     0.0025,
-    0.0088,
     0.0097,
     0.0101,
     0.0237,
     0.0265,
     0.0293,
+    0.0311,
     0.0336,
     0.0424,
     0.0458,
     0.0531,
     0.0582,
     0.0688,
-    0.0764
+    0.0764,
+    0.18
    ],
    "examples": [
     {
-     "title": "Shorter product description on product page",
+     "title": "Tidied up product pages by moving benefit bullets into a collapsed description",
+     "industry": "Outdoor & tactical gear",
+     "lift": 0.18,
+     "device": "All devices",
+     "days": 44,
+     "year": 2025
+    },
+    {
+     "title": "Shortened the product description on the product page",
      "industry": "Luxury fashion",
      "lift": 0.0764,
      "device": "All devices",
@@ -1571,7 +1508,7 @@
      "year": 2025
     },
     {
-     "title": "Change display of content below guarantee section by displaying it in dropdowns on MEN product page",
+     "title": "Grouped the product details into dropdowns on the product page",
      "industry": "Apparel basics",
      "lift": 0.0688,
      "device": "All devices",
@@ -1579,7 +1516,7 @@
      "year": 2025
     },
     {
-     "title": "Hide or collapse bullet points on product page",
+     "title": "Collapsed the bullet points on the product page",
      "industry": "Lifestyle",
      "lift": 0.0582,
      "device": "All devices",
@@ -1587,7 +1524,7 @@
      "year": 2025
     },
     {
-     "title": "Collapse bullet points on pdp",
+     "title": "Collapsed long bullet point lists on the product page",
      "industry": "Toys & hobby",
      "lift": 0.0531,
      "device": "Mobile",
@@ -1595,59 +1532,60 @@
      "year": 2026
     },
     {
-     "title": "Add product description on product page",
+     "title": "Added a clear product description to the product page",
      "industry": "Nutrition",
      "lift": 0.0458,
      "device": "All devices",
      "days": 14,
      "year": 2026
-    },
-    {
-     "title": "Reduce and compromise content of accordions on cast-aluminium product page",
-     "industry": "Home & garden",
-     "lift": 0.0424,
-     "device": "All devices",
-     "days": 46,
-     "year": 2023
     }
    ],
    "hypotheses": [
-    "IF we provide shorter product descriptions on the PDP THEN ARPU will increase, BECAUSE reducing information overload allows users to process key details more efficiently, enhancing decision-making and reducing choice paralysis.",
-    "IF we hide or collapse bullet points on the PDP THEN the ARPU will increase BECAUSE reducing visual clutter can enhance user focus on key product information, leading to a more streamlined decision-making process (Cognitive Load Theory).",
-    "IF we collapse bullet points on the PDP, THEN the ARPU will increase, BECAUSE reducing visual clutter enhances user focus and decision-making efficiency, leading to quicker purchase decisions (Cognitive Load Theory)."
+    "We moved the secondary benefit bullets into the description dropdown, collapsed by default, and simplified the in-store availability box. The tidier product page helped shoppers focus and buy.",
+    "We cut the product description down to the key details. Shoppers could take in what mattered without wading through long text, and more of them bought.",
+    "We put the long content under the buy area into tidy dropdowns. Shoppers could open just the details they cared about without losing track, and revenue per visitor went up."
    ]
   },
   "guarantee-seal": {
-   "wins": 7,
-   "fullWins": 6,
-   "brands": 4,
+   "wins": 5,
+   "fullWins": 5,
+   "brands": 5,
    "industries": [
     "Apparel basics",
     "Fashion accessories",
     "Home & garden",
-    "Lifestyle"
+    "Lifestyle",
+    "Supplements"
    ],
-   "recentWins": 3,
-   "measured": 6,
-   "medianLift": 0.0184,
-   "bestLift": 0.0743,
-   "medianDays": 43,
-   "latest": "2025-12-23",
+   "recentWins": 1,
+   "measured": 5,
+   "medianLift": 0.025,
+   "bestLift": 0.1168,
+   "medianDays": 46,
+   "latest": "2025-12-17",
    "pages": {
-    "Product page": 6,
-    "Cart": 1
+    "Product page": 3,
+    "Cart": 1,
+    "Sitewide": 1
    },
    "liftSeries": [
     0.0065,
-    0.0097,
     0.0118,
     0.025,
-    0.0688,
-    0.0743
+    0.0743,
+    0.1168
    ],
    "examples": [
     {
-     "title": "Highlight lifetime warranty on luggage product page",
+     "title": "Added a 30-day money-back guarantee to a product set",
+     "industry": "Supplements",
+     "lift": 0.1168,
+     "device": "All devices",
+     "days": null,
+     "year": null
+    },
+    {
+     "title": "Explained the lifetime warranty on product pages",
      "industry": "Lifestyle",
      "lift": 0.0743,
      "device": "All devices",
@@ -1655,15 +1593,7 @@
      "year": 2024
     },
     {
-     "title": "Change display of content below guarantee section by displaying it in dropdowns on MEN product page",
-     "industry": "Apparel basics",
-     "lift": 0.0688,
-     "device": "All devices",
-     "days": 30,
-     "year": 2025
-    },
-    {
-     "title": "Highlight 30-day money back guarantee in cart drawer and shopping cart",
+     "title": "Highlighted the 30-day money-back guarantee in the cart",
      "industry": "Fashion accessories",
      "lift": 0.025,
      "device": "All devices",
@@ -1671,49 +1601,62 @@
      "year": 2025
     },
     {
-     "title": "Highlight warranty on cast-aluminium pdp",
+     "title": "Highlighted the product warranty on product pages",
      "industry": "Home & garden",
      "lift": 0.0118,
      "device": "All devices",
      "days": 49,
      "year": 2025
+    },
+    {
+     "title": "Added a personal founder's guarantee on the product page",
+     "industry": "Apparel basics",
+     "lift": 0.0065,
+     "device": "All devices",
+     "days": 34,
+     "year": 2021
     }
    ],
    "hypotheses": [
-    "IF we include a warranty element that explains the warranty on the products in more detail THEN the ARPU increases BECAUSE the risk of the purchase decision is minimized by the guarantee promise.",
-    "IF we replace the small guarantee badge with a high-salience reassurance block (e.g., light-colored panel with icon, bold headline, and two micro-benefits) positioned directly below the product or subtotal, THEN ARPU will increase, BECAUSE stronger framing, clearer trust cues, and reduced ambiguity decrease…"
+    "We promised a 30-day money-back guarantee on a product set. Trying it felt risk-free, so more shoppers bought.",
+    "We added a clear section explaining the lifetime warranty on the product page. Knowing the product was covered made buying feel risk-free, and revenue per visitor went up.",
+    "We replaced a small guarantee badge in the cart with a clear block about the 30-day money-back guarantee. Buying felt risk-free, so more shoppers went on to checkout."
    ]
   },
   "sticky-atc": {
-   "wins": 5,
-   "fullWins": 5,
-   "brands": 5,
+   "wins": 7,
+   "fullWins": 7,
+   "brands": 7,
    "industries": [
     "Activewear",
     "Apparel basics",
     "Jewelry",
+    "Lingerie",
     "Retail",
-    "Supplements"
+    "Supplements",
+    "Underwear & nightwear"
    ],
-   "recentWins": 3,
-   "measured": 4,
+   "recentWins": 5,
+   "measured": 6,
    "medianLift": 0.0218,
    "bestLift": 0.027,
    "medianDays": 42,
-   "latest": "2026-02-03",
+   "latest": "2026-03-02",
    "pages": {
-    "Product page": 3,
+    "Product page": 5,
     "Cart": 2
    },
    "liftSeries": [
+    0.0044,
     0.0115,
     0.02,
     0.0236,
+    0.0251,
     0.027
    ],
    "examples": [
     {
-     "title": "Show sticky add to cart button on cart page - mobile only",
+     "title": "Added a sticky checkout button to the cart page on phones",
      "industry": "Retail",
      "lift": 0.027,
      "device": "Mobile",
@@ -1721,7 +1664,15 @@
      "year": 2024
     },
     {
-     "title": "Display sticky add to cart only after user scrolls past the static add to cart on product page - ABC test - mobile only",
+     "title": "Added a sticky Add to cart button after the buy area",
+     "industry": "Lingerie",
+     "lift": 0.0251,
+     "device": "Mobile",
+     "days": 37,
+     "year": 2026
+    },
+    {
+     "title": "Showed the sticky Add to cart bar only after shoppers scrolled past the button",
      "industry": "Activewear",
      "lift": 0.0236,
      "device": "Mobile",
@@ -1729,7 +1680,7 @@
      "year": 2025
     },
     {
-     "title": "Display buy box content on UNISEX product page sticky - Desktop only",
+     "title": "Kept the buy box sticky on screen on desktop",
      "industry": "Apparel basics",
      "lift": 0.02,
      "device": "Desktop",
@@ -1737,80 +1688,72 @@
      "year": 2025
     },
     {
-     "title": "Add sticky add to cart button on product page",
+     "title": "Added a sticky Add to cart button on product pages",
      "industry": "Jewelry",
      "lift": 0.0115,
      "device": "Mobile",
      "days": 90,
      "year": 2024
+    },
+    {
+     "title": "Made the sticky Add to cart bar smaller on phones",
+     "industry": "Underwear & nightwear",
+     "lift": 0.0044,
+     "device": "Mobile",
+     "days": 44,
+     "year": 2025
     }
    ],
    "hypotheses": [
-    "IF the sticky ATC is displayed only after the user scrolls past the static ATC, THEN the ARPU will increase BECAUSE it reduces visual clutter initially, allowing users to focus on product details first (Cognitive Load Reduction).",
-    "IF we make the buy box content sticky on desktop devices, THEN the ARPU will increase, BECAUSE it provides a constant reminder of the product's value proposition, reinforcing the user's intent to purchase and utilizing the Consistency Principle, which posits that people are more likely to follow through with…"
+    "On phones we made the checkout button sticky on the cart page, so it stayed on screen while shoppers scrolled. The next step was always one tap away and more of them bought.",
+    "Once shoppers scrolled past the buy area, a sticky Add to cart button appeared. They could buy while reading the details without scrolling back up, so more added to cart.",
+    "On phones the sticky Add to cart bar appeared only once shoppers scrolled past the main button, so the page stayed clean at first. Revenue per visitor went up."
    ]
   },
   "sale-countdown": {
-   "wins": 29,
-   "fullWins": 23,
-   "brands": 9,
+   "wins": 17,
+   "fullWins": 14,
+   "brands": 7,
    "industries": [
     "Activewear",
     "Apparel basics",
     "Jewelry",
-    "Lifestyle",
-    "Nutrition",
     "Office supplies",
     "Pet health",
-    "Supplements"
+    "Supplements",
+    "Underwear & nightwear"
    ],
-   "recentWins": 12,
-   "measured": 21,
-   "medianLift": 0.0207,
-   "bestLift": 0.1062,
+   "recentWins": 6,
+   "measured": 13,
+   "medianLift": 0.0201,
+   "bestLift": 0.0625,
    "medianDays": 8,
-   "latest": "2026-05-19",
+   "latest": "2025-11-24",
    "pages": {
-    "Product page": 11,
-    "Cart": 7,
-    "Sitewide": 5,
-    "Collection page": 4,
-    "Checkout": 2
+    "Product page": 9,
+    "Sitewide": 3,
+    "Cart": 3,
+    "Checkout": 1,
+    "Collection page": 1
    },
    "liftSeries": [
     -0.0505,
-    -0.0034,
     0.0,
-    0.0018,
-    0.0041,
     0.0083,
     0.011,
     0.0115,
     0.0133,
-    0.0167,
     0.0195,
     0.0201,
     0.0214,
-    0.0214,
     0.0267,
-    0.0268,
-    0.0332,
-    0.0393,
+    0.0465,
     0.0544,
-    0.0625,
-    0.1062
+    0.0625
    ],
    "examples": [
     {
-     "title": "MAB - Add Black Friday-Discount Section to home page and collection page",
-     "industry": "Apparel basics",
-     "lift": 0.1062,
-     "device": "All devices",
-     "days": 3,
-     "year": 2021
-    },
-    {
-     "title": "Highlight add to cart button and savings inside add to cart button on product page - Sales Event Test",
+     "title": "Showed the savings inside the Add to cart button during a sale",
      "industry": "Activewear",
      "lift": 0.0625,
      "device": "All devices",
@@ -1818,7 +1761,7 @@
      "year": 2025
     },
     {
-     "title": "TON - Optimize Black Friday sales badge sitewide",
+     "title": "Made the Black Friday sale badge stand out on every page",
      "industry": "Office supplies",
      "lift": 0.0544,
      "device": "All devices",
@@ -1826,18 +1769,2221 @@
      "year": 2025
     },
     {
-     "title": "Add same day shipping timer on product page",
+     "title": "Showed a countdown to the end of the sale on product pages",
+     "industry": "Underwear & nightwear",
+     "lift": 0.0465,
+     "device": "All devices",
+     "days": 10,
+     "year": 2024
+    },
+    {
+     "title": "Highlighted the best price and the saving during a sale",
+     "industry": "Apparel basics",
+     "lift": 0.0267,
+     "device": "All devices",
+     "days": 8,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "During a sale we made the Add to cart button stand out and showed the amount saved right inside it, so the deal was impossible to miss. Revenue per visitor went up.",
+    "We showed a bold Black Friday sale badge across the store, reminding shoppers the deal is limited. More of them bought during the sale.",
+    "We showed on the product page how much time was left in the sale with a countdown timer. Knowing the deal was about to end, shoppers acted sooner and revenue per visitor went up."
+   ]
+  },
+  "quality-highlights": {
+   "wins": 12,
+   "fullWins": 12,
+   "brands": 8,
+   "industries": [
+    "Apparel basics",
+    "Fashion accessories",
+    "Fitness equipment",
+    "Food & drink",
+    "Footwear",
+    "Nutrition",
+    "Underwear & nightwear"
+   ],
+   "recentWins": 5,
+   "measured": 9,
+   "medianLift": 0.0574,
+   "bestLift": 0.1759,
+   "medianDays": 45,
+   "latest": "2026-08-18",
+   "pages": {
+    "Product page": 6,
+    "Sitewide": 5,
+    "Collection page": 1
+   },
+   "liftSeries": [
+    0.0232,
+    0.0235,
+    0.0284,
+    0.0388,
+    0.0574,
+    0.0695,
+    0.0833,
+    0.1569,
+    0.1759
+   ],
+   "examples": [
+    {
+     "title": "Showed how much period underwear absorbs",
+     "industry": "Underwear & nightwear",
+     "lift": 0.1759,
+     "device": "All devices",
+     "days": 98,
+     "year": 2026
+    },
+    {
+     "title": "Showed quality badges like \"100% organic cotton\" under the price",
+     "industry": "Apparel basics",
+     "lift": 0.1569,
+     "device": "All devices",
+     "days": 35,
+     "year": 2026
+    },
+    {
+     "title": "Added a short line under the product title",
+     "industry": "Food & drink",
+     "lift": 0.0833,
+     "device": "All devices",
+     "days": 65,
+     "year": 2023
+    },
+    {
+     "title": "Explained the product's quality right under the product title",
+     "industry": "Fashion accessories",
+     "lift": 0.0695,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Led the product page with the top benefits before the price",
+     "industry": "Nutrition",
+     "lift": 0.0574,
+     "device": "All devices",
+     "days": 36,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We clearly showed how much each pair absorbs, for example compared with tampons or by flow level. Shoppers could pick the right product with confidence, and revenue per visitor rose.",
+    "Right under the price we showed quality badges like \"100% organic cotton\", \"Made in EU\" and \"Long-lasting colour\". The price felt worth it next to the quality, and revenue per visitor went up.",
+    "We added a short subtitle under the product title that says what the product is and why it is good quality. Shoppers understood it at a glance, and more of them bought."
+   ]
+  },
+  "why-loved": {
+   "wins": 11,
+   "fullWins": 11,
+   "brands": 6,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Food & snacks",
+    "Footwear",
+    "Home & garden",
+    "Supplements"
+   ],
+   "recentWins": 3,
+   "measured": 9,
+   "medianLift": 0.0618,
+   "bestLift": 0.1801,
+   "medianDays": 42,
+   "latest": "2025-08-04",
+   "pages": {
+    "Product page": 9,
+    "Sitewide": 2
+   },
+   "liftSeries": [
+    0.0144,
+    0.0268,
+    0.0284,
+    0.0331,
+    0.0618,
+    0.0631,
+    0.0645,
+    0.0778,
+    0.1801
+   ],
+   "examples": [
+    {
+     "title": "Added a 'who it's for' section to product pages",
      "industry": "Supplements",
-     "lift": 0.0167,
+     "lift": 0.1801,
+     "device": "All devices",
+     "days": null,
+     "year": null
+    },
+    {
+     "title": "Added a quality promise section to the product page",
+     "industry": "Food & snacks",
+     "lift": 0.0778,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Added a section with feature callouts on the product page",
+     "industry": "Home & garden",
+     "lift": 0.0645,
+     "device": "All devices",
+     "days": 49,
+     "year": 2024
+    },
+    {
+     "title": "Explained the product with icons in a rich, visual section",
+     "industry": "Apparel basics",
+     "lift": 0.0618,
+     "device": "All devices",
+     "days": 21,
+     "year": 2020
+    },
+    {
+     "title": "Added a \"Why our shoes are so loved\" section on product pages",
+     "industry": "Footwear",
+     "lift": 0.0284,
+     "device": "All devices",
+     "days": 49,
+     "year": 2023
+    },
+    {
+     "title": "Added a rich visual content section to product pages",
+     "industry": "Activewear",
+     "lift": 0.0268,
+     "device": "All devices",
+     "days": 42,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We added a short section explaining who the product is for. Shoppers quickly saw that it fits their needs, so more of them bought.",
+    "We added a short section on phones explaining the brand's quality promise. Shoppers saw why the products are worth the price, and revenue per visitor went up.",
+    "We added a new section that points out the product's standout features with short callouts. Shoppers noticed what makes it special, so the product felt more valuable and conversion rate went up."
+   ]
+  },
+  "product-tabs": {
+   "wins": 10,
+   "fullWins": 10,
+   "brands": 6,
+   "industries": [
+    "Apparel basics",
+    "Fashion accessories",
+    "Footwear",
+    "Pet health",
+    "Supplements"
+   ],
+   "recentWins": 2,
+   "measured": 6,
+   "medianLift": 0.0183,
+   "bestLift": 0.048,
+   "medianDays": 53,
+   "latest": "2026-04-27",
+   "pages": {
+    "Product page": 6,
+    "Sitewide": 3,
+    "Collection page": 1
+   },
+   "liftSeries": [
+    0.0125,
+    0.0146,
+    0.0151,
+    0.0214,
+    0.0371,
+    0.048
+   ],
+   "examples": [
+    {
+     "title": "Refreshed the bestselling products section on the home page",
+     "industry": "Apparel basics",
+     "lift": 0.048,
+     "device": "All devices",
+     "days": 61,
+     "year": 2023
+    },
+    {
+     "title": "Added a women / men toggle to the home page bestseller slider",
+     "industry": "Footwear",
+     "lift": 0.0371,
+     "device": "All devices",
+     "days": 60,
+     "year": 2024
+    },
+    {
+     "title": "Let shoppers pick a variant and add to cart on the collection page",
+     "industry": "Fashion accessories",
+     "lift": 0.0214,
+     "device": "All devices",
+     "days": 49,
+     "year": 2026
+    }
+   ],
+   "hypotheses": [
+    "We cleaned up the layout and text of the bestselling products section on the home page so shoppers could scan it more easily. More of them clicked through and bought.",
+    "We added a women / men toggle to the bestseller slider on the home page and linked each product straight to its product page. Shoppers found relevant products faster and bought more.",
+    "We added a variant switch and an Add to cart button right on the collection page. Shoppers could quick-add without opening each product, and revenue per visitor went up."
+   ]
+  },
+  "promo-banner": {
+   "wins": 11,
+   "fullWins": 9,
+   "brands": 8,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Food & snacks",
+    "Footwear",
+    "Luxury fashion",
+    "Pet health",
+    "Underwear & nightwear"
+   ],
+   "recentWins": 6,
+   "measured": 8,
+   "medianLift": 0.0319,
+   "bestLift": 0.0946,
+   "medianDays": 42,
+   "latest": "2026-10-01",
+   "pages": {
+    "Collection page": 7,
+    "Sitewide": 3,
+    "Product page": 1
+   },
+   "liftSeries": [
+    0.0084,
+    0.0124,
+    0.015,
+    0.029,
+    0.0347,
+    0.047,
+    0.0527,
+    0.0946
+   ],
+   "examples": [
+    {
+     "title": "Tested different campaign banners for a birthday sale",
+     "industry": "Apparel basics",
+     "lift": 0.0946,
+     "device": "All devices",
+     "days": 6,
+     "year": 2026
+    },
+    {
+     "title": "Added a promo tile inside the collection page product grid",
+     "industry": "Food & snacks",
+     "lift": 0.0527,
+     "device": "All devices",
+     "days": 49,
+     "year": 2026
+    },
+    {
+     "title": "Added a promo tile with a button inside the collection page grid",
+     "industry": "Luxury fashion",
+     "lift": 0.047,
+     "device": "All devices",
+     "days": 46,
+     "year": 2026
+    },
+    {
+     "title": "Added a banner at the top of collection pages",
+     "industry": "Activewear",
+     "lift": 0.0347,
+     "device": "All devices",
+     "days": 42,
+     "year": 2025
+    },
+    {
+     "title": "Announced newly added sale items in the sale banner",
+     "industry": "Underwear & nightwear",
+     "lift": 0.029,
+     "device": "Desktop",
+     "days": 35,
+     "year": 2026
+    },
+    {
+     "title": "Updated the sale banner and the sale element on the product page",
+     "industry": "Footwear",
+     "lift": 0.015,
+     "device": "All devices",
+     "days": 60,
+     "year": 2024
+    }
+   ],
+   "hypotheses": [
+    "We tried three versions of the campaign banner at the top of collection pages: product-led, message-led and model photos. The winning banner got more shoppers browsing and buying.",
+    "We placed a promo tile between the products in the collection grid that pointed shoppers to a better-value option. More shoppers picked the bigger items, and revenue per visitor went up.",
+    "We placed an eye-catching promo tile with a clear button between the products on the collection page. It grabbed attention and moved shoppers on, lifting revenue per visitor."
+   ]
+  },
+  "price-per-unit": {
+   "wins": 5,
+   "fullWins": 5,
+   "brands": 5,
+   "industries": [
+    "Apparel basics",
+    "Fitness equipment",
+    "Food & drink",
+    "Nutrition",
+    "Supplements"
+   ],
+   "recentWins": 1,
+   "measured": 4,
+   "medianLift": 0.0766,
+   "bestLift": 0.1293,
+   "medianDays": 28,
+   "latest": "2026-07-02",
+   "pages": {
+    "Sitewide": 2,
+    "Product page": 2,
+    "Collection page": 1
+   },
+   "liftSeries": [
+    0.0107,
+    0.0363,
+    0.1169,
+    0.1293
+   ],
+   "examples": [
+    {
+     "title": "Showed the price difference between sizes on the product page",
+     "industry": "Fitness equipment",
+     "lift": 0.1293,
+     "device": "All devices",
+     "days": 21,
+     "year": 2025
+    },
+    {
+     "title": "Showed the price per portion next to the price",
+     "industry": "Supplements",
+     "lift": 0.1169,
+     "device": "All devices",
+     "days": 42,
+     "year": 2023
+    },
+    {
+     "title": "Showed the price per pair under the price",
+     "industry": "Apparel basics",
+     "lift": 0.0363,
+     "device": "All devices",
+     "days": 10,
+     "year": 2021
+    },
+    {
+     "title": "Showed the price per day on a juice cleanse collection page",
+     "industry": "Food & drink",
+     "lift": 0.0107,
+     "device": "All devices",
+     "days": 88,
+     "year": 2023
+    }
+   ],
+   "hypotheses": [
+    "We showed how little more the bigger size costs compared to the smaller one. The small price difference felt like a good deal, so more shoppers picked the larger size.",
+    "Next to the price we showed what one portion costs. A small per-portion price made the product feel better value, and more shoppers bought.",
+    "Under the price of multi-packs we showed the price per pair, so shoppers saw how little each pair costs. Revenue per visitor went up."
+   ]
+  },
+  "expert-pick": {
+   "wins": 6,
+   "fullWins": 5,
+   "brands": 5,
+   "industries": [
+    "Fitness equipment",
+    "Oral care",
+    "Supplements",
+    "Toys & hobby",
+    "Travel"
+   ],
+   "recentWins": 4,
+   "measured": 2,
+   "medianLift": 0.0583,
+   "bestLift": 0.091,
+   "medianDays": 45,
+   "latest": "2026-09-02",
+   "pages": {
+    "Product page": 3,
+    "Sitewide": 3
+   },
+   "liftSeries": [
+    0.0256,
+    0.091
+   ],
+   "examples": [
+    {
+     "title": "Added a \"recommended by experts\" badge on selected product pages",
+     "industry": "Supplements",
+     "lift": 0.091,
+     "device": "All devices",
+     "days": 42,
+     "year": 2024
+    },
+    {
+     "title": "Added a staff expert's quote with photo to product pages",
+     "industry": "Toys & hobby",
+     "lift": 0.0256,
+     "device": "All devices",
+     "days": 52,
+     "year": 2026
+    }
+   ],
+   "hypotheses": [
+    "We added a badge showing the product is recommended by experts, so shoppers trusted it more. Revenue per visitor went up.",
+    "We added a photo and a personal quote from a staff specialist for that kind of product, so shoppers got advice from someone who knows. Revenue per visitor went up.",
+    "We showed a short recommendation from an expert on the product page, so unsure shoppers could lean on someone who knows. It won the test."
+   ]
+  },
+  "press-logos": {
+   "wins": 3,
+   "fullWins": 2,
+   "brands": 3,
+   "industries": [
+    "Apparel basics",
+    "Oral care",
+    "Travel"
+   ],
+   "recentWins": 2,
+   "measured": 1,
+   "medianLift": 0.0099,
+   "bestLift": 0.0099,
+   "medianDays": 42,
+   "latest": "2026-01-29",
+   "pages": {
+    "Sitewide": 3
+   },
+   "liftSeries": [
+    0.0099
+   ],
+   "examples": [],
+   "hypotheses": [
+    "We marked products that had been on TV, so shoppers saw them as well known and popular. Revenue per visitor went up.",
+    "We moved the expert section higher on the home page and added expert profiles, quotes, media logos and test-winner seals, so visitors trusted the products sooner. It won the test.",
+    "We showed trust badges and logos of well-known media at the top of the enquiry form. First-time visitors felt safer, and more of them signed up."
+   ]
+  },
+  "certified-seals": {
+   "wins": 4,
+   "fullWins": 4,
+   "brands": 4,
+   "industries": [
+    "Food & drink",
+    "Home & garden",
+    "Oral care",
+    "Pet health"
+   ],
+   "recentWins": 2,
+   "measured": 2,
+   "medianLift": 0.0258,
+   "bestLift": 0.029,
+   "medianDays": 54,
+   "latest": "2025-12-22",
+   "pages": {
+    "Product page": 3,
+    "Sitewide": 1
+   },
+   "liftSeries": [
+    0.0225,
+    0.029
+   ],
+   "examples": [
+    {
+     "title": "Added a safety-certification logo to product pages",
+     "industry": "Home & garden",
+     "lift": 0.029,
+     "device": "All devices",
+     "days": 48,
+     "year": 2025
+    },
+    {
+     "title": "Showed an official certificate on the main product image",
+     "industry": "Food & drink",
+     "lift": 0.0225,
+     "device": "All devices",
+     "days": 94,
+     "year": 2024
+    }
+   ],
+   "hypotheses": [
+    "We showed an independent safety-certification logo on the product page, so shoppers trusted the quality and safety of what they were buying. Revenue per visitor went up.",
+    "We added an official certificate to the main product image, so shoppers trusted the product's quality from the first look. Revenue per visitor went up.",
+    "We moved the expert section higher on the home page and added expert profiles, quotes, media logos and test-winner seals, so visitors trusted the products sooner. It won the test."
+   ]
+  },
+  "store-rating": {
+   "wins": 4,
+   "fullWins": 4,
+   "brands": 4,
+   "industries": [
+    "Activewear",
+    "Fashion accessories",
+    "Jewelry",
+    "Nutrition"
+   ],
+   "recentWins": 3,
+   "measured": 3,
+   "medianLift": 0.0254,
+   "bestLift": 0.0938,
+   "medianDays": 47,
+   "latest": "2025-11-27",
+   "pages": {
+    "Product page": 1,
+    "Sitewide": 1,
+    "Navigation": 1,
+    "Cart": 1
+   },
+   "liftSeries": [
+    0.0149,
+    0.0254,
+    0.0938
+   ],
+   "examples": [
+    {
+     "title": "Added a section with store reviews and the overall rating to the product page",
+     "industry": "Jewelry",
+     "lift": 0.0254,
+     "device": "All devices",
+     "days": 76,
+     "year": 2023
+    },
+    {
+     "title": "Added a reviews widget that stays visible on every page",
+     "industry": "Fashion accessories",
+     "lift": 0.0149,
+     "device": "All devices",
+     "days": 53,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We added a section with the store's average rating and eight real customer reviews to the product page, so shoppers could see others trusted the store. Revenue per visitor went up.",
+    "We added a small sticky reviews widget across the store. Shoppers could check customer ratings at any moment they hesitated, and both conversion rate and revenue per visitor rose.",
+    "We showed the shop's customer reviews and star rating in the header bar at the top of every page on phones. Shoppers trusted the brand sooner, and revenue per visitor went up."
+   ]
+  },
+  "popularity-badge": {
+   "wins": 3,
+   "fullWins": 3,
+   "brands": 3,
+   "industries": [
+    "Home & living",
+    "Office supplies",
+    "Tableware"
+   ],
+   "recentWins": 2,
+   "measured": 2,
+   "medianLift": 0.0995,
+   "bestLift": 0.0995,
+   "medianDays": 48,
+   "latest": "2025-12-01",
+   "pages": {
+    "Product page": 2,
+    "Sitewide": 1
+   },
+   "liftSeries": [
+    -0.0416,
+    0.0995
+   ],
+   "examples": [
+    {
+     "title": "Showed how many shoppers chose compatible products",
+     "industry": "Office supplies",
+     "lift": 0.0995,
      "device": "All devices",
      "days": 49,
      "year": 2025
     }
    ],
    "hypotheses": [
-    "IF we highlight the add to cart button and display savings inside the ATC button on the PDP during a sales event, THEN the ARPU will increase, BECAUSE the increased visibility and perceived value enhance the urgency and attractiveness of the purchase, leveraging the scarcity and urgency principles.",
-    "IF we add a prominent Black Friday sales badge across the entire website, THEN the average revenue per user will increase, BECAUSE the badge emphasizes urgency and scarcity, which encourages impulse buying (Scarcity Principle).",
-    "IF urgency messaging is added to the cart drawer, THEN the ARPU will increase, BECAUSE it leverages the scarcity principle, prompting users to make quicker purchasing decisions to avoid missing out."
+    "We added a small badge on product pages saying how many shoppers picked a compatible option. Seeing others make the same choice gave shoppers confidence, and revenue per visitor went up.",
+    "We added \"Top\" badges to the most popular products, so shoppers had a quick hint about what others chose. It won the test.",
+    "We showed the review count and a badge saying how many customers love the shop. Seeing so many happy customers built trust and revenue per visitor rose."
+   ]
+  },
+  "customer-photos": {
+   "wins": 4,
+   "fullWins": 2,
+   "brands": 3,
+   "industries": [
+    "Activewear",
+    "Jewelry",
+    "Toys & hobby"
+   ],
+   "recentWins": 3,
+   "measured": 1,
+   "medianLift": 0.0144,
+   "bestLift": 0.0144,
+   "medianDays": 49,
+   "latest": "2026-09-30",
+   "pages": {
+    "Collection page": 2,
+    "Product page": 2
+   },
+   "liftSeries": [
+    0.0144
+   ],
+   "examples": [
+    {
+     "title": "Added styled look photos to collection pages",
+     "industry": "Jewelry",
+     "lift": 0.0144,
+     "device": "All devices",
+     "days": 85,
+     "year": 2024
+    }
+   ],
+   "hypotheses": [
+    "We showed photos of products being worn on the collection page, so shoppers could picture them in real life. Revenue per visitor went up.",
+    "We showed photos from real customers on collection pages, so shoppers saw the products on people like them. It won the test.",
+    "We added images with customer quotes to the product gallery. Real reviews right where shoppers decide broke up the gallery and built trust, so more of them bought."
+   ]
+  },
+  "personal-welcome": {
+   "wins": 2,
+   "fullWins": 2,
+   "brands": 1,
+   "industries": [
+    "Apparel basics"
+   ],
+   "recentWins": 2,
+   "measured": 1,
+   "medianLift": 0.0257,
+   "bestLift": 0.0257,
+   "medianDays": 38,
+   "latest": "2025-12-03",
+   "pages": {
+    "Cart": 1,
+    "Sitewide": 1
+   },
+   "liftSeries": [
+    0.0257
+   ],
+   "examples": [
+    {
+     "title": "Greeted returning shoppers by their first name",
+     "industry": "Apparel basics",
+     "lift": 0.0257,
+     "device": "All devices",
+     "days": 35,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We greeted known shoppers by their first name across the store, so the visit felt personal from the first second. Revenue per visitor went up.",
+    "After shoppers added something to the cart, we showed them a short personal message, so the moment felt warmer and more rewarding. It won the test."
+   ]
+  },
+  "size-guide": {
+   "wins": 17,
+   "fullWins": 16,
+   "brands": 9,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Fitness equipment",
+    "Footwear",
+    "Jewelry",
+    "Lingerie",
+    "Retail",
+    "Sports apparel",
+    "Supplements"
+   ],
+   "recentWins": 6,
+   "measured": 10,
+   "medianLift": 0.0226,
+   "bestLift": 0.1505,
+   "medianDays": 36,
+   "latest": "2026-06-26",
+   "pages": {
+    "Product page": 17
+   },
+   "liftSeries": [
+    0.0052,
+    0.0139,
+    0.0151,
+    0.0201,
+    0.0222,
+    0.023,
+    0.0385,
+    0.0483,
+    0.1,
+    0.1505
+   ],
+   "examples": [
+    {
+     "title": "Gave the size guide link a clearer name on the product page",
+     "industry": "Sports apparel",
+     "lift": 0.1505,
+     "device": "All devices",
+     "days": 36,
+     "year": 2023
+    },
+    {
+     "title": "Swapped the size chart for an interactive size finder on the product page",
+     "industry": "Activewear",
+     "lift": 0.1,
+     "device": "All devices",
+     "days": 42,
+     "year": 2025
+    },
+    {
+     "title": "Replaced a broken size tool with a working one next to the size picker",
+     "industry": "Lingerie",
+     "lift": 0.0201,
+     "device": "All devices",
+     "days": 28,
+     "year": 2026
+    },
+    {
+     "title": "Showed a fit scale from customer reviews next to the size picker",
+     "industry": "Footwear",
+     "lift": 0.0052,
+     "device": "All devices",
+     "days": 42,
+     "year": 2023
+    }
+   ],
+   "hypotheses": [
+    "We renamed the size guide link so shoppers instantly saw where to check their size and fit. More of them found the right size and bought.",
+    "Instead of a size chart, the \"Find my size\" link opened a size finder that suggests the right fit. Shoppers found their size faster and with less doubt, so more of them bought.",
+    "We replaced a broken fit tool with a working one and put a single size guide link right next to the size choice. Shoppers felt sure about their size, so more of them bought."
+   ]
+  },
+  "free-returns": {
+   "wins": 9,
+   "fullWins": 7,
+   "brands": 7,
+   "industries": [
+    "Apparel basics",
+    "Fitness equipment",
+    "Footwear",
+    "Home & garden",
+    "Lifestyle",
+    "Oral care",
+    "Travel"
+   ],
+   "recentWins": 5,
+   "measured": 5,
+   "medianLift": 0.0385,
+   "bestLift": 0.0742,
+   "medianDays": 28,
+   "latest": "2026-06-29",
+   "pages": {
+    "Cart": 3,
+    "Sitewide": 3,
+    "Product page": 2,
+    "Checkout": 1
+   },
+   "liftSeries": [
+    0.0298,
+    0.0304,
+    0.0385,
+    0.0553,
+    0.0742
+   ],
+   "examples": [
+    {
+     "title": "Highlighted the 100-day trial in the cart",
+     "industry": "Lifestyle",
+     "lift": 0.0742,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Showed \"free shipping & returns\" next to the price on product pages",
+     "industry": "Apparel basics",
+     "lift": 0.0553,
+     "device": "All devices",
+     "days": 8,
+     "year": 2021
+    },
+    {
+     "title": "Swapped express shipping for free returns in the benefits list",
+     "industry": "Footwear",
+     "lift": 0.0385,
+     "device": "All devices",
+     "days": 28,
+     "year": 2023
+    },
+    {
+     "title": "Added payment icons, delivery and return info to the side cart",
+     "industry": "Home & garden",
+     "lift": 0.0298,
+     "device": "All devices",
+     "days": 48,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We highlighted the 100-day trial in the cart, so buying felt risk-free at the last step. Revenue per visitor went up.",
+    "We added \"free shipping & free returns\" right next to the price on the product page, so shoppers knew there were no extra costs or risk. More of them bought.",
+    "In the benefits list on the product page we replaced express shipping with free returns, a stronger reason to buy. Revenue per visitor went up."
+   ]
+  },
+  "care-guide": {
+   "wins": 2,
+   "fullWins": 2,
+   "brands": 2,
+   "industries": [
+    "Home & garden",
+    "Supplements"
+   ],
+   "recentWins": 1,
+   "measured": 2,
+   "medianLift": 0.1663,
+   "bestLift": 0.2706,
+   "medianDays": 49,
+   "latest": "2025-08-26",
+   "pages": {
+    "Product page": 2
+   },
+   "liftSeries": [
+    0.0621,
+    0.2706
+   ],
+   "examples": [
+    {
+     "title": "Showed how to take the product (intake and dosage) on product pages",
+     "industry": "Supplements",
+     "lift": 0.2706,
+     "device": "All devices",
+     "days": null,
+     "year": null
+    },
+    {
+     "title": "Added a cleaning guide to product pages",
+     "industry": "Home & garden",
+     "lift": 0.0621,
+     "device": "Mobile",
+     "days": 49,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We explained clearly how and how much to take, so shoppers knew exactly how the product fits their day. Revenue per visitor went up.",
+    "We added a short, foldable guide on how to clean and care for the product, so shoppers stopped worrying about how long it would last. Revenue per visitor went up."
+   ]
+  },
+  "results-timeline": {
+   "wins": 3,
+   "fullWins": 2,
+   "brands": 3,
+   "industries": [
+    "Food & drink",
+    "Nutrition",
+    "Toys & hobby"
+   ],
+   "recentWins": 2,
+   "measured": 2,
+   "medianLift": 0.0142,
+   "bestLift": 0.0183,
+   "medianDays": 49,
+   "latest": "2026-10-06",
+   "pages": {
+    "Product page": 2,
+    "Sitewide": 1
+   },
+   "liftSeries": [
+    0.0101,
+    0.0183
+   ],
+   "examples": [
+    {
+     "title": "Reworked the day-by-day timeline on product pages",
+     "industry": "Food & drink",
+     "lift": 0.0183,
+     "device": "All devices",
+     "days": 49,
+     "year": 2023
+    }
+   ],
+   "hypotheses": [
+    "We reworked the timeline that shows what happens day by day, so shoppers knew what to expect. Revenue per visitor went up.",
+    "We showed a timeline of what changes to expect in the first 30 days, so shoppers had clear, realistic expectations and committed. Revenue per visitor went up.",
+    "We showed how the pieces of a set build on each other and what the end result looks like, so shoppers saw the full picture and planned more. It won the test."
+   ]
+  },
+  "whats-inside": {
+   "wins": 6,
+   "fullWins": 6,
+   "brands": 4,
+   "industries": [
+    "Apparel basics",
+    "Fitness equipment",
+    "Food & drink",
+    "Pet health"
+   ],
+   "recentWins": 4,
+   "measured": 3,
+   "medianLift": 0.042,
+   "bestLift": 0.1042,
+   "medianDays": 42,
+   "latest": "2026-06-11",
+   "pages": {
+    "Product page": 4,
+    "Cart": 1,
+    "Sitewide": 1
+   },
+   "liftSeries": [
+    0.0109,
+    0.042,
+    0.1042
+   ],
+   "examples": [
+    {
+     "title": "Explained every included attachment on the product page",
+     "industry": "Fitness equipment",
+     "lift": 0.1042,
+     "device": "All devices",
+     "days": 48,
+     "year": 2025
+    },
+    {
+     "title": "Explained what's inside each bundle on the product page",
+     "industry": "Food & drink",
+     "lift": 0.042,
+     "device": "All devices",
+     "days": 55,
+     "year": 2024
+    },
+    {
+     "title": "Showed bundles in the cart drawer with one image and a list of what's inside",
+     "industry": "Apparel basics",
+     "lift": 0.0109,
+     "device": "All devices",
+     "days": 35,
+     "year": 2026
+    }
+   ],
+   "hypotheses": [
+    "We explained each attachment that comes in the box, so shoppers understood everything they would get. Revenue per visitor went up.",
+    "We added a clear description of what each bundle contains on the product page. Shoppers saw the full value of the bundle and revenue per visitor went up.",
+    "We showed each bundle in the side cart as one item with a bundle image and a list of what it contains. Shoppers understood their bundle better, removed fewer items and spent more."
+   ]
+  },
+  "option-guide": {
+   "wins": 4,
+   "fullWins": 4,
+   "brands": 4,
+   "industries": [
+    "Fitness equipment",
+    "Food & drink",
+    "Nutrition",
+    "Pet health"
+   ],
+   "recentWins": 3,
+   "measured": 2,
+   "medianLift": 0.0607,
+   "bestLift": 0.0713,
+   "medianDays": 49,
+   "latest": "2026-07-27",
+   "pages": {
+    "Product page": 3,
+    "Sitewide": 1
+   },
+   "liftSeries": [
+    0.0502,
+    0.0713
+   ],
+   "examples": [
+    {
+     "title": "Explained the quantity choice better with clearer button text",
+     "industry": "Food & drink",
+     "lift": 0.0713,
+     "device": "All devices",
+     "days": 113,
+     "year": 2024
+    },
+    {
+     "title": "Highlighted the firmness options instead of the trial on product pages",
+     "industry": "Fitness equipment",
+     "lift": 0.0502,
+     "device": "All devices",
+     "days": 50,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We rewrote the button text so shoppers understood exactly what quantity or pack size they were choosing. With less confusion, more of them bought.",
+    "We explained the different firmness options more clearly and gave the trial less space, so shoppers picked the right option with confidence. Revenue per visitor went up.",
+    "Below the quantity selector we added a short guide on how many to buy for different needs. Instead of defaulting to the smallest pack, more shoppers chose larger quantities."
+   ]
+  },
+  "spec-meters": {
+   "wins": 4,
+   "fullWins": 4,
+   "brands": 3,
+   "industries": [
+    "Activewear",
+    "Toys & hobby",
+    "Underwear & nightwear"
+   ],
+   "recentWins": 4,
+   "measured": 3,
+   "medianLift": 0.0585,
+   "bestLift": 0.1759,
+   "medianDays": 43,
+   "latest": "2026-08-18",
+   "pages": {
+    "Product page": 2,
+    "Collection page": 1,
+    "Sitewide": 1
+   },
+   "liftSeries": [
+    0.0293,
+    0.0585,
+    0.1759
+   ],
+   "examples": [
+    {
+     "title": "Showed how much period underwear absorbs",
+     "industry": "Underwear & nightwear",
+     "lift": 0.1759,
+     "device": "All devices",
+     "days": 98,
+     "year": 2026
+    },
+    {
+     "title": "Showed the support level of each sports bra on product pages",
+     "industry": "Activewear",
+     "lift": 0.0585,
+     "device": "All devices",
+     "days": 42,
+     "year": 2025
+    },
+    {
+     "title": "Showed the key product facts right under the price",
+     "industry": "Toys & hobby",
+     "lift": 0.0293,
+     "device": "All devices",
+     "days": 44,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We clearly showed how much each pair absorbs, for example compared with tampons or by flow level. Shoppers could pick the right product with confidence, and revenue per visitor rose.",
+    "We added a clear support level to each sports bra, so shoppers could tell at once which one suits their sport. Revenue per visitor went up.",
+    "We moved the key facts, like size and piece count, right under the price and buy button, so shoppers had what they needed in the first view. Revenue per visitor went up."
+   ]
+  },
+  "scenario-switcher": {
+   "wins": 5,
+   "fullWins": 5,
+   "brands": 2,
+   "industries": [
+    "Activewear",
+    "Fitness equipment"
+   ],
+   "recentWins": 2,
+   "measured": 4,
+   "medianLift": 0.0107,
+   "bestLift": 0.0544,
+   "medianDays": 49,
+   "latest": "2025-09-04",
+   "pages": {
+    "Product page": 4,
+    "Sitewide": 1
+   },
+   "liftSeries": [
+    -0.0129,
+    0.0008,
+    0.0107,
+    0.0544
+   ],
+   "examples": [
+    {
+     "title": "Improved the sleep-position slider on product pages",
+     "industry": "Fitness equipment",
+     "lift": 0.0544,
+     "device": "All devices",
+     "days": 48,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We simplified the slider that shows each sleep position, so shoppers quickly understood how the product helps in their position. Revenue per visitor went up.",
+    "On the pictures of each sleep position we added a small badge showing the right posture, so shoppers saw it works for the way they sleep. Revenue per visitor went up.",
+    "We showed the section about sleep positions more prominently, so shoppers saw sooner that the product suits the way they sleep. It won the test."
+   ]
+  },
+  "compatibility-check": {
+   "wins": 3,
+   "fullWins": 3,
+   "brands": 1,
+   "industries": [
+    "Office supplies"
+   ],
+   "recentWins": 2,
+   "measured": 2,
+   "medianLift": 0.0375,
+   "bestLift": 0.0568,
+   "medianDays": 49,
+   "latest": "2026-05-07",
+   "pages": {
+    "Collection page": 1,
+    "Product page": 1,
+    "Cart": 1
+   },
+   "liftSeries": [
+    0.0182,
+    0.0568
+   ],
+   "examples": [
+    {
+     "title": "Showed key compatibility benefits right at the top of the product page",
+     "industry": "Office supplies",
+     "lift": 0.0568,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We listed the key benefits, like guaranteed compatibility with the shopper's printer, at the top of the product page. Answering doubts early meant more shoppers bought.",
+    "We made it clear on collection pages which device each product fits, so shoppers picked the right one without opening every product. Revenue per visitor went up.",
+    "Near Add to cart we explained in one line why the product fits the shopper's device, so they bought without fear of a wrong fit. It won the test."
+   ]
+  },
+  "info-tooltips": {
+   "wins": 3,
+   "fullWins": 3,
+   "brands": 3,
+   "industries": [
+    "Apparel basics",
+    "Office supplies",
+    "Travel"
+   ],
+   "recentWins": 2,
+   "measured": 0,
+   "medianLift": null,
+   "bestLift": null,
+   "medianDays": 14,
+   "latest": "2026-07-21",
+   "pages": {
+    "Product page": 1,
+    "Collection page": 1,
+    "Sitewide": 1
+   },
+   "liftSeries": [],
+   "examples": [],
+   "hypotheses": [
+    "We added small info icons that explain key terms right where shoppers read them, so questions got answered without leaving the page. It won the test.",
+    "We added short tooltips explaining badges such as compatible, guarantee, delivery and returns, so shoppers understood them without leaving the page. It won the test.",
+    "Right where people entered their contact details, we explained what they would get in return, so they felt in control and finished the step. It won the test."
+   ]
+  },
+  "pickup-highlight": {
+   "wins": 3,
+   "fullWins": 3,
+   "brands": 1,
+   "industries": [
+    "Retail"
+   ],
+   "recentWins": 3,
+   "measured": 2,
+   "medianLift": 0.0596,
+   "bestLift": 0.0653,
+   "medianDays": 49,
+   "latest": "2026-08-10",
+   "pages": {
+    "Product page": 2,
+    "Cart": 1
+   },
+   "liftSeries": [
+    0.054,
+    0.0653
+   ],
+   "examples": [
+    {
+     "title": "Made store pick-up more prominent in the buy box",
+     "industry": "Retail",
+     "lift": 0.0653,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We made the store pick-up option stand out next to the buy button, so shoppers who wanted their item today saw it at once. Revenue per visitor went up.",
+    "We built the quick pick-up option into the buy box, so shoppers saw and understood it right next to the buy button. Revenue per visitor went up.",
+    "We made it simple to switch from home delivery to store pick-up in the cart, so shoppers could choose the faster option without frustration. It won the test."
+   ]
+  },
+  "atc-cheer": {
+   "wins": 8,
+   "fullWins": 8,
+   "brands": 6,
+   "industries": [
+    "Apparel basics",
+    "Footwear",
+    "Home & garden",
+    "Luxury fashion",
+    "Sneakers & streetwear",
+    "Tableware"
+   ],
+   "recentWins": 2,
+   "measured": 7,
+   "medianLift": 0.0187,
+   "bestLift": 0.0354,
+   "medianDays": 43,
+   "latest": "2025-12-03",
+   "pages": {
+    "Cart": 6,
+    "Sitewide": 1,
+    "Product page": 1
+   },
+   "liftSeries": [
+    0.0176,
+    0.0176,
+    0.0182,
+    0.0187,
+    0.0261,
+    0.0333,
+    0.0354
+   ],
+   "examples": [
+    {
+     "title": "Added a personal, encouraging message during shopping",
+     "industry": "Home & garden",
+     "lift": 0.0354,
+     "device": "All devices",
+     "days": 48,
+     "year": 2024
+    },
+    {
+     "title": "Added a cheering message to the cart",
+     "industry": "Tableware",
+     "lift": 0.0333,
+     "device": "All devices",
+     "days": 21,
+     "year": 2024
+    },
+    {
+     "title": "Added a playful animation when a product is added to cart",
+     "industry": "Sneakers & streetwear",
+     "lift": 0.0261,
+     "device": "All devices",
+     "days": 44,
+     "year": 2023
+    },
+    {
+     "title": "Improved the add-to-cart notification",
+     "industry": "Luxury fashion",
+     "lift": 0.0187,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Showed an encouraging message after shoppers click Add to cart",
+     "industry": "Footwear",
+     "lift": 0.0182,
+     "device": "All devices",
+     "days": 97,
+     "year": 2023
+    },
+    {
+     "title": "Showed an encouraging message after adding to cart",
+     "industry": "Apparel basics",
+     "lift": 0.0176,
+     "device": "All devices",
+     "days": 33,
+     "year": 2021
+    }
+   ],
+   "hypotheses": [
+    "We added a friendly message that acknowledged each shopper's progress toward their order. Feeling noticed made them more ready to buy, and the conversion rate rose.",
+    "We added a friendly, encouraging message in the cart drawer that cheers shoppers on, which made them feel good about their choice. More of them went on to checkout.",
+    "We played a short, playful animation when a product went into the cart, so adding felt fun and clearly confirmed. Revenue per visitor went up."
+   ]
+  },
+  "limited-edition": {
+   "wins": 3,
+   "fullWins": 3,
+   "brands": 2,
+   "industries": [
+    "Apparel basics",
+    "Toys & hobby"
+   ],
+   "recentWins": 1,
+   "measured": 2,
+   "medianLift": 0.0197,
+   "bestLift": 0.0303,
+   "medianDays": 58,
+   "latest": "2026-06-10",
+   "pages": {
+    "Product page": 3
+   },
+   "liftSeries": [
+    0.0091,
+    0.0303
+   ],
+   "examples": [
+    {
+     "title": "Added an honest \"last chance\" note near the price",
+     "industry": "Toys & hobby",
+     "lift": 0.0303,
+     "device": "All devices",
+     "days": 49,
+     "year": 2026
+    },
+    {
+     "title": "Highlighted limited-edition products on product pages",
+     "industry": "Apparel basics",
+     "lift": 0.0091,
+     "device": "All devices",
+     "days": 58,
+     "year": 2023
+    }
+   ],
+   "hypotheses": [
+    "Near the price and Add to cart we told shoppers when an item would not come back, so they acted before it was gone. Revenue per visitor went up.",
+    "We clearly marked limited-edition products on the product page, so shoppers knew these were special and wouldn't come back. Revenue per visitor went up.",
+    "We grouped the limited-edition colours in their own area, apart from the regular ones, so shoppers noticed they wouldn't be around for long. It won the test."
+   ]
+  },
+  "purchase-counter": {
+   "wins": 8,
+   "fullWins": 6,
+   "brands": 2,
+   "industries": [
+    "Apparel basics",
+    "Supplements"
+   ],
+   "recentWins": 1,
+   "measured": 7,
+   "medianLift": 0.0251,
+   "bestLift": 0.0667,
+   "medianDays": 42,
+   "latest": "2025-10-06",
+   "pages": {
+    "Product page": 7,
+    "Sitewide": 1
+   },
+   "liftSeries": [
+    -0.0554,
+    -0.0128,
+    0.009,
+    0.0132,
+    0.0251,
+    0.064,
+    0.0667
+   ],
+   "examples": [
+    {
+     "title": "Showed how many pre-orders a product already has (another range)",
+     "industry": "Apparel basics",
+     "lift": 0.0667,
+     "device": "All devices",
+     "days": 56,
+     "year": 2025
+    },
+    {
+     "title": "Showed how many times a product was bought in the last 30 days",
+     "industry": "Supplements",
+     "lift": 0.0132,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We showed the real number of pre-orders on another range of product pages, so shoppers saw how many people had already ordered. Revenue per visitor went up.",
+    "We showed how many times the product was bought in the last 30 days, once it passed a set number. Seeing it was popular made shoppers more confident, and revenue per visitor went up.",
+    "We showed the real number of pre-orders placed for a product, so shoppers saw that others had already decided to buy. Revenue per visitor went up."
+   ]
+  },
+  "cart-timer": {
+   "wins": 10,
+   "fullWins": 10,
+   "brands": 9,
+   "industries": [
+    "Activewear",
+    "Fitness equipment",
+    "Home & garden",
+    "Jewelry",
+    "Lifestyle",
+    "Pet health",
+    "Sports apparel",
+    "Underwear & nightwear"
+   ],
+   "recentWins": 3,
+   "measured": 6,
+   "medianLift": 0.0315,
+   "bestLift": 0.0569,
+   "medianDays": 45,
+   "latest": "2025-12-02",
+   "pages": {
+    "Cart": 10
+   },
+   "liftSeries": [
+    0.004,
+    0.0202,
+    0.031,
+    0.0321,
+    0.0393,
+    0.0569
+   ],
+   "examples": [
+    {
+     "title": "Added a scarcity message to the cart drawer",
+     "industry": "Jewelry",
+     "lift": 0.0569,
+     "device": "All devices",
+     "days": 31,
+     "year": 2023
+    },
+    {
+     "title": "Added an urgency message in the side cart",
+     "industry": "Activewear",
+     "lift": 0.0393,
+     "device": "All devices",
+     "days": 42,
+     "year": 2025
+    },
+    {
+     "title": "Told shoppers in the cart drawer that their items aren't reserved",
+     "industry": "Home & garden",
+     "lift": 0.031,
+     "device": "All devices",
+     "days": 53,
+     "year": 2025
+    },
+    {
+     "title": "Told shoppers in the cart that items are not reserved",
+     "industry": "Sports apparel",
+     "lift": 0.0202,
+     "device": "All devices",
+     "days": 103,
+     "year": 2024
+    },
+    {
+     "title": "Added an urgency message in the cart",
+     "industry": "Underwear & nightwear",
+     "lift": 0.004,
+     "device": "All devices",
+     "days": 55,
+     "year": 2024
+    }
+   ],
+   "hypotheses": [
+    "We showed a short message in the cart drawer that popular items are selling out and are not reserved, so shoppers didn't wait. Revenue per visitor went up.",
+    "The side cart reminded shoppers that items in the cart are not reserved and can sell out. That nudge to check out before stock runs out lifted revenue per visitor.",
+    "We added a short note in the side cart saying the items aren't reserved until checkout. Knowing stock could run out, shoppers finished their order sooner."
+   ]
+  },
+  "sale-tiles": {
+   "wins": 2,
+   "fullWins": 1,
+   "brands": 2,
+   "industries": [
+    "Activewear",
+    "Apparel basics"
+   ],
+   "recentWins": 1,
+   "measured": 1,
+   "medianLift": 0.1062,
+   "bestLift": 0.1062,
+   "medianDays": 6,
+   "latest": "2025-11-22",
+   "pages": {
+    "Collection page": 2
+   },
+   "liftSeries": [
+    0.1062
+   ],
+   "examples": [
+    {
+     "title": "Added a Black Friday discount section to the home and collection pages",
+     "industry": "Apparel basics",
+     "lift": 0.1062,
+     "device": "All devices",
+     "days": 3,
+     "year": 2021
+    }
+   ],
+   "hypotheses": [
+    "We added a clear Black Friday section showing the discount on the home page and collection pages. Shoppers saw the savings right away, and revenue per visitor went up.",
+    "During Black Friday we added a clickable section on the home and collection pages that let shoppers jump straight to products by discount level. Finding the best deals was easier, and they bought more."
+   ]
+  },
+  "free-gift-progress": {
+   "wins": 7,
+   "fullWins": 7,
+   "brands": 4,
+   "industries": [
+    "Apparel basics",
+    "Jewelry",
+    "Pet health",
+    "Supplements"
+   ],
+   "recentWins": 0,
+   "measured": 5,
+   "medianLift": 0.0332,
+   "bestLift": 0.065,
+   "medianDays": 37,
+   "latest": "2025-02-09",
+   "pages": {
+    "Cart": 7
+   },
+   "liftSeries": [
+    0.0199,
+    0.0252,
+    0.0332,
+    0.0401,
+    0.065
+   ],
+   "examples": [
+    {
+     "title": "Added a free gift to the cart",
+     "industry": "Supplements",
+     "lift": 0.065,
+     "device": "All devices",
+     "days": null,
+     "year": null
+    },
+    {
+     "title": "Added a hat as a free gift in the side cart",
+     "industry": "Apparel basics",
+     "lift": 0.0401,
+     "device": "All devices",
+     "days": 11,
+     "year": 2023
+    },
+    {
+     "title": "Made the free gift in the cart drawer look more valuable",
+     "industry": "Jewelry",
+     "lift": 0.0199,
+     "device": "All devices",
+     "days": 92,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We added a free gift to shoppers' carts, which made every order feel like more value. Revenue per visitor went up.",
+    "We added a hat as a free gift in the side cart, so shoppers felt rewarded for their order. Revenue per visitor went up.",
+    "We redesigned how the free gift shows in the cart drawer so its value was clear. Getting something for free made the order feel better and revenue per visitor went up."
+   ]
+  },
+  "subscribe-save": {
+   "wins": 6,
+   "fullWins": 6,
+   "brands": 4,
+   "industries": [
+    "Apparel basics",
+    "Food & snacks",
+    "Nutrition",
+    "Pet health"
+   ],
+   "recentWins": 4,
+   "measured": 2,
+   "medianLift": 0.0196,
+   "bestLift": 0.036,
+   "medianDays": 45,
+   "latest": "2026-07-02",
+   "pages": {
+    "Product page": 5,
+    "Cart": 1
+   },
+   "liftSeries": [
+    0.0033,
+    0.036
+   ],
+   "examples": [
+    {
+     "title": "Offered a subscription at a discount on selected product pages",
+     "industry": "Apparel basics",
+     "lift": 0.036,
+     "device": "All devices",
+     "days": 42,
+     "year": 2024
+    },
+    {
+     "title": "Made the subscription option clearer on selected product pages",
+     "industry": "Food & snacks",
+     "lift": 0.0033,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We let shoppers choose between buying once or subscribing at a lower price, so regular buyers got a better deal for coming back. Revenue per visitor went up.",
+    "We made the subscription option simpler and easier to understand, so more shoppers chose to buy regularly. Revenue per visitor went up.",
+    "In the cart we offered shoppers to switch to a subscription, so the better-value option was one tap away. It won the test."
+   ]
+  },
+  "added-popup": {
+   "wins": 7,
+   "fullWins": 6,
+   "brands": 6,
+   "industries": [
+    "Activewear",
+    "Apparel basics",
+    "Fashion accessories",
+    "Luxury fashion",
+    "Office supplies",
+    "Retail"
+   ],
+   "recentWins": 7,
+   "measured": 5,
+   "medianLift": 0.0856,
+   "bestLift": 0.1158,
+   "medianDays": 42,
+   "latest": "2026-09-21",
+   "pages": {
+    "Cart": 4,
+    "Product page": 3
+   },
+   "liftSeries": [
+    -0.0445,
+    0.0206,
+    0.0558,
+    0.1153,
+    0.1158
+   ],
+   "examples": [
+    {
+     "title": "Used a centred cart pop-up instead of the side cart on desktop",
+     "industry": "Office supplies",
+     "lift": 0.1158,
+     "device": "Desktop",
+     "days": 41,
+     "year": 2025
+    },
+    {
+     "title": "Tested a clearer 'added to cart' pop-up on the product page",
+     "industry": "Luxury fashion",
+     "lift": 0.1153,
+     "device": "All devices",
+     "days": 64,
+     "year": 2025
+    },
+    {
+     "title": "Showed a quantity selector right after adding to cart",
+     "industry": "Retail",
+     "lift": 0.0558,
+     "device": "All devices",
+     "days": 29,
+     "year": 2026
+    },
+    {
+     "title": "Showed a pop-up with matching products after Add to cart",
+     "industry": "Apparel basics",
+     "lift": 0.0206,
+     "device": "All devices",
+     "days": 42,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "After adding to cart on desktop, we showed a centred pop-up with two clear buttons instead of the side cart, so the next step was obvious. Revenue per visitor went up.",
+    "We made the pop-up that appears after Add to cart clearer, so shoppers knew what to do next. More of them went on to buy.",
+    "Right after a product was added to cart we offered a quantity selector, so shoppers buying for a project could add more without extra steps. Revenue per visitor went up."
+   ]
+  },
+  "shop-the-look": {
+   "wins": 4,
+   "fullWins": 2,
+   "brands": 2,
+   "industries": [
+    "Activewear",
+    "Apparel basics"
+   ],
+   "recentWins": 3,
+   "measured": 4,
+   "medianLift": 0.0202,
+   "bestLift": 0.0855,
+   "medianDays": 43,
+   "latest": "2025-12-19",
+   "pages": {
+    "Product page": 2,
+    "Collection page": 1,
+    "Sitewide": 1
+   },
+   "liftSeries": [
+    0.0014,
+    0.011,
+    0.0293,
+    0.0855
+   ],
+   "examples": [
+    {
+     "title": "Added a \"Shop the look\" button below Add to cart",
+     "industry": "Apparel basics",
+     "lift": 0.0855,
+     "device": "All devices",
+     "days": 69,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We put a \"Shop the look\" button right under Add to cart, so shoppers could get the whole outfit in one go. Revenue per visitor went up.",
+    "We added a section showing complete looks on the collection page, so shoppers found matching items without searching. Revenue per visitor went up.",
+    "On bestselling product pages we added a 'shop the look' section with items that go together. Ready-made outfits made it easy to buy more in one order."
+   ]
+  },
+  "cart-savings": {
+   "wins": 5,
+   "fullWins": 5,
+   "brands": 5,
+   "industries": [
+    "Apparel basics",
+    "Food & snacks",
+    "Jewelry",
+    "Sports apparel",
+    "Tableware"
+   ],
+   "recentWins": 1,
+   "measured": 4,
+   "medianLift": 0.0617,
+   "bestLift": 0.0786,
+   "medianDays": 42,
+   "latest": "2025-07-15",
+   "pages": {
+    "Cart": 5
+   },
+   "liftSeries": [
+    -0.0761,
+    0.0055,
+    0.0617,
+    0.0786
+   ],
+   "examples": [
+    {
+     "title": "Showed crossed-out original prices in the cart",
+     "industry": "Sports apparel",
+     "lift": 0.0786,
+     "device": "All devices",
+     "days": 74,
+     "year": 2024
+    },
+    {
+     "title": "Told shoppers about bulk discounts in the cart",
+     "industry": "Food & snacks",
+     "lift": 0.0617,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Showed the total savings in the cart",
+     "industry": "Jewelry",
+     "lift": 0.0055,
+     "device": "All devices",
+     "days": null,
+     "year": null
+    }
+   ],
+   "hypotheses": [
+    "We showed the original price crossed out next to the sale price in the cart, so shoppers saw how much they save. More of them checked out.",
+    "We showed in the cart how much shoppers save when they buy more, so each item felt cheaper. Shoppers added more and revenue per visitor went up.",
+    "We showed shoppers in the cart how much they were saving, so the deal stayed in mind right before checkout. It won the test."
+   ]
+  },
+  "second-item-offer": {
+   "wins": 3,
+   "fullWins": 3,
+   "brands": 2,
+   "industries": [
+    "Apparel basics",
+    "Food & snacks"
+   ],
+   "recentWins": 3,
+   "measured": 2,
+   "medianLift": 0.0447,
+   "bestLift": 0.0617,
+   "medianDays": 46,
+   "latest": "2026-04-09",
+   "pages": {
+    "Product page": 2,
+    "Cart": 1
+   },
+   "liftSeries": [
+    0.0278,
+    0.0617
+   ],
+   "examples": [
+    {
+     "title": "Told shoppers about bulk discounts in the cart",
+     "industry": "Food & snacks",
+     "lift": 0.0617,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Offered a discount on a second item on the product page",
+     "industry": "Apparel basics",
+     "lift": 0.0278,
+     "device": "All devices",
+     "days": 35,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We showed in the cart how much shoppers save when they buy more, so each item felt cheaper. Shoppers added more and revenue per visitor went up.",
+    "We showed a \"get x% off your second item\" offer on the product page, a clear reason to buy more than one. Revenue per visitor went up.",
+    "We told shoppers they get a discount when they add a second item. Buying more than one felt like a good deal, so order values went up."
+   ]
+  },
+  "promo-code-box": {
+   "wins": 4,
+   "fullWins": 4,
+   "brands": 3,
+   "industries": [
+    "Apparel basics",
+    "Food & drink",
+    "Underwear & nightwear"
+   ],
+   "recentWins": 2,
+   "measured": 3,
+   "medianLift": 0.0329,
+   "bestLift": 0.116,
+   "medianDays": 29,
+   "latest": "2026-09-21",
+   "pages": {
+    "Cart": 4
+   },
+   "liftSeries": [
+    0.0209,
+    0.0329,
+    0.116
+   ],
+   "examples": [
+    {
+     "title": "Showed the coupon code field in the side cart",
+     "industry": "Apparel basics",
+     "lift": 0.116,
+     "device": "All devices",
+     "days": 35,
+     "year": 2026
+    },
+    {
+     "title": "Showed the active promotion and its code prominently on the cart page",
+     "industry": "Underwear & nightwear",
+     "lift": 0.0329,
+     "device": "All devices",
+     "days": 6,
+     "year": 2026
+    },
+    {
+     "title": "Opened the discount code field in the cart by default",
+     "industry": "Food & drink",
+     "lift": 0.0209,
+     "device": "All devices",
+     "days": 25,
+     "year": 2023
+    }
+   ],
+   "hypotheses": [
+    "We showed the coupon code field openly in the side cart, so shoppers could use their code right away instead of leaving to look for one. Revenue per visitor went up.",
+    "We repeated the running promotion and its code on the cart page, with a one-tap copy button, so shoppers didn't forget to use it. Revenue per visitor went up.",
+    "We showed the discount code field open in the cart, so shoppers with a code could use it without hunting for it. Revenue per visitor went up."
+   ]
+  },
+  "discount-applied": {
+   "wins": 3,
+   "fullWins": 3,
+   "brands": 3,
+   "industries": [
+    "Apparel basics",
+    "Jewelry",
+    "Pet health"
+   ],
+   "recentWins": 0,
+   "measured": 2,
+   "medianLift": 0.0921,
+   "bestLift": 0.1433,
+   "medianDays": 43,
+   "latest": "2024-12-04",
+   "pages": {
+    "Sitewide": 3
+   },
+   "liftSeries": [
+    0.0408,
+    0.1433
+   ],
+   "examples": [
+    {
+     "title": "Applied a partner discount automatically and confirmed it with a message",
+     "industry": "Apparel basics",
+     "lift": 0.1433,
+     "device": "All devices",
+     "days": 43,
+     "year": 2023
+    },
+    {
+     "title": "Confirmed with a message when a discount code from a link was applied",
+     "industry": "Jewelry",
+     "lift": 0.0408,
+     "device": "All devices",
+     "days": 45,
+     "year": 2024
+    }
+   ],
+   "hypotheses": [
+    "When shoppers arrived through a partner discount link, we applied the code for them and showed a short success message, so they knew the discount was waiting. Revenue per visitor went up.",
+    "When shoppers arrived with a discount link, we applied the code for them and showed a short success message, so they knew the saving was waiting. Revenue per visitor went up.",
+    "When desktop shoppers arrived with a discount link, we applied the code and showed a short success message, so they knew the saving was waiting. It won the test."
+   ]
+  },
+  "sold-out-alternatives": {
+   "wins": 3,
+   "fullWins": 3,
+   "brands": 2,
+   "industries": [
+    "Activewear",
+    "Apparel basics"
+   ],
+   "recentWins": 2,
+   "measured": 3,
+   "medianLift": 0.0557,
+   "bestLift": 0.217,
+   "medianDays": 62,
+   "latest": "2025-08-14",
+   "pages": {
+    "Product page": 2,
+    "Sitewide": 1
+   },
+   "liftSeries": [
+    0.0333,
+    0.0557,
+    0.217
+   ],
+   "examples": [
+    {
+     "title": "Suggested similar products when an item is sold out",
+     "industry": "Activewear",
+     "lift": 0.217,
+     "device": "All devices",
+     "days": 160,
+     "year": 2025
+    },
+    {
+     "title": "Suggested other products when a product is sold out",
+     "industry": "Apparel basics",
+     "lift": 0.0333,
+     "device": "All devices",
+     "days": 29,
+     "year": 2023
+    }
+   ],
+   "hypotheses": [
+    "When an item was sold out, we suggested similar alternatives right on the product page, so shoppers found something else instead of leaving. Revenue per visitor went up.",
+    "When a product was sold out, we showed similar products right on the product page instead of a dead end. Shoppers found an alternative quickly, and more of them bought.",
+    "When a size was sold out, the product page showed similar items still in stock. Shoppers had an alternative instead of a dead end, and revenue per visitor rose."
+   ]
+  },
+  "recently-viewed": {
+   "wins": 2,
+   "fullWins": 1,
+   "brands": 2,
+   "industries": [
+    "Activewear",
+    "Jewelry"
+   ],
+   "recentWins": 1,
+   "measured": 2,
+   "medianLift": 0.0706,
+   "bestLift": 0.0706,
+   "medianDays": 36,
+   "latest": "2025-10-16",
+   "pages": {
+    "Product page": 2
+   },
+   "liftSeries": [
+    -0.0048,
+    0.0706
+   ],
+   "examples": [
+    {
+     "title": "Showed recently viewed products on product pages",
+     "industry": "Jewelry",
+     "lift": 0.0706,
+     "device": "All devices",
+     "days": 31,
+     "year": 2023
+    }
+   ],
+   "hypotheses": [
+    "We showed the products shoppers had looked at before, so they could get back to their favourites in one tap. Revenue per visitor went up."
+   ]
+  },
+  "product-finder": {
+   "wins": 4,
+   "fullWins": 4,
+   "brands": 4,
+   "industries": [
+    "Office supplies",
+    "Pet health",
+    "Supplements",
+    "Travel"
+   ],
+   "recentWins": 4,
+   "measured": 1,
+   "medianLift": 0.084,
+   "bestLift": 0.084,
+   "medianDays": 41,
+   "latest": "2026-04-28",
+   "pages": {
+    "Collection page": 2,
+    "Home page": 1,
+    "Sitewide": 1
+   },
+   "liftSeries": [
+    0.084
+   ],
+   "examples": [
+    {
+     "title": "Moved the \"What's your goal?\" section right under the home page hero",
+     "industry": "Supplements",
+     "lift": 0.084,
+     "device": "All devices",
+     "days": 49,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We moved the section that asks visitors about their goal right under the top banner, so they were guided to the right products sooner. Revenue per visitor went up.",
+    "We added quick chips like \"fast delivery\" or \"best value\" on collection pages, so shoppers jumped straight to the products that fit their need. It won the test.",
+    "We added clear links to a product finder that matches needs to products, so shoppers found the right one without knowing its name. It won the test."
+   ]
+  },
+  "jump-nav": {
+   "wins": 2,
+   "fullWins": 2,
+   "brands": 2,
+   "industries": [
+    "Lifestyle",
+    "Pet health"
+   ],
+   "recentWins": 2,
+   "measured": 0,
+   "medianLift": null,
+   "bestLift": null,
+   "medianDays": 42,
+   "latest": "2026-10-16",
+   "pages": {
+    "Product page": 2
+   },
+   "liftSeries": [],
+   "examples": [],
+   "hypotheses": [
+    "We opened all product page sections and added a sticky menu that jumps to each one, so shoppers found the details they cared about fast. It won the test.",
+    "We added a button that scrolls back to the top of long product pages, so shoppers got back to the buy button with one tap. It won the test."
+   ]
+  },
+  "article-summary": {
+   "wins": 2,
+   "fullWins": 2,
+   "brands": 2,
+   "industries": [
+    "Fitness equipment",
+    "Office supplies"
+   ],
+   "recentWins": 1,
+   "measured": 1,
+   "medianLift": 0.2596,
+   "bestLift": 0.2596,
+   "medianDays": 46,
+   "latest": "2026-01-06",
+   "pages": {
+    "Sitewide": 2
+   },
+   "liftSeries": [
+    0.2596
+   ],
+   "examples": [
+    {
+     "title": "Added a short summary to the top of blog articles",
+     "industry": "Fitness equipment",
+     "lift": 0.2596,
+     "device": "All devices",
+     "days": 48,
+     "year": 2025
+    }
+   ],
+   "hypotheses": [
+    "We added a short summary at the top of blog articles, so readers got the key points fast and moved on to the products mentioned. More of them added to cart.",
+    "At the end of info pages we added a short section leading readers to the right products, so they had a clear next step. It won the test."
+   ]
+  },
+  "split-hero": {
+   "wins": 4,
+   "fullWins": 4,
+   "brands": 2,
+   "industries": [
+    "Food & drink",
+    "Oral care"
+   ],
+   "recentWins": 2,
+   "measured": 2,
+   "medianLift": 0.0493,
+   "bestLift": 0.0586,
+   "medianDays": 49,
+   "latest": "2025-12-17",
+   "pages": {
+    "Home page": 4
+   },
+   "liftSeries": [
+    0.0399,
+    0.0586
+   ],
+   "examples": [
+    {
+     "title": "Split the home page hero into product sections",
+     "industry": "Food & drink",
+     "lift": 0.0586,
+     "device": "All devices",
+     "days": 41,
+     "year": 2023
+    }
+   ],
+   "hypotheses": [
+    "We split the big home page banner into smaller sections, one per main product, so visitors found their product straight away. Revenue per visitor went up.",
+    "We showed the main product line right under the top banner, so visitors reached the bestsellers in one scroll. Revenue per visitor went up.",
+    "We split the big home page banner into two or three product sections, so visitors found the product they wanted right away. It won the test."
+   ]
+  },
+  "exit-intent": {
+   "wins": 6,
+   "fullWins": 5,
+   "brands": 2,
+   "industries": [
+    "Apparel basics"
+   ],
+   "recentWins": 4,
+   "measured": 6,
+   "medianLift": 0.0398,
+   "bestLift": 0.1034,
+   "medianDays": 35,
+   "latest": "2026-09-17",
+   "pages": {
+    "Sitewide": 4,
+    "Product page": 2
+   },
+   "liftSeries": [
+    0.0238,
+    0.0256,
+    0.0398,
+    0.0398,
+    0.0675,
+    0.1034
+   ],
+   "examples": [
+    {
+     "title": "Showed the leaving-the-store pop-up later on mobile",
+     "industry": "Apparel basics",
+     "lift": 0.1034,
+     "device": "Mobile",
+     "days": 21,
+     "year": 2026
+    }
+   ],
+   "hypotheses": [
+    "We waited longer before showing the pop-up for shoppers about to leave, so it reached engaged shoppers instead of interrupting new ones. Revenue per visitor went up.",
+    "When shoppers moved to leave the product or collection page, a pop-up showed four of the best sellers. It caught them at the last moment and more of them kept shopping and bought.",
+    "We waited longer before showing the pop-up for shoppers about to leave, so it no longer interrupted people who were still browsing. Revenue per visitor went up."
    ]
   }
  }

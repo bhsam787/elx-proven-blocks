@@ -1,0 +1,148 @@
+{
+  "name": "Price per portion",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Message"
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Message",
+      "default": "Only {price} per {unit}",
+      "info": "{price}: the price of one unit, worked out from the selected option. {unit}: the unit word below."
+    },
+    {
+      "type": "text",
+      "id": "unit",
+      "label": "Unit word",
+      "default": "day",
+      "info": "What one unit is called, e.g. portion, pair, day, wash, capsule."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Comparison line (optional)",
+      "default": "Less than a coffee a day",
+      "info": "A short everyday comparison shown under the price. Leave blank to hide it."
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "inline",
+          "label": "Inline line (proven)"
+        },
+        {
+          "value": "pill",
+          "label": "Pill badge"
+        }
+      ],
+      "default": "inline"
+    },
+    {
+      "type": "header",
+      "content": "How many units"
+    },
+    {
+      "type": "select",
+      "id": "count_source",
+      "label": "Where the number of units comes from",
+      "options": [
+        {
+          "value": "metafield",
+          "label": "Product or variant metafield"
+        },
+        {
+          "value": "title",
+          "label": "Number at the start of the option name (\"3 pairs\")"
+        },
+        {
+          "value": "fixed",
+          "label": "Same number for every product"
+        }
+      ],
+      "default": "metafield",
+      "info": "Metafield: a variant metafield wins over the product one. Products without a number use the fallback below."
+    },
+    {
+      "type": "text",
+      "id": "metafield_key",
+      "label": "Metafield (namespace.key)",
+      "default": "custom.portions",
+      "info": "An integer or decimal metafield on products or variants, e.g. custom.portions holding 30."
+    },
+    {
+      "type": "number",
+      "id": "default_count",
+      "label": "Fallback number of units",
+      "default": 30,
+      "info": "Used when a product has no number of its own. 0 hides the line on those products. It is also hidden when the number is 1."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sizes",
+      "label": "Compare the unit price of every option",
+      "default": false,
+      "info": "Lists each option (e.g. 1, 3 and 6 pairs) with its unit price, and marks the cheapest. Shows when the options have different unit prices."
+    },
+    {
+      "type": "text",
+      "id": "best_label",
+      "label": "Cheapest option label",
+      "default": "Best value"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (pill and option list; blank: soft accent)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "name": "Personal welcome",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Message"
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Greeting for logged-in customers",
+      "default": "Welcome back, {first_name}!",
+      "info": "{first_name} is the first name from the customer's account. Only the first name is used, no other customer data."
+    },
+    {
+      "type": "text",
+      "id": "subline",
+      "label": "Second line",
+      "default": "Good to see you again.",
+      "info": "Blank: hidden."
+    },
+    {
+      "type": "text",
+      "id": "guest_message",
+      "label": "Message for everyone else",
+      "default": "",
+      "info": "Shown to shoppers who aren't logged in, e.g. “Welcome! Log in to see your favourites.” Blank: the section shows only to logged-in customers."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link text",
+      "default": "See what's new"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link",
+      "default": "/collections/all",
+      "info": "Blank text or link: no link."
+    },
+    {
+      "type": "header",
+      "content": "Display"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        {
+          "value": "strip",
+          "label": "Slim strip (proven)"
+        },
+        {
+          "value": "toast",
+          "label": "Small message at the bottom"
+        }
+      ],
+      "default": "strip",
+      "info": "The winning test greeted shoppers in a slim strip above the header. Add the section to your header area for that."
+    },
+    {
+      "type": "checkbox",
+      "id": "once",
+      "label": "Small message: once per visit",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "toast_seconds",
+      "label": "Small message: hide after",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "s",
+      "default": 6,
+      "info": "0 keeps it until the shopper closes it."
+    },
+    {
+      "type": "text",
+      "id": "close_label",
+      "label": "Close button (for screen readers)",
+      "default": "Close"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#c2410c"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text colour)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: soft tint of the accent)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    }
+  ]
+}

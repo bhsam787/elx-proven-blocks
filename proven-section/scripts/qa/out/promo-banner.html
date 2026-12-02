@@ -1,0 +1,1448 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1c1b1f;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+body.is-demo{min-height:560px}
+a{color:inherit}
+.stage{display:block;padding:28px 32px}
+.stage--bare{padding:20px}
+.demo-head{border-bottom:1px solid #eeedf0;background:#fff}
+.demo-head__in{display:flex;align-items:center;gap:28px;max-width:1120px;margin:0 auto;padding:14px 32px}
+.demo-logo{font-weight:800;font-size:19px;letter-spacing:-.03em;text-decoration:none;color:#14231b}
+.demo-logo--sm{font-size:15px}
+.demo-nav{display:flex;gap:22px;font-size:13.5px;color:#56525e}
+.demo-nav a{text-decoration:none}
+.demo-nav a:hover{color:#1c1b1f}
+.demo-head__icons{display:flex;gap:4px;margin-left:auto}
+.demo-icon{position:relative;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:#1c1b1f;cursor:pointer;text-decoration:none;font:inherit}
+.demo-icon:hover{background:#f3f3f1}
+.demo-head__menu{display:none}
+.demo-cart__count{position:absolute;top:2px;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#14231b;color:#fff;font-size:10.5px;font-weight:700;line-height:17px;text-align:center}
+.demo-cart__count[hidden]{display:none}
+.demo-cart__count.is-bump{animation:demo-bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes demo-bump{40%{transform:scale(1.45)}}
+.demo-foot{border-top:1px solid #eeedf0;background:#faf9f7;color:#77737f;font-size:12.5px}
+.demo-foot__in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;max-width:1120px;margin:0 auto;padding:16px 32px}
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;max-width:1040px;margin:0 auto;align-items:start}
+.pdp__media{border-radius:14px;overflow:hidden;background:#f3f3f1;aspect-ratio:1}
+.pdp__media img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s}
+.pdp__thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pdp__thumb{padding:0;border:2px solid transparent;border-radius:10px;background:none;cursor:pointer;overflow:hidden;transition:border-color .15s}
+.pdp__thumb.is-on{border-color:#1c1b1f}
+.pdp__thumbs img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.pdp__info{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pdp__vendor{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#77737f}
+.pdp__title{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:650}
+.pdp__stars{display:flex;align-items:center;gap:6px;font-size:13px;color:#56525e}
+.pdp__stars b{color:#e0a100;letter-spacing:1px}
+.pdp__price{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:600}
+.pdp__price s{font-size:15px;color:#8d8994;font-weight:400}
+.pdp__form{display:flex;flex-direction:column;gap:10px;margin:0}
+.pdp__opts{margin:0;padding:0;border:0;min-width:0}
+.pdp__label{padding:0;margin-bottom:8px;font-size:13px;font-weight:600}
+.pdp__label span{font-weight:400;color:#56525e}
+.pdp__pills{display:flex;gap:8px;flex-wrap:wrap}
+.pdp__pill{position:relative;cursor:pointer}
+.pdp__pill input{position:absolute;opacity:0;pointer-events:none}
+.pdp__pill span{display:inline-block;min-width:44px;padding:7px 14px;border:1px solid #d8d6dc;border-radius:999px;font-size:13px;text-align:center;transition:border-color .15s,background .15s,color .15s}
+.pdp__pill:hover span{border-color:#1c1b1f}
+.pdp__pill input:checked+span{border-color:#1c1b1f;background:#1c1b1f;color:#fff}
+.pdp__pill input:focus-visible+span{outline:2px solid #1c1b1f;outline-offset:2px}
+.pdp__pill.is-out span{color:#a19ea8;text-decoration:line-through}
+.pdp__buy{display:flex;gap:10px;margin-top:6px}
+.pdp__qty{display:flex;align-items:center;border:1px solid #d8d6dc;border-radius:10px}
+.pdp__qty button{width:36px;height:100%;border:0;background:none;font-size:17px;cursor:pointer;color:#1c1b1f}
+.pdp__qty input{width:34px;border:0;background:none;font:inherit;font-weight:600;text-align:center;-moz-appearance:textfield}
+.pdp__qty input::-webkit-inner-spin-button{display:none}
+.pdp__atc{display:block;flex:1;padding:14px;border:0;border-radius:10px;background:#1c1b1f;color:#fff;text-align:center;font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:opacity .15s,transform .1s}
+.pdp__atc:active{transform:scale(.99)}
+.pdp__atc:disabled{background:#c9c7cd;cursor:not-allowed}
+.pdp__atc.is-busy{opacity:.6}
+.pdp__desc{color:#6a6672;font-size:13.5px}
+.cart{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.cart h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.cart__line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
+.cart__line>span{display:grid;gap:2px}
+.cart__line small{color:#77737f}
+.cart__line img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.cart__qty{display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+.cart__qty button{width:26px;height:26px;border:1px solid #d8d6dc;border-radius:50%;background:#fff;cursor:pointer;font:inherit;line-height:1}
+.cart__qty em{min-width:16px;font-style:normal;text-align:center}
+.cart__total{display:flex;justify-content:space-between;font-weight:650;font-size:16px}
+.demo-empty{margin:18px 0;color:#77737f;text-align:center}
+.demo-drawer{position:fixed;inset:0;z-index:30}
+.demo-drawer[hidden]{display:none}
+.demo-drawer__scrim{position:absolute;inset:0;background:rgba(20,20,24,.4);opacity:0;transition:opacity .2s}
+.demo-drawer__panel{position:absolute;top:0;right:0;bottom:0;display:flex;flex-direction:column;width:min(380px,92%);background:#fff;box-shadow:-20px 0 40px -20px rgba(0,0,0,.35);transform:translateX(100%);transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.demo-drawer.is-open .demo-drawer__scrim{opacity:1}
+.demo-drawer.is-open .demo-drawer__panel{transform:none}
+.demo-drawer__head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #eeedf0;font-size:16px}
+.demo-drawer__lines{flex:1;overflow:auto;padding:0 18px;max-height:420px}
+.demo-drawer__foot{display:grid;gap:10px;padding:16px 18px;border-top:1px solid #eeedf0}
+.demo-drawer__view{text-align:center;font-size:13px;color:#56525e}
+.demo-toast{position:absolute;left:50%;z-index:40;max-width:min(420px,90%);padding:10px 16px;border-radius:999px;background:#14231b;color:#fff;font-size:13px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);transform:translate(-50%,8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.demo-toast.is-on{opacity:1;transform:translate(-50%,0)}
+.ps-highlight{position:relative;outline:1.5px dashed rgba(252,76,2,.45);outline-offset:6px;border-radius:10px}
+.ps-highlight--flush{outline-offset:-2px;border-radius:0}
+.section-page{max-width:1120px;margin:0 auto}
+.mini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.mini__img{width:150px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.mini .pdp__info{gap:8px}
+.mini .pdp__atc{flex:none}
+.mini__block{position:relative;margin-top:4px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #fc4c02,0 12px 26px -14px rgba(252,76,2,.55)}
+@media (max-width:700px){.stage{padding:16px}.pdp{grid-template-columns:1fr;gap:18px}.demo-head__in{gap:10px;padding:10px 12px}.demo-nav,.demo-head__user{display:none}.demo-head__menu{display:inline-grid}.demo-logo{font-size:17px}.demo-foot__in{padding:14px 16px}.pdp__title{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><style>/* Proven Section: shared tokens for every block. Each block's own look is
+   in ps-<block>.css. Blocks inherit the theme's font and text color, so
+   they sit in any theme without looking pasted in. */
+.ps {
+  --ps-accent: #2f6b4f;
+  --ps-accent-ink: #ffffff;
+  --ps-radius: 12px;
+  --ps-line: color-mix(in srgb, currentColor 13%, transparent);
+  --ps-soft: color-mix(in srgb, var(--ps-accent) 9%, transparent);
+  --ps-softer: color-mix(in srgb, var(--ps-accent) 5%, transparent);
+  --ps-muted: color-mix(in srgb, currentColor 66%, transparent);
+  --ps-heading-font: var(--font-heading-family, inherit);
+  position: relative;
+  display: block;
+  color: var(--ps-text, inherit);
+  font: inherit;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.ps *,
+.ps *::before,
+.ps *::after {
+  box-sizing: border-box;
+}
+.ps :where(h2, h3, h4, p, ul, ol, figure, blockquote) {
+  margin: 0;
+}
+.ps :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.ps :where(img, svg, video) {
+  display: block;
+  max-width: 100%;
+}
+.ps :where(a) {
+  color: inherit;
+}
+.ps-heading {
+  font-family: var(--ps-heading-font);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ps-surface {
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+}
+.ps-surface--bordered {
+  border: 1px solid var(--ps-line);
+}
+.ps-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--ps-accent);
+}
+.ps-icon-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25em;
+  height: 2.25em;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-icon-badge .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ps-muted {
+  color: var(--ps-muted);
+}
+.ps-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps *,
+  .ps *::before,
+  .ps *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Some themes (Horizon) lay app blocks out in a flex column aligned to the
+   start, which would shrink a section to its content: always take the full
+   width of the place it's put in. */
+.shopify-app-block:has(> .ps) {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+.ps {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Portal layers (popups, toasts) are fixed to the viewport: padding stays inside. */
+.ps.ps-portal {
+  width: auto;
+  box-sizing: border-box;
+}
+/* A JS section that chose to render nothing keeps no margins. */
+.ps-js:not(:has(> :not(script))) {
+  margin: 0 !important;
+}
+/* A section that hid itself takes no room in the theme's block layout (Horizon gaps). */
+.shopify-app-block:has(> .ps[hidden]),
+.shopify-app-block:has(> .ps-js:not(:has(> :not(script)))) {
+  display: none;
+}
+
+/* Sale & Promo Banner. Layouts: split (copy + image), full (solid colour),
+   strip (one compact row). Sizes follow the column it sits in. */
+.ps-promo {
+  container-type: inline-size;
+  --ps-promo-ink: var(--ps-accent-ink);
+}
+.ps-promo[hidden] {
+  display: none;
+}
+.ps-promo__box {
+  display: grid;
+  overflow: hidden;
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-promo__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(22px, 5cqi, 52px);
+}
+
+/* Badge, heading, "new in sale" line */
+.ps-promo__badge {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: calc(var(--ps-radius) * 0.35);
+  background: var(--ps-accent);
+  color: var(--ps-promo-ink);
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.ps-promo__heading {
+  max-width: 18ch;
+  font-size: clamp(1.9em, 6.4cqi, 3.5em);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+.ps-promo--medium .ps-promo__heading {
+  font-size: clamp(1.5em, 4.4cqi, 2.4em);
+  line-height: 1.1;
+}
+.ps-promo__new {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px 6px 10px;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+  font-size: 0.92em;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.ps-promo__new .ps-icon {
+  width: 1.1em;
+  height: 1.1em;
+  color: currentColor;
+}
+.ps-promo__text {
+  max-width: 46ch;
+  color: var(--ps-muted);
+  font-size: 0.98em;
+  line-height: 1.5;
+}
+
+/* Button, promo code, countdown */
+.ps-promo__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 6px;
+}
+.ps-promo__actions:empty {
+  display: none;
+}
+.ps-promo__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 22px;
+  border-radius: min(var(--ps-radius), 999px);
+  background: var(--ps-accent);
+  color: var(--ps-promo-ink) !important;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.ps-promo__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--ps-accent) 70%, transparent);
+}
+.ps-promo__btn .ps-icon {
+  width: 1.1em;
+  height: 1.1em;
+  color: currentColor;
+  transition: transform 0.15s ease;
+}
+.ps-promo__btn:hover .ps-icon {
+  transform: translateX(3px);
+}
+.ps-promo__code {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-height: 46px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1.5px dashed color-mix(in srgb, var(--ps-accent) 70%, transparent);
+  border-radius: min(var(--ps-radius), 999px);
+  background: var(--ps-bg, #fff);
+  color: inherit;
+  font: inherit;
+  font-size: 0.9em;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.ps-promo__code:hover {
+  border-color: var(--ps-accent);
+  background: var(--ps-soft);
+}
+.ps-promo__code b {
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+.ps-promo__lbl {
+  color: var(--ps-muted);
+}
+.ps-promo__cp {
+  color: var(--ps-accent);
+  font-size: 0.86em;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ps-promo__code.is-copied {
+  border-style: solid;
+  border-color: var(--ps-accent);
+}
+.ps-promo__code.is-copied .ps-promo__cp {
+  text-decoration: none;
+}
+.ps-promo__btn:focus-visible,
+.ps-promo__code:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 3px;
+}
+.ps-promo__timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.9em;
+}
+.ps-promo__timer[hidden] {
+  display: none;
+}
+.ps-promo__timer .ps-icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+.ps-promo__timer strong {
+  color: var(--ps-accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* Split: copy beside an image (or a bold colour panel without one). */
+.ps-promo__media {
+  position: relative;
+  overflow: hidden;
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  background: var(--ps-accent);
+}
+.ps-promo__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ps-promo__art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 22%, color-mix(in srgb, #fff 22%, transparent) 0 14%, transparent 14.5%),
+    radial-gradient(circle at 86% 84%, color-mix(in srgb, #000 14%, transparent) 0 24%, transparent 24.5%),
+    repeating-linear-gradient(135deg, color-mix(in srgb, #fff 7%, transparent) 0 14px, transparent 14px 28px);
+  color: var(--ps-promo-ink);
+  font-family: var(--ps-heading-font);
+  font-size: clamp(56px, 13cqi, 150px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: rotate(-6deg) scale(1.08);
+}
+@container (min-width: 640px) {
+  .ps-promo--split .ps-promo__box {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .ps-promo--split .ps-promo__media {
+    aspect-ratio: auto;
+    min-height: 340px;
+  }
+  .ps-promo--split.ps-promo--right .ps-promo__media {
+    order: 2;
+  }
+}
+
+/* Full: the whole banner in the sale colour. */
+.ps-promo--full .ps-promo__box {
+  --ps-muted: color-mix(in srgb, currentColor 82%, transparent);
+  background: var(--ps-bg, var(--ps-accent));
+  color: var(--ps-text, var(--ps-promo-ink));
+}
+.ps-promo--full .ps-promo__copy {
+  align-items: center;
+  text-align: center;
+  padding-block: clamp(30px, 6cqi, 64px);
+}
+.ps-promo--full .ps-promo__heading {
+  max-width: 22ch;
+}
+.ps-promo--full .ps-promo__actions {
+  justify-content: center;
+}
+.ps-promo--full .ps-promo__badge,
+.ps-promo--full .ps-promo__btn {
+  background: var(--ps-promo-ink);
+  color: var(--ps-accent) !important;
+}
+.ps-promo--full .ps-promo__new {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  color: inherit;
+}
+.ps-promo--full .ps-promo__code {
+  border-color: color-mix(in srgb, currentColor 70%, transparent);
+  background: transparent;
+}
+.ps-promo--full .ps-promo__code:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.ps-promo--full .ps-promo__cp,
+.ps-promo--full .ps-promo__timer strong,
+.ps-promo--full .ps-icon {
+  color: inherit;
+}
+.ps-promo--full :is(.ps-promo__btn, .ps-promo__code):focus-visible {
+  outline-color: currentColor;
+}
+
+/* Strip: one compact row, for the top of a collection grid. */
+.ps-promo--strip .ps-promo__copy {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 14px 18px;
+}
+.ps-promo--strip .ps-promo__heading {
+  max-width: none;
+  font-size: 1.3em;
+  line-height: 1.2;
+}
+.ps-promo--strip .ps-promo__new {
+  padding: 4px 10px 4px 8px;
+  font-size: 0.85em;
+}
+.ps-promo--strip .ps-promo__text {
+  display: none;
+}
+.ps-promo--strip .ps-promo__actions {
+  margin: 0 0 0 auto;
+}
+.ps-promo--strip :is(.ps-promo__btn, .ps-promo__code) {
+  min-height: 40px;
+  padding-block: 7px;
+}
+@container (max-width: 560px) {
+  .ps-promo--strip .ps-promo__actions {
+    margin-left: 0;
+  }
+}
+@container (max-width: 420px) {
+  .ps-promo__actions,
+  .ps-promo__btn,
+  .ps-promo__code {
+    width: 100%;
+  }
+  .ps-promo__btn,
+  .ps-promo__code {
+    justify-content: center;
+  }
+}
+</style></head><body class="is-demo"><header class="demo-head"><div class="demo-head__in"><button type="button" class="demo-icon demo-head__menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="/" class="demo-logo">Northwind</a><nav class="demo-nav"><a href="/collections/hoodies">Hoodies</a><a href="/collections/t-shirts">T-shirts</a><a href="/collections/joggers">Joggers</a><a href="/collections/accessories">Accessories</a></nav><div class="demo-head__icons"><button type="button" class="demo-icon" aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button><button type="button" class="demo-icon demo-head__user" aria-label="Account"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4"/></svg></button><a href="/cart" class="demo-icon demo-cart" data-demo-cart-open aria-label="Cart"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke-linecap="round"/></svg><span class="demo-cart__count" data-demo-count>2</span></a></div></div></header><main class="stage"><div class="section-page"><script>(function(a){(window.PSA=window.PSA||[]).push(a);if(a[3]==null)return;var c=a[1],k='elx_ps_ab',m;try{try{m=JSON.parse(localStorage[k])}catch(e){}if(!m||typeof m!='object')m={};if(typeof m[c]!='number'){m[c]=Math.random();localStorage[k]=JSON.stringify(m)}a[4]=m[c]*100<a[3]?'show':'holdout'}catch(e){}if(a[4]=='holdout')document.head.appendChild(document.createElement('style')).textContent='[data-ps-widget="'+c+'"]{display:none!important}'})(["ps-preview-promo-banner","PREVIEW","promo-banner",null,null,document.currentScript])</script><div class="ps ps-promo ps-promo--split ps-promo--right ps-promo--large" id="ps-preview-promo-banner" data-ps-widget="PREVIEW" data-ps-promo data-end="" data-hide="true"
+ style="--ps-accent: #d7262e; --ps-radius: 16px; margin-top: 16px; margin-bottom: 16px;"
+ 
+>
+ <div class="ps-promo__box ps-surface"><div class="ps-promo__media"><img class="ps-promo__img" src="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/demo/promo-banner.jpg" width="1200" height="900" alt="" loading="lazy"></div><div class="ps-promo__copy"><span class="ps-promo__badge">Sale</span><h2 class="ps-promo__heading ps-heading">Up to 50% off</h2><p class="ps-promo__new"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c.7 4.6 2.6 6.6 7 7.3v.1c-4.4.7-6.3 2.7-7 7.3h-.1c-.7-4.6-2.6-6.6-7-7.3v-.1c4.4-.7 6.4-2.7 7-7.3Z"/><path d="M19 15.5c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5Z"/></svg>
+<span>+121 new styles just added</span></p><p class="ps-promo__text">Fresh markdowns on bestsellers and new-season favourites. While stocks last.</p><div class="ps-promo__actions"><a class="ps-promo__btn" href="/collections/all">Shop the sale<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg>
+</a><button type="button" class="ps-promo__code" data-ps-copy="EXTRA10" data-done="Copied!"><span class="ps-promo__lbl">Extra 10% with</span><b>EXTRA10</b><span class="ps-promo__cp">Copy</span>
+     </button></div><span class="ps-visually-hidden" aria-live="polite"></span>
+  </div>
+ </div>
+</div>
+
+</div></main><footer class="demo-foot"><div class="demo-foot__in"><span class="demo-logo demo-logo--sm">Northwind</span><span>Free shipping over €50 · 30-day returns · Secure checkout</span></div></footer><div class="demo-drawer cart-drawer" id="CartDrawer" hidden><div class="demo-drawer__scrim" data-demo-close></div><aside class="demo-drawer__panel" role="dialog" aria-modal="true" aria-label="Your cart"><div class="demo-drawer__head"><strong>Your cart</strong><button type="button" class="demo-icon" data-demo-close aria-label="Close">✕</button></div><div class="demo-drawer__lines" data-demo-drawer-lines></div><div class="demo-drawer__foot"><div class="cart__total"><span>Subtotal</span><span data-demo-subtotal></span></div><a href="/checkout" class="pdp__atc" data-demo-checkout>Check out</a><a href="/cart" class="demo-drawer__view" data-demo-close>Continue shopping</a></div></aside></div><div class="demo-toast" data-demo-toast role="status" aria-live="polite"></div><script>window.PS_PREVIEW_DATA={"currency":"EUR","recommendations":[{"id":100,"title":"Merino Beanie","url":"#","price":2900,"compare_at_price":null,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/rec-beanie.jpg","variant_id":200},{"id":101,"title":"Trail Joggers","url":"#","price":6900,"compare_at_price":8900,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/rec-joggers.jpg","variant_id":201},{"id":102,"title":"Organic Tee","url":"#","price":3500,"compare_at_price":null,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/rec-tee.jpg","variant_id":202},{"id":103,"title":"Wool Socks 3-pack","url":"#","price":1900,"compare_at_price":2400,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/rec-socks.jpg","variant_id":203}],"cart":{"item_count":2,"total_price":8800,"items":[{"title":"Everyday Merino Hoodie","product_title":"Everyday Merino Hoodie","quantity":1,"price":5900,"final_line_price":5900,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/product-1.jpg"},{"title":"Merino Beanie","product_title":"Merino Beanie","quantity":1,"price":2900,"final_line_price":2900,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/rec-beanie.jpg"}]}};</script><script>window.PS_DEMO={"currency":"EUR","locale":"de-DE","products":[{"id":1,"handle":"everyday-merino-hoodie","title":"Everyday Merino Hoodie","vendor":"Northwind","type":"Hoodie","featured_image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/product-1.jpg","images":["file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/product-1.jpg","file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/product-2.jpg","file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/product-3.jpg","file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/product-4.jpg"],"options":["Size"],"available":true,"variants":[{"inventory_management":"shopify","inventory_policy":"deny","inventory_quantity":12,"id":20,"title":"S","price":5900,"compare_at_price":7900,"available":true,"option1":"S","option2":null,"option3":null},{"inventory_management":"shopify","inventory_policy":"deny","inventory_quantity":7,"id":11,"title":"M","price":5900,"compare_at_price":7900,"available":true,"option1":"M","option2":null,"option3":null},{"inventory_management":"shopify","inventory_policy":"deny","inventory_quantity":22,"id":22,"title":"L","price":5900,"compare_at_price":7900,"available":true,"option1":"L","option2":null,"option3":null},{"inventory_management":"shopify","inventory_policy":"deny","inventory_quantity":0,"id":23,"title":"XL","price":5900,"compare_at_price":7900,"available":false,"option1":"XL","option2":null,"option3":null}]},{"id":100,"handle":"merino-beanie","title":"Merino Beanie","vendor":"Northwind","type":"","featured_image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/rec-beanie.jpg","images":["file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/rec-beanie.jpg"],"options":["Title"],"available":true,"variants":[{"id":200,"title":"Default Title","option1":"Default Title","price":2900,"compare_at_price":null,"available":true}]},{"id":101,"handle":"trail-joggers","title":"Trail Joggers","vendor":"Northwind","type":"","featured_image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/rec-joggers.jpg","images":["file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/rec-joggers.jpg"],"options":["Title"],"available":true,"variants":[{"id":201,"title":"Default Title","option1":"Default Title","price":6900,"compare_at_price":8900,"available":true}]},{"id":102,"handle":"organic-tee","title":"Organic Tee","vendor":"Northwind","type":"","featured_image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/rec-tee.jpg","images":["file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/rec-tee.jpg"],"options":["Title"],"available":true,"variants":[{"id":202,"title":"Default Title","option1":"Default Title","price":3500,"compare_at_price":null,"available":true}]},{"id":103,"handle":"wool-socks-3-pack","title":"Wool Socks 3-pack","vendor":"Northwind","type":"","featured_image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/rec-socks.jpg","images":["file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/rec-socks.jpg"],"options":["Title"],"available":true,"variants":[{"id":203,"title":"Default Title","option1":"Default Title","price":1900,"compare_at_price":2400,"available":true}]}],"cart":[{"id":11,"quantity":1},{"id":200,"quantity":1}]};</script><script>/*
+ * The interactive demo store inside big admin previews (section page, editor).
+ * Inlined by renderer.server.js before the section scripts when
+ * `interactive` is on. It turns the static sample page into a small working
+ * shop, without a server:
+ *  - swatches pick a variant (the hidden [name=id] changes, so PS.onVariant
+ *    hears it), thumbnails switch the main photo, quantity steps;
+ *  - fetch() to the Shopify AJAX endpoints is answered from memory
+ *    (/cart/add|change|update|clear.js, /cart.js, /products/<h>.js,
+ *    /recommendations/products.json, /collections/<h>/products.json);
+ *  - the header count, the cart drawer and the cart page follow the cart;
+ *  - links and forms never leave the demo.
+ * The cart lives in sessionStorage, so it survives a re-render.
+ * Data comes from window.PS_DEMO (products, cart, currency).
+ */
+(() => {
+  const D = window.PS_DEMO;
+  if (!D) return;
+  const doc = document;
+  const KEY = "elx-demo-cart";
+  const products = D.products;
+  const byVariant = new Map();
+  products.forEach((product) => product.variants.forEach((variant) => byVariant.set(variant.id, [product, variant])));
+  const money = (cents) =>
+    new Intl.NumberFormat(D.locale || "de-DE", { style: "currency", currency: D.currency || "EUR" }).format((Number(cents) || 0) / 100);
+  const esc = (text) => String(text ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  /* ---------- Cart state ---------- */
+  let lines;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(KEY) || "null");
+    if (Array.isArray(saved) && saved.every((line) => byVariant.has(line.id))) lines = saved;
+  } catch {}
+  lines = lines || D.cart.map((line) => ({ ...line }));
+
+  function lineJson(line, index) {
+    const [product, variant] = byVariant.get(line.id);
+    const price = variant.price;
+    return {
+      key: `${line.id}:${index}`,
+      id: line.id,
+      variant_id: line.id,
+      product_id: product.id,
+      handle: product.handle,
+      url: `/products/${product.handle}?variant=${line.id}`,
+      title: variant.title && variant.title !== "Default Title" ? `${product.title} - ${variant.title}` : product.title,
+      product_title: product.title,
+      variant_title: variant.title === "Default Title" ? null : variant.title,
+      quantity: line.quantity,
+      price,
+      original_price: price,
+      final_price: price,
+      line_price: price * line.quantity,
+      original_line_price: price * line.quantity,
+      final_line_price: price * line.quantity,
+      compare_at_price: variant.compare_at_price,
+      image: product.featured_image,
+      featured_image: { url: product.featured_image, alt: product.title },
+      properties: line.properties || {},
+      vendor: product.vendor,
+      product_type: product.type,
+      discounts: [],
+      line_level_discount_allocations: [],
+    };
+  }
+  function cartJson() {
+    const items = lines.map(lineJson);
+    const total = items.reduce((sum, item) => sum + item.final_line_price, 0);
+    return {
+      token: "demo",
+      note: "",
+      attributes: {},
+      item_count: items.reduce((sum, item) => sum + item.quantity, 0),
+      items,
+      total_price: total,
+      original_total_price: total,
+      items_subtotal_price: total,
+      total_discount: 0,
+      cart_level_discount_applications: [],
+      requires_shipping: true,
+      currency: D.currency || "EUR",
+    };
+  }
+  function commit() {
+    try {
+      sessionStorage.setItem(KEY, JSON.stringify(lines));
+    } catch {}
+    const cart = cartJson();
+    // Sections that read the preview cart see the live one.
+    if (window.PS_PREVIEW_DATA) window.PS_PREVIEW_DATA.cart = cart;
+    paint(cart);
+    return cart;
+  }
+  function add(id, quantity, properties) {
+    const found = byVariant.get(Number(id));
+    if (!found) return { error: [404, "This product can't be found."] };
+    if (found[1].available === false) return { error: [422, `${found[0].title} - ${found[1].title} is sold out.`] };
+    const props = properties && Object.keys(properties).length ? properties : null;
+    const same = lines.find((line) => line.id === Number(id) && JSON.stringify(line.properties || null) === JSON.stringify(props));
+    if (same) same.quantity += quantity;
+    else lines.push({ id: Number(id), quantity, ...(props ? { properties: props } : {}) });
+    return { item: lineJson(same || lines[lines.length - 1], lines.indexOf(same || lines[lines.length - 1])) };
+  }
+  function setLine(index, quantity) {
+    if (!lines[index]) return;
+    if (quantity <= 0) lines.splice(index, 1);
+    else lines[index].quantity = quantity;
+  }
+  /** Finds a line by 1-based line number, key, or variant id. */
+  function lineIndex(body) {
+    if (body.line) return Number(body.line) - 1;
+    const id = String(body.id ?? "");
+    const byKey = lines.findIndex((line, index) => `${line.id}:${index}` === id);
+    return byKey >= 0 ? byKey : lines.findIndex((line) => String(line.id) === id.split(":")[0]);
+  }
+
+  /* ---------- Fetch mock ---------- */
+  const json = (data, status = 200) =>
+    new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
+  async function readBody(init) {
+    const body = init?.body;
+    if (!body) return {};
+    if (typeof body === "string") {
+      try {
+        return JSON.parse(body);
+      } catch {
+        return Object.fromEntries(new URLSearchParams(body));
+      }
+    }
+    if (body instanceof FormData || body instanceof URLSearchParams) {
+      const out = {};
+      for (const [key, value] of body.entries()) {
+        const match = key.match(/^properties\[(.+)\]$/);
+        if (match) (out.properties = out.properties || {})[match[1]] = value;
+        else out[key] = value;
+      }
+      return out;
+    }
+    return {};
+  }
+  const productJson = (product) => ({
+    ...product,
+    price_min: Math.min(...product.variants.map((v) => v.price)),
+    price_max: Math.max(...product.variants.map((v) => v.price)),
+    images: product.images,
+    media: product.images.map((src, i) => ({ id: i + 1, media_type: "image", src, preview_image: { src } })),
+  });
+  const original = window.__elxDemoFetch || window.fetch.bind(window);
+  window.__elxDemoFetch = original;
+  async function handle(path, init, method) {
+    const body = method === "GET" ? {} : await readBody(init);
+    if (/\/cart\/add(\.js|\.json)?$/.test(path)) {
+      const items = body.items || [{ id: body.id, quantity: body.quantity, properties: body.properties }];
+      let last;
+      for (const item of items) {
+        last = add(item.id, Math.max(1, Number(item.quantity) || 1), item.properties);
+        if (last.error) return json({ status: last.error[0], message: "Cart Error", description: last.error[1] }, last.error[0]);
+      }
+      const cart = commit();
+      afterAdd(cart);
+      return json(body.items ? { items: cart.items.slice(-items.length) } : last.item);
+    }
+    if (/\/cart(\.js|\.json)$/.test(path)) return json(cartJson());
+    if (/\/cart\/change(\.js|\.json)?$/.test(path)) {
+      setLine(lineIndex(body), Number(body.quantity ?? 0));
+      return json(commit());
+    }
+    if (/\/cart\/update(\.js|\.json)?$/.test(path)) {
+      for (const [id, qty] of Object.entries(body.updates || {})) setLine(lineIndex({ id }), Number(qty));
+      return json(commit());
+    }
+    if (/\/cart\/clear(\.js|\.json)?$/.test(path)) {
+      lines = [];
+      return json(commit());
+    }
+    let match = path.match(/\/products\/([^/.?]+)(\.js|\.json)?$/);
+    if (match) {
+      const product = products.find((item) => item.handle === match[1]);
+      if (!product) return json({ status: 404 }, 404);
+      return json(match[2] === ".json" ? { product: productJson(product) } : productJson(product));
+    }
+    if (/\/recommendations\/products(\.json)?$/.test(path))
+      return json({ products: products.slice(1).map(productJson), intent: "related" });
+    match = path.match(/\/collections\/([^/]+)\/products\.json$/);
+    if (match) return json({ products: products.map(productJson) });
+    if (/\/discount\//.test(path)) return new Response("", { status: 200 });
+    if (/\/(search|pages|account|checkout|collections|products|cart)\b/.test(path)) return new Response("", { status: 404 });
+    return null;
+  }
+  window.fetch = function (input, init = {}) {
+    const raw = typeof input === "string" ? input : input?.url || "";
+    let url;
+    try {
+      url = new URL(raw, "https://demo.store/");
+    } catch {
+      return original(input, init);
+    }
+    // Only same-store relative calls are answered here; photos etc. pass through.
+    const local = !/^[a-z]+:/i.test(raw) || url.hostname === "demo.store";
+    const method = String(init.method || input?.method || "GET").toUpperCase();
+    if (!local || /\/samples\//.test(url.pathname)) return original(input, init);
+    return handle(url.pathname, init, method).then((response) => response || original(input, init));
+  };
+
+  /* ---------- The page ---------- */
+  const $ = (selector, root = doc) => root.querySelector(selector);
+  const $$ = (selector, root = doc) => [...root.querySelectorAll(selector)];
+
+  let toastTimer;
+  function toast(text, near) {
+    const el = $("[data-demo-toast]");
+    if (!el) return;
+    el.textContent = text;
+    const y = near ? near.getBoundingClientRect().top + scrollY : 24;
+    el.style.top = `${Math.max(12, y - 52)}px`;
+    el.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("is-on"), 2200);
+  }
+
+  function lineHtml(item, index) {
+    return `<div class="cart__line"><img src="${esc(item.image)}" alt="" width="64" height="64"><span><b>${esc(item.product_title)}</b><small>${esc(item.variant_title || "")}</small><span class="cart__qty"><button type="button" data-demo-line="${index + 1}" data-demo-step="-1" aria-label="Fewer">−</button><em>${item.quantity}</em><button type="button" data-demo-line="${index + 1}" data-demo-step="1" aria-label="More">+</button></span></span><b>${money(item.final_line_price)}</b></div>`;
+  }
+  function paint(cart) {
+    $$("[data-demo-count]").forEach((el) => {
+      el.textContent = cart.item_count;
+      el.hidden = !cart.item_count;
+    });
+    $$("[data-demo-subtotal]").forEach((el) => (el.textContent = money(cart.total_price)));
+    const html = cart.items.length ? cart.items.map(lineHtml).join("") : '<p class="demo-empty">Your cart is empty.</p>';
+    $$("[data-demo-lines], [data-demo-drawer-lines]").forEach((el) => (el.innerHTML = html));
+  }
+
+  const drawer = () => $("#CartDrawer");
+  function openDrawer() {
+    const el = drawer();
+    if (!el) return;
+    el.hidden = false;
+    requestAnimationFrame(() => el.classList.add("is-open"));
+  }
+  function closeDrawer() {
+    const el = drawer();
+    if (!el || el.hidden) return;
+    el.classList.remove("is-open");
+    setTimeout(() => (el.hidden = true), 220);
+  }
+  // Sections that handle the theme's drawer call these (added-popup, atc-cheer).
+  if (drawer()) Object.assign(drawer(), { open: openDrawer, close: closeDrawer, hide: closeDrawer });
+
+  function afterAdd(cart) {
+    $$("[data-demo-count]").forEach((el) => {
+      el.classList.remove("is-bump");
+      void el.offsetWidth;
+      el.classList.add("is-bump");
+    });
+    // An ELX popup on the page takes over from the drawer (as on a real theme).
+    setTimeout(() => {
+      if (doc.documentElement.classList.contains("ps-addp-hold") || $(".ps-addp-layer.is-open, .ps-addp.is-open")) return;
+      openDrawer();
+    }, 250);
+    ["cart:refresh", "cart:update", "cart:updated"].forEach((name) =>
+      doc.documentElement.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: { resource: cart, sourceId: "demo" } })),
+    );
+  }
+
+  // Product form: variant, gallery, quantity, add to cart.
+  const form = $("[data-demo-form]");
+  function pickVariant(input) {
+    const id = Number(input.dataset.variant);
+    const found = byVariant.get(id);
+    if (!found || !form) return;
+    const [, variant] = found;
+    form.querySelector('[name="id"]').value = id;
+    const label = $("[data-demo-option]");
+    if (label) label.textContent = input.value;
+    const price = $("[data-demo-price]");
+    if (price) price.innerHTML = `${money(variant.price)}${variant.compare_at_price > variant.price ? ` <s>${money(variant.compare_at_price)}</s>` : ""}`;
+    const atc = $("[data-demo-atc]");
+    if (atc) {
+      atc.disabled = variant.available === false;
+      atc.textContent = variant.available === false ? "Sold out" : "Add to cart";
+    }
+    doc.dispatchEvent(new CustomEvent("variant:change", { bubbles: true, detail: { variant } }));
+  }
+  doc.addEventListener("change", (event) => {
+    const input = event.target.closest?.("[data-demo-form] input[data-variant]");
+    if (input) pickVariant(input);
+  });
+
+  doc.addEventListener("click", (event) => {
+    const target = event.target;
+    const thumb = target.closest?.("[data-demo-thumb]");
+    if (thumb) {
+      const main = $("[data-demo-main]");
+      if (main) main.src = thumb.dataset.demoThumb;
+      $$("[data-demo-thumb]").forEach((el) => el.classList.toggle("is-on", el === thumb));
+      return;
+    }
+    const step = target.closest?.("[data-demo-qty]");
+    if (step) {
+      const field = form?.querySelector('[name="quantity"]');
+      if (field) field.value = Math.max(1, (Number(field.value) || 1) + Number(step.dataset.demoQty));
+      return;
+    }
+    const lineStep = target.closest?.("[data-demo-step]");
+    if (lineStep) {
+      const index = Number(lineStep.dataset.demoLine) - 1;
+      if (lines[index]) {
+        window.fetch("/cart/change.js", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ line: index + 1, quantity: lines[index].quantity + Number(lineStep.dataset.demoStep) }),
+        })
+          .then((response) => response.json())
+          .then((cart) =>
+            // Cart sections (free gift, savings…) listen for these, as on a real theme.
+            ["cart:refresh", "cart:update", "cart:updated"].forEach((name) =>
+              doc.documentElement.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: { resource: cart, sourceId: "demo" } })),
+            ),
+          )
+          .catch(() => {});
+      }
+      return;
+    }
+    if (target.closest?.("[data-demo-close]")) {
+      event.preventDefault();
+      closeDrawer();
+      return;
+    }
+    if (target.closest?.("[data-demo-cart-open]")) {
+      event.preventDefault();
+      openDrawer();
+      return;
+    }
+    if (target.closest?.("[data-demo-checkout]")) {
+      event.preventDefault();
+      toast("This is a demo store: checkout is where your real store takes over.", target);
+      return;
+    }
+    // Links stay inside the demo.
+    const link = target.closest?.("a[href]");
+    if (link && !event.defaultPrevented) {
+      const href = link.getAttribute("href") || "";
+      if (href.startsWith("#") || href.startsWith("javascript:")) return;
+      event.preventDefault();
+      toast("Demo store: links stay on this page.", link);
+    }
+  });
+  doc.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeDrawer();
+  });
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const id = form.querySelector('[name="id"]').value;
+    const quantity = Number(form.querySelector('[name="quantity"]')?.value) || 1;
+    const atc = $("[data-demo-atc]");
+    if (atc) atc.classList.add("is-busy");
+    const response = await window.fetch("/cart/add.js", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ items: [{ id: Number(id), quantity }] }),
+    });
+    if (atc) atc.classList.remove("is-busy");
+    if (!response.ok) toast((await response.json()).description || "Couldn't add that.", atc);
+  });
+  // Any other form (search, newsletter…) stays on the page.
+  doc.addEventListener("submit", (event) => {
+    if (event.target !== form && !event.defaultPrevented) {
+      event.preventDefault();
+      toast("Demo store: forms stay on this page.", event.target);
+    }
+  });
+
+  // The desktop and phone previews share one cart.
+  window.addEventListener("storage", (event) => {
+    if (event.key !== KEY || !event.newValue) return;
+    try {
+      const next = JSON.parse(event.newValue);
+      if (Array.isArray(next) && next.every((line) => byVariant.has(line.id))) {
+        lines = next;
+        const cart = cartJson();
+        if (window.PS_PREVIEW_DATA) window.PS_PREVIEW_DATA.cart = cart;
+        paint(cart);
+      }
+    } catch {}
+  });
+
+  commit();
+})();
+</script><script>/* ELX Proven Section core: mounts JS section types and shares small helpers.
+   A type registers a renderer from assets/ps-<type>.js:
+     (window.PSQ = window.PSQ || []).push(["my-type", (el, data, PS) => { ... }]);
+   The renderer gets the mount element (.ps.ps-js), the block's data
+   ({ type, code, block, s, ctx }) and this helper object.
+   Contract: proven-section/docs/SECTION_CONTRACT.md */
+(() => {
+  if (window.PS && window.PS.core) return;
+  const PS = (window.PS = window.PS || {});
+  PS.core = 1;
+  const renderers = {};
+  const requested = {};
+  const doc = document;
+  PS.preview = !!window.PS_PREVIEW_DATA;
+
+  const ENT = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  /** Text safe for innerHTML. */
+  PS.esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ENT[c]);
+  /** "Only {count} left" + { count: 3 } → "Only 3 left" (values escaped). */
+  PS.fill = (template, values = {}) =>
+    PS.esc(template).replace(/\{(\w+)\}/g, (all, key) => (key in values ? PS.esc(values[key]) : all));
+  PS.reducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+  /** Calls fn(entry) once the element is on screen (once, or every time with { once: false }). */
+  PS.inView = (el, fn, { once = true, threshold = 0.25, rootMargin = "0px" } = {}) => {
+    if (!("IntersectionObserver" in window)) return fn(null);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        if (once) io.disconnect();
+        fn(entry);
+      }),
+      { threshold, rootMargin },
+    );
+    io.observe(el);
+    return io;
+  };
+
+  /* Money, in the shop's money_format ({{amount}}, {{amount_with_comma_separator}}…). */
+  function group(cents, decimals, thousands, mark) {
+    const fixed = (Math.round(Number(cents) || 0) / 100).toFixed(decimals);
+    const [whole, part] = fixed.split(".");
+    return whole.replace(/\B(?=(\d{3})+(?!\d))/g, thousands) + (part ? mark + part : "");
+  }
+  const STYLES = {
+    amount: [2, ",", "."],
+    amount_no_decimals: [0, ",", "."],
+    amount_with_comma_separator: [2, ".", ","],
+    amount_no_decimals_with_comma_separator: [0, ".", ","],
+    amount_with_apostrophe_separator: [2, "'", "."],
+    amount_no_decimals_with_space_separator: [0, " ", ","],
+    amount_with_space_separator: [2, " ", ","],
+    amount_with_period_and_space_separator: [2, " ", "."],
+  };
+  PS.money = (cents, ctx = PS.ctx || {}) => {
+    const format = String(ctx.money_format || "").replace(/<[^>]*>/g, "");
+    const match = format.match(/\{\{\s*(\w+)\s*\}\}/);
+    if (match && STYLES[match[1]]) return format.replace(match[0], group(cents, ...STYLES[match[1]]));
+    try {
+      return new Intl.NumberFormat(doc.documentElement.lang || undefined, { style: "currency", currency: ctx.currency || "USD" }).format(
+        (Number(cents) || 0) / 100,
+      );
+    } catch {
+      return group(cents, 2, ",", ".");
+    }
+  };
+
+  /** Applies the shared style settings (accent, text, background, radius, margins) as ps-base.css tokens. */
+  PS.tokens = (el, s = {}) => {
+    const set = (name, value) => value !== undefined && value !== null && value !== "" && el.style.setProperty(name, value);
+    set("--ps-accent", s.accent_color);
+    set("--ps-text", s.text_color);
+    set("--ps-bg", s.background_color);
+    if (s.corner_radius !== undefined) set("--ps-radius", `${s.corner_radius}px`);
+    if (s.margin_top !== undefined) el.style.marginTop = `${s.margin_top}px`;
+    if (s.margin_bottom !== undefined) el.style.marginBottom = `${s.margin_bottom}px`;
+  };
+
+  /* Variants: the theme's product form, or ?variant= in the URL. */
+  // The theme's real buy form: it has the Add to cart button (inside, or linked with form="…").
+  // Other cart forms on the page (e.g. Shop Pay installments) have no button.
+  const productForm = () => {
+    const forms = [...doc.querySelectorAll('form[action*="/cart/add"]')].filter((f) => f.querySelector('[name="id"]') && !f.closest(".ps"));
+    const hasButton = (f) => {
+      const id = f.getAttribute("id");
+      return !!(
+        f.querySelector('[type="submit"], button:not([type]), [name="add"]') ||
+        (id && doc.querySelector(`[type="submit"][form="${CSS.escape(id)}"], button[form="${CSS.escape(id)}"]`))
+      );
+    };
+    return forms.find(hasButton) || forms[0] || null;
+  };
+  PS.productForm = productForm;
+  PS.variantId = () => {
+    const field = productForm()?.querySelector('[name="id"]');
+    return Number(field?.value || new URLSearchParams(location.search).get("variant") || 0) || null;
+  };
+  let watching = false;
+  const variantListeners = [];
+  /** Calls fn(variantId) whenever the shopper picks another variant (any theme). */
+  PS.onVariant = (fn) => {
+    variantListeners.push(fn);
+    if (watching) return;
+    watching = true;
+    let last = PS.variantId();
+    const check = () =>
+      setTimeout(() => {
+        const id = PS.variantId();
+        if (id && id !== last) {
+          last = id;
+          variantListeners.forEach((listener) => listener(id));
+        }
+      }, 60);
+    doc.addEventListener("change", (event) => {
+      if (event.target.closest?.('form[action*="/cart/add"], variant-selects, variant-radios, variant-picker, [data-variant-picker]')) check();
+    });
+    ["variant:change", "variant:update", "variant:changed"].forEach((name) => doc.addEventListener(name, check));
+    window.addEventListener("popstate", check);
+    // Themes write ?variant= with history.replaceState.
+    ["pushState", "replaceState"].forEach((method) => {
+      const original = history[method];
+      history[method] = function (...args) {
+        const result = original.apply(this, args);
+        check();
+        return result;
+      };
+    });
+  };
+
+  PS.onVariantChange = PS.onVariant;
+
+  /* Add-to-cart observer: theme forms (plain submits), fetch/XHR calls to
+     /cart/add (themes' AJAX and PS.addToCart). */
+  let addHooked = false;
+  const addListeners = [];
+  const isAdd = (url) => /\/cart\/add(\.js|\.json)?(\?|$)/.test(String(url || ""));
+  const fireAdd = (detail) => addListeners.forEach((listener) => {
+    try {
+      listener(detail);
+    } catch (error) {
+      console.error(error);
+    }
+  });
+  /** Calls fn({ source: "fetch"|"xhr"|"form", item }) after anything is added to the cart. */
+  PS.onAddToCart = (fn) => {
+    addListeners.push(fn);
+    if (addHooked) return;
+    addHooked = true;
+    if (window.fetch) {
+      const original = window.fetch;
+      window.fetch = function (...args) {
+        const result = original.apply(this, args);
+        if (isAdd(args[0]?.url || args[0])) {
+          result.then((response) => {
+            if (!response.ok) return;
+            response.clone().json().catch(() => null).then((item) => fireAdd({ source: "fetch", item }));
+          }, () => {});
+        }
+        return result;
+      };
+    }
+    const open = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+      if (isAdd(url)) {
+        this.addEventListener("load", () => {
+          if (this.status >= 200 && this.status < 300) {
+            let item = null;
+            try {
+              item = JSON.parse(this.responseText);
+            } catch {}
+            fireAdd({ source: "xhr", item });
+          }
+        });
+      }
+      return open.call(this, method, url, ...rest);
+    };
+    // A plain form post (no AJAX theme): the page is about to go to the cart.
+    doc.addEventListener("submit", (event) => {
+      const form = event.target;
+      if (!event.defaultPrevented && form?.matches?.('form[action*="/cart/add"]')) fireAdd({ source: "form", item: null, form });
+    });
+  };
+
+  /**
+   * Page-level overlays (popups, floating buttons, bars): a fixed layer on
+   * <body>, outside the theme's section (transforms and overflow there would
+   * clip position: fixed). It keeps the widget's data-ps-widget (custom CSS
+   * still applies) and style tokens, and goes away with its block.
+   */
+  const portals = [];
+  PS.portal = (el, className = "") => {
+    const layer = doc.createElement("div");
+    layer.className = `ps ps-portal ${className}`.trim();
+    layer.dataset.psWidget = el.dataset.psWidget || "";
+    layer.dataset.psType = el.dataset.psType || "";
+    layer.style.cssText = el.style.cssText;
+    layer.style.margin = "0";
+    doc.body.appendChild(layer);
+    portals.push([el, layer]);
+    return layer;
+  };
+  doc.addEventListener("shopify:section:unload", () =>
+    setTimeout(() => {
+      for (let i = portals.length - 1; i >= 0; i--) {
+        if (!portals[i][0].isConnected) portals.splice(i, 1)[0][1].remove();
+      }
+    }, 0),
+  );
+
+  /** The variant object from ctx.product for an id (or the current one). */
+  PS.variant = (ctx = PS.ctx || {}, id = PS.variantId() || ctx.product?.variant) =>
+    ctx.product?.variants?.find((variant) => variant.id === Number(id)) || ctx.product?.variants?.[0] || null;
+
+  const root = () => window.Shopify?.routes?.root || PS.ctx?.routes?.root || "/";
+  const withSlash = (path) => (path.endsWith("/") ? path : `${path}/`);
+
+  /** Adds items ({ id, quantity, properties }) to the cart and tells the theme. Resolves with the cart. */
+  PS.addToCart = async (items) => {
+    const list = Array.isArray(items) ? items : [items];
+    // Admin previews: the interactive demo store answers /cart/add itself.
+    if (PS.preview && !window.PS_DEMO) return { item_count: 1, items: list };
+    const response = await fetch(`${withSlash(root())}cart/add.js`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ items: list.map((item) => ({ quantity: 1, ...item })) }),
+    });
+    if (!response.ok) throw new Error((await response.json().catch(() => ({}))).description || "Could not add to cart");
+    const cart = await fetch(`${withSlash(root())}cart.js`, { headers: { Accept: "application/json" } })
+      .then((r) => r.json())
+      .catch(() => null);
+    const detail = { resource: cart, sourceId: "elx-proven-section", data: { source: "elx-proven-section", itemCount: cart?.item_count } };
+    // Fired on <html>: they bubble to document too, so either listener hears them once.
+    ["cart:refresh", "cart:update", "cart:updated"].forEach((name) =>
+      doc.documentElement.dispatchEvent(new CustomEvent(name, { bubbles: true, detail })),
+    );
+    return cart;
+  };
+
+  /*
+   * Analytics (docs/ANALYTICS.md). The block prints, before its markup (never in
+   * the theme editor), an inline script that pushes [rootId, code, type, t,
+   * variant, script] to window.PSA and, for a holdout visitor of a widget in a
+   * test (t set), already hides [data-ps-widget=CODE] with a <style> so nothing
+   * flashes. Here: holdout roots are swapped for a zero-height sentinel (so the
+   * type's scripts never run on them), "view" / "holdout_view" fire when the
+   * root (or its portal, or the sentinel) is ≥ 50% on screen for 1 continuous
+   * second, and Liquid types get a generic "interact" on a click or change of a
+   * control inside them. Only Shopify.analytics.publish (the pixel, which
+   * respects consent); nothing in previews or the theme editor.
+   */
+  const widgets = {}; // code -> { type, v: "show"|"holdout"|null, js, els: [], done }
+  const sent = {};
+  const off = () => PS.preview || !!window.Shopify?.designMode;
+  /** Publishes "elx_section" { code, type, action, variant } once per page per code and action (add_to_cart: each time). */
+  const emit = (data, action) => {
+    const code = data?.code;
+    const w = widgets[code] || {};
+    if (!code || off() || (w.v === "holdout") !== (action === "holdout_view")) return;
+    const key = `${code} ${action}`;
+    if (sent[key]) return;
+    if (action !== "add_to_cart") sent[key] = 1;
+    const event = { code, type: data.type || w.type, action };
+    if (w.v) event.variant = w.v;
+    try {
+      window.Shopify?.analytics?.publish?.("elx_section", event);
+    } catch {}
+  };
+  /** For types: "interact" and "add_to_cart" ("view" / "holdout_view" are measured by the core and ignored here). */
+  PS.track = (data, action) => /^(interact|add_to_cart)$/.test(action) && emit(data, action);
+
+  // The element to measure: el itself, else its first child box (fixed bars sit in an empty root).
+  const box = (el) => {
+    const sized = (node) => {
+      const r = node.getBoundingClientRect();
+      return r.width * r.height > 0 && r;
+    };
+    let r = sized(el);
+    if (!r && !el.dataset.psSentinel) for (const node of el.querySelectorAll("*")) if ((r = sized(node))) break;
+    return r || (el.dataset.psSentinel && el.isConnected && el.getBoundingClientRect());
+  };
+  const shown = (el) => {
+    const r = box(el);
+    if (!r) return false;
+    const vw = innerWidth, vh = innerHeight;
+    if (!r.width || !r.height) return r.top >= 0 && r.top <= vh && r.left >= 0 && r.left <= vw; // sentinel: on screen
+    const w = Math.min(r.right, vw) - Math.max(r.left, 0);
+    const h = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    return w > 0 && h > 0 && (w * h) / (r.width * r.height) >= 0.5;
+  };
+  let ticker = 0;
+  const tick = () => {
+    const now = Date.now();
+    let left = 0;
+    for (const code in widgets) {
+      const w = widgets[code];
+      if (w.done) continue;
+      left++;
+      if (doc.visibilityState === "hidden" || !w.els.some(shown)) w.since = 0;
+      else if (!w.since) w.since = now;
+      else if (now - w.since >= 1000) {
+        w.done = 1;
+        emit({ code }, w.v === "holdout" ? "holdout_view" : "view");
+      }
+    }
+    if (!left) ticker = clearInterval(ticker);
+  };
+  const add = ([id, code, type, t, v, script]) => {
+    if (off() || !code) return;
+    const w = (widgets[code] = widgets[code] || { type, v: t == null ? null : v, els: [] });
+    let el = doc.getElementById(id);
+    if (w.v === "holdout") {
+      const sentinel = doc.createElement("div");
+      sentinel.dataset.psSentinel = code;
+      sentinel.setAttribute("aria-hidden", "true");
+      sentinel.style.cssText = "display:block;height:0;margin:0;padding:0;border:0";
+      if (script?.parentNode) script.after(sentinel);
+      else el?.before(sentinel);
+      el?.remove();
+      el = sentinel;
+    } else if (el?.classList.contains("ps-js")) w.js = 1;
+    if (el) w.els.push(el);
+    if (!ticker) ticker = setInterval(tick, 200);
+  };
+  const portal = PS.portal;
+  PS.portal = (el, className) => {
+    const layer = portal(el, className);
+    widgets[layer.dataset.psWidget]?.els.push(layer);
+    return layer;
+  };
+  /* Generic "interact" for Liquid types (JS types call PS.track themselves). */
+  const CONTROL = "a,button,summary,input,select,textarea,label,[role=button],[role=tab]";
+  const interact = (event) => {
+    const root = event.target.closest?.("[data-ps-widget]");
+    const w = root && widgets[root.dataset.psWidget];
+    if (w && !w.js && !root.classList.contains("ps-portal") && event.target.closest(CONTROL) && root.contains(event.target.closest(CONTROL)))
+      PS.track({ code: root.dataset.psWidget }, "interact");
+  };
+  ["click", "change"].forEach((name) => doc.addEventListener(name, interact, true));
+
+  function readData(el) {
+    let data = {};
+    try {
+      data = JSON.parse(el.querySelector("script[data-ps-data]")?.textContent || "{}");
+    } catch {}
+    const ctx = (data.ctx = data.ctx || {});
+    ctx.routes = ctx.routes || {};
+    ctx.routes.root = ctx.routes.root || root();
+    ctx.routes.products = `${withSlash(ctx.routes.root)}products`;
+    data.s = data.s || {};
+    return data;
+  }
+
+  function mount(el) {
+    if (el.dataset.psMounted) return;
+    const type = el.dataset.psType;
+    const render = renderers[type];
+    if (widgets[el.dataset.psWidget]?.v === "holdout") return;
+    if (!render) return load(el);
+    el.dataset.psMounted = "1";
+    const data = readData(el);
+    PS.ctx = PS.ctx || data.ctx;
+    try {
+      render(el, data, PS);
+    } catch (error) {
+      console.error(`[ELX Proven Section] ${type} failed`, error);
+    }
+  }
+
+  // A block added in the theme editor may come without its type's script.
+  function load(el) {
+    const src = el.dataset.psJs;
+    if (!src || requested[src] || !/^(https?:)?\//.test(src)) return;
+    requested[src] = 1;
+    if ([...doc.scripts].some((script) => script.getAttribute("src") === src)) return;
+    const script = doc.createElement("script");
+    script.src = src;
+    script.defer = true;
+    doc.head.appendChild(script);
+  }
+
+  const ready = () => doc.readyState !== "loading";
+  /** Mounts every JS section inside root that isn't mounted yet. */
+  PS.mountAll = (scope = doc) => scope.querySelectorAll?.(".ps-js[data-ps-type]").forEach(mount);
+  /** Registers a type's renderer and mounts its sections already on the page. */
+  PS.register = (type, render) => {
+    renderers[type] = render;
+    if (ready()) doc.querySelectorAll(`.ps-js[data-ps-type="${type}"]`).forEach(mount);
+  };
+
+  const blocks = Array.isArray(window.PSA) ? window.PSA : [];
+  window.PSA = { push: add };
+  blocks.forEach(add);
+
+  const queue = Array.isArray(window.PSQ) ? window.PSQ : [];
+  window.PSQ = { push: (entry) => PS.register(entry[0], entry[1]) };
+  queue.forEach(window.PSQ.push);
+
+  const all = () => PS.mountAll();
+  if (ready()) all();
+  else doc.addEventListener("DOMContentLoaded", all);
+  ["shopify:section:load", "shopify:block:select"].forEach((name) =>
+    doc.addEventListener(name, (event) => PS.mountAll(event.target?.querySelectorAll ? event.target : doc)),
+  );
+})();
+
+;
+(() => {
+  // Loaded once per page, even when several blocks of this type add the script.
+  const loaded = (window.__psLoaded = window.__psLoaded || {});
+  if (loaded["promo-banner"]) return;
+  loaded["promo-banner"] = 1;
+  /** "2026-12-31 23:59" in the shopper's local time. */
+  function deadline(root) {
+    const match = (root.dataset.end || "").trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);
+    if (!match) return null;
+    const [, y, m, d, h = "23", min = "59"] = match;
+    return new Date(Number(y), Number(m) - 1, Number(d), Number(h), Number(min), 0);
+  }
+
+  /** "2d 4h", "4h 12m" or "12m 05s": short and calm. */
+  function format(ms) {
+    const s = Math.floor(ms / 1000);
+    const d = Math.floor(s / 86400);
+    const h = Math.floor((s % 86400) / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    if (d) return `${d}d ${h}h`;
+    if (h) return `${h}h ${m}m`;
+    return `${m}m ${String(s % 60).padStart(2, "0")}s`;
+  }
+
+  /** Updates the countdown; false once the sale is over. */
+  function tick(root, end) {
+    const timer = root.querySelector(".ps-promo__timer");
+    const left = end.getTime() - Date.now();
+    if (left <= 0) {
+      if (timer) timer.hidden = true;
+      // Past the end date the banner hides itself (not in the theme editor).
+      if (root.dataset.hide === "true" && !window.Shopify?.designMode) root.hidden = true;
+      return false;
+    }
+    if (timer) {
+      timer.querySelector("strong").textContent = format(left);
+      timer.hidden = false;
+    }
+    return true;
+  }
+
+  function startTimer(root) {
+    const end = deadline(root);
+    if (!end || tick(root, end) === false) return;
+    const id = setInterval(() => {
+      if (!document.body.contains(root) || tick(root, end) === false) clearInterval(id);
+    }, 1000);
+  }
+
+  async function copy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Older browsers and non-secure pages: copy through a hidden field.
+      const field = document.createElement("textarea");
+      field.value = text;
+      field.setAttribute("readonly", "");
+      field.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+      document.body.appendChild(field);
+      field.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      field.remove();
+      return ok;
+    }
+  }
+
+  function bindCopy(root) {
+    const button = root.querySelector("[data-ps-copy]");
+    if (!button) return;
+    const label = button.querySelector(".ps-promo__cp");
+    const status = root.querySelector("[aria-live]");
+    const idle = label ? label.textContent : "";
+    let reset;
+    button.addEventListener("click", async () => {
+      const code = button.dataset.psCopy;
+      if (!(await copy(code))) {
+        // Clipboard blocked: select the code so the shopper can copy it.
+        const range = document.createRange();
+        range.selectNodeContents(button.querySelector("b"));
+        window.getSelection()?.removeAllRanges();
+        window.getSelection()?.addRange(range);
+        return;
+      }
+      const done = button.dataset.done || idle;
+      button.classList.add("is-copied");
+      if (label) label.textContent = done;
+      if (status) status.textContent = `${code}: ${done}`;
+      clearTimeout(reset);
+      reset = setTimeout(() => {
+        button.classList.remove("is-copied");
+        if (label) label.textContent = idle;
+        if (status) status.textContent = "";
+      }, 2200);
+    });
+  }
+
+  function init() {
+    document.querySelectorAll("[data-ps-promo]").forEach((root) => {
+      if (root.dataset.psReady) return;
+      root.dataset.psReady = "1";
+      bindCopy(root);
+      startTimer(root);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  // Theme editor: re-run when the merchant adds or changes the block.
+  document.addEventListener("shopify:section:load", init);
+})();
+</script></body></html>

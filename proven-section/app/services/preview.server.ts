@@ -1,9 +1,7 @@
+import { scopeCss } from "../css/scope";
+import { DESIGN_KEY, designCss } from "../widgets/design";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
-import {
-  previewDocument,
-  sampleContext,
-  SAMPLE_STORES,
-} from "../preview/renderer.server.js";
+import { previewDocument, sampleContext } from "../preview/renderer.server.js";
 import stages from "../sections/stages.json";
 
 /**
@@ -165,20 +163,9 @@ function contextFrom(data: StoreData): Context {
   return base;
 }
 
-export type SampleStore = "fashion" | "beauty" | "home";
-export const SAMPLE_STORE_LIST = Object.entries(SAMPLE_STORES).map(([id, store]) => ({
-  id: id as SampleStore,
-  label: (store as { label: string }).label,
-}));
-
-/** A sample store id from a URL parameter (fashion when unknown). */
-export function storeParam(value: string | null | undefined): SampleStore {
-  return value && value in SAMPLE_STORES ? (value as SampleStore) : "fashion";
-}
-
-/** A curated sample store (photos in public/samples): marketing previews. */
-export function showcaseContext(store: SampleStore = "fashion"): Context {
-  return sampleContext({ store });
+/** The one demo store (photos in public/samples): marketing previews. */
+export function showcaseContext(): Context {
+  return sampleContext();
 }
 
 export type Stage = "product" | "cart" | "section" | "header" | "bare" | "mini";
@@ -201,7 +188,8 @@ export async function sectionPreview(
     stage,
     settings,
     css,
-  }: { highlight?: boolean; stage?: Stage; settings?: Record<string, unknown>; css?: string } = {},
+    interactive = false,
+  }: { highlight?: boolean; stage?: Stage; settings?: Record<string, unknown>; css?: string; interactive?: boolean } = {},
 ) {
   try {
     return await previewDocument(id, {
@@ -209,7 +197,9 @@ export async function sectionPreview(
       stage: stage ?? stageFor(id),
       highlight,
       settings,
-      css,
+      // The widget's design (Design tab) first; custom CSS after it wins.
+      css: [scopeCss(designCss(settings?.[DESIGN_KEY]), "PREVIEW"), css ?? ""].filter(Boolean).join("\n"),
+      interactive,
     });
   } catch (error) {
     console.error(`Preview failed for ${id}`, error);

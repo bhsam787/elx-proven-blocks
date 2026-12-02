@@ -1,0 +1,245 @@
+{
+  "name": "Split product hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "Text",
+      "options": [
+        {
+          "value": "overlay",
+          "label": "On the image"
+        },
+        {
+          "value": "below",
+          "label": "Below the image"
+        }
+      ],
+      "default": "overlay"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Image height",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "mobile",
+      "label": "On phones",
+      "options": [
+        {
+          "value": "stack",
+          "label": "Stack the panels"
+        },
+        {
+          "value": "swipe",
+          "label": "Swipe between panels"
+        }
+      ],
+      "default": "stack"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show the “from” price",
+      "default": true,
+      "info": "Live from the product you pick, in the shopper's currency."
+    },
+    {
+      "type": "text",
+      "id": "price_label",
+      "label": "Price text",
+      "default": "From {price}"
+    },
+    {
+      "type": "header",
+      "content": "Panel 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading_1",
+      "label": "Headline",
+      "default": "The Original"
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "“Best for” line",
+      "default": "Best for everyday use"
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Product",
+      "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "default": "",
+      "info": "A collection or page, e.g. /collections/bestsellers. Blank: the product."
+    },
+    {
+      "type": "text",
+      "id": "button_1",
+      "label": "Button text",
+      "default": "Shop the Original"
+    },
+    {
+      "type": "header",
+      "content": "Panel 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading_2",
+      "label": "Headline",
+      "default": "The Pro"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "“Best for” line",
+      "default": "Best for going further"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Product",
+      "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "default": "",
+      "info": "A collection or page, e.g. /collections/bestsellers. Blank: the product."
+    },
+    {
+      "type": "text",
+      "id": "button_2",
+      "label": "Button text",
+      "default": "Shop the Pro"
+    },
+    {
+      "type": "header",
+      "content": "Panel 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading_3",
+      "label": "Headline",
+      "default": "",
+      "info": "Blank: panel hidden."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "“Best for” line",
+      "default": ""
+    },
+    {
+      "type": "product",
+      "id": "product_3",
+      "label": "Product",
+      "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "default": "",
+      "info": "A collection or page, e.g. /collections/bestsellers. Blank: the product."
+    },
+    {
+      "type": "text",
+      "id": "button_3",
+      "label": "Button text",
+      "default": "Shop now"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#111827"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Panel background (blank: soft tint)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    }
+  ]
+}

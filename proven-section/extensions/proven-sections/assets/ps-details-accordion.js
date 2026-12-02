@@ -1,4 +1,8 @@
 (() => {
+  // Loaded once per page, even when several blocks of this type add the script.
+  const loaded = (window.__psLoaded = window.__psLoaded || {});
+  if (loaded["details-accordion"]) return;
+  loaded["details-accordion"] = 1;
   // "One row open at a time": opening a row closes its siblings.
   function init() {
     document.querySelectorAll("[data-ps-acc][data-single]").forEach((root) => {

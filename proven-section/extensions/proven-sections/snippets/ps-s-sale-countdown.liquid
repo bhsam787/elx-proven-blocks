@@ -1,0 +1,39 @@
+{%- assign ps_tok = '{timer}' -%}
+{%- assign ps_inline = false -%}
+{%- if s.message contains ps_tok -%}{%- assign ps_inline = true -%}{%- endif -%}
+<div
+  class="ps ps-count ps-count--{{ s.style }}{% if ps_inline %} ps-count--inline-timer{% endif %}"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  data-ps-count
+  data-mode="{{ s.mode }}"
+  data-end="{{ s.end_at | escape }}"
+  data-seconds="{{ s.show_seconds }}"
+  data-ended="{{ s.ended_text | escape }}"
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="ps-count__box ps-surface{% if s.show_border %} ps-surface--bordered{% endif %}">
+    <span class="ps-count__icon ps-icon-badge">{% render 'ps-icon', name: 'clock' %}</span>
+    <div class="ps-count__copy">
+      {%- if s.eyebrow != blank -%}<span class="ps-count__eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+      <p class="ps-count__msg" data-ps-count-msg>
+        {%- if ps_inline -%}
+          {%- assign ps_parts = s.message | escape | split: ps_tok -%}
+          {{ ps_parts[0] }}<strong class="ps-count__inline" data-ps-count-inline aria-hidden="true">--:--:--</strong>{{ ps_parts[1] }}
+        {%- else -%}
+          {{ s.message | escape }}
+        {%- endif -%}
+      </p>
+      <span class="ps-visually-hidden" data-ps-count-label></span>
+    </div>
+    {%- unless ps_inline -%}
+      <div class="ps-count__timer" aria-hidden="true">
+        <span class="ps-count__unit"><b data-u="d">00</b><small>{{ s.days_label }}</small></span>
+        <span class="ps-count__unit"><b data-u="h">00</b><small>{{ s.hours_label }}</small></span>
+        <span class="ps-count__unit"><b data-u="m">00</b><small>{{ s.minutes_label }}</small></span>
+        {%- if s.show_seconds -%}<span class="ps-count__unit"><b data-u="s">00</b><small>{{ s.seconds_label }}</small></span>{%- endif -%}
+      </div>
+    {%- endunless -%}
+  </div>
+</div>

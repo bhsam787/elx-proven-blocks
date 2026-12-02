@@ -1,0 +1,235 @@
+{
+  "name": "Exit-intent popup",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "select",
+      "id": "content",
+      "label": "Show",
+      "options": [
+        {
+          "value": "bestsellers",
+          "label": "Your bestsellers (proven)"
+        },
+        {
+          "value": "offer",
+          "label": "A discount code"
+        }
+      ],
+      "default": "bestsellers",
+      "info": "Bestsellers won in four tests: a last look at your most-loved products gives leaving shoppers a reason to stay."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above",
+      "default": "Before you go",
+      "info": "Blank: hidden."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Headline",
+      "default": "Our customers' favourites"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Not sure yet? Start with the products shoppers come back for.",
+      "info": "Blank: hidden."
+    },
+    {
+      "type": "header",
+      "content": "Bestsellers"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Pick a collection sorted by best selling. Blank: all products. Sold-out products are skipped."
+    },
+    {
+      "type": "range",
+      "id": "count",
+      "label": "Number of products",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Add button text",
+      "default": "Add to cart",
+      "info": "Products with sizes or colours show a View button that opens the product instead."
+    },
+    {
+      "type": "text",
+      "id": "added_label",
+      "label": "After adding",
+      "default": "Added"
+    },
+    {
+      "type": "text",
+      "id": "view_label",
+      "label": "View button text",
+      "default": "View"
+    },
+    {
+      "type": "header",
+      "content": "Discount code"
+    },
+    {
+      "type": "text",
+      "id": "code",
+      "label": "Code",
+      "default": "",
+      "info": "Must be a real, active discount code in Shopify (Discounts). With “A discount code” chosen and this blank, the popup never shows."
+    },
+    {
+      "type": "text",
+      "id": "code_label",
+      "label": "Code label",
+      "default": "Your code"
+    },
+    {
+      "type": "text",
+      "id": "copy_label",
+      "label": "Copy text",
+      "default": "Tap to copy"
+    },
+    {
+      "type": "text",
+      "id": "copied_label",
+      "label": "After copying",
+      "default": "Copied!"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Keep shopping",
+      "info": "Blank: no button."
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "header",
+      "content": "When it shows"
+    },
+    {
+      "type": "checkbox",
+      "id": "desktop_exit",
+      "label": "Computers: when the mouse leaves toward the browser tabs",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "delay",
+      "label": "Phones: show after",
+      "min": 30,
+      "max": 180,
+      "step": 15,
+      "unit": "s",
+      "default": 60,
+      "info": "Phones have no mouse, so the popup waits instead. Waiting longer (60 to 90 seconds instead of 45) won in two tests."
+    },
+    {
+      "type": "checkbox",
+      "id": "desktop_timer",
+      "label": "Also use this wait on computers",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "cooldown_days",
+      "label": "After it showed, wait",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "d",
+      "default": 0,
+      "info": "0: at most once per visit. A number of days: it stays away that long after it showed once."
+    },
+    {
+      "type": "checkbox",
+      "id": "on_product",
+      "label": "Product pages",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "on_collection",
+      "label": "Collection pages",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "on_home",
+      "label": "Home page",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "on_other",
+      "label": "Other pages (search, blog, info pages)",
+      "default": false
+    },
+    {
+      "type": "paragraph",
+      "content": "It never shows when the page opens (a popup on arrival lost in testing), never on the cart or checkout, never right after an add to cart, and never on top of another popup. The section shows on every page it is added to; add it to the templates you ticked above, or to the footer."
+    },
+    {
+      "type": "text",
+      "id": "dismiss_label",
+      "label": "No-thanks link",
+      "default": "No, thanks",
+      "info": "Blank: hidden (the close button and the Esc key still work)."
+    },
+    {
+      "type": "text",
+      "id": "close_label",
+      "label": "Close button (for screen readers)",
+      "default": "Close"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Button colour",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: dark grey)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Popup background (blank: white)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    }
+  ]
+}

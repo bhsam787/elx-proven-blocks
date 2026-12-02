@@ -1,0 +1,328 @@
+{
+  "name": "Shop the look",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Look"
+    },
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "Display",
+      "options": [
+        {
+          "value": "section",
+          "label": "Photo with product dots and list"
+        },
+        {
+          "value": "button",
+          "label": "“Shop the look” button that opens the look"
+        }
+      ],
+      "default": "section",
+      "info": "The button won in testing right below the Add to cart button on product pages. The photo section won on product and collection pages."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop the look"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Supporting text",
+      "default": "Everything in this photo, ready to add.",
+      "info": "Blank: hidden."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text (button display)",
+      "default": "Shop the look"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Look photo",
+      "info": "A styled photo with all products in it. Blank: the products are listed without a photo."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Photo description (for screen readers)",
+      "default": "The complete look"
+    },
+    {
+      "type": "select",
+      "id": "image_side",
+      "label": "Photo side on wide screens",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Products in the photo"
+    },
+    {
+      "type": "paragraph",
+      "content": "Pick up to 6 products and place each dot on the photo: across is 0% at the left edge, 100% at the right; down is 0% at the top."
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Product 1",
+      "info": "Blank: no dot."
+    },
+    {
+      "type": "range",
+      "id": "x_1",
+      "label": "Product 1: position across",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "y_1",
+      "label": "Product 1: position down",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 44,
+      "unit": "%"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Product 2"
+    },
+    {
+      "type": "range",
+      "id": "x_2",
+      "label": "Product 2: position across",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "y_2",
+      "label": "Product 2: position down",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 9,
+      "unit": "%"
+    },
+    {
+      "type": "product",
+      "id": "product_3",
+      "label": "Product 3"
+    },
+    {
+      "type": "range",
+      "id": "x_3",
+      "label": "Product 3: position across",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "y_3",
+      "label": "Product 3: position down",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 70,
+      "unit": "%"
+    },
+    {
+      "type": "product",
+      "id": "product_4",
+      "label": "Product 4"
+    },
+    {
+      "type": "range",
+      "id": "x_4",
+      "label": "Product 4: position across",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 25,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "y_4",
+      "label": "Product 4: position down",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "product",
+      "id": "product_5",
+      "label": "Product 5"
+    },
+    {
+      "type": "range",
+      "id": "x_5",
+      "label": "Product 5: position across",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 75,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "y_5",
+      "label": "Product 5: position down",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "product",
+      "id": "product_6",
+      "label": "Product 6"
+    },
+    {
+      "type": "range",
+      "id": "x_6",
+      "label": "Product 6: position across",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "y_6",
+      "label": "Product 6: position down",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_add_all",
+      "label": "Show “Add all to cart”",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "add_all_label",
+      "label": "Add all button",
+      "default": "Add all to cart"
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Add button",
+      "default": "Add"
+    },
+    {
+      "type": "text",
+      "id": "added_label",
+      "label": "Added text",
+      "default": "Added"
+    },
+    {
+      "type": "text",
+      "id": "choose_label",
+      "label": "Size menu placeholder",
+      "default": "Choose size"
+    },
+    {
+      "type": "text",
+      "id": "choose_error",
+      "label": "Message when a size is missing",
+      "default": "Choose a size for {product}"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#1f2937"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    }
+  ]
+}

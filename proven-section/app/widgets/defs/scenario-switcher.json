@@ -1,0 +1,348 @@
+{
+  "name": "Use-case switcher",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How will you use it?",
+      "info": "Ask about the shopper's situation, e.g. “How do you sleep?” or “What do you train for?”"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Intro line",
+      "default": "Pick your situation to see how it helps.",
+      "info": "Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "tabs",
+          "label": "Tabs (proven)"
+        },
+        {
+          "value": "slider",
+          "label": "Tabs + arrows"
+        }
+      ],
+      "default": "tabs",
+      "info": "Tabs show every situation at a glance. Arrows add previous / next buttons under the image."
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Switch situations automatically",
+      "default": false,
+      "info": "Stops as soon as the shopper touches the section. Off for shoppers who prefer less motion."
+    },
+    {
+      "type": "range",
+      "id": "autoplay_seconds",
+      "label": "Seconds per situation",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "unit": "s",
+      "default": 6
+    },
+    {
+      "type": "text",
+      "id": "option_button",
+      "label": "Option button text",
+      "default": "Choose {option}",
+      "info": "Shown when a situation is linked to an option below. {option} is the option value."
+    },
+    {
+      "type": "text",
+      "id": "prev_label",
+      "label": "“Previous” button (screen readers)",
+      "default": "Previous situation"
+    },
+    {
+      "type": "text",
+      "id": "next_label",
+      "label": "“Next” button (screen readers)",
+      "default": "Next situation"
+    },
+    {
+      "type": "header",
+      "content": "Situation 1"
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "Tab label",
+      "default": "Everyday",
+      "info": "Blank: this situation is hidden."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image",
+      "info": "A photo of the product in this situation. Square or 4:3 works best."
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Title",
+      "default": "Made for every day"
+    },
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "How it helps",
+      "default": "Comfortable from morning to evening\nEasy to care for, keeps its shape\nGoes with everything you already own",
+      "info": "One point per line, 2–3 lines work best."
+    },
+    {
+      "type": "text",
+      "id": "badge_1",
+      "label": "Badge on the image",
+      "default": "Recommended",
+      "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "text",
+      "id": "option_1",
+      "label": "Linked option (optional)",
+      "default": "",
+      "info": "An option value of the product, e.g. “Firm”. Adds a button that selects it."
+    },
+    {
+      "type": "header",
+      "content": "Situation 2"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Tab label",
+      "default": "On the go"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image",
+      "info": "A photo of the product in this situation. Square or 4:3 works best."
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Title",
+      "default": "Ready when you travel"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "How it helps",
+      "default": "Light and easy to pack\nNo creases after hours in a bag\nWorks for planes, trains and long drives",
+      "info": "One point per line, 2–3 lines work best."
+    },
+    {
+      "type": "text",
+      "id": "badge_2",
+      "label": "Badge on the image",
+      "default": "Travel favourite",
+      "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "text",
+      "id": "option_2",
+      "label": "Linked option (optional)",
+      "default": "",
+      "info": "An option value of the product, e.g. “Firm”. Adds a button that selects it."
+    },
+    {
+      "type": "header",
+      "content": "Situation 3"
+    },
+    {
+      "type": "text",
+      "id": "label_3",
+      "label": "Tab label",
+      "default": "Active days"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image",
+      "info": "A photo of the product in this situation. Square or 4:3 works best."
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Title",
+      "default": "Keeps up when you move"
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "How it helps",
+      "default": "Breathes so you stay comfortable\nMoves with you, never restricts\nHolds up wash after wash",
+      "info": "One point per line, 2–3 lines work best."
+    },
+    {
+      "type": "text",
+      "id": "badge_3",
+      "label": "Badge on the image",
+      "default": "Recommended",
+      "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "text",
+      "id": "option_3",
+      "label": "Linked option (optional)",
+      "default": "",
+      "info": "An option value of the product, e.g. “Firm”. Adds a button that selects it."
+    },
+    {
+      "type": "header",
+      "content": "Situation 4"
+    },
+    {
+      "type": "text",
+      "id": "label_4",
+      "label": "Tab label",
+      "default": "As a gift"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image",
+      "info": "A photo of the product in this situation. Square or 4:3 works best."
+    },
+    {
+      "type": "text",
+      "id": "title_4",
+      "label": "Title",
+      "default": "An easy gift to get right"
+    },
+    {
+      "type": "textarea",
+      "id": "text_4",
+      "label": "How it helps",
+      "default": "A safe pick when you don't know their style\nTimeless look for any age\nArrives ready to give",
+      "info": "One point per line, 2–3 lines work best."
+    },
+    {
+      "type": "text",
+      "id": "badge_4",
+      "label": "Badge on the image",
+      "default": "Gift idea",
+      "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "text",
+      "id": "option_4",
+      "label": "Linked option (optional)",
+      "default": "",
+      "info": "An option value of the product, e.g. “Firm”. Adds a button that selects it."
+    },
+    {
+      "type": "header",
+      "content": "Situation 5"
+    },
+    {
+      "type": "text",
+      "id": "label_5",
+      "label": "Tab label",
+      "default": ""
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Image",
+      "info": "A photo of the product in this situation. Square or 4:3 works best."
+    },
+    {
+      "type": "text",
+      "id": "title_5",
+      "label": "Title",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "text_5",
+      "label": "How it helps",
+      "default": "",
+      "info": "One point per line, 2–3 lines work best."
+    },
+    {
+      "type": "text",
+      "id": "badge_5",
+      "label": "Badge on the image",
+      "default": "",
+      "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "text",
+      "id": "option_5",
+      "label": "Linked option (optional)",
+      "default": "",
+      "info": "An option value of the product, e.g. “Firm”. Adds a button that selects it."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent colour",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

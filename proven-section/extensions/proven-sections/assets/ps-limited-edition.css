@@ -1,0 +1,164 @@
+/* Limited edition label: ribbon, pill or banner, plus an optional row of other limited pieces. */
+.ps-ltd {
+  container-type: inline-size;
+}
+.ps-ltd__box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.ps-ltd__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78em;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.ps-ltd__label .ps-icon {
+  width: 1.2em;
+  height: 1.2em;
+  color: currentColor;
+}
+.ps-ltd__line {
+  min-width: 0;
+  font-size: 0.92em;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* Ribbon: a label with a notched tail. */
+.ps-ltd--ribbon .ps-ltd__label {
+  padding: 7px 20px 7px 12px;
+  border-radius: min(var(--ps-radius), 6px) 0 0 min(var(--ps-radius), 6px);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
+}
+
+/* Pill */
+.ps-ltd--pill .ps-ltd__label {
+  padding: 5px 12px 5px 9px;
+  border: 1px solid color-mix(in srgb, var(--ps-accent) 45%, transparent);
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+
+/* Banner: a full-width notice (the "last chance" winner). */
+.ps-ltd--banner .ps-ltd__box {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 18px 14px 16px;
+  border-left: 4px solid var(--ps-accent);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, var(--ps-soft));
+}
+.ps-ltd--banner .ps-ltd__label {
+  color: var(--ps-accent);
+}
+.ps-ltd--banner .ps-ltd__line {
+  font-style: normal;
+}
+
+/* Other limited pieces */
+.ps-ltd__more {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ps-ltd__more[hidden] {
+  display: none;
+}
+.ps-ltd__more-title {
+  color: var(--ps-muted);
+  font-size: 0.78em;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ps-ltd__cards {
+  display: grid;
+  grid-template-columns: repeat(var(--ps-ltd-n, 3), minmax(0, 1fr));
+  gap: 8px;
+}
+.ps-ltd__card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 10px 6px 6px;
+  border: 1px solid var(--ps-line);
+  border-radius: max(calc(var(--ps-radius) - 2px), 6px);
+  text-decoration: none;
+}
+.ps-ltd__card:hover {
+  border-color: var(--ps-accent);
+}
+.ps-ltd__card:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+.ps-ltd__card img,
+.ps-ltd__ph {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: max(calc(var(--ps-radius) - 6px), 4px);
+  background: var(--ps-softer);
+  object-fit: cover;
+}
+.ps-ltd__meta {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.ps-ltd__title {
+  overflow: hidden;
+  font-size: 0.84em;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ps-ltd__price {
+  color: var(--ps-muted);
+  font-size: 0.8em;
+}
+.ps-ltd__note {
+  padding: 8px 12px;
+  border: 1px dashed var(--ps-line);
+  border-radius: 8px;
+  color: var(--ps-muted);
+  font-size: 0.85em;
+}
+
+/* Narrow places (buy box, phone): small stacked tiles, one row. */
+@container (max-width: 600px) {
+  .ps-ltd__card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    height: 100%;
+    padding: 6px 6px 10px;
+  }
+  .ps-ltd__card img,
+  .ps-ltd__ph {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .ps-ltd__meta {
+    padding: 0 4px;
+  }
+  .ps-ltd__title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+}

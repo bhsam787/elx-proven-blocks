@@ -1,4 +1,8 @@
 (() => {
+  // Loaded once per page, even when several blocks of this type add the script.
+  const loaded = (window.__psLoaded = window.__psLoaded || {});
+  if (loaded["delivery-promise"]) return;
+  loaded["delivery-promise"] = 1;
   const DAY = 864e5;
   const lang = document.documentElement.lang || navigator.language || "en";
   const fmt = new Intl.DateTimeFormat(lang, { weekday: "short", month: "short", day: "numeric" });
@@ -33,26 +37,28 @@
     const cutoffToday = new Date(now);
     cutoffToday.setHours(cutoff, 0, 0, 0);
     const todayShips = (weekends || (now.getDay() !== 0 && now.getDay() !== 6)) && now < cutoffToday;
-    let ship = todayShips ? new Date(now) : nextWorkday(addDays(now, 1, true), weekends);
-    if (!todayShips) ship.setHours(cutoff, 0, 0, 0);
-    ship = processing ? addDays(ship, processing, weekends) : ship;
+    // The next dispatch cutoff: today, else the next working day.
+    const nextCutoff = todayShips ? cutoffToday : nextWorkday(addDays(now, 1, true), weekends);
+    if (!todayShips) nextCutoff.setHours(cutoff, 0, 0, 0);
+    const ship = processing ? addDays(nextCutoff, processing, weekends) : todayShips ? new Date(now) : nextCutoff;
     const first = addDays(ship, min, weekends);
     const last = addDays(ship, max, weekends);
 
     // Time left until the next dispatch cutoff.
-    const deadline = todayShips ? cutoffToday : ship;
-    const left = Math.max(0, deadline.getTime() - now.getTime());
+    const left = Math.max(0, nextCutoff.getTime() - now.getTime());
     const hours = Math.floor(left / 36e5);
     const minutes = Math.floor((left % 36e5) / 6e4);
     const countdown = hours >= 24 ? `${Math.floor(hours / 24)}d ${hours % 24}h` : `${hours}h ${minutes}m`;
-    const range = min === max ? fmt.format(first) : `${fmt.format(first)} – ${fmt.format(last)}`;
+    // Each date stays on one line (phones wrapped "Mon, Dec" / "7").
+    const day = (date) => `<span class="ps-delivery__date">${escape(fmt.format(date))}</span>`;
+    const range = min === max ? day(first) : `${day(first)} – ${day(last)}`;
 
     const text = root.querySelector("[data-ps-delivery-text]");
     const template = text?.dataset.template || "";
     if (text && template) {
       text.innerHTML = escape(template)
-        .replace("{countdown}", `<strong>${countdown}</strong>`)
-        .replace("{date}", `<strong>${escape(range)}</strong>`);
+        .split("{countdown}").join(`<strong>${countdown}</strong>`)
+        .split("{date}").join(`<strong>${range}</strong>`);
     }
     const set = (step, date) => {
       const el = root.querySelector(`[data-ps-step="${step}"]`);

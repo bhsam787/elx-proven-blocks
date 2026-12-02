@@ -1,0 +1,17 @@
+<div
+  class="ps ps-best ps-best--{{ s.layout }}"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="ps-best__box">
+    <span class="ps-best__badge">
+      {%- render 'ps-icon', name: s.icon -%}
+      <strong>{{ s.label }}</strong>
+    </span>
+    {%- if s.text != blank -%}
+      <span class="ps-best__text">{{ s.text }}</span>
+    {%- endif -%}
+  </div>
+</div>

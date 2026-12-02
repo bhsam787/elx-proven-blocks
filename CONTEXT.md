@@ -28,28 +28,38 @@ The app is modelled on the user's earlier app **Chopi** (`/Users/shiam/Shopify/A
 
 - React Router 7 (`@shopify/shopify-app-react-router`), Polaris web components (`s-page`, `s-section`…), App Bridge (max modal, resourcePicker, toast).
 - Prisma on **Neon Postgres**. `.env` holds `DATABASE_URL` (pooler) and `DIRECT_URL` (non-pooler). It's private, never print or commit it.
-- One theme app extension: `extensions/proven-sections` with 20 app blocks.
+- One theme app extension: `extensions/proven-sections` with 25 app blocks.
 - App: client_id `4f4fd84ae69c927d38ad4c5070f85499`, scopes `read_products,read_themes,read_locales`.
 - Dev store **shiam-dev-05**, storefront password **`sam`**. Live theme Horizon. Draft themes used for QA: Dawn 195721920880, Savor 195722019184, Tinker 195721953648, Dwell 195721986416.
 
 ## Core architecture decisions (made by the user, keep them)
 
 1. **Settings live in the app admin, not the theme editor.** Each block's only theme setting is **Widget ID**.
-2. A configured section is a **Widget** (Prisma), with a code like `DLV-4K2P`. A block can be used many times on a page, each with a different widget ID. Blank ID means the shop's default widget of that type.
+2. A configured section is a **Widget** (Prisma), with a code like `DLV-4K2P`. The one app block can be used many times on a page, each with a different widget ID. A blank ID renders nothing.
 3. All widgets are published into **one app-data JSON metafield**, `app.metafields.proven.widgets`:
    `{v, defaults:{type:code}, widgets:{CODE:{type, s:settings, l:{locale:settings}, css}}}`.
    It holds translations per locale under `l`, and custom CSS (scoped server-side to `[data-ps-widget="CODE"]`) under `css`.
-4. Settings forms come from `app/widgets/defs/<section>.json` (Shopify setting format). They were moved out of the block schemas because of the **100 KB Liquid limit** per extension. Total Liquid is now about 83 KB.
+4. Settings forms come from `app/widgets/defs/<section>.json` (Shopify setting format). They were moved out of the block schemas because of the **100 KB Liquid limit** per extension. Total Liquid is about 92 KB (2026-12-02), after compacting comments, schema JSON and `{% liquid %}` indentation with `scratchpad/trim_liquid.py`. New blocks must stay ≤3.5 KB, and the extension total must stay under 100 KB.
 5. **Pricing is UI only** (Starter $0 / Growth $19 / Scale $49). Billing will be wired later.
 6. **Branding** follows ELX Chatbot (elxchatbot.ai, another Echologyx product): orange `#fc4c02`, slate `#0f172a`, green `#43a047`, Roboto. The home page has a welcome hero, an Echologyx byline and an **ELX Chatbot promo** ("our product").
    - The promo uses the **official ELX Chatbot logo**, taken unchanged from elxchatbot.ai and stored in `public/brand/elx-chatbot-*.svg`, and the site's light look (peach `#fcf5f3`, pill buttons). The logo only exists for light backgrounds, so don't put it on dark.
    - Its links go to `app.elxchatbot.ai/register/` and `apps.shopify.com/elx-chatbot`.
    - Don't use the Proven Section mark (`ElxMark`) for the chatbot.
+   - The whole home page uses the same palette (2026-12-02): `.pv-home` scope, `pv-hero2` hero ("Most proven" board, 4 stat tiles, trust chips), `pv-pill` buttons, orange eyebrows on section heads, and goal icons all in orange tint.
+   - The chat demo plays itself: `app/components/ElxChatDemo.tsx`.
+   - Proven Section mark (2026-12-02, user chose option 1 "Proven page"): orange rounded tile with a page whose middle section is checked. `ElxMark`/`ElxLogo` (`MarkShapes`), `brand/*-mark.svg`, `*-logo.svg`, `app-icon-1200.png` and the feature image are updated. The user still has to upload the new app icon in the Partner Dashboard.
 7. **Custom CSS** works the Chopi way. It's a separate route `app_.css.$widgetId` with CodeMirror, lint and format, and click-to-select layers, opened in an App Bridge `variant="max"` modal from the editor.
 
-## The 20 sections
+## The 25 sections
 
 Announcement bar, Benefit checklist, Bestseller badge, Bundle picker, Category cards, Comparison table, Complete the look, Delivery promise, Details accordion, Feature callouts, Fit confidence, Free-shipping bar, Guarantee seal, Review highlights, Sale countdown, Savings price, Sticky add-to-cart, Stock urgency, Trust badges, Video spotlight.
+
+Added 2026-12-02 from `SECTION_CANDIDATES.md`, each built by a sub-agent with no Figma:
+- Quality highlights (`quality-highlights`, QLT)
+- Why it's loved (`why-loved`, WHY)
+- Tabbed product slider (`product-tabs`, TAB)
+- Sale & promo banner (`promo-banner`, PRM)
+- Price per portion (`price-per-unit`, PPU)
 
 The catalog (pitch, goal, page, principle, placement, tier) is in `app/sections/catalog.ts`, and the proof per section in `app/data/proof.json`.
 
@@ -57,14 +67,27 @@ The catalog (pitch, goal, page, principle, placement, tier) is in `app/sections/
 
 Home, Section library, Section detail (preview + proof), My sections, Editor (settings, quick styles, undo/redo, translations, Custom CSS, live preview on sample Fashion/Beauty/Home stores or the merchant's products), **Winning tests** explorer (all tests, filterable), Pricing, Help.
 
-Previews render the real Liquid blocks with liquidjs (`app/preview/renderer.server.js`). Sample photos are in `public/samples` (generated by the user in Cursor from prompts Claude wrote).
+Previews render the real Liquid blocks with liquidjs (`app/preview/renderer.server.js`). **One demo store only** ("Northwind", merino basics): the Fashion/Beauty/Home choice was removed from the whole app (2026-12-02, user decision). Sample photos are in `public/samples` (generated by the user in Cursor from prompts Claude wrote); extra section photos are in `public/samples/demo/` (24 images generated 2026-12-02 from `public/samples/IMAGE_PROMPTS.md`); all in use, checked with render-blocks). The defaults of whats-inside (merino hoodie, storage bag, care card, drawcord), expert-pick (textile designer) and the shop-the-look hotspots now match these photos.
 
 ## Proof data pipeline
 
 ```bash
 cd proven-section
-python scripts/proof-data/build.py "../Winning_Tests.xlsx" "../Winning_Tests_Tickets"
+python scripts/proof-data/build.py "../Winning_Tests 1.xlsx" "../Winning_Tests_Tickets"
+# the 3rd argument (Winning_Tests_Tickets_Missing/) and the 4th (Winning_Tests_New.xlsx) are auto-detected
 ```
+
+Sources:
+- the first workbook. The user renamed it `Winning_Tests 1.xlsx`; either name works.
+- `Winning_Tests_New.xlsx`: ABlyft winners with revenue data. It covers the whole `_Missing` folder, plus 7 tests.
+- `Winning_Tests_Tickets/` and `Winning_Tests_Tickets_Missing/`.
+
+Tests are merged by key, and repeated ABlyft runs count once.
+
+**Lift policy:**
+- The lift is revenue per visitor, variation vs control.
+- Without revenue columns, the primary uplift is used, but only for revenue, purchase or order goals. Click and lead goals never count.
+- A lift is left out (the test still counts as a win) when confidence < 0.8, |lift| > 60%, or the test is flagged as an artifact. The reasons go to `scripts/proof-data/lift_exclusions.csv`.
 
 `build.py` matches tests to sections with keyword rules (`SECTION_RULES`), anonymizes clients via `industries.json`, scrubs Jira keys and product-line names, replaces jargon, and writes `app/data/proof.json` and `app/data/tests.json`.
 
@@ -77,43 +100,27 @@ python scripts/proof-data/build.py "../Winning_Tests.xlsx" "../Winning_Tests_Tic
 | Widgets | `app/services/widgets.server.ts`: create, update, duplicate, make default, delete, `publishWidgets` (metafieldsSet). Custom CSS is read and written with raw SQL (`customCssOf`, `setCustomCss`) because the running dev server had a stale Prisma client |
 | Section defs | `app/widgets/registry.ts`, `app/widgets/defs/*.json`, `app/widgets/SettingsForm.tsx` (all form controls), `app/widgets/presets.ts` (quick styles: Clean, Bold, Soft, Dark, Sharp) |
 | Catalog + proof | `app/sections/catalog.ts` (includes `addToThemeUrl` deep link), `app/sections/proof.ts` (trend score, `pct`), `app/sections/ui.tsx` (SectionCard, ProofPanel, LiftBars), `app/sections/stages.json` |
-| Preview | `app/preview/renderer.server.js` (liquidjs and Shopify filters, SAMPLE_STORES fashion/beauty/home), `app/services/preview.server.ts`, `app/components/PreviewFrame.tsx` (iframe srcdoc, auto height, live update) |
+| Preview | `app/preview/renderer.server.js` (liquidjs and Shopify filters, DEMO_STORE, store shell: header/footer/cart drawer), `app/preview/demo-store.js` (interactive demo runtime), `app/services/preview.server.ts`, `app/components/PreviewFrame.tsx` (iframe srcdoc, auto height, live update), `app/components/DevicePreview.tsx` (desktop + phone kept mounted, smooth switch) |
 | CSS studio | `app/css/*` (CssCodeEditor, cssTools, scope.server.ts, vocabulary, CustomCssPanel), route `app_.css.$widgetId.tsx` |
 | Routes | `app._index` (home), `app.library._index`, `app.library.$id`, `app.widgets._index`, `app.widgets.$id` (editor), `app.tests`, `app.pricing`, `app.help`, `app.api.preview` |
 | Styles | `app/styles/app.css` (ELX tokens, all `pv-*` classes) |
 | Brand | `brand/` (app icon 1200, logo and mark SVG, `listing/LISTING.md` App Store copy, feature image) |
 
-## Theme block pattern
+## Theme block pattern (one app block, since 2026-12-02)
 
-Every block in `extensions/proven-sections/blocks/` starts like this:
+The extension has **one app block**, `blocks/proven-section.liquid` ("ELX Proven Section", handle `proven-section`). Its only setting is the section ID. It reads `app.metafields.proven.widgets.value.widgets[CODE]`, picks the locale copy (`l[iso] | default: s`), prints the type's CSS and the scoped custom CSS, then `case type`:
 
-```liquid
-{%- liquid
-  assign ps_store = app.metafields.proven.widgets.value
-  assign ps_code = block.settings.widget_id | strip | upcase
-  if ps_code == blank
-    assign ps_code = ps_store.defaults['<handle>']
-  endif
-  assign ps_widget = ps_store.widgets[ps_code]
-  assign s = nil
-  if ps_widget.type == '<handle>'
-    assign s = ps_widget.l[request.locale.iso_code] | default: ps_widget.s
-  endif
--%}
-{%- if s -%}  ...render with data-ps-widget="{{ ps_code }}"...
-{%- elsif request.design_mode -%}{%- render 'ps-missing' -%}{%- endif -%}
-```
-
-- Blocks use `"target": "section"`.
-- Layouts use **container queries**, so they adapt to the column they sit in.
-- `ps-base.css` has a `.shopify-app-block:has(> .ps)` stretch fix for Horizon.
-- The sticky ATC hides itself when the theme already has a sticky bar.
-- The bundle picker only presets the quantity when it sits near the buy button.
+- **Liquid types** (the 25 existing ones): `snippets/ps-s-<type>.liquid`, rendered with `s`, `ps_code`, `block`, `product`. Their JS (`ps-<type>.js`, `defer`) loads from the block unless the type is in the block's no-JS list; every asset JS is guarded against running twice.
+- **JS types** (every new section): the `else` branch renders `snippets/ps-js.liquid`, a mount `<div class="ps ps-js" data-ps-type data-ps-widget>` with a JSON blob (settings + compact page context), plus `ps-core.js` and `ps-<type>.js`. **0 bytes of Liquid per type.** How to build one: `proven-section/docs/SECTION_CONTRACT.md`.
+- **Blank ID renders nothing** (no more "default widget" on the storefront); the theme editor shows "Paste your section ID…". Unknown ID: nothing, plus a "not found" note in the editor.
+- Liquid total: about 76 KB of 100 KB (blocks + snippets).
+- Blocks use `"target": "section"`. Layouts use **container queries**. `ps-base.css` (schema stylesheet) has a `.shopify-app-block:has(> .ps)` stretch fix for Horizon.
+- The sticky ATC hides itself when the theme already has a sticky bar. The bundle picker only presets the quantity when it sits near the buy button.
 
 "Add to theme" deep link format:
 
 ```
-https://{shop}/admin/themes/current/editor?template=…&addAppBlockId={apiKey}/{handle}&target=mainSection|newAppsSection|sectionGroup:header
+https://{shop}/admin/themes/current/editor?template=…&addAppBlockId={apiKey}/proven-section&target=mainSection|newAppsSection|sectionGroup:header
 ```
 
 ## Lessons learned (don't repeat)
@@ -127,23 +134,115 @@ https://{shop}/admin/themes/current/editor?template=…&addAppBlockId={apiKey}/{
 
 ## Current state
 
-- Built, type-checks and builds. `shopify theme check` reports 0 offenses.
+- Built, type-checks and builds. 2026-12-02: Analytics and A/B tests split into two pages (see 4b). `shopify theme check` reports 0 offenses.
+- 2026-12-02 (later):
+  - **63 sections.** The 38 builder types from `NEW_SECTIONS.md` (batches 1–6, all JS types) are merged into `catalog.ts`, `CODE_PREFIX`, `stages.json` and the renderer's `SAMPLE_MEDIA`. `render-blocks.mjs` is all clean in the 3 sample stores; Liquid is 76.5 KB.
+  - Proof rules for the 38 new types are written (2026-12-02) and the "Early evidence" label is built. See Open issues 3.
+  - **Storefront analytics are central** in the block and `ps-core.js`: view (50% visible for 1 s), interact, the holdout hide before paint, and `PS.track` dedupe.
+  - **My sections** uses the default page width and paginates 10 per page (`?page=`, server-side).
+  - **Library** has a new filter bar: `.pv-lf*` classes plus the `.pv-seg` segmented control. The old `.pv-pill` clashed with the home `.pv-pill`.
+  - **"Add to theme" paste helper (user chose it over theme-write auto-fill, 2026-12-02):** Shopify deep links can't fill block settings. On hover or click of Add to theme, the app writes app-data metafield `proven.pending` = `{c: code, at}` (`setPendingWidget`, route `app.api.pending`). In the theme editor only, an EMPTY ELX block with a pending code younger than 30 min previews that section and shows `snippets/ps-paste.liquid` ("Almost there! Paste this ID…" plus a copy chip). The storefront is unchanged: a blank ID renders nothing. QA: `scripts/qa/paste-helper.mjs` (opens the editor and never saves).
+  - **Help** uses the default width and has a support form: `app/services/support.server.ts` and `support-topics.ts`, table `SupportRequest`. Requests are always stored; they are emailed only when `SUPPORT_EMAIL` and `SMTP_*` are set in `.env` (nodemailer), with Reply-To set to the merchant and a confirmation sent to the merchant. **SMTP and the support inbox are not configured yet.**
+- 2026-12-02: storefront moved to ONE app block (`proven-section`) + per-type snippets / JS types (see Theme block pattern). Previews render through it and are byte-identical (whitespace aside) to before for all 25 types x 3 stores; `render-blocks.mjs` is clean at 1280/390 for fashion, beauty and home. Not yet re-checked on real themes after the switch (old per-type blocks placed on themes are gone).
 - Storefront QA passed on Horizon, Dawn, Savor, Tinker and Dwell (product, home and cart pages; desktop, laptop, tablet, phone). All 20 blocks render clean in the 3 sample stores. The axe audit is clean.
 - Admin QA passed at 390 px, 820 px and desktop.
 - Horizon-family themes put deep-linked product blocks *below* the product, not in the buy box. The Help page tells merchants to drag the block into "Details". Dawn places them in the buy box.
+
+- 2026-12-02: **Interactive demo store in big previews** (section page, editor; `interactive: true`): swatches pick a variant (XL is sold out), thumbnails switch the photo, quantity, Add to cart → in-memory cart (fetch mock for /cart/*.js, /products/*.js, recommendations, collections), header count, cart drawer, cart page +/−, links/forms stay in the demo; cart shared by desktop and phone frames via sessionStorage. `PS.addToCart` uses it when `window.PS_DEMO` is set. Sections themselves still render in preview mode (`PS.preview`), so cart-reactive sections (free-shipping bar, free gift, cart timer…) show their showcase state rather than following the demo cart. Library and My sections thumbnails stay static. Desktop/Mobile switch no longer jumps (`DevicePreview`). QA: render-blocks 126/126 clean (interactive by default, `INTERACTIVE=0` for static), demo interaction test 16/16 (scratchpad `demo/interact.mjs`).
+
+- 2026-12-02: **ELX bot on every page** (Chopi style): `PageHero` (bot stage + rotating lines) on My sections, Library, Help, Pricing, Winning tests; `ElxGuide` beside the editor preview reacts to setting changes (hide × / "Show ELX"); section page has an `ElxBotTip` that states the proof (or an honest note for Early evidence). 9 extra poses in `ElxBot.tsx` / `elx-bot.css`.
+
+- 2026-12-02: Analytics section table sizes by its card (container queries; full columns ≥980px, 6 columns, then cards ≤620px); sections not seen yet collapse into one "N not seen yet" list; 10 per page with the shared `Pager`; $0 rows show no revenue bar and no flat sparkline. "What these numbers mean" is now `app/components/MetricExplainer.tsx`: tabs per metric with sliders/dot examples and "Sort my sections by…" (window event `pv-an-sort`). A/B tests page paginates 10 per page (`?page=`, client-side; `?focus=` opens the right page). Shared `app/components/Pager.tsx` (also used by My sections).
+
+- 2026-12-02: Winning tests page: default width, library-style filter card (`.pv-lf`: search, industry, section, sort, "Full winners only", scrollable page segment with counts), result line with Clear filters, 20 per page with the shared `Pager` (button mode `onPage`).
+
+- 2026-12-02: **Section QA pass (agents qa-a/b/c/d done, all 63 types; real-theme qa-theme still running).** Dozens of per-type fixes (money via `PS.money` + shop `money_format` instead of Intl, `PS.onVariant`, `PS.addToCart` + add_to_cart tracking, long-text overflow, empty states, popups 1-per-page, reduced motion). Shared fixes: previews load `ps-core.js` and sample variants (with stock) for every type; EUR sample format `{{amount_with_comma_separator}} €`; `.ps{overflow-wrap:anywhere}`; `.ps.ps-portal{width:auto;box-sizing:border-box}`; empty `.ps-js` drops its margins; `render-blocks.mjs` reports hidden sections instead of crashing; demo cart +/− now dispatches cart:refresh/update/updated so cart sections follow it. render-blocks 126/126 clean; theme check 0 offenses; Liquid ~74.8 KB.
+  - Honesty decisions (Claude, under the user's "do what's best"): bestseller badge's random "people viewing" count removed; cart-timer defaults to the honest "note" mode; new widgets start with blank example discount codes (promo-code-box `code`, discount-applied `offers`) and a sale-countdown `end_at` 7 days out (`freshDefaults` in widgets.server.ts); recently-viewed setup says to add it to product pages.
+  - Still open from QA: product-finder quiz maps answer n → result n (question 2 rarely matters; needs per-answer mapping); delivery-promise uses the shopper's clock, not the store timezone; bundle-picker discounts must be created by the merchant (form note added; auto-create would need `write_discounts`); review-highlights hides "Read all reviews" until a URL is set; JS over 10 KB: added-popup 14.9, exit-intent 10.8, shop-the-look 10.7, product-finder 10.1, size-guide 12.2, free-gift-progress 11.7; sticky-atc z-index 90 kept. customer-photos shows sample captions in admin previews only; option-guide default notes are pack-size copy (what won) even on the apparel demo.
+
+- 2026-12-02: Home page back to default width (user). Trending shows 3 cards in one row (`.pv-grid--trio`, compact chips/stats; user request), goals are 3 × 2: the 5 goals plus a highlighted "Not sure? See them all" card → library. The editor's ELX guide classes are now `pv-eguide*` (the old `pv-guide*` names clashed with the home setup guide and pushed it over "Your results").
+
+- 2026-12-02: A/B tests "How tests work" is a `.pv-abhow` card: four step tiles (who sees what, when you get an answer, 95% sure, the cost) with small visuals.
+
+- 2026-12-02: Home ends with a **Support hub** (team card: Write to us → `/app/help#contact`, Meet Echologyx; "Got questions?" → `/app/help#faq`; "Want tests run on your own store?" → echologyx.com) and a dismissible **review card** (`app/components/HomeSupport.tsx`; × snoozes it 7 days, the review button 60 days, localStorage `elx:review-snooze`). `REVIEW_URL` assumes the listing handle `elx-proven-section`: check it once the app is published.
+
+- 2026-12-02: ELX Chatbot promo at default width: `.pv-home` is a size container; under 1120px the 3 feature tiles become one white list (icon + title + text rows), more padding; under 760px the chat demo stacks below.
+
+- 2026-12-02: **Real-theme QA (Dawn, Savor, Tinker; agent qa-theme)**: all 63 types render, no ps errors. Fixed from it: bundle-picker / subscribe-save wrote to the wrong cart form (Shop Pay installments form; `form.id` shadowed by `<input name="id">`) so the cart got 1 item / no selling plan; now `PS.productForm()` picks the form with the Add to cart button and uses `getAttribute("id")`. jump-nav rescans 4× before giving up. atc-cheer takes a full line in Horizon's flex form row. option-guide skips single-value/"Default Title" products and doesn't fall back to another option on the store. Category-cards/review-highlights phone bleed 16→12px (Dawn's 15px gutter). Hidden ELX blocks collapse their `.shopify-app-block` wrapper (ps-base). second-item-offer "small print" info warns to create the discount.
+  - QA leftovers on the dev store (ask the user before removing): 21 templates `product.elx-qa-1..4`, `index.elx-qa-1/2`, `cart.elx-qa` on Dawn/Savor/Tinker drafts, and 63 `QA · <type>` widgets (codes in scratchpad `qa-theme/codes.json`).
+  - Still open from it: default copy shows "€50" on USD stores (announcement-bar, benefit-checklist); out-of-the-box social proof numbers ("Rated 4.8/5 by 2,400+", "12,400 reviews on Trustpilot", "Loved by 10,000+") and product-specific defaults ("Main device, USB-C cable"); split-hero/video-spotlight look empty without media; feature-callouts default hotspots 2 and 4 float off the drawing; header-type sections must go in the header group on Horizon; recently-viewed, personal-welcome, pickup-highlight, article-summary not verified live. Storefront QA must run sequentially (parallel runs hit a Cloudflare 429).
+
+- 2026-12-02: Library hero copy: "Stop guessing. Start with winners." (user wanted catchier).
+- 2026-12-02: Home method row (Real experiments…) removed (user). Home is a `large` page like Library: the hero (`.pv-home--top`) uses the same full width (24px gutters), the rest (`.pv-home--body`) keeps the default width (max 966px, centered) (user). Hero copy now says "add it to your theme in minutes" (paste ID, not one click).
+
+- 2026-12-02: **Section editor redone Chopi-style** (user: preview took the page, settings cramped, CSS studio slow/buggy):
+  - One header (name, chips, ID chip with Copy, Save ⌘S, Add to theme); body = settings | draggable splitter (30–66%, remembered in localStorage `elx:editor-split`, double-click resets, arrow keys) | sticky preview pane that scrolls on its own. Under 900px: preview on top (62vh), settings below.
+  - Settings: tools row (Content & design / Translations, undo/redo, Custom CSS), quick styles card, groups can be opened together ("Expand all"); in a wide column color/number/range/select/switch fields sit two per row (container query, `.pv-cell.is-half`).
+  - **Preview no longer goes blank after a change**: `PreviewFrame` live mode loads each new render in a second hidden iframe and swaps it in (document.write kept the old window, so section scripts' run-once guards skipped mounting).
+  - **ELX flies to the section** (`ElxGuide` `spot`, `spotBeside`): rocket pose while travelling, then points from the section's left (waves from its right; under it for full-width sections); the preview pane scrolls the section into view on each change.
+  - Preview source dropdown: "My store" first and the default (loader renders with `storeContext`, falls back to sample data), then "Demo store" (user).
+  - Custom CSS: unsaved settings are saved first, then the studio opens (Chopi). Studio JS is modulepreloaded after the editor loads; the studio loader does one widget query (+ CSS in parallel), opening ~2.5 s on the dev tunnel instead of ~7 s. CSS is scoped in the browser (`app/css/scope.ts`, shared) and written into the preview live (no server re-render, no flicker, picked part stays marked). Desktop preview by default, fits the pane; code lines wrap.
+
+- 2026-12-02: **Design tab + Chopi CSS studio** (user: "unlimited customization like Chopi, per-section, user friendly"):
+  - Editor tabs are now Content | Design | Translations. My sections hero: "Your winning lineup".
+  - **Design tab** (`app/widgets/design.ts`, `app/widgets/DesignPanel.tsx`): style the whole section (accent/text/muted/line colors, font, align, margins, padding, max width + position, radius, border, shadow, hide on phone/desktop, entrance animation) or any part (parts = the section's BEM `ps-x__y` classes found in the preview: text, button, media, card, layout). Per part: font, weight, size, color, case, align, letter spacing, line height, italic; background, radius, padding, gap, border, shadow, opacity; width/height/fit; hover colors + lift; hide. Blank = the section's own look, ↺ resets.
+  - Stored in `settings.__design` (`{root, parts:{".ps-x__y": style}}`), kept by `cleanSettings`, so undo/redo and Save work as usual. `designCss()` compiles it (doubled part selectors, `!important` root vars) and it's scoped like custom CSS; storefront order is design CSS, then custom CSS (custom wins). Preview: design is NOT server-rendered in the editor; it's painted live into every preview iframe (`style#pv-live-design` in head), so changes are instant with no reload. "Pick a part in the preview" (crosshair, hover outline, click opens that part; list hover outlines it).
+  - **Phone overrides** (user asked how desktop vs mobile is handled): a "Desktop & all | Phones" switch on the Design tab, synced with the preview's device. On Phones, size/spacing/alignment keys (`MOBILE_KEYS`: size, ls, lh, align, padY, padX, gap, radius, bw, w, h, mt, mb, maxw, place) are saved in the style's `m` object and compiled into `@media (max-width: 749px)` after the desktop rules; colors, fonts and hover stay shared. Unset phone sliders show the desktop value; ↺ goes back to it; parts show a 📱 count badge.
+  - Same day, more user feedback:
+    - **Preview | Select** switch in the editor's preview bar (replaces the "Pick a part" button, like the CSS studio): in Select mode a click anywhere in the section opens that part (or Whole section) in the Design tab; page links/buttons don't react.
+    - The section's own **"Style" group** (accent, text, background, border, radius, space above/below) moved from Content to Design → Whole section → "Section style" (`styleDefs`, `SettingsForm hideStyle`); the duplicate design controls are hidden there (`hideRoot`).
+    - **Repeatable items**: runs of groups "Noun 1…N" with the same fields (19 sections: photos, steps, reviews…) show as one list ("Photos 4 / 8"): only used items, "+ Add photo", drag & drop to reorder (no arrows), × removes and shifts the rest up. Same `name_1…name_8` keys underneath (`listGroups`, `ListGroup` in SettingsForm).
+    - **Polaris black & white** for the admin UI: CTAs are Shopify's native primary (#303030), `--pv-violet*` tokens are neutral, links black, segmented controls white-on-grey. Brand orange stays only for the logo, home hero and charts.
+    - ELX's bubble is clamped inside the preview pane.
+    - `ps-core.js`: swipe rows (`overflow-x` strips in `.ps`) can be dragged with a mouse (preview and desktop); a drag doesn't trigger the tile's click. Theme check 0 offenses.
+  - **CSS studio = Chopi's**: phone list (iPhone SE, 13/14 default, 15/16, 15/16 Pro Max, Pixel 8, Galaxy S24, Small Android, then iPad/Laptop/Desktop) with "(w × h)" labels; real phone height that scrolls inside, scaled beside the tools; opens at the section on a real page. Layers tree (↑↓ steps), "Applies to: All alike N / Just this" (`:nth-child` selector from `selectors.ts` `oneOf`), selector copy box.
 
 ## Open issues / next steps
 
 1. ~~Neon DB was unreachable~~ The DB is reachable again (checked 2026-12-02: migrations up to date, 23 widgets). `shopify app dev` still needs a restart by the user: the dev preview is currently held by another team member's session, and starting it takes the preview over from them.
 2. Not yet visually QA'd: the `/app/tests` explorer, because of the DB outage.
-3. **Proof quality problems (agreed to fix, not done yet):**
-   - "Winning tests behind it" and "From our test log" include **remove/hide** tests for sections that *add* things. Example: Trust badges shows "Remove Trusted Shops badge", which confuses merchants. Add-type sections should exclude them.
-   - Some tests match the wrong section, e.g. "social proof badge" under Trust badges.
-   - Raw Jira titles and hypotheses use internal jargon ("ARPU", "PDP", "sitewide", "printer PDPs") and contain a real person's name (Andrew Huberman). Scrub them and rewrite in merchant language. Clarify the subtitles.
-4. **Coverage:** only **344 of 682** winning tests map to a section. The other 338 are mostly theme layout changes, navigation, checkout, brand-specific changes or removals. Some are missed by the keyword rules, e.g. "Add new section with feature call outs" isn't counted for Feature callouts.
-   - Proposed plan: (a) classify all unmapped tests, (b) the user picks new sections from that list, (c) fix the matching rules.
-   - (a) is done (2026-12-02), including the 125 new tickets in `Winning_Tests_Tickets_Missing/` (ABlyft archive winners, not in the xlsx, no lift). See **`SECTION_CANDIDATES.md`**: 9 new section candidates ranked by evidence, the proof they add to existing sections, and what can't be a block. Waiting on (b): the user picks.
-   - The new clients need industry labels and `build.py` must read the Missing `index.csv` before their proof shows in the app.
+3. **Proof quality:** mostly fixed (2026-12-02).
+   - `build.py` now also reads `Winning_Tests_Tickets_Missing/` as a third argument (ABlyft winners: no lift, but ticket dates and hypotheses). Totals: 839 winning tests, 39 brands, 32 industries.
+   - Removal tests are excluded from add-type sections. The trust-badges generic "badge" match is gone, so it dropped from 48 to 21 wins.
+   - The scrubber now covers the new clients, product lines and real names. Jargon in hypotheses is rewritten.
+   - 2026-12-02 (later): `Winning_Tests_New.xlsx` was added with the lift policy above. **Totals: 846 winning tests, 39 brands, 31 industries, 588 with a lift, median +3.0%.**
+     - All 63 sections have rules (`SECTION_RULES`), plus a concept regex and plain copy.
+     - 111 new `plain_copy.json` entries, including the German titles.
+     - Findings are in `DATA_ISSUES.md` section H.
+   - "Early evidence" sections: personal-welcome, care-guide, compatibility-check, pickup-highlight, sale-tiles, recently-viewed, jump-nav, article-summary.
+   - Store listing copy and feature image updated (2026-12-02): 846 tests, +3.0%, 63 sections, 39 brands; setup wording is "one block, one pasted ID" (no more "one click").
+   - Decisions left to Claude by the user (2026-12-02): repeated ABlyft runs use the median run's lift (no change in totals); click-goal wins with negative revenue still count as wins and their negative lift stays in the median (honest); best-variation lifts are accepted (the proof panel already says results vary).
+   - Industry labels for the new clients were checked online on 2026-12-02. Sources are in the agent's report, and the labels are in `industries.json`. SVD and Sivasdescalzo are the same brand, both labelled "Sneakers & streetwear". Totals: 839 tests, 39 brands, 31 industries.
+   - The user's decisions:
+     - ABlyft ticket dates are fine.
+     - TWE-22 ("change product title") is excluded from Quality highlights.
+4. **Coverage:** analysis done (`SECTION_CANDIDATES.md`) and 5 new sections built. Next candidates:
+   - popularity/authority badge
+   - promo code box
+   - exit-intent popup (app embed)
+   - add-to-cart cheer (app embed)
+   - a "Quick wins" checklist page for the non-block winners
+4b. **Analytics** (2026-12-02):
+   - **Backend is built:**
+     - web pixel extension `extensions/proven-pixel`;
+     - `/api/events`;
+     - daily counters in `WidgetDailyStat`, `ShopDailyStat` and `AttributedOrder`;
+     - holdout test fields on Widget;
+     - `app/services/analytics.server.ts`;
+     - spec in `proven-section/docs/ANALYTICS.md`.
+   - **The user must restart `shopify app dev` and approve the new scopes** (`write_pixels`, `read_customer_events`). Until then the pixel status is "error".
+   - **Copy rule:** revenue is "from orders where the shopper saw an ELX section". Causal claims come only from the opt-in holdout test.
+   - **Storefront events are live** (ps-core.js publishes view / interact / add_to_cart / holdout_view centrally for every type).
+   - **Two admin pages (2026-12-02, user's request: "A/B test alada, analytics without a test"):**
+     - **Analytics** `/app/analytics`: always-on per-section performance, no test needed. Store KPIs, "saw a section vs didn't" (conversion, avg order, revenue per visitor), insights, sortable section table with health tags, per-section detail `/app/analytics/:widgetId` (funnel, daily chart, before vs after). Glossary tooltips on every metric.
+     - **A/B tests** `/app/ab-tests`: the holdout test UI moved here (split 50/70/90%, verdict in words). Nav: My sections → Analytics → A/B tests. Winning tests (`/app/tests`) is off the menu (user request, 2026-12-02); it's reached from the section page ("See all tests" → `?section=`). Only the section page links to it.
+     - Shared UI in `app/components/analytics-ui.tsx`.
+   - **New data:** the pixel now sends store `visit` / `seen_visit` (once per visitor per day) and dedupes `interact` per visitor/code/day. Migration `20261202115830_analytics_visitors` adds `ShopDailyStat.visitors` / `seenVisitors` (applied). The "saw vs didn't" and before/after views fill in only after the new pixel has run for a while (before/after needs 7 days each side).
+   - The user must restart `shopify app dev` so the new pixel build is deployed.
+4c. **User decisions (2026-12-02):**
+   - Keep the stricter, accurate proof counts: only relevant tests count.
+   - Build all 38 sections in `NEW_SECTIONS.md`, because more sections is better for the app.
+   - Sections with weak evidence (fewer than 3 winning tests, or a single brand) show a small "Early evidence · N tests" label in the library and on the section page, so they are honest without being removed. Built (`isEarlyEvidence` in `app/sections/proof.ts`, `EarlyEvidenceChip` in `app/sections/ui.tsx`).
 5. QA left test blocks and widgets on the **live Horizon theme** and the 4 draft themes. Ask the user before removing them.
 6. Translations are untested because the dev store has no second language.
 7. Billing is not wired yet.

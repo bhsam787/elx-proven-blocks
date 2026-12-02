@@ -1,5 +1,6 @@
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import prisma from "../db.server";
+import { ensurePixelSoon } from "../services/pixel.server";
 
 const SHOP_SYNC_QUERY = `#graphql
   query ShopSync {
@@ -27,9 +28,15 @@ export async function syncShop(shop: string, admin: AdminApiContext) {
 /** The shop's row, created on the fly if it's missing. */
 export async function ensureShop(shop: string, admin: AdminApiContext) {
   const existing = await prisma.shop.findUnique({ where: { shop } });
-  if (existing && !existing.uninstalledAt) return existing;
+  if (existing && !existing.uninstalledAt) {
+    // Analytics pixel: (re)activate in the background when needed.
+    ensurePixelSoon(admin, shop, existing.id);
+    return existing;
+  }
   await syncShop(shop, admin);
-  return prisma.shop.findUniqueOrThrow({ where: { shop } });
+  const row = await prisma.shop.findUniqueOrThrow({ where: { shop } });
+  ensurePixelSoon(admin, shop, row.id);
+  return row;
 }
 
 /** Called from `app/uninstalled`: sessions go now, data on `shop/redact`. */

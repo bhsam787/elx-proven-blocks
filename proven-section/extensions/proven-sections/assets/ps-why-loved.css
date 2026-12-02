@@ -1,0 +1,236 @@
+.ps-why {
+  container-type: inline-size;
+  --ps-why-ratio: 4 / 3;
+}
+.ps-why--square {
+  --ps-why-ratio: 1 / 1;
+}
+.ps-why--portrait {
+  --ps-why-ratio: 4 / 5;
+}
+.ps-why__box {
+  display: grid;
+  gap: 28px;
+}
+.ps-why[style*="--ps-bg"] .ps-why__box {
+  padding: clamp(20px, 4cqi, 44px);
+}
+.ps-why__fold {
+  display: grid;
+  gap: 28px;
+}
+.ps-why__fold:not([open]) {
+  gap: 0;
+}
+
+/* Heading */
+.ps-why__head {
+  display: grid;
+  gap: 8px;
+  max-width: 40em;
+}
+.ps-why--center .ps-why__head {
+  justify-self: center;
+  text-align: center;
+}
+.ps-why__head > div {
+  display: grid;
+  gap: 8px;
+}
+.ps-why__eyebrow {
+  color: var(--ps-accent);
+  font-size: 0.78em;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ps-why__heading {
+  font-size: clamp(1.35em, 3.4cqi, 1.9em);
+}
+.ps-why__sub {
+  font-size: 0.95em;
+}
+
+/* Dropdown (phones only; on wider screens it stays open, see JS) */
+summary.ps-why__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: none;
+  list-style: none;
+  cursor: default;
+}
+summary.ps-why__head::-webkit-details-marker {
+  display: none;
+}
+.ps-why--left summary.ps-why__head {
+  justify-content: flex-start;
+}
+.ps-why__chev {
+  display: none;
+}
+
+/* Items */
+.ps-why__items {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  max-width: 1100px;
+  justify-self: center;
+}
+.ps-why__item {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  align-content: start;
+}
+.ps-why__media {
+  overflow: hidden;
+  aspect-ratio: var(--ps-why-ratio);
+  border-radius: var(--ps-radius);
+  background: var(--ps-soft);
+}
+.ps-why__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ps-why__item--icon .ps-why__media {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  aspect-ratio: auto;
+  border-radius: min(var(--ps-radius), 16px);
+}
+.ps-why__item--icon .ps-icon {
+  width: 26px;
+  height: 26px;
+}
+.ps-why__copy {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+.ps-why__title {
+  font-size: 1.08em;
+}
+.ps-why__text {
+  font-size: 0.92em;
+  line-height: 1.55;
+}
+.ps-why--bordered .ps-why__item {
+  padding: 14px;
+  border: 1px solid var(--ps-line);
+  border-radius: calc(var(--ps-radius) + 4px);
+}
+.ps-why--bordered .ps-why__item--icon {
+  padding: 18px;
+}
+
+/* Two cards per row from a buy-box width up */
+@container (min-width: 440px) {
+  .ps-why--grid .ps-why__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Wide: alternating rows */
+@container (min-width: 620px) {
+  .ps-why--rows .ps-why__items {
+    gap: 36px;
+    max-width: 1040px;
+  }
+  .ps-why--rows .ps-why__item {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 5cqi, 56px);
+    align-items: center;
+  }
+  .ps-why--rows .ps-why__item:nth-child(even) .ps-why__media {
+    order: 2;
+  }
+  .ps-why--rows .ps-why__item--icon {
+    grid-template-columns: 72px minmax(0, 1fr);
+    max-width: 640px;
+    width: 100%;
+    justify-self: center;
+    gap: 20px;
+  }
+  .ps-why--rows .ps-why__item--icon .ps-why__media {
+    order: 0 !important;
+    width: 72px;
+    height: 72px;
+  }
+  .ps-why--rows .ps-why__item--icon .ps-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .ps-why--rows .ps-why__title {
+    font-size: clamp(1.1em, 2.4cqi, 1.4em);
+  }
+  .ps-why--rows .ps-why__text {
+    font-size: 1em;
+  }
+  .ps-why--rows .ps-why__copy {
+    max-width: 30em;
+  }
+  .ps-why--featured .ps-why__items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ps-why--featured .ps-why__item:first-child {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(20px, 4cqi, 40px);
+    align-items: center;
+  }
+  .ps-why--featured .ps-why__item--icon:first-child {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+  .ps-why--featured .ps-why__item:first-child .ps-why__title {
+    font-size: 1.35em;
+  }
+}
+@container (min-width: 900px) {
+  .ps-why--grid .ps-why__items {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+/* Phones: optional dropdown */
+@media (max-width: 749px) {
+  .ps-why__fold > summary.ps-why__head {
+    justify-content: space-between;
+    justify-self: stretch;
+    padding: 14px 0;
+    border-block: 1px solid var(--ps-line);
+    text-align: start;
+    cursor: pointer;
+  }
+  .ps-why__fold .ps-why__heading {
+    font-size: 1.1em;
+  }
+  .ps-why__fold .ps-why__eyebrow,
+  .ps-why__fold .ps-why__sub {
+    display: none;
+  }
+  .ps-why__chev {
+    display: block;
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin: -4px 4px 0 0;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+  .ps-why__fold[open] .ps-why__chev {
+    margin-top: 4px;
+    transform: rotate(-135deg);
+  }
+  .ps-why__fold[open] {
+    gap: 20px;
+  }
+}

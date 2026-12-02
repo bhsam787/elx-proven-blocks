@@ -58,34 +58,3 @@
   margin-right: 6px;
   color: var(--ps-muted);
 }
-.ps-best__viewers {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.8em;
-}
-.ps-best__viewers[hidden] {
-  display: none;
-}
-.ps-best__live {
-  position: relative;
-  flex: none;
-  margin-left: 3px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #16a34a;
-}
-.ps-best__live::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  background: #16a34a;
-  opacity: 0.3;
-  animation: ps-best-pulse 1.8s ease-out infinite;
-}
-@keyframes ps-best-pulse {
-  0% { transform: scale(0.5); opacity: 0.45; }
-  100% { transform: scale(1.7); opacity: 0; }
-}

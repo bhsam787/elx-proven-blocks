@@ -1,0 +1,937 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1c1b1f;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+.stage{padding:28px 32px}
+.stage--bare{padding:20px}
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;max-width:1040px;margin:0 auto;align-items:start}
+.pdp__media{border-radius:14px;overflow:hidden;background:#f3f3f1;aspect-ratio:1}
+.pdp__media img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp__thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pdp__thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}
+.pdp__info{display:flex;flex-direction:column;gap:10px}
+.pdp__vendor{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#77737f}
+.pdp__title{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.02em;font-weight:650}
+.pdp__stars{display:flex;align-items:center;gap:6px;font-size:13px;color:#56525e}
+.pdp__stars b{color:#e0a100;letter-spacing:1px}
+.pdp__price{display:flex;align-items:baseline;gap:10px;font-size:20px;font-weight:600}
+.pdp__price s{font-size:15px;color:#8d8994;font-weight:400}
+.pdp__label{font-size:13px;font-weight:600;margin-top:4px}
+.pdp__pills{display:flex;gap:8px;flex-wrap:wrap}
+.pdp__pills span{padding:7px 14px;border:1px solid #d8d6dc;border-radius:999px;font-size:13px}
+.pdp__pills span.on{border-color:#1c1b1f;background:#1c1b1f;color:#fff}
+.pdp__atc{margin-top:6px;padding:14px;border-radius:10px;background:#1c1b1f;color:#fff;text-align:center;font-weight:600;font-size:15px}
+.pdp__desc{color:#6a6672;font-size:13.5px}
+.page-head{display:flex;justify-content:space-between;align-items:center;padding:14px 32px;border-bottom:1px solid #eeedf0;font-weight:700;letter-spacing:-.01em}
+.page-head span{display:flex;gap:18px;font-weight:500;font-size:13px;color:#6a6672}
+.cart{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.cart h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.cart__line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
+.cart__line img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.cart__total{display:flex;justify-content:space-between;font-weight:650;font-size:16px}
+.ps-highlight{position:relative;outline:2px dashed color-mix(in srgb,#7c5cff 55%,transparent);outline-offset:6px;border-radius:10px}
+.section-page{max-width:1120px;margin:0 auto}
+.mini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.mini__img{width:150px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.mini .pdp__info{gap:8px}
+.mini__block{position:relative;margin-top:4px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #fc4c02,0 12px 26px -14px rgba(252,76,2,.55)}
+@media (max-width:700px){.stage{padding:16px}.pdp{grid-template-columns:1fr;gap:18px}.page-head{padding:12px 16px}.page-head span{display:none}.pdp__title{font-size:22px}}
+</style><style>/* Proven Section: shared tokens for every block. Each block's own look is
+   in ps-<block>.css. Blocks inherit the theme's font and text color, so
+   they sit in any theme without looking pasted in. */
+.ps {
+  --ps-accent: #2f6b4f;
+  --ps-accent-ink: #ffffff;
+  --ps-radius: 12px;
+  --ps-line: color-mix(in srgb, currentColor 13%, transparent);
+  --ps-soft: color-mix(in srgb, var(--ps-accent) 9%, transparent);
+  --ps-softer: color-mix(in srgb, var(--ps-accent) 5%, transparent);
+  --ps-muted: color-mix(in srgb, currentColor 66%, transparent);
+  --ps-heading-font: var(--font-heading-family, inherit);
+  position: relative;
+  display: block;
+  color: var(--ps-text, inherit);
+  font: inherit;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.ps *,
+.ps *::before,
+.ps *::after {
+  box-sizing: border-box;
+}
+.ps :where(h2, h3, h4, p, ul, ol, figure, blockquote) {
+  margin: 0;
+}
+.ps :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.ps :where(img, svg, video) {
+  display: block;
+  max-width: 100%;
+}
+.ps :where(a) {
+  color: inherit;
+}
+.ps-heading {
+  font-family: var(--ps-heading-font);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ps-surface {
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+}
+.ps-surface--bordered {
+  border: 1px solid var(--ps-line);
+}
+.ps-icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--ps-accent);
+}
+.ps-icon-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25em;
+  height: 2.25em;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-icon-badge .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ps-muted {
+  color: var(--ps-muted);
+}
+.ps-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps *,
+  .ps *::before,
+  .ps *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Some themes (Horizon) lay app blocks out in a flex column aligned to the
+   start, which would shrink a section to its content: always take the full
+   width of the place it's put in. */
+.shopify-app-block:has(> .ps) {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+.ps {
+  width: 100%;
+}
+
+/* Subscribe & Save: subscription and one-time cards (the bundle picker's card look). */
+.ps-sub {
+  container-type: inline-size;
+}
+.ps-sub__box {
+  display: grid;
+  gap: 10px;
+}
+.ps-sub__heading {
+  font-size: 0.82em;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ps-sub__cards {
+  display: grid;
+  gap: 9px;
+}
+.ps-sub__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 12px;
+  padding: 14px 15px;
+  border: 1.5px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.ps-sub__card:hover {
+  border-color: color-mix(in srgb, var(--ps-accent) 45%, transparent);
+}
+.ps-sub__card.is-on {
+  border-color: var(--ps-accent);
+  background: var(--ps-bg, var(--ps-softer));
+  box-shadow: 0 0 0 3px var(--ps-soft);
+}
+.ps-sub__card:has(input:focus-visible) {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+.ps-sub__radio {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 50%;
+}
+.ps-sub__card.is-on .ps-sub__radio {
+  border-color: var(--ps-accent);
+}
+.ps-sub__card.is-on .ps-sub__radio::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ps-accent);
+}
+.ps-sub__main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ps-sub__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 0.97em;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.ps-sub__badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 0.72em;
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ps-sub__best {
+  color: var(--ps-muted);
+  font-size: 0.84em;
+  line-height: 1.4;
+}
+.ps-sub__price {
+  display: grid;
+  justify-items: end;
+  gap: 1px;
+  text-align: right;
+}
+.ps-sub__price strong {
+  font-size: 0.98em;
+  font-weight: 700;
+}
+.ps-sub__price s {
+  color: var(--ps-muted);
+  font-size: 0.78em;
+}
+.ps-sub__price small {
+  color: var(--ps-muted);
+  font-size: 0.74em;
+}
+.ps-sub__more {
+  display: grid;
+  grid-column: 2 / -1;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ps-line);
+}
+.ps-sub__benefits {
+  display: grid;
+  gap: 6px;
+}
+.ps-sub__benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.88em;
+  line-height: 1.4;
+}
+.ps-sub__benefits .ps-icon {
+  width: 1.15em;
+  height: 1.15em;
+  margin-top: 0.05em;
+}
+.ps-sub__freq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 0.88em;
+  font-weight: 600;
+}
+.ps-sub__select {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 7px 34px 7px 12px;
+  border: 1.5px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 10px;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 10px center / 16px;
+  color: #1a1a1a;
+  font: inherit;
+  font-weight: 500;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.ps-sub__select:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+.ps-sub__freq-one {
+  font-size: 0.86em;
+}
+.ps-sub__hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86em;
+}
+.ps-sub__hint .ps-icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+.ps-sub__callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-sub__callout-title {
+  font-weight: 650;
+}
+.ps-sub__callout-text {
+  margin-top: 2px;
+  font-size: 0.9em;
+}
+.ps-sub__callout-link {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--ps-accent);
+  font-size: 0.9em;
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+.ps-sub__empty {
+  padding: 12px 14px;
+  border: 1px dashed var(--ps-line);
+  border-radius: var(--ps-radius);
+  font-size: 0.9em;
+}
+@container (max-width: 340px) {
+  .ps-sub__card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .ps-sub__price {
+    grid-column: 2;
+    justify-items: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .ps-sub__more {
+    grid-column: 1 / -1;
+  }
+}
+</style></head><body><div class="stage"><div class="pdp">
+  <div><div class="pdp__media"><img src="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/product-1.jpg" alt=""></div><div class="pdp__thumbs"><img src="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/product-1.jpg" alt=""><img src="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/product-2.jpg" alt=""><img src="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/product-3.jpg" alt=""><img src="file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/product-4.jpg" alt=""></div></div>
+  <div class="pdp__info">
+    <div class="pdp__vendor">Haven</div>
+    <h1 class="pdp__title">Sage Ceramic Table Lamp</h1>
+    <div class="pdp__stars"><b>★★★★★</b> 4.8 · 1,284 reviews</div>
+    <div class="pdp__price">89,00 € <s>119,00 €</s></div>
+    <div class="pdp__label">Colour</div>
+    <div class="pdp__pills"><span class="on">Sage</span><span>Oat</span><span>Terracotta</span></div>
+    <div class="pdp__atc">Add to cart</div>
+    <div class=""><script>(function(a){(window.PSA=window.PSA||[]).push(a);if(a[3]==null)return;var c=a[1],k='elx_ps_ab',m;try{try{m=JSON.parse(localStorage[k])}catch(e){}if(!m||typeof m!='object')m={};if(typeof m[c]!='number'){m[c]=Math.random();localStorage[k]=JSON.stringify(m)}a[4]=m[c]*100<a[3]?'show':'holdout'}catch(e){}if(a[4]=='holdout')document.head.appendChild(document.createElement('style')).textContent='[data-ps-widget="'+c+'"]{display:none!important}'})(["ps-preview-subscribe-save","PREVIEW","subscribe-save",null,null,document.currentScript])</script><div class="ps ps-js" id="ps-preview-subscribe-save" data-ps-type="subscribe-save" data-ps-widget="PREVIEW" data-ps-js="ps-asset:ps-subscribe-save.js" >
+<script type="application/json" data-ps-data>{"type":"subscribe-save","code":"PREVIEW","block":"preview-subscribe-save","s":{"heading":"Choose how you buy","default_choice":"sub","order":"sub_first","sub_title":"Subscribe & save","sub_title_plain":"Subscribe","badge":"Save {saving}","sub_best":"Best for building a daily habit","benefits":"Skip, pause or cancel anytime\nDelivered to your door on your schedule\nNever run out","frequency_label":"Delivery","per_delivery":"per delivery","savings_style":"percent","once_title":"One-time purchase","once_best":"Best if you want to try it first","once_hint":"Subscribe instead and save {amount} on every delivery","no_plan":"hide","callout_heading":"Save with a subscription","callout_text":"Many of our products are available on a subscription with a member price. Skip or cancel anytime.","callout_link_label":"How subscriptions work","callout_link":"","empty_note":"This product has no subscription plan, so the section is hidden for shoppers.","preview_discount":15,"preview_plan":"Every {days} days","accent_color":"#2f6b4f","text_color":"","background_color":"","show_border":true,"corner_radius":12,"margin_top":12,"margin_bottom":12},"ctx":{"currency":"EUR","money_format":"€{{amount_with_comma_separator}}","locale":"en","page":"product","design":false,"routes":{"root":"/","cart":"#","cart_add":"#","recommendations":"/recommendations/products" },"template":null,"template_suffix":null,"cart":{"item_count":2,"total_price":8800,"total_discount":null},"product":{"id":1,"handle":"sage-ceramic-table-lamp","title":"Sage Ceramic Table Lamp","url":"#","vendor":"Haven","type":"Lamp","tags":[],"price":8900,"compare_at_price":11900,"available":true,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/product-1.jpg?width=800","variant":11,"options":["Colour"],"mf":{},"pickup":[],"variants":[{"id":11,"title":"Sage","price":8900,"compare_at_price":11900,"available":true,"option1":"Sage","option2":null,"option3":null },{"id":21,"title":"Oat","price":8900,"compare_at_price":11900,"available":true,"option1":"Oat","option2":null,"option3":null },{"id":22,"title":"Terracotta","price":8900,"compare_at_price":11900,"available":true,"option1":"Terracotta","option2":null,"option3":null }]}} }</script>
+</div>
+
+</div>
+    <p class="pdp__desc">Hand-thrown stoneware with a speckled sage glaze and a natural linen shade. Each one is unique.</p>
+  </div>
+</div></div><script>window.PS_PREVIEW_DATA={"currency":"EUR","recommendations":[{"id":100,"title":"Linen Cushion","url":"#","price":3900,"compare_at_price":null,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/rec-1.jpg","variant_id":200},{"id":101,"title":"Terracotta Vase","url":"#","price":4500,"compare_at_price":5900,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/rec-2.jpg","variant_id":201},{"id":102,"title":"Amber Soy Candle","url":"#","price":2800,"compare_at_price":null,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/rec-3.jpg","variant_id":202},{"id":103,"title":"Chunky Knit Throw","url":"#","price":7900,"compare_at_price":null,"image":"file:///Users/bhshiam/move/shopify/App development/elx-proven-blocks/proven-section/public/samples/home/rec-4.jpg","variant_id":203}],"cart":{"item_count":2,"total_price":8800}};</script><script>/* ELX Proven Section core: mounts JS section types and shares small helpers.
+   A type registers a renderer from assets/ps-<type>.js:
+     (window.PSQ = window.PSQ || []).push(["my-type", (el, data, PS) => { ... }]);
+   The renderer gets the mount element (.ps.ps-js), the block's data
+   ({ type, code, block, s, ctx }) and this helper object.
+   Contract: proven-section/docs/SECTION_CONTRACT.md */
+(() => {
+  if (window.PS && window.PS.core) return;
+  const PS = (window.PS = window.PS || {});
+  PS.core = 1;
+  const renderers = {};
+  const requested = {};
+  const doc = document;
+  PS.preview = !!window.PS_PREVIEW_DATA;
+
+  const ENT = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  /** Text safe for innerHTML. */
+  PS.esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ENT[c]);
+  /** "Only {count} left" + { count: 3 } → "Only 3 left" (values escaped). */
+  PS.fill = (template, values = {}) =>
+    PS.esc(template).replace(/\{(\w+)\}/g, (all, key) => (key in values ? PS.esc(values[key]) : all));
+  PS.reducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+  /** Calls fn(entry) once the element is on screen (once, or every time with { once: false }). */
+  PS.inView = (el, fn, { once = true, threshold = 0.25, rootMargin = "0px" } = {}) => {
+    if (!("IntersectionObserver" in window)) return fn(null);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        if (once) io.disconnect();
+        fn(entry);
+      }),
+      { threshold, rootMargin },
+    );
+    io.observe(el);
+    return io;
+  };
+
+  /* Money, in the shop's money_format ({{amount}}, {{amount_with_comma_separator}}…). */
+  function group(cents, decimals, thousands, mark) {
+    const fixed = (Math.round(Number(cents) || 0) / 100).toFixed(decimals);
+    const [whole, part] = fixed.split(".");
+    return whole.replace(/\B(?=(\d{3})+(?!\d))/g, thousands) + (part ? mark + part : "");
+  }
+  const STYLES = {
+    amount: [2, ",", "."],
+    amount_no_decimals: [0, ",", "."],
+    amount_with_comma_separator: [2, ".", ","],
+    amount_no_decimals_with_comma_separator: [0, ".", ","],
+    amount_with_apostrophe_separator: [2, "'", "."],
+    amount_no_decimals_with_space_separator: [0, " ", ","],
+    amount_with_space_separator: [2, " ", ","],
+    amount_with_period_and_space_separator: [2, " ", "."],
+  };
+  PS.money = (cents, ctx = PS.ctx || {}) => {
+    const format = String(ctx.money_format || "").replace(/<[^>]*>/g, "");
+    const match = format.match(/\{\{\s*(\w+)\s*\}\}/);
+    if (match && STYLES[match[1]]) return format.replace(match[0], group(cents, ...STYLES[match[1]]));
+    try {
+      return new Intl.NumberFormat(doc.documentElement.lang || undefined, { style: "currency", currency: ctx.currency || "USD" }).format(
+        (Number(cents) || 0) / 100,
+      );
+    } catch {
+      return group(cents, 2, ",", ".");
+    }
+  };
+
+  /** Applies the shared style settings (accent, text, background, radius, margins) as ps-base.css tokens. */
+  PS.tokens = (el, s = {}) => {
+    const set = (name, value) => value !== undefined && value !== null && value !== "" && el.style.setProperty(name, value);
+    set("--ps-accent", s.accent_color);
+    set("--ps-text", s.text_color);
+    set("--ps-bg", s.background_color);
+    if (s.corner_radius !== undefined) set("--ps-radius", `${s.corner_radius}px`);
+    if (s.margin_top !== undefined) el.style.marginTop = `${s.margin_top}px`;
+    if (s.margin_bottom !== undefined) el.style.marginBottom = `${s.margin_bottom}px`;
+  };
+
+  /* Variants: the theme's product form, or ?variant= in the URL. */
+  const productForm = () =>
+    [...doc.querySelectorAll('form[action*="/cart/add"]')].find((form) => form.querySelector('[name="id"]') && !form.closest(".ps")) || null;
+  PS.variantId = () => {
+    const field = productForm()?.querySelector('[name="id"]');
+    return Number(field?.value || new URLSearchParams(location.search).get("variant") || 0) || null;
+  };
+  let watching = false;
+  const variantListeners = [];
+  /** Calls fn(variantId) whenever the shopper picks another variant (any theme). */
+  PS.onVariant = (fn) => {
+    variantListeners.push(fn);
+    if (watching) return;
+    watching = true;
+    let last = PS.variantId();
+    const check = () =>
+      setTimeout(() => {
+        const id = PS.variantId();
+        if (id && id !== last) {
+          last = id;
+          variantListeners.forEach((listener) => listener(id));
+        }
+      }, 60);
+    doc.addEventListener("change", (event) => {
+      if (event.target.closest?.('form[action*="/cart/add"], variant-selects, variant-radios, variant-picker, [data-variant-picker]')) check();
+    });
+    ["variant:change", "variant:update", "variant:changed"].forEach((name) => doc.addEventListener(name, check));
+    window.addEventListener("popstate", check);
+    // Themes write ?variant= with history.replaceState.
+    ["pushState", "replaceState"].forEach((method) => {
+      const original = history[method];
+      history[method] = function (...args) {
+        const result = original.apply(this, args);
+        check();
+        return result;
+      };
+    });
+  };
+
+  PS.onVariantChange = PS.onVariant;
+
+  /* Add-to-cart observer: theme forms (plain submits), fetch/XHR calls to
+     /cart/add (themes' AJAX and PS.addToCart). */
+  let addHooked = false;
+  const addListeners = [];
+  const isAdd = (url) => /\/cart\/add(\.js|\.json)?(\?|$)/.test(String(url || ""));
+  const fireAdd = (detail) => addListeners.forEach((listener) => {
+    try {
+      listener(detail);
+    } catch (error) {
+      console.error(error);
+    }
+  });
+  /** Calls fn({ source: "fetch"|"xhr"|"form", item }) after anything is added to the cart. */
+  PS.onAddToCart = (fn) => {
+    addListeners.push(fn);
+    if (addHooked) return;
+    addHooked = true;
+    if (window.fetch) {
+      const original = window.fetch;
+      window.fetch = function (...args) {
+        const result = original.apply(this, args);
+        if (isAdd(args[0]?.url || args[0])) {
+          result.then((response) => {
+            if (!response.ok) return;
+            response.clone().json().catch(() => null).then((item) => fireAdd({ source: "fetch", item }));
+          }, () => {});
+        }
+        return result;
+      };
+    }
+    const open = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+      if (isAdd(url)) {
+        this.addEventListener("load", () => {
+          if (this.status >= 200 && this.status < 300) {
+            let item = null;
+            try {
+              item = JSON.parse(this.responseText);
+            } catch {}
+            fireAdd({ source: "xhr", item });
+          }
+        });
+      }
+      return open.call(this, method, url, ...rest);
+    };
+    // A plain form post (no AJAX theme): the page is about to go to the cart.
+    doc.addEventListener("submit", (event) => {
+      const form = event.target;
+      if (!event.defaultPrevented && form?.matches?.('form[action*="/cart/add"]')) fireAdd({ source: "form", item: null, form });
+    });
+  };
+
+  /**
+   * Page-level overlays (popups, floating buttons, bars): a fixed layer on
+   * <body>, outside the theme's section (transforms and overflow there would
+   * clip position: fixed). It keeps the widget's data-ps-widget (custom CSS
+   * still applies) and style tokens, and goes away with its block.
+   */
+  const portals = [];
+  PS.portal = (el, className = "") => {
+    const layer = doc.createElement("div");
+    layer.className = `ps ps-portal ${className}`.trim();
+    layer.dataset.psWidget = el.dataset.psWidget || "";
+    layer.dataset.psType = el.dataset.psType || "";
+    layer.style.cssText = el.style.cssText;
+    layer.style.margin = "0";
+    doc.body.appendChild(layer);
+    portals.push([el, layer]);
+    return layer;
+  };
+  doc.addEventListener("shopify:section:unload", () =>
+    setTimeout(() => {
+      for (let i = portals.length - 1; i >= 0; i--) {
+        if (!portals[i][0].isConnected) portals.splice(i, 1)[0][1].remove();
+      }
+    }, 0),
+  );
+
+  /** The variant object from ctx.product for an id (or the current one). */
+  PS.variant = (ctx = PS.ctx || {}, id = PS.variantId() || ctx.product?.variant) =>
+    ctx.product?.variants?.find((variant) => variant.id === Number(id)) || ctx.product?.variants?.[0] || null;
+
+  const root = () => window.Shopify?.routes?.root || PS.ctx?.routes?.root || "/";
+  const withSlash = (path) => (path.endsWith("/") ? path : `${path}/`);
+
+  /** Adds items ({ id, quantity, properties }) to the cart and tells the theme. Resolves with the cart. */
+  PS.addToCart = async (items) => {
+    const list = Array.isArray(items) ? items : [items];
+    if (PS.preview) return { item_count: 1, items: list };
+    const response = await fetch(`${withSlash(root())}cart/add.js`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ items: list.map((item) => ({ quantity: 1, ...item })) }),
+    });
+    if (!response.ok) throw new Error((await response.json().catch(() => ({}))).description || "Could not add to cart");
+    const cart = await fetch(`${withSlash(root())}cart.js`, { headers: { Accept: "application/json" } })
+      .then((r) => r.json())
+      .catch(() => null);
+    const detail = { resource: cart, sourceId: "elx-proven-section", data: { source: "elx-proven-section", itemCount: cart?.item_count } };
+    // Fired on <html>: they bubble to document too, so either listener hears them once.
+    ["cart:refresh", "cart:update", "cart:updated"].forEach((name) =>
+      doc.documentElement.dispatchEvent(new CustomEvent(name, { bubbles: true, detail })),
+    );
+    return cart;
+  };
+
+  /*
+   * Analytics (docs/ANALYTICS.md). The block prints, before its markup (never in
+   * the theme editor), an inline script that pushes [rootId, code, type, t,
+   * variant, script] to window.PSA and, for a holdout visitor of a widget in a
+   * test (t set), already hides [data-ps-widget=CODE] with a <style> so nothing
+   * flashes. Here: holdout roots are swapped for a zero-height sentinel (so the
+   * type's scripts never run on them), "view" / "holdout_view" fire when the
+   * root (or its portal, or the sentinel) is ≥ 50% on screen for 1 continuous
+   * second, and Liquid types get a generic "interact" on a click or change of a
+   * control inside them. Only Shopify.analytics.publish (the pixel, which
+   * respects consent); nothing in previews or the theme editor.
+   */
+  const widgets = {}; // code -> { type, v: "show"|"holdout"|null, js, els: [], done }
+  const sent = {};
+  const off = () => PS.preview || !!window.Shopify?.designMode;
+  /** Publishes "elx_section" { code, type, action, variant } once per page per code and action (add_to_cart: each time). */
+  const emit = (data, action) => {
+    const code = data?.code;
+    const w = widgets[code] || {};
+    if (!code || off() || (w.v === "holdout") !== (action === "holdout_view")) return;
+    const key = `${code} ${action}`;
+    if (sent[key]) return;
+    if (action !== "add_to_cart") sent[key] = 1;
+    const event = { code, type: data.type || w.type, action };
+    if (w.v) event.variant = w.v;
+    try {
+      window.Shopify?.analytics?.publish?.("elx_section", event);
+    } catch {}
+  };
+  /** For types: "interact" and "add_to_cart" ("view" / "holdout_view" are measured by the core and ignored here). */
+  PS.track = (data, action) => /^(interact|add_to_cart)$/.test(action) && emit(data, action);
+
+  // The element to measure: el itself, else its first child box (fixed bars sit in an empty root).
+  const box = (el) => {
+    const sized = (node) => {
+      const r = node.getBoundingClientRect();
+      return r.width * r.height > 0 && r;
+    };
+    let r = sized(el);
+    if (!r && !el.dataset.psSentinel) for (const node of el.querySelectorAll("*")) if ((r = sized(node))) break;
+    return r || (el.dataset.psSentinel && el.isConnected && el.getBoundingClientRect());
+  };
+  const shown = (el) => {
+    const r = box(el);
+    if (!r) return false;
+    const vw = innerWidth, vh = innerHeight;
+    if (!r.width || !r.height) return r.top >= 0 && r.top <= vh && r.left >= 0 && r.left <= vw; // sentinel: on screen
+    const w = Math.min(r.right, vw) - Math.max(r.left, 0);
+    const h = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    return w > 0 && h > 0 && (w * h) / (r.width * r.height) >= 0.5;
+  };
+  let ticker = 0;
+  const tick = () => {
+    const now = Date.now();
+    let left = 0;
+    for (const code in widgets) {
+      const w = widgets[code];
+      if (w.done) continue;
+      left++;
+      if (doc.visibilityState === "hidden" || !w.els.some(shown)) w.since = 0;
+      else if (!w.since) w.since = now;
+      else if (now - w.since >= 1000) {
+        w.done = 1;
+        emit({ code }, w.v === "holdout" ? "holdout_view" : "view");
+      }
+    }
+    if (!left) ticker = clearInterval(ticker);
+  };
+  const add = ([id, code, type, t, v, script]) => {
+    if (off() || !code) return;
+    const w = (widgets[code] = widgets[code] || { type, v: t == null ? null : v, els: [] });
+    let el = doc.getElementById(id);
+    if (w.v === "holdout") {
+      const sentinel = doc.createElement("div");
+      sentinel.dataset.psSentinel = code;
+      sentinel.setAttribute("aria-hidden", "true");
+      sentinel.style.cssText = "display:block;height:0;margin:0;padding:0;border:0";
+      if (script?.parentNode) script.after(sentinel);
+      else el?.before(sentinel);
+      el?.remove();
+      el = sentinel;
+    } else if (el?.classList.contains("ps-js")) w.js = 1;
+    if (el) w.els.push(el);
+    if (!ticker) ticker = setInterval(tick, 200);
+  };
+  const portal = PS.portal;
+  PS.portal = (el, className) => {
+    const layer = portal(el, className);
+    widgets[layer.dataset.psWidget]?.els.push(layer);
+    return layer;
+  };
+  /* Generic "interact" for Liquid types (JS types call PS.track themselves). */
+  const CONTROL = "a,button,summary,input,select,textarea,label,[role=button],[role=tab]";
+  const interact = (event) => {
+    const root = event.target.closest?.("[data-ps-widget]");
+    const w = root && widgets[root.dataset.psWidget];
+    if (w && !w.js && !root.classList.contains("ps-portal") && event.target.closest(CONTROL) && root.contains(event.target.closest(CONTROL)))
+      PS.track({ code: root.dataset.psWidget }, "interact");
+  };
+  ["click", "change"].forEach((name) => doc.addEventListener(name, interact, true));
+
+  function readData(el) {
+    let data = {};
+    try {
+      data = JSON.parse(el.querySelector("script[data-ps-data]")?.textContent || "{}");
+    } catch {}
+    const ctx = (data.ctx = data.ctx || {});
+    ctx.routes = ctx.routes || {};
+    ctx.routes.root = ctx.routes.root || root();
+    ctx.routes.products = `${withSlash(ctx.routes.root)}products`;
+    data.s = data.s || {};
+    return data;
+  }
+
+  function mount(el) {
+    if (el.dataset.psMounted) return;
+    const type = el.dataset.psType;
+    const render = renderers[type];
+    if (widgets[el.dataset.psWidget]?.v === "holdout") return;
+    if (!render) return load(el);
+    el.dataset.psMounted = "1";
+    const data = readData(el);
+    PS.ctx = PS.ctx || data.ctx;
+    try {
+      render(el, data, PS);
+    } catch (error) {
+      console.error(`[ELX Proven Section] ${type} failed`, error);
+    }
+  }
+
+  // A block added in the theme editor may come without its type's script.
+  function load(el) {
+    const src = el.dataset.psJs;
+    if (!src || requested[src] || !/^(https?:)?\//.test(src)) return;
+    requested[src] = 1;
+    if ([...doc.scripts].some((script) => script.getAttribute("src") === src)) return;
+    const script = doc.createElement("script");
+    script.src = src;
+    script.defer = true;
+    doc.head.appendChild(script);
+  }
+
+  const ready = () => doc.readyState !== "loading";
+  /** Mounts every JS section inside root that isn't mounted yet. */
+  PS.mountAll = (scope = doc) => scope.querySelectorAll?.(".ps-js[data-ps-type]").forEach(mount);
+  /** Registers a type's renderer and mounts its sections already on the page. */
+  PS.register = (type, render) => {
+    renderers[type] = render;
+    if (ready()) doc.querySelectorAll(`.ps-js[data-ps-type="${type}"]`).forEach(mount);
+  };
+
+  const blocks = Array.isArray(window.PSA) ? window.PSA : [];
+  window.PSA = { push: add };
+  blocks.forEach(add);
+
+  const queue = Array.isArray(window.PSQ) ? window.PSQ : [];
+  window.PSQ = { push: (entry) => PS.register(entry[0], entry[1]) };
+  queue.forEach(window.PSQ.push);
+
+  const all = () => PS.mountAll();
+  if (ready()) all();
+  else doc.addEventListener("DOMContentLoaded", all);
+  ["shopify:section:load", "shopify:block:select"].forEach((name) =>
+    doc.addEventListener(name, (event) => PS.mountAll(event.target?.querySelectorAll ? event.target : doc)),
+  );
+})();
+
+;
+/* Subscribe & Save: two cards, "Subscribe & save 15%" and "One-time
+   purchase", each with a "best for" line; the subscription card lists its
+   benefits and the delivery frequency. Choosing a card sets selling_plan in
+   the theme's product form. Only real selling plans: the plans and prices come
+   from /products/<handle>.js; without a plan the section hides (or shows an
+   explanatory note with a link). Contract: docs/SECTION_CONTRACT.md */
+(() => {
+  async function render(el, data, PS) {
+    const { s, ctx } = data;
+    const product = ctx.product;
+    PS.tokens(el, s);
+    el.classList.add("ps-sub");
+    if (!product) return;
+    const svg = (path, cls = "ps-icon") =>
+      `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+    const CHECK = '<path d="m5 12.5 4.2 4.2L19 7"/>';
+    const REPEAT = '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/>';
+
+    // Selling plans: the store's product JSON (the preview makes a sample plan).
+    let full = null;
+    if (PS.preview) {
+      const off = Math.min(50, Math.max(1, Number(s.preview_discount) || 15));
+      const plans = [30, 60, 90].map((days, i) => ({ id: i + 1, name: (s.preview_plan || "Every {days} days").replace("{days}", days) }));
+      full = {
+        selling_plan_groups: [{ selling_plans: plans }],
+        variants: product.variants.map((v) => ({
+          id: v.id,
+          price: v.price,
+          selling_plan_allocations: plans.map((p) => ({ selling_plan_id: p.id, price: Math.round((v.price * (100 - off)) / 100) })),
+        })),
+      };
+    } else {
+      try {
+        const res = await fetch(`${ctx.routes.products}/${encodeURIComponent(product.handle)}.js`, { headers: { Accept: "application/json" } });
+        full = res.ok ? await res.json() : null;
+      } catch {}
+    }
+    const plans = (full?.selling_plan_groups || []).flatMap((g) => g.selling_plans || []);
+    if (!plans.length) {
+      const callout = s.no_plan === "callout" && s.callout_heading;
+      if (callout) {
+        el.innerHTML = `<div class="ps-sub__callout ps-surface${s.show_border !== false ? " ps-surface--bordered" : ""}"><span class="ps-icon-badge">${svg(REPEAT)}</span><div>
+          <p class="ps-sub__callout-title">${PS.esc(s.callout_heading)}</p>${s.callout_text ? `<p class="ps-sub__callout-text ps-muted">${PS.esc(s.callout_text)}</p>` : ""}
+          ${s.callout_link && s.callout_link_label ? `<a class="ps-sub__callout-link" href="${PS.esc(s.callout_link)}">${PS.esc(s.callout_link_label)}</a>` : ""}</div></div>`;
+      } else if (ctx.design) {
+        el.innerHTML = `<p class="ps-sub__empty ps-muted">${PS.esc(s.empty_note || "This product has no subscription plan, so the section is hidden for shoppers.")}</p>`;
+      }
+      return;
+    }
+
+    const byVariant = (id) => full.variants?.find((v) => v.id === Number(id));
+    const allocFor = (v, planId) => v?.selling_plan_allocations?.find((a) => a.selling_plan_id === Number(planId));
+    const benefits = String(s.benefits || "")
+      .split("\n")
+      .map((b) => b.trim())
+      .filter(Boolean);
+    const name = `${el.id}-mode`;
+    let mode = s.default_choice === "once" && !full.requires_selling_plan ? "once" : "sub";
+    let planId = plans[0].id;
+    let variantId = PS.variantId() || product.variant;
+    let used = false;
+    const use = () => {
+      if (used || PS.preview || ctx.design) return;
+      used = true;
+      PS.track(data, "interact");
+    };
+
+    // The theme's product form (not ours), and its selling_plan field.
+    function apply() {
+      const form = [...document.querySelectorAll('form[action*="/cart/add"]')].find((f) => f.querySelector('[name="id"]') && !f.closest(".ps"));
+      if (!form) return;
+      const value = mode === "sub" ? String(planId) : "";
+      const fields = [...form.querySelectorAll('[name="selling_plan"]')];
+      if (form.id) fields.push(...document.querySelectorAll(`[name="selling_plan"][form="${CSS.escape(form.id)}"]`));
+      const radios = fields.filter((f) => f.type === "radio");
+      if (radios.length) {
+        const radio = radios.find((r) => r.value === value);
+        if (radio && !radio.checked) {
+          radio.checked = true;
+          radio.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        return;
+      }
+      let field = fields.find((f) => f.tagName === "SELECT") || fields[0];
+      if (!field) {
+        field = Object.assign(document.createElement("input"), { type: "hidden", name: "selling_plan" });
+        field.dataset.psSub = "1";
+        form.appendChild(field);
+      }
+      field.value = value;
+      // An empty hidden field we added stays out of the request.
+      if (field.dataset.psSub) field.disabled = !value;
+      field.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    function draw() {
+      const variant = byVariant(variantId) || full.variants?.[0];
+      const price = variant?.price ?? product.price;
+      const alloc = allocFor(variant, planId) || variant?.selling_plan_allocations?.[0];
+      if (!alloc) {
+        el.innerHTML = "";
+        return;
+      }
+      planId = alloc.selling_plan_id;
+      const saved = Math.max(0, price - alloc.price);
+      const pct = price ? Math.round((saved / price) * 100) : 0;
+      const saving = saved ? (s.savings_style === "amount" ? PS.money(saved) : `${pct}%`) : "";
+      const subTitle = saving ? PS.fill(s.sub_title || "Subscribe & save {saving}", { saving }) : PS.esc(s.sub_title_plain || "Subscribe");
+      const card = (key, title, best, priceHtml, extra = "") => `<label class="ps-sub__card${mode === key ? " is-on" : ""}">
+        <input type="radio" class="ps-visually-hidden" name="${name}" value="${key}"${mode === key ? " checked" : ""}>
+        <span class="ps-sub__radio" aria-hidden="true"></span>
+        <span class="ps-sub__main"><span class="ps-sub__title">${title}</span>${best ? `<span class="ps-sub__best">${PS.esc(best)}</span>` : ""}</span>
+        <span class="ps-sub__price">${priceHtml}</span>${extra}</label>`;
+      const freq =
+        plans.length > 1
+          ? `<label class="ps-sub__freq"><span>${PS.esc(s.frequency_label || "Delivery")}</span><select class="ps-sub__select">${plans
+              .filter((p) => allocFor(variant, p.id))
+              .map((p) => `<option value="${p.id}"${p.id === planId ? " selected" : ""}>${PS.esc(p.name)}</option>`)
+              .join("")}</select></label>`
+          : `<p class="ps-sub__freq-one ps-muted">${PS.esc(plans[0].name)}</p>`;
+      const details =
+        mode === "sub"
+          ? `<span class="ps-sub__more">${benefits.length ? `<ul class="ps-sub__benefits">${benefits.map((b) => `<li>${svg(CHECK)}<span>${PS.esc(b)}</span></li>`).join("")}</ul>` : ""}${freq}</span>`
+          : "";
+      const sub = card(
+        "sub",
+        `${subTitle}${saving && s.badge ? ` <em class="ps-sub__badge">${PS.fill(s.badge, { saving })}</em>` : ""}`,
+        s.sub_best,
+        `<strong>${PS.esc(PS.money(alloc.price))}</strong>${saved ? `<s>${PS.esc(PS.money(price))}</s>` : ""}${s.per_delivery ? `<small>${PS.esc(s.per_delivery)}</small>` : ""}`,
+        details,
+      );
+      const once = full.requires_selling_plan
+        ? ""
+        : card("once", PS.esc(s.once_title || "One-time purchase"), s.once_best, `<strong>${PS.esc(PS.money(price))}</strong>`);
+      el.innerHTML = `<div class="ps-sub__box">${s.heading ? `<p class="ps-sub__heading ps-heading">${PS.esc(s.heading)}</p>` : ""}
+        <div class="ps-sub__cards" role="radiogroup"${s.heading ? ` aria-label="${PS.esc(s.heading)}"` : ""}>${s.order === "once_first" ? once + sub : sub + once}</div>
+        ${mode === "once" && saved && s.once_hint ? `<p class="ps-sub__hint">${svg(REPEAT)}<span>${PS.fill(s.once_hint, { amount: PS.money(saved), saving })}</span></p>` : ""}</div>`;
+    }
+
+    el.addEventListener("change", (event) => {
+      const t = event.target;
+      if (t.name === name) mode = t.value;
+      else if (t.classList.contains("ps-sub__select")) planId = Number(t.value);
+      else return;
+      const focus = t.name === name ? `input[value="${mode}"]` : ".ps-sub__select";
+      draw();
+      apply();
+      el.querySelector(focus)?.focus();
+      use();
+    });
+    PS.onVariantChange((id) => {
+      if (!el.isConnected) return;
+      variantId = id;
+      draw();
+      apply();
+    });
+    draw();
+    apply();
+  }
+  (window.PSQ = window.PSQ || []).push([
+    "subscribe-save",
+    (el, data, PS) => render(el, data, PS).catch((error) => console.error("[ELX Proven Section] subscribe-save failed", error)),
+  ]);
+})();
+</script></body></html>

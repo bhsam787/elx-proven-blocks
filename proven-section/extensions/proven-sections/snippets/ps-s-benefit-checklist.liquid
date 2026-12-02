@@ -1,0 +1,36 @@
+<div
+  class="ps ps-benefits ps-benefits--{{ s.layout }} ps-benefits--icon-{{ s.icon_style }}"
+  id="ps-{{ block.id }}"
+  data-ps-widget="{{ ps_code }}"
+  style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="ps-benefits__box ps-surface{% if s.show_border %} ps-surface--bordered{% endif %}">
+    {%- if s.heading != blank -%}
+      <h3 class="ps-benefits__heading ps-heading">{{ s.heading }}</h3>
+    {%- endif -%}
+    <ul class="ps-benefits__list">
+      {%- for i in (1..4) -%}
+        {%- capture title_key -%}title_{{ i }}{%- endcapture -%}
+        {%- capture text_key -%}text_{{ i }}{%- endcapture -%}
+        {%- capture icon_key -%}icon_{{ i }}{%- endcapture -%}
+        {%- assign title = s[title_key] -%}
+        {%- if title != blank -%}
+          <li class="ps-benefits__item">
+            {%- if s.icon_style == 'badge' -%}
+              <span class="ps-icon-badge">{% render 'ps-icon', name: s[icon_key] %}</span>
+            {%- else -%}
+              {% render 'ps-icon', name: s[icon_key] %}
+            {%- endif -%}
+            <span class="ps-benefits__copy">
+              <strong class="ps-benefits__title">{{ title }}</strong>
+              {%- if s.show_text and s[text_key] != blank -%}
+                <span class="ps-benefits__text ps-muted">{{ s[text_key] }}</span>
+              {%- endif -%}
+            </span>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "ShopDailyStat" ADD COLUMN     "seenVisitors" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "visitors" INTEGER NOT NULL DEFAULT 0;

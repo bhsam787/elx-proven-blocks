@@ -1,0 +1,170 @@
+{
+  "name": "Second-item offer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Offer"
+    },
+    {
+      "type": "paragraph",
+      "content": "This section explains your offer, it doesn't create it. Set up the matching automatic discount in Shopify (Discounts → Create discount → “Amount off products” or “Buy X get Y”), so the saving really applies at checkout."
+    },
+    {
+      "type": "select",
+      "id": "offer_type",
+      "label": "Offer",
+      "options": [
+        {
+          "value": "percent_second",
+          "label": "% off the second item (proven)"
+        },
+        {
+          "value": "percent_both",
+          "label": "% off when buying 2"
+        },
+        {
+          "value": "amount",
+          "label": "Fixed amount off when buying 2"
+        }
+      ],
+      "default": "percent_second",
+      "info": "“Get X% off a second one” won on the product page in testing."
+    },
+    {
+      "type": "number",
+      "id": "value",
+      "label": "Discount value",
+      "default": 20,
+      "info": "A percentage, or an amount in your store currency for the fixed offer."
+    },
+    {
+      "type": "text",
+      "id": "only_tag",
+      "label": "Only for products with this tag",
+      "default": "",
+      "info": "Match the products of your discount. Blank: every product."
+    },
+    {
+      "type": "header",
+      "content": "Product page"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Label",
+      "default": "Buy 2 & save"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Get {value} off your second one",
+      "info": "{value}: 20% or the amount. Change the wording if you pick another offer, e.g. “Buy 2, save {value}”."
+    },
+    {
+      "type": "text",
+      "id": "price_line",
+      "label": "Price line",
+      "default": "2 for {pair_price} instead of {regular_price}",
+      "info": "{pair_price}: price for two with the offer. {regular_price}: normal price for two. {saving}: the saving. Blank: hidden."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button",
+      "label": "Show the “Add 2” button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button",
+      "default": "Add 2 to cart"
+    },
+    {
+      "type": "text",
+      "id": "added_label",
+      "label": "After adding",
+      "default": "Added 2 to your cart ✓"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Small print",
+      "default": "Discount applied automatically at checkout.",
+      "info": "Only promise this when the discount exists in Shopify (Discounts → automatic discount, e.g. buy 2, get the 2nd at the shown price). Blank: hidden."
+    },
+    {
+      "type": "header",
+      "content": "Cart page"
+    },
+    {
+      "type": "text",
+      "id": "cart_text",
+      "label": "Nudge per product",
+      "default": "Add 1 more and save {saving}",
+      "info": "Shown in the cart under a product with quantity 1. {saving}: what the second one saves. {title}: product name."
+    },
+    {
+      "type": "text",
+      "id": "cart_button",
+      "label": "Cart button",
+      "default": "Add one more"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#0f766e"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: soft tint of the accent)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}

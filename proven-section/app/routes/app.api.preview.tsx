@@ -1,6 +1,6 @@
 import type { ActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
-import { sectionPreview, showcaseContext, storeContext, storeParam, type Stage } from "../services/preview.server";
+import { sectionPreview, showcaseContext, storeContext, type Stage } from "../services/preview.server";
 import { cleanSettings, WIDGET_DEFS, type Settings } from "../widgets/registry";
 import { scopeCss } from "../css/scope.server";
 
@@ -11,17 +11,18 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     type?: string;
     settings?: Settings;
     stage?: Stage;
-    /** "store": the merchant's products; otherwise a sample store id. */
+    /** "store": the merchant's products; otherwise the demo store. */
     source?: string;
     css?: string;
   };
   const type = String(body.type ?? "");
   if (!WIDGET_DEFS[type]) return Response.json({ html: null }, { status: 400 });
-  const context = body.source === "store" ? await storeContext(admin, session.shop) : showcaseContext(storeParam(body.source));
+  const context = body.source === "store" ? await storeContext(admin, session.shop) : showcaseContext();
   const html = await sectionPreview(type, context, {
     settings: cleanSettings(type, body.settings ?? {}),
     stage: body.stage,
     css: scopeCss(String(body.css ?? ""), "PREVIEW"),
+    interactive: true,
   });
   return Response.json({ html });
 };

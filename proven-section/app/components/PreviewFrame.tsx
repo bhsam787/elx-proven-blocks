@@ -5,8 +5,11 @@ const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayout
 /**
  * Shows a rendered storefront block in an iframe. The page is laid out at
  * `width` (a real desktop or phone width) and scaled down to fit, and the
- * frame grows with its content. `live` swaps new HTML in place, without the
- * blank flash of a reload (the editor's preview).
+ * frame grows with its content.
+ *
+ * `live` (the editor's preview) loads new HTML into a second, hidden frame and
+ * swaps it in once it has loaded: no blank flash, and every update is a fresh
+ * page, so section scripts (which only run once per page) mount again.
  */
 export function PreviewFrame({
   html,
@@ -27,17 +30,22 @@ export function PreviewFrame({
   live?: boolean;
   title?: string;
   className?: string;
-  /** Called with the preview's document each time it's (re)written. */
+  /** Called with the preview's document each time a new one is shown. */
   onDocument?: (doc: Document) => void;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
-  const frame = useRef<HTMLIFrameElement>(null);
+  const frames = [useRef<HTMLIFrameElement>(null), useRef<HTMLIFrameElement>(null)];
   const [scale, setScale] = useState(1);
   const [height, setHeight] = useState(minHeight);
-  const [initial] = useState(html);
-  const loaded = useRef(false);
-  /** The HTML the frame shows right now (live mode). */
-  const written = useRef(html);
+  // Two slots: the shown page and the one loading behind it.
+  const [docs, setDocs] = useState<[string, string | null]>([html, null]);
+  const [active, setActive] = useState(0);
+  const activeRef = useRef(0);
+  activeRef.current = active;
+  const latest = useRef(html);
+  const observers = useRef<ResizeObserver[]>([]);
+  const onDocumentRef = useRef(onDocument);
+  onDocumentRef.current = onDocument;
 
   useIsoLayoutEffect(() => {
     if (!fit || !wrap.current) return;
@@ -49,69 +57,93 @@ export function PreviewFrame({
     return () => observer.disconnect();
   }, [fit, width]);
 
-  const measure = () => {
-    const doc = frame.current?.contentDocument;
+  const measure = (index: number) => {
+    if (index !== activeRef.current) return;
+    const doc = frames[index].current?.contentDocument;
     if (!doc?.documentElement) return;
     setHeight(Math.max(minHeight, Math.ceil(doc.documentElement.scrollHeight)));
   };
 
-  const watch = () => {
-    loaded.current = true;
-    const root = frame.current?.contentDocument?.documentElement;
+  /** A frame finished loading: make it the shown one and follow its height. */
+  const shown = (index: number) => {
+    const frame = frames[index].current;
+    const win = frame?.contentWindow as (Window & typeof globalThis) | null;
+    const doc = frame?.contentDocument;
+    if (!win || !doc?.body || !doc.body.childElementCount) return;
     // The frame grows with its content: never a scrollbar inside it.
-    if (root) root.style.overflow = "hidden";
-    const win = frame.current?.contentWindow as (Window & typeof globalThis) | null;
-    const doc = frame.current?.contentDocument;
-    if (!win || !doc?.body) return;
-    measure();
-    onDocument?.(doc);
-    const observer = new win.ResizeObserver(measure);
+    doc.documentElement.style.overflow = "hidden";
+    activeRef.current = index;
+    setActive(index);
+    observers.current.forEach((observer) => observer.disconnect());
+    const observer = new win.ResizeObserver(() => measure(index));
     observer.observe(doc.body);
+    observers.current = [observer];
+    measure(index);
     // Images and fonts change the height after load.
-    win.setTimeout(measure, 300);
-    win.setTimeout(measure, 1200);
+    win.setTimeout(() => measure(index), 300);
+    win.setTimeout(() => measure(index), 1200);
+    onDocumentRef.current?.(doc);
   };
 
   // A server-rendered iframe can finish loading before React hydrates, so
   // its load event is missed: catch up on mount.
   useEffect(() => {
-    const doc = frame.current?.contentDocument;
-    if (doc?.readyState === "complete" && doc.body?.childElementCount) watch();
+    const doc = frames[0].current?.contentDocument;
+    if (doc?.readyState === "complete" && doc.body?.childElementCount) shown(0);
+    return () => observers.current.forEach((observer) => observer.disconnect());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Live mode: write new HTML into the loaded document.
+  // Live mode: load the new HTML behind the shown page.
   useEffect(() => {
-    if (!live || !loaded.current || html === written.current) return;
-    const doc = frame.current?.contentDocument;
-    if (!doc) return;
-    written.current = html;
-    doc.open();
-    doc.write(html);
-    doc.close();
-    watch();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (!live || html === latest.current) return;
+    latest.current = html;
+    const back = activeRef.current === 0 ? 1 : 0;
+    setDocs((current) => {
+      const next: [string, string | null] = [current[0], current[1]];
+      next[back] = html;
+      return next;
+    });
   }, [html, live]);
 
-  const shown = maxHeight ? Math.min(height * scale, maxHeight) : height * scale;
+  const onLoad = (index: number) => {
+    // Only the newest page is shown (an older one finishing late is ignored).
+    if (live && docs[index] !== latest.current) return;
+    shown(index);
+  };
+
+  const visibleHeight = maxHeight ? Math.min(height * scale, maxHeight) : height * scale;
+  const style = (index: number): React.CSSProperties => ({
+    width,
+    height,
+    transform: scale === 1 ? undefined : `scale(${scale})`,
+    ...(index === active ? {} : { position: "absolute", inset: "0 auto auto 0", visibility: "hidden", pointerEvents: "none" }),
+  });
   return (
-    <div
-      ref={wrap}
-      className={`pv-frame ${className}`}
-      style={{ height: shown }}
-    >
+    <div ref={wrap} className={`pv-frame ${className}`} style={{ height: visibleHeight, position: "relative" }}>
       <iframe
-        ref={frame}
+        ref={frames[0]}
         title={title}
-        srcDoc={live ? initial : html}
-        onLoad={watch}
+        srcDoc={live ? docs[0] : html}
+        onLoad={() => onLoad(0)}
         scrolling="no"
-        style={{
-          width,
-          height,
-          transform: scale === 1 ? undefined : `scale(${scale})`,
-        }}
+        data-active={active === 0 ? "" : undefined}
+        aria-hidden={active !== 0}
+        style={style(0)}
       />
+      {live && docs[1] !== null && (
+        <iframe
+          ref={frames[1]}
+          title={title}
+          srcDoc={docs[1]}
+          onLoad={() => onLoad(1)}
+          scrolling="no"
+          data-active={active === 1 ? "" : undefined}
+          aria-hidden={active !== 1}
+          tabIndex={active === 1 ? undefined : -1}
+          style={style(1)}
+        />
+      )}
     </div>
   );
 }

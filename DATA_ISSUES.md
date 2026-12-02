@@ -1,6 +1,6 @@
 # Winning Tests – Data Issues to Revisit
 
-Source: `Winning_Tests.xlsx` + `Winning_Tests_Tickets/` (analysed 2026-11-29).
+Source: `Winning_Tests.xlsx` (now `Winning_Tests 1.xlsx`) + `Winning_Tests_Tickets/` (analysed 2026-11-29). Section H covers `Winning_Tests_New.xlsx` (2026-12-02).
 Tick items off as they are fixed.
 
 ## A. Missing tickets (37 winners have no Jira ticket)
@@ -66,3 +66,61 @@ Tick items off as they are fixed.
 ## G. Analysis caveats
 - Page area and change type were guessed from keywords in the test names; 106 tests are "Other / unclear". These need tagging by hand to be reliable.
 - Build effort (design + dev hours) is missing for many tickets, so the finding that effort doesn't affect lift is only rough.
+
+## H. ABlyft winners workbook (`Winning_Tests_New.xlsx`, analysed 2026-12-02)
+
+Scope (from its Notes sheet): ABlyft archived tests that ABlyft marks as a winner on the primary goal and that are **not** in `Winning_Tests_Tickets/` or the first workbook. 9 A/A tests are already excluded. The first workbook is now named `Winning_Tests 1.xlsx` at the root; `build.py` takes either name.
+
+What's in it:
+- **171 rows, 19 clients, all "winner".** Columns include ABlyft ID, participants, primary goal, primary uplift and confidence, control and variation revenue (revenue, participants, orders), RPV and AOV, revenue uplift, certainty and verdict, a Flag, and the Jira status.
+- **No overlap with the first workbook** (0 shared keys).
+- **It covers the whole `Winning_Tests_Tickets_Missing/` folder.** All 125 keyed tests in `index.csv` are in it, and the ticket-less tests in `NOT_INCLUDED.txt` part B are in it under their ABlyft names.
+- **It adds 7 tests** nobody had before. Their Jira tickets return 404:
+  - TT-1, TT-8, TT-10 and TT-19 (TT-1, TT-8 and TT-10 are removals);
+  - LUA-314, LUA-316 and LUA-343.
+- **The new totals are 846 winning tests** (was 839), 39 brands and 31 industries. The new client Newshades already had a label.
+
+Issues:
+- [ ] **Duplicate keys are separate ABlyft runs of one ticket:**
+  - CHE-7: main and helper;
+  - CHE-416: US, and AU/DE/CA/GB/NL;
+  - CHE-437: 4 runs, with markets and helpers;
+  - SCH-1407: main and helper.
+  - The build counts each as **one** win and uses the **smallest** counted lift (conservative). For CHE-437 the lifts range from +0.6% to +28.5%.
+- [ ] **29 rows have no Jira key** (`Test ID` is the ABlyft name):
+  - 26 XbyX internal names (German);
+  - 2 for 1komma5;
+  - IH-CartDrawer-1 for Sivasdescalzo.
+  - `build.py` gives them the English titles in `EXTRA_TITLES`.
+  - Some XbyX names look like keys ("DE X032", "XX027", "XX077", "X031") but aren't Jira keys. They are matched by name, not as X03-2 and so on.
+- [ ] **KOM-4 = 1k5-au-1.** It's the same 1komma5 landing-page test, in ABlyft and Jira. It counts once. 1K5-1 (form text) is a separate, ticket-less win.
+- [ ] **Primary goals are mixed.** 103 are revenue, 13 purchase, and the rest are clicks, add-to-cart or leads. A test can win its click goal while revenue is flat or down. "Revenue Verdict": 110 winner, 38 inconclusive, 10 loser, 3 with no revenue goal (1komma5 lead goals).
+- [ ] **The revenue columns show the variation with the best revenue uplift**, not always the variation that won the primary goal. That leans a little optimistic for multi-variation tests.
+- [ ] **Implausible or low-confidence values:**
+  - ASM-8: +319,903% on a click goal. Flagged as an artifact (ART).
+  - GIE-512: +2,278,735%. ART.
+  - LUC-12: +709,026%. ART.
+  - SCH-45: +376.7%. ART.
+  - XBX-51: +175%. ART.
+  - LUA-28: +1,397% on revenue. ART.
+  - ASM-5, ASM-2 and others are "winners" at 2–17% confidence. Flagged as low-confidence count goals (CNT).
+  - 14 rows have primary confidence below 0.8.
+- [ ] **XBX-20 won its goal, but revenue per visitor fell** from €205.63 to €166.36 (−19%). It's kept as a win with its negative lift, so the median stays honest. 11 counted wins in this workbook have a negative revenue lift (ASM-27 −12.7%, MMI-9 −7.6%, …).
+- [ ] **40 rows have no start date:** 30 XbyX, 4 Twenty_Three, 3 Luamaya, 2 1komma5 and 1 Sivasdescalzo. The build falls back to the ticket dates where there's a ticket.
+- [ ] **Date range:** 2022-12-08 to 2026-10-22.
+- [ ] **Some test names are German** (XbyX "Test Name" column, a few Jira summaries). Every test that maps to a section now has plain-English copy in `plain_copy.json`. The remaining German titles are fixed too.
+
+### Lift policy used by `build.py` (2026-12-02)
+
+For each test, one "revenue lift":
+1. **Revenue per visitor**, variation vs control, computed from the revenue columns as revenue ÷ participants. Its confidence is the workbook's "Revenue Certainty". This matches the workbook's "Revenue Uplift" for all 168 rows that have revenue data.
+2. Otherwise, the **primary uplift**, but only when the primary goal is revenue, purchase or orders. Click, add-to-cart, lead and other goals never count as revenue lift.
+
+The lift is **left out of the stats** in three cases:
+- its confidence is below 0.8;
+- |lift| > 60%;
+- the workbook flags the test as a tracking artifact (ART).
+
+The test still counts as a win. The ±60% cap applies to the first workbook too, and nothing there is above it (its maximum is +38%). Every left-out lift is listed with its reason in `proven-section/scripts/proof-data/lift_exclusions.csv`: 41 at the 2026-12-02 build. That file holds test keys and industries, not client names.
+
+Result: **588 tests now have a lift** (was 465). The median positive lift is +3.0% (was +2.9%).

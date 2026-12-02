@@ -55,3 +55,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* Every benefit left empty: no empty card. */
+.ps-benefits__box:has(> .ps-benefits__list:empty):not(:has(> .ps-benefits__heading)) {
+  display: none;
+}

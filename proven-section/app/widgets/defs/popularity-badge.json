@@ -1,0 +1,135 @@
+{
+  "name": "Popularity badge",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Claim"
+    },
+    {
+      "type": "paragraph",
+      "content": "Only show claims and numbers that are true for your store: invented popularity, press or scarcity claims break consumer law and Shopify's terms."
+    },
+    {
+      "type": "text",
+      "id": "claim",
+      "label": "Claim",
+      "default": "Loved by 10,000+ customers",
+      "info": "Use your real number. A product's own claim wins: metafield proven.popularity or a tag like “popularity:Top pick in Shoes”."
+    },
+    {
+      "type": "text",
+      "id": "sub_line",
+      "label": "Second line (blank: hidden)",
+      "default": "Join them today"
+    },
+    {
+      "type": "checkbox",
+      "id": "only_own",
+      "label": "Only on products with their own claim",
+      "default": false,
+      "info": "Hide the badge on products without a proven.popularity metafield or popularity: tag."
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "trophy",
+          "label": "Trophy"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        }
+      ],
+      "default": "heart"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Style",
+      "options": [
+        {
+          "value": "pill",
+          "label": "Pill"
+        },
+        {
+          "value": "line",
+          "label": "Line"
+        },
+        {
+          "value": "card",
+          "label": "Card"
+        }
+      ],
+      "default": "pill"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#c2410c"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 10,
+      "unit": "px"
+    }
+  ]
+}

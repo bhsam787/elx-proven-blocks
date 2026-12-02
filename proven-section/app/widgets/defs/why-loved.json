@@ -1,0 +1,577 @@
+{
+  "name": "Why it's loved",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the heading (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why customers love it"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Intro line (optional)",
+      "default": "",
+      "info": "One short sentence. Keep it light: the pictures do the selling."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "rows",
+          "label": "Alternating rows (proven)"
+        },
+        {
+          "value": "grid",
+          "label": "Cards grid"
+        },
+        {
+          "value": "featured",
+          "label": "First one large, then a grid"
+        }
+      ],
+      "default": "rows",
+      "info": "Alternating rows are the classic marketplace \"A+\" layout that won our tests. On phones every layout stacks."
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Image shape",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "Landscape (4:3)"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait (4:5)"
+        }
+      ],
+      "default": "landscape"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "checkbox",
+      "id": "collapse_mobile",
+      "label": "Fold into a dropdown on phones",
+      "default": false,
+      "info": "On phones the section shows as a closed dropdown with the heading as its title. In one test this beat showing it open, on long product pages."
+    },
+    {
+      "type": "header",
+      "content": "Reason 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image (optional)",
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+    },
+    {
+      "type": "select",
+      "id": "icon_1",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "eye",
+          "label": "Eye"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        }
+      ],
+      "default": "sparkle"
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Title (blank: hidden)",
+      "default": "Feels good from day one",
+      "info": "Name what is special about this product (material, fit, how it's made). In our tests product-specific reasons beat generic ones like fast shipping."
+    },
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Text",
+      "default": "Soft, comfortable materials you'll want to use every single day."
+    },
+    {
+      "type": "header",
+      "content": "Reason 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image (optional)",
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+    },
+    {
+      "type": "select",
+      "id": "icon_2",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "eye",
+          "label": "Eye"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        }
+      ],
+      "default": "award"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Title (blank: hidden)",
+      "default": "Made to last"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text",
+      "default": "Quality materials and careful finishing, built for years of use."
+    },
+    {
+      "type": "header",
+      "content": "Reason 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image (optional)",
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+    },
+    {
+      "type": "select",
+      "id": "icon_3",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "eye",
+          "label": "Eye"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        }
+      ],
+      "default": "ruler"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Title (blank: hidden)",
+      "default": "Designed down to the detail"
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Text",
+      "default": "Every seam, size and finish has a purpose, so it simply works."
+    },
+    {
+      "type": "header",
+      "content": "Reason 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image (optional)",
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+    },
+    {
+      "type": "select",
+      "id": "icon_4",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "eye",
+          "label": "Eye"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_4",
+      "label": "Title (blank: hidden)",
+      "default": "Better for the planet"
+    },
+    {
+      "type": "textarea",
+      "id": "text_4",
+      "label": "Text",
+      "default": "Responsibly sourced materials and less waste in every step."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border around each reason",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    }
+  ]
+}

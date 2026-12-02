@@ -1,0 +1,238 @@
+{
+  "name": "Added-to-cart popup",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Message"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Headline",
+      "default": "Added to your cart"
+    },
+    {
+      "type": "text",
+      "id": "cheer",
+      "label": "Cheering line",
+      "default": "Great choice! It's on its way to you soon.",
+      "info": "Shown in a green box under the headline, as in the winning test. If an Add-to-cart cheer section is also on the page, its message is shown here instead, so shoppers never get two messages. Blank: hidden."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stepper",
+      "label": "Show a quantity selector",
+      "default": true,
+      "info": "Shoppers can add a second one right away. It never goes below 1, so nothing is removed by accident."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_subtotal",
+      "label": "Show the cart subtotal",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "subtotal_label",
+      "label": "Subtotal text",
+      "default": "Cart subtotal ({count} items)",
+      "info": "{count} is the number of items in the cart."
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "select",
+      "id": "primary",
+      "label": "Main button goes to",
+      "options": [
+        {
+          "value": "checkout",
+          "label": "Checkout (proven)"
+        },
+        {
+          "value": "cart",
+          "label": "Cart page"
+        }
+      ],
+      "default": "checkout"
+    },
+    {
+      "type": "text",
+      "id": "checkout_label",
+      "label": "Checkout button text",
+      "default": "Check out securely"
+    },
+    {
+      "type": "select",
+      "id": "secondary",
+      "label": "Second button",
+      "options": [
+        {
+          "value": "cart",
+          "label": "View cart (proven)"
+        },
+        {
+          "value": "continue",
+          "label": "Continue shopping (closes the popup)"
+        }
+      ],
+      "default": "cart"
+    },
+    {
+      "type": "text",
+      "id": "cart_label",
+      "label": "Cart button text",
+      "default": "View cart"
+    },
+    {
+      "type": "text",
+      "id": "continue_label",
+      "label": "Continue shopping text",
+      "default": "Continue shopping"
+    },
+    {
+      "type": "header",
+      "content": "Add-ons"
+    },
+    {
+      "type": "range",
+      "id": "addons",
+      "label": "Number of add-on products",
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "default": 0,
+      "info": "Small one-tap add-ons from Shopify's product recommendations. Off by default: in one test a popup full of cross-sells did worse. Keep it to 1 or 2 if you try it."
+    },
+    {
+      "type": "text",
+      "id": "addons_heading",
+      "label": "Add-ons title",
+      "default": "Goes well with"
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Add button text",
+      "default": "Add"
+    },
+    {
+      "type": "text",
+      "id": "added_label",
+      "label": "After adding",
+      "default": "Added"
+    },
+    {
+      "type": "header",
+      "content": "Behaviour"
+    },
+    {
+      "type": "select",
+      "id": "theme_cart",
+      "label": "Your theme's cart drawer",
+      "options": [
+        {
+          "value": "replace",
+          "label": "Show this popup instead (proven)"
+        },
+        {
+          "value": "keep",
+          "label": "Leave it alone"
+        }
+      ],
+      "default": "replace",
+      "info": "The winning tests showed the popup instead of the side cart. The popup only opens after an add to cart, never from the cart icon (that version lost)."
+    },
+    {
+      "type": "select",
+      "id": "devices",
+      "label": "Show on",
+      "options": [
+        {
+          "value": "both",
+          "label": "Phones and computers"
+        },
+        {
+          "value": "desktop",
+          "label": "Computers only"
+        },
+        {
+          "value": "mobile",
+          "label": "Phones only"
+        }
+      ],
+      "default": "both"
+    },
+    {
+      "type": "range",
+      "id": "auto_close",
+      "label": "Close by itself after",
+      "min": 0,
+      "max": 15,
+      "step": 1,
+      "unit": "s",
+      "default": 0,
+      "info": "0 keeps it open until the shopper chooses. With a time, a thin bar counts down; it pauses while the shopper points at or uses the popup."
+    },
+    {
+      "type": "text",
+      "id": "close_label",
+      "label": "Close button (for screen readers)",
+      "default": "Close"
+    },
+    {
+      "type": "text",
+      "id": "quantity_label",
+      "label": "Quantity (for screen readers)",
+      "default": "Quantity"
+    },
+    {
+      "type": "text",
+      "id": "decrease_label",
+      "label": "Minus button (for screen readers)",
+      "default": "Decrease quantity"
+    },
+    {
+      "type": "text",
+      "id": "increase_label",
+      "label": "Plus button (for screen readers)",
+      "default": "Increase quantity"
+    },
+    {
+      "type": "paragraph",
+      "content": "Put the section anywhere on your product or collection page template. It stays invisible until a shopper adds something to the cart."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Button colour",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: dark grey)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Popup background (blank: white)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    }
+  ]
+}

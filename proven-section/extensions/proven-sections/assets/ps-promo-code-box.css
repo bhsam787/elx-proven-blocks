@@ -1,0 +1,208 @@
+/* Promo code box. Layouts: coupon (dashed ticket) and bar (one slim row). */
+.ps-cod {
+  container-type: inline-size;
+}
+.ps-cod__box {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 18px;
+  padding: 16px 18px;
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-cod__box--dashed {
+  border: 2px dashed color-mix(in srgb, var(--ps-accent) 55%, transparent);
+}
+.ps-cod__badge {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  padding-right: 18px;
+  border-right: 2px dashed color-mix(in srgb, var(--ps-accent) 35%, transparent);
+  color: var(--ps-accent);
+  font-size: 1.55em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.ps-cod__copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.ps-cod__offer {
+  font-weight: 650;
+  line-height: 1.3;
+}
+.ps-cod__details {
+  color: var(--ps-muted);
+  font-size: 0.86em;
+  line-height: 1.4;
+}
+.ps-cod__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  min-width: 0;
+}
+.ps-cod__code {
+  display: inline-flex;
+  align-items: stretch;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: calc(var(--ps-radius) * 0.6);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.ps-cod__code:focus-visible,
+.ps-cod__apply:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 3px;
+}
+.ps-cod__value {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 13px;
+  overflow: hidden;
+  border: 1.5px dashed var(--ps-accent);
+  border-right: 0;
+  border-radius: calc(var(--ps-radius) * 0.6) 0 0 calc(var(--ps-radius) * 0.6);
+  background: var(--ps-bg, #fff);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.ps-cod__btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 13px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 0.9em;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.ps-cod__ico {
+  width: 1.05em;
+  height: 1.05em;
+}
+.ps-cod__code.is-copied .ps-cod__ico {
+  display: none;
+}
+.ps-cod__code.is-copied .ps-cod__btn {
+  background: color-mix(in srgb, var(--ps-accent) 82%, #000);
+}
+.ps-cod__apply {
+  color: var(--ps-accent);
+  font-size: 0.85em;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ps-cod__hint {
+  padding: 12px 14px;
+  border: 1px dashed var(--ps-line);
+  border-radius: 8px;
+  color: var(--ps-muted);
+  font-size: 0.85em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-cod__btn {
+    transition: background 0.2s ease;
+  }
+}
+
+/* No offer text: badge and code at either end, no divider. */
+.ps-cod--coupon .ps-cod__box:not(:has(.ps-cod__copy)) {
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+}
+.ps-cod--coupon .ps-cod__badge:not(:has(+ .ps-cod__copy)) {
+  justify-self: start;
+  padding-right: 0;
+  border-right: 0;
+}
+
+/* Narrow columns: the code button takes its own row. */
+@container (max-width: 520px) {
+  .ps-cod__badge {
+    white-space: normal;
+  }
+  .ps-cod--coupon .ps-cod__box:not(:has(.ps-cod__copy)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ps-cod--coupon .ps-cod__box {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .ps-cod--coupon .ps-cod__actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+  .ps-cod--coupon .ps-cod__code {
+    flex: 1;
+  }
+}
+@container (max-width: 300px) {
+  .ps-cod--coupon .ps-cod__box {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ps-cod--coupon .ps-cod__badge {
+    justify-self: start;
+    padding: 0;
+    border: 0;
+  }
+  .ps-cod--coupon .ps-cod__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+  }
+}
+
+/* Slim bar */
+.ps-cod--bar .ps-cod__box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 12px 10px 14px;
+}
+.ps-cod--bar .ps-cod__badge {
+  padding: 4px 9px;
+  border: 0;
+  border-radius: calc(var(--ps-radius) * 0.5);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 0.8em;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+.ps-cod--bar .ps-cod__copy {
+  flex: 1 1 160px;
+}
+.ps-cod--bar .ps-cod__details {
+  display: none;
+}
+.ps-cod--bar .ps-cod__actions {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+.ps-cod--bar .ps-cod__value,
+.ps-cod--bar .ps-cod__btn {
+  padding: 7px 11px;
+}

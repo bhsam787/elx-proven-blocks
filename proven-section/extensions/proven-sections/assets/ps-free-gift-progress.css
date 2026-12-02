@@ -1,0 +1,207 @@
+/* Free gift progress: gift picture, message, progress bar, then the
+   option chips and "Add for free" once unlocked. */
+.ps-gift {
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.ps-gift__box {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-gift__box.ps-surface--bordered {
+  border-color: color-mix(in srgb, var(--ps-accent) 25%, transparent);
+}
+.ps-gift__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: calc(var(--ps-radius) * 0.75);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--ps-line);
+  color: var(--ps-accent);
+}
+a.ps-gift__media:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+.ps-gift__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ps-gift__ico {
+  width: 30px;
+  height: 30px;
+  color: var(--ps-accent);
+}
+.ps-gift__body {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.ps-gift__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 0.78em;
+  line-height: 1.2;
+}
+.ps-gift__tag {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ps-gift__worth {
+  color: var(--ps-muted);
+  font-weight: 600;
+}
+.ps-gift__msg {
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+.ps-gift__msg b,
+.ps-gift__msg strong {
+  font-weight: 700;
+}
+.ps-gift__left {
+  color: var(--ps-accent);
+}
+.ps-gift__track {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ps-accent) 14%, transparent);
+}
+.ps-gift__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  max-width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ps-accent) 65%, #fff), var(--ps-accent));
+}
+.ps-gift.is-added .ps-gift__track,
+.ps-gift__box.is-added .ps-gift__track {
+  display: none;
+}
+.ps-gift__box.is-added .ps-gift__msg {
+  font-weight: 650;
+}
+
+/* Unlocked: options and the add button */
+.ps-gift__pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+.ps-gift__choose {
+  flex-basis: 100%;
+  color: var(--ps-muted);
+  font-size: 0.85em;
+}
+.ps-gift__opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ps-gift__opt,
+.ps-gift__add {
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.ps-gift__opt {
+  min-width: 44px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--ps-line);
+  border-radius: calc(var(--ps-radius) * 0.6);
+  background: var(--ps-bg, #fff);
+  color: inherit;
+  font-size: 0.88em;
+  font-weight: 600;
+}
+.ps-gift__opt[aria-checked="true"] {
+  border-color: var(--ps-accent);
+  box-shadow: inset 0 0 0 1px var(--ps-accent);
+  color: var(--ps-accent);
+}
+.ps-gift__add {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: calc(var(--ps-radius) * 0.6);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 0.9em;
+  font-weight: 650;
+}
+.ps-gift__add .ps-gift__ico {
+  width: 18px;
+  height: 18px;
+  color: currentColor;
+}
+.ps-gift__add:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ps-gift__add[aria-busy="true"] {
+  opacity: 0.7;
+  pointer-events: none;
+}
+.ps-gift__opt:focus-visible,
+.ps-gift__add:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+.ps-gift__hint {
+  padding: 12px 14px;
+  border: 1px dashed var(--ps-line);
+  border-radius: 8px;
+  color: var(--ps-muted);
+  font-size: 0.85em;
+}
+@container (max-width: 340px) {
+  .ps-gift__box {
+    gap: 12px;
+    padding: 12px;
+  }
+  .ps-gift__media {
+    width: 56px;
+    height: 56px;
+  }
+  .ps-gift__add {
+    flex: 1;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-gift__fill {
+    transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ps-gift__box.is-unlocked .ps-gift__media {
+    animation: ps-gift-pop 0.6s cubic-bezier(0.34, 1.6, 0.5, 1);
+  }
+}
+@keyframes ps-gift-pop {
+  from {
+    transform: scale(0.85);
+  }
+}

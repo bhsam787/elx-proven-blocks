@@ -1,0 +1,147 @@
+{
+  "name": "Cart savings summary",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Message"
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Savings message",
+      "default": "You're saving {amount} on this order",
+      "info": "{amount}: the total saving, worked out live from the shopper's cart. Hidden when there's nothing to save."
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Line under the message",
+      "default": "Nice choice! Your savings are already included in the total.",
+      "info": "Blank: hidden."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breakdown",
+      "label": "Show where the savings come from",
+      "default": true,
+      "info": "Lists sale prices and each discount, e.g. “Sale prices −€15.00 · SUMMER −€8.50”."
+    },
+    {
+      "type": "header",
+      "content": "What counts"
+    },
+    {
+      "type": "checkbox",
+      "id": "include_sale",
+      "label": "Count sale prices (compare-at price)",
+      "default": true,
+      "info": "Reduced products: the difference between the compare-at price and the price."
+    },
+    {
+      "type": "text",
+      "id": "sale_label",
+      "label": "Sale prices label",
+      "default": "Sale prices"
+    },
+    {
+      "type": "checkbox",
+      "id": "include_discounts",
+      "label": "Count discounts and codes",
+      "default": true,
+      "info": "Automatic discounts and codes already in the cart, with their names."
+    },
+    {
+      "type": "text",
+      "id": "discount_label",
+      "label": "Label for a discount without a name",
+      "default": "Discount"
+    },
+    {
+      "type": "number",
+      "id": "min_amount",
+      "label": "Show from a saving of (in your store currency)",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "tag",
+          "label": "Price tag"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "tag"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#1b7f3b",
+      "info": "Green reads as “money saved”."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: soft tint of the accent)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    }
+  ]
+}
