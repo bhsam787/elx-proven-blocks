@@ -63,3 +63,52 @@ Every preview in the app uses one demo store, **Northwind** (merino basics). The
 22. **finder-2.jpg**: Outdoors: hiking boots and the forest-green merino hoodie on a rock, moss and soft daylight.
 23. **finder-3.jpg**: Travel: a carry-on bag with the merino hoodie folded on top, airport-neutral backdrop.
 24. **finder-4.jpg**: Gifts: the oat merino beanie and grey wool socks in an open recycled-paper gift box with tissue paper.
+
+---
+
+# Popular sections (added 2026-12-06)
+
+Same shared style as above. Save in `public/samples/demo/` with the exact filename. Until a file exists, previews fall back to an existing photo.
+
+| File | Size | Used by |
+|---|---|---|
+| `demo/slide-1.jpg` … `demo/slide-3.jpg` | 1920×900 (wide) | Hero slideshow (desktop) |
+| `demo/slide-1-phone.jpg` … `demo/slide-3-phone.jpg` | 1080×1350 (4:5) | Hero slideshow (phone) |
+| `demo/before-1.jpg`, `demo/after-1.jpg`, `demo/before-2.jpg`, `demo/after-2.jpg` | 1200×900 (4:3) | Before & after slider |
+| `demo/reel-1.jpg` … `demo/reel-4.jpg` | 1080×1920 (9:16) | Shoppable video reels (posters) |
+| `demo/material-1.jpg` … `demo/material-4.jpg` | 1024×1024 | Ingredients & materials |
+| `demo/blog-1.jpg` … `demo/blog-3.jpg` | 1600×1000 (16:10) | Blog posts grid |
+
+## Hero slideshow (leave the left 45% calm and empty for headline text; same model and palette across slides)
+
+1. **slide-1.jpg**: Wide shot of a model walking along a misty coastal path at sunrise wearing the forest-green merino hoodie, figure on the right third, soft haze, lots of calm sky and sand on the left.
+2. **slide-2.jpg**: Wide studio shot of the new oat-coloured merino crew sweater, folded stack and one worn by a model sitting on a low stone bench on the right, beige backdrop, airy empty space on the left.
+3. **slide-3.jpg**: Wide flat-lay-meets-lifestyle scene on a wooden table: forest-green hoodie, charcoal joggers, oat beanie and grey socks arranged on the right side, a warm window light streak, empty table surface on the left.
+4. **slide-1-phone.jpg / slide-2-phone.jpg / slide-3-phone.jpg**: The same three scenes recomposed vertically (4:5) with the subject in the lower 60% and calm empty space in the top 40% for text.
+
+## Before & after (same camera position, same light, same framing in each pair; only the garment changes)
+
+5. **before-1.jpg**: Close-up of the forearm sleeve of a forest-green merino sweater lying flat on oat linen, visibly covered in small fuzz pills after long wear.
+6. **after-1.jpg**: The exact same sleeve, same position and light, after combing with a wooden sweater comb: smooth, clean knit, the wooden comb resting at the edge of the frame.
+7. **before-2.jpg**: A charcoal merino hoodie hanging on a wooden hanger against a beige wall, rumpled and creased from a suitcase.
+8. **after-2.jpg**: The same hoodie on the same hanger and wall, smooth and fresh after hanging in a steamy bathroom overnight, same framing.
+
+## Video reels posters (vertical, phone-video feel, one clear subject)
+
+9. **reel-1.jpg**: A woman pulling the forest-green merino hoodie over her head in a sunlit bedroom, mid-motion, candid.
+10. **reel-2.jpg**: Close-up of hands stretching the merino knit to show its softness and recovery, beige background.
+11. **reel-3.jpg**: A man jogging up city stairs at dawn in the charcoal merino hoodie, shot from below, motion blur on the background.
+12. **reel-4.jpg**: Unboxing on a bed: hands lifting the folded forest-green hoodie out of recycled-paper packaging, top-down.
+
+## Materials (macro, square, centred subject on beige)
+
+13. **material-1.jpg**: Macro of raw, fluffy natural merino wool fibres, soft cream colour, beautiful texture.
+14. **material-2.jpg**: Macro of a spool of recycled nylon thread in charcoal, with a few loose strands, on beige linen.
+15. **material-3.jpg**: Small ceramic bowls of natural plant-based dye powders (forest green, oat, stone) with a skein of dyed yarn.
+16. **material-4.jpg**: Neatly folded recycled-paper packaging with a twine tie and a dried eucalyptus sprig.
+
+## Blog post covers (editorial, magazine feel)
+
+17. **blog-1.jpg**: "How to care for merino": a wooden sweater comb, gentle wool detergent bottle (no label text) and a folded green sweater on a bathroom counter.
+18. **blog-2.jpg**: "Layering for cold mornings": a model on a foggy hilltop wearing the green hoodie under an open charcoal jacket, wide and moody.
+19. **blog-3.jpg**: "From farm to fabric": rolling green pasture with a few sheep in soft evening light.

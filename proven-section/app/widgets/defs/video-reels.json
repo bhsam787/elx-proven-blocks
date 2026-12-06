@@ -1,0 +1,384 @@
+{
+  "name": "Shoppable Video Reels",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Watch it, then wear it"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Intro line (optional)",
+      "default": "Short clips of our pieces in real life. Tap one to watch and shop."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "row",
+          "label": "Swipe row"
+        },
+        {
+          "value": "grid",
+          "label": "Grid"
+        }
+      ],
+      "default": "row",
+      "info": "The row saves space and works everywhere. The grid suits a page of its own."
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Reels per row on desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "shape",
+      "label": "Video shape",
+      "options": [
+        {
+          "value": "vertical",
+          "label": "Vertical 9:16 (phone video)"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait 4:5"
+        }
+      ],
+      "default": "vertical"
+    },
+    {
+      "type": "select",
+      "id": "caption_position",
+      "label": "Caption",
+      "options": [
+        {
+          "value": "overlay",
+          "label": "On the video"
+        },
+        {
+          "value": "below",
+          "label": "Below the video"
+        },
+        {
+          "value": "hidden",
+          "label": "Hidden"
+        }
+      ],
+      "default": "overlay"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product",
+      "label": "Show the product under each reel",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "hover_preview",
+      "label": "Play a silent preview on hover (desktop)",
+      "default": true,
+      "info": "Videos only start loading on hover or when opened, so the page stays fast. Off for shoppers who ask for less motion."
+    },
+    {
+      "type": "header",
+      "content": "Player"
+    },
+    {
+      "type": "paragraph",
+      "content": "Products with options (size, color) get an option picker in the player. Sold-out options can't be picked."
+    },
+    {
+      "type": "checkbox",
+      "id": "start_sound",
+      "label": "Play with sound when a reel is opened",
+      "default": false,
+      "info": "Shoppers can turn sound on or off in the player."
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Add to cart button",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "added_label",
+      "label": "After adding",
+      "default": "Added to cart"
+    },
+    {
+      "type": "paragraph",
+      "content": "Use real footage of your products in use. Short clips (10-30 seconds) work best; the first second should already show the product."
+    },
+    {
+      "type": "header",
+      "content": "Reel 1"
+    },
+    {
+      "type": "video",
+      "id": "video_1",
+      "label": "Video",
+      "info": "An MP4 file link (Shopify: Content → Files → upload, then copy the link). Blank video and cover: this reel is skipped."
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_1",
+      "label": "Cover image",
+      "info": "Shown before the video plays. A frame from the video works well."
+    },
+    {
+      "type": "text",
+      "id": "caption_1",
+      "label": "Caption",
+      "default": "On in seconds, warm all day"
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Product in the video",
+      "info": "Adds the product card with price and Add to cart in the player."
+    },
+    {
+      "type": "header",
+      "content": "Reel 2"
+    },
+    {
+      "type": "video",
+      "id": "video_2",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_2",
+      "label": "Cover image"
+    },
+    {
+      "type": "text",
+      "id": "caption_2",
+      "label": "Caption",
+      "default": "Soft knit with real stretch"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Product in the video"
+    },
+    {
+      "type": "header",
+      "content": "Reel 3"
+    },
+    {
+      "type": "video",
+      "id": "video_3",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_3",
+      "label": "Cover image"
+    },
+    {
+      "type": "text",
+      "id": "caption_3",
+      "label": "Caption",
+      "default": "Made for moving"
+    },
+    {
+      "type": "product",
+      "id": "product_3",
+      "label": "Product in the video"
+    },
+    {
+      "type": "header",
+      "content": "Reel 4"
+    },
+    {
+      "type": "video",
+      "id": "video_4",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_4",
+      "label": "Cover image"
+    },
+    {
+      "type": "text",
+      "id": "caption_4",
+      "label": "Caption",
+      "default": "Unboxing, wrapped in paper"
+    },
+    {
+      "type": "product",
+      "id": "product_4",
+      "label": "Product in the video"
+    },
+    {
+      "type": "header",
+      "content": "Reel 5"
+    },
+    {
+      "type": "video",
+      "id": "video_5",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_5",
+      "label": "Cover image"
+    },
+    {
+      "type": "text",
+      "id": "caption_5",
+      "label": "Caption",
+      "default": ""
+    },
+    {
+      "type": "product",
+      "id": "product_5",
+      "label": "Product in the video"
+    },
+    {
+      "type": "header",
+      "content": "Reel 6"
+    },
+    {
+      "type": "video",
+      "id": "video_6",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_6",
+      "label": "Cover image"
+    },
+    {
+      "type": "text",
+      "id": "caption_6",
+      "label": "Caption",
+      "default": ""
+    },
+    {
+      "type": "product",
+      "id": "product_6",
+      "label": "Product in the video"
+    },
+    {
+      "type": "header",
+      "content": "Reel 7"
+    },
+    {
+      "type": "video",
+      "id": "video_7",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_7",
+      "label": "Cover image"
+    },
+    {
+      "type": "text",
+      "id": "caption_7",
+      "label": "Caption",
+      "default": ""
+    },
+    {
+      "type": "product",
+      "id": "product_7",
+      "label": "Product in the video"
+    },
+    {
+      "type": "header",
+      "content": "Reel 8"
+    },
+    {
+      "type": "video",
+      "id": "video_8",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_8",
+      "label": "Cover image"
+    },
+    {
+      "type": "text",
+      "id": "caption_8",
+      "label": "Caption",
+      "default": ""
+    },
+    {
+      "type": "product",
+      "id": "product_8",
+      "label": "Product in the video"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    }
+  ]
+}

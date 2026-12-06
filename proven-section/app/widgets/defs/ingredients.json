@@ -1,0 +1,1191 @@
+{
+  "name": "Ingredients & Materials",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label above the heading",
+      "default": "What it's made of"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Materials chosen for comfort"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro (optional)",
+      "default": "Every fibre has a job. Tap one to see what it does."
+    },
+    {
+      "type": "paragraph",
+      "content": "Works for ingredients too (skincare, food, supplements): list your key ingredients as cards, the full list below, and a nutrition or supplement facts table."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid of cards"
+        },
+        {
+          "value": "list",
+          "label": "List with images"
+        },
+        {
+          "value": "row",
+          "label": "Swipe row"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Cards per row on desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "detail_mode",
+      "label": "Details open as",
+      "options": [
+        {
+          "value": "popup",
+          "label": "A pop-up"
+        },
+        {
+          "value": "expand",
+          "label": "Expand inside the card"
+        },
+        {
+          "value": "flip",
+          "label": "Flip the card"
+        },
+        {
+          "value": "inline",
+          "label": "Always shown on the card"
+        }
+      ],
+      "default": "popup"
+    },
+    {
+      "type": "select",
+      "id": "media_style",
+      "label": "Image style",
+      "options": [
+        {
+          "value": "circle",
+          "label": "Circle"
+        },
+        {
+          "value": "square",
+          "label": "Rounded square"
+        },
+        {
+          "value": "cover",
+          "label": "Full-width photo"
+        }
+      ],
+      "default": "cover",
+      "info": "Cards without an image show their icon."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_amount",
+      "label": "Show the percentage or amount",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "more_label",
+      "label": "\"More\" button text",
+      "default": "Learn more"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 1"
+    },
+    {
+      "type": "text",
+      "id": "name_1",
+      "label": "Name",
+      "default": "Merino wool",
+      "info": "Blank: this card is skipped."
+    },
+    {
+      "type": "text",
+      "id": "benefit_1",
+      "label": "What it does (short)",
+      "default": "Soft, warm and breathable"
+    },
+    {
+      "type": "textarea",
+      "id": "detail_1",
+      "label": "More detail (optional)",
+      "default": "Fine merino fibres are thinner than regular wool, so they feel soft instead of itchy. They keep you warm when it's cold and let heat out when you move."
+    },
+    {
+      "type": "text",
+      "id": "amount_1",
+      "label": "Percentage or amount (optional)",
+      "default": "78%",
+      "info": "E.g. 78%, 500 mg, 2 g."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_1",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "feather",
+          "label": "Feather (soft)"
+        },
+        {
+          "value": "drop",
+          "label": "Drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun"
+        },
+        {
+          "value": "snow",
+          "label": "Snowflake"
+        },
+        {
+          "value": "flame",
+          "label": "Flame (warm)"
+        },
+        {
+          "value": "recycle",
+          "label": "Recycle"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "flask",
+          "label": "Flask"
+        },
+        {
+          "value": "wheat",
+          "label": "Grain"
+        }
+      ],
+      "default": "feather"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 2"
+    },
+    {
+      "type": "text",
+      "id": "name_2",
+      "label": "Name",
+      "default": "Recycled nylon"
+    },
+    {
+      "type": "text",
+      "id": "benefit_2",
+      "label": "What it does (short)",
+      "default": "Strength where it rubs"
+    },
+    {
+      "type": "textarea",
+      "id": "detail_2",
+      "label": "More detail (optional)",
+      "default": "A small share of nylon made from recycled fibres makes cuffs and seams last longer and helps the fabric keep its shape."
+    },
+    {
+      "type": "text",
+      "id": "amount_2",
+      "label": "Percentage or amount (optional)",
+      "default": "20%"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_2",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "feather",
+          "label": "Feather (soft)"
+        },
+        {
+          "value": "drop",
+          "label": "Drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun"
+        },
+        {
+          "value": "snow",
+          "label": "Snowflake"
+        },
+        {
+          "value": "flame",
+          "label": "Flame (warm)"
+        },
+        {
+          "value": "recycle",
+          "label": "Recycle"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "flask",
+          "label": "Flask"
+        },
+        {
+          "value": "wheat",
+          "label": "Grain"
+        }
+      ],
+      "default": "recycle"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 3"
+    },
+    {
+      "type": "text",
+      "id": "name_3",
+      "label": "Name",
+      "default": "Plant-based dyes"
+    },
+    {
+      "type": "text",
+      "id": "benefit_3",
+      "label": "What it does (short)",
+      "default": "Rich, natural colour"
+    },
+    {
+      "type": "textarea",
+      "id": "detail_3",
+      "label": "More detail (optional)",
+      "default": "Colours come from plant-based dyes, applied in small batches for a deep, even shade that holds up wash after wash."
+    },
+    {
+      "type": "text",
+      "id": "amount_3",
+      "label": "Percentage or amount (optional)",
+      "default": ""
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_3",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "feather",
+          "label": "Feather (soft)"
+        },
+        {
+          "value": "drop",
+          "label": "Drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun"
+        },
+        {
+          "value": "snow",
+          "label": "Snowflake"
+        },
+        {
+          "value": "flame",
+          "label": "Flame (warm)"
+        },
+        {
+          "value": "recycle",
+          "label": "Recycle"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "flask",
+          "label": "Flask"
+        },
+        {
+          "value": "wheat",
+          "label": "Grain"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 4"
+    },
+    {
+      "type": "text",
+      "id": "name_4",
+      "label": "Name",
+      "default": "Recycled-paper packaging"
+    },
+    {
+      "type": "text",
+      "id": "benefit_4",
+      "label": "What it does (short)",
+      "default": "Arrives without plastic"
+    },
+    {
+      "type": "textarea",
+      "id": "detail_4",
+      "label": "More detail (optional)",
+      "default": "Your order comes folded in recycled paper and tied with twine, so the box and wrap can go straight into paper recycling."
+    },
+    {
+      "type": "text",
+      "id": "amount_4",
+      "label": "Percentage or amount (optional)",
+      "default": ""
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_4",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "feather",
+          "label": "Feather (soft)"
+        },
+        {
+          "value": "drop",
+          "label": "Drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun"
+        },
+        {
+          "value": "snow",
+          "label": "Snowflake"
+        },
+        {
+          "value": "flame",
+          "label": "Flame (warm)"
+        },
+        {
+          "value": "recycle",
+          "label": "Recycle"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "flask",
+          "label": "Flask"
+        },
+        {
+          "value": "wheat",
+          "label": "Grain"
+        }
+      ],
+      "default": "recycle"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 5"
+    },
+    {
+      "type": "text",
+      "id": "name_5",
+      "label": "Name",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "benefit_5",
+      "label": "What it does (short)",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "detail_5",
+      "label": "More detail (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "amount_5",
+      "label": "Percentage or amount (optional)",
+      "default": ""
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_5",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "feather",
+          "label": "Feather (soft)"
+        },
+        {
+          "value": "drop",
+          "label": "Drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun"
+        },
+        {
+          "value": "snow",
+          "label": "Snowflake"
+        },
+        {
+          "value": "flame",
+          "label": "Flame (warm)"
+        },
+        {
+          "value": "recycle",
+          "label": "Recycle"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "flask",
+          "label": "Flask"
+        },
+        {
+          "value": "wheat",
+          "label": "Grain"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 6"
+    },
+    {
+      "type": "text",
+      "id": "name_6",
+      "label": "Name",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "benefit_6",
+      "label": "What it does (short)",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "detail_6",
+      "label": "More detail (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "amount_6",
+      "label": "Percentage or amount (optional)",
+      "default": ""
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_6",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "feather",
+          "label": "Feather (soft)"
+        },
+        {
+          "value": "drop",
+          "label": "Drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun"
+        },
+        {
+          "value": "snow",
+          "label": "Snowflake"
+        },
+        {
+          "value": "flame",
+          "label": "Flame (warm)"
+        },
+        {
+          "value": "recycle",
+          "label": "Recycle"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "flask",
+          "label": "Flask"
+        },
+        {
+          "value": "wheat",
+          "label": "Grain"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 7"
+    },
+    {
+      "type": "text",
+      "id": "name_7",
+      "label": "Name",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "benefit_7",
+      "label": "What it does (short)",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "detail_7",
+      "label": "More detail (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "amount_7",
+      "label": "Percentage or amount (optional)",
+      "default": ""
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_7",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "feather",
+          "label": "Feather (soft)"
+        },
+        {
+          "value": "drop",
+          "label": "Drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun"
+        },
+        {
+          "value": "snow",
+          "label": "Snowflake"
+        },
+        {
+          "value": "flame",
+          "label": "Flame (warm)"
+        },
+        {
+          "value": "recycle",
+          "label": "Recycle"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "flask",
+          "label": "Flask"
+        },
+        {
+          "value": "wheat",
+          "label": "Grain"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 8"
+    },
+    {
+      "type": "text",
+      "id": "name_8",
+      "label": "Name",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "benefit_8",
+      "label": "What it does (short)",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "detail_8",
+      "label": "More detail (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "amount_8",
+      "label": "Percentage or amount (optional)",
+      "default": ""
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_8",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "feather",
+          "label": "Feather (soft)"
+        },
+        {
+          "value": "drop",
+          "label": "Drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun"
+        },
+        {
+          "value": "snow",
+          "label": "Snowflake"
+        },
+        {
+          "value": "flame",
+          "label": "Flame (warm)"
+        },
+        {
+          "value": "recycle",
+          "label": "Recycle"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "flask",
+          "label": "Flask"
+        },
+        {
+          "value": "wheat",
+          "label": "Grain"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "header",
+      "content": "Free from"
+    },
+    {
+      "type": "text",
+      "id": "free_label",
+      "label": "Label",
+      "default": "Free from"
+    },
+    {
+      "type": "text",
+      "id": "free_from",
+      "label": "Items, separated by commas",
+      "default": "Itchy fibres, Plastic packaging",
+      "info": "Only list what's true for this product. Blank: the row is hidden."
+    },
+    {
+      "type": "header",
+      "content": "Full list"
+    },
+    {
+      "type": "text",
+      "id": "full_label",
+      "label": "Title",
+      "default": "Full material list"
+    },
+    {
+      "type": "textarea",
+      "id": "full_list",
+      "label": "Full list (blank: hidden)",
+      "default": "Body: 78% merino wool, 20% recycled nylon, 2% elastane. Rib: 95% merino wool, 5% elastane."
+    },
+    {
+      "type": "checkbox",
+      "id": "full_open",
+      "label": "Open at first",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Facts table"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_facts",
+      "label": "Show the facts table",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "facts_title",
+      "label": "Title",
+      "default": "Fabric facts",
+      "info": "E.g. Nutrition Facts or Supplement Facts."
+    },
+    {
+      "type": "text",
+      "id": "facts_serving",
+      "label": "Line under the title (optional)",
+      "default": "Values for size M",
+      "info": "E.g. Serving size 1 scoop (30 g)."
+    },
+    {
+      "type": "text",
+      "id": "facts_amount_label",
+      "label": "Amount column title",
+      "default": "Details"
+    },
+    {
+      "type": "text",
+      "id": "facts_dv_label",
+      "label": "% daily value column title",
+      "default": "% Daily Value*",
+      "info": "The column only shows when a row has a value."
+    },
+    {
+      "type": "textarea",
+      "id": "facts_note",
+      "label": "Footnote (optional)",
+      "default": ""
+    },
+    {
+      "type": "paragraph",
+      "content": "Facts rows: label, amount and % daily value. Blank label: the row is skipped."
+    },
+    {
+      "type": "header",
+      "content": "Fact 1"
+    },
+    {
+      "type": "text",
+      "id": "fact_label_1",
+      "label": "Label",
+      "default": "Fabric weight"
+    },
+    {
+      "type": "text",
+      "id": "fact_amount_1",
+      "label": "Amount",
+      "default": "280 g/m²"
+    },
+    {
+      "type": "text",
+      "id": "fact_dv_1",
+      "label": "% daily value (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Fact 2"
+    },
+    {
+      "type": "text",
+      "id": "fact_label_2",
+      "label": "Label",
+      "default": "Fibre fineness"
+    },
+    {
+      "type": "text",
+      "id": "fact_amount_2",
+      "label": "Amount",
+      "default": "17.5 micron"
+    },
+    {
+      "type": "text",
+      "id": "fact_dv_2",
+      "label": "% daily value (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Fact 3"
+    },
+    {
+      "type": "text",
+      "id": "fact_label_3",
+      "label": "Label",
+      "default": "Knit"
+    },
+    {
+      "type": "text",
+      "id": "fact_amount_3",
+      "label": "Amount",
+      "default": "Brushed jersey"
+    },
+    {
+      "type": "text",
+      "id": "fact_dv_3",
+      "label": "% daily value (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Fact 4"
+    },
+    {
+      "type": "text",
+      "id": "fact_label_4",
+      "label": "Label",
+      "default": "Care"
+    },
+    {
+      "type": "text",
+      "id": "fact_amount_4",
+      "label": "Amount",
+      "default": "Machine wash 30 °C"
+    },
+    {
+      "type": "text",
+      "id": "fact_dv_4",
+      "label": "% daily value (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Fact 5"
+    },
+    {
+      "type": "text",
+      "id": "fact_label_5",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "fact_amount_5",
+      "label": "Amount",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "fact_dv_5",
+      "label": "% daily value (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Fact 6"
+    },
+    {
+      "type": "text",
+      "id": "fact_label_6",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "fact_amount_6",
+      "label": "Amount",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "fact_dv_6",
+      "label": "% daily value (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Fact 7"
+    },
+    {
+      "type": "text",
+      "id": "fact_label_7",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "fact_amount_7",
+      "label": "Amount",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "fact_dv_7",
+      "label": "% daily value (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Fact 8"
+    },
+    {
+      "type": "text",
+      "id": "fact_label_8",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "fact_amount_8",
+      "label": "Amount",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "fact_dv_8",
+      "label": "% daily value (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Fact 9"
+    },
+    {
+      "type": "text",
+      "id": "fact_label_9",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "fact_amount_9",
+      "label": "Amount",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "fact_dv_9",
+      "label": "% daily value (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Fact 10"
+    },
+    {
+      "type": "text",
+      "id": "fact_label_10",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "fact_amount_10",
+      "label": "Amount",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "fact_dv_10",
+      "label": "% daily value (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    }
+  ]
+}

@@ -61,5 +61,21 @@
   "recently-viewed": "section",
   "shop-the-look": "section",
   "product-finder": "section",
-  "split-hero": "section"
+  "split-hero": "section",
+  "faq": "section",
+  "hero-slideshow": "section",
+  "before-after": "section",
+  "addon-extras": "product",
+  "stats-counter": "section",
+  "text-marquee": "section",
+  "how-it-works": "section",
+  "ingredients": "product",
+  "video-reels": "section",
+  "blog-posts": "section",
+  "spec-table": "product",
+  "chat-button": "section",
+  "bento-gallery": "section",
+  "empty-cart": "cart",
+  "product-spotlight": "section",
+  "story-circles": "section"
 }

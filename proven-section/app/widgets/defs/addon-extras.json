@@ -1,0 +1,377 @@
+{
+  "name": "Add-on Extras",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Add a little extra"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Intro line (optional)",
+      "default": "Optional extras. Tick any you'd like."
+    },
+    {
+      "type": "header",
+      "content": "Add-ons"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add up to 4 small extras below: gift wrap, a care kit, an extended warranty, a matching accessory. Create each one as a product first (a free add-on can cost 0)."
+    },
+    {
+      "type": "checkbox",
+      "id": "include_sold_out",
+      "label": "Show sold-out add-ons (greyed out)",
+      "default": false,
+      "info": "Off: sold-out add-ons are left out."
+    },
+    {
+      "type": "checkbox",
+      "id": "preselect_free",
+      "label": "Tick free add-ons in advance",
+      "default": false,
+      "info": "Only add-ons that cost 0 (like free gift wrap) start ticked. Paid add-ons are never ticked in advance: shoppers must choose them."
+    },
+    {
+      "type": "header",
+      "content": "How they're added"
+    },
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "Add the ticked extras",
+      "options": [
+        {
+          "value": "together",
+          "label": "Together with the Add to cart button"
+        },
+        {
+          "value": "button",
+          "label": "With their own button"
+        }
+      ],
+      "default": "together",
+      "info": "Together: when the shopper adds the product, the ticked extras join the cart too. Put the section close to the Add to cart button."
+    },
+    {
+      "type": "text",
+      "id": "together_note",
+      "label": "Note under the list (together mode)",
+      "default": "Ticked extras are added with Add to cart."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text (own button)",
+      "default": "Add selected ({count})",
+      "info": "{count}: number of ticked extras. The total price is shown on the button."
+    },
+    {
+      "type": "text",
+      "id": "adding_label",
+      "label": "While adding",
+      "default": "Adding…"
+    },
+    {
+      "type": "text",
+      "id": "added_label",
+      "label": "After adding",
+      "default": "Added to your cart"
+    },
+    {
+      "type": "text",
+      "id": "error_label",
+      "label": "If adding fails",
+      "default": "Couldn't add that. Please try again."
+    },
+    {
+      "type": "checkbox",
+      "id": "go_to_cart",
+      "label": "Go to the cart after adding (own button)",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Prices and total"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_total",
+      "label": "Show the extras total",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "total_label",
+      "label": "Total label",
+      "default": "Extras"
+    },
+    {
+      "type": "text",
+      "id": "free_label",
+      "label": "Label for free add-ons",
+      "default": "Free"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_compare",
+      "label": "Show compare-at prices",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Sold-out label",
+      "default": "Sold out"
+    },
+    {
+      "type": "text",
+      "id": "details_label",
+      "label": "Details link text",
+      "default": "Details"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "list",
+          "label": "List"
+        },
+        {
+          "value": "tiles",
+          "label": "Tiles"
+        }
+      ],
+      "default": "list",
+      "info": "List suits the buy box. Tiles suit wider spots."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show product photos",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Photo fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Fill the square"
+        },
+        {
+          "value": "contain",
+          "label": "Show the whole photo"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Border around each add-on",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Add-on 1"
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Add-on product",
+      "info": "Blank: this add-on is skipped."
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Custom title (optional)",
+      "default": "",
+      "info": "Blank: the product's own title."
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Short line (optional)",
+      "default": "",
+      "info": "E.g. \"Wrapped in recycled paper with a handwritten note\"."
+    },
+    {
+      "type": "text",
+      "id": "badge_1",
+      "label": "Badge (optional)",
+      "default": "",
+      "info": "E.g. \"Popular\". Blank: no badge."
+    },
+    {
+      "type": "textarea",
+      "id": "info_1",
+      "label": "Details (optional)",
+      "default": "",
+      "info": "Shown when the shopper taps the details link. Blank: no link."
+    },
+    {
+      "type": "header",
+      "content": "Add-on 2"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Add-on product"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Custom title (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Short line (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "badge_2",
+      "label": "Badge (optional)",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "info_2",
+      "label": "Details (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Add-on 3"
+    },
+    {
+      "type": "product",
+      "id": "product_3",
+      "label": "Add-on product"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Custom title (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Short line (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "badge_3",
+      "label": "Badge (optional)",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "info_3",
+      "label": "Details (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Add-on 4"
+    },
+    {
+      "type": "product",
+      "id": "product_4",
+      "label": "Add-on product"
+    },
+    {
+      "type": "text",
+      "id": "title_4",
+      "label": "Custom title (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Short line (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "badge_4",
+      "label": "Badge (optional)",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "info_4",
+      "label": "Details (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    }
+  ]
+}

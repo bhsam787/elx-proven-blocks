@@ -9,6 +9,8 @@ const FRAME_CSS =
   // Full-page (phone) previews: the section stands out from the demo page around it.
   // A thin outline and a soft halo: visible, not loud.
   ".ps-highlight{position:relative;outline:1.5px solid rgba(252,76,2,.5)!important;outline-offset:4px!important;border-radius:8px;box-shadow:0 0 0 5px rgba(252,76,2,.06)}";
+/** Whole-page previews (phone/desktop cards): the page starts at the top and the main area fills short pages, so there is no blank band above the header. */
+const PAGE_CSS = "body,body.is-demo{justify-content:flex-start!important}body>main.stage{flex:1 0 auto}";
 
 /**
  * A live, clickable section preview inside a library card. The page is laid
@@ -57,7 +59,7 @@ export function ThumbFrame({
     if (!doc?.head || !win || doc.getElementById("pv-thumb-css")) return;
     const style = doc.createElement("style");
     style.id = "pv-thumb-css";
-    style.textContent = FRAME_CSS;
+    style.textContent = focus ? FRAME_CSS + PAGE_CSS : FRAME_CSS;
     doc.head.appendChild(style);
     if (focus) {
       const center = () => {

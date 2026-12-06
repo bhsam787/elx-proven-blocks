@@ -11,6 +11,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   await authenticate.admin(request);
   const type = new URL(request.url).searchParams.get("type") ?? "";
   if (!WIDGET_DEFS[type]) return Response.json({ html: null }, { status: 400 });
-  const html = await sectionPreview(type, showcaseContext(), { stage: phoneStage(type), highlight: true, interactive: true });
+  const html = await sectionPreview(type, showcaseContext(), { stage: phoneStage(type), highlight: true, interactive: true, thumb: true });
   return Response.json({ html }, { headers: { "Cache-Control": "private, max-age=300" } });
 };

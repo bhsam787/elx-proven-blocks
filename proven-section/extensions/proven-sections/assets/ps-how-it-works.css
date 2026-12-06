@@ -1,0 +1,365 @@
+/* How It Works: steps top to bottom by default; across (.is-across, set from
+   the column's width) for the row and card layouts when there's room. */
+.ps-how {
+  container-type: inline-size;
+  --ps-m: 44px;
+  --ps-gap: 26px;
+}
+.ps-how--m-image {
+  --ps-m: 64px;
+}
+.ps-how__wrap {
+  display: grid;
+  gap: clamp(22px, 4cqi, 40px);
+}
+.ps-how[style*="--ps-bg"] .ps-how__wrap {
+  padding: clamp(22px, 4.5cqi, 52px);
+}
+.ps-how__head {
+  display: grid;
+  gap: 8px;
+}
+.ps-how--center .ps-how__head {
+  justify-items: center;
+  text-align: center;
+}
+.ps-how__eyebrow {
+  color: var(--ps-accent);
+  font-size: 0.74em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.ps-how__heading {
+  font-size: clamp(1.45em, 1.1em + 1.4cqi, 2.1em);
+}
+.ps-how__sub {
+  max-width: 58ch;
+  color: var(--ps-muted);
+}
+.ps-how__body {
+  display: grid;
+  gap: clamp(24px, 4cqi, 56px);
+  align-items: center;
+}
+
+/* Steps, top to bottom */
+.ps-how__list {
+  display: grid;
+  gap: var(--ps-gap);
+}
+.ps-how--timeline:not(.has-media) .ps-how__list {
+  width: 100%;
+  max-width: 720px;
+  justify-self: center;
+}
+.ps-how__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--ps-m) minmax(0, 1fr);
+  grid-template-areas: "track photo" "track copy";
+  column-gap: 18px;
+  align-content: start;
+}
+.ps-how__track {
+  position: relative;
+  grid-area: track;
+  display: flex;
+  align-items: flex-start;
+}
+.ps-how__copy {
+  grid-area: copy;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding-top: calc(var(--ps-m) / 2 - 0.8em);
+}
+.ps-how__photo {
+  grid-area: photo;
+  width: 100%;
+  height: auto;
+  margin-bottom: 14px;
+  border-radius: calc(var(--ps-radius) * 0.75);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.ps-how:not(.is-across) .ps-how__step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--ps-m) + 6px);
+  bottom: calc(var(--ps-gap) * -1 + 6px);
+  left: calc(var(--ps-m) / 2 - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--ps-accent), color-mix(in srgb, var(--ps-accent) 25%, transparent));
+}
+.ps-how--cards:not(.is-across) .ps-how__step::before {
+  display: none;
+}
+
+/* Markers */
+.ps-how__marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--ps-m);
+  height: var(--ps-m);
+  border-radius: 50%;
+  background: var(--ps-accent);
+  box-shadow: 0 0 0 6px var(--ps-soft);
+  color: var(--ps-accent-ink);
+  font-size: 1.05em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+}
+.ps-how__marker.is-icon {
+  background: var(--ps-bg, #fff);
+  border: 2px solid var(--ps-accent);
+  color: var(--ps-accent);
+}
+.ps-how__marker svg,
+.ps-how__btn svg,
+.ps-how__play-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ps-how__marker.is-photo {
+  overflow: hidden;
+  padding: 3px;
+  background: var(--ps-bg, #fff);
+  border: 2px solid var(--ps-accent);
+}
+.ps-how__marker.is-photo img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.ps-how__label {
+  color: var(--ps-accent);
+  font-size: 0.74em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.ps-how__title {
+  font-size: 1.12em;
+  line-height: 1.3;
+}
+.ps-how__text {
+  max-width: 46ch;
+  color: var(--ps-muted);
+  font-size: 0.95em;
+  line-height: 1.55;
+}
+
+/* Cards */
+.ps-how--cards .ps-how__step {
+  padding: 22px;
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+  background-image: linear-gradient(var(--ps-softer), var(--ps-softer));
+}
+.ps-how--cards .ps-how__photo {
+  width: calc(100% + 44px);
+  max-width: none;
+  margin: -22px -22px 18px;
+  border-radius: var(--ps-radius) var(--ps-radius) 0 0;
+}
+.ps-how--cards:not(.is-across) .ps-how__photo {
+  grid-column: 1 / -1;
+}
+.ps-how--cards:not(.is-across) .ps-how__step {
+  grid-template-areas: "photo photo" "track copy";
+}
+
+/* Across */
+.ps-how.is-across .ps-how__list {
+  grid-template-columns: repeat(var(--ps-n), minmax(0, 1fr));
+  align-items: start;
+}
+.ps-how.is-across .ps-how__step {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "photo" "track" "copy";
+  row-gap: 18px;
+}
+.ps-how.is-across .ps-how__copy {
+  padding-top: 0;
+}
+.ps-how.is-across .ps-how__photo {
+  margin-bottom: 0;
+}
+.ps-how--cards.is-across .ps-how__photo {
+  margin-bottom: -4px;
+}
+.ps-how--center.is-across .ps-how__step {
+  justify-items: center;
+  text-align: center;
+}
+.ps-how--center.is-across .ps-how__track {
+  justify-content: center;
+  width: 100%;
+}
+.ps-how--center.is-across .ps-how__text {
+  margin-inline: auto;
+}
+.ps-how--row.is-across .ps-how__step:not(:last-child) .ps-how__track::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  left: calc(var(--ps-m) + 14px);
+  width: calc(100% + var(--ps-gap) - var(--ps-m) - 28px);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--ps-accent), color-mix(in srgb, var(--ps-accent) 25%, transparent));
+}
+.ps-how--row.ps-how--center.is-across .ps-how__step:not(:last-child) .ps-how__track::after {
+  left: calc(50% + var(--ps-m) / 2 + 14px);
+}
+
+/* Image or video beside */
+.ps-how__media {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--ps-radius);
+  background: var(--ps-soft);
+}
+.ps-how__img,
+.ps-how__video,
+.ps-how__frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  border: 0;
+  object-fit: cover;
+}
+.ps-how__frame {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+.ps-how__play {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 220px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.ps-how__play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--ps-accent);
+  box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.5);
+  color: var(--ps-accent-ink);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s;
+}
+.ps-how__play-icon svg {
+  margin-left: 3px;
+  fill: currentColor;
+}
+.ps-how__play:hover .ps-how__play-icon {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+@container (min-width: 760px) {
+  .ps-how.has-media .ps-how__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .ps-how--media-right .ps-how__media {
+    order: 2;
+  }
+  .ps-how__img,
+  .ps-how__video {
+    max-height: none;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* Button */
+.ps-how__foot {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.ps-how--center .ps-how__foot {
+  justify-items: center;
+  text-align: center;
+}
+.ps-how__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink) !important;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.ps-how__btn svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s;
+}
+.ps-how__btn:hover {
+  box-shadow: 0 10px 24px -12px var(--ps-accent);
+  transform: translateY(-1px);
+}
+.ps-how__btn:hover svg {
+  transform: translateX(3px);
+}
+.ps-how__btn:focus-visible,
+.ps-how__play:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 3px;
+}
+.ps-how__note {
+  color: var(--ps-muted);
+  font-size: 0.85em;
+}
+
+/* Reveal one by one */
+@media (prefers-reduced-motion: no-preference) {
+  .ps-how__list.is-armed .ps-how__step {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transition-delay: calc(var(--ps-i) * 130ms);
+  }
+  .ps-how__list.is-armed.is-in .ps-how__step {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ps-how:not(.is-across) .ps-how__photo {
+  aspect-ratio: 16 / 9;
+}
+.ps-how:not(.is-across):not(.ps-how--cards) .ps-how__list {
+  padding-left: 6px;
+}
+.ps-how.is-across:not(.ps-how--cards) .ps-how__track {
+  padding-left: 6px;
+}

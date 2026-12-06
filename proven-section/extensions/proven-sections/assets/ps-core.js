@@ -219,12 +219,21 @@
     const list = Array.isArray(items) ? items : [items];
     // Admin previews: the interactive demo store answers /cart/add itself.
     if (PS.preview && !window.PS_DEMO) return { item_count: 1, items: list };
+    const sections = [...doc.querySelectorAll("cart-items-component[data-section-id]")].map((x) => x.dataset.sectionId);
+    // Dawn-family themes: the header cart count is the "cart-icon-bubble" section.
+    const bubble = doc.getElementById("cart-icon-bubble");
+    if (bubble) sections.push("cart-icon-bubble");
     const response = await fetch(`${withSlash(root())}cart/add.js`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ items: list.map((item) => ({ quantity: 1, ...item })) }),
+      // Newer Horizon-family themes re-render their cart items from these sections.
+      body: JSON.stringify({ items: list.map((item) => ({ quantity: 1, ...item })), ...(sections.length && { sections: sections.join(",") }) }),
     });
     if (!response.ok) throw new Error((await response.json().catch(() => ({}))).description || "Could not add to cart");
+    const added = await response.json().catch(() => ({}));
+    const bubbleHtml = added.sections?.["cart-icon-bubble"];
+    const fresh = bubbleHtml && new DOMParser().parseFromString(bubbleHtml, "text/html").querySelector(".shopify-section");
+    if (fresh) bubble.innerHTML = fresh.innerHTML;
     const cart = await fetch(`${withSlash(root())}cart.js`, { headers: { Accept: "application/json" } })
       .then((r) => r.json())
       .catch(() => null);
@@ -233,6 +242,16 @@
     ["cart:refresh", "cart:update", "cart:updated"].forEach((name) =>
       doc.documentElement.dispatchEvent(new CustomEvent(name, { bubbles: true, detail })),
     );
+    // Shopify standard events (newer Horizon-family themes: cart bubble, drawer, cart page).
+    // "update", not "add": their drawer would auto-open on a section's quick add.
+    const std = new Event("shopify:cart:lines-update", { bubbles: true, cancelable: true });
+    std.action = "update";
+    std.lines = [];
+    std.promise = Promise.resolve({
+      cart: cart && { totalQuantity: cart.item_count },
+      detail: { source: "elx-proven-section", sourceId: "elx-proven-section", itemCount: cart?.item_count, items: cart?.items, sections: added.sections },
+    });
+    doc.documentElement.dispatchEvent(std);
     return cart;
   };
 

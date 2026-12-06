@@ -1,0 +1,279 @@
+{
+  "name": "Product Spotlight",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Product"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product to feature",
+      "info": "Its photos, price, options and stock come from your store and stay up to date. Blank: the section stays hidden."
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the title",
+      "default": "Featured"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title (optional)",
+      "default": "",
+      "info": "Blank: the product's title."
+    },
+    {
+      "type": "textarea",
+      "id": "highlights",
+      "label": "Highlights",
+      "default": "Our team's pick for everyday wear\nThoughtfully made to last\nEasy to care for",
+      "info": "One per line, 3 to 5 short lines. Blank: no list."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show the start of the product description",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge on the photo (optional)",
+      "default": "",
+      "info": "E.g. \"New\" or \"Limited edition\". Blank: no badge."
+    },
+    {
+      "type": "header",
+      "content": "Price"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_compare",
+      "label": "Show the compare-at price",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_savings",
+      "label": "Show the saving",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "savings_label",
+      "label": "Saving text",
+      "default": "Save {percent}",
+      "info": "{percent} or {amount}."
+    },
+    {
+      "type": "header",
+      "content": "Options and buying"
+    },
+    {
+      "type": "select",
+      "id": "option_style",
+      "label": "Option style",
+      "options": [
+        {
+          "value": "buttons",
+          "label": "Buttons"
+        },
+        {
+          "value": "swatches",
+          "label": "Color swatches + buttons"
+        },
+        {
+          "value": "dropdown",
+          "label": "Dropdowns"
+        }
+      ],
+      "default": "buttons",
+      "info": "Swatches are used for options named Color or Colour; other options show as buttons."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "Show quantity",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "adding_label",
+      "label": "While adding",
+      "default": "Adding…"
+    },
+    {
+      "type": "text",
+      "id": "added_label",
+      "label": "After adding",
+      "default": "Added to your cart"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Sold-out text",
+      "default": "Sold out"
+    },
+    {
+      "type": "text",
+      "id": "error_label",
+      "label": "If adding fails",
+      "default": "Couldn't add it. Please try again."
+    },
+    {
+      "type": "text",
+      "id": "details_label",
+      "label": "Link to the product page",
+      "default": "View full details",
+      "info": "Blank: no link."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "image_side",
+      "label": "Photo side",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Photo shape",
+      "options": [
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "natural",
+          "label": "As uploaded"
+        }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbs",
+      "label": "Show more photos as thumbnails",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Look",
+      "options": [
+        {
+          "value": "plain",
+          "label": "Plain"
+        },
+        {
+          "value": "card",
+          "label": "Card with border"
+        },
+        {
+          "value": "soft",
+          "label": "Soft tinted panel"
+        }
+      ],
+      "default": "soft"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "center",
+          "label": "Centered next to the photo"
+        },
+        {
+          "value": "top",
+          "label": "Top"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "paragraph",
+      "content": "Keep the rest of your range close by: a single featured product works best next to sections that show more products."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent (button, highlights)",
+      "default": "#1f2a24"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    }
+  ]
+}

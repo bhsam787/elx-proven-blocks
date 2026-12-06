@@ -152,13 +152,16 @@
     if (/\/cart\/add(\.js|\.json)?$/.test(path)) {
       const items = body.items || [{ id: body.id, quantity: body.quantity, properties: body.properties }];
       let last;
+      const added = [];
       for (const item of items) {
         last = add(item.id, Math.max(1, Number(item.quantity) || 1), item.properties);
         if (last.error) return json({ status: last.error[0], message: "Cart Error", description: last.error[1] }, last.error[0]);
+        added.push(last.item);
       }
       const cart = commit();
       afterAdd(cart);
-      return json(body.items ? { items: cart.items.slice(-items.length) } : last.item);
+      // Like Shopify: the lines just added, not the last lines of the cart.
+      return json(body.items ? { items: added } : last.item);
     }
     if (/\/cart(\.js|\.json)$/.test(path)) return json(cartJson());
     if (/\/cart\/change(\.js|\.json)?$/.test(path)) {

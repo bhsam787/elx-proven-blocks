@@ -1,0 +1,813 @@
+{
+  "name": "Stats Counter",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "paragraph",
+      "content": "Use your store's real numbers. The examples are placeholders: replace them with figures you can stand behind (orders shipped, years in business, average rating). Made-up numbers erode trust fast."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the heading (optional)",
+      "default": "By the numbers"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Made to last, made to love"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Intro line (optional)",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "row",
+          "label": "One row"
+        },
+        {
+          "value": "cards",
+          "label": "Cards"
+        },
+        {
+          "value": "image",
+          "label": "With an image beside"
+        }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "checkbox",
+      "id": "dividers",
+      "label": "Divider lines between stats",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "phone",
+      "label": "On phones",
+      "options": [
+        {
+          "value": "wrap",
+          "label": "Two per row"
+        },
+        {
+          "value": "slider",
+          "label": "Swipe sideways"
+        },
+        {
+          "value": "stack",
+          "label": "One per row"
+        }
+      ],
+      "default": "wrap"
+    },
+    {
+      "type": "range",
+      "id": "number_size",
+      "label": "Number size",
+      "min": 28,
+      "max": 80,
+      "step": 2,
+      "default": 48,
+      "unit": "px",
+      "info": "Shrinks automatically in narrow columns."
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image (for the \"With an image\" layout)"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image description (for screen readers)",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Count-up"
+    },
+    {
+      "type": "checkbox",
+      "id": "count_up",
+      "label": "Count up when the numbers scroll into view",
+      "default": true,
+      "info": "Plays once. Shoppers who prefer reduced motion see the final numbers."
+    },
+    {
+      "type": "range",
+      "id": "duration",
+      "label": "Count-up length",
+      "min": 0.5,
+      "max": 4,
+      "step": 0.5,
+      "default": 2,
+      "unit": "s"
+    },
+    {
+      "type": "header",
+      "content": "Stat 1"
+    },
+    {
+      "type": "text",
+      "id": "number_1",
+      "label": "Number",
+      "default": "100",
+      "info": "Digits only, decimals allowed (4.8, 12000). Shown with thousands separators (years like 2014 stay as typed and do not count up). Blank: this stat is hidden."
+    },
+    {
+      "type": "text",
+      "id": "prefix_1",
+      "label": "Before the number (optional)",
+      "default": "",
+      "info": "$, €, # …"
+    },
+    {
+      "type": "text",
+      "id": "suffix_1",
+      "label": "After the number (optional)",
+      "default": "%",
+      "info": "+, %, k, ★, \" years\" …"
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "Label",
+      "default": "Natural merino wool"
+    },
+    {
+      "type": "select",
+      "id": "icon_1",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "No icon"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "palette",
+          "label": "Colors"
+        },
+        {
+          "value": "ruler",
+          "label": "Size"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "header",
+      "content": "Stat 2"
+    },
+    {
+      "type": "text",
+      "id": "number_2",
+      "label": "Number",
+      "default": "30"
+    },
+    {
+      "type": "text",
+      "id": "prefix_2",
+      "label": "Before the number (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "suffix_2",
+      "label": "After the number (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Label",
+      "default": "Days to change your mind"
+    },
+    {
+      "type": "select",
+      "id": "icon_2",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "No icon"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "palette",
+          "label": "Colors"
+        },
+        {
+          "value": "ruler",
+          "label": "Size"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        }
+      ],
+      "default": "return"
+    },
+    {
+      "type": "header",
+      "content": "Stat 3"
+    },
+    {
+      "type": "text",
+      "id": "number_3",
+      "label": "Number",
+      "default": "12"
+    },
+    {
+      "type": "text",
+      "id": "prefix_3",
+      "label": "Before the number (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "suffix_3",
+      "label": "After the number (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "label_3",
+      "label": "Label",
+      "default": "Colors to choose from"
+    },
+    {
+      "type": "select",
+      "id": "icon_3",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "No icon"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "palette",
+          "label": "Colors"
+        },
+        {
+          "value": "ruler",
+          "label": "Size"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        }
+      ],
+      "default": "palette"
+    },
+    {
+      "type": "header",
+      "content": "Stat 4"
+    },
+    {
+      "type": "text",
+      "id": "number_4",
+      "label": "Number",
+      "default": "5"
+    },
+    {
+      "type": "text",
+      "id": "prefix_4",
+      "label": "Before the number (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "suffix_4",
+      "label": "After the number (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "label_4",
+      "label": "Label",
+      "default": "Sizes, from XS to XL"
+    },
+    {
+      "type": "select",
+      "id": "icon_4",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "No icon"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "palette",
+          "label": "Colors"
+        },
+        {
+          "value": "ruler",
+          "label": "Size"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        }
+      ],
+      "default": "ruler"
+    },
+    {
+      "type": "header",
+      "content": "Stat 5"
+    },
+    {
+      "type": "text",
+      "id": "number_5",
+      "label": "Number",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "prefix_5",
+      "label": "Before the number (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "suffix_5",
+      "label": "After the number (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "label_5",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "icon_5",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "No icon"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "palette",
+          "label": "Colors"
+        },
+        {
+          "value": "ruler",
+          "label": "Size"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Stat 6"
+    },
+    {
+      "type": "text",
+      "id": "number_6",
+      "label": "Number",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "prefix_6",
+      "label": "Before the number (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "suffix_6",
+      "label": "After the number (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "label_6",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "icon_6",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "none",
+          "label": "No icon"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "palette",
+          "label": "Colors"
+        },
+        {
+          "value": "ruler",
+          "label": "Size"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    }
+  ]
+}

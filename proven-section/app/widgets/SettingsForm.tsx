@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Icon, hasIcon } from "../components/Icon";
 import type { SettingDef, Settings } from "./registry";
 
@@ -43,7 +43,8 @@ function listGroups(groups: Group[]): Group[] {
       items.push(groups[++i]);
     }
     if (items.length < 2) out.push(items[0]);
-    else out.push({ title: plural(match[1]), settings: items.flatMap((item) => item.settings), list: { noun: match[1], items } });
+    // Titles key the groups: "Add-ons" may already be a plain group's title.
+    else out.push({ title: groups.some((g) => g.title === plural(match[1])) ? `${match[1]} list` : plural(match[1]), settings: items.flatMap((item) => item.settings), list: { noun: match[1], items } });
   }
   return out;
 }
@@ -131,6 +132,8 @@ function ListGroup({
   const { noun, items } = group.list;
   const used = items.reduce((last, item, index) => (hasContent(item, values) ? index + 1 : last), 0);
   const [extra, setExtra] = useState(0);
+  // An added item that gets filled in counts as used: no extra empty one appears.
+  useEffect(() => setExtra(0), [used]);
   const shown = Math.min(items.length, Math.max(1, used + extra));
   const [open, setOpen] = useState<number | null>(used ? null : 0);
 

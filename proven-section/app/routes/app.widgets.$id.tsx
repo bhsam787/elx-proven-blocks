@@ -8,6 +8,8 @@ import { sectionPreview, stageFor, storeContext, type Stage } from "../services/
 import { customCssOf, getWidget, publishWidgets, updateWidget } from "../services/widgets.server";
 import { addToThemeUrl, findSection } from "../sections/catalog";
 import { pct, proofFor } from "../sections/proof";
+import { researchFor } from "../sections/research";
+import { LevelChip } from "../sections/ui";
 import { cleanSettings, defaultSettings, translatableIds, WIDGET_DEFS, type Settings } from "../widgets/registry";
 import { STYLE_PRESETS, activePreset, applyPreset } from "../widgets/presets";
 import { FieldGrid, SettingsForm, styleDefs } from "../widgets/SettingsForm";
@@ -71,6 +73,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
       ? { name: section.name, tagline: section.tagline, placement: section.placement, inBuyBox: section.target === "mainSection" }
       : null,
     proof: (({ wins, medianLift }) => ({ wins, medianLift }))(proofFor(widget.type)),
+    level: researchFor(widget.type)?.level ?? null,
     defs: WIDGET_DEFS[widget.type]?.settings ?? [],
     translatable: translatableIds(widget.type),
     locales,
@@ -114,7 +117,7 @@ const clampSplit = (value: number) => Math.max(30, Math.min(66, value));
 
 export default function WidgetEditor() {
   const data = useLoaderData<typeof loader>();
-  const { widget, section, defs, preview, addUrl, locales, translatable, proof, storeUrl } = data;
+  const { widget, section, defs, preview, addUrl, locales, translatable, proof, level, storeUrl } = data;
   const revalidator = useRevalidator();
   const [params] = useSearchParams();
   const save = useFetcher<typeof action>();
@@ -586,6 +589,11 @@ export default function WidgetEditor() {
               {proof.wins > 0 && (
                 <Link to={`/app/library/${widget.type}`} className="pv-chip pv-chip--winner" style={{ textDecoration: "none" }}>
                   <Icon name="trophy" /> Won {proof.wins} tests · {pct(proof.medianLift)}
+                </Link>
+              )}
+              {proof.wins === 0 && level && (
+                <Link to={`/app/popular/${widget.type}`} style={{ textDecoration: "none" }}>
+                  <LevelChip level={level} />
                 </Link>
               )}
               <span className="pv-ed__id">

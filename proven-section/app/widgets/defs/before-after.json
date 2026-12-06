@@ -1,0 +1,373 @@
+{
+  "name": "Before & After Slider",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "See the difference"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Drag the handle to compare. Merino smooths itself out: hang it up after a hot shower and the creases drop away, no iron needed."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text (optional)",
+      "default": "Shop the collection"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "Heading and text",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left of the photos"
+        },
+        {
+          "value": "right",
+          "label": "Right of the photos"
+        },
+        {
+          "value": "above",
+          "label": "Above the photos"
+        },
+        {
+          "value": "hidden",
+          "label": "Hidden"
+        }
+      ],
+      "default": "left",
+      "info": "On phones the text always sits above the photos."
+    },
+    {
+      "type": "header",
+      "content": "Slider"
+    },
+    {
+      "type": "select",
+      "id": "orientation",
+      "label": "Direction",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "Side by side (drag left and right)"
+        },
+        {
+          "value": "vertical",
+          "label": "Top and bottom (drag up and down)"
+        }
+      ],
+      "default": "horizontal"
+    },
+    {
+      "type": "range",
+      "id": "start",
+      "label": "Start position",
+      "min": 5,
+      "max": 95,
+      "step": 5,
+      "default": 50,
+      "unit": "%",
+      "info": "How much of the before photo shows at first."
+    },
+    {
+      "type": "select",
+      "id": "aspect",
+      "label": "Photo shape",
+      "options": [
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "landscape",
+          "label": "Landscape (4:3)"
+        },
+        {
+          "value": "wide",
+          "label": "Wide (16:9)"
+        },
+        {
+          "value": "original",
+          "label": "Same as the photos"
+        }
+      ],
+      "default": "landscape",
+      "info": "Use two photos of the same size, taken from the same spot."
+    },
+    {
+      "type": "select",
+      "id": "handle_style",
+      "label": "Handle",
+      "options": [
+        {
+          "value": "knob",
+          "label": "Round knob in the accent colour"
+        },
+        {
+          "value": "light",
+          "label": "White round knob"
+        },
+        {
+          "value": "line",
+          "label": "Thin line only"
+        }
+      ],
+      "default": "knob"
+    },
+    {
+      "type": "checkbox",
+      "id": "labels",
+      "label": "Show labels on the photos",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "label_position",
+      "label": "Label position",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top corners"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom corners"
+        }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "checkbox",
+      "id": "hint",
+      "label": "Nudge the handle once when it comes into view",
+      "default": true,
+      "info": "A short wiggle shows shoppers they can drag. Never for shoppers who turned off animations."
+    },
+    {
+      "type": "select",
+      "id": "pairs_layout",
+      "label": "More than one pair",
+      "options": [
+        {
+          "value": "row",
+          "label": "Swipe row"
+        },
+        {
+          "value": "grid",
+          "label": "Grid of two"
+        },
+        {
+          "value": "stack",
+          "label": "One under the other"
+        }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "paragraph",
+      "content": "Only use real, unedited photos of real results. Same light, same angle, same distance: shoppers trust a fair comparison, and misleading before/after photos break advertising rules in many countries."
+    },
+    {
+      "type": "header",
+      "content": "Pair 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image_1",
+      "label": "Before photo",
+      "info": "Shown on the left (or top). Blank: this pair is skipped."
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image_1",
+      "label": "After photo",
+      "info": "Shown on the right (or bottom)."
+    },
+    {
+      "type": "text",
+      "id": "before_label_1",
+      "label": "Before label",
+      "default": "Out of the suitcase",
+      "info": "E.g. Before, Day 1, Old formula. Blank: no label."
+    },
+    {
+      "type": "text",
+      "id": "after_label_1",
+      "label": "After label",
+      "default": "After a steamy night",
+      "info": "E.g. After, Day 30, New formula."
+    },
+    {
+      "type": "text",
+      "id": "caption_1",
+      "label": "Caption (optional)",
+      "default": "Hung in the bathroom during a hot shower. Nothing else."
+    },
+    {
+      "type": "header",
+      "content": "Pair 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image_2",
+      "label": "Before photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image_2",
+      "label": "After photo"
+    },
+    {
+      "type": "text",
+      "id": "before_label_2",
+      "label": "Before label",
+      "default": "Pilled"
+    },
+    {
+      "type": "text",
+      "id": "after_label_2",
+      "label": "After label",
+      "default": "Combed"
+    },
+    {
+      "type": "text",
+      "id": "caption_2",
+      "label": "Caption (optional)",
+      "default": "Five minutes with a wooden sweater comb brings the surface back."
+    },
+    {
+      "type": "header",
+      "content": "Pair 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image_3",
+      "label": "Before photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image_3",
+      "label": "After photo"
+    },
+    {
+      "type": "text",
+      "id": "before_label_3",
+      "label": "Before label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "after_label_3",
+      "label": "After label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "caption_3",
+      "label": "Caption (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Pair 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image_4",
+      "label": "Before photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image_4",
+      "label": "After photo"
+    },
+    {
+      "type": "text",
+      "id": "before_label_4",
+      "label": "Before label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "after_label_4",
+      "label": "After label",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "caption_4",
+      "label": "Caption (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    }
+  ]
+}

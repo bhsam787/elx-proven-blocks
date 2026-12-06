@@ -23,6 +23,10 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   return { apiKey: process.env.SHOPIFY_API_KEY || "" };
 };
 
+// The layout's loader (auth + shop row) only needs to run on the first load:
+// child loaders authenticate on their own, so page changes skip a few DB round trips.
+export const shouldRevalidate = () => false;
+
 export default function App() {
   const { apiKey } = useLoaderData<typeof loader>();
   return (
@@ -32,9 +36,10 @@ export default function App() {
           Home
         </s-link>
         <s-link href="/app/library">Section library</s-link>
+        <s-link href="/app/popular">Popular sections</s-link>
         <s-link href="/app/widgets">My sections</s-link>
-        <s-link href="/app/analytics">Analytics</s-link>
         <s-link href="/app/ab-tests">A/B tests</s-link>
+        <s-link href="/app/analytics">Analytics</s-link>
         <s-link href="/app/pricing">Pricing</s-link>
         <s-link href="/app/help">Help</s-link>
       </s-app-nav>

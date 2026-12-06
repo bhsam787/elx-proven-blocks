@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { timeAgo } from "../utils/time";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { Link, useFetcher, useLoaderData } from "react-router";
 import { authenticate } from "../shopify.server";
@@ -89,15 +90,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     message: intent === "delete" ? "Section deleted" : intent === "duplicate" ? "Section duplicated" : "Default updated",
   };
 };
-
-function timeAgo(iso: string) {
-  const minutes = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
-  if (minutes < 1) return "just now";
-  if (minutes < 60) return `${minutes} min ago`;
-  const hours = Math.round(minutes / 60);
-  if (hours < 24) return `${hours} h ago`;
-  return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-}
 
 /** Page numbers to show: first, last, current ±1, with gaps as null. */
 export default function Widgets() {

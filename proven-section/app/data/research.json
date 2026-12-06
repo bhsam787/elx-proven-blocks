@@ -1,0 +1,175 @@
+{
+  "_note": "Evidence for the popular sections (app/sections/popular.ts). Public research only, paraphrased, each finding with its source. Never mixed into our own A/B test totals. Popularity = section adds on the largest Shopify section store's public section pages (free sections inflate these), checked 2026-12-06.",
+  "sections": {
+    "faq": {
+      "level": "research",
+      "hook": "Your product page can't answer everything. Your FAQ can.",
+      "popularity": { "stat": "79,000+", "label": "FAQ sections added on Shopify's largest section store" },
+      "findings": [
+        { "stat": "40%", "text": "of shoppers in usability tests used a Q&A section when one was there, even with reviews on the page.", "source": "Baymard Institute", "year": 2017, "url": "https://baymard.com/research-articles/product-page-faq-and-qa", "kind": "Independent research" },
+        { "stat": "13%", "text": "of surveyed shoppers had abandoned a cart only because of an unclear return policy, so returns answers should be easy to find.", "source": "Baymard Institute", "year": 2019, "url": "https://baymard.com/research-articles/footer-needs-return-shipping-links", "kind": "Independent research" },
+        { "text": "FAQs pay off when they're written from real customer questions, in customers' words, and grouped by topic.", "source": "Nielsen Norman Group", "year": 2014, "url": "https://www.nngroup.com/articles/faqs-deliver-value/", "kind": "Independent research" }
+      ],
+      "tips": ["Copy questions from real customer emails and reviews", "Always answer shipping and returns", "Group answers by topic so they scan fast"],
+      "related": { "id": "details-accordion", "line": "Product-page FAQs and details in an accordion are part of our proven library." }
+    },
+    "hero-slideshow": {
+      "level": "popular",
+      "hook": "Three stories in one hero, built the way slideshows actually work.",
+      "popularity": { "stat": "23,000+", "label": "slideshow sections added on Shopify's largest section store" },
+      "findings": [
+        { "text": "Most visitors only ever see the first slide, and auto-rotating panels are easy to miss, so we keep auto-play off by default and put your key message first.", "source": "Nielsen Norman Group", "year": 2013, "url": "https://www.nngroup.com/articles/auto-forwarding/", "kind": "Independent research" },
+        { "text": "Static hero sections perform as well as well-built carousels, and phone carousels should never rotate on their own.", "source": "Baymard Institute", "year": 2019, "url": "https://baymard.com/research-articles/homepage-carousel", "kind": "Independent research" }
+      ],
+      "caution": "Research doesn't show slideshows lift sales. We built this one to avoid the known problems: no auto-play by default, never on phones, pause and swipe always available.",
+      "tips": ["Put your most important message on slide 1", "Keep it to 3 slides or fewer", "Use real text, not words baked into the photo"],
+      "related": { "id": "split-hero", "line": "Want a proven hero? Our Split Product Hero won real A/B tests." }
+    },
+    "before-after": {
+      "level": "popular",
+      "hook": "Seeing is believing. Dragging is even better.",
+      "popularity": { "stat": "9,600+", "label": "before/after sliders added on Shopify's largest section store" },
+      "findings": [
+        { "text": "One published store test found a plain before/after slider in the hero beat three other hero designs on revenue per visitor. It's a single agency case study, so treat it as a hint, not proof.", "source": "convertibles.dev (agency)", "year": 2026, "url": "https://convertibles.dev/blogs/optimization/homepage-ab-testing", "kind": "Single case study" }
+      ],
+      "tips": ["Use real, unedited photos from the same angle and light", "Label both sides clearly", "Show the result your product actually delivers"],
+      "related": { "id": "results-timeline", "line": "Pair it with a Results Timeline to show what happens over time." }
+    },
+    "addon-extras": {
+      "level": "research",
+      "hook": "8 in 10 stores hide gift options until checkout. Don't.",
+      "popularity": { "stat": "13,000+", "label": "upsell and add-on sections added on Shopify's largest section store, all of them paid" },
+      "findings": [
+        { "stat": "80%", "text": "of large stores don't show gift options on the product page. Showing them early keeps gift buyers focused on choosing the gift.", "source": "Baymard Institute", "year": 2020, "url": "https://baymard.com/research-articles/gifting-flow", "kind": "Independent research" },
+        { "stat": "+19%", "text": "conversion in a 670,000-session A/B test of 'frequently bought together' suggestions on product pages. Published by the tool's vendor.", "source": "LimeSpot", "year": 2025, "url": "https://limespot.com/case-studies/buffalo-jackson-driving-revenue-through-continuous-experimentation", "kind": "Vendor case study" },
+        { "text": "Paid extras need the shopper's clear consent: pre-ticked boxes are not allowed in the EU, which is why ours never are.", "source": "EU Consumer Rights Directive", "year": 2011, "url": "https://commission.europa.eu/law/law-topic/consumer-protection-law/consumer-contract-law/consumer-rights-directive_en", "kind": "Regulation" }
+      ],
+      "tips": ["Offer only extras that truly belong with the product", "Show the price next to every option", "Never pre-tick a paid extra"],
+      "related": { "id": "complete-the-look", "line": "Complete the Look won 24 of our A/B tests: the proven way to sell matching items." }
+    },
+    "stats-counter": {
+      "level": "insight",
+      "hook": "Real numbers tell your story faster than adjectives.",
+      "popularity": { "stat": "5,000+", "label": "stats counter sections added on Shopify's largest section store" },
+      "findings": [
+        { "stat": "+3.1%", "text": "median conversion effect from showing customer counts, but from only 2 early A/B tests, so the evidence is thin.", "source": "GoodUI", "year": 2016, "url": "https://goodui.org/blog/adding-social-counts-increases-conversions/", "kind": "Small test summary" }
+      ],
+      "tips": ["Use only numbers you can prove", "Say what each number counts and since when", "Keep the count-up short"],
+      "related": { "id": "store-rating", "line": "Have reviews? Our Store Rating Badge is proven in real A/B tests." }
+    },
+    "text-marquee": {
+      "level": "popular",
+      "hook": "Your promises, on the move: hard to miss, easy to pause.",
+      "popularity": { "stat": "7,400+", "label": "scrolling text sections added on Shopify's largest section store" },
+      "findings": [
+        { "text": "Content that moves for more than 5 seconds needs a pause control, so ours has one and stays still for shoppers who prefer less motion.", "source": "W3C WCAG 2.2", "year": 2023, "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide", "kind": "Accessibility standard" }
+      ],
+      "caution": "No published test shows a moving band beats a static one. Keep key details like your free-shipping threshold somewhere static too.",
+      "tips": ["Keep each line to a few words", "Use a slow speed", "Don't put your only key info in moving text"],
+      "related": { "id": "announcement-bar", "line": "Our Trust Announcement Bar won 14 A/B tests with a typical +5.6% lift." }
+    },
+    "how-it-works": {
+      "level": "research",
+      "hook": "If they don't get it in 10 seconds, they go somewhere that explains it.",
+      "popularity": { "stat": "8,000+", "label": "how-it-works sections added on Shopify's largest section store" },
+      "findings": [
+        { "text": "Shoppers testing subscription stores left for competitors when the 'how it works' explanation was unclear. Short steps with icons, then plans, then a few FAQs worked best.", "source": "Baymard Institute", "year": 2022, "url": "https://baymard.com/research-articles/3-level-how-it-works-page", "kind": "Independent research" }
+      ],
+      "tips": ["Use 3 or 4 short steps", "State the price and commitment plainly", "Follow with a few FAQs"],
+      "related": { "id": "subscribe-save", "line": "Selling subscriptions? Subscribe & Save is in our proven library." }
+    },
+    "ingredients": {
+      "level": "research",
+      "hook": "Half of careful shoppers check what's inside. Make it easy to find.",
+      "popularity": { "stat": "7,000+", "label": "ingredient sections added on Shopify's largest section store" },
+      "ownTests": "2 of our own winning A/B tests added an ingredients overview to product pages.",
+      "findings": [
+        { "stat": "1 in 2", "text": "beauty shoppers in usability tests needed ingredient information, and quickly dropped products where they couldn't find it.", "source": "Baymard Institute", "year": 2021, "url": "https://baymard.com/research-articles/product-descriptions", "kind": "Independent research" },
+        { "text": "On supplement stores, missing or hard-to-find ingredient info made shoppers abandon products that would have suited them.", "source": "Baymard Institute", "year": 2023, "url": "https://baymard.com/blog/supplement-facts-label-image", "kind": "Independent research" }
+      ],
+      "tips": ["Place it high on the page, not at the bottom", "Say what each ingredient or material does", "Add 'free from' notes if they apply"],
+      "related": { "id": "why-loved", "line": "Why It's Loved won 11 of our A/B tests, some with an ingredients overview." }
+    },
+    "video-reels": {
+      "level": "insight",
+      "hook": "Your customers already scroll videos all day. Make yours shoppable.",
+      "popularity": { "stat": "6,000+", "label": "shoppable video sections added on Shopify's largest section store" },
+      "findings": [
+        { "stat": "41%", "text": "of shoppers in usability tests watched product videos when they were offered.", "source": "Baymard Institute", "year": 2019, "url": "https://baymard.com/research-articles/embedding-product-page-videos", "kind": "Independent research" }
+      ],
+      "caution": "Big uplift numbers for shoppable video come from the companies selling it. Independent research supports product video in general.",
+      "tips": ["Show the product in real use", "Start videos muted, on tap", "Keep files short and light"],
+      "related": { "id": "video-spotlight", "line": "Product video is one of our most proven ideas: 18 winning A/B tests." }
+    },
+    "blog-posts": {
+      "level": "popular",
+      "hook": "Your best stories, working as hard as your products.",
+      "popularity": { "stat": "22,000+", "label": "blog post sections added on Shopify's largest section store" },
+      "findings": [],
+      "caution": "We found no published test of blog grids on store pages. It's a popular way to show expertise; keep it below your product sections.",
+      "tips": ["Feature genuinely useful guides", "Show an image, title and read time", "Keep it below your product sections"],
+      "related": { "id": "article-summary", "line": "Add an Article Summary to the top of each post." }
+    },
+    "spec-table": {
+      "level": "research",
+      "hook": "Half of all spec sheets are hard to scan. Yours won't be.",
+      "popularity": { "stat": "2 of the top", "label": "section stores offer a dedicated specifications section" },
+      "findings": [
+        { "stat": "50%", "text": "of stores' spec sheets are hard to scan. A single column, grouped rows and alternating shading fix it.", "source": "Baymard Institute", "year": 2018, "url": "https://baymard.com/research-articles/spec-sheet-scannability", "kind": "Independent research" },
+        { "text": "Specs hidden in horizontal tabs were repeatedly overlooked in testing, so this table stays out in the open.", "source": "Baymard Institute", "year": 2026, "url": "https://baymard.com/research-articles/avoid-horizontal-tabs", "kind": "Independent research" }
+      ],
+      "tips": ["One column: label left, value right", "Group rows under headings", "Keep units consistent"],
+      "related": { "id": "spec-meters", "line": "Show the key specs at a glance with our Spec Meters." }
+    },
+    "chat-button": {
+      "level": "research",
+      "hook": "Live chat raised purchase odds by about 16%. Fast replies are the secret.",
+      "popularity": { "stat": "Many", "label": "section apps and standalone apps offer a floating chat button" },
+      "findings": [
+        { "stat": "+16%", "text": "purchase probability from live chat with sellers, in a peer-reviewed study of marketplace data.", "source": "Tan, Wang & Tan, Information Systems Research", "year": 2019, "url": "https://pubsonline.informs.org/doi/10.1287/isre.2019.0861", "kind": "Peer-reviewed study" },
+        { "stat": "+9%", "text": "conversion was estimated if sellers replied to every chat instead of about half of them.", "source": "Lehigh Business (research summary)", "year": 2021, "url": "https://business.lehigh.edu/news/lehigh-business-magazine/issue-no-7-fall-2021/chatting-it", "kind": "Research summary" }
+      ],
+      "caution": "These studies measured live chat with sellers, not a WhatsApp button specifically.",
+      "tips": ["Show your hours and reply time", "Only promise chat you can answer quickly", "Pre-fill the message with the product name"]
+    },
+    "bento-gallery": {
+      "level": "insight",
+      "hook": "Show your products living their best life.",
+      "popularity": { "stat": "Top 30", "label": "gallery and bento grids sit just outside the 25 most-added section types" },
+      "findings": [
+        { "stat": "42%", "text": "of shoppers try to judge a product's size from its photos, and in-use photos help them do it.", "source": "Baymard Institute", "year": 2017, "url": "https://baymard.com/research-articles/in-scale-product-images", "kind": "Independent research" }
+      ],
+      "tips": ["Show products in use and at real scale", "Cover your whole range, not one category", "Link every tile"],
+      "related": { "id": "customer-photos", "line": "Real customer photos? Our Customer Photo Wall is in the proven library." }
+    },
+    "empty-cart": {
+      "level": "insight",
+      "hook": "Never let an empty cart be a dead end.",
+      "popularity": { "stat": "Built in", "label": "to the leading cart apps: it's a classic missed opportunity" },
+      "findings": [
+        { "text": "Empty screens should explain what's going on and give a clear next step instead of a dead end.", "source": "Nielsen Norman Group", "year": 2021, "url": "https://nngroup.com/articles/empty-state-interface-design", "kind": "Independent research" },
+        { "text": "One irrelevant suggestion can make shoppers distrust all suggestions, so pick products that make sense.", "source": "Baymard Institute", "year": 2021, "url": "https://baymard.com/research-articles/product-recommendations-cart", "kind": "Independent research" }
+      ],
+      "tips": ["Suggest a few true bestsellers", "Add a clear 'Continue shopping' button", "Link your most popular collections"],
+      "related": { "id": "recently-viewed", "line": "Show what they looked at before with Recently Viewed." }
+    },
+    "product-spotlight": {
+      "level": "popular",
+      "hook": "One star product, buyable right where they found it.",
+      "popularity": { "stat": "3 of the top", "label": "section stores offer a buyable featured-product section" },
+      "findings": [],
+      "caution": "No published research on in-section buying. One caution: shoppers judge your range from the home page, so use it alongside sections that show the rest of your products.",
+      "tips": ["Feature your true bestseller", "Show rating, price and options", "Keep category sections on the page too"],
+      "related": { "id": "split-hero", "line": "Our proven Split Product Hero features your main lines side by side." }
+    },
+    "story-circles": {
+      "level": "popular",
+      "hook": "The tap-friendly pattern every shopper already knows.",
+      "popularity": { "stat": "10,500+", "label": "story circle sections added on Shopify's largest section store, from just 3 designs" },
+      "findings": [],
+      "caution": "No published test yet. It's popular because shoppers instantly know what to do with it.",
+      "tips": ["Use 5-8 circles with short labels", "Pick clear, close-up images", "Link to your top collections"],
+      "related": { "id": "category-cards", "line": "Shop-by-Category Cards won 26 of our A/B tests: the proven way to guide shoppers." }
+    }
+  }
+}

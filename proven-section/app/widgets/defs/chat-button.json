@@ -1,0 +1,470 @@
+{
+  "name": "WhatsApp Chat Button",
+  "settings": [
+    {
+      "type": "header",
+      "content": "WhatsApp number"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "WhatsApp number",
+      "default": "",
+      "info": "Full number with country code, e.g. +44 7700 900123. Blank: the button stays hidden for shoppers."
+    },
+    {
+      "type": "textarea",
+      "id": "message",
+      "label": "Pre-filled message",
+      "default": "Hi! I have a question about {product}.",
+      "info": "Shoppers can edit it before sending. {product}: the product title (or the page title off product pages). {url}: the page link."
+    },
+    {
+      "type": "header",
+      "content": "Greeting card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_card",
+      "label": "Show a greeting card first",
+      "default": true,
+      "info": "Off: the button opens WhatsApp straight away."
+    },
+    {
+      "type": "text",
+      "id": "agent_name",
+      "label": "Name",
+      "default": "Customer care"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar",
+      "label": "Photo or logo (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "greeting",
+      "label": "Greeting",
+      "default": "Hi there! Questions about sizing, delivery or an order? Send us a message."
+    },
+    {
+      "type": "text",
+      "id": "reply_time",
+      "label": "Reply time",
+      "default": "Usually replies within an hour",
+      "info": "Only promise what you can keep: fast replies are what make chat work."
+    },
+    {
+      "type": "text",
+      "id": "start_label",
+      "label": "Chat button text",
+      "default": "Start chat on WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "close_label",
+      "label": "Close button label (screen readers)",
+      "default": "Close"
+    },
+    {
+      "type": "header",
+      "content": "Opening hours"
+    },
+    {
+      "type": "checkbox",
+      "id": "hours_enabled",
+      "label": "Show when you're online",
+      "default": false,
+      "info": "Outside these hours the card says you're away. Shoppers can still send a message."
+    },
+    {
+      "type": "select",
+      "id": "days",
+      "label": "Days",
+      "options": [
+        {
+          "value": "1-5",
+          "label": "Monday to Friday"
+        },
+        {
+          "value": "1-6",
+          "label": "Monday to Saturday"
+        },
+        {
+          "value": "0-4",
+          "label": "Sunday to Thursday"
+        },
+        {
+          "value": "0-6",
+          "label": "Every day"
+        }
+      ],
+      "default": "1-5"
+    },
+    {
+      "type": "range",
+      "id": "open_hour",
+      "label": "Opens at (hour)",
+      "default": 9,
+      "min": 0,
+      "max": 23,
+      "step": 1,
+      "unit": "h"
+    },
+    {
+      "type": "range",
+      "id": "close_hour",
+      "label": "Closes at (hour)",
+      "default": 18,
+      "min": 1,
+      "max": 24,
+      "step": 1,
+      "unit": "h"
+    },
+    {
+      "type": "select",
+      "id": "utc_offset",
+      "label": "Your time zone",
+      "options": [
+        {
+          "value": "-10",
+          "label": "UTC−10"
+        },
+        {
+          "value": "-9",
+          "label": "UTC−9"
+        },
+        {
+          "value": "-8",
+          "label": "UTC−8"
+        },
+        {
+          "value": "-7",
+          "label": "UTC−7"
+        },
+        {
+          "value": "-6",
+          "label": "UTC−6"
+        },
+        {
+          "value": "-5",
+          "label": "UTC−5"
+        },
+        {
+          "value": "-4",
+          "label": "UTC−4"
+        },
+        {
+          "value": "-3",
+          "label": "UTC−3"
+        },
+        {
+          "value": "-2",
+          "label": "UTC−2"
+        },
+        {
+          "value": "-1",
+          "label": "UTC−1"
+        },
+        {
+          "value": "0",
+          "label": "UTC+0 (London in winter)"
+        },
+        {
+          "value": "1",
+          "label": "UTC+1"
+        },
+        {
+          "value": "2",
+          "label": "UTC+2"
+        },
+        {
+          "value": "3",
+          "label": "UTC+3"
+        },
+        {
+          "value": "3.5",
+          "label": "UTC+3:30"
+        },
+        {
+          "value": "4",
+          "label": "UTC+4"
+        },
+        {
+          "value": "5",
+          "label": "UTC+5"
+        },
+        {
+          "value": "5.5",
+          "label": "UTC+5:30"
+        },
+        {
+          "value": "6",
+          "label": "UTC+6"
+        },
+        {
+          "value": "7",
+          "label": "UTC+7"
+        },
+        {
+          "value": "8",
+          "label": "UTC+8"
+        },
+        {
+          "value": "9",
+          "label": "UTC+9"
+        },
+        {
+          "value": "10",
+          "label": "UTC+10"
+        },
+        {
+          "value": "11",
+          "label": "UTC+11"
+        },
+        {
+          "value": "12",
+          "label": "UTC+12"
+        }
+      ],
+      "default": "0",
+      "info": "Hours are counted in this time zone. Change it when daylight saving time starts or ends."
+    },
+    {
+      "type": "text",
+      "id": "online_label",
+      "label": "Online label",
+      "default": "Online"
+    },
+    {
+      "type": "text",
+      "id": "offline_label",
+      "label": "Away label",
+      "default": "Away"
+    },
+    {
+      "type": "textarea",
+      "id": "offline_text",
+      "label": "Away message",
+      "default": "We're away right now. Leave a message and we'll reply when we're back."
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Text next to the icon",
+      "default": "Chat with us",
+      "info": "Blank: a round icon button. The button is announced as \"Chat on WhatsApp\" to screen readers."
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Screen reader label",
+      "default": "Chat on WhatsApp"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "Position",
+      "options": [
+        {
+          "value": "right",
+          "label": "Bottom right"
+        },
+        {
+          "value": "left",
+          "label": "Bottom left"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "range",
+      "id": "size",
+      "label": "Button size",
+      "default": 56,
+      "min": 44,
+      "max": 72,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "offset_x",
+      "label": "Distance from the side (computers)",
+      "default": 24,
+      "min": 8,
+      "max": 80,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "offset_y",
+      "label": "Distance from the bottom (computers)",
+      "default": 24,
+      "min": 8,
+      "max": 120,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "offset_x_mobile",
+      "label": "Distance from the side (phones)",
+      "default": 16,
+      "min": 8,
+      "max": 60,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "offset_y_mobile",
+      "label": "Distance from the bottom (phones)",
+      "default": 16,
+      "info": "Raise it if a sticky add-to-cart bar sits at the bottom.",
+      "min": 8,
+      "max": 140,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button color",
+      "default": "#0f7d42"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button icon and text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "When and where"
+    },
+    {
+      "type": "range",
+      "id": "delay",
+      "label": "Show after (seconds)",
+      "default": 0,
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "s"
+    },
+    {
+      "type": "range",
+      "id": "scroll",
+      "label": "Or after scrolling (% of the page)",
+      "default": 0,
+      "info": "0: not used. With both set, whichever comes first.",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_home",
+      "label": "Home page",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product",
+      "label": "Product pages",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection",
+      "label": "Collection pages",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Cart page",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_other",
+      "label": "Other pages",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_desktop",
+      "label": "Show on computers",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile",
+      "label": "Show on phones",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "Add the section once, on any page template: it floats in the corner. To show it on every page, add it to a section group like the footer in the theme editor."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent (online dot, links)",
+      "default": "#0f7d42"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Card text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above (preview only)",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below (preview only)",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    }
+  ]
+}

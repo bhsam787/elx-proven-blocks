@@ -16,19 +16,18 @@ import { PageHero } from "../components/PageHero";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
   // The store's contact email pre-fills "Reply to" (the merchant can change it).
-  let email = "";
-  let shopName = "";
-  try {
-    const response = await admin.graphql(`#graphql
-      query SupportShop { shop { name email contactEmail } }`);
-    const { data } = await response.json();
-    email = data?.shop?.contactEmail || data?.shop?.email || "";
-    shopName = data?.shop?.name || "";
-  } catch {
-    // Leave it blank: the merchant types it.
-  }
+  const contact = async () => {
+    try {
+      const response = await admin.graphql(`#graphql
+        query SupportShop { shop { name email contactEmail } }`);
+      const { data } = await response.json();
+      return { email: data?.shop?.contactEmail || data?.shop?.email || "", shopName: data?.shop?.name || "" };
+    } catch {
+      return { email: "", shopName: "" }; // Leave it blank: the merchant types it.
+    }
+  };
+  const [shop, { email, shopName }] = await Promise.all([shopWithWidgets(session.shop), contact()]);
   return {
     email,
     shopName,

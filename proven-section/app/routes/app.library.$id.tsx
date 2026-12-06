@@ -5,7 +5,7 @@ import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { sectionPreview, showcaseContext } from "../services/preview.server";
 import { createWidget, publishWidgets } from "../services/widgets.server";
-import { findSection } from "../sections/catalog";
+import { findSection, isPopular } from "../sections/catalog";
 import { isEarlyEvidence, libraryEntries, pct, proofFor } from "../sections/proof";
 import { EarlyEvidenceChip, ProofPanel, TierChip, TrendingChip } from "../sections/ui";
 import { DevicePreview } from "../components/DevicePreview";
@@ -15,6 +15,7 @@ import { ElxBotTip } from "../components/PageHero";
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const section = findSection(params.id ?? "");
   if (!section) throw new Response("Not found", { status: 404 });
+  if (isPopular(section)) throw redirect(`/app/popular/${section.id}`);
   const { session } = await authenticate.admin(request);
   const shop = await shopWithWidgets(session.shop);
   const context = showcaseContext();

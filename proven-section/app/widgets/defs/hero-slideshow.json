@@ -1,0 +1,998 @@
+{
+  "name": "Hero Slideshow",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Slideshow"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Slideshow name (for screen readers)",
+      "default": "Featured",
+      "info": "Read out as the name of the slideshow. Not shown on the page."
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Height on desktop",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Fit the first photo"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "full",
+          "label": "Full screen"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "phone_height",
+      "label": "Shape on phones",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "tall",
+          "label": "Tall (3:4)"
+        },
+        {
+          "value": "story",
+          "label": "Full phone (9:16)"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "same",
+          "label": "Same as desktop"
+        }
+      ],
+      "default": "story",
+      "info": "Full phone height gives a phone photo room for text above the subject."
+    },
+    {
+      "type": "select",
+      "id": "transition",
+      "label": "Transition",
+      "options": [
+        {
+          "value": "slide",
+          "label": "Slide"
+        },
+        {
+          "value": "fade",
+          "label": "Fade"
+        }
+      ],
+      "default": "slide"
+    },
+    {
+      "type": "checkbox",
+      "id": "arrows",
+      "label": "Show arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "dots",
+      "label": "Show dots",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "phone_position",
+      "label": "Text on phones",
+      "options": [
+        {
+          "value": "top",
+          "label": "At the top"
+        },
+        {
+          "value": "bottom",
+          "label": "At the bottom"
+        },
+        {
+          "value": "same",
+          "label": "Same position as desktop"
+        }
+      ],
+      "default": "top",
+      "info": "Pick the spot your phone photos leave empty, so text never covers faces or products."
+    },
+    {
+      "type": "select",
+      "id": "content_box",
+      "label": "Text background",
+      "options": [
+        {
+          "value": "none",
+          "label": "None (text over the photo)"
+        },
+        {
+          "value": "glass",
+          "label": "Frosted glass panel"
+        },
+        {
+          "value": "solid",
+          "label": "Solid panel"
+        }
+      ],
+      "default": "none",
+      "info": "A panel keeps text readable on busy photos."
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Headline size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Main button",
+      "options": [
+        {
+          "value": "accent",
+          "label": "Accent colour"
+        },
+        {
+          "value": "light",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark"
+        }
+      ],
+      "default": "accent"
+    },
+    {
+      "type": "header",
+      "content": "Autoplay"
+    },
+    {
+      "type": "paragraph",
+      "content": "Most shoppers only see the first slide, and slides that move on their own get ignored or annoy people. Put your strongest message on slide 1 and leave autoplay off."
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Rotate slides automatically",
+      "default": false,
+      "info": "Never on phones or for shoppers who turned off animations. Pauses on hover and stops for good once the shopper uses the arrows, dots or swipes. A pause button is always shown."
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Time per slide",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 6,
+      "unit": "s"
+    },
+    {
+      "type": "header",
+      "content": "Slide 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Photo",
+      "info": "Wide photos (16:9 or wider) work best. Keep faces and products away from where the text sits."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_1",
+      "label": "Phone photo (optional)",
+      "info": "A portrait photo (4:5) for phones, with calm space where the text goes. Blank: the main photo, cropped."
+    },
+    {
+      "type": "video",
+      "id": "video_1",
+      "label": "Background video (optional)",
+      "info": "An MP4 link (Content → Files). Plays muted on a loop instead of the photo, never for shoppers who turned off animations. The photo is its poster."
+    },
+    {
+      "type": "text",
+      "id": "alt_1",
+      "label": "Photo description (for screen readers)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_1",
+      "label": "Small line above the headline",
+      "default": "New season"
+    },
+    {
+      "type": "text",
+      "id": "heading_1",
+      "label": "Headline",
+      "default": "Merino for every kind of morning"
+    },
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Text",
+      "default": "Soft, breathable layers that keep you warm on the coast and cool in the office."
+    },
+    {
+      "type": "text",
+      "id": "button_label_1",
+      "label": "Button text",
+      "default": "Shop new arrivals"
+    },
+    {
+      "type": "url",
+      "id": "button_url_1",
+      "label": "Button link",
+      "default": "/collections/new",
+      "info": "Button text blank but a link set: the whole slide becomes the link."
+    },
+    {
+      "type": "text",
+      "id": "button2_label_1",
+      "label": "Second button text (optional)",
+      "default": "Our story"
+    },
+    {
+      "type": "url",
+      "id": "button2_url_1",
+      "label": "Second button link",
+      "default": "/pages/about"
+    },
+    {
+      "type": "select",
+      "id": "position_1",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-center",
+          "label": "Top center"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "middle-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "middle-center",
+          "label": "Middle center"
+        },
+        {
+          "value": "middle-right",
+          "label": "Middle right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        }
+      ],
+      "default": "middle-left"
+    },
+    {
+      "type": "select",
+      "id": "focus_1",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top of the photo"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom of the photo"
+        }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "color",
+      "id": "text_color_1",
+      "label": "Text colour",
+      "default": "#1d2420",
+      "info": "Dark text gets a light shade, light text a dark one. Use the shade only on busy photos."
+    },
+    {
+      "type": "range",
+      "id": "overlay_1",
+      "label": "Shade over the photo",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 0,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Slide 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_2",
+      "label": "Phone photo (optional)"
+    },
+    {
+      "type": "video",
+      "id": "video_2",
+      "label": "Background video (optional)"
+    },
+    {
+      "type": "text",
+      "id": "alt_2",
+      "label": "Photo description (for screen readers)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_2",
+      "label": "Small line above the headline",
+      "default": "The essentials edit"
+    },
+    {
+      "type": "text",
+      "id": "heading_2",
+      "label": "Headline",
+      "default": "Build a wardrobe that lasts"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text",
+      "default": "Timeless knits in oat, forest and charcoal. Made to mix, made to keep."
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "Button text",
+      "default": "Shop the essentials"
+    },
+    {
+      "type": "url",
+      "id": "button_url_2",
+      "label": "Button link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "text",
+      "id": "button2_label_2",
+      "label": "Second button text (optional)",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "button2_url_2",
+      "label": "Second button link",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "position_2",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-center",
+          "label": "Top center"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "middle-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "middle-center",
+          "label": "Middle center"
+        },
+        {
+          "value": "middle-right",
+          "label": "Middle right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        }
+      ],
+      "default": "middle-left"
+    },
+    {
+      "type": "select",
+      "id": "focus_2",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top of the photo"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom of the photo"
+        }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "color",
+      "id": "text_color_2",
+      "label": "Text colour",
+      "default": "#1d2420"
+    },
+    {
+      "type": "range",
+      "id": "overlay_2",
+      "label": "Shade over the photo",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 0,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Slide 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_3",
+      "label": "Phone photo (optional)"
+    },
+    {
+      "type": "video",
+      "id": "video_3",
+      "label": "Background video (optional)"
+    },
+    {
+      "type": "text",
+      "id": "alt_3",
+      "label": "Photo description (for screen readers)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_3",
+      "label": "Small line above the headline",
+      "default": "The weekend kit"
+    },
+    {
+      "type": "text",
+      "id": "heading_3",
+      "label": "Headline",
+      "default": "Everything for a slow Saturday"
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Text",
+      "default": "Hoodie, joggers, beanie and socks: one cosy set, ready to wear."
+    },
+    {
+      "type": "text",
+      "id": "button_label_3",
+      "label": "Button text",
+      "default": "Shop the kit"
+    },
+    {
+      "type": "url",
+      "id": "button_url_3",
+      "label": "Button link",
+      "default": "/collections/bundles"
+    },
+    {
+      "type": "text",
+      "id": "button2_label_3",
+      "label": "Second button text (optional)",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "button2_url_3",
+      "label": "Second button link",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "position_3",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-center",
+          "label": "Top center"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "middle-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "middle-center",
+          "label": "Middle center"
+        },
+        {
+          "value": "middle-right",
+          "label": "Middle right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        }
+      ],
+      "default": "middle-left"
+    },
+    {
+      "type": "select",
+      "id": "focus_3",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top of the photo"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom of the photo"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "text_color_3",
+      "label": "Text colour",
+      "default": "#1d2420"
+    },
+    {
+      "type": "range",
+      "id": "overlay_3",
+      "label": "Shade over the photo",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 0,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Slide 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_4",
+      "label": "Phone photo (optional)"
+    },
+    {
+      "type": "video",
+      "id": "video_4",
+      "label": "Background video (optional)"
+    },
+    {
+      "type": "text",
+      "id": "alt_4",
+      "label": "Photo description (for screen readers)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_4",
+      "label": "Small line above the headline",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "heading_4",
+      "label": "Headline",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "text_4",
+      "label": "Text",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "button_label_4",
+      "label": "Button text",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "button_url_4",
+      "label": "Button link",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "button2_label_4",
+      "label": "Second button text (optional)",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "button2_url_4",
+      "label": "Second button link",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "position_4",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-center",
+          "label": "Top center"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "middle-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "middle-center",
+          "label": "Middle center"
+        },
+        {
+          "value": "middle-right",
+          "label": "Middle right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        }
+      ],
+      "default": "middle-left"
+    },
+    {
+      "type": "select",
+      "id": "focus_4",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top of the photo"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom of the photo"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "text_color_4",
+      "label": "Text colour",
+      "default": "#1d2420"
+    },
+    {
+      "type": "range",
+      "id": "overlay_4",
+      "label": "Shade over the photo",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 0,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Slide 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_5",
+      "label": "Phone photo (optional)"
+    },
+    {
+      "type": "video",
+      "id": "video_5",
+      "label": "Background video (optional)"
+    },
+    {
+      "type": "text",
+      "id": "alt_5",
+      "label": "Photo description (for screen readers)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_5",
+      "label": "Small line above the headline",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "heading_5",
+      "label": "Headline",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "text_5",
+      "label": "Text",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "button_label_5",
+      "label": "Button text",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "button_url_5",
+      "label": "Button link",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "button2_label_5",
+      "label": "Second button text (optional)",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "button2_url_5",
+      "label": "Second button link",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "position_5",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-center",
+          "label": "Top center"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "middle-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "middle-center",
+          "label": "Middle center"
+        },
+        {
+          "value": "middle-right",
+          "label": "Middle right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        }
+      ],
+      "default": "middle-left"
+    },
+    {
+      "type": "select",
+      "id": "focus_5",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top of the photo"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom of the photo"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "text_color_5",
+      "label": "Text colour",
+      "default": "#1d2420"
+    },
+    {
+      "type": "range",
+      "id": "overlay_5",
+      "label": "Shade over the photo",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 0,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    }
+  ]
+}

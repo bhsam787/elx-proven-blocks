@@ -4,7 +4,6 @@ import { useFetcher, useLoaderData, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { shopWithWidgets } from "../services/shop-data.server";
-import { sectionPreview, showcaseContext, thumbStage } from "../services/preview.server";
 import { libraryEntries, SUMMARY } from "../sections/proof";
 import { GOALS, PAGES } from "../sections/catalog";
 import { SectionCard } from "../sections/ui";
@@ -14,21 +13,11 @@ import { PageHero } from "../components/PageHero";
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
   const shop = await shopWithWidgets(session.shop);
-  const context = showcaseContext();
   const entries = libraryEntries();
-  const thumbs = Object.fromEntries(
-    await Promise.all(
-      entries.map(async (entry) => [
-        entry.id,
-        await sectionPreview(entry.id, context, { stage: thumbStage(), highlight: false, interactive: true }),
-      ]),
-    ),
-  );
   const inUse: Record<string, number> = {};
   for (const widget of shop.widgets) inUse[widget.type] = (inUse[widget.type] ?? 0) + 1;
   return {
     entries,
-    thumbs,
     inUse,
     saved: shop.saved.map((row) => row.sectionId),
     summary: SUMMARY,
@@ -62,7 +51,7 @@ const GOAL_ICON: Record<string, string> = {
 };
 
 export default function Library() {
-  const { entries, thumbs, inUse, saved, summary } = useLoaderData<typeof loader>();
+  const { entries, inUse, saved, summary } = useLoaderData<typeof loader>();
   const [params, setParams] = useSearchParams();
   const fetcher = useFetcher<typeof action>();
   const [query, setQuery] = useState("");
@@ -292,7 +281,7 @@ export default function Library() {
               <SectionCard
                 key={entry.id}
                 entry={entry}
-                thumb={thumbs[entry.id] ?? null}
+                thumb={null}
                 index={index}
                 inUse={inUse[entry.id] ?? 0}
                 device={view}

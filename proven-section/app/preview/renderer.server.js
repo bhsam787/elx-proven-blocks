@@ -264,6 +264,15 @@ function photo(file, seed) {
 }
 /** Media settings a sample preview fills in when the merchant left them blank. */
 const SAMPLE_MEDIA = {
+  // Popular sections
+  "chat-button": { avatar: ["avatars/avatar-2.jpg"] },
+  "hero-slideshow": { image_1: ["demo/slide-1.jpg"], image_mobile_1: ["demo/slide-1-phone.jpg"], image_2: ["demo/slide-2.jpg"], image_mobile_2: ["demo/slide-2-phone.jpg"], image_3: ["demo/slide-3.jpg"], image_mobile_3: ["demo/slide-3-phone.jpg"] },
+  "before-after": { before_image_1: ["demo/before-2.jpg"], after_image_1: ["demo/after-2.jpg"], before_image_2: ["demo/before-1.jpg"], after_image_2: ["demo/after-1.jpg"] },
+  "bento-gallery": { image_1: ["demo/scene-2.jpg"], image_2: ["demo/scene-1.jpg"], image_3: ["demo/scene-3.jpg"], image_4: ["demo/finder-4.jpg"], image_5: ["demo/ugc-3.jpg"], image_6: ["demo/scene-4.jpg"] },
+  "story-circles": { image_1: "col-new-in.jpg", image_2: "col-hoodies.jpg", image_3: "col-tshirts.jpg", image_4: "col-joggers.jpg", image_5: "col-accessories.jpg", image_6: "col-sale.jpg", image_7: "rec-beanie.jpg", image_8: "rec-socks.jpg" },
+  "empty-cart": { link_image_1: ["col-tshirts.jpg"], link_image_2: ["col-new-in.jpg"], link_image_3: ["col-hoodies.jpg"] },
+  "video-reels": { poster_1: ["demo/reel-1.jpg"], poster_2: ["demo/reel-2.jpg"], poster_3: ["demo/reel-3.jpg"], poster_4: ["demo/reel-4.jpg"] },
+  ingredients: { image_1: ["demo/material-1.jpg"], image_2: ["demo/material-2.jpg"], image_3: ["demo/material-3.jpg"], image_4: ["demo/material-4.jpg"] },
   "video-spotlight": { poster: "video-poster.jpg" },
   "feature-callouts": { image: "callouts.jpg" },
   "why-loved": { image_1: "product-2.jpg", image_2: "product-3.jpg", image_3: "product-4.jpg", image_4: "callouts.jpg" },
@@ -671,6 +680,9 @@ const PAGE_HEAD = (context) =>
 const PAGE_FOOT = (context) =>
   `<footer class="demo-foot"><div class="demo-foot__in"><span class="demo-logo demo-logo--sm">${esc(context.shop.name)}</span><span>Free shipping over €50 · 30-day returns · Secure checkout</span></div></footer>`;
 
+/** Static previews have no store: answer store URLs with a local 404 (same result for sections, no network request or console error). */
+const STORE_FETCH_STUB = `<script>(()=>{const f=window.fetch;window.fetch=(u,o)=>{const p=new URL(String(u&&u.url||u),location.href).pathname;return /^\\/(products|cart|recommendations|collections|search)\\b/.test(p)?Promise.resolve(new Response("{}",{status:404,headers:{"Content-Type":"application/json"}})):f(u,o)}})()</script>`;
+
 /** The cart drawer of the interactive demo (filled by the demo runtime). */
 const CART_DRAWER = `<div class="demo-drawer cart-drawer" id="CartDrawer" hidden><div class="demo-drawer__scrim" data-demo-close></div><aside class="demo-drawer__panel" role="dialog" aria-modal="true" aria-label="Your cart"><div class="demo-drawer__head"><strong>Your cart</strong><button type="button" class="demo-icon" data-demo-close aria-label="Close">✕</button></div><div class="demo-drawer__lines" data-demo-drawer-lines></div><div class="demo-drawer__foot"><div class="cart__total"><span>Subtotal</span><span data-demo-subtotal></span></div><a href="/checkout" class="pdp__atc" data-demo-checkout>Check out</a><a href="/cart" class="demo-drawer__view" data-demo-close>Continue shopping</a></div></aside></div><div class="demo-toast" data-demo-toast role="status" aria-live="polite"></div>`;
 
@@ -681,10 +693,10 @@ const CART_DRAWER = `<div class="demo-drawer cart-drawer" id="CartDrawer" hidden
  */
 /**
  * @param {string} handle
- * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, highlight?: boolean, assetBase?: string, css?: string, interactive?: boolean }} [options]
+ * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, highlight?: boolean, assetBase?: string, css?: string, interactive?: boolean, thumb?: boolean }} [options]
  *   css: the widget's custom CSS, already scoped to data-ps-widget="PREVIEW".
  */
-export async function previewDocument(handle, { settings = {}, context = sampleContext(), stage = "product", highlight = false, assetBase = "/", css = "", interactive = false } = {}) {
+export async function previewDocument(handle, { settings = {}, context = sampleContext(), stage = "product", highlight = false, assetBase = "/", css = "", interactive = false, thumb = false } = {}) {
   const { html, schema } = await renderBlockHtml(handle, { settings, context, css });
   const { css: assetCss, js } = blockAssets(schema);
   const head = PAGE_HEAD(context);
@@ -724,10 +736,12 @@ export async function previewDocument(handle, { settings = {}, context = sampleC
   // Sample photos are "samples/…": make them absolute against assetBase, so
   // they never depend on how the frame resolves <base> (an about:srcdoc frame
   // can fall back to the admin page's URL, e.g. /app/samples/…).
-  const absolute = (text) => text.replace(/(["'(\s,])samples\//g, `$1${assetBase}samples/`);
+  // Served by app/routes/preview-img.$.tsx (browser-cached); thumbnails get the small copies.
+  const imgBase = assetBase.startsWith("file:") ? `${assetBase}samples/${thumb ? "_t/" : ""}` : `${assetBase}preview-img/${thumb ? "t" : "f"}/`;
+  const absolute = (text) => text.replace(/(["'(\s,])samples\//g, `$1${imgBase}`);
   body = absolute(body);
   const previewJson = absolute(data);
-  const demo = interactive ? `<script>window.PS_DEMO=${absolute(JSON.stringify(demoData(context)).replace(/</g, "\\u003c"))};</script><script>${readDemoRuntime()}</script>` : "";
+  const demo = interactive ? `<script>window.PS_DEMO=${absolute(JSON.stringify(demoData(context)).replace(/</g, "\\u003c"))};</script><script>${readDemoRuntime()}</script>` : STORE_FETCH_STUB;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${STAGE_CSS}</style><style>${assetCss}</style></head><body class="${interactive ? "is-demo" : ""}">${body}<script>window.PS_PREVIEW_DATA=${previewJson};</script>${demo}<script>${js}</script></body></html>`;
 }
 

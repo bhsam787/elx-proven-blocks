@@ -1,0 +1,187 @@
+/* Shoppable Video Reels: videos load only on hover or in the <dialog> player (product, Add to cart). */
+(window.PSQ = window.PSQ || []).push([
+  "video-reels",
+  (el, data, PS) => {
+    const { s, ctx } = data;
+    const esc = PS.esc;
+    const q = (c, r = el) => r.querySelector(`.ps-reel__${c}`);
+    const k = (c) => ` class="ps-reel__${c.replace(/~/g, "ps-reel__")}"`;
+    const still = PS.reducedMotion();
+    const reels = [];
+    for (let i = 1; i <= 8; i++) {
+      const video = String(s[`video_${i}`] || "").trim();
+      const poster = s[`poster_${i}`] || "";
+      if (video || poster) reels.push({ video, poster, cap: s[`caption_${i}`] || "", handle: String(s[`product_${i}`] || "").trim() });
+    }
+    PS.tokens(el, s);
+    const row = s.layout !== "grid";
+    el.classList.add("ps-reel", `ps-reel--${row ? "row" : "grid"}`, `ps-reel--${s.shape === "portrait" ? "portrait" : "vertical"}`);
+    el.style.setProperty("--ps-reel-cols", Math.min(6, Math.max(2, Number(s.columns) || 4)));
+    if (!reels.length) {
+      if (ctx.design || PS.preview) el.innerHTML = `<p${k("empty")}>Add videos in the ELX - Proven Section app.</p>`;
+      return;
+    }
+    const ico = (d, f) => `<svg viewBox="0 0 24 24" aria-hidden="true"${f ? k("fill") : ""}><path d="${d}"/></svg>`;
+    const L = ico("M14.5 6 8.5 12l6 6");
+    const R = ico("m9.5 6 6 6-6 6");
+    const SPK = "M4 9.5h3.5L12 5.5v13l-4.5-4H4z";
+    const btn = (cls, lbl, html, dir) => `<button type="button"${k(cls)}${dir ? ` data-dir="${dir}"` : ""} aria-label="${lbl}">${html}</button>`;
+    const cap = s.caption_position || "overlay";
+    const route = ctx.routes?.products || "/products";
+    const ADD = s.add_label || "Add to cart";
+
+    const cache = {};
+    const sample = (PS.preview && PS_PREVIEW_DATA.recommendations) || [];
+    const hasProduct = (r) => !!r.handle || sample.length > 0;
+    const product = (r, i) => {
+      const p = sample[i % sample.length];
+      if (p) return Promise.resolve({ title: p.title, url: p.url, price: p.price, featured_image: p.image, variants: [{ id: p.variant_id, price: p.price, available: true }] });
+      return (cache[r.handle] ||= fetch(`${route}/${encodeURIComponent(r.handle)}.js`).then((x) => (x.ok ? x.json() : null)).catch(() => null));
+    };
+    const info = (p, w, link) => {
+      let u = String(p.featured_image || "").replace(/^\/\//, "https://");
+      if (/cdn\.shopify|\/s\/files\//.test(u)) u += `${u.includes("?") ? "&" : "?"}width=${w * 3}`;
+      const t = esc(p.title);
+      return `${u ? `<img${k("thumb")} src="${esc(u)}" alt="" width="${w}" height="${w}" loading="lazy">` : ""}<span${k("pinfo")}>${
+        link ? `<a${k("ptitle")} href="${esc(link)}">${t}</a>` : `<span${k("ptitle")}>${t}</span>`
+      }<span${k("price")}>${PS.money(p.price, ctx)}</span></span>`;
+    };
+
+    el.innerHTML = `<div${k("wrap ps-surface")}>${
+      s.heading || s.subheading || row
+        ? `<div${k("head")}><div${k("titles")}>${s.heading ? `<h3${k("heading ps-heading")}>${esc(s.heading)}</h3>` : ""}${
+            s.subheading ? `<p${k("sub")}>${esc(s.subheading)}</p>` : ""
+          }</div>${row && reels.length > 1 ? `<div${k("nav")}>${btn("arrow", "Previous", L, -1)}${btn("arrow", "Next", R, 1)}</div>` : ""}</div>`
+        : ""
+    }<ul${k("list")} role="list">${reels
+      .map(
+        (r, i) =>
+          `<li${k("item")}><button type="button"${k("card")} data-i="${i}" aria-haspopup="dialog" aria-label="${esc(`${r.cap || s.heading || "Video"} (${i + 1}/${reels.length})`)}"><span${k("media")}>${
+            r.poster ? `<img${k("poster")} src="${esc(r.poster)}" alt="" width="540" height="960" loading="lazy">` : `<span${k("poster ~poster--blank")}></span>`
+          }<span${k("play")}>${ico("M8 5.5v13l10.5-6.5z", 1)}</span>${cap === "overlay" && r.cap ? `<span${k("caption")}>${esc(r.cap)}</span>` : ""}</span>${
+            cap === "below" && r.cap ? `<span${k("caption ~caption--below")}>${esc(r.cap)}</span>` : ""
+          }${s.show_product !== false && hasProduct(r) ? `<span${k("prod")} data-p="${i}"></span>` : ""}</button></li>`,
+      )
+      .join("")}</ul></div>`;
+    const list = q("list");
+
+    const prods = () => el.querySelectorAll(".ps-reel__prod").forEach((n) => product(reels[n.dataset.p], n.dataset.p).then((p) => (p ? (n.innerHTML = info(p, 40)) : n.remove())));
+    PS.inView(el, prods, { once: true, rootMargin: "200px" });
+
+    const arrows = el.querySelectorAll(".ps-reel__arrow");
+    if (arrows.length) {
+      const sync = () => {
+        const max = list.scrollWidth - list.clientWidth - 2;
+        arrows[0].disabled = list.scrollLeft <= 2;
+        arrows[1].disabled = list.scrollLeft >= max;
+        el.classList.toggle("is-static", max <= 0);
+      };
+      arrows.forEach((b) => (b.onclick = () => list.scrollBy({ left: b.dataset.dir * list.clientWidth * 0.9, behavior: still ? "auto" : "smooth" })));
+      list.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+      new ResizeObserver(sync).observe(list);
+    }
+
+    if (s.hover_preview !== false && !still && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+      list.addEventListener("pointerover", (e) => {
+        const c = e.target.closest(".ps-reel__card");
+        const r = c && reels[c.dataset.i];
+        if (!r?.video || c.querySelector("video")) return;
+        const v = Object.assign(document.createElement("video"), { muted: true, loop: true, playsInline: true, src: r.video });
+        c.firstElementChild.appendChild(v);
+        v.play().catch(() => {});
+        c.addEventListener("pointerleave", () => v.remove(), { once: true });
+      });
+    }
+
+    el.firstElementChild.insertAdjacentHTML(
+      "beforeend",
+      `<dialog${k("box")} aria-label="${esc(s.heading || "Video")}"><div${k("stage")}><div${k("screen")}></div><div${k("bar")}><span${k("count")} aria-live="polite"></span>${btn("btn ~sound", "", "")}${btn("btn ~close", "Close", ico("M6.5 6.5l11 11M17.5 6.5l-11 11"))}</div><div${k("panel")}></div></div>${
+        reels.length > 1 ? btn("btn ~step ~step--prev", "Previous video", L, -1) + btn("btn ~step ~step--next", "Next video", R, 1) : ""
+      }</dialog>`,
+    );
+    const box = q("box");
+    const screen = q("screen", box);
+    const panel = q("panel", box);
+    const sound = q("sound", box);
+    let muted = !s.start_sound;
+    let at = 0;
+    let opener;
+    const drawSound = () => {
+      const v = screen.querySelector("video");
+      sound.hidden = !v;
+      sound.innerHTML = ico(SPK + (muted ? "M16 9.5l5 5M21 9.5l-5 5" : "M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"));
+      sound.setAttribute("aria-label", muted ? "Turn sound on" : "Turn sound off");
+      if (v) v.muted = muted;
+    };
+
+    const pcap = (r) => (r.cap ? `<p${k("pcap")}>${esc(r.cap)}</p>` : "");
+    const shop = (p, r) => {
+      const vs = p.variants || [];
+      const first = vs.find((v) => v.available) || vs[0] || {};
+      const sel = vs.length > 1
+        ? `<select${k("select")} aria-label="Option">${vs
+            .map((v) => `<option value="${v.id}"${v === first ? " selected" : ""}${v.available ? "" : " disabled"}>${esc(v.title)}${v.available ? "" : " (sold out)"}</option>`)
+            .join("")}</select>`
+        : "";
+      panel.innerHTML = `${pcap(r)}<div${k("product")}>${info({ ...p, price: first.price ?? p.price }, 56, p.url || `${route}/${r.handle}`)}<div${k("actions")}>${sel}<button type="button"${k("buy")}${first.available ? "" : " disabled"}>${esc(first.available ? ADD : "Sold out")}</button></div><p class="ps-visually-hidden" aria-live="polite"></p></div>`;
+      const select = panel.querySelector("select");
+      const b = q("buy", panel);
+      const price = q("price", panel);
+      select?.addEventListener("change", () => (price.textContent = PS.money(vs.find((x) => x.id == select.value).price, ctx)));
+      b.onclick = () => {
+        b.disabled = true;
+        PS.addToCart({ id: Number(select ? select.value : first.id), quantity: 1 }).then(
+          () => {
+            b.textContent = panel.querySelector("[aria-live]").textContent = s.added_label || "Added to cart";
+            PS.track(data, "add_to_cart");
+            setTimeout(() => ((b.disabled = false), (b.textContent = ADD)), 2200);
+          },
+          () => (b.disabled = false),
+        );
+      };
+    };
+
+    const show = (i) => {
+      at = (i + reels.length) % reels.length;
+      const r = reels[at];
+      screen.innerHTML = r.video
+        ? `<video${k("video")} src="${esc(r.video)}"${r.poster ? ` poster="${esc(r.poster)}"` : ""} playsinline loop${still ? " controls" : ""}></video>`
+        : `<img${k("video")} src="${esc(r.poster)}" alt="${esc(r.cap)}" width="540" height="960">`;
+      const v = screen.querySelector("video");
+      drawSound();
+      if (v) {
+        if (!still) v.play().catch(() => {});
+        v.onclick = () => (v.paused ? v.play().catch(() => {}) : v.pause());
+      }
+      q("count", box).textContent = `${at + 1} / ${reels.length}`;
+      panel.innerHTML = pcap(r);
+      if (hasProduct(r)) product(r, at).then((p) => p && reels[at] === r && shop(p, r));
+    };
+    box.addEventListener("close", () => {
+      screen.innerHTML = "";
+      opener?.focus();
+    });
+
+    list.addEventListener("click", (e) => {
+      const c = e.target.closest(".ps-reel__card");
+      if (!c) return;
+      PS.track(data, "interact");
+      opener = c;
+      show(Number(c.dataset.i));
+      box.showModal();
+      q("close", box).focus();
+    });
+    box.addEventListener("click", (e) => {
+      const t = e.target;
+      const step = t.closest(".ps-reel__step");
+      if (t === box || t.closest(".ps-reel__close")) box.close();
+      else if (t.closest(".ps-reel__sound")) (muted = !muted), drawSound();
+      else if (step) show(at + Number(step.dataset.dir));
+    });
+    box.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "SELECT") return;
+      if (e.key === "ArrowRight") show(at + 1);
+      if (e.key === "ArrowLeft") show(at - 1);
+    });
+  },
+]);

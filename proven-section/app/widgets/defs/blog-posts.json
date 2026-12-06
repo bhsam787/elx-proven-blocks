@@ -1,0 +1,346 @@
+{
+  "name": "Blog Posts Grid",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "From the journal"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Intro line (optional)",
+      "default": "Care guides, styling ideas and the stories behind what we make."
+    },
+    {
+      "type": "header",
+      "content": "Posts"
+    },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Which posts",
+      "options": [
+        {
+          "value": "feed",
+          "label": "The latest posts from a blog"
+        },
+        {
+          "value": "manual",
+          "label": "Posts I pick (below)"
+        }
+      ],
+      "default": "feed"
+    },
+    {
+      "type": "text",
+      "id": "blog_handle",
+      "label": "Blog handle",
+      "default": "news",
+      "info": "The last part of the blog's address: /blogs/news → news. If the blog can't be found, the section hides itself."
+    },
+    {
+      "type": "range",
+      "id": "count",
+      "label": "Number of posts",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "row",
+          "label": "Swipe row"
+        },
+        {
+          "value": "featured",
+          "label": "First post large"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Posts per row on desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Image shape",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "Landscape 3:2"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait 4:5"
+        }
+      ],
+      "default": "landscape"
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Card style",
+      "options": [
+        {
+          "value": "plain",
+          "label": "Plain"
+        },
+        {
+          "value": "card",
+          "label": "Card with border"
+        }
+      ],
+      "default": "plain"
+    },
+    {
+      "type": "header",
+      "content": "Show"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Author",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_read_time",
+      "label": "Reading time",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Excerpt",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "excerpt_length",
+      "label": "Excerpt length",
+      "min": 60,
+      "max": 240,
+      "step": 10,
+      "unit": "chars",
+      "default": 120
+    },
+    {
+      "type": "text",
+      "id": "read_more",
+      "label": "\"Read more\" text (blank: hidden)",
+      "default": "Read more"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text (blank: hidden)",
+      "default": "View all posts"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Blank: the blog's page."
+    },
+    {
+      "type": "paragraph",
+      "content": "\"Posts I pick\" uses the posts below, in this order. Paste each post's link from your store."
+    },
+    {
+      "type": "header",
+      "content": "Post 1"
+    },
+    {
+      "type": "text",
+      "id": "post_title_1",
+      "label": "Title",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "post_url_1",
+      "label": "Link to the post"
+    },
+    {
+      "type": "image_picker",
+      "id": "post_image_1",
+      "label": "Image"
+    },
+    {
+      "type": "textarea",
+      "id": "post_excerpt_1",
+      "label": "Short description (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Post 2"
+    },
+    {
+      "type": "text",
+      "id": "post_title_2",
+      "label": "Title",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "post_url_2",
+      "label": "Link to the post"
+    },
+    {
+      "type": "image_picker",
+      "id": "post_image_2",
+      "label": "Image"
+    },
+    {
+      "type": "textarea",
+      "id": "post_excerpt_2",
+      "label": "Short description (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Post 3"
+    },
+    {
+      "type": "text",
+      "id": "post_title_3",
+      "label": "Title",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "post_url_3",
+      "label": "Link to the post"
+    },
+    {
+      "type": "image_picker",
+      "id": "post_image_3",
+      "label": "Image"
+    },
+    {
+      "type": "textarea",
+      "id": "post_excerpt_3",
+      "label": "Short description (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Post 4"
+    },
+    {
+      "type": "text",
+      "id": "post_title_4",
+      "label": "Title",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "post_url_4",
+      "label": "Link to the post"
+    },
+    {
+      "type": "image_picker",
+      "id": "post_image_4",
+      "label": "Image"
+    },
+    {
+      "type": "textarea",
+      "id": "post_excerpt_4",
+      "label": "Short description (optional)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    }
+  ]
+}

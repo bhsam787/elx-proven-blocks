@@ -79,7 +79,8 @@ export function Kpi({
   hint: ReactNode;
   tip?: string;
   value: number;
-  previous: number;
+  /** The previous period, for ▲▼; leave out when there is none (A/B tests). */
+  previous?: number;
   format: (n: number) => string;
   days: number;
   accent?: boolean;
@@ -101,7 +102,7 @@ export function Kpi({
         <span className="pv-an-kpi__value">
           <CountUp value={value} format={format} />
         </span>
-        <Delta now={value} before={previous} days={days} />
+        {previous !== undefined && <Delta now={value} before={previous} days={days} />}
       </dd>
     </div>
   );

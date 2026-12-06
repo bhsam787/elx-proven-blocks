@@ -668,20 +668,22 @@ export function sampleAnalyticsSummary(range: Range, widgets: WidgetInfo[]): Ana
       startedAt: null,
       split: 50,
     };
-    if (w === 0 || w === 1) {
-      // w0: a clear winner after 3 weeks. w1: started 3 days ago, too early.
-      const winning = w === 0;
-      const showV = winning ? 2140 : 61;
-      const holdV = winning ? 2085 : 58;
-      const showO = winning ? 66 : 2;
-      const holdO = winning ? 44 : 1;
-      const verdict = testVerdict({ on: true, showVisitors: showV, showOrders: showO, holdVisitors: holdV, holdOrders: holdO });
+    // Example tests, one of each kind: a clear winner, too early, no difference, not helping.
+    const SAMPLE_TESTS: { showV: number; showO: number; holdV: number; holdO: number; days: number; split: number }[] = [
+      { showV: 2140, showO: 66, holdV: 2085, holdO: 44, days: 21, split: 50 },
+      { showV: 61, showO: 2, holdV: 58, holdO: 1, days: 3, split: 50 },
+      { showV: 1820, showO: 41, holdV: 1795, holdO: 40, days: 18, split: 50 },
+      { showV: 2310, showO: 37, holdV: 990, holdO: 26, days: 25, split: 70 },
+    ];
+    const sample = SAMPLE_TESTS[w];
+    if (sample) {
+      const verdict = testVerdict({ on: true, showVisitors: sample.showV, showOrders: sample.showO, holdVisitors: sample.holdV, holdOrders: sample.holdO });
       test = {
         ...verdict,
-        showVisitors: showV,
-        holdVisitors: holdV,
-        startedAt: new Date(r.to.getTime() - (winning ? 21 : 3) * DAY_MS).toISOString(),
-        split: 50,
+        showVisitors: sample.showV,
+        holdVisitors: sample.holdV,
+        startedAt: new Date(r.to.getTime() - sample.days * DAY_MS).toISOString(),
+        split: sample.split,
       };
     }
     const firstSeen = dayKey(

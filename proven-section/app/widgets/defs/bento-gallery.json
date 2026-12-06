@@ -1,0 +1,489 @@
+{
+  "name": "Bento Gallery",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Wear it your way"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Real days, real places. Tap a photo to shop the look."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text (optional)",
+      "default": "Shop all"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "select",
+      "id": "header_align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left (button on the right)"
+        },
+        {
+          "value": "center",
+          "label": "Centered"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "pattern",
+      "label": "Pattern",
+      "options": [
+        {
+          "value": "big-left",
+          "label": "Big photo on the left"
+        },
+        {
+          "value": "big-right",
+          "label": "Big photo on the right"
+        },
+        {
+          "value": "mosaic",
+          "label": "Mosaic"
+        },
+        {
+          "value": "magazine",
+          "label": "Magazine"
+        }
+      ],
+      "default": "big-left",
+      "info": "Every pattern adapts to the number of photos (3 to 8), with no gaps."
+    },
+    {
+      "type": "select",
+      "id": "row_height",
+      "label": "Tile height",
+      "options": [
+        {
+          "value": "short",
+          "label": "Short"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "tall",
+          "label": "Tall"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "gap",
+      "label": "Space between tiles",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "captions",
+      "label": "Captions",
+      "options": [
+        {
+          "value": "overlay",
+          "label": "On the photo"
+        },
+        {
+          "value": "below",
+          "label": "Below the photo"
+        },
+        {
+          "value": "hidden",
+          "label": "Hidden"
+        }
+      ],
+      "default": "overlay"
+    },
+    {
+      "type": "checkbox",
+      "id": "hover_zoom",
+      "label": "Zoom photos slightly on hover",
+      "default": true,
+      "info": "Never for shoppers who turned off animations."
+    },
+    {
+      "type": "select",
+      "id": "phone_layout",
+      "label": "On phones",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Two columns"
+        },
+        {
+          "value": "row",
+          "label": "Swipe row"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "checkbox",
+      "id": "link_arrow",
+      "label": "Show an arrow on linked tiles",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Tile 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Photo",
+      "info": "Lifestyle photos of your products in use work best. Tile 1 gets the biggest spot. Blank: this tile is skipped."
+    },
+    {
+      "type": "text",
+      "id": "caption_1",
+      "label": "Caption",
+      "default": "Made for the trail"
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "default": "/collections/outdoor",
+      "info": "A product, collection or page. Blank: the tile isn't clickable."
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "Tag (optional)",
+      "default": "New",
+      "info": "A short word on the photo, like New or Bestseller."
+    },
+    {
+      "type": "text",
+      "id": "alt_1",
+      "label": "Photo description (for screen readers)",
+      "default": "",
+      "info": "Blank: the caption is used."
+    },
+    {
+      "type": "header",
+      "content": "Tile 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "caption_2",
+      "label": "Caption",
+      "default": "The city commute"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "default": "/collections/hoodies"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Tag (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "alt_2",
+      "label": "Photo description (for screen readers)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Tile 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "caption_3",
+      "label": "Caption",
+      "default": "Work-from-home layers"
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "default": "/collections/t-shirts"
+    },
+    {
+      "type": "text",
+      "id": "label_3",
+      "label": "Tag (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "alt_3",
+      "label": "Photo description (for screen readers)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Tile 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "caption_4",
+      "label": "Caption",
+      "default": "Ready to gift"
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "default": "/collections/accessories"
+    },
+    {
+      "type": "text",
+      "id": "label_4",
+      "label": "Tag (optional)",
+      "default": "Gift idea"
+    },
+    {
+      "type": "text",
+      "id": "alt_4",
+      "label": "Photo description (for screen readers)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Tile 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "caption_5",
+      "label": "Caption",
+      "default": "Slow mornings"
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "default": "/collections/all"
+    },
+    {
+      "type": "text",
+      "id": "label_5",
+      "label": "Tag (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "alt_5",
+      "label": "Photo description (for screen readers)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Tile 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "caption_6",
+      "label": "Caption",
+      "default": "Pack light, travel far"
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "default": "/collections/travel"
+    },
+    {
+      "type": "text",
+      "id": "label_6",
+      "label": "Tag (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "alt_6",
+      "label": "Photo description (for screen readers)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Tile 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "caption_7",
+      "label": "Caption",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "label_7",
+      "label": "Tag (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "alt_7",
+      "label": "Photo description (for screen readers)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Tile 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "caption_8",
+      "label": "Caption",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "label_8",
+      "label": "Tag (optional)",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "alt_8",
+      "label": "Photo description (for screen readers)",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    }
+  ]
+}

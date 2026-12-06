@@ -1,0 +1,305 @@
+{
+  "name": "Empty Cart Picks",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Message"
+    },
+    {
+      "type": "paragraph",
+      "content": "Shoppers only see this section while their cart is empty. It hides itself as soon as something is added. Previews and the theme editor always show it."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_icon",
+      "label": "Show the cart icon",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your cart is empty"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Not sure where to start? Here are a few good places."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Continue shopping",
+      "info": "Blank: no button."
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "header",
+      "content": "Product picks"
+    },
+    {
+      "type": "text",
+      "id": "picks_heading",
+      "label": "Heading",
+      "default": "Picked for you",
+      "info": "Blank: no heading."
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Products",
+      "info": "Up to 4 products you'd recommend to anyone: your bestsellers or easy first buys. Sold-out ones are skipped.",
+      "limit": 4
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Or: products from a collection",
+      "info": "Used when no products are picked: the first 4 available products of this collection (e.g. your bestsellers)."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_add",
+      "label": "Quick add button",
+      "default": true,
+      "info": "Products with options show a link to choose them instead."
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Add button text",
+      "default": "Add"
+    },
+    {
+      "type": "text",
+      "id": "added_label",
+      "label": "After adding",
+      "default": "Added"
+    },
+    {
+      "type": "text",
+      "id": "choose_label",
+      "label": "Text for products with options",
+      "default": "Choose"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_compare",
+      "label": "Show compare-at prices",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "row",
+          "label": "Swipeable row"
+        }
+      ],
+      "default": "grid",
+      "info": "Grid: 2 per row on phones, up to 4 on computers. Row: one line that scrolls sideways."
+    },
+    {
+      "type": "header",
+      "content": "Collection links"
+    },
+    {
+      "type": "text",
+      "id": "links_heading",
+      "label": "Heading",
+      "default": "Or browse",
+      "info": "Blank: no heading."
+    },
+    {
+      "type": "select",
+      "id": "link_style",
+      "label": "Link style",
+      "options": [
+        {
+          "value": "chips",
+          "label": "Pill buttons"
+        },
+        {
+          "value": "tiles",
+          "label": "Photo tiles"
+        }
+      ],
+      "default": "chips",
+      "info": "Photo tiles use each link's image."
+    },
+    {
+      "type": "header",
+      "content": "Link 1"
+    },
+    {
+      "type": "text",
+      "id": "link_label_1",
+      "label": "Label",
+      "default": "Shop all"
+    },
+    {
+      "type": "url",
+      "id": "link_url_1",
+      "label": "Link",
+      "default": "/collections/all",
+      "info": "A collection or any page. Blank: this link is skipped."
+    },
+    {
+      "type": "image_picker",
+      "id": "link_image_1",
+      "label": "Image (photo tiles)"
+    },
+    {
+      "type": "header",
+      "content": "Link 2"
+    },
+    {
+      "type": "text",
+      "id": "link_label_2",
+      "label": "Label",
+      "default": "New in"
+    },
+    {
+      "type": "url",
+      "id": "link_url_2",
+      "label": "Link",
+      "default": "/collections/all?sort_by=created-descending"
+    },
+    {
+      "type": "image_picker",
+      "id": "link_image_2",
+      "label": "Image (photo tiles)"
+    },
+    {
+      "type": "header",
+      "content": "Link 3"
+    },
+    {
+      "type": "text",
+      "id": "link_label_3",
+      "label": "Label",
+      "default": "Best sellers"
+    },
+    {
+      "type": "url",
+      "id": "link_url_3",
+      "label": "Link",
+      "default": "/collections/all?sort_by=best-selling"
+    },
+    {
+      "type": "image_picker",
+      "id": "link_image_3",
+      "label": "Image (photo tiles)"
+    },
+    {
+      "type": "header",
+      "content": "Link 4"
+    },
+    {
+      "type": "text",
+      "id": "link_label_4",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_url_4",
+      "label": "Link",
+      "default": ""
+    },
+    {
+      "type": "image_picker",
+      "id": "link_image_4",
+      "label": "Image (photo tiles)"
+    },
+    {
+      "type": "header",
+      "content": "Look"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Message alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#1f2a24"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    }
+  ]
+}

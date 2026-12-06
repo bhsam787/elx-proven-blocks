@@ -3,6 +3,8 @@
  * it goes. The numbers behind each one come from app/data/proof.json (built
  * by scripts/proof-data/build.py from the winning A/B tests).
  */
+import { POPULAR } from "./popular";
+
 export type Goal =
   | "Build trust"
   | "Create urgency"
@@ -13,6 +15,9 @@ export type Goal =
 export type PageKind = "Product page" | "Cart" | "Any page" | "Sitewide";
 
 export type Tier = "FREE" | "GROWTH";
+
+/** proven: backed by our own A/B tests (the library). popular: market favourites (research only). */
+export type Collection = "proven" | "popular";
 
 export interface SectionDef {
   /** Also the theme block's handle (extensions/proven-sections/blocks/<id>.liquid). */
@@ -35,9 +40,11 @@ export interface SectionDef {
   setup: string[];
   tier: Tier;
   icon: string;
+  /** Missing means "proven". */
+  collection?: Collection;
 }
 
-export const SECTIONS: SectionDef[] = [
+const PROVEN: SectionDef[] = [
   {
     id: "fit-confidence",
     name: "Fit Confidence Meter",
@@ -1081,6 +1088,13 @@ export const SECTIONS: SectionDef[] = [
     icon: "layers",
   },
 ];
+
+/** Every section type: the proven library first, then the popular ones. */
+export const SECTIONS: SectionDef[] = [...PROVEN, ...POPULAR];
+
+export function isPopular(section: Pick<SectionDef, "collection">) {
+  return section.collection === "popular";
+}
 
 export const GOALS: Goal[] = [
   "Build trust",

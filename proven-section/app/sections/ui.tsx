@@ -1,11 +1,73 @@
-import { useEffect, useId, useRef, useState } from "react";
-import { Link, useFetcher, useNavigation, useSubmit } from "react-router";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Link, useNavigation, useSubmit } from "react-router";
 import { WHAT } from "./what";
 import { defaultSettings } from "../widgets/registry";
 import { ThumbFrame } from "../components/ThumbFrame";
 import { FullPreview } from "../components/FullPreview";
 import { Icon } from "../components/Icon";
 import { isEarlyEvidence, pct, type LibraryEntry, type Proof } from "./proof";
+import { LEVEL_LABEL, LEVEL_NOTE, type EvidenceLevel, type PopularEntry, type Research } from "./research";
+
+const LEVEL_ICON: Record<EvidenceLevel, string> = { research: "flask", insight: "sparkle", popular: "fire" };
+
+/** The honest evidence label of a popular section. */
+export function LevelChip({ level }: { level: EvidenceLevel }) {
+  return (
+    <span className={`pv-chip pv-lvl pv-lvl--${level}`} title={LEVEL_NOTE[level]}>
+      <Icon name={LEVEL_ICON[level]} size={13} /> {LEVEL_LABEL[level]}
+    </span>
+  );
+}
+
+const isCount = (stat: string) => /^\d[\d,.]*\+?$/.test(stat);
+
+/** What a popular card leads with: its strongest finding, else the install count, else the hook as a quote. */
+function leadFact(research: Research): { stat: string | null; text: string; source: string | null; usesPopularity: boolean } {
+  const top = research.findings.find((finding) => finding.stat && finding.kind !== "Regulation");
+  if (research.level !== "popular" && top)
+    return { stat: top.stat!, text: top.text, source: `${top.source}, ${top.year}`, usesPopularity: false };
+  if (isCount(research.popularity.stat))
+    return { stat: research.popularity.stat, text: research.popularity.label, source: null, usesPopularity: true };
+  const first = research.findings[0];
+  return {
+    stat: null,
+    text: first ? `${first.text} (${first.source})` : `${research.popularity.stat} ${research.popularity.label}`,
+    source: null,
+    usesPopularity: !first,
+  };
+}
+
+/** The evidence block of a popular section's card (in place of the A/B proof). Same shape for every level so rows line up. */
+function ResearchBlock({ research }: { research: Research }) {
+  const fact = leadFact(research);
+  const pop = research.popularity;
+  let foot: ReactNode;
+  if (research.level === "popular") foot = <>Not A/B tested by us yet · track it in Analytics</>;
+  else if (!fact.usesPopularity)
+    foot = (
+      <>
+        <Icon name="fire" size={12} /> <b>{pop.stat}</b> {isCount(pop.stat) ? "adds on the top section store" : pop.label}
+      </>
+    );
+  else foot = <>Sources linked on the section page</>;
+  return (
+    <div className={`pv-card__proof pv-rproof pv-rproof--${research.level}`} title={LEVEL_NOTE[research.level]}>
+      <span className="pv-card__proofEyebrow">
+        <Icon name={LEVEL_ICON[research.level]} size={13} /> {LEVEL_LABEL[research.level]}
+      </span>
+      <span className="pv-rproof__head">
+        {fact.stat ? (
+          <b className="pv-rproof__stat">{fact.stat}</b>
+        ) : (
+          <b className="pv-rproof__quote">{research.hook}</b>
+        )}
+        {fact.source && <span className="pv-rproof__src">{fact.source}</span>}
+      </span>
+      <span className="pv-rproof__text">{fact.text}</span>
+      <span className="pv-rproof__foot">{foot}</span>
+    </div>
+  );
+}
 
 export function TierChip({ tier }: { tier: "FREE" | "GROWTH" }) {
   return tier === "FREE" ? (
@@ -69,7 +131,7 @@ export function SectionCard({
   query = "",
   device = "section",
 }: {
-  entry: LibraryEntry;
+  entry: LibraryEntry | PopularEntry;
   thumb: string | null;
   saved?: boolean;
   onToggleSave?: () => void;
@@ -83,15 +145,17 @@ export function SectionCard({
    */
   device?: "section" | "desktop" | "mobile";
 }) {
-  const { proof } = entry;
-  const href = `/app/library/${entry.id}${query}`;
+  const research = "research" in entry ? entry.research : null;
+  const proof = "proof" in entry ? entry.proof : null;
+  const base = research ? "/app/popular" : "/app/library";
+  const href = `${base}/${entry.id}${query}`;
   const [expanded, setExpanded] = useState(false);
   const [pageHtml, setPageHtml] = useState<string | null>(null);
   const mobile = device === "mobile";
   const page = device !== "section";
   const submit = useSubmit();
   const navigation = useNavigation();
-  const creating = navigation.state !== "idle" && navigation.formAction === `/app/library/${entry.id}`;
+  const creating = navigation.state !== "idle" && navigation.formAction === `${base}/${entry.id}`;
   const what = WHAT[entry.id] ?? entry.tagline;
   // Like Chopi: the stage is softly tinted with the section's own accent color.
   const accent = defaultSettings(entry.id).accent_color;
@@ -108,7 +172,8 @@ export function SectionCard({
           thumb && <ThumbFrame html={thumb} title={`${entry.name} preview`} width={390} height={STAGE_HEIGHT} />
         )}
         <div className="pv-card__ribbons">
-          {entry.trending && (
+          {research && <LevelChip level={research.level} />}
+          {"trending" in entry && entry.trending && (
             <span className="pv-chip pv-chip--trending">
               <span aria-hidden="true">🔥</span> Trending
             </span>
@@ -132,6 +197,8 @@ export function SectionCard({
           {entry.name}
         </Link>
         <span className="pv-card__tagline">{what}</span>
+        {research && <ResearchBlock research={research} />}
+        {proof && (
         <div className="pv-card__proof" title="From our winning A/B tests">
           <span className="pv-card__proofEyebrow">
             <em aria-hidden="true">🏆</em> Proven in A/B tests
@@ -150,11 +217,12 @@ export function SectionCard({
             </span>
           </span>
         </div>
+        )}
         <span className="pv-card__chips">
           <span className="pv-card__chip">{entry.goal}</span>
           <span className="pv-card__chip">{entry.page}</span>
           <TierChip tier={entry.tier} />
-          <EarlyEvidenceChip proof={proof} short />
+          {proof && <EarlyEvidenceChip proof={proof} short />}
         </span>
         <div className="pv-card__actions">
           <s-button
@@ -162,7 +230,7 @@ export function SectionCard({
             inlineSize="fill"
             loading={creating || undefined}
             disabled={(navigation.state !== "idle" && navigation.formMethod === "POST") || undefined}
-            onClick={() => submit(null, { method: "post", action: `/app/library/${entry.id}` })}
+            onClick={() => submit(null, { method: "post", action: `${base}/${entry.id}` })}
           >
             Use section
           </s-button>
@@ -180,10 +248,18 @@ export function SectionCard({
           footer={
             <>
               <span className="pv-fullpreview__proof">
-                <b>{pct(proof.medianLift)}</b> typical revenue lift · {proof.wins} winning tests · {proof.brands} brands
+                {proof ? (
+                  <>
+                    <b>{pct(proof.medianLift)}</b> typical revenue lift · {proof.wins} winning tests · {proof.brands} brands
+                  </>
+                ) : research ? (
+                  <>
+                    <b>{LEVEL_LABEL[research.level]}</b> · {research.popularity.stat} {research.popularity.label}
+                  </>
+                ) : null}
               </span>
               <s-button variant="primary" href={href}>
-                See the proof
+                {proof ? "See the proof" : "See why it works"}
               </s-button>
             </>
           }
@@ -201,6 +277,31 @@ const STAGE_HEIGHT = 480;
  * The whole demo page in a phone or a browser window, scrolled to the
  * highlighted section. Loads when it comes into view.
  */
+/**
+ * Card page previews, kept for the whole session: switching Desktop/Mobile
+ * remounts the cards, and a fetcher's data didn't survive that (cards stayed
+ * on the skeleton). One request per section, shared by both views.
+ */
+const THUMB_HTML = new Map<string, string>();
+const THUMB_LOADING = new Map<string, Promise<string | null>>();
+function loadThumb(id: string): Promise<string | null> {
+  const cached = THUMB_HTML.get(id);
+  if (cached) return Promise.resolve(cached);
+  let pending = THUMB_LOADING.get(id);
+  if (!pending) {
+    pending = fetch(`/app/api/thumb?type=${encodeURIComponent(id)}`)
+      .then((response) => (response.ok ? response.json() : { html: null }))
+      .then(({ html }: { html: string | null }) => {
+        if (html) THUMB_HTML.set(id, html);
+        return html;
+      })
+      .catch(() => null)
+      .finally(() => THUMB_LOADING.delete(id));
+    THUMB_LOADING.set(id, pending);
+  }
+  return pending;
+}
+
 function PageThumb({
   kind,
   id,
@@ -213,8 +314,7 @@ function PageThumb({
   onHtml: (html: string) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const fetcher = useFetcher<{ html: string | null }>({ key: `thumb-${id}` });
-  const html = fetcher.data?.html ?? null;
+  const [html, setHtml] = useState<string | null>(() => THUMB_HTML.get(id) ?? null);
   const phone = kind === "phone";
   // The device grows with the card. Phone: iPhone-shaped, minus padding and bezel.
   // Desktop: the stage width minus its padding, a laptop-like 16:11 screen.
@@ -238,19 +338,23 @@ function PageThumb({
   }, [phone]);
   useEffect(() => {
     const element = ref.current;
-    if (!element || fetcher.data) return;
+    if (!element || html) return;
+    let alive = true;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
+        // rootMargin is ignored in the admin's cross-origin iframe, so also load cards just below the fold.
+        if (!entry.isIntersecting && entry.boundingClientRect.top > window.innerHeight + 600) return;
         observer.disconnect();
-        if (fetcher.state === "idle" && !fetcher.data) fetcher.load(`/app/api/thumb?type=${encodeURIComponent(id)}`);
+        loadThumb(id).then((loaded) => alive && loaded && setHtml(loaded));
       },
       { rootMargin: "300px" },
     );
     observer.observe(element);
-    return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]);
+    return () => {
+      alive = false;
+      observer.disconnect();
+    };
+  }, [id, html]);
   useEffect(() => {
     if (html) onHtml(html);
   }, [html, onHtml]);

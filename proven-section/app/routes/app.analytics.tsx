@@ -32,8 +32,12 @@ import {
   Tip,
   TrendChart,
   change,
+  dayLabel,
   compareStore,
   healthOf,
+  statusOf,
+  verdictOf,
+  MIN_VISITORS,
   insightsOf,
   metricsOf,
   money,
@@ -55,6 +59,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const params = new URL(request.url).searchParams;
   const raw = params.get("range");
   const range: Range = isRange(raw) ? raw : "30d";
+  const view: "performance" | "tests" =
+    params.get("view") === "tests" ? "tests" : "performance";
   const infos = shop.widgets.map((widget) => {
     const section = findSection(widget.type);
     return {
@@ -77,9 +83,12 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const hasData = !!summary?.hasData;
   // Without real numbers the page shows labelled example data, unless the
   // merchant switched it off (?example=0).
-  const example = params.get("example") === "1" || (!hasData && params.get("example") !== "0");
+  const example =
+    params.get("example") === "1" ||
+    (!hasData && params.get("example") !== "0");
   return {
     range,
+    view,
     hasData,
     failed,
     example,
@@ -91,15 +100,29 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
 /* ---------- Bot ---------- */
 
-function botLines(summary: AnalyticsSummary, days: number, compare: StoreCompare, top?: WidgetStats): ElxBotLine[] {
+function botLines(
+  summary: AnalyticsSummary,
+  days: number,
+  compare: StoreCompare,
+  top?: WidgetStats,
+): ElxBotLine[] {
   const { totals, previous, currency } = summary;
   if (totals.views === 0)
     return [
-      { text: "No numbers yet. As soon as shoppers see your sections, I'll tell you how they're doing.", pose: "think" },
-      { text: "Tip: add a section to your theme, then come back in a day or two.", pose: "point" },
+      {
+        text: "No numbers yet. As soon as shoppers see your sections, I'll tell you how they're doing.",
+        pose: "think",
+      },
+      {
+        text: "Tip: add a section to your theme, then come back in a day or two.",
+        pose: "point",
+      },
     ];
   const lines: ElxBotLine[] = [
-    { text: `In the last ${days} days, shoppers saw your ELX sections ${num(totals.views)} times.`, pose: "wave" },
+    {
+      text: `In the last ${days} days, shoppers saw your ELX sections ${num(totals.views)} times.`,
+      pose: "wave",
+    },
   ];
   if (totals.orders > 0)
     lines.push({
@@ -107,28 +130,45 @@ function botLines(summary: AnalyticsSummary, days: number, compare: StoreCompare
       pose: "celebrate",
     });
   if (compare.times !== null && compare.times > 1.05)
-    lines.push({ text: `They bought ${timesLabel(compare.times)} as often as shoppers who didn't see one!`, pose: "cheer" });
+    lines.push({
+      text: `They bought ${timesLabel(compare.times)} as often as shoppers who didn't see one!`,
+      pose: "cheer",
+    });
   const delta = change(totals.revenue, previous.revenue);
   if (delta !== null && delta > 0.005)
-    lines.push({ text: `That's ${percent(delta)} more revenue than the ${days} days before.`, pose: "dance" });
+    lines.push({
+      text: `That's ${percent(delta)} more revenue than the ${days} days before.`,
+      pose: "dance",
+    });
   if (top && top.totals.revenue > 0)
-    lines.push({ text: `${top.name} is your top earner: ${money(top.totals.revenue, currency)}.`, pose: "point" });
-  lines.push({ text: "Want proof a section causes it? Run an A/B test and I'll keep score.", pose: "think" });
+    lines.push({
+      text: `${top.name} is your top earner: ${money(top.totals.revenue, currency)}.`,
+      pose: "point",
+    });
+  lines.push({
+    text: "Want proof a section causes it? Run an A/B test and I'll keep score.",
+    pose: "think",
+  });
   return lines;
 }
 
 /* ---------- Page ---------- */
 
 export default function Analytics() {
-  const { range, hasData, failed, example, summary, pixel, widgetCount } = useLoaderData<typeof loader>();
+  const { range, view, failed, example, summary, pixel, widgetCount } =
+    useLoaderData<typeof loader>();
   const navigation = useNavigation();
   const [params] = useSearchParams();
-  const loading = navigation.state === "loading" && navigation.location?.pathname === "/app/analytics";
+  const loading =
+    navigation.state === "loading" &&
+    navigation.location?.pathname === "/app/analytics";
   const days = RANGES.find((item) => item.id === range)?.days ?? 30;
 
   const href = (next: Record<string, string | null>) => {
     const search = new URLSearchParams(params);
-    Object.entries(next).forEach(([key, value]) => (value === null ? search.delete(key) : search.set(key, value)));
+    Object.entries(next).forEach(([key, value]) =>
+      value === null ? search.delete(key) : search.set(key, value),
+    );
     const query = search.toString();
     return `/app/analytics${query ? `?${query}` : ""}`;
   };
@@ -138,7 +178,10 @@ export default function Analytics() {
       <s-button slot="primary-action" variant="primary" href="/app/ab-tests">
         A/B tests
       </s-button>
-      <div className={`pv-stack pv-home pv-an${loading ? " is-loading" : ""}`} aria-busy={loading}>
+      <div
+        className={`pv-stack pv-home pv-an${loading ? " is-loading" : ""}`}
+        aria-busy={loading}
+      >
         <div className="pv-an-bar">
           <div>
             <span className="pv-an-eyebrow">
@@ -147,17 +190,15 @@ export default function Analytics() {
             <h2 className="pv-an-bar__title">How your ELX sections perform</h2>
           </div>
           <div className="pv-an-bar__tools">
-            {!hasData && (
-              <Link
-                to={href({ example: example ? "0" : null })}
-                className={`pv-an-example${example ? " is-on" : ""}`}
-                role="switch"
-                aria-checked={example}
-                preventScrollReset
-              >
-                <i aria-hidden="true" /> Example data
-              </Link>
-            )}
+            <Link
+              to={href({ example: example ? "0" : "1" })}
+              className={`pv-an-example${example ? " is-on" : ""}`}
+              role="switch"
+              aria-checked={example}
+              preventScrollReset
+            >
+              <i aria-hidden="true" /> Example data
+            </Link>
             <nav className="pv-an-range" aria-label="Period">
               {RANGES.map((item) => (
                 <Link
@@ -170,23 +211,37 @@ export default function Analytics() {
                   {item.label}
                 </Link>
               ))}
-              {loading && <s-spinner size="base" accessibilityLabel="Loading" />}
+              {loading && (
+                <s-spinner size="base" accessibilityLabel="Loading" />
+              )}
             </nav>
           </div>
         </div>
 
+        {summary && <ViewTabs view={view} summary={summary} href={href} />}
+
         {failed && (
           <s-banner tone="critical" heading="Your numbers couldn't load">
-            Something went wrong on our side. Reload the page in a minute; your data is safe.
+            Something went wrong on our side. Reload the page in a minute; your
+            data is safe.
           </s-banner>
         )}
         {example && (
           <s-banner tone="info" heading="Example data">
-            You&apos;re looking at example data. Real numbers appear as soon as shoppers see your sections.
+            You&apos;re looking at example data. Real numbers appear as soon as
+            shoppers see your sections. Switch &quot;Example data&quot; off to
+            see your own.
           </s-banner>
         )}
         {!example && pixel !== "active" && !failed && (
-          <s-banner tone="warning" heading={pixel === "missing" ? "Tracking isn't set up yet" : "Tracking stopped working"}>
+          <s-banner
+            tone="warning"
+            heading={
+              pixel === "missing"
+                ? "Tracking isn't set up yet"
+                : "Tracking stopped working"
+            }
+          >
             {pixel === "missing"
               ? "Open the app once more to finish setup. Until then we can't count views or orders."
               : "We couldn't receive data from your store recently. Open the app once more to repair it. Still stuck? Write to us from the Help page."}
@@ -194,26 +249,89 @@ export default function Analytics() {
         )}
 
         {summary && (!failed || example) ? (
-          <Dashboard summary={summary} days={days} example={example} widgetCount={widgetCount} />
+          view === "tests" ? (
+            <TestsDashboard summary={summary} days={days} example={example} />
+          ) : (
+            <Dashboard
+              summary={summary}
+              days={days}
+              example={example}
+              widgetCount={widgetCount}
+            />
+          )
         ) : (
           !failed && <EmptyState />
         )}
 
-        <MetricExplainer />
+        {view === "performance" && <MetricExplainer />}
       </div>
     </s-page>
+  );
+}
+
+/** Two separate views: always-on performance, and what the A/B tests proved. */
+function ViewTabs({
+  view,
+  summary,
+  href,
+}: {
+  view: "performance" | "tests";
+  summary: AnalyticsSummary;
+  href: (next: Record<string, string | null>) => string;
+}) {
+  const running = summary.widgets.filter((w) => w.test.status !== "off");
+  const winners = running.filter((w) => statusOf(w.test) === "winning").length;
+  const tabs = [
+    {
+      id: "performance" as const,
+      icon: "trend",
+      label: "Section performance",
+      sub: "Always on · no test needed",
+    },
+    {
+      id: "tests" as const,
+      icon: "flask",
+      label: "A/B test results",
+      sub: running.length
+        ? `${running.length} running · ${winners} ${winners === 1 ? "winner" : "winners"}`
+        : "Proof a section causes sales",
+    },
+  ];
+  return (
+    <nav className="pv-an-tabs" aria-label="Analytics view">
+      {tabs.map((tab) => (
+        <Link
+          key={tab.id}
+          to={href({ view: tab.id === "performance" ? null : tab.id })}
+          className={`pv-an-tab${view === tab.id ? " is-on" : ""}`}
+          aria-current={view === tab.id ? "page" : undefined}
+          preventScrollReset
+        >
+          <span className="pv-an-tab__icon">
+            <Icon name={tab.icon} size={18} />
+          </span>
+          <span>
+            <b>{tab.label}</b>
+            <small>{tab.sub}</small>
+          </span>
+        </Link>
+      ))}
+    </nav>
   );
 }
 
 function EmptyState() {
   return (
     <section className="pv-an-empty">
-      <ElxBotStage pose="think">No numbers yet. Add a section to your theme and I&apos;ll start counting.</ElxBotStage>
+      <ElxBotStage pose="think">
+        No numbers yet. Add a section to your theme and I&apos;ll start
+        counting.
+      </ElxBotStage>
       <div>
         <h3>Your results will show here</h3>
         <p>
-          Once shoppers see your ELX sections, you&apos;ll see how many saw them, how many clicked and the orders
-          they placed.
+          Once shoppers see your ELX sections, you&apos;ll see how many saw
+          them, how many clicked and the orders they placed.
         </p>
         <s-button variant="primary" href="/app/widgets" icon="arrow-right">
           Open my sections
@@ -238,11 +356,30 @@ function Dashboard({
   const compare = compareStore(store);
   const prevCompare = compareStore(previousStore);
   const sorted = useMemo(
-    () => [...summary.widgets].sort((a, b) => b.totals.revenue - a.totals.revenue || b.totals.views - a.totals.views),
+    () =>
+      [...summary.widgets].sort(
+        (a, b) =>
+          b.totals.revenue - a.totals.revenue ||
+          b.totals.views - a.totals.views,
+      ),
     [summary.widgets],
   );
-  const used = totals.views ? Math.min(1, totals.interactions / totals.views) : 0;
-  const insights = insightsOf(summary.widgets, compare, totals, previous.revenue, currency, days);
+  const used = totals.views
+    ? Math.min(1, totals.interactions / totals.views)
+    : 0;
+  const insights = insightsOf(
+    summary.widgets,
+    compare,
+    totals,
+    previous.revenue,
+    currency,
+    days,
+  );
+  const [params] = useSearchParams();
+  const testsQuery = new URLSearchParams({
+    ...Object.fromEntries(params),
+    view: "tests",
+  }).toString();
 
   return (
     <>
@@ -256,7 +393,8 @@ function Dashboard({
             <h2 id="pv-an-hero-title" className="pv-an-hero__title">
               {totals.orders > 0 ? (
                 <>
-                  Shoppers who saw your sections spent <span>{money(totals.revenue, currency)}</span>
+                  Shoppers who saw your sections spent{" "}
+                  <span>{money(totals.revenue, currency)}</span>
                 </>
               ) : totals.views === 0 ? (
                 <>
@@ -275,7 +413,8 @@ function Dashboard({
             </p>
             {compare.times !== null && compare.times > 1.05 && (
               <p className="pv-an-hero__share">
-                They bought <b>{timesLabel(compare.times)}</b> as often as shoppers who didn&apos;t see an ELX section.
+                They bought <b>{timesLabel(compare.times)}</b> as often as
+                shoppers who didn&apos;t see an ELX section.
               </p>
             )}
           </div>
@@ -321,7 +460,11 @@ function Dashboard({
           />
           <Kpi
             label="Used a section"
-            hint={totals.views ? `${percent(used, 1)} of shoppers who saw one` : "Clicks, taps and opens"}
+            hint={
+              totals.views
+                ? `${percent(used, 1)} of shoppers who saw one`
+                : "Clicks, taps and opens"
+            }
             tip={GLOSSARY.used}
             value={totals.interactions}
             previous={previous.interactions}
@@ -334,29 +477,537 @@ function Dashboard({
 
       {insights.length > 0 && <Insights items={insights} />}
 
-      <SeenVsNot compare={compare} previous={prevCompare} currency={currency} example={example} />
+      <SeenVsNot
+        compare={compare}
+        previous={prevCompare}
+        currency={currency}
+        example={example}
+      />
 
       <s-section>
         <div className="pv-an-card-head">
           <div>
             <span className="pv-an-eyebrow">Day by day</span>
-            <h3 className="pv-an-h3">Revenue and orders from shoppers who saw your sections</h3>
+            <h3 className="pv-an-h3">
+              Revenue and orders from shoppers who saw your sections
+            </h3>
           </div>
         </div>
-        <TrendChart series={summary.series} markers={summary.markers} currency={currency} rangeDays={days} />
+        <TrendChart
+          series={summary.series}
+          markers={summary.markers}
+          currency={currency}
+          rangeDays={days}
+        />
       </s-section>
 
-      <SectionTable widgets={sorted} currency={currency} unseenConv={compare.unseenConv} widgetCount={widgetCount} days={days} />
+      <SectionTable
+        widgets={sorted}
+        currency={currency}
+        unseenConv={compare.unseenConv}
+        widgetCount={widgetCount}
+        days={days}
+      />
+
+      <Link
+        to={`/app/analytics?${testsQuery}`}
+        className="pv-an-cta"
+        preventScrollReset
+      >
+        <span className="pv-an-cta__icon">
+          <Icon name="flask" size={20} />
+        </span>
+        <span>
+          <b>Want proof? See your A/B test results.</b>
+          <small>
+            These numbers compare shoppers who saw a section with shoppers who
+            didn&apos;t. A test hides a section from some shoppers at random, so
+            you know the section itself made the difference.
+          </small>
+        </span>
+        <Icon name="arrow" size={18} />
+      </Link>
+    </>
+  );
+}
+
+/* ---------- A/B test results (same layout as the performance view) ---------- */
+
+type TestRowData = {
+  widget: WidgetStats;
+  status: ReturnType<typeof statusOf>;
+  verdict: ReturnType<typeof verdictOf>;
+};
+
+const HEALTH_OF_TONE: Record<string, string> = {
+  win: "win",
+  lose: "warn",
+  wait: "wait",
+  even: "wait",
+  off: "",
+};
+const TEST_ORDER = {
+  winning: 0,
+  losing: 1,
+  no_difference: 2,
+  too_early: 3,
+  off: 4,
+} as const;
+
+function testBotLines(
+  rows: TestRowData[],
+  untested: WidgetStats[],
+  extraOrders: number,
+): ElxBotLine[] {
+  const winners = rows.filter((r) => r.status === "winning");
+  const losers = rows.filter((r) => r.status === "losing");
+  const early = rows.filter((r) => r.status === "too_early");
+  if (rows.length === 0)
+    return [
+      {
+        text: "No tests yet. Switch one on and I'll tell you if the section really brings orders.",
+        pose: "think",
+      },
+      {
+        text: "Tip: start with your busiest section, it gives an answer fastest.",
+        pose: "point",
+      },
+    ];
+  const lines: ElxBotLine[] = [
+    {
+      text: `You have ${rows.length} ${rows.length === 1 ? "test" : "tests"} running. I'm keeping score.`,
+      pose: "wave",
+    },
+  ];
+  if (winners[0])
+    lines.push({
+      text: `${winners[0].widget.name} is a proven winner: +${percent(winners[0].widget.test.lift ?? 0)} more orders!`,
+      pose: "celebrate",
+    });
+  if (extraOrders >= 1)
+    lines.push({
+      text: `Your winners brought about ${num(extraOrders)} extra orders so far.`,
+      pose: "dance",
+    });
+  if (losers[0])
+    lines.push({
+      text: `${losers[0].widget.name} isn't helping. Try another style or turn it off.`,
+      pose: "think",
+    });
+  if (early[0])
+    lines.push({
+      text: `${early[0].widget.name} needs a few more visitors before I can tell.`,
+      pose: "point",
+    });
+  if (untested[0])
+    lines.push({
+      text: `Next up? ${untested[0].name} is ready for a test.`,
+      pose: "point",
+    });
+  return lines;
+}
+
+function testInsights(rows: TestRowData[], untested: WidgetStats[]): Insight[] {
+  const items: Insight[] = rows.map(({ widget, status, verdict }) => {
+    const href = `/app/ab-tests?focus=${widget.id}`;
+    if (status === "winning")
+      return {
+        tone: "win",
+        icon: "trophy",
+        title: `${widget.name} is winning`,
+        text: verdict.text,
+        href,
+        cta: "See test",
+      };
+    if (status === "losing")
+      return {
+        tone: "warn",
+        icon: "trend",
+        title: `${widget.name} isn't helping`,
+        text: verdict.text,
+        href,
+        cta: "See test",
+      };
+    if (status === "no_difference")
+      return {
+        tone: "info",
+        icon: "users",
+        title: `${widget.name}: no clear difference`,
+        text: verdict.text,
+        href,
+        cta: "See test",
+      };
+    return {
+      tone: "info",
+      icon: "clock",
+      title: `${widget.name}: too early`,
+      text: verdict.text,
+      href,
+      cta: "See test",
+    };
+  });
+  for (const widget of untested) {
+    if (items.length >= 4) break;
+    items.push({
+      tone: "good",
+      icon: "flask",
+      title: `Ready to test: ${widget.name}`,
+      text:
+        widget.totals.views > 0
+          ? `${num(widget.totals.views)} shopper views lately, enough to start a test.`
+          : "Add it to your theme first, then switch its test on.",
+      href: `/app/ab-tests?focus=${widget.id}`,
+      cta: "Test it",
+    });
+  }
+  return items.slice(0, 4);
+}
+
+function TestsDashboard({
+  summary,
+  days,
+  example,
+}: {
+  summary: AnalyticsSummary;
+  days: number;
+  example: boolean;
+}) {
+  const { currency, totals } = summary;
+  const rows: TestRowData[] = summary.widgets
+    .filter((w) => w.test.status !== "off")
+    .map((widget) => ({
+      widget,
+      status: statusOf(widget.test),
+      verdict: verdictOf(widget.test),
+    }))
+    .sort((a, b) => TEST_ORDER[a.status] - TEST_ORDER[b.status]);
+  const untested = summary.widgets
+    .filter((w) => w.test.status === "off")
+    .sort((a, b) => b.totals.views - a.totals.views);
+  const decided = rows.filter(
+    (r) =>
+      r.status === "winning" ||
+      r.status === "losing" ||
+      r.status === "no_difference",
+  );
+  const winners = rows.filter((r) => r.status === "winning");
+  const early = rows.filter((r) => r.status === "too_early");
+  const avgLift = winners.length
+    ? winners.reduce((sum, r) => sum + (r.widget.test.lift ?? 0), 0) /
+      winners.length
+    : 0;
+  const extraOrders = winners.reduce(
+    (sum, { widget: { test } }) =>
+      sum +
+      Math.max(
+        0,
+        (test.showConversion - test.holdConversion) * test.showVisitors,
+      ),
+    0,
+  );
+  const aov = totals.orders ? totals.revenue / totals.orders : 0;
+  const best = winners[0]?.widget;
+
+  return (
+    <>
+      <section className="pv-an-hero" aria-labelledby="pv-an-tests-title">
+        <div className="pv-an-hero__main">
+          <div className="pv-an-hero__copy">
+            <span className="pv-hero2__hello">
+              <i aria-hidden="true" />
+              {example ? "Example · " : ""}A/B tests on your store
+            </span>
+            <h2 id="pv-an-tests-title" className="pv-an-hero__title">
+              {winners.length > 0 ? (
+                <>
+                  {winners.length}{" "}
+                  {winners.length === 1 ? "section is" : "sections are"} proven
+                  to bring <span>+{percent(avgLift)} more orders</span>
+                </>
+              ) : rows.length > 0 ? (
+                <>
+                  Your tests are <span>running</span>
+                </>
+              ) : (
+                <>
+                  Prove what works, <span>on your own store</span>
+                </>
+              )}
+            </h2>
+            <p className="pv-an-hero__lead">
+              {rows.length
+                ? `${rows.length} ${rows.length === 1 ? "test" : "tests"} running, ${untested.length} ${untested.length === 1 ? "section" : "sections"} not tested yet. `
+                : ""}
+              Each test hides a section from a random group of shoppers, so any
+              difference in orders is caused by the section itself.
+            </p>
+            {best && (
+              <p className="pv-an-hero__share">
+                With <b>{best.name}</b> showing, shoppers bought{" "}
+                <b>+{percent(best.test.lift ?? 0)}</b> more often,{" "}
+                {percent(best.test.confidence ?? 0)} sure.
+              </p>
+            )}
+          </div>
+          <div className="pv-an-hero__stage">
+            <ElxBotStage lines={testBotLines(rows, untested, extraOrders)} />
+          </div>
+        </div>
+        <dl className="pv-an-kpis">
+          <Kpi
+            label="Extra revenue from winners"
+            hint={
+              aov
+                ? `Extra orders × your ${money(aov, currency)} average order`
+                : "Caused by your winning sections"
+            }
+            tip="Orders the winning sections caused (shown group vs hidden group), valued at your average order. An estimate."
+            value={extraOrders * aov}
+            format={(n) => money(n, currency)}
+            days={days}
+            accent
+            icon="trend"
+          />
+          <Kpi
+            label="Extra orders"
+            hint="Caused by the winners so far"
+            tip="How many more orders the shown group placed than the hidden group would have, for winning tests."
+            value={extraOrders}
+            format={num}
+            days={days}
+            icon="cart"
+          />
+          <Kpi
+            label="Average lift"
+            hint={
+              winners.length
+                ? "More orders when a winner shows"
+                : "Shows up with your first winner"
+            }
+            tip="How much more often shoppers bought when a winning section showed, averaged over your winners."
+            value={avgLift}
+            format={(n) => (n > 0 ? `+${percent(n)}` : "0%")}
+            days={days}
+            icon="award"
+          />
+          <Kpi
+            label="Tests running"
+            hint={`${winners.length} winning · ${early.length} too early`}
+            tip="Sections with an A/B test switched on right now."
+            value={rows.length}
+            format={num}
+            days={days}
+            icon="flask"
+          />
+        </dl>
+      </section>
+
+      {rows.length + untested.length > 0 && (
+        <Insights items={testInsights(rows, untested)} />
+      )}
+
+      <section className="pv-an-vs" aria-labelledby="pv-an-tvs-title">
+        <div className="pv-an-card-head">
+          <div>
+            <span className="pv-an-eyebrow">
+              <Icon name="users" size={13} /> Shown vs hidden
+            </span>
+            <h3 id="pv-an-tvs-title" className="pv-an-h3">
+              How often each group bought
+            </h3>
+            <p className="pv-an-sub">
+              Shoppers are split at random. The only difference between the two
+              groups is the section.
+            </p>
+          </div>
+        </div>
+        {decided.length ? (
+          <div className="pv-an-pairs">
+            {decided.map(({ widget, status }) => (
+              <PairBar
+                key={widget.id}
+                label={widget.name}
+                tip={`${num(widget.test.showVisitors)} shoppers saw it, ${num(widget.test.holdVisitors)} didn't.`}
+                seen={widget.test.showConversion}
+                unseen={widget.test.holdConversion}
+                format={(n) => percent(n, 1)}
+                previous={null}
+                who={["Shown", "Hidden"]}
+                suffix="when shown"
+                flat={status === "no_difference"}
+              />
+            ))}
+          </div>
+        ) : (
+          <p className="pv-an-none pv-an-none--soft">
+            {rows.length
+              ? "Your tests need a little more data. Results show here as soon as a test has an answer."
+              : "Start a test and the two groups appear here."}
+          </p>
+        )}
+        <p className="pv-an-fine">
+          <Icon name="check-circle" size={12} /> We call a winner only when
+          we&apos;re at least 95% sure, and only after each group has{" "}
+          {MIN_VISITORS}+ visitors. Early numbers jump around, so too-early
+          tests aren&apos;t shown here.
+        </p>
+      </section>
+
+      <section className="pv-an-table" aria-labelledby="pv-an-ttable-title">
+        <div className="pv-an-card-head">
+          <div>
+            <span className="pv-an-eyebrow">
+              <Icon name="flask" size={13} /> By test
+            </span>
+            <h3 id="pv-an-ttable-title" className="pv-an-h3">
+              How each test is doing
+            </h3>
+            <p className="pv-an-sub">
+              Click a test to manage it: change the split or switch it off.
+            </p>
+          </div>
+        </div>
+        {rows.length === 0 ? (
+          <div className="pv-an-none">
+            <p>No tests yet. Pick a section and switch its test on.</p>
+            <s-button href="/app/ab-tests">Start a test</s-button>
+          </div>
+        ) : (
+          <div className="pv-ap" role="table" aria-label="Results by test">
+            <div className="pv-ap__row pv-ap__row--head" role="row">
+              <span role="columnheader">Section</span>
+              <span role="columnheader">Shown</span>
+              <span role="columnheader">Hidden</span>
+              <span role="columnheader">Bought, shown</span>
+              <span role="columnheader">Bought, hidden</span>
+              <span role="columnheader">Lift</span>
+              <span role="columnheader">Sure</span>
+              <span role="columnheader">Running</span>
+            </div>
+            {rows.map(({ widget, status, verdict }) => {
+              const test = widget.test;
+              const hasAnswer = status !== "too_early";
+              const ran = test.startedAt
+                ? Math.max(
+                    1,
+                    Math.round(
+                      (Date.now() - new Date(test.startedAt).getTime()) / 864e5,
+                    ),
+                  )
+                : null;
+              return (
+                <Link
+                  key={widget.id}
+                  to={`/app/ab-tests?focus=${widget.id}`}
+                  className="pv-ap__row"
+                  role="row"
+                  aria-label={`${widget.name}: manage test`}
+                >
+                  <span role="cell" className="pv-ap__name">
+                    <span className="pv-an-row__icon">
+                      <Icon name={widget.icon} size={17} />
+                    </span>
+                    <span>
+                      <b>{widget.name}</b>
+                      <span
+                        className={`pv-ap__health is-${HEALTH_OF_TONE[verdict.tone]}`}
+                        title={verdict.text}
+                      >
+                        {verdict.label}
+                      </span>
+                    </span>
+                  </span>
+                  <span role="cell" data-label="Shown">
+                    {num(test.showVisitors)}
+                    <small>{test.split}% group</small>
+                  </span>
+                  <span role="cell" data-label="Hidden">
+                    {num(test.holdVisitors)}
+                    <small>{100 - test.split}% group</small>
+                  </span>
+                  <span role="cell" data-label="Bought, shown">
+                    {hasAnswer ? (
+                      percent(test.showConversion, 1)
+                    ) : (
+                      <span className="pv-ap__dash">—</span>
+                    )}
+                  </span>
+                  <span role="cell" data-label="Bought, hidden">
+                    {hasAnswer ? (
+                      percent(test.holdConversion, 1)
+                    ) : (
+                      <span className="pv-ap__dash">—</span>
+                    )}
+                  </span>
+                  <span role="cell" data-label="Lift">
+                    {hasAnswer && test.lift !== null ? (
+                      <span
+                        className={`pv-ap__times ${status === "winning" ? "is-up" : status === "losing" ? "is-down" : ""}`}
+                      >
+                        {test.lift >= 0 ? "+" : "−"}
+                        {percent(Math.abs(test.lift))}
+                      </span>
+                    ) : (
+                      <span className="pv-ap__dash">—</span>
+                    )}
+                  </span>
+                  <span role="cell" data-label="Sure">
+                    {hasAnswer && test.confidence !== null ? (
+                      percent(
+                        status === "losing"
+                          ? 1 - test.confidence
+                          : test.confidence,
+                      )
+                    ) : (
+                      <span className="pv-ap__dash">—</span>
+                    )}
+                  </span>
+                  <span role="cell" data-label="Running">
+                    {ran ? `${ran} ${ran === 1 ? "day" : "days"}` : "—"}
+                    {test.startedAt && (
+                      <small>since {dayLabel(test.startedAt)}</small>
+                    )}
+                  </span>
+                </Link>
+              );
+            })}
+            {untested.length > 0 && (
+              <details className="pv-ap-unseen">
+                <summary>
+                  <Icon name="flask" size={14} />
+                  <span>
+                    <b>{untested.length} not tested yet</b> · switch a test on
+                    to find out whether{" "}
+                    {untested.length === 1 ? "it brings" : "they bring"} you
+                    more orders.
+                  </span>
+                </summary>
+                <div className="pv-ap-unseen__list">
+                  {untested.map((widget) => (
+                    <Link
+                      key={widget.id}
+                      to={`/app/ab-tests?focus=${widget.id}`}
+                      className="pv-ap-unseen__item"
+                    >
+                      <Icon name={widget.icon} size={14} /> {widget.name}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            )}
+          </div>
+        )}
+      </section>
 
       <Link to="/app/ab-tests" className="pv-an-cta">
         <span className="pv-an-cta__icon">
           <Icon name="flask" size={20} />
         </span>
         <span>
-          <b>Want proof? Run an A/B test.</b>
+          <b>Manage your tests</b>
           <small>
-            These numbers compare shoppers who saw a section with shoppers who didn&apos;t. A test hides a section from
-            some shoppers at random, so you know the section itself made the difference.
+            Start or stop a test, or change how many shoppers see the section.
+            50% gives an answer fastest.
           </small>
         </span>
         <Icon name="arrow" size={18} />
@@ -399,6 +1050,9 @@ function PairBar({
   unseen,
   format,
   previous,
+  who = ["Saw ELX", "Didn\u2019t"],
+  suffix = "with ELX",
+  flat = false,
 }: {
   label: string;
   tip: string;
@@ -406,6 +1060,11 @@ function PairBar({
   unseen: number | null;
   format: (n: number) => string;
   previous: number | null;
+  /** Row labels: the group that saw the section, then the other one. */
+  who?: [string, string];
+  suffix?: string;
+  /** No real difference (an A/B test without a clear answer): a grey pill, not green or red. */
+  flat?: boolean;
 }) {
   if (seen === null || unseen === null) return null;
   const top = Math.max(seen, unseen, 1e-9);
@@ -418,21 +1077,23 @@ function PairBar({
           {label} <Tip text={tip} label={label} />
         </span>
         {lift !== null && Math.abs(lift) >= 0.01 && (
-          <span className={`pv-an-pair__lift ${lift > 0 ? "is-up" : "is-down"}`}>
+          <span
+            className={`pv-an-pair__lift ${flat ? "is-flat" : lift > 0 ? "is-up" : "is-down"}`}
+          >
             {lift > 0 ? "+" : "−"}
-            {percent(Math.abs(lift))} with ELX
+            {percent(Math.abs(lift))} {suffix}
           </span>
         )}
       </div>
       <div className="pv-an-pair__row">
-        <span className="pv-an-pair__who">Saw ELX</span>
+        <span className="pv-an-pair__who">{who[0]}</span>
         <span className="pv-an-pair__track">
           <i className="is-seen" style={{ width: `${(seen / top) * 100}%` }} />
         </span>
         <b>{format(seen)}</b>
       </div>
       <div className="pv-an-pair__row">
-        <span className="pv-an-pair__who">Didn&apos;t</span>
+        <span className="pv-an-pair__who">{who[1]}</span>
         <span className="pv-an-pair__track">
           <i style={{ width: `${(unseen / top) * 100}%` }} />
         </span>
@@ -440,7 +1101,8 @@ function PairBar({
       </div>
       {prevDelta !== null && Math.abs(prevDelta) >= 0.005 && (
         <small className="pv-an-pair__prev">
-          {prevDelta > 0 ? "▲" : "▼"} {percent(Math.abs(prevDelta))} vs previous period (saw ELX)
+          {prevDelta > 0 ? "▲" : "▼"} {percent(Math.abs(prevDelta))} vs previous
+          period (saw ELX)
         </small>
       )}
     </div>
@@ -471,7 +1133,8 @@ function SeenVsNot({
               : "How shoppers who saw ELX compare"}
           </h3>
           <p className="pv-an-sub">
-            Your whole store, split in two: shoppers who saw at least one ELX section, and shoppers who didn&apos;t.
+            Your whole store, split in two: shoppers who saw at least one ELX
+            section, and shoppers who didn&apos;t.
           </p>
         </div>
       </div>
@@ -510,8 +1173,9 @@ function SeenVsNot({
         </p>
       )}
       <p className="pv-an-fine">
-        <Icon name="search" size={12} /> Shoppers who see a section may already be keener to buy, so this shows a link,
-        not proof. An <Link to="/app/ab-tests">A/B test</Link> gives proof.
+        <Icon name="search" size={12} /> Shoppers who see a section may already
+        be keener to buy, so this shows a link, not proof. An{" "}
+        <Link to="/app/ab-tests">A/B test</Link> gives proof.
       </p>
     </section>
   );
@@ -565,8 +1229,14 @@ function SectionTable({
       })
       .sort((a, b) => {
         const value = (row: typeof a) =>
-          sort === "revenue" ? row.widget.totals.revenue : sort === "viewers" ? row.m.viewers : (row.m[sort] ?? -1);
-        return value(b) - value(a) || b.widget.totals.views - a.widget.totals.views;
+          sort === "revenue"
+            ? row.widget.totals.revenue
+            : sort === "viewers"
+              ? row.m.viewers
+              : (row.m[sort] ?? -1);
+        return (
+          value(b) - value(a) || b.widget.totals.views - a.widget.totals.views
+        );
       });
   }, [widgets, unseenConv, sort]);
   const seenRows = rows.filter((row) => row.m.viewers > 0);
@@ -587,14 +1257,20 @@ function SectionTable({
           <h3 id="pv-an-table-title" className="pv-an-h3">
             How each section performs
           </h3>
-          <p className="pv-an-sub">Tracked automatically, no test needed. Click a section for its full story.</p>
+          <p className="pv-an-sub">
+            Tracked automatically, no test needed. Click a section for its full
+            story.
+          </p>
         </div>
         <label className="pv-an-sort">
           <span>Sort by</span>
-          <select value={sort} onChange={(event) => {
+          <select
+            value={sort}
+            onChange={(event) => {
               setSort(event.target.value as SortKey);
               setTablePage(1);
-            }}>
+            }}
+          >
             {COLUMNS.map((column) => (
               <option key={column.key} value={column.key}>
                 {column.label}
@@ -615,11 +1291,19 @@ function SectionTable({
           </s-button>
         </div>
       ) : (
-        <div className="pv-ap" role="table" aria-label={`Results by section, last ${days} days`}>
+        <div
+          className="pv-ap"
+          role="table"
+          aria-label={`Results by section, last ${days} days`}
+        >
           <div className="pv-ap__row pv-ap__row--head" role="row">
             <span role="columnheader">Section</span>
             {COLUMNS.map((column) => (
-              <span role="columnheader" key={column.key} aria-sort={sort === column.key ? "descending" : undefined}>
+              <span
+                role="columnheader"
+                key={column.key}
+                aria-sort={sort === column.key ? "descending" : undefined}
+              >
                 <button
                   type="button"
                   className={`pv-ap__sort${sort === column.key ? " is-on" : ""}`}
@@ -650,7 +1334,10 @@ function SectionTable({
                 </span>
                 <span>
                   <b>{widget.name}</b>
-                  <span className={`pv-ap__health is-${health.tone}`} title={health.tip}>
+                  <span
+                    className={`pv-ap__health is-${health.tone}`}
+                    title={health.tip}
+                  >
                     <Icon name={health.icon} size={11} /> {health.label}
                   </span>
                 </span>
@@ -659,47 +1346,77 @@ function SectionTable({
                 {num(m.viewers)}
               </span>
               <span role="cell" data-label="Used it">
-                {m.used === null ? <span className="pv-ap__dash">—</span> : percent(m.used, 1)}
-                {m.used !== null && <small>{num(widget.totals.interactions)}</small>}
+                {m.used === null ? (
+                  <span className="pv-ap__dash">—</span>
+                ) : (
+                  percent(m.used, 1)
+                )}
+                {m.used !== null && (
+                  <small>{num(widget.totals.interactions)}</small>
+                )}
               </span>
               <span role="cell" data-label="Bought">
-                {m.conversion === null ? <span className="pv-ap__dash">—</span> : percent(m.conversion, 1)}
+                {m.conversion === null ? (
+                  <span className="pv-ap__dash">—</span>
+                ) : (
+                  percent(m.conversion, 1)
+                )}
                 <small>
-                  {num(widget.totals.orders)} {widget.totals.orders === 1 ? "order" : "orders"}
+                  {num(widget.totals.orders)}{" "}
+                  {widget.totals.orders === 1 ? "order" : "orders"}
                 </small>
               </span>
               <span role="cell" data-label="Revenue" className="pv-an-row__rev">
                 <b>{money(widget.totals.revenue, currency)}</b>
                 {widget.totals.revenue > 0 && (
                   <span className="pv-an-row__bar" aria-hidden="true">
-                    <i style={{ width: `${(widget.totals.revenue / maxRevenue) * 100}%` }} />
+                    <i
+                      style={{
+                        width: `${(widget.totals.revenue / maxRevenue) * 100}%`,
+                      }}
+                    />
                   </span>
                 )}
               </span>
               <span role="cell" data-label="Per visitor">
-                {m.rpv === null ? <span className="pv-ap__dash">—</span> : money(m.rpv, currency, true)}
-                {m.aov !== null && <small>{money(m.aov, currency)} avg order</small>}
+                {m.rpv === null ? (
+                  <span className="pv-ap__dash">—</span>
+                ) : (
+                  money(m.rpv, currency, true)
+                )}
+                {m.aov !== null && (
+                  <small>{money(m.aov, currency)} avg order</small>
+                )}
               </span>
               <span role="cell" data-label="vs no ELX">
                 {m.times === null ? (
                   <span className="pv-ap__dash">—</span>
                 ) : (
-                  <span className={`pv-ap__times ${m.times >= 1.05 ? "is-up" : m.times < 0.95 ? "is-down" : ""}`}>
+                  <span
+                    className={`pv-ap__times ${m.times >= 1.05 ? "is-up" : m.times < 0.95 ? "is-down" : ""}`}
+                  >
                     {timesLabel(m.times)}
                   </span>
                 )}
               </span>
               <span role="cell" data-label="Trend" className="pv-ap__spark">
                 {widget.series.some((point) => point.revenue > 0) ? (
-                  <Sparkline series={widget.series} label={`${widget.name}: daily revenue trend`} />
+                  <Sparkline
+                    series={widget.series}
+                    label={`${widget.name}: daily revenue trend`}
+                  />
                 ) : (
-                  <span className="pv-ap__dash" title="No revenue yet">—</span>
+                  <span className="pv-ap__dash" title="No revenue yet">
+                    —
+                  </span>
                 )}
               </span>
             </Link>
           ))}
           {seenRows.length === 0 && (
-            <p className="pv-ap__empty">No shopper has seen a section in this period yet.</p>
+            <p className="pv-ap__empty">
+              No shopper has seen a section in this period yet.
+            </p>
           )}
           {tablePages > 1 && (
             <Pager
@@ -710,7 +1427,9 @@ function SectionTable({
               shown={shown.length}
               onPage={(n) => {
                 setTablePage(n);
-                document.getElementById("pv-an-table-title")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                document
+                  .getElementById("pv-an-table-title")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
             />
           )}
@@ -719,13 +1438,18 @@ function SectionTable({
               <summary>
                 <Icon name="eye" size={14} />
                 <span>
-                  <b>{unseen.length} not seen yet</b> · no shopper saw {unseen.length === 1 ? "it" : "them"} in this
-                  period. Check they&apos;re on your theme with the right section ID.
+                  <b>{unseen.length} not seen yet</b> · no shopper saw{" "}
+                  {unseen.length === 1 ? "it" : "them"} in this period. Check
+                  they&apos;re on your theme with the right section ID.
                 </span>
               </summary>
               <div className="pv-ap-unseen__list">
                 {unseen.map(({ widget }) => (
-                  <Link key={widget.id} to={`/app/analytics/${widget.id}`} className="pv-ap-unseen__item">
+                  <Link
+                    key={widget.id}
+                    to={`/app/analytics/${widget.id}`}
+                    className="pv-ap-unseen__item"
+                  >
                     <Icon name={widget.icon} size={14} /> {widget.name}
                   </Link>
                 ))}
@@ -740,14 +1464,17 @@ function SectionTable({
 
 export function ErrorBoundary() {
   const error = useRouteError();
-  if (isRouteErrorResponse(error) || error instanceof Response) return boundary.error(error);
+  if (isRouteErrorResponse(error) || error instanceof Response)
+    return boundary.error(error);
   return (
     <s-page heading="Analytics">
       <s-banner tone="critical" heading="Your numbers couldn't load">
-        Something went wrong while building this page. Reload in a minute; your data is safe.
+        Something went wrong while building this page. Reload in a minute; your
+        data is safe.
       </s-banner>
     </s-page>
   );
 }
 
-export const headers: HeadersFunction = (headersArgs) => boundary.headers(headersArgs);
+export const headers: HeadersFunction = (headersArgs) =>
+  boundary.headers(headersArgs);

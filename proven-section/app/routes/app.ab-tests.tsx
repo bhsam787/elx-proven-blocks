@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { timeAgo } from "../utils/time";
 import type { ActionFunctionArgs, HeadersFunction, LoaderFunctionArgs } from "react-router";
 import { isRouteErrorResponse, Link, useFetcher, useLoaderData, useRouteError, useSearchParams } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
@@ -10,7 +11,6 @@ import {
   sampleAnalyticsSummary,
   setWidgetTest,
   type AnalyticsSummary,
-  type TestResult,
   type WidgetStats,
 } from "../services/analytics.server";
 import { findSection } from "../sections/catalog";
@@ -54,10 +54,18 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   }
   // Example results on request (clearly labelled), to show what a test looks like.
   const example = new URL(request.url).searchParams.get("example") === "1";
+  // Last change per section: created, edited/saved, or a test switched on or off.
+  const changedAt = new Map(
+    shop.widgets.map((widget) => {
+      const times = [widget.createdAt, widget.updatedAt, widget.testStartedAt].filter((t): t is Date => !!t);
+      return [widget.id, new Date(Math.max(...times.map((t) => t.getTime()))).toISOString()];
+    }),
+  );
+  const widgets = (example ? sampleAnalyticsSummary("30d", infos) : summary)?.widgets ?? [];
   return {
     failed,
     example,
-    widgets: (example ? sampleAnalyticsSummary("30d", infos) : summary)?.widgets ?? [],
+    widgets: widgets.map((widget) => ({ ...widget, changedAt: changedAt.get(widget.id) ?? null })),
     count: infos.length,
   };
 };
@@ -87,7 +95,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   return { ok: true as const, message: on ? "Test started" : "Test stopped" };
 };
 
-function TestRow({ widget, disabled, focus }: { widget: WidgetStats; disabled: boolean; focus: boolean }) {
+function TestRow({ widget, disabled, focus }: { widget: WidgetStats & { changedAt: string | null }; disabled: boolean; focus: boolean }) {
   const fetcher = useFetcher<typeof action>();
   const pending = fetcher.state !== "idle";
   const on = pending ? fetcher.formData?.get("on") === "1" : widget.test.status !== "off";
@@ -116,6 +124,11 @@ function TestRow({ widget, disabled, focus }: { widget: WidgetStats; disabled: b
           <b>{widget.name}</b>
           <code>{widget.code}</code>
           <span className={`pv-an-verdict is-${verdict.tone}`}>{verdict.label}</span>
+          {widget.changedAt && (
+            <span className="pv-an-test__when" title={new Date(widget.changedAt).toLocaleString()}>
+              Updated {timeAgo(widget.changedAt)}
+            </span>
+          )}
         </div>
         <p>
           {status === "off"
@@ -193,7 +206,6 @@ function TestRow({ widget, disabled, focus }: { widget: WidgetStats; disabled: b
 }
 
 
-const TEST_ORDER: TestResult["status"][] = ["winning", "losing", "no_difference", "too_early", "off"];
 
 export default function AbTests() {
   const { failed, example, widgets, count } = useLoaderData<typeof loader>();
@@ -202,11 +214,8 @@ export default function AbTests() {
   useEffect(() => {
     if (focus) document.getElementById(`test-${focus}`)?.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [focus]);
-  const ordered = [...widgets].sort(
-    (a, b) =>
-      TEST_ORDER.indexOf(statusOf(a.test)) - TEST_ORDER.indexOf(statusOf(b.test)) ||
-      b.totals.views - a.totals.views,
-  );
+  // Most recently created, edited or tested first.
+  const ordered = [...widgets].sort((a, b) => (b.changedAt ?? "").localeCompare(a.changedAt ?? "") || b.totals.views - a.totals.views);
   // 10 per page; a ?focus= section opens on its own page.
   const PER_PAGE = 10;
   const pages = Math.max(1, Math.ceil(ordered.length / PER_PAGE));
@@ -307,9 +316,15 @@ export default function AbTests() {
                 Pick who sees the section during the test (50% gives an answer fastest), then switch it on.
               </p>
             </div>
-            {!example && running.length === 0 && count > 0 && (
-              <Link to="/app/ab-tests?example=1" className="pv-an-more">
-                See an example
+            {count > 0 && (
+              <Link
+                to={example ? "/app/ab-tests" : "/app/ab-tests?example=1"}
+                className={`pv-an-example${example ? " is-on" : ""}`}
+                role="switch"
+                aria-checked={example}
+                preventScrollReset
+              >
+                <i aria-hidden="true" /> Example data
               </Link>
             )}
           </div>

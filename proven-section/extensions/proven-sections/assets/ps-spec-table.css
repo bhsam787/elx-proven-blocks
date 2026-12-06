@@ -1,0 +1,175 @@
+/* Specifications Table: one column of label / value rows, grouped under
+   headings, zebra rows. Stacks label over value in very narrow columns. */
+.ps-spec {
+  container-type: inline-size;
+  --ps-pad-y: 12px;
+}
+.ps-spec--compact {
+  --ps-pad-y: 7px;
+}
+.ps-spec__wrap {
+  display: grid;
+  gap: 14px;
+}
+.ps-spec__head {
+  display: grid;
+  gap: 4px;
+}
+.ps-spec__heading {
+  font-size: clamp(1.2em, 1em + 1cqi, 1.5em);
+}
+.ps-spec__sub {
+  color: var(--ps-muted);
+  font-size: 0.93em;
+}
+.ps-spec__frame {
+  overflow: hidden;
+}
+.ps-spec__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94em;
+  line-height: 1.45;
+}
+.ps-spec__table th,
+.ps-spec__table td {
+  padding: var(--ps-pad-y) 16px;
+  text-align: left;
+  vertical-align: top;
+}
+.ps-spec__row {
+  border-top: 1px solid var(--ps-line);
+}
+.ps-spec__frame:not(.ps-surface--bordered) .ps-spec__table th,
+.ps-spec__frame:not(.ps-surface--bordered) .ps-spec__table td {
+  padding-inline: 10px;
+}
+.ps-spec--zebra .ps-spec__row {
+  border-top-color: transparent;
+}
+.ps-spec--zebra .ps-spec__row.is-alt {
+  background: var(--ps-softer);
+}
+.ps-spec--zebra .ps-spec__row:not(.is-alt) {
+  background: color-mix(in srgb, currentColor 2.5%, transparent);
+}
+.ps-spec__label {
+  width: var(--ps-label-w, 40%);
+  color: var(--ps-muted);
+  font-weight: 500;
+}
+.ps-spec__value {
+  font-weight: 600;
+}
+.ps-spec__unit {
+  margin-left: 0.3em;
+  color: var(--ps-muted);
+  font-weight: 500;
+}
+.ps-spec__ghead th {
+  padding-top: calc(var(--ps-pad-y) + 4px);
+  padding-bottom: calc(var(--ps-pad-y) - 2px);
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.ps-spec--g-bar .ps-spec__ghead th {
+  border-top: 1px solid var(--ps-line);
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-spec--g-bar .ps-spec__group:first-child .ps-spec__ghead th {
+  border-top: 0;
+}
+.ps-spec--g-text .ps-spec__ghead th {
+  padding-top: calc(var(--ps-pad-y) + 12px);
+  color: var(--ps-accent);
+}
+.ps-spec--g-text .ps-spec__group:first-child .ps-spec__ghead th {
+  padding-top: var(--ps-pad-y);
+}
+.ps-spec__group:first-child .ps-spec__row:first-child,
+.ps-spec__ghead + .ps-spec__row {
+  border-top-color: transparent;
+}
+.ps-spec__frame.ps-surface--bordered .ps-spec__ghead + .ps-spec__row,
+.ps-spec--g-text .ps-spec__ghead + .ps-spec__row {
+  border-top-color: var(--ps-line);
+}
+.ps-spec--zebra .ps-spec__ghead + .ps-spec__row {
+  border-top-color: transparent;
+}
+
+/* Footer: show all + download */
+.ps-spec__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+.ps-spec__more,
+.ps-spec__download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--ps-line);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9em;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.ps-spec__download {
+  border-color: transparent;
+  padding-inline: 4px;
+  color: var(--ps-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ps-spec__more:hover {
+  border-color: var(--ps-accent);
+  color: var(--ps-accent);
+}
+.ps-spec__more:focus-visible,
+.ps-spec__download:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+.ps-spec__foot svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s;
+}
+.ps-spec__more[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+@container (max-width: 340px) {
+  .ps-spec__row,
+  .ps-spec__row > * {
+    display: block;
+    width: auto;
+  }
+  .ps-spec__row .ps-spec__label {
+    padding-bottom: 0;
+    font-size: 0.86em;
+  }
+  .ps-spec__row .ps-spec__value {
+    padding-top: 2px;
+  }
+}
+.ps-spec [hidden] {
+  display: none !important;
+}

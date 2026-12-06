@@ -1,0 +1,224 @@
+/* Stats Counter: big numbers in a row, cards, or beside an image. On narrow
+   columns: two per row, one per row, or a sideways swipe strip. */
+.ps-num {
+  container: psnum / inline-size;
+}
+.ps-num__wrap {
+  display: grid;
+  gap: clamp(24px, 4cqi, 48px);
+}
+.ps-num[style*="--ps-bg"] .ps-num__wrap {
+  padding: clamp(22px, 4.5cqi, 52px);
+}
+.ps-num__main {
+  display: grid;
+  gap: clamp(20px, 3.5cqi, 40px);
+  min-width: 0;
+}
+.ps-num__head {
+  display: grid;
+  gap: 8px;
+}
+.ps-num--center .ps-num__head {
+  justify-items: center;
+  text-align: center;
+}
+.ps-num__eyebrow {
+  color: var(--ps-accent);
+  font-size: 0.74em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.ps-num__heading {
+  font-size: clamp(1.45em, 1.1em + 1.4cqi, 2.1em);
+}
+.ps-num__sub {
+  max-width: 58ch;
+  color: var(--ps-muted);
+}
+
+/* Stats */
+.ps-num__list {
+  display: grid;
+  grid-template-columns: repeat(var(--ps-num-n), minmax(0, 1fr));
+  gap: 24px;
+}
+.ps-num__stat {
+  container: psstat / inline-size;
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+.ps-num--center .ps-num__stat {
+  justify-items: center;
+  text-align: center;
+}
+.ps-num--div.ps-num--row .ps-num__stat + .ps-num__stat::before {
+  content: "";
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  left: -12px;
+  width: 1px;
+  background: var(--ps-line);
+}
+.ps-num__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-num__icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ps-num__value {
+  color: var(--ps-accent);
+  font-family: var(--ps-heading-font);
+  font-size: min(var(--ps-num-size, 48px), 21cqi);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.ps-num__digits {
+  display: inline-block;
+  text-align: right;
+}
+.ps-num__affix {
+  font-size: 0.72em;
+  font-weight: 650;
+}
+.ps-num__affix:first-child {
+  margin-right: 0.04em;
+}
+.ps-num__digits + .ps-num__affix {
+  margin-left: 0.04em;
+}
+.ps-num__label {
+  max-width: 24ch;
+  color: var(--ps-muted);
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+/* Cards */
+.ps-num--cards .ps-num__list {
+  gap: 14px;
+}
+.ps-num--cards .ps-num__stat {
+  padding: clamp(18px, 3cqi, 28px) 18px;
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+  background-image: linear-gradient(var(--ps-softer), var(--ps-softer));
+}
+
+/* With an image */
+.ps-num__media {
+  min-width: 0;
+}
+.ps-num__img {
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  border-radius: var(--ps-radius);
+  object-fit: cover;
+}
+.ps-num--image .ps-num__list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+}
+.ps-num--div.ps-num--image .ps-num__stat {
+  padding-top: 18px;
+  border-top: 1px solid var(--ps-line);
+}
+@container psnum (min-width: 760px) {
+  .ps-num--image .ps-num__wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+  .ps-num--img-right .ps-num__media {
+    order: 2;
+  }
+  .ps-num__img {
+    max-height: none;
+    aspect-ratio: 1;
+  }
+}
+
+/* Medium columns: wrap into rows of 3 (or 2) */
+@container psnum (max-width: 860px) {
+  .ps-num--row .ps-num__list,
+  .ps-num--cards .ps-num__list {
+    grid-template-columns: repeat(var(--ps-num-m), minmax(0, 1fr));
+    row-gap: 28px;
+  }
+  .ps-num--m3.ps-num--div.ps-num--row .ps-num__stat:nth-child(3n + 1)::before,
+  .ps-num--m2.ps-num--div.ps-num--row .ps-num__stat:nth-child(2n + 1)::before {
+    display: none;
+  }
+}
+
+/* Phones and narrow columns */
+@container psnum (max-width: 560px) {
+  .ps-num--ph-wrap .ps-num__list,
+  .ps-num--ph-wrap.ps-num--image .ps-num__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+  .ps-num--ph-stack .ps-num__list,
+  .ps-num--ph-stack.ps-num--image .ps-num__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .ps-num--ph-slider .ps-num__list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 62%;
+    gap: 14px;
+    margin-inline: -4px;
+    padding: 4px 4px 10px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+  .ps-num--ph-slider .ps-num__stat {
+    scroll-snap-align: start;
+  }
+  .ps-num--div.ps-num--row .ps-num__stat.ps-num__stat::before {
+    display: none;
+  }
+  .ps-num--div.ps-num--row:not(.ps-num--ph-slider) .ps-num__stat {
+    padding-top: 16px;
+    border-top: 1px solid var(--ps-line);
+  }
+  .ps-num--ph-stack.ps-num--left .ps-num__stat {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 14px;
+  }
+  .ps-num--ph-stack.ps-num--left .ps-num__icon {
+    grid-row: span 2;
+    margin: 0;
+  }
+}
+.ps-num__list:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 4px;
+}

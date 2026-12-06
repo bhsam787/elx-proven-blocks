@@ -1,0 +1,597 @@
+{
+  "name": "FAQ Section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the heading (optional)",
+      "default": "Help center"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently asked questions"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Intro line (optional)",
+      "default": "Quick answers about orders, delivery, returns and sizing."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Questions in",
+      "options": [
+        {
+          "value": "1",
+          "label": "One column"
+        },
+        {
+          "value": "2",
+          "label": "Two columns (one on phones)"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "head_position",
+      "label": "Heading position",
+      "options": [
+        {
+          "value": "top",
+          "label": "Above the questions"
+        },
+        {
+          "value": "side",
+          "label": "Beside the questions (wide screens)"
+        }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "item_style",
+      "label": "Question style",
+      "options": [
+        {
+          "value": "lines",
+          "label": "Divider lines"
+        },
+        {
+          "value": "cards",
+          "label": "Cards"
+        }
+      ],
+      "default": "lines"
+    },
+    {
+      "type": "select",
+      "id": "icon_style",
+      "label": "Open / close icon",
+      "options": [
+        {
+          "value": "plus",
+          "label": "Plus and minus"
+        },
+        {
+          "value": "chevron",
+          "label": "Arrow"
+        }
+      ],
+      "default": "plus"
+    },
+    {
+      "type": "header",
+      "content": "Opening"
+    },
+    {
+      "type": "select",
+      "id": "open_mode",
+      "label": "Open answers",
+      "options": [
+        {
+          "value": "one",
+          "label": "One at a time"
+        },
+        {
+          "value": "many",
+          "label": "Several at once"
+        }
+      ],
+      "default": "one"
+    },
+    {
+      "type": "checkbox",
+      "id": "first_open",
+      "label": "Open the first question",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_links",
+      "label": "Show a \"copy link\" button on open answers",
+      "default": true,
+      "info": "Every question has its own link (#…-q3) that opens it. Handy for emails and chat replies."
+    },
+    {
+      "type": "header",
+      "content": "Topics"
+    },
+    {
+      "type": "select",
+      "id": "topic_style",
+      "label": "Topic filter",
+      "options": [
+        {
+          "value": "tabs",
+          "label": "Tabs"
+        },
+        {
+          "value": "pills",
+          "label": "Pill buttons"
+        },
+        {
+          "value": "headings",
+          "label": "No filter, a heading per topic"
+        },
+        {
+          "value": "none",
+          "label": "None (one list)"
+        }
+      ],
+      "default": "tabs",
+      "info": "Topics come from each question's Topic field."
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "\"All\" button text",
+      "default": "All",
+      "info": "Blank: no \"All\" button, the first topic is selected."
+    },
+    {
+      "type": "header",
+      "content": "Search"
+    },
+    {
+      "type": "checkbox",
+      "id": "search",
+      "label": "Show a search box",
+      "default": true,
+      "info": "Filters the questions and answers as shoppers type."
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search box hint",
+      "default": "Search questions"
+    },
+    {
+      "type": "text",
+      "id": "no_results",
+      "label": "No results message",
+      "default": "No answers match \"{query}\". Try another word or contact us below.",
+      "info": "{query} is replaced with what the shopper typed."
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image beside the questions (optional)",
+      "info": "Blank: no image."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image description (for screen readers)",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Still have questions"
+    },
+    {
+      "type": "text",
+      "id": "cta_heading",
+      "label": "Heading",
+      "default": "Still have questions?",
+      "info": "Blank: this box is hidden."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Line under it",
+      "default": "We're happy to help. Send us a message and a real person will get back to you."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/pages/contact"
+    },
+    {
+      "type": "header",
+      "content": "Search engines"
+    },
+    {
+      "type": "checkbox",
+      "id": "schema",
+      "label": "Add FAQ markup for Google",
+      "default": true,
+      "info": "Adds the questions and answers as FAQPage structured data. Use it on one page per question set, not on every product page."
+    },
+    {
+      "type": "paragraph",
+      "content": "Replace the examples with your real policies and the questions customers actually ask you (check your inbox and chat history). Grouped, real questions are what make an FAQ useful."
+    },
+    {
+      "type": "header",
+      "content": "Question 1"
+    },
+    {
+      "type": "text",
+      "id": "question_1",
+      "label": "Question",
+      "default": "How long does delivery take?",
+      "info": "Blank: this question is hidden."
+    },
+    {
+      "type": "textarea",
+      "id": "answer_1",
+      "label": "Answer",
+      "default": "Orders usually leave our warehouse within 1-2 business days. You'll see every delivery option, with its price and estimated date, at checkout before you pay.",
+      "info": "An empty line starts a new paragraph. Links: [text](/pages/shipping). Bold: **text**."
+    },
+    {
+      "type": "text",
+      "id": "topic_1",
+      "label": "Topic",
+      "default": "Orders & shipping",
+      "info": "Questions with the same topic are grouped together."
+    },
+    {
+      "type": "header",
+      "content": "Question 2"
+    },
+    {
+      "type": "text",
+      "id": "question_2",
+      "label": "Question",
+      "default": "How can I track my order?"
+    },
+    {
+      "type": "textarea",
+      "id": "answer_2",
+      "label": "Answer",
+      "default": "As soon as your order ships, we email you a tracking link. If you have an account, you'll also find it under Orders."
+    },
+    {
+      "type": "text",
+      "id": "topic_2",
+      "label": "Topic",
+      "default": "Orders & shipping"
+    },
+    {
+      "type": "header",
+      "content": "Question 3"
+    },
+    {
+      "type": "text",
+      "id": "question_3",
+      "label": "Question",
+      "default": "Which payment methods do you accept?"
+    },
+    {
+      "type": "textarea",
+      "id": "answer_3",
+      "label": "Answer",
+      "default": "All major credit and debit cards, plus the express payment options shown at checkout. Payments are encrypted and processed securely: we never see or store your full card number."
+    },
+    {
+      "type": "text",
+      "id": "topic_3",
+      "label": "Topic",
+      "default": "Orders & shipping"
+    },
+    {
+      "type": "header",
+      "content": "Question 4"
+    },
+    {
+      "type": "text",
+      "id": "question_4",
+      "label": "Question",
+      "default": "Can I change or cancel my order?"
+    },
+    {
+      "type": "textarea",
+      "id": "answer_4",
+      "label": "Answer",
+      "default": "Write to us as soon as you can with your order number. If your order hasn't shipped yet, we're happy to change or cancel it."
+    },
+    {
+      "type": "text",
+      "id": "topic_4",
+      "label": "Topic",
+      "default": "Orders & shipping"
+    },
+    {
+      "type": "header",
+      "content": "Question 5"
+    },
+    {
+      "type": "text",
+      "id": "question_5",
+      "label": "Question",
+      "default": "What is your return policy?"
+    },
+    {
+      "type": "textarea",
+      "id": "answer_5",
+      "label": "Answer",
+      "default": "Unworn items with their tags can be returned within 30 days of delivery for a full refund.\n\n[Read the full return policy](/policies/refund-policy)"
+    },
+    {
+      "type": "text",
+      "id": "topic_5",
+      "label": "Topic",
+      "default": "Returns & exchanges"
+    },
+    {
+      "type": "header",
+      "content": "Question 6"
+    },
+    {
+      "type": "text",
+      "id": "question_6",
+      "label": "Question",
+      "default": "How do exchanges work?"
+    },
+    {
+      "type": "textarea",
+      "id": "answer_6",
+      "label": "Answer",
+      "default": "Send us your order number and the size or color you'd like instead. We'll check it's in stock and walk you through the next steps."
+    },
+    {
+      "type": "text",
+      "id": "topic_6",
+      "label": "Topic",
+      "default": "Returns & exchanges"
+    },
+    {
+      "type": "header",
+      "content": "Question 7"
+    },
+    {
+      "type": "text",
+      "id": "question_7",
+      "label": "Question",
+      "default": "How do I find my size?"
+    },
+    {
+      "type": "textarea",
+      "id": "answer_7",
+      "label": "Answer",
+      "default": "Each product page has a size guide with measurements. If you're between two sizes, the product description tells you whether to size up or down."
+    },
+    {
+      "type": "text",
+      "id": "topic_7",
+      "label": "Topic",
+      "default": "Sizing & care"
+    },
+    {
+      "type": "header",
+      "content": "Question 8"
+    },
+    {
+      "type": "text",
+      "id": "question_8",
+      "label": "Question",
+      "default": "How should I care for my items?"
+    },
+    {
+      "type": "textarea",
+      "id": "answer_8",
+      "label": "Answer",
+      "default": "Follow the care label on each piece. Washing cool, inside out, and drying flat keeps colors and fabrics looking new for longer."
+    },
+    {
+      "type": "text",
+      "id": "topic_8",
+      "label": "Topic",
+      "default": "Sizing & care"
+    },
+    {
+      "type": "header",
+      "content": "Question 9"
+    },
+    {
+      "type": "text",
+      "id": "question_9",
+      "label": "Question",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "answer_9",
+      "label": "Answer",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "topic_9",
+      "label": "Topic",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Question 10"
+    },
+    {
+      "type": "text",
+      "id": "question_10",
+      "label": "Question",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "answer_10",
+      "label": "Answer",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "topic_10",
+      "label": "Topic",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Question 11"
+    },
+    {
+      "type": "text",
+      "id": "question_11",
+      "label": "Question",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "answer_11",
+      "label": "Answer",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "topic_11",
+      "label": "Topic",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Question 12"
+    },
+    {
+      "type": "text",
+      "id": "question_12",
+      "label": "Question",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "answer_12",
+      "label": "Answer",
+      "default": ""
+    },
+    {
+      "type": "text",
+      "id": "topic_12",
+      "label": "Topic",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    }
+  ]
+}

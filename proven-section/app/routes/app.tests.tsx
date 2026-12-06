@@ -3,7 +3,7 @@ import type { LoaderFunctionArgs } from "react-router";
 import { Link, useLoaderData, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
 import tests from "../data/tests.json";
-import { SECTIONS } from "../sections/catalog";
+import { SECTIONS, isPopular } from "../sections/catalog";
 import { pct, SUMMARY } from "../sections/proof";
 import { Icon } from "../components/Icon";
 import { PageHero } from "../components/PageHero";
@@ -25,7 +25,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   await authenticate.admin(request);
   return {
     tests: tests as Test[],
-    sections: SECTIONS.map((section) => ({ id: section.id, name: section.name })),
+    sections: SECTIONS.filter((section) => !isPopular(section)).map((section) => ({ id: section.id, name: section.name })),
     summary: SUMMARY,
   };
 };

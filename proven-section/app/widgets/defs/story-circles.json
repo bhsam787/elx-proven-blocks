@@ -1,0 +1,511 @@
+{
+  "name": "Story Circles",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (optional)",
+      "default": "Shop by category"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Centered"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ],
+      "default": "center",
+      "info": "Centered rows still swipe once there are more circles than fit."
+    },
+    {
+      "type": "header",
+      "content": "Circles"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "ring",
+      "label": "Ring",
+      "options": [
+        {
+          "value": "gradient",
+          "label": "Gradient"
+        },
+        {
+          "value": "accent",
+          "label": "Accent colour"
+        },
+        {
+          "value": "dashed",
+          "label": "Dashed"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "gradient"
+    },
+    {
+      "type": "color",
+      "id": "ring_color_1",
+      "label": "Gradient start",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "ring_color_2",
+      "label": "Gradient end",
+      "default": "#c9a46a"
+    },
+    {
+      "type": "checkbox",
+      "id": "seen",
+      "label": "Fade the ring once a circle was tapped",
+      "default": true,
+      "info": "Like stories: shoppers see where they've been. Remembered until the browser tab closes."
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Photos",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Fill the circle"
+        },
+        {
+          "value": "contain",
+          "label": "Show the whole photo"
+        }
+      ],
+      "default": "cover",
+      "info": "\"Show the whole photo\" suits product cut-outs on a plain background."
+    },
+    {
+      "type": "checkbox",
+      "id": "labels",
+      "label": "Show labels",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "arrows",
+      "label": "Show arrows on desktop when the row scrolls",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "new_label",
+      "label": "\"New\" dot label (for screen readers)",
+      "default": "New"
+    },
+    {
+      "type": "header",
+      "content": "Circle 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Photo",
+      "info": "A square photo works best. Blank: the first letter of the label on a soft colour."
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "Label",
+      "default": "New in",
+      "info": "Keep it to one or two words."
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link",
+      "default": "/collections/new",
+      "info": "A collection, product or page."
+    },
+    {
+      "type": "checkbox",
+      "id": "new_1",
+      "label": "Show a \"New\" dot",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Circle 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Label",
+      "default": "Hoodies"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link",
+      "default": "/collections/hoodies"
+    },
+    {
+      "type": "checkbox",
+      "id": "new_2",
+      "label": "Show a \"New\" dot",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Circle 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "label_3",
+      "label": "Label",
+      "default": "T-shirts"
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link",
+      "default": "/collections/t-shirts"
+    },
+    {
+      "type": "checkbox",
+      "id": "new_3",
+      "label": "Show a \"New\" dot",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Circle 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "label_4",
+      "label": "Label",
+      "default": "Joggers"
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link",
+      "default": "/collections/joggers"
+    },
+    {
+      "type": "checkbox",
+      "id": "new_4",
+      "label": "Show a \"New\" dot",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Circle 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "label_5",
+      "label": "Label",
+      "default": "Accessories"
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link",
+      "default": "/collections/accessories"
+    },
+    {
+      "type": "checkbox",
+      "id": "new_5",
+      "label": "Show a \"New\" dot",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Circle 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "label_6",
+      "label": "Label",
+      "default": "Sale"
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link",
+      "default": "/collections/sale"
+    },
+    {
+      "type": "checkbox",
+      "id": "new_6",
+      "label": "Show a \"New\" dot",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Circle 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "label_7",
+      "label": "Label",
+      "default": "Beanies"
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link",
+      "default": "/collections/beanies"
+    },
+    {
+      "type": "checkbox",
+      "id": "new_7",
+      "label": "Show a \"New\" dot",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Circle 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "label_8",
+      "label": "Label",
+      "default": "Socks"
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link",
+      "default": "/collections/socks"
+    },
+    {
+      "type": "checkbox",
+      "id": "new_8",
+      "label": "Show a \"New\" dot",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Circle 9"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "label_9",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link",
+      "default": ""
+    },
+    {
+      "type": "checkbox",
+      "id": "new_9",
+      "label": "Show a \"New\" dot",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Circle 10"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "label_10",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link",
+      "default": ""
+    },
+    {
+      "type": "checkbox",
+      "id": "new_10",
+      "label": "Show a \"New\" dot",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Circle 11"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "label_11",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link",
+      "default": ""
+    },
+    {
+      "type": "checkbox",
+      "id": "new_11",
+      "label": "Show a \"New\" dot",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Circle 12"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "label_12",
+      "label": "Label",
+      "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link",
+      "default": ""
+    },
+    {
+      "type": "checkbox",
+      "id": "new_12",
+      "label": "Show a \"New\" dot",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    }
+  ]
+}

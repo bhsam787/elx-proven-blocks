@@ -1,0 +1,778 @@
+{
+  "name": "How It Works",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the heading (optional)",
+      "default": "Simple from start to finish"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How it works"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Intro line (optional)",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "row",
+          "label": "Steps in a row, joined by a line"
+        },
+        {
+          "value": "timeline",
+          "label": "Vertical timeline"
+        },
+        {
+          "value": "cards",
+          "label": "Cards"
+        }
+      ],
+      "default": "row",
+      "info": "Rows and cards stack top to bottom on phones and narrow columns."
+    },
+    {
+      "type": "select",
+      "id": "marker",
+      "label": "Step marker",
+      "options": [
+        {
+          "value": "number",
+          "label": "Number"
+        },
+        {
+          "value": "icon",
+          "label": "Icon"
+        },
+        {
+          "value": "image",
+          "label": "Step photo (round)"
+        }
+      ],
+      "default": "number",
+      "info": "Photo markers use each step's photo; steps without one show their number."
+    },
+    {
+      "type": "text",
+      "id": "step_label",
+      "label": "Label above each title (optional)",
+      "default": "Step {n}",
+      "info": "{n} is the step number, e.g. \"Step {n}\" or \"Day {n}\". Blank: no label."
+    },
+    {
+      "type": "checkbox",
+      "id": "animate",
+      "label": "Reveal the steps one by one when they scroll into view",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Image or video beside"
+    },
+    {
+      "type": "image_picker",
+      "id": "media_image",
+      "label": "Image (optional)",
+      "info": "Shown beside the steps on wide screens, above them on phones. Also the cover of the video."
+    },
+    {
+      "type": "video",
+      "id": "media_video",
+      "label": "Video (optional)",
+      "info": "A video file link (.mp4) or a YouTube or Vimeo link. Shoppers start it themselves."
+    },
+    {
+      "type": "text",
+      "id": "media_alt",
+      "label": "Image description (for screen readers)",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "label": "Position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "right",
+      "info": "With an image or video, steps sit in one column next to it."
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text (optional)",
+      "default": "Start shopping",
+      "info": "Blank: no button."
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "text",
+      "id": "button_note",
+      "label": "Small line under the button (optional)",
+      "default": ""
+    },
+    {
+      "type": "paragraph",
+      "content": "Keep it to 3-5 short steps. One sentence each is enough: the goal is to make starting feel easy, not to explain everything."
+    },
+    {
+      "type": "header",
+      "content": "Step 1"
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Title",
+      "default": "Pick your favorites",
+      "info": "Blank: this step is hidden."
+    },
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Text",
+      "default": "Choose your style, size and color. Every product page has a size guide if you're unsure."
+    },
+    {
+      "type": "select",
+      "id": "icon_1",
+      "label": "Icon (when the marker is an icon)",
+      "options": [
+        {
+          "value": "bag",
+          "label": "Shopping bag"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "ruler",
+          "label": "Measure / size"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery truck"
+        },
+        {
+          "value": "home",
+          "label": "Home"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "refresh",
+          "label": "Repeat / subscription"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "pen",
+          "label": "Personalize"
+        }
+      ],
+      "default": "bag"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Photo (optional)",
+      "info": "With a number or icon marker, the photo shows above the step."
+    },
+    {
+      "type": "header",
+      "content": "Step 2"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Title",
+      "default": "We pack your order"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text",
+      "default": "Our team checks every piece and packs it carefully, ready to ship."
+    },
+    {
+      "type": "select",
+      "id": "icon_2",
+      "label": "Icon (when the marker is an icon)",
+      "options": [
+        {
+          "value": "bag",
+          "label": "Shopping bag"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "ruler",
+          "label": "Measure / size"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery truck"
+        },
+        {
+          "value": "home",
+          "label": "Home"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "refresh",
+          "label": "Repeat / subscription"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "pen",
+          "label": "Personalize"
+        }
+      ],
+      "default": "box"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Step 3"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Title",
+      "default": "Delivered to your door"
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Text",
+      "default": "Follow your parcel with the tracking link we email you as soon as it ships."
+    },
+    {
+      "type": "select",
+      "id": "icon_3",
+      "label": "Icon (when the marker is an icon)",
+      "options": [
+        {
+          "value": "bag",
+          "label": "Shopping bag"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "ruler",
+          "label": "Measure / size"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery truck"
+        },
+        {
+          "value": "home",
+          "label": "Home"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "refresh",
+          "label": "Repeat / subscription"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "pen",
+          "label": "Personalize"
+        }
+      ],
+      "default": "truck"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Step 4"
+    },
+    {
+      "type": "text",
+      "id": "title_4",
+      "label": "Title",
+      "default": "Wear it and love it"
+    },
+    {
+      "type": "textarea",
+      "id": "text_4",
+      "label": "Text",
+      "default": "Not quite right? Exchanges and returns are simple, so there's no risk in trying."
+    },
+    {
+      "type": "select",
+      "id": "icon_4",
+      "label": "Icon (when the marker is an icon)",
+      "options": [
+        {
+          "value": "bag",
+          "label": "Shopping bag"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "ruler",
+          "label": "Measure / size"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery truck"
+        },
+        {
+          "value": "home",
+          "label": "Home"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "refresh",
+          "label": "Repeat / subscription"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "pen",
+          "label": "Personalize"
+        }
+      ],
+      "default": "heart"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Step 5"
+    },
+    {
+      "type": "text",
+      "id": "title_5",
+      "label": "Title",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "text_5",
+      "label": "Text",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "icon_5",
+      "label": "Icon (when the marker is an icon)",
+      "options": [
+        {
+          "value": "bag",
+          "label": "Shopping bag"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "ruler",
+          "label": "Measure / size"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery truck"
+        },
+        {
+          "value": "home",
+          "label": "Home"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "refresh",
+          "label": "Repeat / subscription"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "pen",
+          "label": "Personalize"
+        }
+      ],
+      "default": "check"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Step 6"
+    },
+    {
+      "type": "text",
+      "id": "title_6",
+      "label": "Title",
+      "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "text_6",
+      "label": "Text",
+      "default": ""
+    },
+    {
+      "type": "select",
+      "id": "icon_6",
+      "label": "Icon (when the marker is an icon)",
+      "options": [
+        {
+          "value": "bag",
+          "label": "Shopping bag"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "ruler",
+          "label": "Measure / size"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery truck"
+        },
+        {
+          "value": "home",
+          "label": "Home"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "refresh",
+          "label": "Repeat / subscription"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "pen",
+          "label": "Personalize"
+        }
+      ],
+      "default": "check"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#2f6b4f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text (blank: theme text color)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background (blank: none)"
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 28,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Space above",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Space below",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    }
+  ]
+}

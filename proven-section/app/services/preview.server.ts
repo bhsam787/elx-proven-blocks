@@ -195,7 +195,8 @@ export async function sectionPreview(
     settings,
     css,
     interactive = false,
-  }: { highlight?: boolean; stage?: Stage; settings?: Record<string, unknown>; css?: string; interactive?: boolean } = {},
+    thumb = false,
+  }: { highlight?: boolean; stage?: Stage; settings?: Record<string, unknown>; css?: string; interactive?: boolean; thumb?: boolean } = {},
 ) {
   try {
     return await previewDocument(id, {
@@ -206,6 +207,7 @@ export async function sectionPreview(
       // The widget's design (Design tab) first; custom CSS after it wins.
       css: [scopeCss(designCss(settings?.[DESIGN_KEY]), "PREVIEW"), css ?? ""].filter(Boolean).join("\n"),
       interactive,
+      thumb,
     });
   } catch (error) {
     console.error(`Preview failed for ${id}`, error);
