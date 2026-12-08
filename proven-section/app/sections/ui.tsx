@@ -270,8 +270,8 @@ export function SectionCard({
   );
 }
 
-/** Both views share one stage height, so a row of cards lines up. */
-const STAGE_HEIGHT = 480;
+/** Section-only thumbnails (home): one stage height so a row lines up; the white box hugs the section, up to it. */
+const STAGE_HEIGHT = 250;
 
 /**
  * The whole demo page in a phone or a browser window, scrolled to the

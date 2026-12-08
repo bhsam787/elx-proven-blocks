@@ -253,6 +253,10 @@
 .pv-card__stage.is-desktop {
   padding: 56px 14px 34px;
 }
+/* Section only (home "Winning right now"): no phone, so a short stage. */
+.pv-card__stage:not(.is-page) {
+  padding: 54px 18px 26px;
+}
 .pv-thumbstage {
   display: flex;
   flex-direction: column;
@@ -3371,6 +3375,16 @@ select.pv-input {
 .pv-an-chart i.is-ord {
   background: #0f172a;
 }
+.pv-an-chart i.is-hold {
+  background: #64748b;
+}
+.pv-an-chart__bar--hold {
+  fill: #cbd5e1;
+  opacity: 1;
+}
+.pv-an-chart__focus circle.is-hold {
+  fill: #64748b;
+}
 .pv-an-chart__legend i.is-mark {
   width: 10px;
   border-radius: 50%;
@@ -3472,6 +3486,9 @@ select.pv-input {
 }
 .pv-an-tip i.is-ord {
   background: #fff;
+}
+.pv-an-chart .pv-an-tip i.is-hold {
+  background: #94a3b8;
 }
 .pv-an-tip__muted {
   color: #94a3b8;
@@ -8164,4 +8181,12 @@ a.pv-ap__row:hover .pv-ap__name b {
 .pv-an-pair__lift.is-flat {
   background: #eef2f6;
   color: #475569;
+}
+.pv-an-tpick {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pv-an-tpick button {
+  white-space: nowrap;
 }

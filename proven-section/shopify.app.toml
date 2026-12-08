@@ -18,3 +18,13 @@ api_version = "2027-01"
 [build]
 include_config_on_deploy = true
 automatically_update_urls_on_dev = true
+
+# Network access on the online store (required from 2026-12-08 for apps with a
+# theme app extension). Audit of extensions/proven-sections: every fetch is
+# same-origin (/cart/*.js, /products/*.js, /collections/*.json, /blogs/*.atom);
+# scripts and styles are theme-extension assets that Shopify serves.
+[network_access]
+# chat-button opens WhatsApp chats (ps-chat-button.js).
+allowed_navigation_hosts = [ "wa.me" ]
+# Video embeds loaded in iframes: how-it-works and video-spotlight.
+allowed_sources = [ "https://www.youtube-nocookie.com", "https://player.vimeo.com" ]

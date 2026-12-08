@@ -30,6 +30,7 @@ import {
   RANGES,
   Sparkline,
   Tip,
+  TestTrendChart,
   TrendChart,
   change,
   dayLabel,
@@ -707,6 +708,7 @@ function TestsDashboard({
   );
   const aov = totals.orders ? totals.revenue / totals.orders : 0;
   const best = winners[0]?.widget;
+  const [trendTest, setTrendTest] = useState<string | null>(null);
 
   return (
     <>
@@ -852,6 +854,44 @@ function TestsDashboard({
           tests aren&apos;t shown here.
         </p>
       </section>
+
+      <s-section>
+        <div className="pv-an-card-head">
+          <div>
+            <span className="pv-an-eyebrow">Day by day</span>
+            <h3 className="pv-an-h3">
+              How often each group bought, since the test started
+            </h3>
+            <p className="pv-an-sub">
+              Running totals: the lines settle as more shoppers come in. A gap
+              that stays open is a real difference.
+            </p>
+          </div>
+          {rows.length > 1 && (
+            <div className="pv-seg pv-an-tpick" role="group" aria-label="Which test">
+              <button type="button" className={trendTest === null ? "is-on" : ""} onClick={() => setTrendTest(null)}>
+                All tests
+              </button>
+              {rows.map(({ widget }) => (
+                <button
+                  key={widget.code}
+                  type="button"
+                  className={trendTest === widget.code ? "is-on" : ""}
+                  onClick={() => setTrendTest(widget.code)}
+                >
+                  {widget.name}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <TestTrendChart
+          days={summary.series.map((point) => point.day)}
+          tests={rows
+            .filter(({ widget }) => trendTest === null || widget.code === trendTest)
+            .map(({ widget }) => ({ code: widget.code, name: widget.name, test: widget.test }))}
+        />
+      </s-section>
 
       <section className="pv-an-table" aria-labelledby="pv-an-ttable-title">
         <div className="pv-an-card-head">

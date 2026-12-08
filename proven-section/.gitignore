@@ -28,3 +28,4 @@ database.sqlite
 
 # QA screenshots and rendered pages (made by scripts/qa/*.mjs, regenerate any time)
 /scripts/qa/out/
+/out/

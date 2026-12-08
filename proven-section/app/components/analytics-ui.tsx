@@ -382,6 +382,298 @@ export function TrendChart({
   );
 }
 
+/* ---------- Test trend: shown vs hidden, day by day ---------- */
+
+export interface TestLine {
+  code: string;
+  name: string;
+  test: TestResult;
+}
+
+/**
+ * Running "bought %" of the shown and hidden groups since each test started
+ * (days before the range are carried in, so the last point equals the table),
+ * plus each day's orders per group. Running totals settle as data comes in;
+ * daily rates would jump around and invite early calls.
+ */
+export function TestTrendChart({ days, tests }: { days: string[]; tests: TestLine[] }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(720);
+  const [active, setActive] = useState<number | null>(null);
+  useEffect(() => {
+    const element = wrap.current;
+    if (!element || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => setWidth(Math.max(280, entry.contentRect.width)));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  // Carried in from before the range, then day by day.
+  const carry = { showV: 0, showO: 0, holdV: 0, holdO: 0 };
+  const perDay = new Map<string, { showV: number; showO: number; holdV: number; holdO: number }>();
+  for (const { test } of tests) {
+    const inRange = { showV: 0, showO: 0, holdV: 0, holdO: 0 };
+    for (const d of test.daily) {
+      const p = perDay.get(d.day) ?? { showV: 0, showO: 0, holdV: 0, holdO: 0 };
+      p.showV += d.showV;
+      p.showO += d.showO;
+      p.holdV += d.holdV;
+      p.holdO += d.holdO;
+      perDay.set(d.day, p);
+      inRange.showV += d.showV;
+      inRange.showO += d.showO;
+      inRange.holdV += d.holdV;
+      inRange.holdO += d.holdO;
+    }
+    carry.showV += Math.max(0, test.showVisitors - inRange.showV);
+    carry.showO += Math.max(0, Math.round(test.showVisitors * test.showConversion) - inRange.showO);
+    carry.holdV += Math.max(0, test.holdVisitors - inRange.holdV);
+    carry.holdO += Math.max(0, Math.round(test.holdVisitors * test.holdConversion) - inRange.holdO);
+  }
+  const run = { ...carry };
+  const series = days.map((day) => {
+    const p = perDay.get(day) ?? { showV: 0, showO: 0, holdV: 0, holdO: 0 };
+    run.showV += p.showV;
+    run.showO += p.showO;
+    run.holdV += p.holdV;
+    run.holdO += p.holdO;
+    return {
+      day,
+      ...p,
+      show: run.showV > 0 ? run.showO / run.showV : null,
+      hold: run.holdV > 0 ? run.holdO / run.holdV : null,
+    };
+  });
+  const starts = new Map<string, string[]>();
+  for (const { name, test } of tests) {
+    const day = test.startedAt?.slice(0, 10);
+    if (day && days.includes(day)) starts.set(day, [...(starts.get(day) ?? []), name]);
+  }
+
+  const left = 52;
+  const right = 20;
+  const top = 22;
+  const rateH = 168;
+  const gap = 30;
+  const ordTop = top + rateH + gap;
+  const ordH = 58;
+  const height = ordTop + ordH + 24;
+  const inner = width - left - right;
+  const n = series.length;
+  const x = (index: number) => left + (n > 1 ? (index / (n - 1)) * inner : inner / 2);
+  const rates = series.flatMap((p) => [p.show ?? 0, p.hold ?? 0]);
+  // A whole number of 2% steps (or 0.5% steps under 2%), so the ticks read cleanly.
+  const step = Math.max(...rates) * 1.2 > 0.02 ? 0.02 : 0.005;
+  const rateMax = Math.max(step, Math.ceil((Math.max(...rates) * 1.2) / step) * step);
+  const yRate = (v: number) => top + rateH - (v / rateMax) * rateH;
+  const ordMax = niceMax(Math.max(2, ...series.map((p) => p.showO + p.holdO)));
+  const yOrd = (v: number) => ordTop + ordH - (v / ordMax) * ordH;
+  const pathOf = (key: "show" | "hold") => {
+    const pts = series.map((p, i) => (p[key] === null ? null : `${x(i).toFixed(1)},${yRate(p[key] as number).toFixed(1)}`));
+    return pts.filter(Boolean).join(" ");
+  };
+  const showLine = pathOf("show");
+  const holdLine = pathOf("hold");
+  const firstShown = series.findIndex((p) => p.show !== null);
+  const barW = Math.max(2, Math.min(14, (inner / Math.max(1, n)) * 0.6));
+  const fit = Math.max(2, Math.floor(inner / 70));
+  const tickEvery = [1, 2, 5, 7, 10, 15, 30].find((step) => Math.ceil(n / step) <= fit) ?? 30;
+  const empty = firstShown < 0;
+  const last = series[n - 1];
+  const aria = empty
+    ? "No test data in this period yet."
+    : `Running bought rate, last ${n} days: shown ${percent(last.show ?? 0, 1)}, hidden ${percent(last.hold ?? 0, 1)}.`;
+
+  const pick = (event: PointerEvent<SVGSVGElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    const px = ((event.clientX - box.left) / box.width) * width;
+    setActive(Math.min(n - 1, Math.max(0, Math.round(((px - left) / inner) * (n - 1)))));
+  };
+  const keys = (event: KeyboardEvent<SVGSVGElement>) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      const delta = event.key === "ArrowRight" ? 1 : -1;
+      setActive((current) => Math.min(n - 1, Math.max(0, (current ?? (delta > 0 ? -1 : n)) + delta)));
+    } else if (event.key === "Escape") setActive(null);
+  };
+  const point = active !== null ? series[active] : null;
+  const tipLeft = active !== null ? (x(active) / width) * 100 : 0;
+
+  return (
+    <div className="pv-an-chart" ref={wrap}>
+      <div className="pv-an-chart__legend" aria-hidden="true">
+        <span>
+          <i className="is-rev" /> Shown: bought
+        </span>
+        <span>
+          <i className="is-hold" /> Hidden: bought
+        </span>
+        <span>
+          <i className="is-ord" /> Orders (shown + hidden)
+        </span>
+        {starts.size > 0 && (
+          <span>
+            <i className="is-mark" /> Test started
+          </span>
+        )}
+      </div>
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        width="100%"
+        height={height}
+        role="img"
+        aria-label={aria}
+        tabIndex={0}
+        className="pv-an-chart__svg"
+        onPointerMove={pick}
+        onPointerLeave={() => setActive(null)}
+        onFocus={() => setActive((current) => current ?? n - 1)}
+        onBlur={() => setActive(null)}
+        onKeyDown={keys}
+      >
+        <defs>
+          <linearGradient id="pv-an-tarea" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stopColor="#fc4c02" stopOpacity="0.22" />
+            <stop offset="1" stopColor="#fc4c02" stopOpacity="0.02" />
+          </linearGradient>
+        </defs>
+        <text x={left} y={12} className="pv-an-chart__panel">Bought, running total</text>
+        {[0, 0.5, 1].map((t) => (
+          <g key={t}>
+            <line x1={left} x2={width - right} y1={yRate(rateMax * t)} y2={yRate(rateMax * t)} className="pv-an-chart__grid" />
+            <text x={left - 8} y={yRate(rateMax * t) + 4} textAnchor="end" className="pv-an-chart__tick">
+              {percent(rateMax * t, 1)}
+            </text>
+          </g>
+        ))}
+        {!empty && (
+          <>
+            <path
+              d={`M${x(firstShown)},${top + rateH} L${showLine.split(" ").join(" L")} L${x(n - 1)},${top + rateH} Z`}
+              fill="url(#pv-an-tarea)"
+            />
+            <polyline points={holdLine} fill="none" stroke="#64748b" strokeWidth="2" strokeDasharray="5 4" strokeLinejoin="round" strokeLinecap="round" />
+            <polyline points={showLine} fill="none" stroke="#fc4c02" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+          </>
+        )}
+        <text x={left} y={ordTop - 10} className="pv-an-chart__panel">Orders</text>
+        {[0, 1].map((t) => (
+          <g key={t}>
+            <line x1={left} x2={width - right} y1={yOrd(ordMax * t)} y2={yOrd(ordMax * t)} className="pv-an-chart__grid" />
+            <text x={left - 8} y={yOrd(ordMax * t) + 4} textAnchor="end" className="pv-an-chart__tick">
+              {num(ordMax * t)}
+            </text>
+          </g>
+        ))}
+        {series.map((p, index) =>
+          p.showO + p.holdO > 0 ? (
+            <g key={p.day} className={active === index ? "is-on" : undefined}>
+              <rect
+                x={x(index) - barW / 2}
+                y={yOrd(p.showO + p.holdO)}
+                width={barW}
+                height={Math.max(1, ordTop + ordH - yOrd(p.showO + p.holdO))}
+                rx={Math.min(3, barW / 2)}
+                className="pv-an-chart__bar pv-an-chart__bar--hold"
+              />
+              {p.showO > 0 && (
+                <rect
+                  x={x(index) - barW / 2}
+                  y={yOrd(p.showO)}
+                  width={barW}
+                  height={Math.max(1, ordTop + ordH - yOrd(p.showO))}
+                  rx={Math.min(3, barW / 2)}
+                  className={`pv-an-chart__bar${active === index ? " is-on" : ""}`}
+                />
+              )}
+            </g>
+          ) : null,
+        )}
+        {[...starts.entries()].map(([day, names]) => {
+          const index = days.indexOf(day);
+          return (
+            <g key={day} className="pv-an-chart__marker">
+              <line x1={x(index)} x2={x(index)} y1={top} y2={ordTop + ordH} />
+              <circle cx={x(index)} cy={top - 2} r={5} />
+              <text x={x(index)} y={top + 1.5} textAnchor="middle">
+                {names.length > 1 ? names.length : "★"}
+              </text>
+            </g>
+          );
+        })}
+        {series.map((p, index) => {
+          const lastTick = Math.floor((n - 1) / tickEvery) * tickEvery;
+          const show = index % tickEvery === 0 || (index === n - 1 && x(index) - x(lastTick) >= 64);
+          return show ? (
+            <text key={p.day} x={x(index)} y={height - 6} textAnchor="middle" className="pv-an-chart__tick">
+              {dayLabel(p.day)}
+            </text>
+          ) : null;
+        })}
+        {point && active !== null && (
+          <g className="pv-an-chart__focus" aria-hidden="true">
+            <line x1={x(active)} x2={x(active)} y1={top} y2={ordTop + ordH} />
+            {point.hold !== null && <circle cx={x(active)} cy={yRate(point.hold)} r={4} className="is-hold" />}
+            {point.show !== null && <circle cx={x(active)} cy={yRate(point.show)} r={5} />}
+          </g>
+        )}
+        <rect x={left} y={0} width={inner} height={height} fill="transparent" />
+      </svg>
+      {point && active !== null && (
+        <div className={`pv-an-tip${tipLeft > 65 ? " is-left" : ""}`} style={{ left: `${tipLeft}%` }} aria-hidden="true">
+          <b>{dayLabel(point.day, true)}</b>
+          {point.show === null ? (
+            <span className="pv-an-tip__muted">No test running yet</span>
+          ) : (
+            <>
+              <span>
+                <i className="is-rev" /> Shown: {percent(point.show, 1)} bought so far
+              </span>
+              <span>
+                <i className="is-hold" /> Hidden: {percent(point.hold ?? 0, 1)} bought so far
+              </span>
+              <span className="pv-an-tip__muted">
+                That day: {num(point.showO)} + {num(point.holdO)} orders from {num(point.showV)} + {num(point.holdV)} visitors
+              </span>
+            </>
+          )}
+          {(starts.get(point.day) ?? []).map((name) => (
+            <span key={name} className="pv-an-tip__live">
+              ★ {name} test started
+            </span>
+          ))}
+        </div>
+      )}
+      {empty && (
+        <p className="pv-an-chart__empty">No test data in this period. The lines start once a test gets visitors.</p>
+      )}
+      <table className="pv-an-sr">
+        <caption>Running bought rate per group, and orders per day</caption>
+        <thead>
+          <tr>
+            <th scope="col">Day</th>
+            <th scope="col">Shown bought</th>
+            <th scope="col">Hidden bought</th>
+            <th scope="col">Orders shown</th>
+            <th scope="col">Orders hidden</th>
+          </tr>
+        </thead>
+        <tbody>
+          {series.map((p) => (
+            <tr key={p.day}>
+              <th scope="row">{dayLabel(p.day)}</th>
+              <td>{p.show === null ? "" : percent(p.show, 1)}</td>
+              <td>{p.hold === null ? "" : percent(p.hold, 1)}</td>
+              <td>{p.showO}</td>
+              <td>{p.holdO}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /* ---------- The holdout test ---------- */
 
 export type Verdict = { tone: "win" | "wait" | "even" | "lose" | "off"; label: string; text: string };

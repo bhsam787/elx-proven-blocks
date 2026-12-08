@@ -53,6 +53,15 @@ export interface TestResult {
   confidence: number | null;
   startedAt: string | null;
   split: number;
+  /** Per day in the range (since the test started): visitors and orders per group. */
+  daily: TestDay[];
+}
+export interface TestDay {
+  day: string;
+  showV: number;
+  showO: number;
+  holdV: number;
+  holdO: number;
 }
 export interface WidgetStats {
   id: string;
@@ -212,13 +221,13 @@ export async function getAnalyticsSummary(shopId: string, range: Range): Promise
       WHERE "shopId" = ${shopId} AND "variant" = 'all' AND "views" > 0
       GROUP BY "widgetCode"`,
     // Test groups: everything since each widget's test started (not range-bound).
-    prisma.$queryRaw<{ widgetCode: string; variant: string; views: number; orders: number }[]>`
-      SELECT s."widgetCode", s."variant", SUM(s."views")::int AS "views", SUM(s."orders")::int AS "orders"
+    prisma.$queryRaw<{ widgetCode: string; day: Date; variant: string; views: number; orders: number }[]>`
+      SELECT s."widgetCode", s."day", s."variant", SUM(s."views")::int AS "views", SUM(s."orders")::int AS "orders"
       FROM "WidgetDailyStat" s
       JOIN "Widget" w ON w."shopId" = s."shopId" AND w."code" = s."widgetCode"
       WHERE s."shopId" = ${shopId} AND s."variant" IN ('show', 'holdout')
         AND w."testStartedAt" IS NOT NULL AND s."day" >= w."testStartedAt"::date
-      GROUP BY s."widgetCode", s."variant"`,
+      GROUP BY s."widgetCode", s."day", s."variant"`,
     getPixelState(shopId),
   ]);
 
@@ -321,12 +330,26 @@ export async function getAnalyticsSummary(shopId: string, range: Range): Promise
     .sort((a, b) => a.day.localeCompare(b.day));
 
   const groups = new Map<string, { show: { v: number; o: number }; holdout: { v: number; o: number } }>();
+  const testDays = new Map<string, Map<string, TestDay>>();
   for (const row of testRows) {
     const group = groups.get(row.widgetCode) ?? { show: { v: 0, o: 0 }, holdout: { v: 0, o: 0 } };
     const bucket = row.variant === "holdout" ? group.holdout : group.show;
     bucket.v += row.views;
     bucket.o += row.orders;
     groups.set(row.widgetCode, group);
+    if (!inRange(row.day) || row.day.getTime() > r.to.getTime()) continue;
+    const key = dayKey(row.day);
+    const days = testDays.get(row.widgetCode) ?? new Map<string, TestDay>();
+    const point = days.get(key) ?? { day: key, showV: 0, showO: 0, holdV: 0, holdO: 0 };
+    if (row.variant === "holdout") {
+      point.holdV += row.views;
+      point.holdO += row.orders;
+    } else {
+      point.showV += row.views;
+      point.showO += row.orders;
+    }
+    days.set(key, point);
+    testDays.set(row.widgetCode, days);
   }
 
   const widgetStats: WidgetStats[] = widgets.map((widget) => {
@@ -362,6 +385,7 @@ export async function getAnalyticsSummary(shopId: string, range: Range): Promise
         holdVisitors: group.holdout.v,
         startedAt: widget.testStartedAt ? widget.testStartedAt.toISOString() : null,
         split: widget.testSplit || 50,
+        daily: [...(testDays.get(widget.code)?.values() ?? [])].sort((a, b) => a.day.localeCompare(b.day)),
       },
     };
   });
@@ -534,6 +558,52 @@ function hash(text: string) {
   return h >>> 0;
 }
 
+/**
+ * Spreads an example test's totals over its days (the last `days` days, within
+ * the range): visitors follow a gentle weekly rhythm, orders are dealt out at
+ * random by each group's own rate. Days in the range add up to the totals
+ * (or to the share of them inside a short range).
+ */
+function sampleTestDays(
+  rangeList: string[],
+  sample: { showV: number; showO: number; holdV: number; holdO: number; days: number },
+  seed: number,
+): TestDay[] {
+  const rand = prng(seed);
+  const n = Math.max(1, sample.days);
+  const weights = Array.from({ length: n }, (_, i) => (0.8 + rand() * 0.4) * (i % 7 >= 5 ? 1.15 : 1));
+  const total = weights.reduce((a, b) => a + b, 0);
+  const deal = (sum: number) => {
+    const out = weights.map((w) => Math.floor((w / total) * sum));
+    for (let left = sum - out.reduce((a, b) => a + b, 0), i = 0; left > 0; left--, i++) out[Math.floor(rand() * n)]++;
+    return out;
+  };
+  const showV = deal(sample.showV);
+  const holdV = deal(sample.holdV);
+  const pickOrders = (visitors: number[], orders: number) => {
+    const out = visitors.map(() => 0);
+    const all = visitors.reduce((a, b) => a + b, 0) || 1;
+    for (let k = 0; k < orders; k++) {
+      let at = rand() * all;
+      let i = 0;
+      while (i < n - 1 && at >= visitors[i]) at -= visitors[i++];
+      out[i]++;
+    }
+    return out;
+  };
+  const showO = pickOrders(showV, sample.showO);
+  const holdO = pickOrders(holdV, sample.holdO);
+  const days = rangeList.slice(-n);
+  const skip = n - days.length;
+  return days.map((day, d) => ({
+    day,
+    showV: showV[d + skip],
+    showO: showO[d + skip],
+    holdV: holdV[d + skip],
+    holdO: holdO[d + skip],
+  }));
+}
+
 const SAMPLE_FALLBACK: WidgetInfo[] = [
   { id: "sample-1", code: "DLV-4K2P", name: "Delivery promise", type: "delivery-promise", sectionName: "Delivery Promise", icon: "truck" },
   { id: "sample-2", code: "TRB-7M3Q", name: "Trust badges", type: "trust-badges", sectionName: "Trust Badges", icon: "shield" },
@@ -667,6 +737,7 @@ export function sampleAnalyticsSummary(range: Range, widgets: WidgetInfo[]): Ana
       confidence: null,
       startedAt: null,
       split: 50,
+      daily: [],
     };
     // Example tests, one of each kind: a clear winner, too early, no difference, not helping.
     const SAMPLE_TESTS: { showV: number; showO: number; holdV: number; holdO: number; days: number; split: number }[] = [
@@ -682,8 +753,10 @@ export function sampleAnalyticsSummary(range: Range, widgets: WidgetInfo[]): Ana
         ...verdict,
         showVisitors: sample.showV,
         holdVisitors: sample.holdV,
-        startedAt: new Date(r.to.getTime() - sample.days * DAY_MS).toISOString(),
+        // Day 1 of the test is the first of its `days` days.
+        startedAt: new Date(r.to.getTime() - (sample.days - 1) * DAY_MS).toISOString(),
         split: sample.split,
+        daily: sampleTestDays(r.days, sample, hash(widget.code)),
       };
     }
     const firstSeen = dayKey(
