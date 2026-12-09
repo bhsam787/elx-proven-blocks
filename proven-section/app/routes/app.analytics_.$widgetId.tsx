@@ -58,7 +58,8 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   } catch (error) {
     console.error(`Section analytics failed for ${session.shop}`, error);
   }
-  const example = search.get("example") === "1" || (!summary?.hasData && search.get("example") !== "0");
+  // Example data is on by default (for now); ?example=0 shows the real numbers.
+  const example = search.get("example") !== "0";
   let beforeAfter: BeforeAfter | null = null;
   if (example) {
     summary = sampleAnalyticsSummary(range, [info]);

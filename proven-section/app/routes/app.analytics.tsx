@@ -82,11 +82,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     failed = true;
   }
   const hasData = !!summary?.hasData;
-  // Without real numbers the page shows labelled example data, unless the
-  // merchant switched it off (?example=0).
-  const example =
-    params.get("example") === "1" ||
-    (!hasData && params.get("example") !== "0");
+  // Labelled example data is on by default (for now); ?example=0 shows the real numbers.
+  const example = params.get("example") !== "0";
   return {
     range,
     view,
@@ -1249,6 +1246,9 @@ function SectionTable({
 }) {
   const [sort, setSort] = useState<SortKey>("revenue");
   const [tablePage, setTablePage] = useState(1);
+  // Keep "Example data" off on the detail page when it's off here.
+  const [params] = useSearchParams();
+  const detailQuery = params.get("example") === "0" ? "?example=0" : "";
   useEffect(() => {
     const onSort = (event: Event) => {
       const key = (event as CustomEvent).detail as SortKey;
@@ -1363,7 +1363,7 @@ function SectionTable({
           {shown.map(({ widget, m, health }) => (
             <Link
               key={widget.id}
-              to={`/app/analytics/${widget.id}`}
+              to={`/app/analytics/${widget.id}${detailQuery}`}
               className="pv-ap__row"
               role="row"
               aria-label={`${widget.name}: see details`}
@@ -1487,7 +1487,7 @@ function SectionTable({
                 {unseen.map(({ widget }) => (
                   <Link
                     key={widget.id}
-                    to={`/app/analytics/${widget.id}`}
+                    to={`/app/analytics/${widget.id}${detailQuery}`}
                     className="pv-ap-unseen__item"
                   >
                     <Icon name={widget.icon} size={14} /> {widget.name}

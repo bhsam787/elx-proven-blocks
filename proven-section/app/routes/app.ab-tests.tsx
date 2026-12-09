@@ -53,7 +53,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     failed = true;
   }
   // Example results on request (clearly labelled), to show what a test looks like.
-  const example = new URL(request.url).searchParams.get("example") === "1";
+  // Example results are on by default (for now); ?example=0 shows the real tests.
+  const example = new URL(request.url).searchParams.get("example") !== "0";
   // Last change per section: created, edited/saved, or a test switched on or off.
   const changedAt = new Map(
     shop.widgets.map((widget) => {
@@ -302,7 +303,7 @@ export default function AbTests() {
         {example && (
           <s-banner tone="info" heading="Example data">
             These are example results to show what a test looks like.{" "}
-            <Link to="/app/ab-tests">Show my sections</Link>
+            <Link to="/app/ab-tests?example=0">Show my sections</Link>
           </s-banner>
         )}
 
@@ -318,7 +319,7 @@ export default function AbTests() {
             </div>
             {count > 0 && (
               <Link
-                to={example ? "/app/ab-tests" : "/app/ab-tests?example=1"}
+                to={example ? "/app/ab-tests?example=0" : "/app/ab-tests"}
                 className={`pv-an-example${example ? " is-on" : ""}`}
                 role="switch"
                 aria-checked={example}
