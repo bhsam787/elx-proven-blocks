@@ -1,7 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { timeAgo } from "../utils/time";
 import type { ActionFunctionArgs, HeadersFunction, LoaderFunctionArgs } from "react-router";
-import { isRouteErrorResponse, Link, useFetcher, useLoaderData, useRouteError, useSearchParams } from "react-router";
+import { isRouteErrorResponse, useFetcher, useLoaderData, useNavigate, useRouteError, useSearchParams } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
@@ -14,12 +14,15 @@ import {
   type WidgetStats,
 } from "../services/analytics.server";
 import { findSection } from "../sections/catalog";
-import { Icon } from "../components/Icon";
 import { Pager } from "../components/Pager";
 import {
+  KpiGrid,
   MIN_ORDERS,
   MIN_VISITORS,
+  VERDICT_TONE,
   dayLabel,
+  useFieldEvent,
+  type PolarisIcon,
   num,
   percent,
   statusOf,
@@ -96,15 +99,47 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   return { ok: true as const, message: on ? "Test started" : "Test stopped" };
 };
 
-function TestRow({ widget, disabled, focus }: { widget: WidgetStats & { changedAt: string | null }; disabled: boolean; focus: boolean }) {
+function TestRow({
+  widget,
+  disabled,
+  focus,
+  first,
+}: {
+  widget: WidgetStats & { changedAt: string | null };
+  disabled: boolean;
+  focus: boolean;
+  first: boolean;
+}) {
   const fetcher = useFetcher<typeof action>();
   const pending = fetcher.state !== "idle";
   const on = pending ? fetcher.formData?.get("on") === "1" : widget.test.status !== "off";
+  const [split, setSplit] = useState(String(widget.test.split || 50));
   useEffect(() => {
     if (fetcher.state !== "idle" || !fetcher.data) return;
     if (fetcher.data.ok) shopify.toast.show(fetcher.data.message);
     else shopify.toast.show(fetcher.data.error, { isError: true });
   }, [fetcher.state, fetcher.data]);
+  const splitRef = useFieldEvent<HTMLElementTagNameMap["s-select"]>(
+    "change",
+    (element) => setSplit(element.value),
+    (element) => {
+      if (element.value !== split) element.value = split;
+    },
+  );
+  const switchRef = useFieldEvent<HTMLElementTagNameMap["s-switch"]>(
+    "change",
+    () => {
+      const form = new FormData();
+      form.set("intent", "test");
+      form.set("id", widget.id);
+      form.set("on", on ? "0" : "1");
+      if (!on) form.set("split", split);
+      fetcher.submit(form, { method: "post" });
+    },
+    (element) => {
+      if (element.checked !== on) element.checked = on;
+    },
+  );
   const verdict = verdictOf(widget.test);
   const test = widget.test;
   const scale = Math.max(test.showConversion, test.holdConversion, 0.0001);
@@ -116,105 +151,112 @@ function TestRow({ widget, disabled, focus }: { widget: WidgetStats & { changedA
       ? Math.min(1, (Math.min(test.showVisitors, MIN_VISITORS) + Math.min(test.holdVisitors, MIN_VISITORS)) / (2 * MIN_VISITORS))
       : null;
   return (
-    <li className={`pv-an-test is-${verdict.tone}${focus ? " is-focus" : ""}`} id={`test-${widget.id}`}>
-      <span className="pv-an-test__icon">
-        <Icon name={widget.icon} size={18} />
-      </span>
-      <div className="pv-an-test__main">
-        <div className="pv-an-test__head">
-          <b>{widget.name}</b>
-          <code>{widget.code}</code>
-          <span className={`pv-an-verdict is-${verdict.tone}`}>{verdict.label}</span>
-          {widget.changedAt && (
-            <span className="pv-an-test__when" title={new Date(widget.changedAt).toLocaleString()}>
-              Updated {timeAgo(widget.changedAt)}
+    <s-stack gap="base">
+      {!first && <s-divider />}
+      <div id={`test-${widget.id}`} className="pv-pa-anchor">
+        <s-box padding={focus ? "base" : "none"} background={focus ? "subdued" : "transparent"} borderRadius="base">
+          <s-query-container><s-grid gridTemplateColumns="@container (inline-size <= 600px) 1fr, 1fr auto" gap="base" alignItems="start">
+            <s-stack gap="small-200">
+              <s-stack direction="inline" gap="small-200" alignItems="center">
+                <s-text type="strong">{widget.name}</s-text>
+                <s-badge>{widget.code}</s-badge>
+                <s-badge tone={VERDICT_TONE[verdict.tone]}>{verdict.label}</s-badge>
+                {widget.changedAt && (
+                  <span title={new Date(widget.changedAt).toLocaleString()}>
+                    <s-text color="subdued">Updated {timeAgo(widget.changedAt)}</s-text>
+                  </span>
+                )}
+              </s-stack>
+              <s-text>
+                {status === "off"
+                  ? widget.totals.views > 0
+                    ? `${num(widget.totals.views)} shopper views in the last 30 days. ${
+                        widget.totals.views >= 1000 ? "Enough traffic for a quick answer." : "Busier sections give an answer faster."
+                      }`
+                    : "No shopper has seen it in the last 30 days. Add it to your theme before testing."
+                  : verdict.text}
+              </s-text>
+              {status !== "off" && (
+                <s-text color="subdued">Showing it to {test.split}% of shoppers, hidden from the rest</s-text>
+              )}
+              {showBars && (
+                <div aria-label="Share of visitors who ordered" role="group">
+                  <div className="pv-pa-pair">
+                    <s-text color="subdued">Saw it</s-text>
+                    <span className="pv-pa-pair__track">
+                      <i className="is-main" style={{ width: `${(test.showConversion / scale) * 100}%` }} />
+                    </span>
+                    <s-text type="strong">{percent(test.showConversion, 1)}</s-text>
+                    <s-text color="subdued">Didn&apos;t see it</s-text>
+                    <span className="pv-pa-pair__track">
+                      <i style={{ width: `${(test.holdConversion / scale) * 100}%` }} />
+                    </span>
+                    <s-text color="subdued">{percent(test.holdConversion, 1)}</s-text>
+                  </div>
+                  <s-text color="subdued">
+                    {num(test.showVisitors)} vs {num(test.holdVisitors)} visitors
+                    {test.startedAt ? ` · since ${dayLabel(test.startedAt)}` : ""}
+                  </s-text>
+                </div>
+              )}
+              {progress !== null && (
+                <s-stack gap="small-100">
+                  <s-progress value={Math.round(progress * 100)} max={100} accessibilityLabel="Visitors collected" />
+                  <s-text color="subdued">
+                    {num(test.showVisitors)} vs {num(test.holdVisitors)} visitors so far
+                    {test.startedAt ? ` · since ${dayLabel(test.startedAt)}` : ""}
+                  </s-text>
+                </s-stack>
+              )}
+            </s-stack>
+            <span title={disabled ? "Example data: switch to your real numbers to run a test" : undefined}>
+              <s-stack direction="inline" gap="base" alignItems="center">
+                {!on && (
+                  <s-box inlineSize="150px">
+                    <s-select
+                      ref={splitRef}
+                      label="Shoppers who see it"
+                      labelAccessibilityVisibility="exclusive"
+                      value={split}
+                      disabled={disabled || pending || undefined}
+                    >
+                      <s-option value="50">Show to 50%</s-option>
+                      <s-option value="70">Show to 70%</s-option>
+                      <s-option value="90">Show to 90%</s-option>
+                    </s-select>
+                  </s-box>
+                )}
+                <s-switch
+                  ref={switchRef}
+                  label={on ? "Testing" : "Test it"}
+                  accessibilityLabel={`Test ${widget.name}`}
+                  checked={on}
+                  disabled={disabled || pending || undefined}
+                />
+              </s-stack>
             </span>
-          )}
-        </div>
-        <p>
-          {status === "off"
-            ? widget.totals.views > 0
-              ? `${num(widget.totals.views)} shopper views in the last 30 days. ${
-                  widget.totals.views >= 1000 ? "Enough traffic for a quick answer." : "Busier sections give an answer faster."
-                }`
-              : "No shopper has seen it in the last 30 days. Add it to your theme before testing."
-            : verdict.text}
-        </p>
-        {status !== "off" && (
-          <p className="pv-ab-meta">
-            Showing it to {test.split}% of shoppers, hidden from the rest
-          </p>
-        )}
-        {showBars && (
-          <div className="pv-an-compare" aria-label="Share of visitors who ordered">
-            <span>Saw it</span>
-            <span className="pv-an-compare__bar">
-              <i className="is-show" style={{ width: `${(test.showConversion / scale) * 100}%` }} />
-            </span>
-            <b>{percent(test.showConversion, 1)}</b>
-            <span>Didn&apos;t see it</span>
-            <span className="pv-an-compare__bar">
-              <i style={{ width: `${(test.holdConversion / scale) * 100}%` }} />
-            </span>
-            <b>{percent(test.holdConversion, 1)}</b>
-            <small>
-              {num(test.showVisitors)} vs {num(test.holdVisitors)} visitors
-              {test.startedAt ? ` · since ${dayLabel(test.startedAt)}` : ""}
-            </small>
-          </div>
-        )}
-        {progress !== null && (
-          <div className="pv-an-progress">
-            <span className="pv-an-compare__bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} aria-label="Visitors collected">
-              <i style={{ width: `${progress * 100}%` }} />
-            </span>
-            <small>
-              {num(test.showVisitors)} vs {num(test.holdVisitors)} visitors so far
-              {test.startedAt ? ` · since ${dayLabel(test.startedAt)}` : ""}
-            </small>
-          </div>
-        )}
+          </s-grid></s-query-container>
+        </s-box>
       </div>
-      <fetcher.Form method="post" className="pv-an-test__toggle pv-ab-toggle">
-        <input type="hidden" name="intent" value="test" />
-        <input type="hidden" name="id" value={widget.id} />
-        <input type="hidden" name="on" value={on ? "0" : "1"} />
-        {!on && (
-          <label className="pv-ab-split">
-            <span className="pv-an-sr">Shoppers who see it</span>
-            <select name="split" defaultValue={String(widget.test.split || 50)} disabled={disabled || pending}>
-              <option value="50">Show to 50%</option>
-              <option value="70">Show to 70%</option>
-              <option value="90">Show to 90%</option>
-            </select>
-          </label>
-        )}
-        <button
-          type="submit"
-          role="switch"
-          aria-checked={on}
-          aria-label={`Test ${widget.name}`}
-          className={`pv-an-switch${on ? " is-on" : ""}`}
-          disabled={disabled || pending}
-          title={disabled ? "Example data: switch to your real numbers to run a test" : undefined}
-        >
-          <i aria-hidden="true" />
-        </button>
-        <span>{on ? "Testing" : "Test it"}</span>
-      </fetcher.Form>
-    </li>
+    </s-stack>
   );
 }
-
-
 
 export default function AbTests() {
   const { failed, example, widgets, count } = useLoaderData<typeof loader>();
   const [params] = useSearchParams();
+  const navigate = useNavigate();
   const focus = params.get("focus");
   useEffect(() => {
     if (focus) document.getElementById(`test-${focus}`)?.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [focus]);
+  const exampleRef = useFieldEvent<HTMLElementTagNameMap["s-switch"]>(
+    "change",
+    () => navigate(example ? "/app/ab-tests?example=0" : "/app/ab-tests", { preventScrollReset: true }),
+    (element) => {
+      if (element.checked !== example) element.checked = example;
+    },
+  );
   // Most recently created, edited or tested first.
   const ordered = [...widgets].sort((a, b) => (b.changedAt ?? "").localeCompare(a.changedAt ?? "") || b.totals.views - a.totals.views);
   // 10 per page; a ?focus= section opens on its own page.
@@ -242,58 +284,47 @@ export default function AbTests() {
       <s-button slot="primary-action" href="/app/analytics">
         Analytics
       </s-button>
-      <div className="pv-stack pv-home pv-an pv-ab">
-        <section className="pv-ab-hero" aria-labelledby="pv-ab-title">
-          <div className="pv-ab-hero__copy">
-            <span className="pv-an-eyebrow">
-              <Icon name="flask" size={13} /> A/B test on your store
-            </span>
-            <h2 id="pv-ab-title" className="pv-ab-hero__title">
-              Know for sure a section <span>earns its place</span>
-            </h2>
-            <p className="pv-an-sub">
+      <div className="pv-pa">
+        <s-section heading="Know for sure a section earns its place">
+          <s-stack gap="base">
+            <s-paragraph color="subdued">
               Analytics shows how shoppers who saw a section behave. A test goes one step further: it proves the
               section itself made the difference. Optional, and you can stop it any time.
-            </p>
-          </div>
-          <ol className="pv-ab-steps">
-            <li>
-              <b>1</b>
-              <span>
-                <strong>We split shoppers at random</strong>
-                Some see the section, the rest don&apos;t. Each shopper stays in their group.
-              </span>
-            </li>
-            <li>
-              <b>2</b>
-              <span>
-                <strong>We count orders in each group</strong>
-                Same store, same days, same prices. Only the section is different.
-              </span>
-            </li>
-            <li>
-              <b>3</b>
-              <span>
-                <strong>You get a verdict in plain words</strong>
-                &quot;Winning, 95% sure&quot;, or &quot;Too early&quot; until there&apos;s enough data.
-              </span>
-            </li>
-          </ol>
-          <dl className="pv-ab-stats">
-            <div>
-              <dt>Tests running</dt>
-              <dd>{running.length}</dd>
-            </div>
-            <div>
-              <dt>Winning</dt>
-              <dd className="is-win">{winning.length}</dd>
-            </div>
-            <div>
-              <dt>Collecting data</dt>
-              <dd>{early.length}</dd>
-            </div>
-          </dl>
-        </section>
+            </s-paragraph>
+            <s-query-container><s-grid gridTemplateColumns="@container (inline-size <= 600px) 1fr, 1fr 1fr 1fr" gap="base">
+              {[
+                {
+                  title: "We split shoppers at random",
+                  text: "Some see the section, the rest don't. Each shopper stays in their group.",
+                },
+                {
+                  title: "We count orders in each group",
+                  text: "Same store, same days, same prices. Only the section is different.",
+                },
+                {
+                  title: "You get a verdict in plain words",
+                  text: "\u201cWinning, 95% sure\u201d, or \u201cToo early\u201d until there's enough data.",
+                },
+              ].map((step, index) => (
+                <s-box key={step.title} border="base" borderRadius="base" padding="base">
+                  <s-stack gap="small-200">
+                    <s-stack direction="inline">
+                      <s-badge>{`Step ${index + 1}`}</s-badge>
+                    </s-stack>
+                    <s-heading>{step.title}</s-heading>
+                    <s-text color="subdued">{step.text}</s-text>
+                  </s-stack>
+                </s-box>
+              ))}
+            </s-grid></s-query-container>
+            <s-divider />
+            <KpiGrid columns={3}>
+              <Stat label="Tests running" value={running.length} />
+              <Stat label="Winning" value={winning.length} tone="success" />
+              <Stat label="Collecting data" value={early.length} />
+            </KpiGrid>
+          </s-stack>
+        </s-section>
 
         {failed && (
           <s-banner tone="critical" heading="Your tests couldn't load">
@@ -303,124 +334,96 @@ export default function AbTests() {
         {example && (
           <s-banner tone="info" heading="Example data">
             These are example results to show what a test looks like.{" "}
-            <Link to="/app/ab-tests?example=0">Show my sections</Link>
+            <s-link href="/app/ab-tests?example=0">Show my sections</s-link>
           </s-banner>
         )}
 
-        <section className="pv-an-proven" aria-labelledby="pv-ab-list">
-          <div className="pv-an-card-head">
-            <div>
-              <h3 id="pv-ab-list" className="pv-an-h3">
-                Your sections
-              </h3>
-              <p className="pv-an-sub">
+        <s-section heading="Your sections">
+          <s-stack gap="base">
+            <s-query-container><s-grid gridTemplateColumns="@container (inline-size <= 560px) 1fr, 1fr auto" gap="base" alignItems="center">
+              <s-text color="subdued">
                 Pick who sees the section during the test (50% gives an answer fastest), then switch it on.
-              </p>
-            </div>
-            {count > 0 && (
-              <Link
-                to={example ? "/app/ab-tests?example=0" : "/app/ab-tests"}
-                className={`pv-an-example${example ? " is-on" : ""}`}
-                role="switch"
-                aria-checked={example}
-                preventScrollReset
-              >
-                <i aria-hidden="true" /> Example data
-              </Link>
+              </s-text>
+              {count > 0 && <s-switch ref={exampleRef} label="Example data" checked={example} />}
+            </s-grid></s-query-container>
+            {widgets.length === 0 ? (
+              <s-stack gap="small-200" alignItems="start">
+                <s-text color="subdued">Create a section first, then test it here.</s-text>
+                <s-button href="/app/library">Browse sections</s-button>
+              </s-stack>
+            ) : (
+              <>
+                <s-stack gap="base">
+                  {visible.map((widget, index) => (
+                    <TestRow
+                      key={widget.id}
+                      widget={widget}
+                      disabled={example}
+                      focus={focus === widget.id}
+                      first={index === 0}
+                    />
+                  ))}
+                </s-stack>
+                {pages > 1 && (
+                  <Pager page={page} pages={pages} total={ordered.length} start={start} shown={visible.length} hrefFor={hrefFor} />
+                )}
+              </>
             )}
-          </div>
-          {widgets.length === 0 ? (
-            <div className="pv-an-none">
-              <p>Create a section first, then test it here.</p>
-              <s-button href="/app/library">Browse sections</s-button>
-            </div>
-          ) : (
-            <>
-              <ul className="pv-an-tests">
-                {visible.map((widget) => (
-                  <TestRow key={widget.id} widget={widget} disabled={example} focus={focus === widget.id} />
-                ))}
-              </ul>
-              {pages > 1 && (
-                <Pager
-                  page={page}
-                  pages={pages}
-                  total={ordered.length}
-                  start={start}
-                  shown={visible.length}
-                  hrefFor={hrefFor}
-                />
-              )}
-            </>
-          )}
-        </section>
+          </s-stack>
+        </s-section>
 
-        <section className="pv-abhow" aria-labelledby="pv-abhow-title">
-          <div>
-            <span className="pv-an-eyebrow">
-              <Icon name="flask" size={13} /> How tests work
-            </span>
-            <h3 id="pv-abhow-title" className="pv-an-h3">
-              A fair test, in four steps
-            </h3>
-            <p className="pv-an-sub">The section is the only difference between the two groups, so the result is about the section.</p>
-          </div>
-          <ol className="pv-abhow__steps">
-            <li>
-              <span className="pv-abhow__num">1</span>
-              <div className="pv-abhow__visual" aria-hidden="true">
-                <span className="pv-abhow__split">
-                  <i className="is-show">Sees it</i>
-                  <i className="is-hide">Hidden</i>
-                </span>
-              </div>
-              <b>Who sees what</b>
-              <p>
+        <s-section heading="A fair test, in four steps">
+          <s-stack gap="base">
+            <s-paragraph color="subdued">
+              The section is the only difference between the two groups, so the result is about the section.
+            </s-paragraph>
+            <s-query-container><s-grid
+              gridTemplateColumns="@container (inline-size <= 640px) 1fr 1fr, 1fr 1fr 1fr 1fr"
+              gap="base"
+            >
+              <HowTile icon="split" title="1. Who sees what">
                 Each shopper joins a group at random the first time they reach the section, and stays in it. The
                 &quot;hidden&quot; group simply doesn&apos;t see it; nothing else changes.
-              </p>
-            </li>
-            <li>
-              <span className="pv-abhow__num">2</span>
-              <div className="pv-abhow__visual" aria-hidden="true">
-                <span className="pv-abhow__bars">
-                  <i style={{ width: "100%" }} />
-                  <i style={{ width: "62%" }} />
-                </span>
-              </div>
-              <b>When you get an answer</b>
-              <p>
+              </HowTile>
+              <HowTile icon="clock" title="2. When you get an answer">
                 &quot;Too early&quot; until both groups have {MIN_VISITORS}+ shoppers and there are {MIN_ORDERS}+ orders.
                 Busy stores know in days, quieter ones in a few weeks.
-              </p>
-            </li>
-            <li>
-              <span className="pv-abhow__num">3</span>
-              <div className="pv-abhow__visual" aria-hidden="true">
-                <span className="pv-abhow__ring" style={{ ["--p" as string]: "95%" }}>
-                  <em>95%</em>
-                </span>
-              </div>
-              <b>What &quot;95% sure&quot; means</b>
-              <p>Given the data, there&apos;s a 95% chance the section really brings more orders. Below that, we say so.</p>
-            </li>
-            <li>
-              <span className="pv-abhow__num">4</span>
-              <div className="pv-abhow__visual" aria-hidden="true">
-                <span className="pv-abhow__stop">
-                  <Icon name="check" size={16} /> Stop &amp; keep the winner
-                </span>
-              </div>
-              <b>The cost</b>
-              <p>
-                While a test runs, some shoppers don&apos;t see the section. If it&apos;s winning they miss out, so stop
-                the test once you have your answer.
-              </p>
-            </li>
-          </ol>
-        </section>
+              </HowTile>
+              <HowTile icon="target" title="3. What &quot;95% sure&quot; means">
+                Given the data, there&apos;s a 95% chance the section really brings more orders. Below that, we say so.
+              </HowTile>
+              <HowTile icon="check-circle" title="4. The cost">
+                While a test runs, some shoppers don&apos;t see the section. If it&apos;s winning they miss out, so stop the
+                test once you have your answer.
+              </HowTile>
+            </s-grid></s-query-container>
+          </s-stack>
+        </s-section>
       </div>
     </s-page>
+  );
+}
+
+function Stat({ label, value, tone }: { label: string; value: number; tone?: "success" }) {
+  return (
+    <s-box padding="small-100">
+      <s-stack gap="small-200">
+        <s-heading>{label}</s-heading>
+        <span className={`pv-pa-kpi${tone ? " is-success" : ""}`}>{value}</span>
+      </s-stack>
+    </s-box>
+  );
+}
+
+function HowTile({ icon, title, children }: { icon: PolarisIcon; title: string; children: ReactNode }) {
+  return (
+    <s-box border="base" borderRadius="base" padding="base">
+      <s-stack gap="small-200">
+        <s-icon type={icon} />
+        <s-heading>{title}</s-heading>
+        <s-text color="subdued">{children}</s-text>
+      </s-stack>
+    </s-box>
   );
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { useFetcher, useLoaderData } from "react-router";
 import { authenticate } from "../shopify.server";
@@ -10,8 +10,6 @@ import {
   validateSupport,
 } from "../services/support.server";
 import { SUPPORT_TOPICS } from "../services/support-topics";
-import { Icon } from "../components/Icon";
-import { ElxBot } from "../components/ElxBot";
 import { PageHero } from "../components/PageHero";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
@@ -84,6 +82,12 @@ const FAQ = [
   { q: "Can I translate the sections?", a: "Yes. If your store has more than one language, open a section and use the Translations tab. Fields you leave blank show the main-language text." },
 ];
 
+const FACTS = [
+  { icon: "clock", title: "Reply within 1 business day", text: "Usually much faster, Monday to Friday." },
+  { icon: "clipboard", title: "Add the section ID", text: "Pick it below so we can look at the exact section." },
+  { icon: "lock", title: "We never change your theme", text: "Not without asking you first." },
+] as const;
+
 export default function Help() {
   const data = useLoaderData<typeof loader>();
   return (
@@ -91,7 +95,7 @@ export default function Help() {
       <s-link slot="breadcrumb-actions" href="/app">
         Home
       </s-link>
-      <div className="pv-stack">
+      <s-stack gap="base">
         <PageHero
           id="pv-help-title"
           eyebrow="Help center"
@@ -113,45 +117,69 @@ export default function Help() {
           </s-button>
           <s-button href="/app/widgets">My sections</s-button>
         </PageHero>
-        <section className="pv-panel">
-          <h2 className="pv-panel__title">Add a section to your theme</h2>
-          <ol className="pv-steps">
-            {STEPS.map((step) => (
-              <li key={step.title}>
-                <span>
-                  <strong>{step.title}.</strong> {step.text}
-                </span>
-              </li>
-            ))}
-          </ol>
-          <h3 className="pv-help__sub">Placing and managing the block</h3>
-          <ul className="pv-help__list">
-            {MORE.map((item) => (
-              <li key={item.title}>
-                <strong>{item.title}.</strong> {item.text}
-              </li>
-            ))}
-          </ul>
-          <div className="pv-hero__actions">
-            <s-button href="/app/widgets">My sections and their IDs</s-button>
-            <s-button variant="primary" href="/app/library" icon="arrow-right">
-              Open the library
-            </s-button>
-          </div>
-        </section>
+        <s-section heading="Add a section to your theme" subheading="Five steps from the app to your live store.">
+          <s-button slot="secondary-actions" href="/app/widgets">
+            My sections and their IDs
+          </s-button>
+          <s-button slot="secondary-actions" href="/app/library" icon="arrow-right">
+            Open the library
+          </s-button>
+          <s-stack gap="base">
+            <s-ordered-list>
+              {STEPS.map((step) => (
+                <s-list-item key={step.title}>
+                  <s-text type="strong">{step.title}.</s-text> {step.text}
+                </s-list-item>
+              ))}
+            </s-ordered-list>
+            <s-divider />
+            <s-heading>Placing and managing the block</s-heading>
+            <s-unordered-list>
+              {MORE.map((item) => (
+                <s-list-item key={item.title}>
+                  <s-text type="strong">{item.title}.</s-text> {item.text}
+                </s-list-item>
+              ))}
+            </s-unordered-list>
+          </s-stack>
+        </s-section>
         <s-section heading="Common questions" id="faq">
-          <div className="pv-faq">
+          <div className="pm-faq">
             {FAQ.map(({ q, a }) => (
               <details key={q}>
                 <summary>{q}</summary>
-                <p>{a}</p>
+                <div>
+                  <s-paragraph>{a}</s-paragraph>
+                </div>
               </details>
             ))}
           </div>
         </s-section>
         <SupportForm {...data} />
-      </div>
+      </s-stack>
     </s-page>
+  );
+}
+
+/**
+ * React 18 doesn't wire onChange/onInput on custom elements reliably, so this
+ * listens to the Polaris field's native event through a callback ref (it
+ * re-binds when the form remounts after "Send another message").
+ */
+function useFieldEvent(event: "input" | "change", onValue: (value: string) => void) {
+  const latest = useRef(onValue);
+  latest.current = onValue;
+  const cleanup = useRef<(() => void) | null>(null);
+  return useCallback(
+    (element: HTMLElement | null) => {
+      cleanup.current?.();
+      cleanup.current = null;
+      if (!element) return;
+      const handler = () => latest.current(String((element as HTMLElement & { value?: string }).value ?? ""));
+      element.addEventListener(event, handler);
+      cleanup.current = () => element.removeEventListener(event, handler);
+    },
+    [event],
   );
 }
 
@@ -163,6 +191,8 @@ function SupportForm({ email, shopName, inbox, widgets }: ReturnType<typeof useL
   const result = fetcher.data;
   const errors: Record<string, string> = result && !result.ok ? result.errors : {};
   const [done, setDone] = useState<{ ref: string; email: string } | null>(null);
+  const topicRef = useFieldEvent("change", setTopic);
+  const messageRef = useFieldEvent("input", setMessage);
 
   useEffect(() => {
     if (fetcher.state !== "idle" || !result?.ok) return;
@@ -177,141 +207,119 @@ function SupportForm({ email, shopName, inbox, widgets }: ReturnType<typeof useL
     : null;
 
   return (
-    <section className="pv-sup" id="contact">
-      <div className="pv-sup__intro">
-        <span className="pv-sup__eyebrow">
-          <Icon name="chat" size={14} /> Contact support
-        </span>
-        <h2 className="pv-sup__title">Need a hand? Write to us.</h2>
-        <p className="pv-sup__lead">
-          Real people from the Echologyx conversion team read every message. We help you pick, set up and place the
-          right sections.
-        </p>
-        <ul className="pv-sup__facts">
-          <li>
-            <span className="pv-sup__ficon">
-              <Icon name="clock" size={16} />
-            </span>
-            <span>
-              <strong>Reply within 1 business day</strong>
-              <small>Usually much faster, Monday to Friday.</small>
-            </span>
-          </li>
-          <li>
-            <span className="pv-sup__ficon">
-              <Icon name="copy" size={16} />
-            </span>
-            <span>
-              <strong>Add the section ID</strong>
-              <small>Pick it below so we can look at the exact section.</small>
-            </span>
-          </li>
-          <li>
-            <span className="pv-sup__ficon">
-              <Icon name="lock" size={16} />
-            </span>
-            <span>
-              <strong>We never change your theme</strong>
-              <small>Not without asking you first.</small>
-            </span>
-          </li>
-        </ul>
-        {inbox && (
-          <p className="pv-sup__direct">
-            Prefer email? <a href={`mailto:${inbox}`}>{inbox}</a>
-          </p>
-        )}
-      </div>
+    <s-section heading="Need a hand? Write to us." id="contact">
+      <s-query-container>
+        <s-grid gridTemplateColumns="@container (inline-size <= 640px) 1fr, 1fr 2fr" gap="large">
+          <s-stack gap="base">
+            <s-paragraph>
+              Real people from the Echologyx conversion team read every message. We help you pick, set up and place the
+              right sections.
+            </s-paragraph>
+            {FACTS.map((fact) => (
+              <s-grid key={fact.title} gridTemplateColumns="auto 1fr" gap="small-200" alignItems="start">
+                <s-icon type={fact.icon} color="subdued" />
+                <s-stack gap="small-500">
+                  <s-text type="strong">{fact.title}</s-text>
+                  <s-text color="subdued">{fact.text}</s-text>
+                </s-stack>
+              </s-grid>
+            ))}
+            {inbox && (
+              <s-text color="subdued">
+                Prefer email? <s-link href={`mailto:${inbox}`}>{inbox}</s-link>
+              </s-text>
+            )}
+          </s-stack>
 
-      {done ? (
-        <div className="pv-sup__card pv-sup__done" role="status">
-          <ElxBot pose="celebrate" size={96} />
-          <h3>Thanks, your message is on its way</h3>
-          <p>
-            We&apos;ll reply to <strong>{done.email}</strong> within one business day. Your reference is{" "}
-            <strong>#{done.ref}</strong>.
-          </p>
-          <s-button onClick={() => setDone(null)}>
-            Send another message
-          </s-button>
-        </div>
-      ) : (
-        <fetcher.Form method="post" className="pv-sup__card" noValidate>
-          <div className="pv-sup__grid">
-            <label className="pv-sup__field">
-              <span>Your name</span>
-              <input name="name" autoComplete="name" placeholder="Optional" maxLength={120} />
-            </label>
-            <label className={`pv-sup__field${errors.email ? " has-error" : ""}`}>
-              <span>Reply to</span>
-              <input name="email" type="email" autoComplete="email" defaultValue={email} required />
-              {errors.email && <em>{errors.email}</em>}
-            </label>
-          </div>
-          <div className={`pv-sup__field${errors.topic ? " has-error" : ""}`}>
-            <span>What do you need help with?</span>
-            <div className="pv-sup__topics" role="radiogroup" aria-label="Topic">
-              {SUPPORT_TOPICS.map((item) => (
-                <label key={item} className={`pv-sup__topic${topic === item ? " is-on" : ""}`}>
-                  <input
-                    type="radio"
-                    name="topic"
-                    value={item}
-                    checked={topic === item}
-                    onChange={() => setTopic(item)}
+          {done ? (
+            <s-banner tone="success" heading="Thanks, your message is on its way">
+              <s-paragraph>
+                We&apos;ll reply to <s-text type="strong">{done.email}</s-text> within one business day. Your reference
+                is <s-text type="strong">#{done.ref}</s-text>.
+              </s-paragraph>
+              <s-button slot="secondary-actions" onClick={() => setDone(null)}>
+                Send another message
+              </s-button>
+            </s-banner>
+          ) : (
+            <fetcher.Form method="post" noValidate>
+              <s-stack gap="base">
+                <s-grid gridTemplateColumns="@container (inline-size <= 640px) 1fr, 1fr 1fr" gap="base">
+                  <s-text-field
+                    label="Your name"
+                    name="name"
+                    autocomplete="name"
+                    placeholder="Optional"
+                    maxLength={120}
                   />
-                  {item}
-                </label>
-              ))}
-            </div>
-            {errors.topic && <em>{errors.topic}</em>}
-          </div>
-          {widgets.length > 0 && (
-            <label className="pv-sup__field">
-              <span>Which section? (optional)</span>
-              <select name="widget" defaultValue="">
-                <option value="">Not about a specific section</option>
-                {widgets.map((w) => (
-                  <option key={w.code} value={w.code}>
-                    {w.name} · {w.code}
-                  </option>
-                ))}
-              </select>
-            </label>
+                  <s-email-field
+                    label="Reply to"
+                    name="email"
+                    autocomplete="email"
+                    defaultValue={email}
+                    required
+                    error={errors.email || undefined}
+                  />
+                </s-grid>
+                <s-select
+                  ref={topicRef}
+                  label="What do you need help with?"
+                  name="topic"
+                  placeholder="Choose a topic"
+                  value={topic}
+                  required
+                  error={errors.topic || undefined}
+                >
+                  {SUPPORT_TOPICS.map((item) => (
+                    <s-option key={item} value={item}>
+                      {item}
+                    </s-option>
+                  ))}
+                </s-select>
+                {widgets.length > 0 && (
+                  <s-select label="Which section? (optional)" name="widget" placeholder="Not about a specific section">
+                    {/* "none" matches no section code, so the server stores no section. */}
+                    <s-option value="none">Not about a specific section</s-option>
+                    {widgets.map((w) => (
+                      <s-option key={w.code} value={w.code}>
+                        {w.name} · {w.code}
+                      </s-option>
+                    ))}
+                  </s-select>
+                )}
+                <s-text-area
+                  ref={messageRef}
+                  label="Your message"
+                  name="message"
+                  rows={6}
+                  maxLength={5000}
+                  value={message}
+                  error={errors.message || undefined}
+                  placeholder="What are you trying to do, and what happens instead? A page link helps a lot."
+                />
+                {result && !result.ok && result.error && (
+                  <s-banner tone="critical">
+                    {result.error} {mailto && <s-link href={mailto}>Email us instead</s-link>}
+                  </s-banner>
+                )}
+                <s-grid gridTemplateColumns="1fr auto" gap="base" alignItems="center">
+                  <s-text color="subdued">
+                    We include your store{shopName ? ` (${shopName})` : ""} so we can help faster.
+                  </s-text>
+                  <s-button
+                    variant="primary"
+                    icon="send"
+                    loading={sending || undefined}
+                    onClick={(event) => (event.currentTarget as HTMLElement).closest("form")?.requestSubmit()}
+                  >
+                    Send message
+                  </s-button>
+                </s-grid>
+              </s-stack>
+            </fetcher.Form>
           )}
-          <label className={`pv-sup__field${errors.message ? " has-error" : ""}`}>
-            <span>Your message</span>
-            <textarea
-              name="message"
-              rows={6}
-              maxLength={5000}
-              value={message}
-              onChange={(event) => setMessage(event.target.value)}
-              placeholder="What are you trying to do, and what happens instead? A page link helps a lot."
-            />
-            <small className="pv-sup__count">{message.length} / 5000</small>
-            {errors.message && <em>{errors.message}</em>}
-          </label>
-          {result && !result.ok && result.error && (
-            <p className="pv-sup__error" role="alert">
-              {result.error} {mailto && <a href={mailto}>Email us instead</a>}
-            </p>
-          )}
-          <div className="pv-sup__foot">
-            <small>
-              We include your store{shopName ? ` (${shopName})` : ""} so we can help faster.
-            </small>
-            <s-button
-              variant="primary"
-              icon="send"
-              loading={sending || undefined}
-              onClick={(event) => (event.currentTarget as HTMLElement).closest("form")?.requestSubmit()}
-            >
-              Send message
-            </s-button>
-          </div>
-        </fetcher.Form>
-      )}
-    </section>
+        </s-grid>
+      </s-query-container>
+    </s-section>
   );
 }

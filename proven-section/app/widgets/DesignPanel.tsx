@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { Icon } from "../components/Icon";
+import { PolarisField, PolarisSelect, PolarisSwitch, RangeField, Segmented } from "./SettingsForm";
 import {
   ANIMATIONS,
   FONTS,
@@ -27,11 +27,11 @@ export interface DesignPart {
 const ROOT = ":root";
 
 const KIND_ICON: Record<PartKind, string> = {
-  section: "layers",
-  text: "type",
-  button: "cursor",
+  section: "layout-section",
+  text: "text",
+  button: "button",
   media: "image",
-  box: "square",
+  box: "layout-block",
   layout: "grid",
 };
 const KIND_NAME: Record<PartKind, string> = {
@@ -54,6 +54,28 @@ function usePhone(k?: StyleKey) {
   return { on, inherited: on && k ? base[k] : undefined };
 }
 
+/** The label line of a control: its name, a phone mark, and ↺ to go back to the section's own look. */
+function RowLabel({ label, set, phone, onReset }: { label: string; set?: boolean; phone?: boolean; onReset?: () => void }) {
+  return (
+    <span className="pvz-row__label">
+      {label && <s-text type={set ? "strong" : undefined}>{label}</s-text>}
+      {phone && set && (
+        <span className="pv-badgewrap" title="Phones only">
+          <s-icon type="mobile" size="small" color="subdued" />
+        </span>
+      )}
+      {set && onReset && (
+        <s-button
+          variant="tertiary"
+          icon="reset"
+          onClick={onReset}
+          accessibilityLabel={`Reset ${label}: ${phone ? "back to the desktop value" : "back to the section's own look"}`}
+        />
+      )}
+    </span>
+  );
+}
+
 function Row({
   label,
   onReset,
@@ -69,26 +91,8 @@ function Row({
   children: ReactNode;
 }) {
   return (
-    <div className={`pv-dz-row${set ? " is-set" : ""}${phone ? " is-phone" : ""}`}>
-      <span className="pv-dz-row__label">
-        {label}
-        {phone && set && (
-          <span className="pv-dz-row__phone" title="Phones only">
-            <Icon name="phone" size={11} />
-          </span>
-        )}
-        {set && onReset && (
-          <button
-            type="button"
-            className="pv-dz-row__reset"
-            onClick={onReset}
-            title={phone ? "Back to the desktop value" : "Back to the section's own look"}
-            aria-label={`Reset ${label}`}
-          >
-            ↺
-          </button>
-        )}
-      </span>
+    <div className={`pvz-row${set ? " is-set" : ""}`}>
+      <RowLabel label={label} set={set} phone={phone} onReset={onReset} />
       {children}
     </div>
   );
@@ -98,25 +102,7 @@ function ColorControl({ label, value, onChange }: { label: string; value?: Style
   const color = typeof value === "string" ? value : "";
   return (
     <Row label={label} set={!!color} onReset={() => onChange(undefined)}>
-      <div className="pv-color pv-dz-color">
-        <label className="pv-color__swatch" style={{ background: color || "transparent" }}>
-          <input
-            type="color"
-            value={/^#[0-9a-f]{6}$/i.test(color) ? color : "#ffffff"}
-            onChange={(event) => onChange(event.target.value)}
-            aria-label={`${label}: pick a color`}
-          />
-          {!color && <span className="pv-color__none" />}
-        </label>
-        <input
-          className="pv-input"
-          value={color}
-          placeholder="Auto"
-          onChange={(event) => onChange(event.target.value.trim() || undefined)}
-          spellCheck={false}
-          aria-label={label}
-        />
-      </div>
+      <PolarisField kind="color" label={label} hideLabel value={color} placeholder="Auto" onValue={(next) => onChange(next.trim() || undefined)} />
     </Row>
   );
 }
@@ -147,26 +133,20 @@ function SliderControl({
   const set = value !== undefined && value !== "";
   const fromDesktop = !set && inherited !== undefined && inherited !== "";
   const current = set ? Number(value) : fromDesktop ? Number(inherited) : (start ?? min);
-  const fill = ((current - min) / (max - min)) * 100;
   return (
-    <Row label={label} set={set} phone={phone} onReset={() => onChange(undefined)}>
-      <div className="pv-dz-slider">
-        <input
-          type="range"
-          className="pv-range"
-          min={min}
-          max={max}
-          step={step}
-          value={current}
-          style={{ ["--fill" as string]: set ? `${fill}%` : "0%" }}
-          onChange={(event) => onChange(Number(event.target.value))}
-          aria-label={label}
-        />
-        <span className={`pv-dz-slider__val${set ? "" : " is-auto"}`} title={phone && !set ? "Same as desktop" : undefined}>
-          {set || fromDesktop ? `${current}${unit}` : "Auto"}
-        </span>
-      </div>
-    </Row>
+    <div className={`pvz-row${set ? " is-set" : ""}`}>
+      <RangeField
+        label={label}
+        value={current}
+        min={min}
+        max={max}
+        step={step}
+        muted={!set}
+        display={set || fromDesktop ? `${current}${unit}` : "Auto"}
+        labelExtra={<RowLabel label="" set={set} phone={phone} onReset={() => onChange(undefined)} />}
+        onValue={(next) => onChange(next)}
+      />
+    </div>
   );
 }
 
@@ -180,29 +160,22 @@ function ChoiceControl({
   label: string;
   k?: StyleKey;
   value?: StyleValue;
-  options: { value: string; label: ReactNode; title?: string }[];
+  options: { value: string; label?: string; icon?: string; title?: string }[];
   onChange: (value: string | undefined) => void;
 }) {
   const { on: phone, inherited } = usePhone(k);
   const set = value !== undefined && value !== "";
+  // Not set on phones: the desktop choice shows as pressed (it's what phones get).
+  const shown = set ? String(value) : typeof inherited === "string" ? inherited : undefined;
   return (
     <Row label={label} set={set} phone={phone} onReset={() => onChange(undefined)}>
-      <div className="pv-seg pv-dz-seg" role="radiogroup" aria-label={label}>
-        {options.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            role="radio"
-            aria-checked={value === option.value}
-            className={value === option.value ? "is-on" : !set && inherited === option.value ? "is-inherit" : ""}
-            title={option.title}
-            // A second click on the chosen option goes back to "Auto".
-            onClick={() => onChange(value === option.value ? undefined : option.value)}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
+      <Segmented
+        label={label}
+        value={shown}
+        options={options}
+        // A second press on the chosen option goes back to "Auto".
+        onValue={(next) => onChange(value === next ? undefined : next)}
+      />
     </Row>
   );
 }
@@ -221,35 +194,29 @@ function SelectControl({
   const set = value !== undefined && value !== "";
   return (
     <Row label={label} set={set} onReset={() => onChange(undefined)}>
-      <select className="pv-select pv-input" value={String(value ?? "")} onChange={(event) => onChange(event.target.value || undefined)} aria-label={label}>
-        <option value="">Auto</option>
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+      <PolarisSelect
+        label={label}
+        hideLabel
+        value={String(value ?? "")}
+        options={[{ value: "", label: "Auto" }, ...options]}
+        onValue={(next) => onChange(next || undefined)}
+      />
     </Row>
   );
 }
 
 function SwitchControl({ label, value, onChange }: { label: string; value?: StyleValue; onChange: (value: boolean | undefined) => void }) {
-  return (
-    <label className="pv-switch pv-dz-switch">
-      <input type="checkbox" checked={!!value} onChange={(event) => onChange(event.target.checked || undefined)} />
-      <span className="pv-switch__track" aria-hidden="true" />
-      <span className="pv-switch__label">{label}</span>
-    </label>
-  );
+  return <PolarisSwitch label={label} checked={!!value} onValue={(checked) => onChange(checked || undefined)} />;
 }
 
 function Group({ title, icon, children }: { title: string; icon: string; children: ReactNode }) {
   return (
-    <div className="pv-dz-group">
-      <span className="pv-dz-group__title">
-        <Icon name={icon} size={13} /> {title}
-      </span>
-      <div className="pv-dz-group__grid">{children}</div>
+    <div className="pvz-group">
+      <s-stack direction="inline" gap="small-200" alignItems="center">
+        <s-icon type={icon as never} size="small" color="subdued" />
+        <s-text type="strong">{title}</s-text>
+      </s-stack>
+      <div className="pvz-group__grid">{children}</div>
     </div>
   );
 }
@@ -269,7 +236,7 @@ const WEIGHTS = [
 
 function TextControls({ style, set }: { style: PartStyle; set: Set }) {
   return (
-    <Group title="Text" icon="type">
+    <Group title="Text" icon="text">
       <SelectControl label="Font" value={style.font} options={FONTS} onChange={(v) => set("font", v, "Font")} />
       <SelectControl label="Weight" value={style.weight} options={WEIGHTS} onChange={(v) => set("weight", v, "Weight")} />
       <SliderControl label="Size" k="size" value={style.size} min={9} max={72} start={16} onChange={(v) => set("size", v, "Text size")} />
@@ -289,15 +256,15 @@ function TextControls({ style, set }: { style: PartStyle; set: Set }) {
         label="Align"
         k="align" value={style.align}
         options={[
-          { value: "left", label: <Icon name="alignLeft" size={14} />, title: "Left" },
-          { value: "center", label: <Icon name="alignCenter" size={14} />, title: "Center" },
-          { value: "right", label: <Icon name="alignRight" size={14} />, title: "Right" },
+          { value: "left", icon: "text-align-left", title: "Left" },
+          { value: "center", icon: "text-align-center", title: "Center" },
+          { value: "right", icon: "text-align-right", title: "Right" },
         ]}
         onChange={(v) => set("align", v, "Text align")}
       />
       <SliderControl label="Letter spacing" k="ls" value={style.ls} min={-0.05} max={0.3} step={0.01} unit="em" start={0} onChange={(v) => set("ls", v, "Letter spacing")} />
       <SliderControl label="Line height" k="lh" value={style.lh} min={0.9} max={2.4} step={0.05} unit="" start={1.4} onChange={(v) => set("lh", v, "Line height")} />
-      <div className="pv-dz-wide">
+      <div className="pvz-wide">
         <SwitchControl label="Italic" value={style.italic} onChange={(v) => set("italic", v, "Italic")} />
       </div>
     </Group>
@@ -306,7 +273,7 @@ function TextControls({ style, set }: { style: PartStyle; set: Set }) {
 
 function BoxControls({ style, set, kind }: { style: PartStyle; set: Set; kind: PartKind }) {
   return (
-    <Group title={kind === "layout" ? "Spacing & box" : "Box"} icon="square">
+    <Group title={kind === "layout" ? "Spacing & box" : "Box"} icon="layout-block">
       <ColorControl label="Background" value={style.bg} onChange={(v) => set("bg", v, "Background")} />
       <SliderControl label="Corner radius" k="radius" value={style.radius} min={0} max={48} start={0} onChange={(v) => set("radius", v, "Corner radius")} />
       <SliderControl label="Padding top & bottom" k="padY" value={style.padY} min={0} max={80} start={0} onChange={(v) => set("padY", v, "Padding")} />
@@ -360,7 +327,7 @@ function HoverControls({ style, set }: { style: PartStyle; set: Set }) {
       <ColorControl label="Background" value={style.hoverBg} onChange={(v) => set("hoverBg", v, "Hover background")} />
       <ColorControl label="Text color" value={style.hoverColor} onChange={(v) => set("hoverColor", v, "Hover text")} />
       <ColorControl label="Border color" value={style.hoverBc} onChange={(v) => set("hoverBc", v, "Hover border")} />
-      <div className="pv-dz-wide">
+      <div className="pvz-wide">
         <SwitchControl label="Lift a little" value={style.hoverLift} onChange={(v) => set("hoverLift", v, "Hover lift")} />
       </div>
     </Group>
@@ -369,8 +336,8 @@ function HoverControls({ style, set }: { style: PartStyle; set: Set }) {
 
 function ShowControls({ style, set }: { style: PartStyle; set: Set }) {
   return (
-    <Group title="Visibility" icon="eye">
-      <div className="pv-dz-wide pv-dz-switches">
+    <Group title="Visibility" icon="view">
+      <div className="pvz-wide pvz-switches">
         <SwitchControl label="Hide it" value={style.hide} onChange={(v) => set("hide", v, "Hidden")} />
         <SwitchControl label="Hide on phones" value={style.hideMobile} onChange={(v) => set("hideMobile", v, "Hidden on phones")} />
         <SwitchControl label="Hide on desktop" value={style.hideDesktop} onChange={(v) => set("hideDesktop", v, "Hidden on desktop")} />
@@ -382,27 +349,27 @@ function ShowControls({ style, set }: { style: PartStyle; set: Set }) {
 function SectionControls({ style, set, hide }: { style: PartStyle; set: Set; hide: globalThis.Set<StyleKey> }) {
   return (
     <>
-      <Group title="Colors" icon="sparkle">
+      <Group title="Colors" icon="color">
         {!hide.has("accent") && <ColorControl label="Accent (buttons, highlights)" value={style.accent} onChange={(v) => set("accent", v, "Accent color")} />}
         {!hide.has("text") && <ColorControl label="Text" value={style.text} onChange={(v) => set("text", v, "Text color")} />}
         <ColorControl label="Secondary text" value={style.muted} onChange={(v) => set("muted", v, "Secondary text")} />
         <ColorControl label="Lines & borders" value={style.line} onChange={(v) => set("line", v, "Line color")} />
         {!hide.has("bg") && <ColorControl label="Background" value={style.bg} onChange={(v) => set("bg", v, "Section background")} />}
       </Group>
-      <Group title="Typography" icon="type">
+      <Group title="Typography" icon="text-font">
         <SelectControl label="Font" value={style.font} options={FONTS} onChange={(v) => set("font", v, "Section font")} />
         <ChoiceControl
           label="Align"
           k="align" value={style.align}
           options={[
-            { value: "left", label: <Icon name="alignLeft" size={14} />, title: "Left" },
-            { value: "center", label: <Icon name="alignCenter" size={14} />, title: "Center" },
-            { value: "right", label: <Icon name="alignRight" size={14} />, title: "Right" },
+            { value: "left", icon: "text-align-left", title: "Left" },
+            { value: "center", icon: "text-align-center", title: "Center" },
+            { value: "right", icon: "text-align-right", title: "Right" },
           ]}
           onChange={(v) => set("align", v, "Section align")}
         />
       </Group>
-      <Group title="Spacing & size" icon="layers">
+      <Group title="Spacing & size" icon="measurement-size">
         {!hide.has("mt") && <SliderControl label="Space above" k="mt" value={style.mt} min={0} max={120} start={0} onChange={(v) => set("mt", v, "Space above")} />}
         {!hide.has("mb") && <SliderControl label="Space below" k="mb" value={style.mb} min={0} max={120} start={0} onChange={(v) => set("mb", v, "Space below")} />}
         <SliderControl label="Padding top & bottom" k="padY" value={style.padY} min={0} max={120} start={0} onChange={(v) => set("padY", v, "Section padding")} />
@@ -419,7 +386,7 @@ function SectionControls({ style, set, hide }: { style: PartStyle; set: Set; hid
           onChange={(v) => set("place", v, "Position")}
         />
       </Group>
-      <Group title="Border & shadow" icon="square">
+      <Group title="Border & shadow" icon="layout-block">
         {!hide.has("radius") && <SliderControl label="Corner radius" k="radius" value={style.radius} min={0} max={48} start={0} onChange={(v) => set("radius", v, "Corner radius")} />}
         <SliderControl label="Border width" k="bw" value={style.bw} min={0} max={8} start={0} onChange={(v) => set("bw", v, "Border")} />
         <ColorControl label="Border color" value={style.bc} onChange={(v) => set("bc", v, "Border color")} />
@@ -430,8 +397,8 @@ function SectionControls({ style, set, hide }: { style: PartStyle; set: Set; hid
           onChange={(v) => set("shadow", v, "Shadow")}
         />
       </Group>
-      <Group title="Visibility & motion" icon="eye">
-        <div className="pv-dz-wide pv-dz-switches">
+      <Group title="Visibility & motion" icon="view">
+        <div className="pvz-wide pvz-switches">
           <SwitchControl label="Hide on phones" value={style.hideMobile} onChange={(v) => set("hideMobile", v, "Hidden on phones")} />
           <SwitchControl label="Hide on desktop" value={style.hideDesktop} onChange={(v) => set("hideDesktop", v, "Hidden on desktop")} />
         </div>
@@ -535,10 +502,10 @@ export function DesignPanel({
     const shown: PartStyle = phone ? { ...style, ...Object.fromEntries([...MOBILE_KEYS].map((key) => [key, style.m?.[key]])) } : style;
     const set = update(part.selector, part.label);
     return (
-      <div key={part.selector} className={`pv-dz-part${isOpen ? " is-open" : ""}`} ref={isOpen ? openRef : undefined}>
+      <div key={part.selector} className={`pvz-part${isOpen ? " is-open" : ""}`} ref={isOpen ? openRef : undefined}>
         <button
           type="button"
-          className="pv-dz-part__head"
+          className="pvz-part__head"
           aria-expanded={isOpen}
           onClick={() => onSelect(isOpen ? null : part.selector)}
           onMouseEnter={() => onHover(part.selector)}
@@ -546,62 +513,61 @@ export function DesignPanel({
           onFocus={() => onHover(part.selector)}
           onBlur={() => onHover(null)}
         >
-          <span className={`pv-dz-part__icon is-${part.kind}`}>
-            <Icon name={KIND_ICON[part.kind]} size={14} />
-          </span>
-          <span className="pv-dz-part__name">
-            <b>{part.label}</b>
-            <small>
+          <s-icon type={KIND_ICON[part.kind] as never} color="subdued" />
+          <span className="pvz-part__name">
+            <s-text type="strong">{part.label}</s-text>
+            <s-text color="subdued">
               {KIND_NAME[part.kind]}
               {part.count > 1 ? ` · styles all ${part.count}` : ""}
-            </small>
+            </s-text>
           </span>
-          {count > 0 && <span className="pv-dz-part__badge">{count} edited</span>}
+          {count > 0 && <s-badge tone="info">{count} edited</s-badge>}
           {phones > 0 && (
-            <span className="pv-dz-part__badge is-phone" title={`${phones} phone-only changes`}>
-              <Icon name="phone" size={11} /> {phones}
+            <span className="pv-badgewrap" title={`${phones} phone-only changes`}>
+              <s-badge icon="mobile">{phones}</s-badge>
             </span>
           )}
-          <svg className="pv-group__chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-            <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
+          <s-icon type={isOpen ? "chevron-up" : "chevron-down"} color="subdued" />
         </button>
         {isOpen && (
           <View.Provider value={{ phone, base: style }}>
-          <div className="pv-dz-part__body">
-            {part.kind === "section" ? (
-              <>
-                {sectionFields && (
-                  <div className="pv-dz-group">
-                    <span className="pv-dz-group__title">
-                      <Icon name="sparkle" size={13} /> Section style
-                    </span>
-                    {sectionFields}
-                  </div>
-                )}
-                <SectionControls style={shown} set={set} hide={new Set(hideRoot)} />
-              </>
-            ) : (
-              groupsFor(part.kind).map((group) =>
-                group === "text" ? (
-                  <TextControls key={group} style={shown} set={set} />
-                ) : group === "box" ? (
-                  <BoxControls key={group} style={shown} set={set} kind={part.kind} />
-                ) : group === "size" ? (
-                  <SizeControls key={group} style={shown} set={set} />
-                ) : group === "hover" ? (
-                  <HoverControls key={group} style={shown} set={set} />
-                ) : (
-                  <ShowControls key={group} style={shown} set={set} />
-                ),
-              )
-            )}
-            {count > 0 && (
-              <button type="button" className="pv-link pv-dz-part__reset" onClick={() => resetPart(part.selector, part.label)}>
-                ↺ Reset {part.label.toLowerCase()} to its own look
-              </button>
-            )}
-          </div>
+            <div className="pvz-part__body">
+              {part.kind === "section" ? (
+                <>
+                  {sectionFields && (
+                    <div className="pvz-group">
+                      <s-stack direction="inline" gap="small-200" alignItems="center">
+                        <s-icon type="paint-brush-flat" size="small" color="subdued" />
+                        <s-text type="strong">Section style</s-text>
+                      </s-stack>
+                      {sectionFields}
+                    </div>
+                  )}
+                  <SectionControls style={shown} set={set} hide={new Set(hideRoot)} />
+                </>
+              ) : (
+                groupsFor(part.kind).map((group) =>
+                  group === "text" ? (
+                    <TextControls key={group} style={shown} set={set} />
+                  ) : group === "box" ? (
+                    <BoxControls key={group} style={shown} set={set} kind={part.kind} />
+                  ) : group === "size" ? (
+                    <SizeControls key={group} style={shown} set={set} />
+                  ) : group === "hover" ? (
+                    <HoverControls key={group} style={shown} set={set} />
+                  ) : (
+                    <ShowControls key={group} style={shown} set={set} />
+                  ),
+                )
+              )}
+              {count > 0 && (
+                <s-box>
+                  <s-button variant="tertiary" icon="reset" onClick={() => resetPart(part.selector, part.label)}>
+                    Reset {part.label.toLowerCase()} to its own look
+                  </s-button>
+                </s-box>
+              )}
+            </div>
           </View.Provider>
         )}
       </div>
@@ -609,41 +575,54 @@ export function DesignPanel({
   };
 
   return (
-    <div className="pv-dz">
-      <div className={`pv-dz__screen${phone ? " is-phone" : ""}`}>
-        <div className="pv-seg pv-dz-seg" role="radiogroup" aria-label="Which screen">
-          <button type="button" role="radio" aria-checked={!phone} className={!phone ? "is-on" : ""} onClick={() => onDevice("desktop")}>
-            <Icon name="desktop" size={14} /> Desktop & all
-          </button>
-          <button type="button" role="radio" aria-checked={phone} className={phone ? "is-on" : ""} onClick={() => onDevice("mobile")}>
-            <Icon name="phone" size={14} /> Phones
-            {onPhone > 0 && <span className="pv-dz__count">{onPhone}</span>}
-          </button>
+    <>
+      <s-section heading="Design">
+        <s-stack gap="base">
+          <s-stack direction="inline" gap="small-200" alignItems="center">
+            <Segmented
+              label="Which screen"
+              value={phone ? "mobile" : "desktop"}
+              onValue={(next) => onDevice(next as "desktop" | "mobile")}
+              options={[
+                { value: "desktop", icon: "desktop", label: "Desktop & all" },
+                { value: "mobile", icon: "mobile", label: "Phones" },
+              ]}
+            />
+            {onPhone > 0 && (
+              <span className="pv-badgewrap" title={`${onPhone} phone-only changes`}>
+                <s-badge icon="mobile">{onPhone}</s-badge>
+              </span>
+            )}
+            {edited > 0 && <s-badge tone="info">{edited} changes</s-badge>}
+          </s-stack>
+          {phone ? (
+            <s-banner tone="info">
+              Sizes, spacing and alignment you change now are for phones only. Colors, fonts and hover stay the same on every screen.
+            </s-banner>
+          ) : (
+            <s-paragraph color="subdued">Changes here apply on every screen. Switch to Phones to fine-tune sizes and spacing for small screens.</s-paragraph>
+          )}
+          <s-paragraph color="subdued">
+            Switch the preview to <s-text type="strong">Select</s-text> and click any part to style it. Blank means the section&apos;s own look; the reset button puts a control back.
+          </s-paragraph>
+        </s-stack>
+      </s-section>
+      <s-section heading="Parts">
+        <div className="pvz-parts">
+          {item({ selector: ROOT, label: "Whole section", kind: "section", count: 1 })}
+          {main.length ? main.map(item) : <s-paragraph color="subdued">The parts show up once the preview has loaded.</s-paragraph>}
+          {layout.length > 0 && (
+            <>
+              <s-box>
+                <s-button variant="tertiary" icon={showLayout ? "chevron-up" : "chevron-down"} onClick={() => setShowLayout((on) => !on)}>
+                  {showLayout ? "Hide" : "Show"} layout parts ({layout.length}): rows, grids, wrappers
+                </s-button>
+              </s-box>
+              {showLayout && layout.map(item)}
+            </>
+          )}
         </div>
-        <p>
-          {phone
-            ? "Sizes, spacing and alignment you change now are for phones only. Colors, fonts and hover stay the same on every screen."
-            : "Changes here apply on every screen. Switch to Phones to fine-tune sizes and spacing for small screens."}
-        </p>
-      </div>
-      <p className="pv-dz__tip">
-        <Icon name="cursor" size={14} />
-        <span>
-          Switch the preview to <b>Select</b> and click any part to style it. Blank means the section&apos;s own look; ↺ puts a control back.
-          {edited > 0 && <b className="pv-dz__edited"> {edited} changes</b>}
-        </span>
-      </p>
-      {item({ selector: ROOT, label: "Whole section", kind: "section", count: 1 })}
-      <span className="pv-dz__label">Parts</span>
-      {main.length ? main.map(item) : <p className="pv-dz__empty">The parts show up once the preview has loaded.</p>}
-      {layout.length > 0 && (
-        <>
-          <button type="button" className="pv-link pv-dz__more" onClick={() => setShowLayout((on) => !on)} aria-expanded={showLayout}>
-            {showLayout ? "Hide" : "Show"} layout parts ({layout.length}): rows, grids, wrappers
-          </button>
-          {showLayout && layout.map(item)}
-        </>
-      )}
-    </div>
+      </s-section>
+    </>
   );
 }

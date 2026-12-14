@@ -12,11 +12,10 @@ import { researchFor } from "../sections/research";
 import { LevelChip } from "../sections/ui";
 import { cleanSettings, defaultSettings, translatableIds, WIDGET_DEFS, type Settings } from "../widgets/registry";
 import { STYLE_PRESETS, activePreset, applyPreset } from "../widgets/presets";
-import { FieldGrid, SettingsForm, styleDefs } from "../widgets/SettingsForm";
+import { FieldGrid, PolarisField, PolarisSelect, Press, Segmented, SettingsForm, styleDefs } from "../widgets/SettingsForm";
 import { DevicePreview } from "../components/DevicePreview";
 import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } from "../components/ElxGuide";
 import { lineFor, lineForSetting } from "../components/guideLine";
-import { Icon } from "../components/Icon";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss, partKind, partLabel, type Design, type StyleKey } from "../widgets/design";
@@ -25,8 +24,8 @@ import { DesignPanel, type DesignPart } from "../widgets/DesignPanel";
 /** A section part's class (BEM element), the only selectors the Design tab styles. */
 const PART_CLASS = /^ps-[a-z0-9-]+__[a-z0-9-]+$/;
 const partClassOf = (element: Element) => [...element.classList].find((name) => PART_CLASS.test(name));
-const DZ_STYLE = `[data-pv-dz-hover]{outline:2px solid #fc4c02!important;outline-offset:2px!important}
-[data-pv-dz-sel]{outline:2px dashed rgba(252,76,2,.75)!important;outline-offset:2px!important}
+const DZ_STYLE = `[data-pv-dz-hover]{outline:2px solid #005bd3!important;outline-offset:2px!important}
+[data-pv-dz-sel]{outline:2px dashed #005bd3!important;outline-offset:2px!important}
 html.pv-dz-picking [data-ps-widget],html.pv-dz-picking [data-ps-widget] *{cursor:crosshair!important}`;
 /** Settings without the Design tab's styles (those are painted live, not rendered). */
 const withoutDesign = (settings: Settings) => {
@@ -572,75 +571,68 @@ export default function WidgetEditor() {
         My sections
       </s-link>
       <div
-        className={`pv-editor pv-ed${dragging ? " is-dragging" : ""}`}
-        style={{ ["--pv-split" as string]: `${split}%`, ["--pv-ed-top" as string]: `${headerHeight + 12}px` }}
+        className={`pve${dragging ? " is-dragging" : ""}`}
+        style={{ ["--pve-split" as string]: `${split}%`, ["--pve-top" as string]: `${headerHeight + 12}px` }}
       >
-        <header className="pv-toolbar pv-ed__head" ref={header}>
-          <div className="pv-toolbar__main">
-            <input
-              className="pv-toolbar__name"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              aria-label="Section name (only you see it)"
-              maxLength={80}
-            />
-            <div className="pv-toolbar__meta">
-              <span className="pv-chip">{section?.name}</span>
+        <header className="pve-head" ref={header}>
+          <div className="pve-head__main">
+            <div className="pve-head__name">
+              <PolarisField label="Section name (only you see it)" hideLabel value={name} maxLength={80} onValue={setName} />
+            </div>
+            <s-stack direction="inline" gap="small-200" alignItems="center">
+              {section?.name && <s-badge>{section.name}</s-badge>}
               {proof.wins > 0 && (
-                <Link to={`/app/library/${widget.type}`} className="pv-chip pv-chip--winner" style={{ textDecoration: "none" }}>
-                  <Icon name="trophy" /> Won {proof.wins} tests · {pct(proof.medianLift)}
+                <Link to={`/app/library/${widget.type}`} className="pve-badgelink">
+                  <s-badge tone="success" icon="reward">
+                    Won {proof.wins} tests · {pct(proof.medianLift)}
+                  </s-badge>
                 </Link>
               )}
               {proof.wins === 0 && level && (
-                <Link to={`/app/popular/${widget.type}`} style={{ textDecoration: "none" }}>
+                <Link to={`/app/popular/${widget.type}`} className="pve-badgelink">
                   <LevelChip level={level} />
                 </Link>
               )}
-              <span className="pv-ed__id">
-                <span className="pv-ed__id-label">ID</span>
+              <s-stack direction="inline" gap="small-100" alignItems="center">
+                <s-text color="subdued">ID</s-text>
                 <CopyCode code={widget.code} />
-              </span>
-            </div>
+              </s-stack>
+            </s-stack>
           </div>
-          <div className="pv-toolbar__actions">
-            {dirty && <span className="pv-toolbar__dirty">Unsaved changes</span>}
-            <a href={storeUrl} target="_blank" rel="noreferrer" className="pv-link" title="Open your store in a new tab">
-              View store <Icon name="external" size={13} />
-            </a>
+          <s-stack direction="inline" gap="small-200" alignItems="center" justifyContent="end">
+            {dirty && <s-badge tone="warning">Unsaved changes</s-badge>}
+            <s-button variant="tertiary" icon="external" href={storeUrl} target="_blank" accessibilityLabel="View store: opens your store in a new tab">
+              View store
+            </s-button>
             {addUrl && <AddToThemeLink code={widget.code} href={addUrl} />}
             <s-button variant="primary" disabled={!dirty || saving || undefined} loading={saving || undefined} onClick={doSave} accessibilityLabel="Save (⌘S)">
               Save
             </s-button>
-          </div>
+          </s-stack>
         </header>
 
-        <div className="pv-ed__body" ref={body}>
-          <div className="pv-ed__settings">
-            <div className="pv-ed__tools">
-              <div className="pv-seg" role="tablist" aria-label="Editor">
-                <button type="button" role="tab" aria-selected={tab === "content"} className={tab === "content" ? "is-on" : ""} onClick={() => setTab("content")}>
-                  <Icon name="sparkle" size={14} /> Content
-                </button>
-                <button type="button" role="tab" aria-selected={tab === "design"} className={tab === "design" ? "is-on" : ""} onClick={() => setTab("design")}>
-                  <Icon name="wand" size={14} /> Design
-                </button>
-                <button type="button" role="tab" aria-selected={tab === "translate"} className={tab === "translate" ? "is-on" : ""} onClick={() => setTab("translate")}>
-                  <Icon name="globe" size={14} /> Translations
-                </button>
-              </div>
-              <span className="pv-ed__tools-fill" />
-              <button type="button" className="pv-icon-btn" onClick={undo} disabled={!history.current.past.length} title="Undo (⌘Z)" aria-label="Undo">
-                ↶
-              </button>
-              <button type="button" className="pv-icon-btn" onClick={redo} disabled={!history.current.future.length} title="Redo (⇧⌘Z)" aria-label="Redo">
-                ↷
-              </button>
-              <span className="pv-ed__cssbtn">
-                <s-button icon="code" onClick={openCss} accessibilityLabel="Custom CSS: opens the CSS studio">
-                  Custom CSS
-                </s-button>
-                {customCss.trim() && <span className="pv-editor__tabdot" aria-label="has custom CSS" />}
-              </span>
+        <div className="pve-body" ref={body}>
+          <div className="pve-settings">
+            <div className="pve-tools">
+              <Segmented
+                label="Editor"
+                value={tab}
+                onValue={(next) => setTab(next as typeof tab)}
+                options={[
+                  { value: "content", icon: "text-block", label: "Content" },
+                  { value: "design", icon: "paint-brush-flat", label: "Design" },
+                  { value: "translate", icon: "language", label: "Translations" },
+                ]}
+              />
+              <span className="pve-tools__fill" />
+              <s-button variant="tertiary" icon="undo" onClick={undo} disabled={!history.current.past.length || undefined} accessibilityLabel="Undo" interestFor="pve-undo-tip" />
+              <s-tooltip id="pve-undo-tip">Undo (⌘Z)</s-tooltip>
+              <s-button variant="tertiary" icon="redo" onClick={redo} disabled={!history.current.future.length || undefined} accessibilityLabel="Redo" interestFor="pve-redo-tip" />
+              <s-tooltip id="pve-redo-tip">Redo (⇧⌘Z)</s-tooltip>
+              <s-button icon="code" onClick={openCss} accessibilityLabel={`Custom CSS: opens the CSS studio${customCss.trim() ? " (this section has custom CSS)" : ""}`}>
+                Custom CSS
+              </s-button>
+              {customCss.trim() && <s-badge tone="info">In use</s-badge>}
             </div>
 
             {tab === "design" ? (
@@ -669,41 +661,37 @@ export default function WidgetEditor() {
               />
             ) : tab === "content" ? (
               <>
-                <div className="pv-presets">
-                  <div className="pv-presets__top">
-                    <span className="pv-field__label">Quick styles</span>
-                    <button
-                      type="button"
-                      className="pv-link"
-                      onClick={() => {
-                        setSettings((current) => ({ ...defaultSettings(widget.type), ...(current[DESIGN_KEY] ? { [DESIGN_KEY]: current[DESIGN_KEY] } : {}) }));
-                        setGuideLine(lineFor("Back to the settings that won the tests", "Proven defaults", "celebrate"));
-                      }}
-                      title="Back to the settings that won the tests"
-                    >
-                      Reset to proven defaults
-                    </button>
-                  </div>
-                  <div className="pv-presets__row">
+                <s-section heading="Quick styles">
+                  <s-button
+                    slot="secondary-actions"
+                    variant="tertiary"
+                    onClick={() => {
+                      setSettings((current) => ({ ...defaultSettings(widget.type), ...(current[DESIGN_KEY] ? { [DESIGN_KEY]: current[DESIGN_KEY] } : {}) }));
+                      setGuideLine(lineFor("Back to the settings that won the tests", "Proven defaults", "celebrate"));
+                    }}
+                    accessibilityLabel="Reset to proven defaults: back to the settings that won the tests"
+                  >
+                    Reset to proven defaults
+                  </s-button>
+                  <div className="pve-presets" role="group" aria-label="Quick styles">
                     {STYLE_PRESETS.map((preset) => (
-                      <button
+                      <Press
                         key={preset.id}
-                        type="button"
-                        className={`pv-preset${activePreset(settings) === preset.id ? " is-on" : ""}`}
-                        onClick={() => {
+                        pressed={activePreset(settings) === preset.id}
+                        accessibilityLabel={`${preset.label} look`}
+                        onPress={() => {
                           setSettings((current) => applyPreset(current, preset.values));
                           setGuideLine(lineFor(`${preset.label} look`, "Quick style", "dance"));
                         }}
-                        title={`${preset.label} look`}
                       >
-                        <span className="pv-preset__swatch" style={{ background: preset.swatch[0] }}>
+                        <span className="pve-swatch" style={{ background: preset.swatch[0] }}>
                           <i style={{ background: preset.swatch[1] }} />
                         </span>
                         {preset.label}
-                      </button>
+                      </Press>
                     ))}
                   </div>
-                </div>
+                </s-section>
                 <SettingsForm
                   defs={defs}
                   values={settings}
@@ -719,49 +707,45 @@ export default function WidgetEditor() {
                 />
               </>
             ) : locales.length === 0 ? (
-              <div className="pv-empty pv-ed__card" style={{ padding: 24 }}>
-                <Icon name="globe" size={24} />
-                <strong>Your store has one language</strong>
-                <span>Add languages in Settings → Languages, and you can translate this section here.</span>
-              </div>
+              <s-section heading="Your store has one language">
+                <s-paragraph color="subdued">Add languages in Settings → Languages, and you can translate this section here.</s-paragraph>
+              </s-section>
             ) : (
-              <div className="pv-groups pv-ed__card">
-                <div className="pv-field">
-                  <span className="pv-field__label">Language</span>
-                  <div className="pv-seg pv-seg--full">
-                    {locales.map((item) => (
-                      <button key={item.locale} type="button" className={locale === item.locale ? "is-on" : ""} onClick={() => setLocale(item.locale)}>
-                        {item.name}
-                      </button>
-                    ))}
-                  </div>
-                  <p className="pv-field__info">Blank fields show your main-language text.</p>
-                </div>
-                {translatableDefs.map((def) => (
-                  <div key={def.id} className="pv-field">
-                    <span className="pv-field__label">{def.label}</span>
-                    <p className="pv-field__orig">{String(settings[def.id!]).replace(/<[^>]+>/g, " ")}</p>
-                    <textarea
-                      className="pv-input"
-                      rows={def.type === "text" ? 1 : 3}
-                      value={String(translations[locale]?.[def.id!] ?? "")}
-                      onChange={(event) =>
-                        setTranslations((current) => ({
-                          ...current,
-                          [locale]: { ...(current[locale] ?? {}), [def.id!]: event.target.value },
-                        }))
-                      }
-                    />
-                  </div>
-                ))}
-              </div>
+              <s-section heading="Translations">
+                <s-stack gap="base">
+                  <PolarisSelect
+                    label="Language"
+                    value={locale}
+                    options={locales.map((item) => ({ value: item.locale, label: item.name }))}
+                    details="Blank fields show your main-language text."
+                    onValue={setLocale}
+                  />
+                  {translatableDefs.map((def) => (
+                    <s-stack key={def.id} gap="small-100">
+                      <PolarisField
+                        kind="textarea"
+                        label={def.label ?? def.id!}
+                        rows={def.type === "text" ? 1 : 3}
+                        value={String(translations[locale]?.[def.id!] ?? "")}
+                        details={`Original: ${String(settings[def.id!]).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}`}
+                        onValue={(next) =>
+                          setTranslations((current) => ({
+                            ...current,
+                            [locale]: { ...(current[locale] ?? {}), [def.id!]: next },
+                          }))
+                        }
+                      />
+                    </s-stack>
+                  ))}
+                </s-stack>
+              </s-section>
             )}
           </div>
 
           {/* A focusable separator is an interactive ARIA widget (keyboard resize); the a11y lint rules treat every separator as static. */}
           {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
           <div
-            className="pv-ed__split"
+            className="pve-split"
             role="separator"
             aria-orientation="vertical"
             aria-label="Resize settings and preview"
@@ -781,65 +765,65 @@ export default function WidgetEditor() {
             <span aria-hidden="true" />
           </div>
 
-          <section className="pv-stage pv-ed__preview" aria-label="Live preview">
-            <div className="pv-stage__bar">
-              <div className="pv-seg" role="group" aria-label="Preview size">
-                <button type="button" className={device === "desktop" ? "is-on" : ""} onClick={() => setDevice("desktop")} title="Desktop">
-                  <Icon name="desktop" size={15} />
-                  <span className="pv-ed__lbl">Desktop</span>
-                </button>
-                <button type="button" className={device === "mobile" ? "is-on" : ""} onClick={() => setDevice("mobile")} title="Mobile">
-                  <Icon name="phone" size={15} />
-                  <span className="pv-ed__lbl">Mobile</span>
-                </button>
+          <section className="pve-preview" aria-label="Live preview">
+            <div className="pve-preview__bar">
+              <Segmented
+                label="Preview size"
+                value={device}
+                onValue={(next) => setDevice(next as typeof device)}
+                options={[
+                  { value: "desktop", icon: "desktop", title: "Desktop", label: <span className="pve-lbl">Desktop</span> },
+                  { value: "mobile", icon: "mobile", title: "Mobile", label: <span className="pve-lbl">Mobile</span> },
+                ]}
+              />
+              <Segmented
+                label="Preview context"
+                value={stage === "bare" ? "bare" : "page"}
+                onValue={(next) => setStage(next === "bare" ? "bare" : data.stage)}
+                options={[
+                  { value: "page", label: "On a page" },
+                  { value: "bare", label: "Section only" },
+                ]}
+              />
+              <Segmented
+                label="Preview mode"
+                value={picking ? "select" : "preview"}
+                onValue={(next) => {
+                  setPicking(next === "select");
+                  if (next === "select") setTab("design");
+                }}
+                options={[
+                  { value: "preview", icon: "view", title: "Preview: use it like a shopper", label: <span className="pve-lbl">Preview</span> },
+                  { value: "select", icon: "cursor", title: "Select: click any part of the section to style it", label: <span className="pve-lbl">Select</span> },
+                ]}
+              />
+              <div className="pve-preview__source">
+                <PolarisSelect
+                  label="Preview with"
+                  hideLabel
+                  value={source}
+                  options={[
+                    { value: "store", label: "My store" },
+                    { value: "demo", label: "Demo store" },
+                  ]}
+                  onValue={setSource}
+                />
               </div>
-              <div className="pv-seg" role="group" aria-label="Preview context">
-                <button type="button" className={stage !== "bare" ? "is-on" : ""} onClick={() => setStage(data.stage)}>
-                  On a page
-                </button>
-                <button type="button" className={stage === "bare" ? "is-on" : ""} onClick={() => setStage("bare")}>
-                  Section only
-                </button>
-              </div>
-              <div className="pv-seg pv-ed__mode" role="radiogroup" aria-label="Preview mode">
-                <button type="button" role="radio" aria-checked={!picking} className={!picking ? "is-on" : ""} onClick={() => setPicking(false)} title="Use the preview like a shopper">
-                  <Icon name="eye" size={15} />
-                  <span className="pv-ed__lbl">Preview</span>
-                </button>
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={picking}
-                  className={picking ? "is-on is-select" : ""}
-                  onClick={() => {
-                    setPicking(true);
-                    setTab("design");
-                  }}
-                  title="Click any part of the section to style it"
-                >
-                  <Icon name="cursor" size={15} />
-                  <span className="pv-ed__lbl">Select</span>
-                </button>
-              </div>
-              <select className="pv-select" value={source} onChange={(event) => setSource(event.target.value)} aria-label="Preview with">
-                <option value="store">My store</option>
-                <option value="demo">Demo store</option>
-              </select>
               {render.state !== "idle" && <s-spinner size="base" accessibilityLabel="Updating preview" />}
             </div>
-            <div className="pv-ed__view" ref={view}>
+            <div className="pve-preview__view" ref={view}>
               <div className="pv-eguide-wrap" ref={stageBox}>
                 <DevicePreview html={html} device={device} title={name || "Preview"} live />
                 <ElxGuide line={guideLine} spot={spot} />
               </div>
             </div>
-            <div className="pv-ed__foot">
+            <div className="pve-preview__foot">
               <GuideRestore />
               {section && (
-                <p className="pv-stage__hint">
-                  <Icon name="layers" size={14} /> Best placement: {section.placement}
-                  {section.inBuyBox && <> · On Horizon, drag the block into <strong>Details</strong> to put it in the buy box.</>}
-                </p>
+                <s-text color="subdued">
+                  Best placement: {section.placement}
+                  {section.inBuyBox && <> · On Horizon, drag the block into <s-text type="strong">Details</s-text> to put it in the buy box.</>}
+                </s-text>
               )}
             </div>
           </section>

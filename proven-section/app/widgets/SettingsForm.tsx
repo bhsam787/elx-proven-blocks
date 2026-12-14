@@ -1,6 +1,248 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Icon, hasIcon } from "../components/Icon";
 import type { SettingDef, Settings } from "./registry";
+
+/* ---------- Polaris fields, wired for React 18 ----------
+ * React 18 writes props on custom elements as attributes, and Polaris maps the
+ * `value` / `checked` / `pressed` attributes to the *default* value. So the live
+ * value is pushed as a property (undo, presets and list moves show up in the
+ * field), and the fields' `input` / `change` / `remove` events are listened to
+ * natively. A field being typed in keeps its own draft until it loses focus. */
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+type Live = HTMLElement & Record<string, unknown>;
+
+function usePolaris(props: Record<string, unknown>, events: Record<string, (element: Live) => void> = {}) {
+  const ref = useRef<Live>(null);
+  const handlers = useRef(events);
+  handlers.current = events;
+  const latest = useRef(props);
+  latest.current = props;
+  useIsoLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const apply = () => {
+      for (const [key, value] of Object.entries(latest.current)) {
+        if (element[key] === value) continue;
+        if (key === "value" && element.matches(":focus-within")) continue;
+        element[key] = value;
+      }
+    };
+    const tag = element.localName;
+    // Before Polaris defines the element, a property would shadow its setter for good: wait for it.
+    if (customElements.get(tag)) apply();
+    else void customElements.whenDefined(tag).then(apply);
+  });
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const off = Object.keys(handlers.current).map((name) => {
+      const listener = () => handlers.current[name]?.(element);
+      element.addEventListener(name, listener);
+      return () => element.removeEventListener(name, listener);
+    });
+    return () => off.forEach((stop) => stop());
+  }, []);
+  return ref;
+}
+
+type FieldKind = "text" | "textarea" | "number" | "color";
+
+/** A Polaris text, text area, number or color field. `onValue` gets the field's string value. */
+export function PolarisField({
+  kind = "text",
+  label,
+  value,
+  onValue,
+  details,
+  placeholder,
+  rows,
+  hideLabel = false,
+  min,
+  max,
+  step,
+  maxLength,
+}: {
+  kind?: FieldKind;
+  label: string;
+  value: string;
+  onValue: (value: string) => void;
+  details?: string;
+  placeholder?: string;
+  rows?: number;
+  hideLabel?: boolean;
+  min?: number;
+  max?: number;
+  step?: number;
+  maxLength?: number;
+}) {
+  const current = useRef(value);
+  current.current = value;
+  const emit = (element: Live) => {
+    const next = String(element.value ?? "");
+    if (next !== current.current) onValue(next);
+  };
+  const ref = usePolaris({ value }, { input: emit, change: emit });
+  const common = {
+    ref: ref as never,
+    label,
+    value,
+    details: details || undefined,
+    placeholder: placeholder || undefined,
+    labelAccessibilityVisibility: hideLabel ? ("exclusive" as const) : undefined,
+  };
+  if (kind === "textarea") return <s-text-area {...common} rows={rows ?? 3} />;
+  if (kind === "number") return <s-number-field {...common} min={min} max={max} step={step} />;
+  if (kind === "color") return <s-color-field {...common} />;
+  return <s-text-field {...common} maxLength={maxLength} autocomplete="off" />;
+}
+
+/** A Polaris select. */
+export function PolarisSelect({
+  label,
+  value,
+  options,
+  onValue,
+  details,
+  hideLabel = false,
+}: {
+  label: string;
+  value: string;
+  options: { value: string; label: string }[];
+  onValue: (value: string) => void;
+  details?: string;
+  hideLabel?: boolean;
+}) {
+  const current = useRef(value);
+  current.current = value;
+  const emit = (element: Live) => {
+    const next = String(element.value ?? "");
+    if (next !== current.current) onValue(next);
+  };
+  const ref = usePolaris({ value }, { input: emit, change: emit });
+  return (
+    <s-select
+      ref={ref as never}
+      label={label}
+      value={value}
+      details={details || undefined}
+      labelAccessibilityVisibility={hideLabel ? "exclusive" : undefined}
+    >
+      {options.map((option) => (
+        <s-option key={option.value} value={option.value}>
+          {option.label}
+        </s-option>
+      ))}
+    </s-select>
+  );
+}
+
+/** A Polaris switch. */
+export function PolarisSwitch({
+  label,
+  checked,
+  onValue,
+  details,
+}: {
+  label: string;
+  checked: boolean;
+  onValue: (checked: boolean) => void;
+  details?: string;
+}) {
+  const current = useRef(checked);
+  current.current = checked;
+  const emit = (element: Live) => {
+    const next = Boolean(element.checked);
+    if (next !== current.current) onValue(next);
+  };
+  const ref = usePolaris({ checked }, { input: emit, change: emit });
+  return <s-switch ref={ref as never} label={label} checked={checked || undefined} details={details || undefined} />;
+}
+
+/** A Polaris press button whose pressed state always follows `pressed`. */
+export function Press({
+  pressed,
+  onPress,
+  icon,
+  accessibilityLabel,
+  disabled,
+  children,
+}: {
+  pressed: boolean;
+  onPress: () => void;
+  icon?: string;
+  accessibilityLabel?: string;
+  disabled?: boolean;
+  children?: ReactNode;
+}) {
+  const ref = usePolaris({ pressed });
+  const latest = useRef(pressed);
+  latest.current = pressed;
+  return (
+    <s-press-button
+      ref={ref as never}
+      pressed={pressed || undefined}
+      icon={icon as never}
+      accessibilityLabel={accessibilityLabel}
+      disabled={disabled || undefined}
+      onClick={() => {
+        onPress();
+        // The button flips itself on click: put it back to what the state says.
+        window.setTimeout(() => {
+          const element = ref.current;
+          if (element && element.pressed !== latest.current) element.pressed = latest.current;
+        }, 0);
+      }}
+    >
+      {children}
+    </s-press-button>
+  );
+}
+
+/** One-of-several choice as Polaris press buttons (a segmented control). */
+export function Segmented({
+  label,
+  value,
+  options,
+  onValue,
+  fill = false,
+}: {
+  label: string;
+  value: string | undefined;
+  options: { value: string; label?: ReactNode; icon?: string; title?: string }[];
+  /** A second press on the chosen option gives `undefined` only when the caller allows it (it decides). */
+  onValue: (value: string) => void;
+  fill?: boolean;
+}) {
+  return (
+    <div className={`pve-seg${fill ? " is-fill" : ""}`} role="group" aria-label={label}>
+      {options.map((option) => (
+        <Press
+          key={option.value}
+          pressed={value === option.value}
+          icon={option.icon}
+          accessibilityLabel={option.title ?? (typeof option.label === "string" ? option.label : option.value)}
+          onPress={() => onValue(option.value)}
+        >
+          {option.label}
+        </Press>
+      ))}
+    </div>
+  );
+}
+
+/** A removable Polaris chip. */
+function RemovableChip({ label, onRemove }: { label: string; onRemove: () => void }) {
+  const ref = usePolaris({}, { remove: () => onRemove() });
+  return (
+    <s-clickable-chip ref={ref as never} removable accessibilityLabel={`Remove ${label}`}>
+      {label}
+    </s-clickable-chip>
+  );
+}
+
+/* ---------- Groups ---------- */
 
 interface Group {
   title: string;
@@ -79,14 +321,16 @@ const summary = (item: Group, values: Settings) => {
   return "";
 };
 
+/** Polaris icons for the setting groups. */
 const GROUP_ICON = (title: string) => {
   const t = title.toLowerCase();
-  if (t.includes("style") || t.includes("color") || t.includes("design")) return "sparkle";
-  if (t.includes("ship") || t.includes("deliver")) return "truck";
+  if (t.includes("style") || t.includes("color") || t.includes("design")) return "paint-brush-flat";
+  if (t.includes("ship") || t.includes("deliver")) return "delivery";
   if (t.includes("review")) return "star";
-  if (t.includes("layout")) return "layers";
+  if (t.includes("layout")) return "layout-section";
   if (t.includes("photo") || t.includes("image") || t.includes("slide")) return "image";
-  return "wand";
+  if (t.includes("button") || t.includes("link")) return "button";
+  return "text-block";
 };
 
 /** Small controls that sit two to a row when the settings column is wide. */
@@ -103,9 +347,9 @@ export function FieldGrid({
   onChange: (id: string, value: unknown) => void;
 }) {
   return (
-    <div className="pv-group__body pv-fieldgrid">
+    <div className="pve-fields">
       {defs.map((setting, index) => (
-        <div key={setting.id ?? `p-${index}`} className={`pv-cell${HALF.has(setting.type) ? " is-half" : ""}`}>
+        <div key={setting.id ?? `p-${index}`} className={`pve-cell${HALF.has(setting.type) ? " is-half" : ""}`}>
           <Field
             setting={setting}
             value={setting.id ? values[setting.id] : undefined}
@@ -172,14 +416,14 @@ function ListGroup({
   };
 
   return (
-    <div className="pv-list">
+    <div className="pve-list">
       {items.slice(0, shown).map((item, index) => {
         const isOpen = open === index;
         const name = summary(item, values);
         return (
           <div
             key={item.title}
-            className={`pv-list__item${isOpen ? " is-open" : ""}${drag === index ? " is-dragging" : ""}${over === index && drag !== null && drag !== index ? (drag < index ? " is-drop-after" : " is-drop-before") : ""}`}
+            className={`pve-list__item${isOpen ? " is-open" : ""}${drag === index ? " is-dragging" : ""}${over === index && drag !== null && drag !== index ? (drag < index ? " is-drop-after" : " is-drop-before") : ""}`}
             onDragOver={(event) => {
               if (drag === null) return;
               event.preventDefault();
@@ -194,7 +438,7 @@ function ListGroup({
             }}
           >
             <div
-              className="pv-list__head"
+              className="pve-list__head"
               draggable={shown > 1}
               onDragStart={(event) => {
                 event.dataTransfer.effectAllowed = "move";
@@ -207,58 +451,51 @@ function ListGroup({
               }}
             >
               {shown > 1 && (
-                <span className="pv-list__grip" title="Drag to reorder" aria-hidden="true">
-                  <svg viewBox="0 0 12 16" width="10" height="14">
-                    {[3, 8, 13].map((y) => (
-                      <g key={y}>
-                        <circle cx="3" cy={y} r="1.4" fill="currentColor" />
-                        <circle cx="9" cy={y} r="1.4" fill="currentColor" />
-                      </g>
-                    ))}
-                  </svg>
+                <span className="pve-list__grip" title="Drag to reorder" aria-hidden="true">
+                  <s-icon type="drag-handle" color="subdued" />
                 </span>
               )}
-              <button type="button" className="pv-list__toggle" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : index)}>
-                <span className="pv-list__num">{index + 1}</span>
-                <span className="pv-list__name">
-                  <b>{name || `${noun} ${index + 1}`}</b>
-                  {!hasContent(item, values) && <small>Empty: not shown yet</small>}
+              <button type="button" className="pve-list__toggle" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : index)}>
+                <span className="pve-list__num">{index + 1}</span>
+                <span className="pve-list__name">
+                  <s-text type="strong">{name || `${noun} ${index + 1}`}</s-text>
+                  {!hasContent(item, values) && <s-text color="subdued">Empty: not shown yet</s-text>}
                 </span>
+                <s-icon type={isOpen ? "chevron-up" : "chevron-down"} color="subdued" />
               </button>
-              <span className="pv-list__actions">
-                <button type="button" className="pv-icon-btn pv-list__remove" onClick={() => remove(index)} title="Remove" aria-label={`Remove ${noun} ${index + 1}`}>
-                  <Icon name="x" size={14} />
-                </button>
-              </span>
+              <s-button variant="tertiary" icon="x" onClick={() => remove(index)} accessibilityLabel={`Remove ${noun} ${index + 1}`} />
             </div>
-            {isOpen && <FieldGrid defs={item.settings} values={values} onChange={onChange} />}
+            {isOpen && (
+              <div className="pve-list__body">
+                <FieldGrid defs={item.settings} values={values} onChange={onChange} />
+              </div>
+            )}
           </div>
         );
       })}
       {shown < items.length ? (
-        <button
-          type="button"
-          className="pv-list__add"
-          onClick={() => {
-            setExtra(shown + 1 - used);
-            setOpen(shown);
-          }}
-        >
-          <Icon name="plus" size={15} /> Add {noun.toLowerCase()}
-          <span>
+        <s-stack direction="inline" gap="small-200" alignItems="center">
+          <s-button
+            icon="plus"
+            onClick={() => {
+              setExtra(shown + 1 - used);
+              setOpen(shown);
+            }}
+          >
+            Add {noun.toLowerCase()}
+          </s-button>
+          <s-text color="subdued">
             {shown} of {items.length}
-          </span>
-        </button>
+          </s-text>
+        </s-stack>
       ) : (
-        <p className="pv-list__max">
-          That&apos;s the most this section holds ({items.length}).
-        </p>
+        <s-text color="subdued">That&apos;s the most this section holds ({items.length}).</s-text>
       )}
     </div>
   );
 }
 
-/** The editor's settings column: one accordion per group. */
+/** The editor's settings: one Polaris card with a collapsible row per group. */
 export function SettingsForm({
   defs,
   values,
@@ -290,53 +527,44 @@ export function SettingsForm({
   const allOpen = groups.length > 1 && groups.every((group) => open.has(group.title));
   const many = onChangeMany ?? ((patch: Settings) => Object.entries(patch).forEach(([id, value]) => onChange(id, value)));
   return (
-    <div className="pv-groups">
+    <s-section heading="Settings">
       {groups.length > 1 && (
-        <div className="pv-groups__tools">
-          <button
-            type="button"
-            className="pv-link"
-            onClick={() => setOpen(allOpen ? new Set() : new Set(groups.map((group) => group.title)))}
-          >
-            {allOpen ? "Collapse all" : "Expand all"}
-          </button>
-        </div>
+        <s-button slot="secondary-actions" variant="tertiary" onClick={() => setOpen(allOpen ? new Set() : new Set(groups.map((group) => group.title)))}>
+          {allOpen ? "Collapse all" : "Expand all"}
+        </s-button>
       )}
-      {groups.map((group) => {
-        const isOpen = open.has(group.title);
-        const list = group.list;
-        const count = list
-          ? `${Math.max(1, list.items.reduce((last, item, index) => (hasContent(item, values) ? index + 1 : last), 0))} / ${list.items.length}`
-          : group.settings.filter((s) => s.id).length;
-        return (
-          <section key={group.title} className={`pv-group${isOpen ? " is-open" : ""}`}>
-            <button
-              type="button"
-              className="pv-group__head"
-              aria-expanded={isOpen}
-              onClick={() => toggle(group.title)}
-            >
-              <span className="pv-group__icon">
-                <Icon name={GROUP_ICON(group.title)} size={16} />
-              </span>
-              <span className="pv-group__title">{group.title}</span>
-              <span className="pv-group__count">{count}</span>
-              <svg className="pv-group__chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            </button>
-            {isOpen &&
-              (list ? (
-                <div className="pv-group__body pv-group__body--list">
-                  <ListGroup group={{ ...group, list }} values={values} onChange={onChange} onChangeMany={many} />
+      <div className="pve-rows">
+        {groups.map((group, index) => {
+          const isOpen = open.has(group.title);
+          const list = group.list;
+          const count = list
+            ? `${Math.max(1, list.items.reduce((last, item, at) => (hasContent(item, values) ? at + 1 : last), 0))} / ${list.items.length}`
+            : String(group.settings.filter((s) => s.id).length);
+          return (
+            <div key={group.title} className={`pve-row${isOpen ? " is-open" : ""}`}>
+              {index > 0 && <s-divider />}
+              <button type="button" className="pve-row__head" aria-expanded={isOpen} onClick={() => toggle(group.title)}>
+                <s-icon type={GROUP_ICON(group.title) as never} color="subdued" />
+                <span className="pve-row__title">
+                  <s-text type="strong">{group.title}</s-text>
+                </span>
+                <s-badge>{count}</s-badge>
+                <s-icon type={isOpen ? "chevron-up" : "chevron-down"} color="subdued" />
+              </button>
+              {isOpen && (
+                <div className="pve-row__body">
+                  {list ? (
+                    <ListGroup group={{ ...group, list }} values={values} onChange={onChange} onChangeMany={many} />
+                  ) : (
+                    <FieldGrid defs={group.settings} values={values} onChange={onChange} />
+                  )}
                 </div>
-              ) : (
-                <FieldGrid defs={group.settings} values={values} onChange={onChange} />
-              ))}
-          </section>
-        );
-      })}
-    </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </s-section>
   );
 }
 
@@ -354,6 +582,60 @@ const toHtml = (text: string) =>
     .map((part) => `<p>${part.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "<br>")}</p>`)
     .join("");
 
+/** A native range slider with a Polaris-style label row (Polaris has no slider). */
+export function RangeField({
+  label,
+  value,
+  min,
+  max,
+  step = 1,
+  unit = "",
+  display,
+  muted = false,
+  details,
+  onValue,
+  labelExtra,
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  unit?: string;
+  /** What the value reads as (default: the number and unit). */
+  display?: string;
+  /** The value isn't set yet (the knob shows where it would start). */
+  muted?: boolean;
+  details?: string;
+  onValue: (value: number) => void;
+  labelExtra?: ReactNode;
+}) {
+  const fill = muted ? 0 : ((value - min) / (max - min || 1)) * 100;
+  return (
+    <div className="pve-range">
+      <div className="pve-range__top">
+        <span className="pve-range__label">
+          <s-text>{label}</s-text>
+          {labelExtra}
+        </span>
+        <s-text color={muted ? "subdued" : "base"}>{display ?? `${value}${unit}`}</s-text>
+      </div>
+      <input
+        className="pve-range__input"
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        aria-label={label}
+        style={{ ["--fill" as string]: `${fill}%` }}
+        onChange={(event) => onValue(Number(event.target.value))}
+      />
+      {details && <s-text color="subdued">{details}</s-text>}
+    </div>
+  );
+}
+
 function Field({
   setting,
   value,
@@ -363,62 +645,35 @@ function Field({
   value: unknown;
   onChange: (value: unknown) => void;
 }) {
-  const id = `f-${setting.id ?? Math.random().toString(36).slice(2)}`;
-  const label = setting.label ? (
-    <label className="pv-field__label" htmlFor={id}>
-      {setting.label}
-    </label>
-  ) : null;
-  const info = setting.info ? <p className="pv-field__info">{setting.info}</p> : null;
+  const label = setting.label ?? "";
+  const info = setting.info ?? undefined;
 
   switch (setting.type) {
     case "paragraph":
-      return <p className="pv-field__note">{setting.content}</p>;
+      return <s-paragraph color="subdued">{setting.content}</s-paragraph>;
     case "checkbox":
+      return <PolarisSwitch label={label} checked={Boolean(value)} details={info} onValue={(checked) => onChange(checked)} />;
+    case "range":
       return (
-        <div className="pv-field pv-field--inline">
-          <label className="pv-switch" htmlFor={id}>
-            <input id={id} type="checkbox" checked={Boolean(value)} onChange={(event) => onChange(event.target.checked)} />
-            <span className="pv-switch__track" aria-hidden="true" />
-            <span className="pv-switch__label">{setting.label}</span>
-          </label>
-          {info}
-        </div>
+        <RangeField
+          label={label}
+          value={Number(value ?? setting.min ?? 0)}
+          min={setting.min ?? 0}
+          max={setting.max ?? 100}
+          step={setting.step ?? 1}
+          unit={setting.unit ?? ""}
+          details={info}
+          onValue={(next) => onChange(next)}
+        />
       );
-    case "range": {
-      const number = Number(value ?? setting.min ?? 0);
-      return (
-        <div className="pv-field">
-          <div className="pv-field__row">
-            {label}
-            <span className="pv-field__value">
-              {number}
-              {setting.unit ?? ""}
-            </span>
-          </div>
-          <input
-            id={id}
-            className="pv-range"
-            type="range"
-            min={setting.min}
-            max={setting.max}
-            step={setting.step ?? 1}
-            value={number}
-            style={{ ["--fill" as string]: `${((number - (setting.min ?? 0)) / ((setting.max ?? 100) - (setting.min ?? 0))) * 100}%` }}
-            onChange={(event) => onChange(Number(event.target.value))}
-          />
-          {info}
-        </div>
-      );
-    }
     case "select": {
       const options = setting.options ?? [];
       const icons = options.length > 4 && options.every((option) => hasIcon(option.value));
       if (icons) {
         return (
-          <div className="pv-field">
-            {label}
-            <div className="pv-icons" role="radiogroup" aria-label={setting.label}>
+          <div className="pve-field">
+            <s-text>{label}</s-text>
+            <div className="pve-icons" role="radiogroup" aria-label={label}>
               {options.map((option) => (
                 <button
                   key={option.value}
@@ -426,131 +681,96 @@ function Field({
                   role="radio"
                   aria-checked={value === option.value}
                   title={option.label}
-                  className={`pv-icons__item${value === option.value ? " is-on" : ""}`}
+                  className={`pve-icons__item${value === option.value ? " is-on" : ""}`}
                   onClick={() => onChange(option.value)}
                 >
                   <Icon name={option.value} size={18} />
                 </button>
               ))}
             </div>
-            {info}
+            {info && <s-text color="subdued">{info}</s-text>}
           </div>
         );
       }
       if (options.length <= 4) {
         return (
-          <div className="pv-field">
-            {label}
-            <div className="pv-seg pv-seg--full" role="radiogroup" aria-label={setting.label}>
-              {options.map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  role="radio"
-                  aria-checked={value === option.value}
-                  className={value === option.value ? "is-on" : ""}
-                  onClick={() => onChange(option.value)}
-                >
-                  {option.label}
-                </button>
-              ))}
-            </div>
-            {info}
+          <div className="pve-field">
+            <s-text>{label}</s-text>
+            <Segmented
+              label={label}
+              value={String(value ?? "")}
+              options={options.map((option) => ({ value: option.value, label: option.label }))}
+              onValue={(next) => next !== value && onChange(next)}
+              fill
+            />
+            {info && <s-text color="subdued">{info}</s-text>}
           </div>
         );
       }
-      return (
-        <div className="pv-field">
-          {label}
-          <select id={id} className="pv-select pv-input" value={String(value ?? "")} onChange={(event) => onChange(event.target.value)}>
-            {options.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-          {info}
-        </div>
-      );
+      return <PolarisSelect label={label} value={String(value ?? "")} options={options} details={info} onValue={(next) => onChange(next)} />;
     }
     case "color": {
       const color = String(value ?? "");
       return (
-        <div className="pv-field">
-          {label}
-          <div className="pv-color">
-            <label className="pv-color__swatch" style={{ background: color || "transparent" }}>
-              <input
-                type="color"
-                value={/^#[0-9a-f]{6}$/i.test(color) ? color : "#ffffff"}
-                onChange={(event) => onChange(event.target.value)}
-                aria-label={`${setting.label}: pick a color`}
-              />
-              {!color && <span className="pv-color__none" />}
-            </label>
-            <input
-              id={id}
-              className="pv-input"
-              value={color}
-              placeholder={setting.default ? "" : "Theme default"}
-              onChange={(event) => onChange(event.target.value.trim())}
-              spellCheck={false}
-            />
-            {color && !setting.default && (
-              <button type="button" className="pv-color__clear" onClick={() => onChange("")} title="Use the theme's color">
-                <Icon name="plus" size={14} style={{ transform: "rotate(45deg)" }} />
-              </button>
-            )}
-          </div>
-          {info}
+        <div className="pve-color">
+          <PolarisField
+            kind="color"
+            label={label}
+            value={color}
+            placeholder={setting.default ? undefined : "Theme default"}
+            details={info}
+            onValue={(next) => onChange(next.trim())}
+          />
+          {color && !setting.default && (
+            <span className="pve-color__clear">
+              <s-button variant="tertiary" icon="x" onClick={() => onChange("")} accessibilityLabel={`${label}: use the theme's color`} />
+            </span>
+          )}
         </div>
       );
     }
     case "textarea":
-      return (
-        <div className="pv-field">
-          {label}
-          <textarea id={id} className="pv-input" rows={3} value={String(value ?? "")} onChange={(event) => onChange(event.target.value)} />
-          {info}
-        </div>
-      );
+      return <PolarisField kind="textarea" label={label} value={String(value ?? "")} details={info} rows={3} onValue={(next) => onChange(next)} />;
     case "richtext":
     case "inline_richtext":
       return (
-        <div className="pv-field">
-          {label}
-          <textarea id={id} className="pv-input" rows={4} value={plain(value)} onChange={(event) => onChange(toHtml(event.target.value))} />
-          <p className="pv-field__info">{setting.info ?? "An empty line starts a new paragraph."}</p>
-        </div>
+        <PolarisField
+          kind="textarea"
+          label={label}
+          value={plain(value)}
+          rows={4}
+          details={setting.info ?? "An empty line starts a new paragraph."}
+          onValue={(next) => onChange(toHtml(next))}
+        />
       );
     case "number":
       return (
-        <div className="pv-field">
-          {label}
-          <input id={id} className="pv-input" type="number" value={String(value ?? "")} onChange={(event) => onChange(event.target.value === "" ? "" : Number(event.target.value))} />
-          {info}
-        </div>
+        <PolarisField
+          kind="number"
+          label={label}
+          value={String(value ?? "")}
+          details={info}
+          onValue={(next) => onChange(next === "" ? "" : Number(next))}
+        />
       );
     case "image_picker":
     case "video":
       return (
-        <div className="pv-field">
-          {label}
-          <div className="pv-media">
-            <span className="pv-media__thumb">
-              {value && setting.type === "image_picker" ? <img src={String(value)} alt="" /> : <Icon name={setting.type === "video" ? "play" : "eye"} size={18} />}
-            </span>
-            <input
-              id={id}
-              className="pv-input"
-              value={String(value ?? "")}
-              placeholder="https://cdn.shopify.com/…"
-              onChange={(event) => onChange(event.target.value.trim())}
-            />
-          </div>
-          <p className="pv-field__info">
-            {setting.info ?? "Paste a link to the file. In Shopify: Content → Files → copy link."}
-          </p>
+        <div className="pve-media">
+          <span className="pve-media__thumb">
+            {value && setting.type === "image_picker" ? (
+              <s-thumbnail src={String(value)} alt="" size="small" />
+            ) : (
+              <s-icon type={setting.type === "video" ? "video" : "image"} color="subdued" />
+            )}
+          </span>
+          <PolarisField
+            label={label}
+            value={String(value ?? "")}
+            placeholder="https://cdn.shopify.com/…"
+            details={setting.info ?? "Paste a link to the file. In Shopify: Content → Files → copy link."}
+            onValue={(next) => onChange(next.trim())}
+          />
         </div>
       );
     case "collection":
@@ -560,17 +780,13 @@ function Field({
       return <ResourceField setting={setting} value={value} onChange={onChange} kind="product" />;
     default:
       return (
-        <div className="pv-field">
-          {label}
-          <input
-            id={id}
-            className="pv-input"
-            value={String(value ?? "")}
-            placeholder={setting.type === "url" ? "/collections/all or https://…" : setting.placeholder}
-            onChange={(event) => onChange(event.target.value)}
-          />
-          {info}
-        </div>
+        <PolarisField
+          label={label}
+          value={String(value ?? "")}
+          placeholder={setting.type === "url" ? "/collections/all or https://…" : setting.placeholder}
+          details={info}
+          onValue={(next) => onChange(next)}
+        />
       );
   }
 }
@@ -600,29 +816,21 @@ function ResourceField({
     onChange(multiple ? picked : (picked[0] ?? ""));
   };
   return (
-    <div className="pv-field">
-      <span className="pv-field__label">{setting.label}</span>
+    <s-stack gap="small-200">
+      <s-text>{setting.label}</s-text>
       {handles.length > 0 && (
-        <div className="pv-chips">
+        <s-stack direction="inline" gap="small-200">
           {handles.map((handle) => (
-            <span key={handle} className="pv-chip">
-              {handle}
-              <button
-                type="button"
-                className="pv-chip__x"
-                aria-label={`Remove ${handle}`}
-                onClick={() => onChange(multiple ? handles.filter((h) => h !== handle) : "")}
-              >
-                ×
-              </button>
-            </span>
+            <RemovableChip key={handle} label={handle} onRemove={() => onChange(multiple ? handles.filter((h) => h !== handle) : "")} />
           ))}
-        </div>
+        </s-stack>
       )}
-      <s-button icon={handles.length ? "edit" : "plus"} onClick={pick}>
-        {handles.length ? "Change" : `Choose ${kind}${multiple ? "s" : ""}`}
-      </s-button>
-      {setting.info && <p className="pv-field__info">{setting.info}</p>}
-    </div>
+      <s-box>
+        <s-button icon={handles.length ? "edit" : "plus"} onClick={pick}>
+          {handles.length ? "Change" : `Choose ${kind}${multiple ? "s" : ""}`}
+        </s-button>
+      </s-box>
+      {setting.info && <s-text color="subdued">{setting.info}</s-text>}
+    </s-stack>
   );
 }

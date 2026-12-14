@@ -1,5 +1,3 @@
-import { Icon } from "./Icon";
-import { CountUp } from "./HeroMotion";
 import { money, num } from "./analytics-ui";
 
 /** The last 30 days, in a few numbers (home page). Null: nothing to show yet. */
@@ -10,47 +8,42 @@ export interface HomeResults {
   currency: string;
 }
 
-/** Home: "Your results", last 30 days, with a link to the analytics page. */
+/** Home: "Your results", last 30 days (Polaris metrics card), with a link to the analytics page. */
 export function ResultsCard({ results }: { results: HomeResults | null }) {
   return (
-    <section className="pv-an-home" aria-labelledby="pv-an-home-title">
-      <div>
-        <span className="pv-an-eyebrow">
-          <Icon name="trend" size={13} /> Your results · last 30 days
-        </span>
-        <h2 id="pv-an-home-title" className="pv-an-h3">
-          {results ? "How your ELX sections are doing" : "Your results will show here"}
-        </h2>
-        {results ? (
-          <dl className="pv-an-home__stats">
-            <div>
-              <dt>revenue from orders with ELX sections</dt>
-              <dd className="is-orange">
-                <CountUp value={results.revenue} format={(n) => money(n, results.currency)} />
-              </dd>
-            </div>
-            <div>
-              <dt>orders</dt>
-              <dd>
-                <CountUp value={results.orders} format={num} />
-              </dd>
-            </div>
-            <div>
-              <dt>section views</dt>
-              <dd>
-                <CountUp value={results.views} format={num} />
-              </dd>
-            </div>
-          </dl>
-        ) : (
-          <p className="pv-an-home__note">
-            As soon as shoppers see your sections, you&apos;ll see their views, orders and revenue here.
-          </p>
-        )}
-      </div>
-      <s-button href="/app/analytics" icon="arrow-right">
+    <s-section heading="Your results" subheading="Last 30 days">
+      <s-button slot="secondary-actions" href="/app/analytics">
         {results ? "Open analytics" : "See an example"}
       </s-button>
-    </section>
+      {results ? (
+        <s-grid gridTemplateColumns="@container (inline-size <= 400px) 1fr, 1fr auto 1fr auto 1fr" gap="small">
+          {[
+            { label: "Revenue from orders with ELX sections", value: money(results.revenue, results.currency) },
+            { label: "Orders", value: num(results.orders) },
+            { label: "Section views", value: num(results.views) },
+          ].map((metric, index) => (
+            <Metric key={metric.label} {...metric} divider={index > 0} />
+          ))}
+        </s-grid>
+      ) : (
+        <s-paragraph color="subdued">
+          As soon as shoppers see your sections, you&apos;ll see their views, orders and revenue here.
+        </s-paragraph>
+      )}
+    </s-section>
+  );
+}
+
+function Metric({ label, value, divider }: { label: string; value: string; divider: boolean }) {
+  return (
+    <>
+      {divider && <s-divider direction="block" />}
+      <s-clickable href="/app/analytics" paddingBlock="small-400" paddingInline="small-100" borderRadius="base">
+        <s-grid gap="small-300">
+          <s-heading>{label}</s-heading>
+          <s-text>{value}</s-text>
+        </s-grid>
+      </s-clickable>
+    </>
   );
 }

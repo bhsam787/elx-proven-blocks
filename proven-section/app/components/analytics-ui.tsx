@@ -1,8 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import type { DailyPoint, StoreTotals, TestResult, WidgetMarker, WidgetStats } from "../services/analytics.server";
 import { MIN_ORDERS_TOTAL, MIN_VISITORS_PER_GROUP } from "../services/analytics-stats";
-import { Icon } from "./Icon";
-import { CountUp } from "./HeroMotion";
 
 /** Shared pieces of the Analytics and A/B tests pages. */
 
@@ -46,24 +44,72 @@ export function change(now: number, before: number) {
   return now / before - 1;
 }
 
+/* ---------- Polaris helpers ---------- */
+
+/** Polaris icon names used on the analytics pages. */
+export type PolarisIcon =
+  | "view"
+  | "clock"
+  | "reward"
+  | "chart-line"
+  | "alert-triangle"
+  | "check-circle"
+  | "cart"
+  | "person"
+  | "team"
+  | "split"
+  | "info"
+  | "target";
+
+export type BadgeTone = "info" | "success" | "warning" | "critical" | "caution" | "neutral";
+
+/**
+ * Polaris fields fire native `change` / `input` events, which React 18 doesn't map
+ * for custom elements: listen on the element and keep its `value`/`checked` in sync.
+ */
+export function useFieldEvent<T extends HTMLElement>(
+  event: "input" | "change",
+  onEvent: (element: T) => void,
+  sync?: (element: T) => void,
+) {
+  const ref = useRef<T>(null);
+  const latest = useRef(onEvent);
+  latest.current = onEvent;
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const handle = () => latest.current(node);
+    node.addEventListener(event, handle);
+    return () => node.removeEventListener(event, handle);
+  }, [event]);
+  useEffect(() => {
+    if (ref.current && sync) sync(ref.current);
+  });
+  return ref;
+}
+
 /* ---------- Pieces ---------- */
 
 function Delta({ now, before, days }: { now: number; before: number; days: number }) {
   const delta = change(now, before);
-  if (delta === null)
-    return now > 0 ? <span className="pv-an-delta is-new">New this period</span> : null;
+  if (delta === null) return now > 0 ? <s-badge tone="info">New this period</s-badge> : null;
   const flat = Math.abs(delta) < 0.005;
   const up = delta > 0;
   return (
-    <span className={`pv-an-delta ${flat ? "is-flat" : up ? "is-up" : "is-down"}`}>
-      <span aria-hidden="true">{flat ? "●" : up ? "▲" : "▼"}</span>
-      <span className="pv-an-sr">{flat ? "No change" : up ? "Up" : "Down"}</span>
-      {!flat && ` ${percent(Math.abs(delta))}`}
-      <span className="pv-an-delta__vs"> vs previous {days} days</span>
-    </span>
+    <s-stack direction="inline" gap="small-200" alignItems="center">
+      <s-badge
+        tone={flat ? "neutral" : up ? "success" : "critical"}
+        icon={flat ? undefined : up ? "arrow-up" : "arrow-down"}
+      >
+        <span className="pv-pa-sr">{flat ? "No change" : up ? "Up" : "Down"} </span>
+        {flat ? "No change" : percent(Math.abs(delta))}
+      </s-badge>
+      <s-text color="subdued">vs previous {days} days</s-text>
+    </s-stack>
   );
 }
 
+/** One number of a Polaris metrics card: label (+ glossary tip), value, change, hint. */
 export function Kpi({
   label,
   hint,
@@ -71,8 +117,6 @@ export function Kpi({
   previous,
   format,
   days,
-  accent,
-  icon,
   tip,
 }: {
   label: string;
@@ -83,28 +127,35 @@ export function Kpi({
   previous?: number;
   format: (n: number) => string;
   days: number;
-  accent?: boolean;
-  icon: string;
 }) {
   return (
-    <div className={`pv-an-kpi${accent ? " is-accent" : ""}`}>
-      <span className="pv-an-kpi__icon">
-        <Icon name={icon} size={16} />
-      </span>
-      <dt>
-        <span className="pv-an-kpi__label">
-          {label}
+    <s-box padding="small-100">
+      <s-stack gap="small-200">
+        <s-stack direction="inline" gap="small-200" alignItems="center">
+          <s-heading>{label}</s-heading>
           {tip && <Tip text={tip} label={label} />}
-        </span>
-        <small>{hint}</small>
-      </dt>
-      <dd>
-        <span className="pv-an-kpi__value">
-          <CountUp value={value} format={format} />
-        </span>
+        </s-stack>
+        <span className="pv-pa-kpi">{format(value)}</span>
         {previous !== undefined && <Delta now={value} before={previous} days={days} />}
-      </dd>
-    </div>
+        <s-text color="subdued">{hint}</s-text>
+      </s-stack>
+    </s-box>
+  );
+}
+
+/** The Polaris metrics card grid: 4 across, 2 on narrow screens. */
+export function KpiGrid({ children, columns = 4 }: { children: ReactNode; columns?: 3 | 4 }) {
+  return (
+    <s-query-container><s-grid
+      gridTemplateColumns={
+        columns === 3
+          ? "@container (inline-size <= 520px) 1fr, 1fr 1fr 1fr"
+          : "@container (inline-size <= 640px) 1fr 1fr, 1fr 1fr 1fr 1fr"
+      }
+      gap="base"
+    >
+      {children}
+    </s-grid></s-query-container>
   );
 }
 
@@ -114,20 +165,17 @@ export function Sparkline({ series, label }: { series: DailyPoint[]; label: stri
   const max = Math.max(1, ...series.map((point) => point.revenue));
   const step = series.length > 1 ? w / (series.length - 1) : w;
   const points = series.map((point, index) => `${(index * step).toFixed(1)},${(h - 2 - (point.revenue / max) * (h - 4)).toFixed(1)}`);
-  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   return (
-    <svg className="pv-an-spark" viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label={label}>
-      <defs>
-        <linearGradient id={`spark-${id}`} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#fc4c02" stopOpacity="0.22" />
-          <stop offset="1" stopColor="#fc4c02" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d={`M0,${h} L${points.join(" L")} L${w},${h} Z`} fill={`url(#spark-${id})`} />
-      <polyline points={points.join(" ")} fill="none" stroke="#fc4c02" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
+    <svg className="pv-pa-spark" viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label={label}>
+      <path d={`M0,${h} L${points.join(" L")} L${w},${h} Z`} fill={BLUE} fillOpacity="0.12" />
+      <polyline points={points.join(" ")} fill="none" stroke={BLUE} strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }
+
+/** Chart colors (Polaris-like data viz). */
+const BLUE = "#2c8ae8";
+const GREY = "#8a8a8a";
 
 /* ---------- The chart ---------- */
 
@@ -217,8 +265,8 @@ export function TrendChart({
   const empty = totalRevenue === 0 && totalOrders === 0;
 
   return (
-    <div className="pv-an-chart" ref={wrap}>
-      <div className="pv-an-chart__legend" aria-hidden="true">
+    <div className="pv-pa-chart" ref={wrap}>
+      <div className="pv-pa-chart__legend" aria-hidden="true">
         <span>
           <i className="is-rev" /> Revenue
         </span>
@@ -238,25 +286,19 @@ export function TrendChart({
         role="img"
         aria-label={aria}
         tabIndex={0}
-        className="pv-an-chart__svg"
+        className="pv-pa-chart__svg"
         onPointerMove={pick}
         onPointerLeave={() => setActive(null)}
         onFocus={() => setActive((current) => current ?? n - 1)}
         onBlur={() => setActive(null)}
         onKeyDown={keys}
       >
-        <defs>
-          <linearGradient id="pv-an-area" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#fc4c02" stopOpacity="0.26" />
-            <stop offset="1" stopColor="#fc4c02" stopOpacity="0.02" />
-          </linearGradient>
-        </defs>
         {/* Revenue panel */}
-        <text x={left} y={12} className="pv-an-chart__panel">Revenue</text>
+        <text x={left} y={12} className="pv-pa-chart__panel">Revenue</text>
         {[0, 0.5, 1].map((t) => (
           <g key={t}>
-            <line x1={left} x2={width - right} y1={yRev(revMax * t)} y2={yRev(revMax * t)} className="pv-an-chart__grid" />
-            <text x={left - 8} y={yRev(revMax * t) + 4} textAnchor="end" className="pv-an-chart__tick">
+            <line x1={left} x2={width - right} y1={yRev(revMax * t)} y2={yRev(revMax * t)} className="pv-pa-chart__grid" />
+            <text x={left - 8} y={yRev(revMax * t) + 4} textAnchor="end" className="pv-pa-chart__tick">
               {money(revMax * t, currency)}
             </text>
           </g>
@@ -265,17 +307,18 @@ export function TrendChart({
           <>
             <path
               d={`M${x(0)},${revTop + revH} L${line.join(" L")} L${x(n - 1)},${revTop + revH} Z`}
-              fill="url(#pv-an-area)"
+              fill={BLUE}
+              fillOpacity="0.12"
             />
-            <polyline points={line.join(" ")} fill="none" stroke="#fc4c02" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+            <polyline points={line.join(" ")} fill="none" stroke={BLUE} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
           </>
         )}
         {/* Orders panel */}
-        <text x={left} y={ordTop - 10} className="pv-an-chart__panel">Orders</text>
+        <text x={left} y={ordTop - 10} className="pv-pa-chart__panel">Orders</text>
         {[0, 1].map((t) => (
           <g key={t}>
-            <line x1={left} x2={width - right} y1={yOrd(ordMax * t)} y2={yOrd(ordMax * t)} className="pv-an-chart__grid" />
-            <text x={left - 8} y={yOrd(ordMax * t) + 4} textAnchor="end" className="pv-an-chart__tick">
+            <line x1={left} x2={width - right} y1={yOrd(ordMax * t)} y2={yOrd(ordMax * t)} className="pv-pa-chart__grid" />
+            <text x={left - 8} y={yOrd(ordMax * t) + 4} textAnchor="end" className="pv-pa-chart__tick">
               {num(ordMax * t)}
             </text>
           </g>
@@ -289,7 +332,7 @@ export function TrendChart({
               width={barW}
               height={Math.max(1, ordTop + ordH - yOrd(p.orders))}
               rx={Math.min(3, barW / 2)}
-              className={`pv-an-chart__bar${active === index ? " is-on" : ""}`}
+              className={`pv-pa-chart__bar${active === index ? " is-on" : ""}`}
             />
           ) : null,
         )}
@@ -298,7 +341,7 @@ export function TrendChart({
           const index = series.findIndex((p) => p.day === day);
           if (index < 0) return null;
           return (
-            <g key={day} className="pv-an-chart__marker">
+            <g key={day} className="pv-pa-chart__marker">
               <line x1={x(index)} x2={x(index)} y1={revTop} y2={ordTop + ordH} />
               <circle cx={x(index)} cy={revTop - 2} r={5} />
               <text x={x(index)} y={revTop + 1.5} textAnchor="middle">
@@ -313,14 +356,14 @@ export function TrendChart({
           const show =
             index % tickEvery === 0 || (index === n - 1 && x(index) - x(lastTick) >= 64);
           return show ? (
-            <text key={p.day} x={x(index)} y={height - 6} textAnchor="middle" className="pv-an-chart__tick">
+            <text key={p.day} x={x(index)} y={height - 6} textAnchor="middle" className="pv-pa-chart__tick">
               {dayLabel(p.day)}
             </text>
           ) : null;
         })}
         {/* Hover */}
         {point && active !== null && (
-          <g className="pv-an-chart__focus" aria-hidden="true">
+          <g className="pv-pa-chart__focus" aria-hidden="true">
             <line x1={x(active)} x2={x(active)} y1={revTop} y2={ordTop + ordH} />
             <circle cx={x(active)} cy={yRev(point.revenue)} r={5} />
           </g>
@@ -330,7 +373,7 @@ export function TrendChart({
       </svg>
       {point && active !== null && (
         <div
-          className={`pv-an-tip${tipLeft > 65 ? " is-left" : ""}`}
+          className={`x{tipLeft > 65 ? " is-left" : ""}`}
           style={{ left: `${tipLeft}%` }}
           aria-hidden="true"
         >
@@ -341,21 +384,21 @@ export function TrendChart({
           <span>
             <i className="is-ord" /> {num(point.orders)} {point.orders === 1 ? "order" : "orders"}
           </span>
-          <span className="pv-an-tip__muted">{num(point.views)} section views</span>
+          <span className="pv-pa-ctip__muted">{num(point.views)} section views</span>
           {markerAt.has(point.day) &&
             (byDay.get(point.day) ?? []).map((marker) => (
-              <span key={marker.code} className="pv-an-tip__live">
+              <span key={marker.code} className="pv-pa-ctip__live">
                 ★ {marker.name} went live
               </span>
             ))}
         </div>
       )}
       {empty && (
-        <p className="pv-an-chart__empty">
+        <p className="pv-pa-chart__empty">
           No orders yet in this period. The line fills in as shoppers who saw your sections buy.
         </p>
       )}
-      <table className="pv-an-sr">
+      <table className="pv-pa-sr">
         <caption>Daily revenue, orders and section views</caption>
         <thead>
           <tr>
@@ -500,8 +543,8 @@ export function TestTrendChart({ days, tests }: { days: string[]; tests: TestLin
   const tipLeft = active !== null ? (x(active) / width) * 100 : 0;
 
   return (
-    <div className="pv-an-chart" ref={wrap}>
-      <div className="pv-an-chart__legend" aria-hidden="true">
+    <div className="pv-pa-chart" ref={wrap}>
+      <div className="pv-pa-chart__legend" aria-hidden="true">
         <span>
           <i className="is-rev" /> Shown: bought
         </span>
@@ -524,24 +567,18 @@ export function TestTrendChart({ days, tests }: { days: string[]; tests: TestLin
         role="img"
         aria-label={aria}
         tabIndex={0}
-        className="pv-an-chart__svg"
+        className="pv-pa-chart__svg"
         onPointerMove={pick}
         onPointerLeave={() => setActive(null)}
         onFocus={() => setActive((current) => current ?? n - 1)}
         onBlur={() => setActive(null)}
         onKeyDown={keys}
       >
-        <defs>
-          <linearGradient id="pv-an-tarea" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#fc4c02" stopOpacity="0.22" />
-            <stop offset="1" stopColor="#fc4c02" stopOpacity="0.02" />
-          </linearGradient>
-        </defs>
-        <text x={left} y={12} className="pv-an-chart__panel">Bought, running total</text>
+        <text x={left} y={12} className="pv-pa-chart__panel">Bought, running total</text>
         {[0, 0.5, 1].map((t) => (
           <g key={t}>
-            <line x1={left} x2={width - right} y1={yRate(rateMax * t)} y2={yRate(rateMax * t)} className="pv-an-chart__grid" />
-            <text x={left - 8} y={yRate(rateMax * t) + 4} textAnchor="end" className="pv-an-chart__tick">
+            <line x1={left} x2={width - right} y1={yRate(rateMax * t)} y2={yRate(rateMax * t)} className="pv-pa-chart__grid" />
+            <text x={left - 8} y={yRate(rateMax * t) + 4} textAnchor="end" className="pv-pa-chart__tick">
               {percent(rateMax * t, 1)}
             </text>
           </g>
@@ -550,17 +587,18 @@ export function TestTrendChart({ days, tests }: { days: string[]; tests: TestLin
           <>
             <path
               d={`M${x(firstShown)},${top + rateH} L${showLine.split(" ").join(" L")} L${x(n - 1)},${top + rateH} Z`}
-              fill="url(#pv-an-tarea)"
+              fill={BLUE}
+              fillOpacity="0.12"
             />
-            <polyline points={holdLine} fill="none" stroke="#64748b" strokeWidth="2" strokeDasharray="5 4" strokeLinejoin="round" strokeLinecap="round" />
-            <polyline points={showLine} fill="none" stroke="#fc4c02" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+            <polyline points={holdLine} fill="none" stroke={GREY} strokeWidth="2" strokeDasharray="5 4" strokeLinejoin="round" strokeLinecap="round" />
+            <polyline points={showLine} fill="none" stroke={BLUE} strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
           </>
         )}
-        <text x={left} y={ordTop - 10} className="pv-an-chart__panel">Orders</text>
+        <text x={left} y={ordTop - 10} className="pv-pa-chart__panel">Orders</text>
         {[0, 1].map((t) => (
           <g key={t}>
-            <line x1={left} x2={width - right} y1={yOrd(ordMax * t)} y2={yOrd(ordMax * t)} className="pv-an-chart__grid" />
-            <text x={left - 8} y={yOrd(ordMax * t) + 4} textAnchor="end" className="pv-an-chart__tick">
+            <line x1={left} x2={width - right} y1={yOrd(ordMax * t)} y2={yOrd(ordMax * t)} className="pv-pa-chart__grid" />
+            <text x={left - 8} y={yOrd(ordMax * t) + 4} textAnchor="end" className="pv-pa-chart__tick">
               {num(ordMax * t)}
             </text>
           </g>
@@ -574,7 +612,7 @@ export function TestTrendChart({ days, tests }: { days: string[]; tests: TestLin
                 width={barW}
                 height={Math.max(1, ordTop + ordH - yOrd(p.showO + p.holdO))}
                 rx={Math.min(3, barW / 2)}
-                className="pv-an-chart__bar pv-an-chart__bar--hold"
+                className="pv-pa-chart__bar pv-pa-chart__bar--hold"
               />
               {p.showO > 0 && (
                 <rect
@@ -583,7 +621,7 @@ export function TestTrendChart({ days, tests }: { days: string[]; tests: TestLin
                   width={barW}
                   height={Math.max(1, ordTop + ordH - yOrd(p.showO))}
                   rx={Math.min(3, barW / 2)}
-                  className={`pv-an-chart__bar${active === index ? " is-on" : ""}`}
+                  className={`pv-pa-chart__bar${active === index ? " is-on" : ""}`}
                 />
               )}
             </g>
@@ -592,7 +630,7 @@ export function TestTrendChart({ days, tests }: { days: string[]; tests: TestLin
         {[...starts.entries()].map(([day, names]) => {
           const index = days.indexOf(day);
           return (
-            <g key={day} className="pv-an-chart__marker">
+            <g key={day} className="pv-pa-chart__marker">
               <line x1={x(index)} x2={x(index)} y1={top} y2={ordTop + ordH} />
               <circle cx={x(index)} cy={top - 2} r={5} />
               <text x={x(index)} y={top + 1.5} textAnchor="middle">
@@ -605,13 +643,13 @@ export function TestTrendChart({ days, tests }: { days: string[]; tests: TestLin
           const lastTick = Math.floor((n - 1) / tickEvery) * tickEvery;
           const show = index % tickEvery === 0 || (index === n - 1 && x(index) - x(lastTick) >= 64);
           return show ? (
-            <text key={p.day} x={x(index)} y={height - 6} textAnchor="middle" className="pv-an-chart__tick">
+            <text key={p.day} x={x(index)} y={height - 6} textAnchor="middle" className="pv-pa-chart__tick">
               {dayLabel(p.day)}
             </text>
           ) : null;
         })}
         {point && active !== null && (
-          <g className="pv-an-chart__focus" aria-hidden="true">
+          <g className="pv-pa-chart__focus" aria-hidden="true">
             <line x1={x(active)} x2={x(active)} y1={top} y2={ordTop + ordH} />
             {point.hold !== null && <circle cx={x(active)} cy={yRate(point.hold)} r={4} className="is-hold" />}
             {point.show !== null && <circle cx={x(active)} cy={yRate(point.show)} r={5} />}
@@ -620,10 +658,10 @@ export function TestTrendChart({ days, tests }: { days: string[]; tests: TestLin
         <rect x={left} y={0} width={inner} height={height} fill="transparent" />
       </svg>
       {point && active !== null && (
-        <div className={`pv-an-tip${tipLeft > 65 ? " is-left" : ""}`} style={{ left: `${tipLeft}%` }} aria-hidden="true">
+        <div className={`x{tipLeft > 65 ? " is-left" : ""}`} style={{ left: `${tipLeft}%` }} aria-hidden="true">
           <b>{dayLabel(point.day, true)}</b>
           {point.show === null ? (
-            <span className="pv-an-tip__muted">No test running yet</span>
+            <span className="pv-pa-ctip__muted">No test running yet</span>
           ) : (
             <>
               <span>
@@ -632,22 +670,22 @@ export function TestTrendChart({ days, tests }: { days: string[]; tests: TestLin
               <span>
                 <i className="is-hold" /> Hidden: {percent(point.hold ?? 0, 1)} bought so far
               </span>
-              <span className="pv-an-tip__muted">
+              <span className="pv-pa-ctip__muted">
                 That day: {num(point.showO)} + {num(point.holdO)} orders from {num(point.showV)} + {num(point.holdV)} visitors
               </span>
             </>
           )}
           {(starts.get(point.day) ?? []).map((name) => (
-            <span key={name} className="pv-an-tip__live">
+            <span key={name} className="pv-pa-ctip__live">
               ★ {name} test started
             </span>
           ))}
         </div>
       )}
       {empty && (
-        <p className="pv-an-chart__empty">No test data in this period. The lines start once a test gets visitors.</p>
+        <p className="pv-pa-chart__empty">No test data in this period. The lines start once a test gets visitors.</p>
       )}
-      <table className="pv-an-sr">
+      <table className="pv-pa-sr">
         <caption>Running bought rate per group, and orders per day</caption>
         <thead>
           <tr>
@@ -738,30 +776,16 @@ export function verdictOf(test: TestResult): Verdict {
 
 /* ---------- Glossary tooltip ---------- */
 
-/** A small "i" that explains a metric in plain words (hover, focus or tap). */
+/** A small "i" that explains a metric in plain words (Polaris tooltip on hover or focus). */
 export function Tip({ text, label }: { text: string; label: string }) {
-  const id = useId();
-  const [open, setOpen] = useState(false);
+  const id = `pv-tip-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
-    <span className={`pv-an-tipq${open ? " is-open" : ""}`}>
-      <button
-        type="button"
-        aria-label={`What is “${label}”?`}
-        aria-describedby={id}
-        aria-expanded={open}
-        onClick={(event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          setOpen(!open);
-        }}
-        onBlur={() => setOpen(false)}
-      >
-        i
-      </button>
-      <span role="tooltip" id={id}>
-        {text}
-      </span>
-    </span>
+    <>
+      <s-clickable accessibilityLabel={`What is “${label}”? ${text}`} interestFor={id} inlineSize="16px">
+        <s-icon type="info" size="small" color="subdued" />
+      </s-clickable>
+      <s-tooltip id={id}>{text}</s-tooltip>
+    </>
   );
 }
 
@@ -847,7 +871,23 @@ export function metricsOf(widget: WidgetStats, unseenConv: number | null): Secti
 /** Fewer shoppers than this: too new to judge. */
 const MIN_JUDGE = 100;
 
-export type Health = { tone: "win" | "good" | "wait" | "warn" | "off"; label: string; tip: string; icon: string };
+export type Health = { tone: "win" | "good" | "wait" | "warn" | "off"; label: string; tip: string; icon: PolarisIcon };
+
+/** Badge tone per health / verdict tone. */
+export const HEALTH_TONE: Record<Health["tone"], BadgeTone> = {
+  win: "success",
+  good: "success",
+  wait: "info",
+  warn: "warning",
+  off: "neutral",
+};
+export const VERDICT_TONE: Record<Verdict["tone"], BadgeTone> = {
+  win: "success",
+  lose: "critical",
+  even: "neutral",
+  wait: "info",
+  off: "neutral",
+};
 
 export function healthOf(widget: WidgetStats, m: SectionMetrics, isTop: boolean): Health {
   if (m.viewers === 0)
@@ -855,7 +895,7 @@ export function healthOf(widget: WidgetStats, m: SectionMetrics, isTop: boolean)
       tone: "off",
       label: "Not seen yet",
       tip: "No shopper has seen it in this period. Check that it's on your theme with the right section ID.",
-      icon: "eye",
+      icon: "view",
     };
   if (m.viewers < MIN_JUDGE)
     return {
@@ -865,27 +905,27 @@ export function healthOf(widget: WidgetStats, m: SectionMetrics, isTop: boolean)
       icon: "clock",
     };
   if (isTop && widget.totals.revenue > 0)
-    return { tone: "win", label: "Top earner", tip: "More revenue than any other section in this period.", icon: "trophy" };
+    return { tone: "win", label: "Top earner", tip: "More revenue than any other section in this period.", icon: "reward" };
   if (m.used !== null && m.used < 0.02 && m.viewers >= 300)
     return {
       tone: "warn",
       label: "Seen a lot, rarely used",
       tip: "Many shoppers see it but few click. Try a bolder style, clearer text or a higher spot on the page.",
-      icon: "eye",
+      icon: "view",
     };
   if (m.times !== null && m.times >= 1.3)
     return {
       tone: "good",
       label: "Strong buyers",
       tip: `Shoppers who see it order ${timesLabel(m.times)} as often as shoppers who see no ELX section.`,
-      icon: "trend",
+      icon: "chart-line",
     };
   if (m.times !== null && m.times < 0.9)
     return {
       tone: "warn",
       label: "Below store average",
       tip: "Shoppers who see it order less often than others. Try another page or style, or run an A/B test to be sure.",
-      icon: "flask",
+      icon: "alert-triangle",
     };
   return { tone: "off", label: "Steady", tip: "Doing its job. Nothing stands out yet, good or bad.", icon: "check-circle" };
 }
@@ -894,7 +934,7 @@ export function healthOf(widget: WidgetStats, m: SectionMetrics, isTop: boolean)
 
 export interface Insight {
   tone: "win" | "good" | "warn" | "info";
-  icon: string;
+  icon: PolarisIcon;
   title: string;
   text: string;
   href?: string;
@@ -913,7 +953,7 @@ export function insightsOf(
   if (compare.times !== null && compare.times >= 1.05)
     out.push({
       tone: "win",
-      icon: "trend",
+      icon: "chart-line",
       title: `${timesLabel(compare.times)} as likely to buy`,
       text: `Shoppers who saw an ELX section ordered ${timesLabel(compare.times)} as often as shoppers who didn't.`,
     });
@@ -929,7 +969,7 @@ export function insightsOf(
   if (top && top.totals.revenue > 0)
     out.push({
       tone: "good",
-      icon: "trophy",
+      icon: "reward",
       title: `${top.name} earns the most`,
       text: `${money(top.totals.revenue, currency)} from ${num(top.totals.orders)} ${top.totals.orders === 1 ? "order" : "orders"} in the last ${days} days.`,
       href: `/app/analytics/${top.id}`,
@@ -942,7 +982,7 @@ export function insightsOf(
   if (quiet)
     out.push({
       tone: "warn",
-      icon: "eye",
+      icon: "view",
       title: `${quiet.name} is seen but rarely used`,
       text: "A bolder style or a higher spot on the page usually helps.",
       href: `/app/widgets/${quiet.id}`,
@@ -952,7 +992,7 @@ export function insightsOf(
   if (out.length < 4 && delta !== null && Math.abs(delta) >= 0.05)
     out.push({
       tone: delta > 0 ? "good" : "info",
-      icon: delta > 0 ? "trend" : "clock",
+      icon: delta > 0 ? "chart-line" : "clock",
       title: delta > 0 ? `Revenue up ${percent(delta)}` : `Revenue down ${percent(-delta)}`,
       text:
         delta > 0
@@ -963,7 +1003,7 @@ export function insightsOf(
   if (out.length < 4 && untested)
     out.push({
       tone: "info",
-      icon: "flask",
+      icon: "split",
       title: `Prove ${untested.name} works`,
       text: "It has enough shoppers for an A/B test, the only way to know the section itself made the difference.",
       href: `/app/ab-tests?focus=${untested.id}`,

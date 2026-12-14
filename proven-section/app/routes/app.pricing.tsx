@@ -4,7 +4,6 @@ import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { SECTIONS } from "../sections/catalog";
 import { SUMMARY } from "../sections/proof";
-import { Icon } from "../components/Icon";
 import { PageHero } from "../components/PageHero";
 
 /**
@@ -110,7 +109,7 @@ export default function Pricing() {
       <s-link slot="breadcrumb-actions" href="/app">
         Home
       </s-link>
-      <div className="pv-stack">
+      <s-stack gap="base">
         <PageHero
           id="pv-pricing-title"
           eyebrow="Early access: everything unlocked"
@@ -127,67 +126,91 @@ export default function Pricing() {
           ]}
         />
 
-        <div className="pv-plans">
-          {plans.map((card) => {
-            const current = plan === card.key;
-            return (
-              <div key={card.key} className={`pv-plan${card.featured ? " pv-plan--featured" : ""}`}>
-                {card.featured && <span className="pv-plan__badge">Most popular</span>}
-                <div>
-                  <div className="pv-plan__name">{card.name}</div>
-                  <div className="pv-plan__tagline">{card.tagline}</div>
-                </div>
-                <div className="pv-plan__price">
-                  <span className="pv-plan__amount">{card.price}</span>
-                  <span className="pv-plan__per">{card.per}</span>
-                </div>
-                <div className="pv-plan__divider" />
-                <ul className="pv-plan__features">
-                  {card.features.map((feature) => (
-                    <li key={feature.text} className={feature.muted ? "is-muted" : ""}>
-                      <Icon name={feature.muted ? "lock" : "check"} size={16} />
-                      <span>
-                        {feature.text}
-                        {feature.soon && (
-                          <span className="pv-chip pv-chip--growth" style={{ marginLeft: 6, padding: "0 7px", fontSize: 10.5 }}>
-                            Soon
-                          </span>
-                        )}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="pv-plan__action">
-                  <s-button
-                    type="button"
-                    variant={card.featured ? "primary" : "secondary"}
-                    inlineSize="fill"
-                    disabled={current || undefined}
-                    onClick={() => shopify.toast.show("Paid plans launch soon. During early access everything is unlocked.")}
-                  >
-                    {current ? "Your current plan" : card.key === "FREE" ? "Switch to Starter" : `Start ${TRIAL_DAYS}-day free trial`}
-                  </s-button>
-                  {!current && card.key !== "FREE" && <p className="pv-plan__soon">Billing opens soon. No charge today.</p>}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <s-query-container>
+          <s-grid gridTemplateColumns="@container (inline-size <= 760px) 1fr, 1fr 1fr 1fr" gap="base">
+            {plans.map((card) => {
+              const current = plan === card.key;
+              return (
+                <s-box
+                  key={card.key}
+                  padding="base"
+                  border="base"
+                  borderRadius="base"
+                  background="base"
+                  blockSize="100%"
+                >
+                  <s-stack gap="base">
+                    <s-stack direction="inline" gap="small-200" alignItems="center">
+                      <s-heading>{card.name}</s-heading>
+                      {current ? (
+                        <s-badge tone="success" icon="check">
+                          Current plan
+                        </s-badge>
+                      ) : (
+                        card.featured && <s-badge tone="info">Most popular</s-badge>
+                      )}
+                    </s-stack>
+                    <s-text color="subdued">{card.tagline}</s-text>
+                    <div className="pm-plan__price">
+                      <span className="pm-plan__amount">{card.price}</span>
+                      <s-text color="subdued">{card.per}</s-text>
+                    </div>
+                    <s-button
+                      type="button"
+                      variant={card.featured ? "primary" : "secondary"}
+                      inlineSize="fill"
+                      disabled={current || undefined}
+                      onClick={() => shopify.toast.show("Paid plans launch soon. During early access everything is unlocked.")}
+                    >
+                      {current ? "Your current plan" : card.key === "FREE" ? "Switch to Starter" : `Start ${TRIAL_DAYS}-day free trial`}
+                    </s-button>
+                    {!current && card.key !== "FREE" && (
+                      <s-text color="subdued">Billing opens soon. No charge today.</s-text>
+                    )}
+                    <s-divider />
+                    <s-stack gap="small-200">
+                      {card.features.map((feature) => (
+                        <s-grid key={feature.text} gridTemplateColumns="auto 1fr" gap="small-200" alignItems="start">
+                          <s-icon
+                            type={feature.muted ? "lock" : "check"}
+                            tone={feature.muted ? undefined : "success"}
+                            color={feature.muted ? "subdued" : undefined}
+                          />
+                          <s-text color={feature.muted ? "subdued" : undefined}>
+                            {feature.text}
+                            {feature.soon && (
+                              <>
+                                {" "}
+                                <s-badge>Soon</s-badge>
+                              </>
+                            )}
+                          </s-text>
+                        </s-grid>
+                      ))}
+                    </s-stack>
+                  </s-stack>
+                </s-box>
+              );
+            })}
+          </s-grid>
+        </s-query-container>
         <s-text color="subdued">
           Prices in USD, billed through Shopify every 30 days. Cancel any time from this page.
         </s-text>
 
         <s-section heading="Questions, answered">
-          <div className="pv-faq">
+          <div className="pm-faq">
             {QUESTIONS.map(({ q, a }) => (
               <details key={q}>
                 <summary>{q}</summary>
-                <p>{a}</p>
+                <div>
+                  <s-paragraph>{a}</s-paragraph>
+                </div>
               </details>
             ))}
           </div>
         </s-section>
-      </div>
+      </s-stack>
     </s-page>
   );
 }

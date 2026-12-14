@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
-import { Form, Link, redirect, useLoaderData, useNavigation } from "react-router";
+import { Form, redirect, useLoaderData, useNavigation } from "react-router";
 import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { sectionPreview, showcaseContext } from "../services/preview.server";
@@ -9,7 +9,6 @@ import { findSection, isPopular } from "../sections/catalog";
 import { isEarlyEvidence, libraryEntries, pct, proofFor } from "../sections/proof";
 import { EarlyEvidenceChip, ProofPanel, TierChip, TrendingChip } from "../sections/ui";
 import { DevicePreview } from "../components/DevicePreview";
-import { Icon } from "../components/Icon";
 import { ElxBotTip } from "../components/PageHero";
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
@@ -23,7 +22,12 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const related = libraryEntries()
     .filter((item) => item.goal === section.goal && item.id !== section.id)
     .slice(0, 3)
-    .map((item) => ({ id: item.id, name: item.name, tagline: item.tagline, lift: item.proof.medianLift }));
+    .map((item) => ({
+      id: item.id,
+      name: item.name,
+      tagline: item.tagline,
+      lift: item.proof.medianLift,
+    }));
   return {
     section,
     trending: entry.trending,
@@ -31,7 +35,11 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     preview: await sectionPreview(section.id, context, { interactive: true }),
     widgets: shop.widgets
       .filter((widget) => widget.type === section.id)
-      .map((widget) => ({ id: widget.id, name: widget.name, code: widget.code })),
+      .map((widget) => ({
+        id: widget.id,
+        name: widget.name,
+        code: widget.code,
+      })),
     related,
   };
 };
@@ -58,193 +66,205 @@ export default function SectionDetail() {
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const early = isEarlyEvidence(proof);
 
+  const submitForm = (event: Event) => (event.currentTarget as HTMLElement).closest("form")?.requestSubmit();
+
   return (
-    <s-page heading={section.name} inlineSize="large">
+    <s-page heading={section.name}>
       <s-link slot="breadcrumb-actions" href="/app/library">
         Section library
       </s-link>
-      <div className="pv-stack">
-        <div className="pv-detail">
-          <div className="pv-stack" style={{ padding: 0, gap: 20 }}>
-            <section className="pv-panel pv-intro">
-              <div className="pv-chips">
-                {trending && <TrendingChip />}
-                <span className="pv-chip pv-chip--winner">
-                  <Icon name="trophy" /> Won {proof.wins} A/B tests
-                </span>
-                <span className="pv-chip">{section.page}</span>
-                <span className="pv-chip">{section.goal}</span>
-                <TierChip tier={section.tier} />
-                <EarlyEvidenceChip proof={proof} />
-              </div>
-              <h2 className="pv-intro__title">{section.tagline}</h2>
-              <p className="pv-intro__pitch">{section.pitch}</p>
-              <div className="pv-hero__actions">
-                <Form method="post">
-                  <s-button
-                    variant="primary"
-                    icon="wand"
-                    loading={creating || undefined}
-                    onClick={(event) => (event.currentTarget as HTMLElement).closest("form")?.requestSubmit()}
-                  >
-                    {widgets.length ? "Create another one" : "Customize & add to my store"}
-                  </s-button>
-                </Form>
-                {widgets[0] && (
-                  <s-button href={`/app/widgets/${widgets[0].id}`}>Edit “{widgets[0].name}”</s-button>
-                )}
-              </div>
-              <div className="pv-intro__bot">
-                <ElxBotTip pose={early ? "think" : proof.medianLift && proof.medianLift > 0.03 ? "celebrate" : "point"} size={60}>
-                  {early ? (
-                    <>
-                      Honest note: this one has <strong>{proof.wins} winning test{proof.wins === 1 ? "" : "s"}</strong> so far. Early, but
-                      the idea behind it keeps winning elsewhere. Try it and watch it in Analytics.
-                    </>
-                  ) : (
-                    <>
-                      This one won <strong>{proof.wins} tests</strong> for <strong>{proof.brands} brands</strong>
-                      {proof.medianLift != null && proof.medianLift > 0 ? (
-                        <>
-                          , with a typical revenue lift of <strong>{pct(proof.medianLift)}</strong>
-                        </>
-                      ) : null}
-                      . Click around the demo below, it works like a real store!
-                    </>
-                  )}
-                </ElxBotTip>
-              </div>
-            </section>
 
-            <section className="pv-stage" aria-label="Preview">
-              <div className="pv-stage__bar">
-                <div className="pv-seg" role="group" aria-label="Preview size">
-                  <button type="button" className={device === "desktop" ? "is-on" : ""} onClick={() => setDevice("desktop")}>
-                    <Icon name="desktop" size={15} /> Desktop
-                  </button>
-                  <button type="button" className={device === "mobile" ? "is-on" : ""} onClick={() => setDevice("mobile")}>
-                    <Icon name="phone" size={15} /> Mobile
-                  </button>
-                </div>
-                <span className="pv-stage__hint">
-                  <i /> Demo store: click around, pick a size, add to cart. See it with your own products in the editor
-                </span>
-              </div>
-              {preview && <DevicePreview html={preview} device={device} title={section.name} />}
-            </section>
-
-            <section className="pv-panel">
-              <h2 className="pv-panel__title">Why it works</h2>
-              <div className="pv-facts">
-                <div className="pv-fact">
-                  <span className="pv-fact__label">The psychology</span>
-                  <span className="pv-fact__value">
-                    <strong>{section.principle}.</strong> {section.why}
-                  </span>
-                </div>
-                <div className="pv-fact">
-                  <span className="pv-fact__label">Where it goes</span>
-                  <span className="pv-fact__value">{section.placement}</span>
-                </div>
-              </div>
-              {proof.hypotheses.length > 0 && (
+      <s-section accessibilityLabel="About this section">
+        <s-stack gap="base">
+          <s-stack direction="inline" gap="small-200" alignItems="center">
+            {trending && <TrendingChip />}
+            <s-badge tone="success" icon="reward">{`Won ${proof.wins} A/B tests`}</s-badge>
+            <s-badge>{section.page}</s-badge>
+            <s-badge>{section.goal}</s-badge>
+            <TierChip tier={section.tier} />
+            <EarlyEvidenceChip proof={proof} />
+          </s-stack>
+          <s-stack gap="small-200">
+            <s-heading>{section.tagline}</s-heading>
+            <s-paragraph>{section.pitch}</s-paragraph>
+          </s-stack>
+          <s-stack direction="inline" gap="small-200" alignItems="center">
+            <Form method="post">
+              <s-button variant="primary" icon="wand" loading={creating || undefined} onClick={submitForm}>
+                {widgets.length ? "Create another one" : "Customize & add to my store"}
+              </s-button>
+            </Form>
+            {widgets[0] && <s-button href={`/app/widgets/${widgets[0].id}`}>Edit “{widgets[0].name}”</s-button>}
+          </s-stack>
+          <div className="pv-libtip">
+            <ElxBotTip
+              tone="white"
+              pose={early ? "think" : proof.medianLift && proof.medianLift > 0.03 ? "celebrate" : "point"}
+              size={60}
+            >
+              {early ? (
                 <>
-                  <h3 className="pv-panel__title" style={{ fontSize: 14 }}>
-                    From our test log
-                  </h3>
-                  <p className="pv-panel__sub" style={{ marginTop: -10 }}>
-                    The hypotheses we tested. Each one won.
-                  </p>
-                  {proof.hypotheses.map((text) => (
-                    <blockquote key={text} className="pv-quote">
-                      {text}
-                    </blockquote>
-                  ))}
+                  Honest note: this one has{" "}
+                  <strong>
+                    {proof.wins} winning test{proof.wins === 1 ? "" : "s"}
+                  </strong>{" "}
+                  so far. Early, but the idea behind it keeps winning elsewhere. Try it and watch it in Analytics.
+                </>
+              ) : (
+                <>
+                  This one won <strong>{proof.wins} tests</strong> for <strong>{proof.brands} brands</strong>
+                  {proof.medianLift != null && proof.medianLift > 0 ? (
+                    <>
+                      , with a typical revenue lift of <strong>{pct(proof.medianLift)}</strong>
+                    </>
+                  ) : null}
+                  . Click around the demo below, it works like a real store!
                 </>
               )}
-            </section>
-
-            {proof.examples.length > 0 && (
-              <section className="pv-panel">
-                <h2 className="pv-panel__title">Winning tests behind it</h2>
-                <p className="pv-panel__sub">
-                  A selection, one per industry. Brand names are kept private.{" "}
-                  <Link to={`/app/tests?section=${section.id}`} className="pv-link">
-                    See all {proof.wins}
-                  </Link>
-                </p>
-                <div className="pv-tests">
-                  {proof.examples.map((test) => (
-                    <div key={test.title + test.industry} className="pv-test">
-                      <div>
-                        <div className="pv-test__title">{test.title}</div>
-                        <div className="pv-test__meta">
-                          {test.industry} brand · {test.device}
-                          {test.days ? ` · ran ${test.days} days` : ""}
-                          {test.year ? ` · ${test.year}` : ""}
-                        </div>
-                      </div>
-                      <span className="pv-test__lift">{pct(test.lift)}</span>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
+            </ElxBotTip>
           </div>
+        </s-stack>
+      </s-section>
 
-          <aside className="pv-detail__side">
-            <ProofPanel proof={proof} />
-            <section className="pv-panel">
-              <h2 className="pv-panel__title">Live in three steps</h2>
-              <ol className="pv-steps">
-                <li>Click Customize: we set it up with proven defaults</li>
-                {section.setup.slice(0, 1).map((step) => (
-                  <li key={step}>{step} in the editor, with a live preview</li>
+      <s-section
+        heading="Preview"
+        subheading="Demo store: click around, pick a size, add to cart. See it with your own products in the editor."
+      >
+        <s-stack gap="base">
+          <s-button-group gap="none" accessibilityLabel="Preview size">
+            <s-press-button
+              slot="secondary-actions"
+              icon="desktop"
+              pressed={device === "desktop"}
+              onClick={() => setDevice("desktop")}
+            >
+              Desktop
+            </s-press-button>
+            <s-press-button
+              slot="secondary-actions"
+              icon="mobile"
+              pressed={device === "mobile"}
+              onClick={() => setDevice("mobile")}
+            >
+              Mobile
+            </s-press-button>
+          </s-button-group>
+          <div className="pv-libpreview">
+            {preview && <DevicePreview html={preview} device={device} title={section.name} />}
+          </div>
+        </s-stack>
+      </s-section>
+
+      <s-section heading="Why it works">
+        <s-stack gap="base">
+          <s-query-container>
+            <s-grid gridTemplateColumns="@container (inline-size <= 560px) 1fr, 1fr 1fr" gap="base">
+              <s-stack gap="small-300">
+                <s-text color="subdued">The psychology</s-text>
+                <s-paragraph>
+                  <s-text type="strong">{section.principle}.</s-text> {section.why}
+                </s-paragraph>
+              </s-stack>
+              <s-stack gap="small-300">
+                <s-text color="subdued">Where it goes</s-text>
+                <s-paragraph>{section.placement}</s-paragraph>
+              </s-stack>
+            </s-grid>
+          </s-query-container>
+          {proof.hypotheses.length > 0 && (
+            <>
+              <s-divider />
+              <s-stack gap="small-300">
+                <s-heading>From our test log</s-heading>
+                <s-text color="subdued">The hypotheses we tested. Each one won.</s-text>
+              </s-stack>
+              <s-stack gap="small-200">
+                {proof.hypotheses.map((text) => (
+                  <s-box key={text} padding="small-200 base" background="subdued" borderRadius="base">
+                    <s-paragraph>{text}</s-paragraph>
+                  </s-box>
                 ))}
-                <li>Click Add to theme: we copy its ID, you paste it into the ELX Proven Section block and save</li>
-              </ol>
-              <Form method="post">
-                <s-button
-                  variant="primary"
-                  inlineSize="fill"
-                  loading={creating || undefined}
-                  onClick={(event) => (event.currentTarget as HTMLElement).closest("form")?.requestSubmit()}
-                >
-                  Customize & add to my store
-                </s-button>
-              </Form>
-            </section>
-            {proof.industries.length > 0 && (
-              <section className="pv-panel">
-                <h2 className="pv-panel__title">Won in these industries</h2>
-                <div className="pv-chips">
-                  {proof.industries.map((industry) => (
-                    <span key={industry} className="pv-chip">
-                      {industry}
-                    </span>
-                  ))}
-                </div>
-              </section>
-            )}
-            {related.length > 0 && (
-              <section className="pv-panel">
-                <h2 className="pv-panel__title">Pairs well with</h2>
-                <div className="pv-tests">
-                  {related.map((item) => (
-                    <Link key={item.id} to={`/app/library/${item.id}`} className="pv-test" style={{ textDecoration: "none", color: "inherit" }}>
-                      <div>
-                        <div className="pv-test__title">{item.name}</div>
-                        <div className="pv-test__meta">{item.tagline}</div>
-                      </div>
-                      <span className="pv-test__lift">{pct(item.lift)}</span>
-                    </Link>
-                  ))}
-                </div>
-              </section>
-            )}
-          </aside>
-        </div>
-      </div>
+              </s-stack>
+            </>
+          )}
+        </s-stack>
+      </s-section>
+
+      {proof.examples.length > 0 && (
+        <s-section
+          heading="Winning tests behind it"
+          subheading="A selection, one per industry. Brand names are kept private."
+        >
+          <s-button slot="secondary-actions" href={`/app/tests?section=${section.id}`}>
+            See all {proof.wins}
+          </s-button>
+          <s-stack gap="small-200">
+            {proof.examples.map((test, index) => (
+              <s-stack key={test.title + test.industry} gap="small-200">
+                {index > 0 && <s-divider />}
+                <s-grid gridTemplateColumns="1fr auto" gap="base" alignItems="center">
+                  <s-stack gap="none">
+                    <s-text type="strong">{test.title}</s-text>
+                    <s-text color="subdued">
+                      {test.industry} brand · {test.device}
+                      {test.days ? ` · ran ${test.days} days` : ""}
+                      {test.year ? ` · ${test.year}` : ""}
+                    </s-text>
+                  </s-stack>
+                  <s-badge tone={test.lift < 0 ? "critical" : "success"}>{pct(test.lift)}</s-badge>
+                </s-grid>
+              </s-stack>
+            ))}
+          </s-stack>
+        </s-section>
+      )}
+
+      <ProofPanel proof={proof} slot="aside" />
+      <s-section slot="aside" heading="Live in three steps">
+        <s-stack gap="base">
+          <s-ordered-list>
+            <s-list-item>Click Customize: we set it up with proven defaults</s-list-item>
+            {section.setup.slice(0, 1).map((step) => (
+              <s-list-item key={step}>{step} in the editor, with a live preview</s-list-item>
+            ))}
+            <s-list-item>
+              Click Add to theme: we copy its ID, you paste it into the ELX Proven Section block and save
+            </s-list-item>
+          </s-ordered-list>
+          <Form method="post">
+            <s-button variant="primary" inlineSize="fill" loading={creating || undefined} onClick={submitForm}>
+              Customize & add to my store
+            </s-button>
+          </Form>
+        </s-stack>
+      </s-section>
+      {proof.industries.length > 0 && (
+        <s-section slot="aside" heading="Won in these industries">
+          <s-stack direction="inline" gap="small-200">
+            {proof.industries.map((industry) => (
+              <s-badge key={industry}>{industry}</s-badge>
+            ))}
+          </s-stack>
+        </s-section>
+      )}
+      {related.length > 0 && (
+        <s-section slot="aside" heading="Pairs well with">
+          <s-stack gap="small-200">
+            {related.map((item, index) => (
+              <s-stack key={item.id} gap="small-200">
+                {index > 0 && <s-divider />}
+                <s-grid gridTemplateColumns="1fr auto" gap="base" alignItems="center">
+                  <s-stack gap="none">
+                    <s-link href={`/app/library/${item.id}`}>{item.name}</s-link>
+                    <s-text color="subdued">{item.tagline}</s-text>
+                  </s-stack>
+                  <s-badge tone={item.lift != null && item.lift < 0 ? "critical" : "success"}>{pct(item.lift)}</s-badge>
+                </s-grid>
+              </s-stack>
+            ))}
+          </s-stack>
+        </s-section>
+      )}
     </s-page>
   );
 }

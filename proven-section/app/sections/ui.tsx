@@ -1,20 +1,22 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { Link, useNavigation, useSubmit } from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { useNavigation, useSubmit } from "react-router";
 import { WHAT } from "./what";
 import { defaultSettings } from "../widgets/registry";
 import { ThumbFrame } from "../components/ThumbFrame";
 import { FullPreview } from "../components/FullPreview";
-import { Icon } from "../components/Icon";
 import { isEarlyEvidence, pct, type LibraryEntry, type Proof } from "./proof";
 import { LEVEL_LABEL, LEVEL_NOTE, type EvidenceLevel, type PopularEntry, type Research } from "./research";
 
-const LEVEL_ICON: Record<EvidenceLevel, string> = { research: "flask", insight: "sparkle", popular: "fire" };
+const LEVEL_ICON = { research: "book-open", insight: "lightbulb", popular: "chart-popular" } as const;
+const LEVEL_TONE = { research: "info", insight: "neutral", popular: "caution" } as const;
 
 /** The honest evidence label of a popular section. */
 export function LevelChip({ level }: { level: EvidenceLevel }) {
   return (
-    <span className={`pv-chip pv-lvl pv-lvl--${level}`} title={LEVEL_NOTE[level]}>
-      <Icon name={LEVEL_ICON[level]} size={13} /> {LEVEL_LABEL[level]}
+    <span className="pv-badgewrap" title={LEVEL_NOTE[level]}>
+      <s-badge tone={LEVEL_TONE[level]} icon={LEVEL_ICON[level]}>
+        {LEVEL_LABEL[level]}
+      </s-badge>
     </span>
   );
 }
@@ -23,9 +25,13 @@ const isCount = (stat: string) => /^\d[\d,.]*\+?$/.test(stat);
 
 /** What a popular card leads with: its strongest finding, else the install count, else the hook as a quote. */
 function leadFact(research: Research): { stat: string | null; text: string; source: string | null; usesPopularity: boolean } {
-  const top = research.findings.find((finding) => finding.stat && finding.kind !== "Regulation");
+  const top =
+    research.findings.find((finding) => finding.stat && finding.kind !== "Regulation") ??
+    research.findings.find((finding) => finding.kind !== "Regulation");
+  // Research and insight cards lead with a finding and its source, never with the install count
+  // (that's popularity, not evidence; it goes in the footer).
   if (research.level !== "popular" && top)
-    return { stat: top.stat!, text: top.text, source: `${top.source}, ${top.year}`, usesPopularity: false };
+    return { stat: top.stat ?? null, text: top.text, source: `${top.source}, ${top.year}`, usesPopularity: false };
   if (isCount(research.popularity.stat))
     return { stat: research.popularity.stat, text: research.popularity.label, source: null, usesPopularity: true };
   const first = research.findings[0];
@@ -41,47 +47,47 @@ function leadFact(research: Research): { stat: string | null; text: string; sour
 function ResearchBlock({ research }: { research: Research }) {
   const fact = leadFact(research);
   const pop = research.popularity;
-  let foot: ReactNode;
-  if (research.level === "popular") foot = <>Not A/B tested by us yet · track it in Analytics</>;
-  else if (!fact.usesPopularity)
-    foot = (
-      <>
-        <Icon name="fire" size={12} /> <b>{pop.stat}</b> {isCount(pop.stat) ? "adds on the top section store" : pop.label}
-      </>
-    );
-  else foot = <>Sources linked on the section page</>;
+  let foot: string;
+  if (research.level === "popular") foot = "Not A/B tested by us yet · track it in Analytics";
+  else if (!fact.usesPopularity) foot = isCount(pop.stat) ? `Popularity: ${pop.stat} installs on the top section store` : `Popularity: ${pop.label}`;
+  else foot = "Sources linked on the section page";
   return (
-    <div className={`pv-card__proof pv-rproof pv-rproof--${research.level}`} title={LEVEL_NOTE[research.level]}>
-      <span className="pv-card__proofEyebrow">
-        <Icon name={LEVEL_ICON[research.level]} size={13} /> {LEVEL_LABEL[research.level]}
-      </span>
-      <span className="pv-rproof__head">
-        {fact.stat ? (
-          <b className="pv-rproof__stat">{fact.stat}</b>
-        ) : (
-          <b className="pv-rproof__quote">{research.hook}</b>
-        )}
-        {fact.source && <span className="pv-rproof__src">{fact.source}</span>}
-      </span>
-      <span className="pv-rproof__text">{fact.text}</span>
-      <span className="pv-rproof__foot">{foot}</span>
-    </div>
+    <s-box padding="small-100" borderRadius="base" background="subdued">
+      <div className="pv-cardproof" title={LEVEL_NOTE[research.level]}>
+        <s-stack direction="inline" gap="small-300" alignItems="center">
+          <s-icon type={LEVEL_ICON[research.level]} size="small" color="subdued" />
+          <s-text color="subdued">{LEVEL_LABEL[research.level]}</s-text>
+        </s-stack>
+        <span className="pv-cardproof__head">
+          {fact.stat ? (
+            <>
+              <b className="pv-cardproof__num">{fact.stat}</b>
+              {fact.source && <s-text color="subdued">{fact.source}</s-text>}
+            </>
+          ) : fact.source ? (
+            <s-text type="strong">{fact.source}</s-text>
+          ) : (
+            <s-text type="strong">“{research.hook}”</s-text>
+          )}
+        </span>
+        <span className="pv-cardproof__text">
+          <s-text>{fact.text}</s-text>
+        </span>
+        <s-text color="subdued">{foot}</s-text>
+      </div>
+    </s-box>
   );
 }
 
 export function TierChip({ tier }: { tier: "FREE" | "GROWTH" }) {
-  return tier === "FREE" ? (
-    <span className="pv-chip pv-chip--free">Free</span>
-  ) : (
-    <span className="pv-chip pv-chip--growth">Growth</span>
-  );
+  return tier === "FREE" ? <s-badge tone="success">Free</s-badge> : <s-badge tone="info">Growth</s-badge>;
 }
 
 export function TrendingChip() {
   return (
-    <span className="pv-chip pv-chip--trending">
-      <Icon name="fire" /> Trending
-    </span>
+    <s-badge tone="caution" icon="chart-histogram-growth">
+      Trending
+    </s-badge>
   );
 }
 
@@ -93,40 +99,18 @@ export function EarlyEvidenceChip({ proof, short }: { proof: Pick<Proof, "wins" 
       ? `All ${proof.wins} winning tests come from one brand so far.`
       : `Only ${proof.wins} winning tests so far.`;
   return (
-    <span className="pv-chip pv-chip--early" title={`${why} Promising, but the evidence is still early.`}>
-      Early evidence{!short && ` · ${proof.wins} ${proof.wins === 1 ? "test" : "tests"}`}
+    <span className="pv-badgewrap" title={`${why} Promising, but the evidence is still early.`}>
+      <s-badge tone="warning">{`Early evidence${short ? "" : ` · ${proof.wins} ${proof.wins === 1 ? "test" : "tests"}`}`}</s-badge>
     </span>
   );
 }
 
 /** A section in the library: live thumbnail, promise and its proof. */
-/** A small rising area chart beside the lift: growth at a glance. */
-function ProofGraph() {
-  const id = `pv-pg${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
-  const line = "M0 54 C 10 52, 16 46, 26 47 S 40 40, 50 38 S 64 34, 72 27 S 86 22, 94 13 S 100 5, 100 4";
-  return (
-    <span className="pv-card__proofGraph" aria-hidden="true">
-      <svg viewBox="0 0 100 60" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#22c55e" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="#22c55e" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path d={`${line} L100 60 L0 60 Z`} fill={`url(#${id})`} />
-        <path d={line} fill="none" stroke="#16a34a" strokeOpacity="0.7" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <i />
-    </span>
-  );
-}
-
 export function SectionCard({
   entry,
   thumb,
   saved,
   onToggleSave,
-  index = 0,
   inUse = 0,
   query = "",
   device = "section",
@@ -161,7 +145,7 @@ export function SectionCard({
   const accent = defaultSettings(entry.id).accent_color;
   const tint = typeof accent === "string" && accent.startsWith("#") ? accent : "#8a8a8a";
   return (
-    <article className="pv-card" style={{ animationDelay: `${Math.min(index, 10) * 45}ms` }}>
+    <article className="pv-card">
       <div
         className={`pv-card__stage${page ? ` is-page is-${device}` : ""}`}
         style={{ "--pv-stage-tint": tint } as React.CSSProperties}
@@ -173,57 +157,57 @@ export function SectionCard({
         )}
         <div className="pv-card__ribbons">
           {research && <LevelChip level={research.level} />}
-          {"trending" in entry && entry.trending && (
-            <span className="pv-chip pv-chip--trending">
-              <span aria-hidden="true">🔥</span> Trending
-            </span>
-          )}
-          {inUse > 0 && <span className="pv-chip pv-chip--live">In use</span>}
+          {"trending" in entry && entry.trending && <TrendingChip />}
+          {inUse > 0 && <s-badge tone="success">In use</s-badge>}
         </div>
         {onToggleSave && (
-          <button
-            type="button"
-            className={`pv-card__save${saved ? " is-on" : ""}`}
-            aria-pressed={saved}
-            aria-label={saved ? "Remove from saved" : "Save for later"}
-            onClick={onToggleSave}
-          >
-            <Icon name="heart" size={16} />
-          </button>
+          <span className="pv-card__save">
+            <s-button
+              icon={saved ? "star-filled" : "star"}
+              accessibilityLabel={saved ? "Remove from saved" : "Save for later"}
+              onClick={onToggleSave}
+            />
+          </span>
         )}
       </div>
       <div className="pv-card__info">
-        <Link to={href} className="pv-card__name">
-          {entry.name}
-        </Link>
-        <span className="pv-card__tagline">{what}</span>
+        <s-stack gap="small-300">
+          <s-link href={href}>
+            <s-heading>{entry.name}</s-heading>
+          </s-link>
+          <span className="pv-card__tagline">
+            <s-paragraph color="subdued">{what}</s-paragraph>
+          </span>
+        </s-stack>
         {research && <ResearchBlock research={research} />}
         {proof && (
-        <div className="pv-card__proof" title="From our winning A/B tests">
-          <span className="pv-card__proofEyebrow">
-            <em aria-hidden="true">🏆</em> Proven in A/B tests
-          </span>
-          <span className="pv-card__liftMain">
-            <b>{proof.medianLift !== null ? <CountUp value={proof.medianLift} /> : proof.wins}</b>
-            <span>{proof.medianLift !== null ? "typical revenue lift" : proof.wins === 1 ? "A/B test won" : "A/B tests won"}</span>
-          </span>
-          <ProofGraph />
-          <span className="pv-card__proofStats">
-            <span>
-              <b>{proof.wins}</b> {proof.wins === 1 ? "test won" : "tests won"}
-            </span>
-            <span>
-              <b>{proof.brands}</b> {proof.brands === 1 ? "brand" : "brands"}
-            </span>
-          </span>
-        </div>
+          <s-box padding="small-100" borderRadius="base" background="subdued">
+            <div className="pv-cardproof" title="From our winning A/B tests">
+              <s-stack direction="inline" gap="small-300" alignItems="center">
+                <s-icon type="reward" size="small" color="subdued" />
+                <s-text color="subdued">Proven in A/B tests</s-text>
+              </s-stack>
+              <span className="pv-cardproof__head">
+                <b className="pv-cardproof__num is-lift">
+                  {proof.medianLift !== null ? <CountUp value={proof.medianLift} /> : proof.wins}
+                </b>
+                <s-text color="subdued">
+                  {proof.medianLift !== null ? "typical revenue lift" : proof.wins === 1 ? "A/B test won" : "A/B tests won"}
+                </s-text>
+              </span>
+              <s-text>
+                <s-text type="strong">{proof.wins}</s-text> {proof.wins === 1 ? "test won" : "tests won"} ·{" "}
+                <s-text type="strong">{proof.brands}</s-text> {proof.brands === 1 ? "brand" : "brands"}
+              </s-text>
+            </div>
+          </s-box>
         )}
-        <span className="pv-card__chips">
-          <span className="pv-card__chip">{entry.goal}</span>
-          <span className="pv-card__chip">{entry.page}</span>
+        <s-stack direction="inline" gap="small-300">
+          <s-badge>{entry.goal}</s-badge>
+          <s-badge>{entry.page}</s-badge>
           <TierChip tier={entry.tier} />
           {proof && <EarlyEvidenceChip proof={proof} short />}
-        </span>
+        </s-stack>
         <div className="pv-card__actions">
           <s-button
             variant="primary"
@@ -436,80 +420,81 @@ function LiftBars({ series }: { series: number[] }) {
   if (!series.length) return null;
   const max = Math.max(...series.map((value) => Math.abs(value)), 0.01);
   return (
-    <div className="pv-lifts">
-      <div className="pv-lifts__chart" role="img" aria-label={`Revenue lift of ${series.length} measured tests`}>
+    <s-stack gap="small-300">
+      <div className="pv-liftbars" role="img" aria-label={`Revenue lift of ${series.length} measured tests`}>
         {series.map((value, index) => (
           <span
             key={index}
-            className={`pv-lifts__bar${value < 0 ? " is-neg" : ""}`}
-            style={{
-              height: `${Math.max(4, (Math.abs(value) / max) * 100)}%`,
-              animationDelay: `${index * 18}ms`,
-            }}
+            className={`pv-liftbars__bar${value < 0 ? " is-neg" : ""}`}
+            style={{ height: `${Math.max(4, (Math.abs(value) / max) * 100)}%` }}
             title={pct(value)}
           />
         ))}
       </div>
-      <div className="pv-lifts__legend">
-        <span>{pct(series[0])}</span>
-        <span>each bar is one winning test</span>
-        <span>{pct(series[series.length - 1])}</span>
-      </div>
-    </div>
+      <s-grid gridTemplateColumns="auto 1fr auto" gap="small-200">
+        <s-text color="subdued">{pct(series[0])}</s-text>
+        <s-text color="subdued">
+          <span className="pv-liftbars__note">each bar is one winning test</span>
+        </s-text>
+        <s-text color="subdued">{pct(series[series.length - 1])}</s-text>
+      </s-grid>
+    </s-stack>
   );
 }
 
-/** The dark proof panel: typical lift, how often it won, where. */
-export function ProofPanel({ proof }: { proof: Proof }) {
+/** The proof card: typical lift, how often it won, where. */
+export function ProofPanel({ proof, slot }: { proof: Proof; slot?: "aside" }) {
+  const facts = [
+    { value: String(proof.wins), label: "Winning tests" },
+    { value: String(proof.brands), label: "Brands" },
+    { value: pct(proof.bestLift), label: "Best result" },
+  ];
   return (
-    <section className="pv-panel pv-proof" aria-labelledby="pv-proof-title">
-      <h2 id="pv-proof-title" className="pv-panel__title">
-        <span className="pv-proof__trophy">
-          <Icon name="trophy" size={16} />
-        </span>
-        Proven in real A/B tests
-      </h2>
-      <div className="pv-proof__big">
-        <span className="pv-proof__number">{pct(proof.medianLift)}</span>
-        <span className="pv-proof__unit">
-          typical lift in revenue
-          <br />
-          per visitor
-        </span>
-      </div>
-      <div className="pv-proof__facts">
-        <div className="pv-proof__fact">
-          <b>{proof.wins}</b>
-          <span>winning tests</span>
-        </div>
-        <div className="pv-proof__fact">
-          <b>{proof.brands}</b>
-          <span>brands</span>
-        </div>
-        <div className="pv-proof__fact">
-          <b>{pct(proof.bestLift)}</b>
-          <span>best result</span>
-        </div>
-      </div>
-      <LiftBars series={proof.liftSeries} />
-      <div className="pv-proof__meta">
-        {proof.latest && (
-          <span>
-            <Icon name="clock" size={13} /> Latest win:{" "}
-            {new Date(proof.latest).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
-          </span>
+    <s-section slot={slot} heading="Proven in real A/B tests">
+      <s-stack gap="base">
+        <s-stack gap="none">
+          <span className="pv-proofnum">{pct(proof.medianLift)}</span>
+          <s-text color="subdued">typical lift in revenue per visitor</s-text>
+        </s-stack>
+        <s-box padding="small-200 base" background="subdued" borderRadius="base">
+          <s-stack gap="small-200">
+            {facts.map((fact, index) => (
+              <s-stack key={fact.label} gap="small-200">
+                {index > 0 && <s-divider />}
+                <s-grid gridTemplateColumns="1fr auto" gap="base">
+                  <s-text color="subdued">{fact.label}</s-text>
+                  <s-text type="strong">{fact.value}</s-text>
+                </s-grid>
+              </s-stack>
+            ))}
+          </s-stack>
+        </s-box>
+        <LiftBars series={proof.liftSeries} />
+        {(proof.latest || Object.keys(proof.pages).length > 0) && (
+          <s-stack gap="small-300">
+            {proof.latest && (
+              <s-stack direction="inline" gap="small-300" alignItems="center">
+                <s-icon type="clock" size="small" color="subdued" />
+                <s-text color="subdued">
+                  Latest win: {new Date(proof.latest).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
+                </s-text>
+              </s-stack>
+            )}
+            {Object.keys(proof.pages).length > 0 && (
+              <s-stack direction="inline" gap="small-300" alignItems="center">
+                <s-icon type="page" size="small" color="subdued" />
+                <s-text color="subdued">Won most on: {Object.keys(proof.pages)[0].toLowerCase()}</s-text>
+              </s-stack>
+            )}
+          </s-stack>
         )}
-        {Object.keys(proof.pages).length > 0 && (
-          <span>
-            <Icon name="layers" size={13} /> Won most on: {Object.keys(proof.pages)[0].toLowerCase()}
-          </span>
-        )}
-      </div>
-      <p className="pv-proof__foot">
-        Median of the {proof.measured} winning tests with revenue data
-        {proof.medianDays ? `, each run for about ${Math.round(proof.medianDays / 7)} weeks` : ""}.
-        These are tests where this pattern won; results on your store will vary.
-      </p>
-    </section>
+        <s-divider />
+        <s-text color="subdued">
+          Median of the {proof.measured} winning tests with revenue data
+          {proof.medianDays ? `, each run for about ${Math.round(proof.medianDays / 7)} weeks` : ""}. These are tests
+          where this pattern won; results on your store will vary.
+        </s-text>
+      </s-stack>
+    </s-section>
   );
 }

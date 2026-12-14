@@ -1,0 +1,109 @@
+/* Polaris restructure (2026-12-12): extra styles for the manage pages. Polaris tokens only (no ELX orange/slate). */
+
+.pm-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* My sections: live section preview as the row thumbnail (Polaris can't host an iframe). */
+.pm-thumb {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 128px;
+  height: 72px;
+  overflow: hidden;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  background: #f7f7f7;
+}
+.pm-thumb:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: 1px;
+}
+.pm-thumb .pm-thumb__frame {
+  position: absolute;
+  inset: 6px 6px auto;
+}
+.pm-thumb .pm-thumb__frame iframe {
+  border-radius: 4px;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* Shared pager */
+.pm-pager {
+  display: block;
+  padding: 4px 0;
+}
+
+/* Pricing: plan cards in a row that wraps on narrow screens */
+.pm-plan {
+  height: 100%;
+}
+.pm-plan__price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.pm-plan__amount {
+  color: #303030;
+  font-size: 30px;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* FAQ disclosure rows (native <details>, Polaris look) */
+.pm-faq details {
+  border-top: 1px solid #ebebeb;
+}
+.pm-faq details:first-child {
+  border-top: 0;
+}
+.pm-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  color: #303030;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+.pm-faq summary::-webkit-details-marker {
+  display: none;
+}
+.pm-faq summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 1.5px solid #616161;
+  border-bottom: 1.5px solid #616161;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.15s ease;
+}
+.pm-faq details[open] summary::after {
+  transform: rotate(-135deg) translateY(-2px);
+}
+.pm-faq summary:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.pm-faq details > div {
+  padding: 0 0 14px;
+}
+
+/* Help: anchor targets clear the top of the frame */
+#contact,
+#faq {
+  scroll-margin-top: 16px;
+}

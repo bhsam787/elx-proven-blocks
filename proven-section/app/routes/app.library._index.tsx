@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
+import type { ActionFunctionArgs, LoaderFunctionArgs, ShouldRevalidateFunction } from "react-router";
 import { useFetcher, useLoaderData, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
@@ -7,8 +7,12 @@ import { shopWithWidgets } from "../services/shop-data.server";
 import { libraryEntries, SUMMARY } from "../sections/proof";
 import { GOALS, PAGES } from "../sections/catalog";
 import { SectionCard } from "../sections/ui";
-import { Icon } from "../components/Icon";
 import { PageHero } from "../components/PageHero";
+import { ALL, useFieldValue } from "../components/useFieldValue";
+
+/** Filters live in the URL but the loader ignores them: a filter change needs no server round trip. */
+export const shouldRevalidate: ShouldRevalidateFunction = ({ currentUrl, nextUrl, formMethod, defaultShouldRevalidate }) =>
+  !formMethod && currentUrl.pathname === nextUrl.pathname ? false : defaultShouldRevalidate;
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
@@ -28,13 +32,18 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   const { session } = await authenticate.admin(request);
   const form = await request.formData();
   const sectionId = String(form.get("sectionId") ?? "");
-  const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop } });
+  const shop = await prisma.shop.findUniqueOrThrow({
+    where: { shop: session.shop },
+  });
   if (form.get("intent") === "toggle-save" && sectionId) {
     const existing = await prisma.savedSection.findUnique({
       where: { shopId_sectionId: { shopId: shop.id, sectionId } },
     });
     if (existing) await prisma.savedSection.delete({ where: { id: existing.id } });
-    else await prisma.savedSection.create({ data: { shopId: shop.id, sectionId } });
+    else
+      await prisma.savedSection.create({
+        data: { shopId: shop.id, sectionId },
+      });
     return { ok: true, saved: !existing };
   }
   return { ok: false };
@@ -42,13 +51,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
 type Sort = "trending" | "lift" | "wins";
 
-const GOAL_ICON: Record<string, string> = {
-  "Build trust": "shield",
-  "Remove doubt": "check-circle",
-  "Create urgency": "clock",
-  "Raise order value": "trend",
-  "Help shoppers find": "search",
-};
 
 export default function Library() {
   const { entries, inUse, saved, summary } = useLoaderData<typeof loader>();
@@ -99,10 +101,7 @@ export default function Library() {
         (!goal || entry.goal === goal) &&
         (!page || entry.page === page) &&
         (!onlySaved || savedSet.has(entry.id)) &&
-        (!needle ||
-          `${entry.name} ${entry.tagline} ${entry.pitch} ${entry.principle}`
-            .toLowerCase()
-            .includes(needle)),
+        (!needle || `${entry.name} ${entry.tagline} ${entry.pitch} ${entry.principle}`.toLowerCase().includes(needle)),
     );
     return [...list].sort((a, b) =>
       sort === "lift"
@@ -114,15 +113,32 @@ export default function Library() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [entries, goal, page, onlySaved, query, sort, saved, pendingId]);
 
-  const countBy = (key: "goal" | "page", value: string) =>
-    entries.filter((entry) => entry[key] === value).length;
+  const clearFilters = () => {
+    setQuery("");
+    const next = new URLSearchParams(params);
+    ["goal", "page", "saved"].forEach((key) => next.delete(key));
+    setParams(next, { replace: true, preventScrollReset: true });
+  };
+
+  const searchRef = useFieldValue<HTMLElementTagNameMap["s-search-field"]>("input", query, setQuery);
+  const goalRef = useFieldValue<HTMLElementTagNameMap["s-select"]>("change", goal ?? "", (value) =>
+    set("goal", value || null),
+  );
+  const pageRef = useFieldValue<HTMLElementTagNameMap["s-select"]>("change", page ?? "", (value) =>
+    set("page", value || null),
+  );
+  const sortRef = useFieldValue<HTMLElementTagNameMap["s-select"]>("change", sort, (value) =>
+    set("sort", value === "trending" ? null : value),
+  );
+
+  const countBy = (key: "goal" | "page", value: string) => entries.filter((entry) => entry[key] === value).length;
 
   return (
     <s-page heading="Section library" inlineSize="large">
       <s-link slot="breadcrumb-actions" href="/app">
         Home
       </s-link>
-      <div className="pv-stack">
+      <s-stack gap="base">
         <PageHero
           id="pv-library-title"
           eyebrow="Section library"
@@ -133,147 +149,111 @@ export default function Library() {
           }
           lead={`${entries.length} sections that beat the original in real A/B tests, ${summary.winningTests} wins behind them. Open one to see the proof, then make it yours.`}
           lines={[
-            { text: "Every section here beat the original in a real A/B test!", pose: "celebrate" },
-            { text: "Pick a goal below and I'll show you the sections that win for it.", pose: "point" },
-            { text: "Tap the heart to save a section for later.", pose: "love" },
-            { text: "Not sure? Sort by Most tests won to start with the safest bets.", pose: "radar" },
+            {
+              text: "Every section here beat the original in a real A/B test!",
+              pose: "celebrate",
+            },
+            {
+              text: "Pick a goal below and I'll show you the sections that win for it.",
+              pose: "point",
+            },
+            {
+              text: "Tap the heart to save a section for later.",
+              pose: "love",
+            },
+            {
+              text: "Not sure? Sort by Most tests won to start with the safest bets.",
+              pose: "radar",
+            },
           ]}
         />
 
-        <div className="pv-lf">
-          <div className="pv-lf__top">
-            <label className="pv-lf__search">
-              <Icon name="search" size={17} />
-              <input
-                type="search"
-                placeholder="Search sections, e.g. reviews, shipping, bundle"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                aria-label="Search sections"
-              />
-              {query && (
-                <button type="button" className="pv-lf__clear" onClick={() => setQuery("")} aria-label="Clear search">
-                  <Icon name="x" size={14} />
-                </button>
-              )}
-            </label>
-            <div className="pv-lf__tools">
-              <div className="pv-seg pv-seg--sm" role="group" aria-label="Preview on">
-                {(["desktop", "mobile"] as const).map((item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    className={view === item ? "is-on" : undefined}
-                    aria-pressed={view === item}
-                    onClick={() => chooseView(item)}
-                  >
-                    <Icon name={item === "desktop" ? "desktop" : "phone"} size={15} />
-                    {item === "desktop" ? "Desktop" : "Mobile"}
-                  </button>
-                ))}
-              </div>
-              <label className="pv-lf__sort">
-                <span>Sort</span>
-                <select
+        <s-section accessibilityLabel="Filter sections">
+          <s-stack gap="base">
+            <s-query-container>
+              <s-grid
+                gridTemplateColumns="@container (inline-size <= 640px) 1fr, 2fr 1fr 1fr 1fr"
+                gap="small-200"
+                alignItems="end"
+              >
+                <s-search-field
+                  label="Search sections"
+                  labelAccessibilityVisibility="exclusive"
+                  placeholder="Search sections, e.g. reviews, shipping, bundle"
+                  value={query}
+                  ref={searchRef}
+                />
+                <s-select label="Goal" labelAccessibilityVisibility="exclusive" value={goal ?? ""} ref={goalRef}>
+                  <s-option value={ALL}>All goals ({entries.length})</s-option>
+                  {GOALS.map((item) => (
+                    <s-option key={item} value={item}>
+                      {`${item} (${countBy("goal", item)})`}
+                    </s-option>
+                  ))}
+                </s-select>
+                <s-select label="Page" labelAccessibilityVisibility="exclusive" value={page ?? ""} ref={pageRef}>
+                  <s-option value={ALL}>All pages</s-option>
+                  {PAGES.map((item) => (
+                    <s-option key={item} value={item}>
+                      {`${item} (${countBy("page", item)})`}
+                    </s-option>
+                  ))}
+                </s-select>
+                <s-select
+                  label="Sort sections"
+                  labelAccessibilityVisibility="exclusive"
+                  icon="sort"
                   value={sort}
-                  onChange={(event) => set("sort", event.target.value === "trending" ? null : event.target.value)}
-                  aria-label="Sort sections"
+                  ref={sortRef}
                 >
-                  <option value="trending">Trending</option>
-                  <option value="lift">Biggest lift</option>
-                  <option value="wins">Most tests won</option>
-                </select>
-              </label>
-              <button
-                type="button"
-                className={`pv-lf__saved${onlySaved ? " is-on" : ""}`}
-                onClick={() => set("saved", "1")}
-                aria-pressed={onlySaved}
-              >
-                <Icon name="heart" size={15} />
-                Saved
-                <span className="pv-lf__badge">{saved.length}</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="pv-lf__goals" role="group" aria-label="Filter by goal">
-            <button
-              type="button"
-              className={`pv-lf__goal${!goal ? " is-on" : ""}`}
-              onClick={() => set("goal", null)}
-              aria-pressed={!goal}
-            >
-              <span className="pv-lf__gicon">
-                <Icon name="layers" size={16} />
-              </span>
-              <span className="pv-lf__gtext">
-                <strong>All goals</strong>
-                <small>{entries.length} sections</small>
-              </span>
-            </button>
-            {GOALS.map((item) => (
-              <button
-                key={item}
-                type="button"
-                className={`pv-lf__goal${goal === item ? " is-on" : ""}`}
-                onClick={() => set("goal", item)}
-                aria-pressed={goal === item}
-              >
-                <span className="pv-lf__gicon">
-                  <Icon name={GOAL_ICON[item] ?? "sparkle"} size={16} />
-                </span>
-                <span className="pv-lf__gtext">
-                  <strong>{item}</strong>
-                  <small>{countBy("goal", item)} sections</small>
-                </span>
-              </button>
-            ))}
-          </div>
-
-          <div className="pv-lf__bottom">
-            <div className="pv-lf__group">
-              <span className="pv-lf__label">Page</span>
-              <div className="pv-seg" role="group" aria-label="Filter by page">
-                <button type="button" className={!page ? "is-on" : ""} onClick={() => set("page", null)} aria-pressed={!page}>
-                  All
-                </button>
-                {PAGES.map((item) => (
-                  <button
-                    key={item}
-                    type="button"
-                    className={page === item ? "is-on" : ""}
-                    onClick={() => set("page", item)}
-                    aria-pressed={page === item}
+                  <s-option value="trending">Sort: Trending</s-option>
+                  <s-option value="lift">Sort: Biggest lift</s-option>
+                  <s-option value="wins">Sort: Most tests won</s-option>
+                </s-select>
+              </s-grid>
+            </s-query-container>
+            <s-stack direction="inline" gap="small-200" alignItems="center" justifyContent="space-between">
+              <s-stack direction="inline" gap="small-200" alignItems="center">
+                <s-text color="subdued">
+                  Showing <s-text type="strong">{shown.length}</s-text> of {entries.length} sections
+                </s-text>
+                {(goal || page || onlySaved || query) && (
+                  <s-button variant="tertiary" icon="x" onClick={clearFilters}>
+                    Clear filters
+                  </s-button>
+                )}
+              </s-stack>
+              <s-stack direction="inline" gap="small-200" alignItems="center">
+                <s-press-button
+                  icon="heart"
+                  pressed={onlySaved}
+                  onClick={() => set("saved", "1")}
+                  accessibilityLabel={`Saved sections only (${saved.length})`}
+                >
+                  Saved ({saved.length})
+                </s-press-button>
+                <s-button-group gap="none" accessibilityLabel="Preview on">
+                  <s-press-button
+                    slot="secondary-actions"
+                    icon="desktop"
+                    pressed={view === "desktop"}
+                    onClick={() => chooseView("desktop")}
                   >
-                    {item}
-                    <span className="pv-seg__count">{countBy("page", item)}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="pv-lf-result">
-          <span>
-            Showing <strong>{shown.length}</strong> of {entries.length} sections
-          </span>
-          {(goal || page || onlySaved || query) && (
-            <button
-              type="button"
-              className="pv-lf-result__clear"
-              onClick={() => {
-                setQuery("");
-                const next = new URLSearchParams(params);
-                ["goal", "page", "saved"].forEach((key) => next.delete(key));
-                setParams(next, { replace: true, preventScrollReset: true });
-              }}
-            >
-              <Icon name="x" size={12} /> Clear filters
-            </button>
-          )}
-        </div>
+                    Desktop
+                  </s-press-button>
+                  <s-press-button
+                    slot="secondary-actions"
+                    icon="mobile"
+                    pressed={view === "mobile"}
+                    onClick={() => chooseView("mobile")}
+                  >
+                    Mobile
+                  </s-press-button>
+                </s-button-group>
+              </s-stack>
+            </s-stack>
+          </s-stack>
+        </s-section>
 
         {shown.length ? (
           <div className={`pv-grid${view === "desktop" ? " pv-grid--desk" : ""}`}>
@@ -286,27 +266,28 @@ export default function Library() {
                 inUse={inUse[entry.id] ?? 0}
                 device={view}
                 saved={savedSet.has(entry.id)}
-                onToggleSave={() =>
-                  fetcher.submit({ intent: "toggle-save", sectionId: entry.id }, { method: "post" })
-                }
+                onToggleSave={() => fetcher.submit({ intent: "toggle-save", sectionId: entry.id }, { method: "post" })}
               />
             ))}
           </div>
         ) : (
-          <div className="pv-empty">
-            <Icon name="search" size={26} />
-            <strong>No sections match these filters</strong>
-            <s-button
-              onClick={() => {
-                setQuery("");
-                setParams(new URLSearchParams(), { replace: true });
-              }}
-            >
-              Clear filters
-            </s-button>
-          </div>
+          <s-section accessibilityLabel="No results">
+            <s-stack gap="base" alignItems="center" padding="large">
+              <s-icon type="search" color="subdued" />
+              <s-heading>No sections match these filters</s-heading>
+              <s-text color="subdued">Try another goal or page, or a shorter search.</s-text>
+              <s-button
+                onClick={() => {
+                  setQuery("");
+                  setParams(new URLSearchParams(), { replace: true });
+                }}
+              >
+                Clear filters
+              </s-button>
+            </s-stack>
+          </s-section>
         )}
-      </div>
+      </s-stack>
     </s-page>
   );
 }

@@ -1,0 +1,20 @@
+/* Cart CSS studio: the drawer alone, framed like a panel (no store page behind it). */
+.pv-studio .pv-css__device {
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.pv-cartcss__frame {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f7f7f7;
+}
+.pv-cartcss__host {
+  overflow-y: auto;
+}
+.pv-cartcss__size {
+  margin: 0;
+  color: #616161;
+  font-size: 12px;
+  text-align: center;
+}

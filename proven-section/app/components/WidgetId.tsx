@@ -1,5 +1,4 @@
 import { useState, type ReactNode } from "react";
-import { Icon } from "./Icon";
 import { THEME_BLOCK_NAME } from "../sections/catalog";
 
 /**
@@ -32,15 +31,13 @@ function copiedToast(code: string) {
   shopify.toast.show(`Section ID ${code} copied — paste it into the ${THEME_BLOCK_NAME} block`, { duration: 8000 });
 }
 
-/** The widget ID as a code chip with a copy button. */
+/** The widget ID as a Polaris button: click copies it. */
 export function CopyCode({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <button
-      type="button"
-      className={`pv-code${copied ? " is-copied" : ""}`}
-      title="Copy section ID"
-      aria-label={`Copy section ID ${code}`}
+    <s-button
+      icon={copied ? "check" : "clipboard"}
+      accessibilityLabel={`Copy section ID ${code}`}
       onClick={() => {
         void copyText(code).then((ok) => {
           if (!ok) {
@@ -54,24 +51,7 @@ export function CopyCode({ code }: { code: string }) {
       }}
     >
       {code}
-      <span className="pv-code__btn">
-        <Icon name={copied ? "check" : "copy"} size={14} />
-        {copied ? "Copied" : "Copy"}
-      </span>
-    </button>
-  );
-}
-
-/** ID chip plus the one-line "paste it into the block" hint. */
-export function WidgetIdBox({ code, compact = false }: { code: string; compact?: boolean }) {
-  return (
-    <div className={`pv-wid${compact ? " pv-wid--compact" : ""}`}>
-      <span className="pv-wid__label">Section ID</span>
-      <CopyCode code={code} />
-      <span className="pv-wid__hint">
-        Paste this ID into the <strong>{THEME_BLOCK_NAME}</strong> block in your theme editor
-      </span>
-    </div>
+    </s-button>
   );
 }
 

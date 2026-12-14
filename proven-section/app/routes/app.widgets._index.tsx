@@ -13,10 +13,9 @@ import {
 import { addToThemeUrl, findSection } from "../sections/catalog";
 import { Pager } from "../components/Pager";
 import { PreviewFrame } from "../components/PreviewFrame";
-import { Icon } from "../components/Icon";
 import { PageHero } from "../components/PageHero";
 import { useActiveBlocks } from "../components/useActiveBlocks";
-import { AddToThemeLink, WidgetIdBox } from "../components/WidgetId";
+import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import type { Settings } from "../widgets/registry";
 import { getAnalyticsSummary } from "../services/analytics.server";
 
@@ -91,7 +90,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   };
 };
 
-/** Page numbers to show: first, last, current ±1, with gaps as null. */
 export default function Widgets() {
   const { widgets, page, pages, total, start } = useLoaderData<typeof loader>();
   const fetcher = useFetcher<typeof action>();
@@ -114,7 +112,7 @@ export default function Widgets() {
       <s-button slot="primary-action" variant="primary" href="/app/library">
         Add a section
       </s-button>
-      <div className="pv-stack">
+      <s-stack gap="base">
         {total === 0 ? (
           <PageHero
             id="pv-widgets-title"
@@ -171,66 +169,101 @@ export default function Widgets() {
               copy the section&apos;s ID and open your theme editor with the block added. Paste the ID into the block and
               save. Add the block once per section you want to show.
             </s-banner>
-            <div className="pv-wlist">
-              {widgets.map((widget, index) => {
-                return (
-                  <article key={widget.id} className="pv-witem" style={{ animationDelay: `${index * 40}ms` }}>
-                    <Link to={`/app/widgets/${widget.id}`} className="pv-witem__thumb" aria-label={`Edit ${widget.name}`}>
-                      {widget.thumb && <PreviewFrame html={widget.thumb} width={560} className="pv-frame--thumb" />}
-                    </Link>
-                    <div className="pv-witem__main">
-                      <div className="pv-chips">
-                        <span className="pv-chip">{widget.typeName}</span>
-                      </div>
-                      <Link to={`/app/widgets/${widget.id}`} className="pv-witem__name">
-                        {widget.name}
-                      </Link>
-                      <WidgetIdBox code={widget.code} compact />
-                      <div className="pv-witem__meta">
-                        <span>Edited {timeAgo(widget.updatedAt)}</span>
-                        {widget.stats && (
-                          <Link to="/app/analytics" className="pv-an-mini" title="Last 30 days">
-                            <Icon name="trend" size={13} />
-                            {widget.stats.views.toLocaleString("en-US")} views · {widget.stats.orders.toLocaleString("en-US")}{" "}
-                            {widget.stats.orders === 1 ? "order" : "orders"}
-                          </Link>
-                        )}
-                      </div>
-                    </div>
-                    <div className="pv-witem__actions">
-                      <s-button variant="primary" href={`/app/widgets/${widget.id}`}>
-                        Edit
-                      </s-button>
-                      {widget.addUrl && (
-                        <AddToThemeLink code={widget.code} href={widget.addUrl} />
-                      )}
-                      <s-button variant="tertiary" icon="menu-horizontal" commandFor={`more-${widget.id}`} accessibilityLabel="More actions" />
-                      <s-popover id={`more-${widget.id}`}>
-                        <s-stack gap="none">
-                          <s-button variant="tertiary" onClick={() => submit("duplicate", widget.id)}>
-                            Duplicate
-                          </s-button>
-                          <s-button
-                            variant="tertiary"
-                            tone="critical"
-                            onClick={() => {
-                              setDeleting(widget);
-                              modal.current?.showOverlay();
-                            }}
-                          >
-                            Delete
-                          </s-button>
-                        </s-stack>
-                      </s-popover>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+            <s-section padding="none" accessibilityLabel="Your sections">
+              <s-table>
+                <s-table-header-row>
+                  <s-table-header listSlot="primary">Section</s-table-header>
+                  <s-table-header listSlot="inline">Status</s-table-header>
+                  <s-table-header listSlot="labeled">Section ID</s-table-header>
+                  <s-table-header listSlot="labeled">Last 30 days</s-table-header>
+                  <s-table-header listSlot="labeled">Edited</s-table-header>
+                  <s-table-header listSlot="secondary">
+                    <span className="pm-visually-hidden">Actions</span>
+                  </s-table-header>
+                </s-table-header-row>
+                <s-table-body>
+                  {widgets.map((widget) => {
+                    const menuId = `more-${widget.id}`;
+                    const views = widget.stats?.views ?? 0;
+                    return (
+                      <s-table-row key={widget.id}>
+                        <s-table-cell>
+                          <s-stack direction="inline" gap="base" alignItems="center">
+                            <Link to={`/app/widgets/${widget.id}`} className="pm-thumb" aria-label={`Edit ${widget.name}`}>
+                              {widget.thumb && <PreviewFrame html={widget.thumb} width={560} className="pm-thumb__frame" />}
+                            </Link>
+                            <s-stack gap="small-500">
+                              <s-link href={`/app/widgets/${widget.id}`}>
+                                <s-text type="strong">{widget.name}</s-text>
+                              </s-link>
+                              <s-text color="subdued">{widget.typeName}</s-text>
+                            </s-stack>
+                          </s-stack>
+                        </s-table-cell>
+                        <s-table-cell>
+                          {views > 0 ? (
+                            <s-badge tone="success" icon="eye-check-mark">
+                              Live
+                            </s-badge>
+                          ) : (
+                            <s-badge>Not seen yet</s-badge>
+                          )}
+                        </s-table-cell>
+                        <s-table-cell>
+                          <CopyCode code={widget.code} />
+                        </s-table-cell>
+                        <s-table-cell>
+                          {widget.stats ? (
+                            <s-link href="/app/analytics" accessibilityLabel="Last 30 days in Analytics">
+                              {widget.stats.views.toLocaleString("en-US")} {widget.stats.views === 1 ? "view" : "views"} ·{" "}
+                              {widget.stats.orders.toLocaleString("en-US")} {widget.stats.orders === 1 ? "order" : "orders"}
+                            </s-link>
+                          ) : (
+                            <s-text color="subdued">No data yet</s-text>
+                          )}
+                        </s-table-cell>
+                        <s-table-cell>
+                          <s-text color="subdued">{timeAgo(widget.updatedAt)}</s-text>
+                        </s-table-cell>
+                        <s-table-cell>
+                          <s-stack direction="inline" gap="small-200" alignItems="center" justifyContent="end">
+                            {widget.addUrl && <AddToThemeLink code={widget.code} href={widget.addUrl} />}
+                            <s-button
+                              variant="tertiary"
+                              icon="menu-horizontal"
+                              commandFor={menuId}
+                              accessibilityLabel={`More actions for ${widget.name}`}
+                            />
+                            <s-menu id={menuId} accessibilityLabel={`Actions for ${widget.name}`}>
+                              <s-button icon="edit" href={`/app/widgets/${widget.id}`}>
+                                Edit
+                              </s-button>
+                              <s-button icon="duplicate" onClick={() => submit("duplicate", widget.id)}>
+                                Duplicate
+                              </s-button>
+                              <s-button
+                                icon="delete"
+                                tone="critical"
+                                onClick={() => {
+                                  setDeleting(widget);
+                                  modal.current?.showOverlay();
+                                }}
+                              >
+                                Delete
+                              </s-button>
+                            </s-menu>
+                          </s-stack>
+                        </s-table-cell>
+                      </s-table-row>
+                    );
+                  })}
+                </s-table-body>
+              </s-table>
+            </s-section>
             {pages > 1 && <Pager hrefFor={(n) => (n === 1 ? "/app/widgets" : `/app/widgets?page=${n}`)} page={page} pages={pages} total={total} start={start} shown={widgets.length} />}
           </>
         )}
-      </div>
+      </s-stack>
 
       <s-modal id="delete-widget" heading={deleting ? `Delete “${deleting.name}”?` : "Delete section?"} ref={modal}>
         <s-paragraph>

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ThumbFrame } from "./ThumbFrame";
-import { Icon } from "./Icon";
+import { Segmented } from "../widgets/SettingsForm";
 
 const DEVICES = [
   { id: "desktop", label: "Desktop", icon: "desktop", width: 1200 },
-  { id: "tablet", label: "Tablet", icon: "square", width: 768 },
-  { id: "phone", label: "Phone", icon: "phone", width: 390 },
+  { id: "tablet", label: "Tablet", icon: "tablet", width: 768 },
+  { id: "phone", label: "Phone", icon: "mobile", width: 390 },
 ] as const;
 
 export type Device = (typeof DEVICES)[number]["id"];
@@ -69,22 +69,13 @@ export function FullPreview({
           <strong>{title}</strong>
           {aside}
         </div>
-        <div className="pv-seg pv-seg--sm" role="group" aria-label="Device">
-          {DEVICES.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={device === item.id ? "is-on" : undefined}
-              aria-pressed={device === item.id}
-              onClick={() => setDevice(item.id)}
-            >
-              <Icon name={item.icon} size={15} /> {item.label}
-            </button>
-          ))}
-        </div>
-        <button type="button" className="pv-fullpreview__close" aria-label="Close preview" onClick={() => dialog.current?.close()}>
-          <Icon name="x" size={18} />
-        </button>
+        <Segmented
+          label="Device"
+          value={device}
+          options={DEVICES.map((item) => ({ value: item.id, label: item.label, icon: item.icon }))}
+          onValue={(value) => setDevice(value as Device)}
+        />
+        <s-button icon="x" variant="tertiary" accessibilityLabel="Close preview" onClick={() => dialog.current?.close()} />
       </div>
       <div className="pv-fullpreview__stage">
         <div className="pv-fullpreview__device" style={{ width: frameWidth }}>

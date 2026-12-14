@@ -58,6 +58,7 @@ model Shop {
   shopStats      ShopDailyStat[]
   orders         AttributedOrder[]
   supportRequests SupportRequest[]
+  cartDrawers    CartDrawer[]
 }
 
 /// A configured section the merchant made in the app. The theme block shows
@@ -184,4 +185,38 @@ model SupportRequest {
   createdAt  DateTime @default(now())
 
   @@index([shopId, createdAt])
+}
+
+/// ELX Cart Drawer: one merchant-made slide-out cart (app embed). Several can
+/// exist; at most one per shop is live (`isLive`), published to the app-data
+/// metafield proven.cart. `draft` is the editor's CartDesign (cart-core).
+/// Read and written with raw SQL in cart.server.ts (works with a stale client).
+model CartDrawer {
+  id          String              @id @default(cuid())
+  shopId      String
+  shop        Shop                @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  name        String
+  draft       Json
+  /// The CartDesign as last published (null: never published).
+  published   Json?
+  publishedAt DateTime?
+  isLive      Boolean             @default(false)
+  /// Template id it started from (null: blank).
+  template    String?
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  versions    CartDrawerVersion[]
+
+  @@index([shopId, updatedAt])
+}
+
+/// A published snapshot of a cart drawer (history, roll back later).
+model CartDrawerVersion {
+  id        String     @id @default(cuid())
+  drawerId  String
+  drawer    CartDrawer @relation(fields: [drawerId], references: [id], onDelete: Cascade)
+  design    Json
+  createdAt DateTime   @default(now())
+
+  @@index([drawerId, createdAt])
 }

@@ -14,6 +14,8 @@ import { cssVocabulary } from "../css/vocabulary.server";
 import { CUSTOM_CSS_MAX } from "../css/cssTools";
 import appStyles from "../styles/app.css?url";
 import studioStyles from "../css/cssEditor.css?url";
+import editorStyles from "../styles/p-editor.css?url";
+import { PolarisSelect } from "../widgets/SettingsForm";
 
 /**
  * Full-screen custom CSS studio for one section (like Chopi's): opened by the
@@ -23,6 +25,7 @@ import studioStyles from "../css/cssEditor.css?url";
 export const links: LinksFunction = () => [
   { rel: "stylesheet", href: appStyles },
   { rel: "stylesheet", href: studioStyles },
+  { rel: "stylesheet", href: editorStyles },
 ];
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
@@ -126,40 +129,34 @@ function CssStudio() {
 
   return (
     <div className="pv-csspage pv-studio">
-      <header className="pv-csspage__bar">
-        <div className="pv-csspage__title">
-          <span className="pv-csspage__badge" aria-hidden="true">
-            {"{ }"}
-          </span>
-          <span className="pv-csspage__names">
-            <strong>Custom CSS</strong>
-            <span>
+      <header className="pv-csspage__bar pvc-bar">
+        <div className="pvc-bar__title">
+          <s-icon type="code" />
+          <span className="pvc-bar__names">
+            <s-text type="strong">Custom CSS</s-text>
+            <s-text color="subdued">
               {data.widget.name} · {data.widget.code} · styles this section only
-            </span>
+            </s-text>
           </span>
-          <span className={`pv-csspage__state${dirty ? " is-dirty" : ""}`}>{dirty ? "Unsaved" : "Saved"}</span>
+          <s-badge tone={dirty ? "warning" : "success"}>{dirty ? "Unsaved" : "Saved"}</s-badge>
         </div>
-        <div className="pv-csspage__actions">
-          <label className="pv-csspage__select">
-            <span className="ps-visually-hidden">Preview size</span>
-            <select
+        <s-stack direction="inline" gap="small-200" alignItems="center">
+          <div className="pvc-bar__device">
+            <PolarisSelect
+              label="Preview size"
+              hideLabel
               value={device.id}
-              onChange={(event) => setDevice(PREVIEW_DEVICES.find((item) => item.id === event.target.value) ?? DEFAULT_DEVICE)}
-            >
-              {PREVIEW_DEVICES.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {deviceLabel(item)}
-                </option>
-              ))}
-            </select>
-          </label>
+              options={PREVIEW_DEVICES.map((item) => ({ value: item.id, label: deviceLabel(item) }))}
+              onValue={(id) => setDevice(PREVIEW_DEVICES.find((item) => item.id === id) ?? DEFAULT_DEVICE)}
+            />
+          </div>
           <s-button disabled={!dirty || busy || undefined} loading={(busy && !closing) || undefined} onClick={save}>
             Save
           </s-button>
           <s-button variant="primary" loading={(busy && closing) || undefined} onClick={done}>
             Done
           </s-button>
-        </div>
+        </s-stack>
       </header>
       <main className="pv-csspage__body">
         <CustomCssPanel

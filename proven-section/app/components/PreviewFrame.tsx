@@ -104,13 +104,19 @@ export function PreviewFrame({
   }, []);
 
   // Live mode: load the new HTML behind the shown page.
+  const lastHtml = useRef(html);
+  const loads = useRef(0);
   useEffect(() => {
-    if (!live || html === latest.current) return;
-    latest.current = html;
+    if (!live || html === lastHtml.current) return;
+    lastHtml.current = html;
+    // Each render gets its own document: going back to an earlier HTML (undo) would
+    // otherwise leave the hidden slot's srcDoc unchanged, so it never loads or swaps in.
+    const doc = `${html}<!--pv-${++loads.current}-->`;
+    latest.current = doc;
     const back = activeRef.current === 0 ? 1 : 0;
     setDocs((current) => {
       const next: [string, string | null] = [current[0], current[1]];
-      next[back] = html;
+      next[back] = doc;
       return next;
     });
   }, [html, live]);

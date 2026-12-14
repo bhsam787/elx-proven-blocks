@@ -1,0 +1,618 @@
+/* Cart drawer canvas editor (full screen, inside an App Bridge max modal).
+   Custom CSS only for the stage, handles, guides and the panels' layout;
+   Polaris values: text #303030, subdued #616161, border #e3e3e3,
+   surface #f7f7f7, selection #005bd3. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #f1f1f1;
+}
+.cvx {
+  display: grid;
+  grid-template-columns: 296px minmax(0, 1fr) 340px;
+  grid-template-rows: 56px minmax(0, 1fr);
+  height: 100vh;
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "San Francisco", "Segoe UI", Roboto, sans-serif;
+  color: #303030;
+}
+.cvx__bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 16px;
+  background: #fff;
+  border-bottom: 1px solid #e3e3e3;
+}
+.cvx__title,
+.cvx__tools,
+.cvx__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.cvx__title > s-text {
+  white-space: nowrap;
+}
+.cvx__sep {
+  width: 1px;
+  height: 24px;
+  margin: 0 4px;
+  background: #e3e3e3;
+}
+.cvx__width {
+  width: 200px;
+}
+.cvx__left,
+.cvx__right {
+  overflow: auto;
+  background: #fff;
+}
+.cvx__left {
+  border-right: 1px solid #e3e3e3;
+}
+.cvx__right {
+  padding: 16px;
+  border-left: 1px solid #e3e3e3;
+}
+.cvx__left-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #fff;
+  border-bottom: 1px solid #e3e3e3;
+}
+.cvx .pve-seg {
+  display: flex;
+  gap: 4px;
+}
+.cvx .pve-seg > * {
+  flex: 1 1 0;
+}
+.cvx__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px 14px 24px;
+}
+.cvx__group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cvx__group + .cvx__group {
+  padding-top: 18px;
+  border-top: 1px solid #ebebeb;
+}
+.cvx__tiles,
+.cvx__templates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.cvx__templates {
+  grid-template-columns: 1fr;
+}
+.cvx__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  cursor: grab;
+}
+.cvx__tile:hover {
+  border-color: #8a8a8a;
+}
+.cvx__tile:active {
+  cursor: grabbing;
+}
+.cvx__tile:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: 1px;
+}
+.cvx__tile-preview {
+  display: grid;
+  place-items: center;
+  height: 78px;
+  overflow: hidden;
+  background: #f7f7f7;
+  border-bottom: 1px solid #ebebeb;
+  pointer-events: none;
+}
+.cvx__tile-label {
+  display: block;
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 550;
+  text-align: center;
+  color: #303030;
+}
+.cvx-preview {
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Layers */
+.cvx__layers {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cvx__layer {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 32px;
+  padding: 0 4px;
+  border-radius: 8px;
+}
+.cvx__layer:hover {
+  background: #f7f7f7;
+}
+.cvx__layer.is-selected {
+  background: #e3f1ff;
+}
+.cvx__layer.is-hidden .cvx__layer-name {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.cvx__layer-fold {
+  flex: none;
+  width: 28px;
+}
+.cvx__layer-name {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.cvx__layer-name:focus-visible {
+  outline: 2px solid #005bd3;
+  border-radius: 6px;
+}
+.cvx__layer-input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 6px;
+  border: 1px solid #005bd3;
+  border-radius: 6px;
+  font: inherit;
+}
+.cvx__layer-toggle {
+  flex: none;
+  opacity: 0;
+}
+.cvx__layer:hover .cvx__layer-toggle,
+.cvx__layer-toggle:focus-within,
+.cvx__layer-toggle.is-on {
+  opacity: 1;
+}
+.cvx-sortable {
+  position: relative;
+}
+.cvx-sortable.is-dragging {
+  z-index: 10;
+  opacity: 0.92;
+}
+.cvx-drag {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+.cvx-drag:hover {
+  background: #f1f1f1;
+}
+.cvx-drag:focus-visible {
+  outline: 2px solid #005bd3;
+}
+
+/* Smart list items */
+.cvx-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cvx-item {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  background: #fff;
+}
+.cvx-item.is-selected {
+  border-color: #005bd3;
+  box-shadow: 0 0 0 1px #005bd3;
+}
+.cvx-item__field {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Stage */
+.cvx__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: auto;
+  padding: 32px 24px 56px;
+  background: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.08) 1px, transparent 0) 0 0 / 16px 16px, #f1f1f1;
+}
+.cvx__drawer {
+  flex: none;
+  padding: 0 0 24px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #e3e3e3, 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.cvx__drawer-head {
+  padding: 10px 0 10px;
+  text-align: center;
+  border-bottom: 1px dashed #e3e3e3;
+  margin-bottom: 12px;
+}
+.cvx__hint {
+  max-width: 560px;
+  margin: 20px 0 0;
+  color: #616161;
+  font-size: 12px;
+  text-align: center;
+}
+.cvx-canvas {
+  position: relative;
+}
+.cvx-canvas__scale {
+  position: relative;
+  transform-origin: 0 0;
+}
+.cvx-canvas__render {
+  position: absolute;
+  inset: 0;
+}
+.cvx-canvas__layer {
+  position: absolute;
+  inset: 0;
+  outline: 1px dashed rgba(0, 91, 211, 0.25);
+  touch-action: none;
+}
+.cvx-canvas__layer.is-dropping {
+  outline: 2px dashed #005bd3;
+  outline-offset: -2px;
+  background: rgba(0, 91, 211, 0.04);
+}
+.cvx-canvas__layer.is-busy {
+  cursor: grabbing;
+}
+.cvx-canvas__layer.is-editing {
+  pointer-events: none;
+}
+.cvx-box {
+  position: absolute;
+  pointer-events: none;
+}
+.cvx-box.is-hover {
+  outline: 1.5px solid rgba(0, 91, 211, 0.6);
+}
+.cvx-box.is-parent {
+  outline: 1px dashed rgba(0, 91, 211, 0.55);
+}
+.cvx-box.is-target {
+  outline: 2px solid #005bd3;
+  background: rgba(0, 91, 211, 0.06);
+}
+.cvx-box.is-selected {
+  outline: 2px solid #005bd3;
+}
+.cvx-box.is-member {
+  outline: 1px solid #005bd3;
+}
+.cvx-box.is-hidden {
+  opacity: 0.4;
+  outline-style: dashed;
+}
+.cvx-box__size {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  transform-origin: top center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #005bd3;
+  color: #fff;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.cvx-marquee {
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid #005bd3;
+  background: rgba(0, 91, 211, 0.08);
+}
+.cvx-handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  border: 1.5px solid #005bd3;
+  border-radius: 2px;
+  background: #fff;
+  pointer-events: auto;
+}
+.cvx-handle--nw { top: 0; left: 0; cursor: nwse-resize; }
+.cvx-handle--n { top: 0; left: 50%; cursor: ns-resize; }
+.cvx-handle--ne { top: 0; left: 100%; cursor: nesw-resize; }
+.cvx-handle--e { top: 50%; left: 100%; cursor: ew-resize; }
+.cvx-handle--se { top: 100%; left: 100%; cursor: nwse-resize; }
+.cvx-handle--s { top: 100%; left: 50%; cursor: ns-resize; }
+.cvx-handle--sw { top: 100%; left: 0; cursor: nesw-resize; }
+.cvx-handle--w { top: 50%; left: 0; cursor: ew-resize; }
+.cvx-guide {
+  position: absolute;
+  z-index: 9999;
+  border: 0 solid #e5137e;
+  pointer-events: none;
+}
+.cvx-guide--x {
+  top: -2000px;
+  bottom: -2000px;
+  width: 0;
+  border-left-style: solid;
+}
+.cvx-guide--y {
+  left: -2000px;
+  right: -2000px;
+  height: 0;
+  border-top-style: solid;
+}
+.cvx-distance {
+  position: absolute;
+  z-index: 9999;
+  border: 0 solid #f24822;
+  pointer-events: none;
+}
+.cvx-distance--x {
+  height: 0;
+  border-top-style: solid;
+}
+.cvx-distance--y {
+  width: 0;
+  border-left-style: solid;
+}
+.cvx-distance__label,
+.cvx-gap__label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f24822;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.cvx-distance--y > .cvx-distance__label {
+  left: 0;
+}
+.cvx-distance--x > .cvx-distance__label {
+  top: 0;
+}
+.cvx-gap {
+  position: absolute;
+  z-index: 9998;
+  background: rgba(242, 72, 34, 0.18);
+  pointer-events: none;
+}
+.cvx-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #616161;
+  font-size: 14px;
+  pointer-events: none;
+}
+.cvx-canvas__height {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 44px;
+  height: 22px;
+  margin-left: -22px;
+  border: 1px solid #c9c9c9;
+  border-radius: 11px;
+  background: #fff;
+  font-size: 13px;
+  line-height: 1;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+/* Align bar and content-position toggles (Figma glyphs; Polaris has none) */
+.cve-align {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+}
+.cve-align__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #303030;
+  cursor: pointer;
+}
+.cve-align__button:hover:not(:disabled) {
+  background: #f1f1f1;
+}
+.cve-align__button:focus-visible {
+  outline: 2px solid #005bd3;
+}
+.cve-align__button:disabled {
+  color: #b5b5b5;
+  cursor: default;
+}
+.cve-align__button[aria-pressed="true"] {
+  background: #e3f1ff;
+  color: #005bd3;
+}
+.cve-align__sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  background: #e3e3e3;
+}
+.cve-padding {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+/* Right-click menu (a positioned menu: Polaris has no context menu) */
+.cve-menu {
+  position: fixed;
+  z-index: 10000;
+  min-width: 230px;
+  max-width: 280px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  font-size: 13px;
+}
+.cve-menu__item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #303030;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cve-menu__item:hover,
+.cve-menu__item:focus-visible {
+  background: #f1f1f1;
+  outline: none;
+}
+.cve-menu__item:disabled {
+  color: #b5b5b5;
+  cursor: default;
+  background: none;
+}
+.cve-menu__item.is-critical {
+  color: #c70a24;
+}
+.cve-menu__keys,
+.cve-menu__group {
+  color: #616161;
+  font-size: 12px;
+}
+.cve-menu__sep {
+  height: 1px;
+  margin: 5px 4px;
+  background: #ebebeb;
+}
+.cve-menu__results {
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+  margin-top: 6px;
+  overflow: auto;
+}
+
+/* Hover card beside the Elements panel */
+.cvx-hover {
+  position: fixed;
+  left: 306px;
+  z-index: 50;
+  width: 400px;
+  overflow: hidden;
+  border: 1px solid #e3e3e3;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+}
+.cvx-hover__head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px 10px;
+}
+.cvx-hover__preview {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  background: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.07) 1px, transparent 0) 0 0 / 14px 14px, #f7f7f7;
+}
+.cvx-hover__foot {
+  padding: 8px 16px 10px;
+  border-top: 1px solid #f1f1f1;
+}
+.cvx-preview-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: -12px 0 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cvx * {
+    transition: none !important;
+  }
+}

@@ -39,7 +39,7 @@ const starterCss = (root: string) => `/* Custom CSS for this section only. It ne
 `;
 
 const PICK_STYLE = `
-[data-pv-hover]{outline:2px solid #fc4c02!important;outline-offset:2px;cursor:crosshair!important}
+[data-pv-hover]{outline:2px solid #005bd3!important;outline-offset:2px;cursor:crosshair!important}
 [data-pv-match]{outline:2px dashed rgba(252,76,2,.7)!important;outline-offset:2px}
 `;
 

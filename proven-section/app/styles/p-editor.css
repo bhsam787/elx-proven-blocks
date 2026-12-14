@@ -1,0 +1,656 @@
+/* Polaris restructure (2026-12-12): extra styles for the editor pages. Polaris tokens only (no ELX orange/slate). */
+
+/* ---------- Section editor: header | settings | splitter | sticky preview ---------- */
+.pve {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 4px 48px;
+}
+.pve,
+.pve * {
+  box-sizing: border-box;
+}
+.pve.is-dragging,
+.pve.is-dragging * {
+  cursor: col-resize !important;
+  user-select: none;
+}
+.pve.is-dragging iframe {
+  pointer-events: none;
+}
+
+/* Header: a Polaris card that stays on top. */
+.pve-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 12px 16px;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #fff;
+}
+.pve-head__main {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.pve-head__name {
+  max-width: 420px;
+}
+.pve-badgelink {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+/* Body */
+.pve-body {
+  display: grid;
+  grid-template-columns: minmax(0, var(--pve-split, 46%)) 14px minmax(0, 1fr);
+  align-items: start;
+}
+.pve-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+.pve-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #fff;
+}
+.pve-tools__fill {
+  flex: 1;
+}
+
+/* Segmented control made of Polaris press buttons. */
+.pve-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 100%;
+}
+.pve-seg.is-fill {
+  display: flex;
+}
+.pve-seg.is-fill > * {
+  flex: 1 1 0;
+}
+
+/* Quick styles */
+.pve-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pve-swatch {
+  position: relative;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  vertical-align: -3px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 50%;
+  overflow: hidden;
+}
+.pve-swatch i {
+  position: absolute;
+  inset: 50% 0 0 50%;
+}
+
+/* Setting groups: collapsible rows inside the Settings card. */
+.pve-rows {
+  display: grid;
+  margin-inline: -8px;
+}
+.pve-row__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #303030;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pve-row__head:hover {
+  background: #f7f7f7;
+}
+.pve-row__head:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: -2px;
+}
+.pve-row__title {
+  flex: 1;
+  min-width: 0;
+}
+.pve-row__body {
+  padding: 4px 8px 16px;
+}
+
+/* Fields: two small controls to a row when the column is wide. */
+.pve-fields {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.pve-cell {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+@container (min-width: 540px) {
+  .pve-cell.is-half {
+    grid-column: auto;
+  }
+}
+.pve-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Icon choice (the section's own icon set). */
+.pve-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pve-icons__item {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  background: #fff;
+  color: #303030;
+  cursor: pointer;
+}
+.pve-icons__item:hover {
+  background: #f7f7f7;
+}
+.pve-icons__item.is-on {
+  border-color: #303030;
+  background: #f1f1f1;
+  box-shadow: inset 0 0 0 1px #303030;
+}
+.pve-icons__item:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: 1px;
+}
+
+/* Range slider (Polaris has none): Polaris colors. */
+.pve-range {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.pve-range__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pve-range__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.pve-range__input {
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.pve-range__input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #303030 var(--fill, 0%), #e3e3e3 var(--fill, 0%));
+}
+.pve-range__input::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #303030 var(--fill, 0%), #e3e3e3 var(--fill, 0%));
+}
+.pve-range__input::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border: 1px solid #8a8a8a;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  -webkit-appearance: none;
+}
+.pve-range__input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #8a8a8a;
+  border-radius: 50%;
+  background: #fff;
+}
+.pve-range__input:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Color: the clear button sits on the field. */
+.pve-color {
+  position: relative;
+  min-width: 0;
+}
+.pve-color__clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+/* Image / video link with its thumbnail. */
+.pve-media {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+}
+.pve-media__thumb {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-top: 22px;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  background: #f7f7f7;
+  overflow: hidden;
+}
+
+/* Repeatable items ("Photo 1…8" as one list). */
+.pve-list {
+  display: grid;
+  gap: 8px;
+}
+.pve-list__item {
+  position: relative;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  background: #fff;
+}
+.pve-list__item.is-dragging {
+  opacity: 0.5;
+}
+.pve-list__item.is-drop-before::before,
+.pve-list__item.is-drop-after::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #005bd3;
+}
+.pve-list__item.is-drop-before::before {
+  top: -5px;
+}
+.pve-list__item.is-drop-after::after {
+  bottom: -5px;
+}
+.pve-list__head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 6px;
+}
+.pve-list__head[draggable="true"] {
+  cursor: grab;
+}
+.pve-list__grip {
+  display: grid;
+  place-items: center;
+}
+.pve-list__toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #303030;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pve-list__toggle:hover {
+  background: #f7f7f7;
+}
+.pve-list__toggle:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: -2px;
+}
+.pve-list__num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #f1f1f1;
+  color: #616161;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pve-list__name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.pve-list__name > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pve-list__body {
+  padding: 8px 12px 14px;
+  border-top: 1px solid #ebebeb;
+}
+
+/* Splitter */
+.pve-split {
+  position: sticky;
+  top: var(--pve-top, 108px);
+  display: grid;
+  place-items: center;
+  height: calc(100vh - var(--pve-top, 108px) - 16px);
+  cursor: col-resize;
+  touch-action: none;
+}
+.pve-split span {
+  width: 4px;
+  height: 44px;
+  border-radius: 4px;
+  background: #e3e3e3;
+  transition: background 0.15s, height 0.15s;
+}
+.pve-split:hover span,
+.pve-split:focus-visible span,
+.pve.is-dragging .pve-split span {
+  height: 72px;
+  background: #8a8a8a;
+}
+.pve-split:focus-visible {
+  outline: none;
+}
+.pve-split:focus-visible span {
+  background: #005bd3;
+}
+
+/* Preview pane: a Polaris card that stays in view and scrolls on its own. */
+.pve-preview {
+  position: sticky;
+  top: var(--pve-top, 108px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: calc(100vh - var(--pve-top, 108px) - 16px);
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #f7f7f7;
+}
+.pve-preview__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pve-preview__source {
+  width: 150px;
+}
+.pve-preview__view {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  margin: 0 -6px;
+  padding: 6px 6px 10px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.pve-preview__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.pve .pv-eguide-wrap {
+  overflow: visible;
+}
+@media (max-width: 1180px) {
+  .pve-lbl {
+    display: none;
+  }
+}
+
+/* Device frames in the editor: neutral Polaris greys. */
+.pve .pv-browser {
+  border-color: #e3e3e3;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.pve .pv-browser__bar {
+  border-bottom-color: #ebebeb;
+  background: #f7f7f7;
+}
+.pve .pv-browser__dots i {
+  background: #d4d4d4;
+}
+.pve .pv-browser__url {
+  color: #616161;
+}
+.pve .pv-phone {
+  background: #303030;
+  box-shadow: inset 0 0 0 2px #4a4a4a;
+}
+
+/* ELX's bubble beside the preview: Polaris colors (the bot itself stays). */
+.pve .pv-eguide__bubble {
+  border-color: #e3e3e3;
+  border-radius: 12px 12px 4px 12px;
+  color: #303030;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.pve .pv-eguide__cap {
+  color: #616161;
+}
+.pve .pv-eguide__change {
+  color: #616161;
+}
+.pve .pv-eguide__val {
+  background: #f1f1f1;
+}
+.pve .pv-eguide__val:last-child {
+  background: #eaf4ff;
+  color: #00527c;
+}
+.pve-preview__foot .pv-eguide-restore {
+  border-color: #e3e3e3;
+  border-radius: 8px;
+  background: #fff;
+  color: #303030;
+}
+
+/* Narrow screens: preview on top (limited height), settings under it. */
+@media (max-width: 900px) {
+  .pve-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .pve-split {
+    display: none;
+  }
+  .pve-preview {
+    position: static;
+    order: -1;
+    max-height: 62vh;
+  }
+}
+
+/* ---------- Design tab ---------- */
+.pvz-parts {
+  display: grid;
+  gap: 8px;
+}
+.pvz-part {
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  background: #fff;
+}
+.pvz-part.is-open {
+  border-color: #8a8a8a;
+}
+.pvz-part__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #303030;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pvz-part__head:hover {
+  background: #f7f7f7;
+}
+.pvz-part__head:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: -2px;
+}
+.pvz-part__name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.pvz-part__name > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pvz-part__body {
+  display: grid;
+  gap: 18px;
+  padding: 12px 12px 14px;
+  border-top: 1px solid #ebebeb;
+}
+.pvz-group {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.pvz-group__grid {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+@container (min-width: 460px) {
+  .pvz-group__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+}
+.pvz-wide {
+  grid-column: 1 / -1;
+}
+.pvz-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+.pvz-row {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.pvz-row__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  min-width: 0;
+}
+
+/* ---------- CSS studio chrome (CodeMirror and the device stay as they are) ---------- */
+.pv-csspage {
+  --studio-bg: #f1f1f1;
+  --studio-glow-1: transparent;
+  --studio-glow-2: transparent;
+  --studio-surface: #ffffff;
+  --studio-card: #ffffff;
+  --studio-border: #e3e3e3;
+  --studio-text: #303030;
+  --studio-muted: #616161;
+  --studio-soft: #f1f1f1;
+  --studio-accent: #303030;
+  --studio-accent-2: #616161;
+  --studio-accent-soft: #f1f1f1;
+  --studio-accent-strong: #1a1a1a;
+  --studio-accent-text: #ffffff;
+  --studio-dots: rgba(0, 0, 0, 0.05);
+  --studio-shadow: none;
+  /* The studio page has no Polaris body font of its own: use the admin's (Inter, then system). */
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "San Francisco", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+.pvc-bar {
+  flex-wrap: wrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.pvc-bar__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.pvc-bar__names {
+  display: grid;
+  min-width: 0;
+}
+.pvc-bar__names > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pvc-bar__device {
+  width: 230px;
+}

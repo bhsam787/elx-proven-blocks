@@ -1,0 +1,61 @@
+{%- liquid
+  assign d = app.metafields.proven.cart.value
+  assign code = request.locale.iso_code
+  assign tk = 'cart_t_' | append: code
+  assign tr = app.metafields.proven[tk].value
+  if tr == blank
+    assign base = code | split: '-' | first
+    assign tk = 'cart_t_' | append: base
+    assign tr = app.metafields.proven[tk].value
+  endif
+-%}
+{%- if d != blank -%}
+  <script type="application/json" id="elx-cart-data">
+    {
+      "design": {{ d | json }},
+      "t": {{ tr | json }},
+      "cart": {{ cart | json }},
+      "money": {{ shop.money_format | json }},
+      "locale": {{ code | json }},
+      "market": {{ localization.market.handle | json }},
+      "currency": {{ cart.currency.iso_code | json }},
+      "routes": {"root": {{ routes.root_url | json }}, "cart": {{ routes.cart_url | json }}},
+      "app": {{ 'elx-cart-app.js' | asset_url | json }},
+      "selector": {{ block.settings.cart_selector | json }},
+      "designMode": {{ request.design_mode | json }},
+      {%- if request.design_mode %}"notice": {{ 'cart_embed.notice_on' | t | json }},{% endif -%}
+      {%- if d.f.stock -%}
+        "stock": {
+          {%- for item in cart.items -%}
+            {%- if item.variant.inventory_management == 'shopify' and item.variant.inventory_policy == 'deny' -%}
+              "{{ item.variant_id }}": {{ item.variant.inventory_quantity }},
+            {%- endif -%}
+          {%- endfor -%}
+          "0": 0
+        },
+      {%- endif -%}
+      "pay": [
+        {%- if d.f.payments -%}
+          {%- assign types = shop.enabled_payment_types -%}
+          {%- if d.f.pay.size > 0 %}{% assign types = d.f.pay %}{% endif -%}
+          {%- for type in types limit: 12 -%}
+            {{ type | payment_type_svg_tag | json }}{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        {%- endif -%}
+      ]
+    }
+  </script>
+  {%- if d.f.express and additional_checkout_buttons -%}
+    <template id="elx-cart-express">{{ content_for_additional_checkout_buttons }}</template>
+  {%- endif -%}
+  <script src="{{ 'elx-cart.js' | asset_url }}" defer></script>
+{%- elsif request.design_mode -%}
+  <div style="position:fixed;z-index:2147483000;left:12px;bottom:12px;max-width:360px;padding:12px 14px;border-radius:12px;background:#1a1a1a;color:#fff;font:13px/1.45 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25)" role="status">
+    <strong>{{ 'cart_embed.title' | t }}</strong><br>{{ 'cart_embed.notice_off' | t }}
+    <button type="button" onclick="this.parentNode.remove()" aria-label="{{ 'cart_embed.hide' | t }}" style="float:right;margin:-26px -6px 0 0;border:0;background:none;color:#fff;font-size:18px;cursor:pointer">&times;</button>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{"name":"ELX Cart Drawer","target":"body","settings":[{"type":"paragraph","content":"Replaces your theme's cart with the cart drawer you publish in the ELX - Proven Section app (Cart drawer). Turn this embed off to go back to the theme's cart."},{"type":"text","id":"cart_selector","label":"Cart button selector (optional)","info":"Only if your cart icon doesn't open the drawer: a CSS selector for it, e.g. .header__cart"}]}
+{% endschema %}

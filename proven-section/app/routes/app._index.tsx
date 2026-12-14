@@ -110,12 +110,12 @@ function useGreeting() {
   return greeting;
 }
 
-const GOAL_LOOK: Record<string, { icon: string; color: string }> = {
-  "Build trust": { icon: "shield", color: "#fbe9e6" },
-  "Remove doubt": { icon: "check-circle", color: "#fbe9e6" },
-  "Create urgency": { icon: "clock", color: "#fbe9e6" },
-  "Raise order value": { icon: "trend", color: "#fbe9e6" },
-  "Help shoppers find": { icon: "search", color: "#fbe9e6" },
+const GOAL_ICON: Record<string, "shield-check-mark" | "check-circle" | "clock" | "chart-line" | "search"> = {
+  "Build trust": "shield-check-mark",
+  "Remove doubt": "check-circle",
+  "Create urgency": "clock",
+  "Raise order value": "chart-line",
+  "Help shoppers find": "search",
 };
 
 export default function Home() {
@@ -281,139 +281,116 @@ export default function Home() {
 
         {hasWidget && <ResultsCard results={results} />}
 
-        <s-section heading="Get your first winner live">
-          <div className="pv-guide">
-            <div className="pv-guide__progress">
-              <span className="pv-guide__track">
-                <i style={{ width: `${(doneCount / steps.length) * 100}%` }} />
-              </span>
-              <span className="pv-guide__count">
-                {doneCount === steps.length ? "All set" : `${doneCount} of ${steps.length} done`}
-              </span>
-            </div>
-            <s-stack gap="small">
-              {steps.map((step, index) => (
-                <s-stack key={step.title} gap="small">
-                  {index > 0 && <s-divider />}
-                  <s-grid gridTemplateColumns="auto minmax(0, 1fr) auto" gap="base" alignItems="center">
-                    {step.checking ? (
-                      <s-spinner size="base" accessibilityLabel="Checking your theme" />
-                    ) : (
-                      <s-icon
-                        type={step.done ? "check-circle-filled" : "circle-dashed"}
-                        tone={step.done ? "success" : "neutral"}
-                      />
-                    )}
-                    <s-stack gap="none">
-                      <s-text type={step === next ? "strong" : "generic"}>{step.title}</s-text>
-                      <s-text color="subdued">{step.text}</s-text>
-                    </s-stack>
-                    {step === next && (
-                      <s-button variant="primary" href={step.action.href}>
-                        {step.action.label}
-                      </s-button>
-                    )}
-                  </s-grid>
-                </s-stack>
-              ))}
-            </s-stack>
+        <s-section heading="Get your first winner live" subheading="Three steps to your first proven section on your store.">
+          <s-text slot="supplemental" color="subdued">
+            {doneCount === steps.length ? "All set" : `${doneCount} of ${steps.length} steps completed`}
+          </s-text>
+          <s-stack gap="small">
+            {steps.map((step, index) => (
+              <s-stack key={step.title} gap="small">
+                {index > 0 && <s-divider />}
+                <s-grid gridTemplateColumns="auto minmax(0, 1fr) auto" gap="base" alignItems="center">
+                  {step.checking ? (
+                    <s-spinner size="base" accessibilityLabel="Checking your theme" />
+                  ) : (
+                    <s-icon
+                      type={step.done ? "check-circle-filled" : "circle-dashed"}
+                      tone={step.done ? "success" : "neutral"}
+                    />
+                  )}
+                  <s-stack gap="none">
+                    <s-text type={step === next ? "strong" : "generic"}>{step.title}</s-text>
+                    <s-text color="subdued">{step.text}</s-text>
+                  </s-stack>
+                  {step === next && (
+                    <s-button variant="primary" href={step.action.href}>
+                      {step.action.label}
+                    </s-button>
+                  )}
+                </s-grid>
+              </s-stack>
+            ))}
+          </s-stack>
+        </s-section>
+
+        <s-section heading="Winning right now" subheading="The sections winning most often in our latest experiments.">
+          <s-button slot="secondary-actions" href="/app/library">
+            See all {sectionCount}
+          </s-button>
+          <div className="pv-grid pv-grid--trio">
+            {trending.map((entry, index) => (
+              <SectionCard
+                key={entry.id}
+                entry={entry}
+                thumb={thumbs[entry.id] ?? null}
+                index={index}
+                inUse={usedTypes.has(entry.id) ? 1 : 0}
+              />
+            ))}
           </div>
         </s-section>
 
+        <s-section heading="What do you want to improve?" subheading="Start from your goal. We'll show the sections that moved it.">
+          <s-grid gridTemplateColumns="@container (inline-size <= 560px) 1fr, 1fr 1fr 1fr" gap="base">
+            {goals.map(({ goal, count, wins }) => (
+              <s-clickable
+                key={goal}
+                href={`/app/library?goal=${encodeURIComponent(goal)}`}
+                border="base"
+                borderRadius="base"
+                padding="base"
+                accessibilityLabel={`${goal}: ${count} sections`}
+              >
+                <s-stack gap="small-200">
+                  <s-icon type={GOAL_ICON[goal] ?? "target"} />
+                  <s-heading>{goal}</s-heading>
+                  <s-text color="subdued">
+                    {count} {count === 1 ? "section" : "sections"} · {wins} winning tests
+                  </s-text>
+                </s-stack>
+              </s-clickable>
+            ))}
+            <s-clickable href="/app/library" border="base" borderRadius="base" padding="base" background="subdued">
+              <s-stack gap="small-200">
+                <s-icon type="layout-section" />
+                <s-heading>Not sure? See them all</s-heading>
+                <s-text color="subdued">
+                  {sectionCount} sections · {summary.winningTests} winning tests
+                </s-text>
+              </s-stack>
+            </s-clickable>
+          </s-grid>
+        </s-section>
 
-        <div className="pv-head">
-          <div>
-            <span className="pv-head__eyebrow">
-              <Icon name="fire" size={13} /> Trending
-            </span>
-            <h2 className="pv-head__title">Winning right now</h2>
-            <p className="pv-head__sub">Winning most often in our latest experiments.</p>
-          </div>
-          <Link to="/app/library" className="pv-link">
-            See all {sectionCount} <Icon name="arrow" size={15} />
-          </Link>
-        </div>
-        <div className="pv-grid pv-grid--trio">
-          {trending.map((entry, index) => (
-            <SectionCard
-              key={entry.id}
-              entry={entry}
-              thumb={thumbs[entry.id] ?? null}
-              index={index}
-              inUse={usedTypes.has(entry.id) ? 1 : 0}
-            />
-          ))}
-        </div>
-
-        <div className="pv-head">
-          <div>
-            <span className="pv-head__eyebrow">Your goal</span>
-            <h2 className="pv-head__title">What do you want to improve?</h2>
-            <p className="pv-head__sub">Start from your goal. We&apos;ll show the sections that moved it.</p>
-          </div>
-        </div>
-        <div className="pv-goals">
-          {goals.map(({ goal, count, wins }) => (
-            <Link key={goal} to={`/app/library?goal=${encodeURIComponent(goal)}`} className="pv-goal">
-              <span className="pv-goal__icon" style={{ background: GOAL_LOOK[goal].color }}>
-                <Icon name={GOAL_LOOK[goal].icon} size={20} />
-              </span>
-              <span className="pv-goal__name">{goal}</span>
-              <span className="pv-goal__meta">
-                {count} {count === 1 ? "section" : "sections"} · {wins} winning tests
-              </span>
-            </Link>
-          ))}
-          <Link to="/app/library" className="pv-goal pv-goal--all">
-            <span className="pv-goal__icon">
-              <Icon name="layers" size={20} />
-            </span>
-            <span className="pv-goal__name">Not sure? See them all</span>
-            <span className="pv-goal__meta">
-              {sectionCount} sections · {summary.winningTests} winning tests
-            </span>
-          </Link>
-        </div>
-
-        <div className="pv-head">
-          <div>
-            <span className="pv-head__eyebrow">
-              <Icon name="trophy" size={13} /> Leaderboard
-            </span>
-            <h2 className="pv-head__title">Biggest typical revenue lift</h2>
-            <p className="pv-head__sub">Median lift in revenue per visitor across each section&apos;s winning tests.</p>
-          </div>
-        </div>
-        <div className="pv-board">
-          <div className="pv-board__row pv-board__row--head">
-            <span>#</span>
-            <span>Section</span>
-            <span>Typical lift</span>
-            <span>Tests won</span>
-            <span>Best result</span>
-            <span />
-          </div>
-          {leaders.map((leader, index) => (
-            <Link key={leader.id} to={`/app/library/${leader.id}`} className="pv-board__row">
-              <span className="pv-board__rank">{index + 1}</span>
-              <span className="pv-board__name">
-                {leader.name}
-                <span>{leader.tagline}</span>
-              </span>
-              <span>
-                <span className="pv-board__num is-green">{pct(leader.median)}</span>
-                <span className="pv-board__bar">
-                  <i style={{ width: `${Math.min(100, ((leader.median ?? 0) / (leaders[0].median ?? 1)) * 100)}%` }} />
-                </span>
-              </span>
-              <span className="pv-board__num">{leader.wins}</span>
-              <span className="pv-board__num">{pct(leader.best)}</span>
-              <span className="pv-board__chev">
-                <Icon name="arrow" size={16} />
-              </span>
-            </Link>
-          ))}
-        </div>
+        <s-section heading="Biggest typical revenue lift" subheading="Median lift in revenue per visitor across each section's winning tests.">
+          <s-table>
+            <s-table-header-row>
+              <s-table-header listSlot="primary">Section</s-table-header>
+              <s-table-header listSlot="labeled" format="numeric">Typical lift</s-table-header>
+              <s-table-header listSlot="labeled" format="numeric">Tests won</s-table-header>
+              <s-table-header listSlot="labeled" format="numeric">Best result</s-table-header>
+            </s-table-header-row>
+            <s-table-body>
+              {leaders.map((leader, index) => (
+                <s-table-row key={leader.id} clickDelegate={`pv-lead-${leader.id}`}>
+                  <s-table-cell>
+                    <s-stack gap="none">
+                      <s-link id={`pv-lead-${leader.id}`} href={`/app/library/${leader.id}`}>
+                        {`${index + 1}. ${leader.name}`}
+                      </s-link>
+                      <s-text color="subdued">{leader.tagline}</s-text>
+                    </s-stack>
+                  </s-table-cell>
+                  <s-table-cell>
+                    <s-text tone="success">{pct(leader.median)}</s-text>
+                  </s-table-cell>
+                  <s-table-cell>{leader.wins}</s-table-cell>
+                  <s-table-cell>{pct(leader.best)}</s-table-cell>
+                </s-table-row>
+              ))}
+            </s-table-body>
+          </s-table>
+        </s-section>
 
         <section className="pv-bot" aria-labelledby="pv-bot-title">
           <img className="pv-bot__deco" src="/brand/elx-chatbot-bubble.svg" alt="" width={113} height={79} />

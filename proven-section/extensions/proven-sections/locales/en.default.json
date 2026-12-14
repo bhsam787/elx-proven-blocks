@@ -1,5 +1,11 @@
 {
   "general": {
     "app_name": "ELX - Proven Section"
+  },
+  "cart_embed": {
+    "title": "ELX Cart Drawer",
+    "notice_on": "The ELX cart drawer replaces the theme cart on your store. In the theme editor the theme cart stays, so you can edit it.",
+    "notice_off": "No cart drawer is published yet. Publish one in the app (Cart drawer), or turn this embed off.",
+    "hide": "Hide"
   }
 }

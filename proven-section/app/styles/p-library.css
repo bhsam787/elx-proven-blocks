@@ -1,0 +1,58 @@
+/* Polaris restructure (2026-12-12): extra styles for the library pages. Polaris tokens only (no ELX orange/slate). */
+
+/* Section page: the live preview inside its Polaris section */
+.pv-libpreview {
+  min-width: 0;
+}
+
+/* ProofPanel (app/sections/ui.tsx): the headline lift */
+.pv-proofnum {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 650;
+  color: #0c5132;
+  font-variant-numeric: tabular-nums;
+}
+
+/* LiftBars: one bar per measured winning test */
+.pv-liftbars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 56px;
+  padding-bottom: 1px;
+  border-bottom: 1px solid #e3e3e3;
+}
+.pv-liftbars__bar {
+  flex: 1 1 0;
+  min-width: 2px;
+  border-radius: 2px 2px 0 0;
+  background: #29845a;
+}
+.pv-liftbars__bar.is-neg {
+  background: #e51c00;
+}
+.pv-liftbars__note {
+  display: block;
+  text-align: center;
+}
+
+/* Section page: the ELX tip keeps its mascot, with a Polaris bubble */
+.pv-libtip .pv-bottip__say {
+  border-color: #e3e3e3;
+  border-radius: 12px 12px 12px 4px;
+  color: #303030;
+  font-size: inherit;
+  box-shadow: none;
+}
+.pv-libtip .pv-bottip__say strong {
+  color: inherit;
+  font-weight: 650;
+}
+
+/* Winning tests: long test titles wrap inside the table cell */
+.pv-ttitle {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

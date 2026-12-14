@@ -41,7 +41,8 @@ The app is modelled on the user's earlier app **Chopi** (`/Users/shiam/Shopify/A
    It holds translations per locale under `l`, and custom CSS (scoped server-side to `[data-ps-widget="CODE"]`) under `css`.
 4. Settings forms come from `app/widgets/defs/<section>.json` (Shopify setting format). They were moved out of the block schemas because of the **100 KB Liquid limit** per extension. Total Liquid is about 92 KB (2026-12-02), after compacting comments, schema JSON and `{% liquid %}` indentation with `scratchpad/trim_liquid.py`. New blocks must stay ≤3.5 KB, and the extension total must stay under 100 KB.
 5. **Pricing is UI only** (Starter $0 / Growth $19 / Scale $49). Billing will be wired later.
-6. **Branding** follows ELX Chatbot (elxchatbot.ai, another Echologyx product): orange `#fc4c02`, slate `#0f172a`, green `#43a047`, Roboto. The home page has a welcome hero, an Echologyx byline and an **ELX Chatbot promo** ("our product").
+6. **Admin look = native Polaris (user, 2026-12-12; replaces the ELX Chatbot palette).** The CEO found the orange/slate ELX look "sweet but against Shopify's native colors". The admin is rebuilt with Polaris web components as far as possible (`s-section` cards with heading/subheading/secondary-actions, tiles, `s-table`, `s-badge`, Polaris fields), following the App Home templates (Homepage, Index, Details, Settings). Custom CSS only where Polaris can't (previews, charts, device frames), with Polaris values only (text #303030, subdued #616161, border #e3e3e3, subdued surface #f7f7f7, success #29845a, chart blue #2c8ae8). Per-page extra CSS lives in `app/styles/p-{library,popular,manage,analytics,editor}.css`, loaded after app.css. **The hero banners stay as they are for now** (home `pv-hero2`, `PageHero` on each page, analytics `pv-an-hero`, the ELX Chatbot promo); they still use the old ELX palette.
+   - Old branding notes (ELX Chatbot palette: orange `#fc4c02`, slate `#0f172a`, green `#43a047`, Roboto) now apply only to those banners and the logo. The home page has a welcome hero, an Echologyx byline and an **ELX Chatbot promo** ("our product").
    - The promo uses the **official ELX Chatbot logo**, taken unchanged from elxchatbot.ai and stored in `public/brand/elx-chatbot-*.svg`, and the site's light look (peach `#fcf5f3`, pill buttons). The logo only exists for light backgrounds, so don't put it on dark.
    - Its links go to `app.elxchatbot.ai/register/` and `apps.shopify.com/elx-chatbot`.
    - Don't use the Proven Section mark (`ElxMark`) for the chatbot.
@@ -236,6 +237,59 @@ https://{shop}/admin/themes/current/editor?template=…&addAppBlockId={apiKey}/p
 - 2026-12-09: Home "Winning right now" cards were 923px tall (section-only stage fixed at 480px + padding, sections are 100–200px). `STAGE_HEIGHT` 480→250 and section-only stage padding `54px 18px 26px` (`.pv-card__stage:not(.is-page)`): cards ~670px. Library/popular cards (page views) unchanged.
 - 2026-12-09: **"Example data" is ON by default** (user) on Analytics, A/B tests and the section analytics page (`/app/analytics/:id`); `?example=0` shows the real numbers, and the switch/banner links set it. The analytics section table passes `?example=0` on to the detail page when it's off. Temporary, like the switch itself.
 - 2026-12-08: **Network access** declared in `shopify.app.toml` (`[network_access]`, required from 2026-12-08 for theme-extension apps): `allowed_navigation_hosts = ["wa.me"]` (chat-button), `allowed_sources = ["https://www.youtube-nocookie.com", "https://player.vimeo.com"]` (video iframes in how-it-works, video-spotlight). Every storefront fetch is same-origin; theme assets are served by Shopify. The web pixel posts to the app URL but runs in the strict sandbox (no `write_open_pixels`), so it isn't listed; add the production app origin if Shopify asks for it once hosted. Goes live for all stores on the next `shopify app deploy` (user runs it); `shopify app dev` applies it to the dev store. Any new external host (CDN, API, link target) must be added here.
+
+- 2026-12-12: **Polaris restructure** (see decision 6). Home body, the shared section card (`SectionCard`: Polaris badges, subdued proof box, no orange), Library + section page + Winning tests, Popular + its page, My sections (index table + s-menu row actions), Pricing (plan tiles), Help (Polaris form), Pager (prev/next icon buttons), Analytics + section analytics + A/B tests (metrics cards, s-table, s-switch/s-select toolbar, charts recolored blue #2c8ae8 / grey), Editor + SettingsForm + DesignPanel + CSS studio chrome (Polaris fields, press-button tabs). Hero banners untouched. `app.css` pruned of dead rules (157 KB → 39 KB; backup only in the session scratchpad).
+  - React 18 gotcha: `onChange`/`onInput` props on Polaris `s-*` fields don't fire; fields use native listeners via refs (`usePolaris` + `PolarisField/PolarisSelect/PolarisSwitch/Press/Segmented` in `app/widgets/SettingsForm.tsx`; similar small `useFieldValue`/`useFieldEvent` hooks were copied into library, tests, help, analytics-ui and popular-ui: worth merging into one shared file). Press buttons need `pressed` set as a property after `customElements.whenDefined`.
+  - Other Polaris gotchas: `s-grid` `@container` strings break on `repeat()`/`minmax(0, 1fr)` (commas) and fall back to 1 column; wrap responsive grids in `s-query-container`; `s-page` aside slot only renders without `inlineSize="large"`; `s-badge` has no `title` (wrap in `span.pv-badgewrap`); `s-icon` uses `color`, not `tone`; `s-text tone="success"` barely colors text (use a badge); `s-section slot="secondary-actions"` only shows `s-button`; `s-tooltip` inside `s-table-header` leaks into list-mode rows.
+  - Exception (user, same day): the home **Support hub** ("We're here to help", with ELX) and the **review card** stay in their pre-Polaris design (`HomeSupport.tsx` from the last commit; its `.pv-hub*`, `.pv-review*`, `.pv-head*` CSS re-added at the end of app.css).
+  - Research cards now lead with a finding + source (never the install count); install counts read "Popularity: N installs…". The popular detail page shows popularity in its own "Popularity" card.
+  - Live-checked after the restructure (2026-12-12): library/tests/popular filters, editor field → preview, undo, Design tab, CSS studio, /analytics at 390, full-preview dialog. Fixes from it: shared `app/components/useFieldValue.ts` (callback ref; `ALL` sentinel because Polaris turns `<s-option value="">` into the option text), used by library, tests and the analytics test picker; library/popular `shouldRevalidate` skips the loader on filter-only URL changes (filters were 2–7 s on the dev tunnel); `PreviewFrame` gives every live render its own document (undo back to an earlier HTML never swapped in: an old bug); CSS studio font (was Times).
+
+- 2026-12-12: **My sections cleaned up (user):** 95 widgets deleted: all 79 "QA · <type>" widgets (incl. the FAQ-26V6… popular QA set and the 63 real-theme QA set) and 16 duplicates made 2026-12-06..09 (Benefit Checklist 4–13, Test Checklist, FAQ Section 2, Savings Highlight 3, Stats Counter 2, Add-on Extras XTR-73WT, Secure Checkout Badges 4). 94 removed in the DB, the last through My sections → Delete so the app republished the metafield. 23 widgets left (the 2026-11-29 set). The `elx-qa` / `elx-pop` QA templates on the Dawn/Savor/Tinker drafts still exist, now with blank blocks (ask before removing). QA scripts that used those widget IDs (e.g. `QA · faq` cmxbwfsa80006fcxq8jtgv88z) need new QA widgets.
+
+- 2026-12-12: **Cart drawer feature started** (user). Decisions:
+  - It is an app embed in the same `proven-sections` extension.
+  - It replaces the theme cart: the cart icon click and any add to cart open OUR drawer; the theme drawer never shows.
+  - The editor follows Chopify Mobile Menu: templates + canvas + design popups + CSS studio + translations + drag & drop, all built at once, everything customizable.
+  - Pricing is decided later.
+  - Templates are original: UX/market research first, then designed with the Claude Design tool. The user's reference drawers (6 German DTC stores) show patterns only; copy nothing.
+  - Architecture:
+    - `packages/cart-core` (types contract `types.ts`, blocks, compile, translations, canvas, templates) and `packages/cart-renderer` (one renderer for the admin preview and the storefront, shadow DOM, esbuild → `assets/elx-cart*.js`);
+    - Prisma `CartDrawer`;
+    - routes `app.cart._index`, `app.cart.$id`, `app_.cart-canvas.$id.$blockId`, `app_.cart-css.$id`;
+    - metafields `proven.cart` + `proven.cart_t_<locale>`.
+  - Build brief: session scratchpad `cart/BRIEF.md`.
+  - **Built (2026-12-12):**
+    - Storefront:
+      - Embed `blocks/cart-drawer.liquid` (~3.1 KB; extension Liquid ~77.6 KB).
+      - `elx-cart.js` loader, 2.6 KB gz; `elx-cart-app.js`, 35 KB gz.
+      - Takeover of cart icon + add to cart; theme drawer hidden.
+    - Admin:
+      - `/app/cart` home: embed status, My drawers, gallery with **6 "Proven layouts"** (each rebuilds one winning A/B variant, e.g. price-in-button +27.2%) + **10 style templates** + blank/canvas.
+      - Editor: Blocks with dnd-kit across zones, Customize/Design popups with proof notes, Design, Translations, Settings; undo/redo, Save Bar, publish/versions.
+      - Drawer-only preview (user), ELX guide beside the preview (user), canvas editor, CSS studio.
+      - Tiered rewards with gift products per tier, per-market thresholds, stack/multiple/auto-add.
+  - **Presentation pass (2026-12-12, user: "ugly, cluttered, focus on modern presentation"):**
+    - Gallery: 3 cards per row with tinted stages and a phone frame; filter Proven | Style | All; name, one badge, one line.
+    - Template preview is a **max modal** (user), route `app_.cart-template.$id.tsx`: Desktop (browser frame) | Mobile, Filled | Goal reached | Empty, proven results, what's inside, look & feel, ← → between templates. Shared pieces in `app/components/cart-gallery.tsx`, CSS in `p-cart-gallery.css`.
+    - "+ Add block" is a large modal (`app/cart/BlockPicker.tsx`) with equal-height cards, each showing a live preview of that block in the drawer's own tokens (`mountPreview` `fragment: true`).
+  - **Sources:**
+    - Research: `cart/RESEARCH.md`. Cart winning tests: discount field +4.1%, honest reservation note +3.6%, free gift +3.3%, shipping bar +3.0%; an upsell carousel lost −2.6%, and hover-open lost −29.4%.
+    - Winning-test Figma insights: `cart/FIGMA_INSIGHTS.md` (client PNGs internal only).
+    - Design artifact: claude.ai/artifact/FpFig2H2qMbTdu3cvuVYTc.
+  - **QA:**
+    - Storefront QA passed on Dawn/Savor/Tinker/Dwell drafts at 1440/390, with injected JS; one flaky first-page upsell step on Dawn.
+    - **Live embed QA (2026-12-12): all checks pass** on Dawn/Savor/Tinker/Dwell at 1440/390. The embed is ON on those 4 drafts only. Theme editor: no takeover, plus a notice with "Preview drawer".
+      - Fixed: upsell falls back from complementary to related recommendations.
+      - Express buttons can't be tested: the dev store has no wallets.
+    - QA discount code `ELXTEST10` (10% off) exists on the dev store.
+    - "QA live" drawer `cde60068e3358d0fa53d9e70` is published to `proven.cart`.
+  - **Open:**
+    - Files picker needs the `write_files` scope (not added; user to decide).
+    - Rewards `autoAdd` defaults to off.
+    - Express buttons untested live.
+    - Dawn "cart type: page" not handled.
+    - Milestone labels overlap when goals are close.
 
 ## Open issues / next steps
 
