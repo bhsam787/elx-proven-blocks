@@ -171,7 +171,7 @@ export default function Home() {
                 {shopName ? `, ${shopName}` : ""}
               </span>
               <h2 id="pv-hero-title" className="pv-hero2__title">
-                test that <span>already won</span> real A/B tests
+                Add the sections that <span>already won</span> real A/B tests
               </h2>
               <p className="pv-hero2__lead">
                 Every section comes from {summary.winningTests} winning experiments we ran for {summary.brands} online
