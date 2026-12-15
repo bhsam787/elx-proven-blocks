@@ -27,7 +27,7 @@ echo ps_asset | append: '.css' | asset_url | stylesheet_tag
 -%}
 {%- if ps_widget.css != blank -%}<style>{{ ps_widget.css }}</style>{%- endif -%}
 {%- comment -%} Analytics + holdout test (docs/ANALYTICS.md): registers the block for ps-core.js; a holdout visitor's block is hidden before paint {%- endcomment -%}
-{%- unless request.design_mode -%}<script>(function(a){(window.PSA=window.PSA||[]).push(a);if(a[3]==null)return;var c=a[1],k='elx_ps_ab',m;try{try{m=JSON.parse(localStorage[k])}catch(e){}if(!m||typeof m!='object')m={};if(typeof m[c]!='number'){m[c]=Math.random();localStorage[k]=JSON.stringify(m)}a[4]=m[c]*100<a[3]?'show':'holdout'}catch(e){}if(a[4]=='holdout')document.head.appendChild(document.createElement('style')).textContent='[data-ps-widget="'+c+'"]{display:none!important}'})([{{ 'ps-' | append: block.id | json }},{{ ps_code | json }},{{ t | json }},{{ ps_widget.t | json }},null,document.currentScript])</script>{%- endunless -%}
+{%- unless request.design_mode -%}<script>(function(a){(window.PSA=window.PSA||[]).push(a);if(a[3]==null)return;var c=a[1],k='elx_ps_ab',m;try{try{m=JSON.parse(localStorage[k])}catch(e){}if(!m||typeof m!='object')m={};if(typeof m[c]!='number'){m[c]=Math.random();localStorage[k]=JSON.stringify(m)}a[4]=a[3]>m[c]*100?'show':'holdout'}catch(e){}if(a[4]=='holdout')document.head.appendChild(document.createElement('style')).textContent='[data-ps-widget="'+c+'"]{display:none!important}'})([{{ 'ps-' | append: block.id | json }},{{ ps_code | json }},{{ t | json }},{{ ps_widget.t | json }},null,document.currentScript])</script>{%- endunless -%}
 {%- if ps_hint -%}{%- render 'ps-paste', code: ps_code -%}{%- endif -%}
 {%- liquid
 case t
