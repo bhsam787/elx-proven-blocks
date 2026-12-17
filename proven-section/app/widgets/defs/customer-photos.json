@@ -6,6 +6,30 @@
       "content": "Heading"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "polaroid",
+          "label": "Polaroid wall"
+        },
+        {
+          "value": "quotes",
+          "label": "Quote cards"
+        },
+        {
+          "value": "feature",
+          "label": "Feature mosaic"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",

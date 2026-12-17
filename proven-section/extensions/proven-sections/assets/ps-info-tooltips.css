@@ -154,3 +154,138 @@ button.ps-tip__term[aria-expanded="true"] .ps-tip__i {
     transform: translateY(-4px);
   }
 }
+
+/* Design styles (look) */
+/* tiles: each term is a square-ish tile, icon in a soft disc above the label, (i) in the corner. */
+.ps-tip.ps-look--tiles .ps-tip__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr));
+  gap: 10px;
+}
+.ps-tip.ps-look--tiles .ps-tip__item {
+  display: flex;
+}
+.ps-tip.ps-look--tiles .ps-tip__term {
+  position: relative;
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 112px;
+  padding: 18px 14px 16px;
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, var(--ps-softer));
+  text-align: center;
+}
+.ps-tip.ps-look--tiles .ps-tip__term .ps-icon {
+  box-sizing: content-box;
+  width: 1.35em;
+  height: 1.35em;
+  padding: 0.6em;
+  border-radius: 50%;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-tip.ps-look--tiles .ps-tip__i {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+}
+.ps-tip.ps-look--tiles button.ps-tip__term:hover,
+.ps-tip.ps-look--tiles button.ps-tip__term[aria-expanded="true"] {
+  border-color: var(--ps-accent);
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-tip.ps-look--tiles .ps-tip__heading {
+  margin-bottom: 12px;
+  text-align: center;
+}
+/* strip: one bordered bar, items share it equally with dividers between them. */
+.ps-tip.ps-look--strip .ps-tip__list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-tip.ps-look--strip .ps-tip__item {
+  display: flex;
+  flex: 1 1 auto;
+  margin: 0 0 -1px -1px;
+  border-bottom: 1px solid var(--ps-line);
+  border-left: 1px solid var(--ps-line);
+}
+.ps-tip.ps-look--strip .ps-tip__term {
+  flex: 1;
+  justify-content: center;
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: center;
+}
+.ps-tip.ps-look--strip .ps-tip__term .ps-icon {
+  color: var(--ps-accent);
+}
+.ps-tip.ps-look--strip button.ps-tip__term:hover,
+.ps-tip.ps-look--strip button.ps-tip__term[aria-expanded="true"] {
+  background: var(--ps-soft);
+}
+.ps-tip.ps-look--strip .ps-tip__heading {
+  text-align: center;
+}
+/* rows: a full-width list, accent icon disc, label, (i) pushed to the right edge. */
+.ps-tip.ps-look--rows .ps-tip__list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--ps-line);
+}
+.ps-tip.ps-look--rows .ps-tip__item {
+  border-bottom: 1px solid var(--ps-line);
+}
+.ps-tip.ps-look--rows .ps-tip__term {
+  display: flex;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.93em;
+}
+.ps-tip.ps-look--rows .ps-tip__term .ps-icon {
+  flex: none;
+  box-sizing: content-box;
+  width: 1.05em;
+  height: 1.05em;
+  padding: 0.45em;
+  border-radius: min(var(--ps-radius), 50%);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-tip.ps-look--rows .ps-tip__label {
+  flex: 1;
+}
+.ps-tip.ps-look--rows .ps-tip__i {
+  width: 1.15em;
+  height: 1.15em;
+}
+.ps-tip.ps-look--rows button.ps-tip__term:hover,
+.ps-tip.ps-look--rows button.ps-tip__term[aria-expanded="true"] {
+  background: var(--ps-softer);
+}
+.ps-tip.ps-look--rows .ps-tip__heading {
+  margin-bottom: 10px;
+  font-size: 1.05em;
+}

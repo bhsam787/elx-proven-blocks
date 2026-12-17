@@ -6,6 +6,30 @@
       "content": "Heading"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "film",
+          "label": "Film strip"
+        },
+        {
+          "value": "masonry",
+          "label": "Masonry"
+        },
+        {
+          "value": "spotlight",
+          "label": "Spotlight"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",

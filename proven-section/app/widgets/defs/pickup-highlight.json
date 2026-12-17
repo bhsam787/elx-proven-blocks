@@ -6,6 +6,18 @@
       "content": "Message"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        { "value": "classic", "label": "Classic" },
+        { "value": "pass", "label": "Pick-up pass" },
+        { "value": "bar", "label": "Accent bar" },
+        { "value": "finder", "label": "Store list" }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "paragraph",
       "content": "Uses your Shopify local pick-up locations (Settings → Shipping and delivery → Local pick-up). It shows the selected variant's stock and hides when no store offers pick-up."
     },

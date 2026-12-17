@@ -1,5 +1,5 @@
 <div
-  class="ps ps-video ps-video--{{ s.layout }} ps-video--{{ s.aspect }}"
+  class="ps ps-video ps-video--{{ s.layout }} ps-video--{{ s.aspect }} ps-video--{{ s.look | default: 'classic' }}"
   id="ps-{{ block.id }}"
   data-ps-widget="{{ ps_code }}"
   data-ps-video

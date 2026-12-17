@@ -443,3 +443,280 @@
     mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
   }
 }
+
+/* Design styles (look) */
+/* Numbered index: editorial list, big 01/02 counters, open row on a tinted band. */
+.ps-faq.ps-look--numbered .ps-faq__list {
+  counter-reset: ps-faq-n;
+}
+.ps-js.ps-faq.ps-look--numbered .ps-faq__col {
+  gap: 0;
+}
+.ps-js.ps-faq.ps-look--numbered .ps-faq__group {
+  margin: 28px 0 10px;
+}
+.ps-js.ps-faq.ps-look--numbered .ps-faq__group:first-child {
+  margin-top: 0;
+}
+.ps-js.ps-faq.ps-look--numbered .ps-faq__item:has(+ .ps-faq__group) {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.ps-js.ps-faq.ps-look--numbered .ps-faq__item {
+  counter-increment: ps-faq-n;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transition: background-color 0.25s;
+}
+.ps-js.ps-faq.ps-look--numbered .ps-faq__col > .ps-faq__item:last-child {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.ps-js.ps-faq.ps-look--numbered .ps-faq__item.is-open {
+  border-radius: calc(var(--ps-radius) * 0.6);
+  border-top-color: transparent;
+  background: var(--ps-soft);
+}
+.ps-js.ps-faq.ps-look--numbered .ps-faq__item.is-open + .ps-faq__item {
+  border-top-color: transparent;
+}
+.ps-js.ps-faq.ps-look--numbered .ps-faq__toggle {
+  min-height: 64px;
+  padding: 18px 14px;
+  font-family: var(--ps-heading-font, inherit);
+  font-size: 1.12em;
+  font-weight: 500;
+}
+.ps-js.ps-faq.ps-look--numbered .ps-faq__toggle::before {
+  content: counter(ps-faq-n, decimal-leading-zero);
+  flex: none;
+  min-width: 2.2em;
+  color: var(--ps-accent);
+  font-family: inherit;
+  font-size: 0.82em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.ps-js.ps-faq.ps-look--numbered .ps-faq__qtext {
+  flex: 1;
+}
+.ps-js.ps-faq.ps-look--numbered .ps-faq__icon {
+  width: 34px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  background: transparent;
+  color: inherit;
+}
+.ps-js.ps-faq.ps-look--numbered .ps-faq__item.is-open .ps-faq__icon {
+  border-color: var(--ps-accent);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-js.ps-faq.ps-look--numbered .ps-faq__a {
+  padding: 0 20px 20px calc(14px + 2.2em * 1.12 * 0.82 + 16px);
+}
+.ps-js.ps-faq.ps-look--numbered .ps-faq__copy {
+  margin-left: calc(14px + 2.2em * 1.12 * 0.82 + 16px);
+}
+@container (min-width: 720px) {
+  .ps-js.ps-faq.ps-look--numbered:not(.ps-faq--side) .ps-faq__head {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 8px clamp(24px, 5cqi, 64px);
+    justify-items: start;
+    text-align: left;
+  }
+  .ps-js.ps-faq.ps-look--numbered:not(.ps-faq--side) .ps-faq__head > :not(.ps-faq__sub) {
+    grid-column: 1;
+  }
+  .ps-js.ps-faq.ps-look--numbered:not(.ps-faq--side) .ps-faq__sub {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+  }
+  .ps-js.ps-faq.ps-look--numbered:not(.ps-faq--side) .ps-faq__head:not(:has(.ps-faq__sub)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ps-js.ps-faq.ps-look--numbered.ps-faq--center .ps-faq__body {
+    max-width: none;
+  }
+}
+@container (max-width: 480px) {
+  .ps-js.ps-faq.ps-look--numbered .ps-faq__toggle {
+    padding: 16px 8px;
+    font-size: 1.02em;
+  }
+  .ps-js.ps-faq.ps-look--numbered .ps-faq__a {
+    padding: 0 12px 18px 12px;
+  }
+  .ps-js.ps-faq.ps-look--numbered .ps-faq__copy {
+    margin-left: 12px;
+  }
+}
+
+/* Chat bubbles: the question is a message, the answer comes back as a reply. */
+.ps-js.ps-faq.ps-look--chat .ps-faq__col {
+  gap: 14px;
+}
+.ps-js.ps-faq.ps-look--chat .ps-faq__item {
+  display: grid;
+  justify-items: start;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.ps-js.ps-faq.ps-look--chat .ps-faq__q {
+  max-width: min(88%, 620px);
+}
+.ps-js.ps-faq.ps-look--chat .ps-faq__toggle {
+  min-height: 48px;
+  padding: 12px 14px 12px 18px;
+  border: 1px solid var(--ps-line);
+  border-radius: 20px 20px 20px 6px;
+  background: var(--ps-bg, #fff);
+  background-image: linear-gradient(var(--ps-softer), var(--ps-softer));
+  font-size: 0.98em;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.ps-js.ps-faq.ps-look--chat .ps-faq__toggle:hover,
+.ps-js.ps-faq.ps-look--chat .ps-faq__item.is-open .ps-faq__toggle {
+  border-color: color-mix(in srgb, var(--ps-accent) 50%, transparent);
+}
+.ps-js.ps-faq.ps-look--chat .ps-faq__item.is-open .ps-faq__toggle {
+  box-shadow: 0 8px 20px -16px color-mix(in srgb, currentColor 60%, transparent);
+}
+.ps-js.ps-faq.ps-look--chat .ps-faq__icon {
+  width: 26px;
+  height: 26px;
+}
+.ps-js.ps-faq.ps-look--chat .ps-faq__icon svg {
+  width: 14px;
+  height: 14px;
+}
+.ps-js.ps-faq.ps-look--chat .ps-faq__panel {
+  justify-self: end;
+  width: min(88%, 620px);
+}
+.ps-js.ps-faq.ps-look--chat .ps-faq__inner {
+  display: grid;
+  justify-items: end;
+}
+.ps-js.ps-faq.ps-look--chat .ps-faq__a {
+  margin-top: 8px;
+  padding: 14px 18px;
+  border-radius: 20px 20px 6px 20px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-js.ps-faq.ps-look--chat .ps-faq__a a {
+  color: inherit;
+  text-decoration: underline;
+}
+.ps-js.ps-faq.ps-look--chat .ps-faq__copy {
+  margin: 6px 6px 2px;
+}
+.ps-js.ps-faq.ps-look--chat .ps-faq__group {
+  justify-self: center;
+  margin: 12px 0 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  font-size: 0.72em;
+}
+@container (max-width: 480px) {
+  .ps-js.ps-faq.ps-look--chat .ps-faq__q,
+  .ps-js.ps-faq.ps-look--chat .ps-faq__panel {
+    max-width: 94%;
+    width: auto;
+  }
+  .ps-js.ps-faq.ps-look--chat .ps-faq__panel {
+    width: 94%;
+  }
+}
+
+/* Tile grid: every question is a tile with a "?" badge; it opens in place. */
+.ps-js.ps-faq.ps-look--tiles .ps-faq__list.ps-faq__list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(280px, calc(50% - 6px))), 1fr));
+  align-items: start;
+  gap: 12px;
+}
+.ps-js.ps-faq.ps-look--tiles .ps-faq__col {
+  display: contents;
+}
+.ps-js.ps-faq.ps-look--tiles .ps-faq__group {
+  grid-column: 1 / -1;
+  margin: 10px 0 -2px;
+}
+.ps-js.ps-faq.ps-look--tiles .ps-faq__item {
+  min-width: 0;
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+  background-image: linear-gradient(var(--ps-softer), var(--ps-softer));
+  box-shadow: none;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.ps-js.ps-faq.ps-look--tiles .ps-faq__item:hover {
+  border-color: color-mix(in srgb, var(--ps-accent) 45%, transparent);
+}
+.ps-js.ps-faq.ps-look--tiles .ps-faq__item.is-open {
+  border-color: var(--ps-accent);
+  background-image: linear-gradient(var(--ps-soft), var(--ps-soft));
+  box-shadow: 0 10px 26px -18px color-mix(in srgb, currentColor 50%, transparent);
+}
+.ps-js.ps-faq.ps-look--tiles .ps-faq__toggle {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 96px;
+  padding: 18px;
+}
+.ps-js.ps-faq.ps-look--tiles .ps-faq__toggle::before {
+  content: "?";
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: calc(var(--ps-radius) * 0.7);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-family: var(--ps-heading-font, inherit);
+  font-size: 1.15em;
+  font-weight: 800;
+}
+.ps-js.ps-faq.ps-look--tiles .ps-faq__icon {
+  background: transparent;
+}
+.ps-js.ps-faq.ps-look--tiles .ps-faq__a {
+  max-width: 72ch;
+  padding: 0 18px 18px calc(18px + 40px + 14px);
+}
+.ps-js.ps-faq.ps-look--tiles .ps-faq__copy {
+  margin-left: calc(18px + 40px + 14px);
+}
+@container (max-width: 480px) {
+  .ps-js.ps-faq.ps-look--tiles .ps-faq__toggle {
+    min-height: 72px;
+    padding: 14px;
+  }
+  .ps-js.ps-faq.ps-look--tiles .ps-faq__toggle::before {
+    width: 34px;
+    height: 34px;
+  }
+  .ps-js.ps-faq.ps-look--tiles .ps-faq__a {
+    padding: 0 16px 16px;
+  }
+  .ps-js.ps-faq.ps-look--tiles .ps-faq__copy {
+    margin-left: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-js.ps-faq:is(.ps-look--numbered, .ps-look--tiles) .ps-faq__item,
+  .ps-js.ps-faq.ps-look--chat .ps-faq__toggle {
+    transition: none;
+  }
+}

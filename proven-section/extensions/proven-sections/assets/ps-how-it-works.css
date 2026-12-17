@@ -363,3 +363,315 @@
 .ps-how.is-across:not(.ps-how--cards) .ps-how__track {
   padding-left: 6px;
 }
+
+/* Design styles (look) */
+/* Zigzag path: steps alternate left and right of a centre line (one side when narrow). */
+.ps-js.ps-how.ps-look--zigzag .ps-how__list.ps-how__list {
+  container-type: inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 940px;
+  justify-self: center;
+  padding-left: 0;
+}
+.ps-js.ps-how.ps-look--zigzag .ps-how__step {
+  grid-template-columns: minmax(0, 1fr) var(--ps-m) minmax(0, 1fr);
+  grid-template-areas: "copy track photo";
+  column-gap: clamp(14px, 4cqi, 34px);
+  align-items: start;
+  justify-items: stretch;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.ps-js.ps-how.ps-look--zigzag .ps-how__step:nth-child(even) {
+  grid-template-areas: "photo track copy";
+}
+.ps-js.ps-how.ps-look--zigzag .ps-how__track {
+  justify-content: center;
+  padding: 0;
+}
+.ps-js.ps-how.ps-look--zigzag .ps-how__copy {
+  position: relative;
+  padding: 16px 20px 18px;
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+  background-image: linear-gradient(var(--ps-softer), var(--ps-softer));
+}
+.ps-js.ps-how.ps-look--zigzag .ps-how__step:nth-child(odd) .ps-how__copy {
+  justify-items: end;
+  text-align: right;
+}
+.ps-js.ps-how.ps-look--zigzag .ps-how__photo {
+  grid-column: auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: var(--ps-radius);
+  aspect-ratio: 4 / 3;
+}
+.ps-js.ps-how.ps-look--zigzag .ps-how__step:not(:last-child)::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: calc(var(--ps-m) + 6px);
+  bottom: calc(var(--ps-gap) * -1 + 6px);
+  left: calc(50% - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--ps-accent), color-mix(in srgb, var(--ps-accent) 25%, transparent));
+}
+@container (max-width: 560px) {
+  .ps-js.ps-how.ps-look--zigzag .ps-how__step,
+  .ps-js.ps-how.ps-look--zigzag .ps-how__step:nth-child(even) {
+    grid-template-columns: var(--ps-m) minmax(0, 1fr);
+    grid-template-areas: "track photo" "track copy";
+    column-gap: 14px;
+  }
+  .ps-js.ps-how.ps-look--zigzag .ps-how__step:nth-child(odd) .ps-how__copy {
+    justify-items: start;
+    text-align: left;
+  }
+  .ps-js.ps-how.ps-look--zigzag .ps-how__photo {
+    margin-bottom: 12px;
+    aspect-ratio: 16 / 9;
+  }
+  .ps-js.ps-how.ps-look--zigzag .ps-how__step:not(:last-child)::before {
+    left: calc(var(--ps-m) / 2 - 1px);
+  }
+}
+
+/* Big number panels: outlined 01/02 numerals on panels with an accent top edge. */
+.ps-js.ps-how.ps-look--panels .ps-how__list {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+  padding-left: 0;
+  counter-reset: ps-how-n;
+}
+@container (min-width: 540px) {
+  .ps-js.ps-how.ps-look--panels:not(.has-media) .ps-how__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (min-width: 760px) {
+  .ps-js.ps-how.ps-look--panels:not(.has-media) .ps-how__list {
+    grid-template-columns: repeat(var(--ps-n), minmax(0, 1fr));
+  }
+  .ps-js.ps-how.ps-look--panels:not(.has-media) .ps-how__list:has(> :nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (min-width: 1000px) {
+  .ps-js.ps-how.ps-look--panels.has-media .ps-how__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ps-js.ps-how.ps-look--panels .ps-how__step {
+  counter-increment: ps-how-n;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "photo photo" "num track" "copy copy";
+  align-content: start;
+  align-items: center;
+  justify-items: stretch;
+  gap: 14px 12px;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid var(--ps-line);
+  border-top: 3px solid var(--ps-accent);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+  background-image: linear-gradient(var(--ps-softer), var(--ps-softer));
+  text-align: left;
+}
+.ps-js.ps-how.ps-look--panels .ps-how__step::after {
+  content: counter(ps-how-n, decimal-leading-zero);
+  grid-area: num;
+  color: color-mix(in srgb, var(--ps-accent) 14%, transparent);
+  font-family: var(--ps-heading-font, inherit);
+  font-size: clamp(2.6em, 2em + 3cqi, 3.6em);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  -webkit-text-stroke: 1.5px var(--ps-accent);
+}
+.ps-js.ps-how.ps-look--panels .ps-how__step.ps-how__step::before {
+  display: none;
+}
+.ps-js.ps-how.ps-look--panels.ps-how--m-number .ps-how__track {
+  display: none;
+}
+.ps-js.ps-how.ps-look--panels .ps-how__track {
+  justify-content: flex-end;
+  width: auto;
+  padding: 0;
+}
+.ps-js.ps-how.ps-look--panels .ps-how__track::after {
+  display: none !important;
+}
+.ps-js.ps-how.ps-look--panels .ps-how__marker {
+  width: 44px;
+  height: 44px;
+  box-shadow: none;
+}
+.ps-js.ps-how.ps-look--panels .ps-how__copy {
+  justify-items: start;
+  padding-top: 0;
+}
+.ps-js.ps-how.ps-look--panels .ps-how__text {
+  margin-inline: 0;
+}
+.ps-js.ps-how.ps-look--panels .ps-how__photo {
+  grid-column: 1 / -1;
+  width: calc(100% + 44px);
+  max-width: none;
+  margin: -22px -22px 0;
+  border-radius: 0;
+  aspect-ratio: 16 / 10;
+}
+
+/* Arrow band: steps are arrow segments getting deeper in colour; the last one
+   is solid. Top to bottom on phones, one band across on wide columns. */
+.ps-js.ps-how.ps-look--arrows .ps-how__list {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  max-width: 720px;
+  justify-self: center;
+  padding-left: 0;
+}
+.ps-js.ps-how.ps-look--arrows .ps-how__step {
+  grid-template-columns: var(--ps-m) minmax(0, 1fr);
+  grid-template-areas: "track photo" "track copy";
+  align-items: center;
+  justify-items: stretch;
+  column-gap: 18px;
+  margin-top: -12px;
+  padding: 32px 24px 36px;
+  border: 0;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--ps-accent) calc(7% + var(--ps-i) * 6%), var(--ps-bg, #fff));
+  clip-path: polygon(0 0, 50% 16px, 100% 0, 100% calc(100% - 16px), 50% 100%, 0 calc(100% - 16px));
+  text-align: left;
+}
+.ps-js.ps-how.ps-look--arrows .ps-how__step:first-child {
+  margin-top: 0;
+  padding-top: 22px;
+  border-radius: var(--ps-radius) var(--ps-radius) 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), 50% 100%, 0 calc(100% - 16px));
+}
+.ps-js.ps-how.ps-look--arrows .ps-how__step:last-child {
+  padding-bottom: 24px;
+  border-radius: 0 0 var(--ps-radius) var(--ps-radius);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  clip-path: polygon(0 0, 50% 16px, 100% 0, 100% 100%, 0 100%);
+}
+.ps-js.ps-how.ps-look--arrows .ps-how__step:only-child {
+  padding: 24px;
+  border-radius: var(--ps-radius);
+  clip-path: none;
+}
+.ps-js.ps-how.ps-look--arrows .ps-how__step.ps-how__step::before,
+.ps-js.ps-how.ps-look--arrows .ps-how__track::after {
+  display: none !important;
+}
+.ps-js.ps-how.ps-look--arrows .ps-how__track {
+  justify-content: flex-start;
+  padding: 0;
+}
+.ps-js.ps-how.ps-look--arrows .ps-how__marker {
+  box-shadow: none;
+}
+.ps-js.ps-how.ps-look--arrows .ps-how__step:last-child .ps-how__marker {
+  border-color: var(--ps-accent-ink);
+  background: var(--ps-accent-ink);
+  color: var(--ps-accent);
+}
+.ps-js.ps-how.ps-look--arrows .ps-how__step:last-child :is(.ps-how__label, .ps-how__text) {
+  color: inherit;
+  opacity: 0.88;
+}
+.ps-js.ps-how.ps-look--arrows .ps-how__copy {
+  justify-items: start;
+  padding-top: 0;
+}
+.ps-js.ps-how.ps-look--arrows .ps-how__text {
+  margin-inline: 0;
+}
+.ps-js.ps-how.ps-look--arrows .ps-how__photo {
+  grid-column: auto;
+  width: 100%;
+  max-width: none;
+  margin: 0 0 12px;
+  border-radius: calc(var(--ps-radius) * 0.6);
+  aspect-ratio: 16 / 9;
+}
+@container (min-width: 900px) {
+  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:not(:has(> :nth-child(5))) {
+    grid-template-columns: repeat(var(--ps-n), minmax(0, 1fr));
+    max-width: none;
+  }
+  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:not(:has(> :nth-child(5))) > .ps-how__step {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "track" "photo" "copy";
+    align-content: start;
+    align-items: start;
+    row-gap: 14px;
+    width: calc(100% + 14px);
+    margin: 0 0 0 -14px;
+    padding: 24px 36px 26px 42px;
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%);
+  }
+  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:not(:has(> :nth-child(5))) > .ps-how__step:first-child {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 24px;
+    border-radius: var(--ps-radius) 0 0 var(--ps-radius);
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%);
+  }
+  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:not(:has(> :nth-child(5))) > .ps-how__step:last-child {
+    padding-right: 24px;
+    border-radius: 0 var(--ps-radius) var(--ps-radius) 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 22px 50%);
+  }
+  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:not(:has(> :nth-child(5))) > .ps-how__step:only-child {
+    width: 100%;
+    margin: 0;
+    border-radius: var(--ps-radius);
+    clip-path: none;
+  }
+}
+@container (min-width: 960px) {
+  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:has(> :nth-child(5)) {
+    grid-template-columns: repeat(var(--ps-n), minmax(0, 1fr));
+    max-width: none;
+  }
+  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:has(> :nth-child(5)) > .ps-how__step {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "track" "photo" "copy";
+    align-content: start;
+    align-items: start;
+    row-gap: 14px;
+    width: calc(100% + 14px);
+    margin: 0 0 0 -14px;
+    padding: 22px 32px 24px 38px;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%, 20px 50%);
+  }
+  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:has(> :nth-child(5)) > .ps-how__step:first-child {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 22px;
+    border-radius: var(--ps-radius) 0 0 var(--ps-radius);
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%);
+  }
+  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:has(> :nth-child(5)) > .ps-how__step:last-child {
+    padding-right: 22px;
+    border-radius: 0 var(--ps-radius) var(--ps-radius) 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 20px 50%);
+  }
+}

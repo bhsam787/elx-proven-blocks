@@ -6,6 +6,30 @@
       "content": "Label"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "seal",
+          "label": "Seal"
+        },
+        {
+          "value": "bar",
+          "label": "Split bar"
+        },
+        {
+          "value": "tab",
+          "label": "Tab card"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "paragraph",
       "content": "Shows only on products with the tags below, so the label is always true. Tag products in Shopify (Products → Tags)."
     },

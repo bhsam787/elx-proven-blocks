@@ -1,5 +1,5 @@
 <div
-  class="ps ps-bar ps-bar--{{ s.mode }} ps-bar--{{ s.text_size }}"
+  class="ps ps-bar ps-bar--{{ s.mode }} ps-bar--{{ s.text_size }} ps-bar--{{ s.look | default: 'classic' }}"
   id="ps-{{ block.id }}"
   data-ps-widget="{{ ps_code }}"
   data-ps-bar

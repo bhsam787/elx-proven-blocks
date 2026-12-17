@@ -7,6 +7,30 @@
     },
     {
       "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "tabs",
+          "label": "Underline tabs"
+        },
+        {
+          "value": "dock",
+          "label": "Floating dock"
+        },
+        {
+          "value": "index",
+          "label": "Numbered index"
+        }
+      ],
+      "default": "classic"
+    },
+    {
+      "type": "select",
       "id": "mode",
       "label": "Links come from",
       "options": [

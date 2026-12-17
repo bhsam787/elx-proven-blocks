@@ -68,7 +68,7 @@
     function place() {
       const button = themeButton();
       if (!slot || (slot === el && button)) {
-        slot = button ? PS.portal(el, "ps-cheer") : el;
+        slot = button ? PS.portal(el, `ps-cheer ps-look--${s.look || "classic"} ps-cheer--${s.position}`) : el;
         slot.classList.add("ps-cheer");
         slot.setAttribute("role", "status");
       }

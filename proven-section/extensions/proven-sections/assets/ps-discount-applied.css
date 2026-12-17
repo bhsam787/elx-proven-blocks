@@ -147,3 +147,128 @@
   display: flex;
   justify-content: center;
 }
+
+/* Design styles (look) */
+/* (Scoped on .ps-dsc, which the toast's portal layer also carries.) */
+/* Alert card: a light boxed card with an accent rail, centred, solid icon badge. */
+.ps-dsc.ps-look--card .ps-dsc__bar {
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: min(100%, 760px);
+  margin-inline: auto;
+  padding: 14px 52px 14px 16px;
+  gap: 14px;
+  border: 1px solid color-mix(in srgb, var(--ps-accent) 22%, transparent);
+  border-left: 5px solid var(--ps-accent);
+  background: var(--ps-bg, #fff);
+  color: var(--ps-text, color-mix(in srgb, var(--ps-accent) 22%, #111));
+  text-align: left;
+  box-shadow: 0 14px 30px -22px rgba(15, 23, 42, 0.45);
+}
+.ps-dsc.ps-look--card .ps-dsc__icon {
+  width: 38px;
+  height: 38px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-dsc.ps-look--card .ps-dsc__code {
+  border-color: var(--ps-accent);
+  background: color-mix(in srgb, var(--ps-accent) 9%, transparent);
+  color: var(--ps-accent);
+}
+.ps-dsc.ps-look--card .ps-dsc__bar.is-new::after {
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--ps-accent) 10%, transparent) 50%, transparent 70%);
+}
+
+/* Floating pill: a compact capsule that sizes to its message, close button inline. */
+.ps-dsc.ps-look--pill .ps-dsc__bar {
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 0;
+  margin-inline: auto;
+  padding: 6px 6px 6px 7px;
+  gap: 10px;
+  border-radius: 28px;
+  text-align: left;
+  box-shadow: 0 12px 28px -16px color-mix(in srgb, var(--ps-accent) 70%, #000);
+}
+.ps-dsc.ps-look--pill .ps-dsc__icon {
+  width: 32px;
+  height: 32px;
+  background: var(--ps-text, var(--ps-dsc-ink));
+  color: var(--ps-bg, var(--ps-accent));
+}
+.ps-dsc.ps-look--pill .ps-dsc__text {
+  font-size: 0.92em;
+}
+.ps-dsc.ps-look--pill .ps-dsc__code {
+  border: 0;
+  border-radius: 999px;
+  background: var(--ps-text, var(--ps-dsc-ink));
+  color: var(--ps-bg, var(--ps-accent));
+}
+.ps-dsc.ps-look--pill .ps-dsc__x {
+  position: static;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  transform: none;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.ps-dsc.ps-look--pill.ps-dsc--toast .ps-dsc__bar {
+  width: fit-content;
+}
+.ps-dsc.ps-look--pill .ps-dsc__bar.is-closing {
+  transform: scale(0.96);
+}
+
+/* Split banner: full-width two-tone strip, an angled accent panel holds the icon. */
+.ps-dsc.ps-look--split .ps-dsc__bar {
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 52px;
+  padding: 0;
+  gap: 0;
+  border-bottom: 2px solid var(--ps-accent);
+  background: var(--ps-bg, color-mix(in srgb, var(--ps-accent) 9%, #fff));
+  color: var(--ps-text, color-mix(in srgb, var(--ps-accent) 22%, #111));
+  text-align: left;
+}
+.ps-dsc.ps-look--split .ps-dsc__icon {
+  width: 74px;
+  height: auto;
+  padding-right: 14px;
+  box-sizing: border-box;
+  border-radius: 0;
+  background: var(--ps-accent);
+  background-image: repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in srgb, var(--ps-accent-ink) 9%, transparent) 8px 16px);
+  color: var(--ps-accent-ink);
+  clip-path: polygon(0 0, 100% 0, 76% 100%, 0 100%);
+}
+.ps-dsc.ps-look--split .ps-dsc__icon svg {
+  width: 22px;
+  height: 22px;
+}
+.ps-dsc.ps-look--split .ps-dsc__text {
+  align-self: center;
+  padding: 10px 52px 10px 10px;
+  font-size: 1em;
+}
+.ps-dsc.ps-look--split .ps-dsc__code {
+  border: 0;
+  border-radius: 4px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--ps-accent) 30%, transparent);
+}
+.ps-dsc.ps-look--split .ps-dsc__bar.is-new::after {
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--ps-accent) 10%, transparent) 50%, transparent 70%);
+}
+@container (max-width: 520px) {
+  .ps-dsc.ps-look--split .ps-dsc__icon {
+    width: 56px;
+    padding-right: 10px;
+  }
+}

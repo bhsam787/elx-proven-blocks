@@ -162,3 +162,136 @@
     white-space: normal;
   }
 }
+
+/* Design styles (look) */
+/* Shared reset of the ribbon/pill/banner label and box. */
+.ps-ltd:where([class*="ps-look--"]:not(.ps-look--classic)) .ps-ltd__box {
+  border: 0;
+}
+.ps-ltd:where([class*="ps-look--"]:not(.ps-look--classic)) .ps-ltd__label {
+  border: 0;
+  clip-path: none;
+}
+
+/* Seal: a centered stamp with a double frame, the line under it. */
+.ps-ltd.ps-look--seal .ps-ltd__box {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+  text-align: center;
+}
+.ps-ltd.ps-look--seal .ps-ltd__label {
+  max-width: calc(100% - 8px);
+  box-sizing: border-box;
+  margin: 4px;
+  padding: 8px 16px;
+  border: 2px solid var(--ps-accent);
+  border-radius: min(var(--ps-radius), 4px);
+  outline: 1px solid var(--ps-accent);
+  outline-offset: 3px;
+  background: none;
+  color: var(--ps-accent);
+  letter-spacing: 0.18em;
+}
+.ps-ltd.ps-look--seal .ps-ltd__line {
+  max-width: 38ch;
+  font-family: var(--ps-heading-font);
+  font-size: 1em;
+}
+.ps-ltd.ps-look--seal .ps-ltd__more-title {
+  text-align: center;
+}
+
+/* Bar: one joined bar, solid label block on the left, the line on the right. */
+.ps-ltd.ps-look--bar .ps-ltd__box {
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0;
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ps-accent) 40%, transparent);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-ltd.ps-look--bar .ps-ltd__box:not(:has(.ps-ltd__line)) {
+  width: fit-content;
+  max-width: 100%;
+}
+.ps-ltd.ps-look--bar .ps-ltd__label {
+  flex: none;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 0;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-ltd.ps-look--bar .ps-ltd__line {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  padding: 8px 14px;
+  font-style: normal;
+}
+@container (max-width: 420px) {
+  .ps-ltd.ps-look--bar .ps-ltd__box {
+    flex-direction: column;
+  }
+  .ps-ltd.ps-look--bar .ps-ltd__label {
+    justify-content: center;
+  }
+  .ps-ltd.ps-look--bar .ps-ltd__line {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Tab: an outlined card with the label sitting on its top border. */
+.ps-ltd.ps-look--tab .ps-ltd__box {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  min-height: 34px;
+  margin-top: 14px;
+  padding: 22px 18px 14px;
+  border: 1.5px solid color-mix(in srgb, var(--ps-accent) 55%, transparent);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+}
+.ps-ltd.ps-look--tab .ps-ltd__label {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  box-sizing: border-box;
+  max-width: calc(100% - 28px);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+.ps-ltd.ps-look--tab .ps-ltd__label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ps-ltd.ps-look--tab .ps-ltd__line {
+  font-style: normal;
+  font-size: 0.95em;
+}
+/* No line: just the tab label, no empty card. */
+.ps-ltd.ps-look--tab .ps-ltd__box:not(:has(.ps-ltd__line)) {
+  min-height: 0;
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+}
+.ps-ltd.ps-look--tab .ps-ltd__box:not(:has(.ps-ltd__line)) .ps-ltd__label {
+  position: static;
+  max-width: 100%;
+  transform: none;
+}

@@ -7,6 +7,30 @@
     },
     {
       "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "split",
+          "label": "Side list"
+        },
+        {
+          "value": "chips",
+          "label": "Quick chips"
+        },
+        {
+          "value": "panel",
+          "label": "Spotlight panel"
+        }
+      ],
+      "default": "classic"
+    },
+    {
+      "type": "select",
       "id": "mode",
       "label": "Type",
       "options": [

@@ -101,7 +101,7 @@
     // In place (as in the winning test) and the sticky copy.
     const inline = s.inline !== false;
     if (inline) el.innerHTML = `<nav class="ps-jump__nav" aria-label="${navLabel}">${chips()}</nav>`;
-    const layer = PS.portal(el, "ps-jump-layer");
+    const layer = PS.portal(el, `ps-jump-layer ps-look--${s.look || "classic"}`);
     const bottom = s.mobile_position === "bottom";
     layer.innerHTML = `<nav class="ps-jump__bar${bottom ? " ps-jump__bar--bottom" : ""}" aria-label="${navLabel}" inert>${chips()}</nav>${
       s.back_to_top ? `<button type="button" class="ps-jump__top${bottom ? " ps-jump__top--raised" : ""}" aria-label="${topLabel}" tabindex="-1">${UP}</button>` : ""

@@ -6,6 +6,30 @@
       "content": "Gift"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "ticket",
+          "label": "Gift ticket"
+        },
+        {
+          "value": "reveal",
+          "label": "Gift reveal"
+        },
+        {
+          "value": "goal",
+          "label": "Goal line"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "number",
       "id": "threshold",
       "label": "Gift unlocks at (in your store currency)",

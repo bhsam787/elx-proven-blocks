@@ -6,6 +6,30 @@
       "content": "Heading"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "packing",
+          "label": "Packing list"
+        },
+        {
+          "value": "unboxing",
+          "label": "Open box"
+        },
+        {
+          "value": "zigzag",
+          "label": "Feature rows"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",

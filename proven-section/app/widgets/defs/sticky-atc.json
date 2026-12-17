@@ -6,6 +6,30 @@
       "content": "Content"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "capsule",
+          "label": "Floating capsule"
+        },
+        {
+          "value": "dock",
+          "label": "Docked bar"
+        },
+        {
+          "value": "express",
+          "label": "Express button"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "button_label",
       "label": "Button text",

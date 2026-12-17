@@ -6,6 +6,30 @@
       "content": "Content"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "sidebar",
+          "label": "Side menu"
+        },
+        {
+          "value": "overlay",
+          "label": "Photo overlay"
+        },
+        {
+          "value": "arch",
+          "label": "Arch showcase"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",

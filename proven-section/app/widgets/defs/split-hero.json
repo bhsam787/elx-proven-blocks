@@ -7,6 +7,30 @@
     },
     {
       "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "versus",
+          "label": "Head to head"
+        },
+        {
+          "value": "rows",
+          "label": "Zigzag rows"
+        },
+        {
+          "value": "arch",
+          "label": "Arch cards"
+        }
+      ],
+      "default": "classic"
+    },
+    {
+      "type": "select",
       "id": "text_position",
       "label": "Text",
       "options": [

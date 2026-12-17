@@ -6,6 +6,30 @@
       "content": "Message"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "receipt",
+          "label": "Receipt"
+        },
+        {
+          "value": "bignum",
+          "label": "Big saving"
+        },
+        {
+          "value": "chips",
+          "label": "Compact chips"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "message",
       "label": "Savings message",

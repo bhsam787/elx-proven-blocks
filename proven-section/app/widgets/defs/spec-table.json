@@ -6,6 +6,30 @@
       "content": "Heading"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "cards",
+          "label": "Group cards"
+        },
+        {
+          "value": "tiles",
+          "label": "Spec tiles"
+        },
+        {
+          "value": "leaders",
+          "label": "Dotted leaders"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",

@@ -9,6 +9,7 @@
     if (root.dataset.psReady) return;
     root.dataset.psReady = "1";
     const messages = [...root.querySelectorAll("[data-ps-bar-msg]")];
+    if (root.classList.contains("ps-bar--ticker")) return ticker(root, messages);
     if (messages.length < 2) return;
     let index = 0;
     let timer = null;
@@ -55,6 +56,25 @@
     root.addEventListener("focusout", resume);
     inline.addEventListener?.("change", start);
     start();
+  }
+
+  // "Scrolling ticker" look: every message in one endless row (mode and arrows don't apply).
+  // Copies fill at least one bar width, then the whole set is doubled so a -50% scroll loops seamlessly.
+  function ticker(root, messages) {
+    const track = root.querySelector(".ps-bar__track");
+    if (!track || !messages.length) return;
+    const reps = Math.min(12, Math.max(1, Math.ceil((root.clientWidth || 1200) / (track.scrollWidth || 1))));
+    for (let i = 1; i < reps * 2; i++) {
+      messages.forEach((msg) => {
+        const copy = msg.cloneNode(true);
+        copy.setAttribute("aria-hidden", "true");
+        copy.querySelectorAll("a").forEach((a) => (a.tabIndex = -1));
+        track.append(copy);
+      });
+    }
+    const seconds = Math.max(2, Number(root.dataset.interval || 4));
+    root.style.setProperty("--ps-tk", `${Math.round(track.scrollWidth / 2 / (200 / seconds))}s`);
+    root.classList.add("is-tk");
   }
 
   function init() {

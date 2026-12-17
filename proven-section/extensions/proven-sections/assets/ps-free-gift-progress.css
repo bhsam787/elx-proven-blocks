@@ -205,3 +205,180 @@ a.ps-gift__media:focus-visible {
     transform: scale(0.85);
   }
 }
+
+/* Design styles (look) */
+/* Ticket, goal: the body and eyebrow step aside so their parts sit on the box grid. */
+.ps-gift.ps-look--ticket .ps-gift__body,
+.ps-gift.ps-look--ticket .ps-gift__eyebrow,
+.ps-gift.ps-look--goal .ps-gift__body {
+  display: contents;
+}
+
+/* Ticket: a gift voucher. Message on the left, the gift on a tinted stub
+   at the right, behind a perforated line with two notches. */
+.ps-gift.ps-look--ticket .ps-gift__box {
+  --ps-gift-stub: 128px;
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1fr) var(--ps-gift-stub);
+  grid-template-rows: auto auto auto 1fr;
+  grid-template-areas: "tag media" "msg media" "track worth" "pick worth";
+  gap: 0 18px;
+  padding: 18px 0 18px 18px;
+  -webkit-mask:
+    radial-gradient(circle 9px at calc(100% - var(--ps-gift-stub)) 0, #0000 96%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 9px at calc(100% - var(--ps-gift-stub)) 100%, #0000 96%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle 9px at calc(100% - var(--ps-gift-stub)) 0, #0000 96%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 9px at calc(100% - var(--ps-gift-stub)) 100%, #0000 96%, #000) bottom / 100% 51% no-repeat;
+}
+.ps-gift.ps-look--ticket .ps-gift__box::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: var(--ps-gift-stub);
+  border-radius: 0 var(--ps-radius) var(--ps-radius) 0;
+  border-left: 2px dashed color-mix(in srgb, var(--ps-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--ps-accent) 14%, var(--ps-bg, #fff));
+  box-sizing: border-box;
+}
+.ps-gift.ps-look--ticket .ps-gift__tag {
+  grid-area: tag;
+  justify-self: start;
+}
+.ps-gift.ps-look--ticket .ps-gift__msg {
+  grid-area: msg;
+  margin: 10px 0 12px;
+  font-size: 1.05em;
+}
+.ps-gift.ps-look--ticket .ps-gift__track {
+  grid-area: track;
+  align-self: center;
+}
+.ps-gift.ps-look--ticket .ps-gift__pick {
+  grid-area: pick;
+  margin-top: 12px;
+}
+.ps-gift.ps-look--ticket .ps-gift__media {
+  grid-area: media;
+  align-self: end;
+  justify-self: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #fff, 0 6px 16px rgb(0 0 0 / 0.12);
+}
+.ps-gift.ps-look--ticket .ps-gift__worth {
+  grid-area: worth;
+  align-self: start;
+  justify-self: center;
+  margin-top: 10px;
+  padding-inline: 8px;
+  color: var(--ps-accent);
+  font-size: 0.82em;
+  font-weight: 700;
+  text-align: center;
+}
+@container (max-width: 340px) {
+  .ps-gift.ps-look--ticket .ps-gift__box {
+    --ps-gift-stub: 96px;
+    gap: 0 14px;
+    padding: 14px 0 14px 14px;
+  }
+  .ps-gift.ps-look--ticket .ps-gift__media {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* Reveal: a centred card; the gift sits in a ring that breaks out of the top edge. */
+.ps-gift.ps-look--reveal .ps-gift__box {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 12px;
+  margin-top: 44px;
+  padding: 0 20px 20px;
+  text-align: center;
+}
+.ps-gift.ps-look--reveal .ps-gift__media {
+  width: 92px;
+  height: 92px;
+  margin-top: -44px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--ps-accent), 0 10px 24px rgb(0 0 0 / 0.14);
+}
+.ps-gift.ps-look--reveal .ps-gift__body {
+  justify-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.ps-gift.ps-look--reveal .ps-gift__eyebrow,
+.ps-gift.ps-look--reveal .ps-gift__pick,
+.ps-gift.ps-look--reveal .ps-gift__opts {
+  justify-content: center;
+}
+.ps-gift.ps-look--reveal .ps-gift__msg {
+  max-width: 36ch;
+  font-size: 1.1em;
+  line-height: 1.35;
+}
+.ps-gift.ps-look--reveal .ps-gift__track {
+  width: 100%;
+  height: 10px;
+}
+.ps-gift.ps-look--reveal .ps-gift__add {
+  min-width: min(100%, 240px);
+  justify-content: center;
+}
+
+/* Goal: a progress line with the gift as the finish marker at its end. */
+.ps-gift.ps-look--goal .ps-gift__box {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "eye eye" "msg msg" "track media" "pick pick";
+  gap: 8px 0;
+  align-items: center;
+}
+.ps-gift.ps-look--goal .ps-gift__eyebrow {
+  grid-area: eye;
+}
+.ps-gift.ps-look--goal .ps-gift__tag {
+  padding: 0;
+  background: none;
+  color: var(--ps-accent);
+}
+.ps-gift.ps-look--goal .ps-gift__msg {
+  grid-area: msg;
+  font-size: 1.05em;
+}
+.ps-gift.ps-look--goal .ps-gift__track {
+  grid-area: track;
+  height: 12px;
+}
+.ps-gift.ps-look--goal .ps-gift__media {
+  position: relative;
+  grid-area: media;
+  width: 56px;
+  height: 56px;
+  margin-left: -10px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ps-accent) 30%, #fff), 0 4px 12px rgb(0 0 0 / 0.1);
+}
+.ps-gift.ps-look--goal .ps-gift__box.is-unlocked .ps-gift__media {
+  box-shadow: 0 0 0 3px var(--ps-accent), 0 0 0 7px color-mix(in srgb, var(--ps-accent) 18%, transparent);
+}
+.ps-gift.ps-look--goal .ps-gift__box.is-added {
+  grid-template-areas: "eye media" "msg media" "pick pick";
+}
+.ps-gift.ps-look--goal .ps-gift__box.is-added .ps-gift__media {
+  margin-left: 14px;
+}
+.ps-gift.ps-look--goal .ps-gift__pick {
+  grid-area: pick;
+}
+@container (max-width: 340px) {
+  .ps-gift.ps-look--goal .ps-gift__media {
+    width: 48px;
+    height: 48px;
+  }
+}

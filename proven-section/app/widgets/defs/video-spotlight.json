@@ -6,6 +6,30 @@
       "content": "Video"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "overlay",
+          "label": "Text on video"
+        },
+        {
+          "value": "cinema",
+          "label": "Centered cinema"
+        },
+        {
+          "value": "reel",
+          "label": "Phone reel"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "video",
       "id": "video",
       "label": "Video (uploaded to Shopify)"

@@ -20,6 +20,8 @@ import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss, partKind, partLabel, type Design, type StyleKey } from "../widgets/design";
 import { DesignPanel, type DesignPart } from "../widgets/DesignPanel";
+import { DesignPicker } from "../widgets/DesignPicker";
+import { applyTemplate } from "../widgets/templates";
 
 /** A section part's class (BEM element), the only selectors the Design tab styles. */
 const PART_CLASS = /^ps-[a-z0-9-]+__[a-z0-9-]+$/;
@@ -661,6 +663,16 @@ export default function WidgetEditor() {
               />
             ) : tab === "content" ? (
               <>
+                <DesignPicker
+                  type={widget.type}
+                  sectionName={section?.name ?? widget.name}
+                  defaults={defaultSettings(widget.type)}
+                  settings={settings}
+                  onApply={(template) => {
+                    setSettings((current) => applyTemplate(current, template));
+                    setGuideLine(lineFor(`${template.name} design`, "Design", "dance"));
+                  }}
+                />
                 <s-section heading="Quick styles">
                   <s-button
                     slot="secondary-actions"

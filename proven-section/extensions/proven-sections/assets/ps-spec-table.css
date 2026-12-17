@@ -173,3 +173,204 @@
 .ps-spec [hidden] {
   display: none !important;
 }
+
+/* Design styles (look) */
+/* Shared: the looks drop the table grid for blocks (rows stay th/td in order),
+   zebra and row rules step aside, group titles become small headings. */
+.ps-js.ps-spec:is(.ps-look--cards, .ps-look--tiles, .ps-look--leaders) :where(.ps-spec__table, .ps-spec__group, .ps-spec__ghead, .ps-spec__ghead th, .ps-spec__row, .ps-spec__row > *) {
+  display: block;
+  width: auto;
+}
+.ps-js.ps-spec:is(.ps-look--cards, .ps-look--tiles, .ps-look--leaders) .ps-spec__row {
+  border-top: 0;
+  background: none;
+}
+.ps-js.ps-spec:is(.ps-look--cards, .ps-look--tiles, .ps-look--leaders) .ps-spec__ghead th {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ps-accent);
+  font-size: 0.76em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ps-js.ps-spec:is(.ps-look--cards, .ps-look--tiles) .ps-spec__frame {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+/* Group cards: each group is its own card, side by side when there's room. */
+.ps-js.ps-spec.ps-look--cards .ps-spec__table {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  align-items: start;
+  gap: 14px;
+}
+.ps-js.ps-spec.ps-look--cards .ps-spec__group {
+  padding: 18px 20px 8px;
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+  background-image: linear-gradient(var(--ps-softer), var(--ps-softer));
+}
+.ps-js.ps-spec.ps-look--cards .ps-spec__frame.ps-surface--bordered .ps-spec__group {
+  border: 1px solid var(--ps-line);
+  background-image: none;
+}
+.ps-js.ps-spec.ps-look--cards .ps-spec__ghead th {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+.ps-js.ps-spec.ps-look--cards .ps-spec__ghead th::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--ps-accent);
+}
+.ps-js.ps-spec.ps-look--cards .ps-spec__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: var(--ps-pad-y) 0;
+}
+.ps-js.ps-spec.ps-look--cards .ps-spec__row + .ps-spec__row {
+  border-top: 1px solid var(--ps-line);
+}
+.ps-js.ps-spec.ps-look--cards .ps-spec__row > * {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 0;
+}
+.ps-js.ps-spec.ps-look--cards .ps-spec__value {
+  text-align: right;
+}
+@container (max-width: 340px) {
+  .ps-js.ps-spec.ps-look--cards .ps-spec__row {
+    flex-direction: column;
+  }
+  .ps-js.ps-spec.ps-look--cards .ps-spec__value {
+    text-align: left;
+  }
+}
+
+/* Spec tiles: every spec is a small tile, label on top and the value big below. */
+.ps-js.ps-spec.ps-look--tiles .ps-spec__table {
+  display: grid;
+  gap: 22px;
+}
+.ps-js.ps-spec.ps-look--tiles .ps-spec__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ps-js.ps-spec.ps-look--tiles .ps-spec__ghead {
+  flex: 1 1 100%;
+  padding-bottom: 2px;
+}
+.ps-js.ps-spec.ps-look--tiles .ps-spec__row {
+  display: flex;
+  flex: 1 1 160px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: calc(var(--ps-pad-y) + 4px) 16px;
+  border-radius: var(--ps-radius);
+  background: var(--ps-soft);
+}
+.ps-js.ps-spec.ps-look--tiles .ps-spec__frame.ps-surface--bordered .ps-spec__row {
+  border: 1px solid var(--ps-line);
+  background: var(--ps-bg, transparent);
+}
+.ps-js.ps-spec.ps-look--tiles .ps-spec__row > * {
+  padding: 0;
+}
+.ps-js.ps-spec.ps-look--tiles .ps-spec__label {
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.ps-js.ps-spec.ps-look--tiles .ps-spec__value {
+  font-family: var(--ps-heading-font);
+  font-size: clamp(0.98em, 0.86em + 0.9cqi, 1.12em);
+  font-weight: 650;
+  line-height: 1.3;
+}
+.ps-js.ps-spec.ps-look--tiles .ps-spec__unit {
+  font-family: inherit;
+  font-size: 0.8em;
+}
+@container (max-width: 340px) {
+  .ps-js.ps-spec.ps-look--tiles .ps-spec__row {
+    flex-basis: 100%;
+  }
+}
+
+/* Dotted leaders: label ····· value, like a printed spec sheet; groups title the left column. */
+.ps-js.ps-spec.ps-look--leaders .ps-spec__frame.ps-surface--bordered,
+.ps-js.ps-spec.ps-look--leaders[style*="--ps-bg"] .ps-spec__frame {
+  padding: 6px clamp(16px, 4cqi, 28px);
+}
+.ps-js.ps-spec.ps-look--leaders .ps-spec__group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 24px;
+  padding: calc(var(--ps-pad-y) + 6px) 0;
+}
+.ps-js.ps-spec.ps-look--leaders .ps-spec__group + .ps-spec__group {
+  border-top: 1px solid var(--ps-line);
+}
+.ps-js.ps-spec.ps-look--leaders .ps-spec__ghead th {
+  padding: var(--ps-pad-y) 0 2px;
+}
+.ps-js.ps-spec.ps-look--leaders .ps-spec__row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: var(--ps-pad-y) 0;
+}
+.ps-js.ps-spec.ps-look--leaders .ps-spec__row::after {
+  content: "";
+  flex: 1 1 24px;
+  order: 1;
+  min-width: 24px;
+  border-bottom: 2px dotted color-mix(in srgb, currentColor 28%, transparent);
+  transform: translateY(-0.3em);
+}
+.ps-js.ps-spec.ps-look--leaders .ps-spec__row > * {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 0;
+}
+.ps-js.ps-spec.ps-look--leaders .ps-spec__label {
+  max-width: 50%;
+}
+.ps-js.ps-spec.ps-look--leaders .ps-spec__value {
+  order: 2;
+  max-width: 60%;
+  text-align: right;
+}
+@container (min-width: 600px) {
+  .ps-js.ps-spec.ps-look--leaders .ps-spec__group:has(.ps-spec__ghead) {
+    grid-template-columns: minmax(0, 10em) minmax(0, 1fr);
+  }
+  .ps-js.ps-spec.ps-look--leaders .ps-spec__group:has(.ps-spec__ghead) .ps-spec__row {
+    grid-column: 2;
+  }
+}
+@container (max-width: 340px) {
+  .ps-js.ps-spec.ps-look--leaders .ps-spec__row {
+    flex-wrap: wrap;
+  }
+  .ps-js.ps-spec.ps-look--leaders .ps-spec__label,
+  .ps-js.ps-spec.ps-look--leaders .ps-spec__value {
+    max-width: none;
+  }
+}

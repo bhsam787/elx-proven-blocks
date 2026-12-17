@@ -6,6 +6,30 @@
       "content": "Heading"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "timeline",
+          "label": "Timeline"
+        },
+        {
+          "value": "tag",
+          "label": "Care label"
+        },
+        {
+          "value": "editorial",
+          "label": "Big numbers"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "title",
       "label": "Title",

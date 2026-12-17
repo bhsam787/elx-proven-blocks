@@ -46,7 +46,7 @@ endif
 -%}
 {%- if s and hide != true -%}
 <div
-  class="ps ps-quality ps-quality--{{ s.layout }} ps-quality--{{ s.badge_style }} ps-quality--{{ s.line_color }} ps-quality--{{ s.alignment }}"
+  class="ps ps-quality ps-quality--{{ s.layout }} ps-quality--{{ s.badge_style }} ps-quality--{{ s.line_color }} ps-quality--{{ s.alignment }} ps-quality--{{ s.look | default: 'classic' }}"
   id="ps-{{ block.id }}"
   data-ps-widget="{{ ps_code }}"
   style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"

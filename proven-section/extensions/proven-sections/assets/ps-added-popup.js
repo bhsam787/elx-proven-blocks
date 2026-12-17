@@ -232,7 +232,7 @@ ${itemHtml(item)}<div data-sub>${subtotalHtml(cart)}</div>
       line = item;
       opener = document.activeElement;
       if (!layer) {
-        layer = PS.portal(el, "ps-addp");
+        layer = PS.portal(el, `ps-addp ps-look--${s.look || "classic"}`);
         layer.addEventListener("click", (event) => {
           const target = event.target.closest("[data-close], [data-step], [data-add], a");
           if (!target) return;

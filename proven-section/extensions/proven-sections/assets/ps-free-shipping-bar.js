@@ -34,6 +34,7 @@
     root.classList.toggle("is-empty", total === 0);
     const fill = root.querySelector("[data-ps-ship-fill]");
     if (fill) fill.style.width = `${percent}%`;
+    root.style.setProperty("--ps-p", String(Math.round(percent)));
     root.querySelector('[role="progressbar"]')?.setAttribute("aria-valuenow", String(Math.round(percent)));
     const message = root.querySelector(".ps-ship__msg--progress");
     const template = message?.dataset.template;

@@ -222,3 +222,252 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Design styles (look) */
+/* Toggle: two segments side by side, details open below. */
+.ps-js.ps-sub.ps-look--toggle .ps-sub__cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 6px;
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__card {
+  display: contents;
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__card > * {
+  grid-column: 1;
+  cursor: pointer;
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__card:nth-child(2) > * {
+  grid-column: 2;
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__card:only-child > * {
+  grid-column: 1 / -1;
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__radio {
+  grid-row: 1 / 3;
+  align-self: stretch;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 1.5px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, var(--ps-softer));
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__card:hover .ps-sub__radio {
+  border-color: color-mix(in srgb, var(--ps-accent) 45%, transparent);
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__card.is-on .ps-sub__radio {
+  border-color: var(--ps-accent);
+  background: var(--ps-accent);
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__card.is-on .ps-sub__radio::after {
+  content: none;
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__card:has(input:focus-visible) .ps-sub__radio {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__main,
+.ps-js.ps-sub.ps-look--toggle .ps-sub__price {
+  position: relative;
+  grid-row: 1;
+  justify-items: center;
+  padding: 12px 10px 2px;
+  text-align: center;
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__price {
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px 6px;
+  max-width: none;
+  padding: 2px 10px 12px;
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__title {
+  justify-content: center;
+  font-size: 0.92em;
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__best {
+  font-size: 0.78em;
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__price strong {
+  font-size: 1.12em;
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__card.is-on > .ps-sub__main,
+.ps-js.ps-sub.ps-look--toggle .ps-sub__card.is-on > .ps-sub__price,
+.ps-js.ps-sub.ps-look--toggle .ps-sub__card.is-on .ps-sub__best,
+.ps-js.ps-sub.ps-look--toggle .ps-sub__card.is-on .ps-sub__price s,
+.ps-js.ps-sub.ps-look--toggle .ps-sub__card.is-on .ps-sub__price small {
+  color: var(--ps-accent-ink);
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__card.is-on .ps-sub__badge {
+  background: var(--ps-accent-ink);
+  color: var(--ps-accent);
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__more {
+  grid-row: 3;
+  grid-column: 1 / -1;
+  margin-top: 12px;
+  padding: 0;
+  border-top: 0;
+  cursor: auto;
+}
+.ps-js.ps-sub.ps-look--toggle .ps-sub__benefits {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 6px 14px;
+}
+
+/* Columns: two plan cards next to each other, price big, badge as a tab. */
+.ps-js.ps-sub.ps-look--columns .ps-sub__cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  align-items: stretch;
+  gap: 10px;
+}
+.ps-js.ps-sub.ps-look--columns .ps-sub__cards:has(.ps-sub__badge) {
+  padding-top: 10px;
+}
+.ps-js.ps-sub.ps-look--columns .ps-sub__card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 18px 14px 14px;
+}
+.ps-js.ps-sub.ps-look--columns .ps-sub__radio {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  margin: 0;
+}
+.ps-js.ps-sub.ps-look--columns .ps-sub__main {
+  padding-right: 26px;
+}
+.ps-js.ps-sub.ps-look--columns .ps-sub__badge {
+  position: absolute;
+  top: -11px;
+  left: 12px;
+  padding: 3px 10px;
+}
+.ps-js.ps-sub.ps-look--columns .ps-sub__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 2px 8px;
+  max-width: none;
+  margin-top: auto;
+  text-align: left;
+}
+.ps-js.ps-sub.ps-look--columns .ps-sub__price strong {
+  font-size: 1.4em;
+  line-height: 1.1;
+}
+.ps-js.ps-sub.ps-look--columns .ps-sub__price small {
+  flex-basis: 100%;
+}
+.ps-js.ps-sub.ps-look--columns .ps-sub__more {
+  order: 9;
+  margin-top: 2px;
+}
+.ps-js.ps-sub.ps-look--columns .ps-sub__benefits li {
+  font-size: 0.84em;
+}
+.ps-js.ps-sub.ps-look--columns .ps-sub__freq {
+  display: grid;
+  gap: 4px;
+}
+.ps-js.ps-sub.ps-look--columns .ps-sub__select {
+  width: 100%;
+}
+
+/* Spotlight: the subscription as a feature card with a colour band; one-time as a quiet line. */
+.ps-js.ps-sub.ps-look--spotlight .ps-sub__card:has(input[value="sub"]) {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "main main" "radio price" "more more";
+  align-items: center;
+  gap: 0 10px;
+  overflow: hidden;
+  padding: 0 0 14px;
+}
+.ps-js.ps-sub.ps-look--spotlight .ps-sub__card:has(input[value="sub"]) .ps-sub__main {
+  grid-area: main;
+  margin-bottom: 12px;
+  padding: 12px 15px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-js.ps-sub.ps-look--spotlight .ps-sub__card:has(input[value="sub"]) .ps-sub__best {
+  color: inherit;
+  opacity: 0.85;
+}
+.ps-js.ps-sub.ps-look--spotlight .ps-sub__card:has(input[value="sub"]) .ps-sub__badge {
+  background: var(--ps-accent-ink);
+  color: var(--ps-accent);
+}
+.ps-js.ps-sub.ps-look--spotlight .ps-sub__card:has(input[value="sub"]) .ps-sub__radio {
+  grid-area: radio;
+  margin: 0 0 0 15px;
+}
+.ps-js.ps-sub.ps-look--spotlight .ps-sub__card:has(input[value="sub"]) .ps-sub__price {
+  grid-area: price;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 2px 8px;
+  max-width: none;
+  padding-right: 15px;
+  text-align: left;
+}
+.ps-js.ps-sub.ps-look--spotlight .ps-sub__card:has(input[value="sub"]) .ps-sub__price strong {
+  font-size: 1.35em;
+}
+.ps-js.ps-sub.ps-look--spotlight .ps-sub__card:has(input[value="sub"]) .ps-sub__more {
+  grid-area: more;
+  margin: 12px 15px 0;
+}
+.ps-js.ps-sub.ps-look--spotlight .ps-sub__benefits {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 6px 14px;
+}
+.ps-js.ps-sub.ps-look--spotlight .ps-sub__card:has(input[value="once"]) {
+  align-items: center;
+  padding: 6px 4px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.ps-js.ps-sub.ps-look--spotlight .ps-sub__card:has(input[value="once"]) .ps-sub__radio {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.ps-js.ps-sub.ps-look--spotlight .ps-sub__card:has(input[value="once"]).is-on .ps-sub__radio::after {
+  width: 8px;
+  height: 8px;
+}
+.ps-js.ps-sub.ps-look--spotlight .ps-sub__card:has(input[value="once"]) .ps-sub__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+}
+.ps-js.ps-sub.ps-look--spotlight .ps-sub__card:has(input[value="once"]) .ps-sub__title {
+  font-size: 0.9em;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ps-js.ps-sub.ps-look--spotlight .ps-sub__card:has(input[value="once"]) .ps-sub__best {
+  font-size: 0.8em;
+}
+.ps-js.ps-sub.ps-look--spotlight .ps-sub__card:has(input[value="once"]) .ps-sub__price {
+  font-size: 0.9em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-js.ps-sub.ps-look--toggle .ps-sub__radio {
+    transition: none;
+  }
+}

@@ -151,7 +151,7 @@
 
     function open() {
       if (!layer) {
-        layer = PS.portal(el, "ps-size__layer");
+        layer = PS.portal(el, `ps-size__layer ps-look--${s.look || "classic"}`);
         layer.classList.add("ps-size");
         const title = `${el.id}-title`;
         layer.innerHTML = `<div class="ps-size__backdrop" data-close></div>

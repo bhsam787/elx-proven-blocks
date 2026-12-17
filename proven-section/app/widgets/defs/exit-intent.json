@@ -7,6 +7,30 @@
     },
     {
       "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "split",
+          "label": "Split panel"
+        },
+        {
+          "value": "sheet",
+          "label": "Bottom sheet"
+        },
+        {
+          "value": "ranked",
+          "label": "Top picks list"
+        }
+      ],
+      "default": "classic"
+    },
+    {
+      "type": "select",
       "id": "content",
       "label": "Show",
       "options": [

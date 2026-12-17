@@ -6,6 +6,30 @@
       "content": "Fit"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "gauge",
+          "label": "Gauge"
+        },
+        {
+          "value": "dots",
+          "label": "Dot scale"
+        },
+        {
+          "value": "split",
+          "label": "Score panel"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",

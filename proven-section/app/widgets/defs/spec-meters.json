@@ -6,6 +6,30 @@
       "content": "Heading"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "cards",
+          "label": "Meter cards"
+        },
+        {
+          "value": "gauge",
+          "label": "Half gauges"
+        },
+        {
+          "value": "bars",
+          "label": "Level bars"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading (optional)",

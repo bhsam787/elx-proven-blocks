@@ -7,6 +7,30 @@
     },
     {
       "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "strip",
+          "label": "Slim strip"
+        },
+        {
+          "value": "stack",
+          "label": "Centred card"
+        },
+        {
+          "value": "tab",
+          "label": "Icon tab"
+        }
+      ],
+      "default": "classic"
+    },
+    {
+      "type": "select",
       "id": "mode",
       "label": "Type",
       "options": [

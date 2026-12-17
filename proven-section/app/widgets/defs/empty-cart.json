@@ -6,6 +6,18 @@
       "content": "Message"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        { "value": "classic", "label": "Classic" },
+        { "value": "hero", "label": "Split hero" },
+        { "value": "list", "label": "Compact list" },
+        { "value": "spotlight", "label": "Spotlight" }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "paragraph",
       "content": "Shoppers only see this section while their cart is empty. It hides itself as soon as something is added. Previews and the theme editor always show it."
     },

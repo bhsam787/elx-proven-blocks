@@ -3,7 +3,7 @@ assign ps_v = product.selected_or_first_available_variant
 -%}
 {%- if product != blank -%}
 <div
-  class="ps ps-sticky ps-sticky--desk-{{ s.desktop_position }}"
+  class="ps ps-sticky ps-sticky--desk-{{ s.desktop_position }} ps-sticky--{{ s.look | default: 'classic' }}"
   id="ps-{{ block.id }}"
   data-ps-widget="{{ ps_code }}"
   data-ps-sticky

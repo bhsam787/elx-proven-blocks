@@ -10,6 +10,30 @@
       "content": "Message"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "banner",
+          "label": "Alert banner"
+        },
+        {
+          "value": "cards",
+          "label": "Product cards"
+        },
+        {
+          "value": "split",
+          "label": "Side by side"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",

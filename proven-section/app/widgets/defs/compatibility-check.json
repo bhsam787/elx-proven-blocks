@@ -6,6 +6,30 @@
       "content": "Checker"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "hero",
+          "label": "Big search"
+        },
+        {
+          "value": "split",
+          "label": "Split panel"
+        },
+        {
+          "value": "inline",
+          "label": "Inline bar"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",

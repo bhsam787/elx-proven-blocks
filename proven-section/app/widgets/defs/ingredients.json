@@ -6,6 +6,30 @@
       "content": "Heading"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "index",
+          "label": "Editorial index"
+        },
+        {
+          "value": "mosaic",
+          "label": "Photo mosaic"
+        },
+        {
+          "value": "badges",
+          "label": "Round badges"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "Small label above the heading",

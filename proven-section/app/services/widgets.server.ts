@@ -57,7 +57,7 @@ const EXAMPLE_CODES: [string, string][] = [
  * Default settings for a new widget. A fixed date default would expire (a
  * countdown made next year would hide itself), so date settings start 7 days out.
  */
-function freshDefaults(type: string) {
+export function freshDefaults(type: string) {
   const settings = defaultSettings(type);
   if (typeof settings.end_at === "string" && /^\d{4}-\d{2}-\d{2}/.test(settings.end_at)) {
     const end = new Date(Date.now() + 7 * 864e5);

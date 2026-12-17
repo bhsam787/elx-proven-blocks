@@ -371,3 +371,237 @@ html.ps-size-lock {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Design styles (look). The drawer layer gets the same ps-look class (PS.portal). */
+/* inline: a plain text link under the picker; the drawer becomes a centred
+   dialog on computers and a bottom sheet with a grab handle on phones. */
+.ps-size.ps-look--inline .ps-size__link {
+  display: inline-flex;
+  gap: 8px;
+  width: auto;
+  max-width: 100%;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.ps-size.ps-look--inline .ps-size__icon {
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--ps-accent);
+}
+.ps-size.ps-look--inline .ps-size__text strong {
+  color: var(--ps-accent);
+  text-decoration-color: currentColor;
+}
+.ps-size.ps-look--inline .ps-size__go {
+  display: none;
+}
+.ps-size__layer.ps-look--inline .ps-size__drawer {
+  top: auto;
+  left: 0;
+  max-height: 88vh;
+  width: 100%;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -12px 40px -12px rgb(0 0 0 / 0.35);
+}
+.ps-size__layer.ps-look--inline .ps-size__top {
+  position: relative;
+  padding-top: 26px;
+  border-bottom: 0;
+}
+.ps-size__layer.ps-look--inline .ps-size__top::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 40px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--ps-line);
+  transform: translateX(-50%);
+}
+@media (min-width: 750px) {
+  .ps-size__layer.ps-look--inline .ps-size__drawer {
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    width: min(620px, calc(100% - 48px));
+    max-height: min(760px, calc(100vh - 48px));
+    border-radius: min(var(--ps-radius), 24px);
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.45);
+    transform: translate(-50%, -50%);
+  }
+  .ps-size__layer.ps-look--inline .ps-size__top::before {
+    display: none;
+  }
+  .ps-size__layer.ps-look--inline .ps-size__top {
+    padding-top: 18px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-size__layer.ps-look--inline:not([hidden]) .ps-size__drawer {
+    animation-name: ps-size-up;
+  }
+}
+@keyframes ps-size-up {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+
+/* feature: a tall card with an accent icon tile, two text lines and a round
+   arrow; the drawer gets an accent header band and underline tabs. */
+.ps-size.ps-look--feature .ps-size__link {
+  gap: 14px;
+  padding: 14px 16px;
+  border-color: color-mix(in srgb, var(--ps-accent) 30%, var(--ps-line));
+  background: var(--ps-bg, var(--ps-softer));
+  box-shadow: 0 6px 18px -12px rgb(0 0 0 / 0.3);
+}
+.ps-size.ps-look--feature .ps-size__icon {
+  width: 3em;
+  height: 3em;
+  border-radius: min(var(--ps-radius), 14px);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-size.ps-look--feature .ps-size__text strong {
+  display: block;
+  font-size: 1.08em;
+  text-decoration: none;
+}
+.ps-size.ps-look--feature .ps-size__sub {
+  display: block;
+  margin-top: 2px;
+  white-space: normal;
+}
+.ps-size.ps-look--feature .ps-size__go {
+  box-sizing: content-box;
+  flex: none;
+  padding: 0.45em;
+  border-radius: 50%;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-size__layer.ps-look--feature .ps-size__top {
+  padding: 22px 20px 20px;
+  border-bottom: 0;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-size__layer.ps-look--feature .ps-size__close {
+  background: color-mix(in srgb, var(--ps-accent-ink) 18%, transparent);
+}
+.ps-size__layer.ps-look--feature .ps-size__close:focus-visible {
+  outline-color: var(--ps-accent-ink);
+}
+.ps-size__layer.ps-look--feature .ps-size__tabs {
+  gap: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--ps-line);
+  border-radius: 0;
+  background: none;
+}
+.ps-size__layer.ps-look--feature .ps-size__tabs button {
+  border-radius: 0;
+  box-shadow: inset 0 -2px 0 transparent;
+}
+.ps-size__layer.ps-look--feature .ps-size__tabs [aria-selected="true"] {
+  background: none;
+  box-shadow: inset 0 -3px 0 var(--ps-accent);
+}
+.ps-size__layer.ps-look--feature .ps-size__table tbody tr:nth-child(even) {
+  background: var(--ps-softer);
+}
+.ps-size__layer.ps-look--feature .ps-size__table thead th {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+
+/* pill: a compact outlined pill button; the drawer slides in from the left
+   with a large title and square segmented tabs. */
+.ps-size.ps-look--pill .ps-size__link {
+  display: inline-flex;
+  gap: 8px;
+  width: auto;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 6px 16px 6px 8px;
+  border: 1.5px solid var(--ps-accent);
+  border-radius: 999px;
+  background: var(--ps-bg, transparent);
+  color: var(--ps-accent);
+}
+.ps-size.ps-look--pill .ps-size__link:hover {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-size.ps-look--pill .ps-size__icon {
+  width: 1.9em;
+  height: 1.9em;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+.ps-size.ps-look--pill .ps-size__text strong {
+  text-decoration: none;
+}
+.ps-size.ps-look--pill .ps-size__sub,
+.ps-size.ps-look--pill .ps-size__go {
+  display: none;
+}
+.ps-size__layer.ps-look--pill .ps-size__drawer {
+  right: auto;
+  left: 0;
+  width: min(520px, 100%);
+  box-shadow: 12px 0 40px -12px rgb(0 0 0 / 0.35);
+}
+.ps-size__layer.ps-look--pill .ps-size__top {
+  align-items: flex-start;
+  padding: 26px 20px 10px 24px;
+  border-bottom: 0;
+}
+.ps-size__layer.ps-look--pill .ps-size__title {
+  font-size: 1.7em;
+  line-height: 1.15;
+}
+.ps-size__layer.ps-look--pill .ps-size__body {
+  padding-left: 24px;
+}
+.ps-size__layer.ps-look--pill .ps-size__tabs {
+  gap: 0;
+  padding: 0;
+  border: 1.5px solid var(--ps-accent);
+  border-radius: min(var(--ps-radius), 12px);
+  overflow: hidden;
+  background: none;
+}
+.ps-size__layer.ps-look--pill .ps-size__tabs button {
+  border-radius: 0;
+}
+.ps-size__layer.ps-look--pill .ps-size__tabs [aria-selected="true"] {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  box-shadow: none;
+}
+.ps-size__layer.ps-look--pill .ps-size__tabs button:focus-visible {
+  outline-offset: -4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-size__layer.ps-look--pill:not([hidden]) .ps-size__drawer {
+    animation-name: ps-size-left;
+  }
+}
+@keyframes ps-size-left {
+  from {
+    transform: translateX(-40px);
+    opacity: 0;
+  }
+}
+.ps-size.ps-look--feature .ps-size__icon .ps-icon {
+  width: 1.55em;
+  height: 1.55em;
+  color: var(--ps-accent-ink);
+}

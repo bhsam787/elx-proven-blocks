@@ -7,6 +7,18 @@
     },
     {
       "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        { "value": "classic", "label": "Classic" },
+        { "value": "label", "label": "Return label" },
+        { "value": "timeline", "label": "Side timeline" },
+        { "value": "tiles", "label": "Step tiles" }
+      ],
+      "default": "classic"
+    },
+    {
+      "type": "select",
       "id": "layout",
       "label": "Layout",
       "options": [

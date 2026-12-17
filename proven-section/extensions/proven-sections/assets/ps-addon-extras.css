@@ -335,3 +335,302 @@
     transition: none;
   }
 }
+
+/* Design styles (look) */
+/* Chips: compact pills that wrap, + turns into a tick. */
+.ps-js.ps-addon.ps-look--chips .ps-addon__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__item {
+  min-width: 0;
+  max-width: 100%;
+  border: 1.5px solid var(--ps-line);
+  border-radius: min(calc(var(--ps-radius) * 2.5), 24px);
+  box-shadow: none;
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__wrap:not(.ps-addon--bordered) .ps-addon__item {
+  border-color: transparent;
+  background: var(--ps-softer);
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__item.is-on {
+  border-color: var(--ps-accent);
+  background: var(--ps-soft);
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__label {
+  grid-template-columns: auto auto minmax(0, auto) auto;
+  grid-template-areas: none;
+  gap: 8px;
+  padding: 6px 14px 6px 7px;
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__label:not(:has(.ps-addon__media)) {
+  grid-template-columns: auto minmax(0, auto) auto;
+  padding: 7px 14px 7px 9px;
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__media {
+  grid-area: auto;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__box {
+  position: relative;
+  inset: auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: none;
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__check:not(:checked) + .ps-addon__label .ps-addon__box {
+  border-color: color-mix(in srgb, currentColor 40%, transparent);
+  background: var(--ps-bg, transparent);
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__box::before,
+.ps-js.ps-addon.ps-look--rail .ps-addon__box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__box::after {
+  top: 3px;
+  left: 6.5px;
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__check:checked + .ps-addon__label .ps-addon__box::before,
+.ps-js.ps-addon.ps-look--rail .ps-addon__check:checked + .ps-addon__label .ps-addon__box::before {
+  display: none;
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__body {
+  grid-area: auto;
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__title {
+  font-size: 0.92em;
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__text {
+  display: none;
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__price {
+  grid-area: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 0.86em;
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__extra {
+  padding: 0 14px 8px;
+}
+.ps-js.ps-addon.ps-look--chips .ps-addon__info {
+  margin: -2px 14px 10px !important;
+}
+
+/* Panel: one card, rows with dividers, a switch on the right. */
+.ps-js.ps-addon.ps-look--panel .ps-addon__wrap {
+  --ps-ax-pad: 16px;
+  gap: 0;
+  overflow: hidden;
+  border: 1.5px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__wrap:not(.ps-addon--bordered) {
+  --ps-ax-pad: 0px;
+  border: 0;
+  border-radius: 0;
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__head {
+  padding: 14px var(--ps-ax-pad);
+  border-bottom: 1px solid var(--ps-line);
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon--bordered .ps-addon__head {
+  background: var(--ps-softer);
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__item {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__item + .ps-addon__item {
+  border-top: 1px solid var(--ps-line);
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__item.is-on {
+  background: color-mix(in srgb, var(--ps-accent) 5%, transparent);
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__label {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "media body price box";
+  align-items: center;
+  gap: 12px;
+  padding: 13px var(--ps-ax-pad);
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__label:not(:has(.ps-addon__media)) {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "body price box";
+  padding-top: 13px;
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__media {
+  grid-area: media;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  aspect-ratio: 1;
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__body {
+  grid-area: body;
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__price {
+  grid-area: price;
+  display: grid;
+  justify-items: end;
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__box {
+  grid-area: box;
+  position: relative;
+  inset: auto;
+  width: 40px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__check:not(:checked) + .ps-addon__label .ps-addon__box {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__box::after {
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transform: none;
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__check:checked + .ps-addon__label .ps-addon__box::after {
+  transform: translateX(16px);
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__item.is-out .ps-addon__box {
+  opacity: 0.5;
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__extra {
+  padding: 0 var(--ps-ax-pad) 12px;
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__info {
+  margin: -4px var(--ps-ax-pad) 12px !important;
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__foot {
+  padding: 13px var(--ps-ax-pad);
+  border-top: 1px solid var(--ps-line);
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon--bordered .ps-addon__foot {
+  background: var(--ps-softer);
+}
+.ps-js.ps-addon.ps-look--panel .ps-addon__total b {
+  color: var(--ps-accent);
+}
+
+/* Rail: a swipeable row of tall photo cards, round + in the corner. */
+.ps-js.ps-addon.ps-look--rail .ps-addon__list {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(130px, 36%, 168px);
+  align-items: stretch;
+  gap: 10px;
+  margin: -3px;
+  padding: 3px 3px 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.ps-js.ps-addon.ps-look--rail .ps-addon__item {
+  align-content: start;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+.ps-js.ps-addon.ps-look--rail .ps-addon__wrap:not(.ps-addon--bordered) .ps-addon__item {
+  background: var(--ps-softer);
+}
+.ps-js.ps-addon.ps-look--rail .ps-addon__label {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "media" "body" "price";
+  align-items: start;
+  gap: 6px;
+  padding: 0 0 12px;
+}
+.ps-js.ps-addon.ps-look--rail .ps-addon__label:not(:has(.ps-addon__media)) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "body" "price";
+  padding-top: 54px;
+}
+.ps-js.ps-addon.ps-look--rail .ps-addon__media {
+  grid-area: media;
+  width: 100%;
+  height: auto;
+  margin: 0 0 4px;
+  border-radius: 0;
+  aspect-ratio: 1;
+}
+.ps-js.ps-addon.ps-look--rail .ps-addon__body,
+.ps-js.ps-addon.ps-look--rail .ps-addon__price {
+  padding-inline: 12px;
+}
+.ps-js.ps-addon.ps-look--rail .ps-addon__body {
+  grid-area: body;
+}
+.ps-js.ps-addon.ps-look--rail .ps-addon__price {
+  grid-area: price;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 2px 8px;
+}
+.ps-js.ps-addon.ps-look--rail .ps-addon__box {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  left: auto;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+}
+.ps-js.ps-addon.ps-look--rail .ps-addon__check:not(:checked) + .ps-addon__label .ps-addon__box {
+  border-color: transparent;
+  background: #fff;
+  color: #1a1a1a;
+}
+.ps-js.ps-addon.ps-look--rail .ps-addon__box::before {
+  width: 12px;
+  height: 12px;
+}
+.ps-js.ps-addon.ps-look--rail .ps-addon__box::after {
+  top: 7px;
+  left: 12px;
+}
+.ps-js.ps-addon.ps-look--rail .ps-addon__extra {
+  padding: 0 12px 12px;
+}
+.ps-js.ps-addon.ps-look--rail .ps-addon__variant {
+  width: 100%;
+}
+.ps-js.ps-addon.ps-look--rail .ps-addon__info {
+  margin: -4px 12px 12px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-js.ps-addon.ps-look--panel .ps-addon__box::after {
+    transition: none;
+  }
+}

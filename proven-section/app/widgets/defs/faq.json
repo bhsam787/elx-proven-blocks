@@ -6,6 +6,30 @@
       "content": "Heading"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "numbered",
+          "label": "Numbered index"
+        },
+        {
+          "value": "chat",
+          "label": "Chat bubbles"
+        },
+        {
+          "value": "tiles",
+          "label": "Tile grid"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "Small line above the heading (optional)",

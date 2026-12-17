@@ -6,6 +6,30 @@
       "content": "Content"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "certificate",
+          "label": "Certificate"
+        },
+        {
+          "value": "panel",
+          "label": "Big number"
+        },
+        {
+          "value": "strip",
+          "label": "Slim strip"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "range",
       "id": "days",
       "label": "Days",

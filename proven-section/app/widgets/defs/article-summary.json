@@ -6,6 +6,30 @@
       "content": "Key takeaways"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "rail",
+          "label": "Contents rail"
+        },
+        {
+          "value": "tiles",
+          "label": "Numbered tiles"
+        },
+        {
+          "value": "memo",
+          "label": "Ruled memo"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "title",
       "label": "Title",

@@ -6,6 +6,30 @@
       "content": "WhatsApp number"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "profile",
+          "label": "Profile card"
+        },
+        {
+          "value": "toast",
+          "label": "Compact toast"
+        },
+        {
+          "value": "tab",
+          "label": "Side tab"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "phone",
       "label": "WhatsApp number",

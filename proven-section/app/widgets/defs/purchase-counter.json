@@ -6,6 +6,30 @@
       "content": "Counter"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "stat",
+          "label": "Stat tile"
+        },
+        {
+          "value": "banner",
+          "label": "Banner"
+        },
+        {
+          "value": "tag",
+          "label": "Number tag"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "paragraph",
       "content": "Shows a real, rounded-down number of orders. Set it per product: a number metafield proven.sold, or a tag like “sold:1200”. Products without a number, or below the minimum, show nothing. No live or simulated counters."
     },

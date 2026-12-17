@@ -6,6 +6,30 @@
       "content": "Seals"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "medals",
+          "label": "Medallions"
+        },
+        {
+          "value": "list",
+          "label": "Checklist"
+        },
+        {
+          "value": "ribbon",
+          "label": "Ribbon"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "paragraph",
       "content": "Only show certificates and awards you actually hold."
     },

@@ -148,3 +148,173 @@
   border-radius: var(--ps-radius);
   font-size: 0.85em;
 }
+/* Design styles (look) */
+/* list: a numbered history list of compact rows (two columns when wide) */
+.ps-rv.ps-look--list .ps-rv__list {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: row;
+  gap: 0 28px;
+  overflow: visible;
+  counter-reset: ps-rv-n;
+}
+@container (min-width: 600px) {
+  .ps-rv.ps-look--list .ps-rv__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ps-rv.ps-look--list .ps-rv__item {
+  grid-template-columns: 1.6em 56px minmax(0, 1fr) auto;
+  grid-template-areas: "n m t a" "n m p a";
+  align-items: center;
+  align-content: center;
+  gap: 2px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ps-line);
+  counter-increment: ps-rv-n;
+}
+.ps-rv.ps-look--list .ps-rv__item::before {
+  content: counter(ps-rv-n, decimal-leading-zero);
+  grid-area: n;
+  color: var(--ps-accent);
+  font-size: 0.78em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.ps-rv.ps-look--list .ps-rv__media {
+  grid-area: m;
+  margin: 0;
+  border-radius: calc(var(--ps-radius) * 0.6);
+}
+.ps-rv.ps-look--list .ps-rv__title {
+  grid-area: t;
+  align-self: end;
+  -webkit-line-clamp: 1;
+}
+.ps-rv.ps-look--list .ps-rv__price {
+  grid-area: p;
+  align-self: start;
+}
+.ps-rv.ps-look--list .ps-rv__add {
+  grid-area: a;
+  margin: 0;
+}
+.ps-rv.ps-look--list .ps-rv__head {
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ps-accent);
+}
+/* tiles: photo cards with the name and price on the image (follows row / grid) */
+.ps-rv.ps-look--tiles .ps-rv__item {
+  position: relative;
+  grid-template-rows: 1fr auto auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  overflow: hidden;
+  border-radius: var(--ps-radius);
+  background: var(--ps-softer);
+  color: #fff;
+}
+.ps-rv.ps-look--tiles .ps-rv__media {
+  position: relative;
+  grid-area: 1 / 1 / 4 / 2;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  border-radius: 0;
+}
+.ps-rv.ps-look--tiles .ps-rv__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.68), rgb(0 0 0 / 0) 55%);
+}
+.ps-rv.ps-look--tiles :is(.ps-rv__title, .ps-rv__price, .ps-rv__add) {
+  position: relative;
+  z-index: 1;
+}
+.ps-rv.ps-look--tiles .ps-rv__title {
+  grid-area: 2 / 1;
+  padding: 0 12px;
+  color: #fff;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+.ps-rv.ps-look--tiles .ps-rv__price {
+  grid-area: 3 / 1;
+  padding: 2px 12px 12px;
+  color: #fff;
+}
+.ps-rv.ps-look--tiles .ps-rv__price s {
+  color: rgb(255 255 255 / 0.75);
+}
+.ps-rv.ps-look--tiles .ps-rv__add {
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: end;
+  margin: 10px;
+  border-color: transparent;
+  background: var(--ps-bg, #fff);
+  color: var(--ps-accent);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+}
+.ps-rv.ps-look--tiles .ps-rv__add:is(:hover, .is-added) {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+/* pills: a soft band of small rounded chips (photo, name, price) */
+.ps-rv.ps-look--pills .ps-rv__box {
+  gap: 12px;
+  padding: clamp(14px, 3.4cqi, 22px);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-rv.ps-look--pills .ps-rv__heading {
+  font-size: 1em;
+  letter-spacing: 0.02em;
+}
+.ps-rv.ps-look--pills .ps-rv__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  overflow: visible;
+}
+.ps-rv.ps-look--pills .ps-rv__item {
+  flex: 0 1 260px;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-areas: "m t a" "m p a";
+  align-items: center;
+  align-content: center;
+  gap: 0 10px;
+  max-width: 100%;
+  padding: 5px 6px 5px 5px;
+  border: 1px solid var(--ps-line);
+  border-radius: 999px;
+  background: var(--ps-bg, #fff);
+}
+@container (max-width: 480px) {
+  .ps-rv.ps-look--pills .ps-rv__item {
+    flex-basis: 100%;
+  }
+}
+.ps-rv.ps-look--pills .ps-rv__media {
+  grid-area: m;
+  margin: 0;
+  border-radius: 50%;
+}
+.ps-rv.ps-look--pills .ps-rv__title {
+  grid-area: t;
+  align-self: end;
+  font-size: 0.85em;
+  -webkit-line-clamp: 1;
+}
+.ps-rv.ps-look--pills .ps-rv__price {
+  grid-area: p;
+  align-self: start;
+  font-size: 0.8em;
+}
+.ps-rv.ps-look--pills .ps-rv__add {
+  grid-area: a;
+  min-height: 30px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}

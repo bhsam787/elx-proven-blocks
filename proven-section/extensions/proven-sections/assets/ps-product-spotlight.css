@@ -352,3 +352,210 @@
     transition: none;
   }
 }
+
+/* Design styles (look) */
+/* Photo overlay: a big photo with the buy panel floating over it. */
+.ps-spot.ps-look--overlay .ps-spot__card {
+  gap: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.ps-spot.ps-look--overlay .ps-spot__gallery {
+  position: relative;
+}
+.ps-spot.ps-look--overlay .ps-spot__media {
+  border-radius: var(--ps-radius);
+}
+.ps-spot.ps-look--overlay .ps-spot__thumbs {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  flex-direction: column;
+  max-height: calc(100% - 90px);
+  overflow-y: auto;
+}
+.ps-spot.ps-look--overlay .ps-spot__thumb {
+  width: 46px;
+  border-color: var(--ps-bg, #fff);
+  background: var(--ps-bg, #fff);
+  opacity: 0.85;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+}
+.ps-spot.ps-look--overlay .ps-spot__thumb.is-on {
+  border-color: var(--ps-accent);
+  opacity: 1;
+}
+.ps-spot.ps-look--overlay .ps-spot__info {
+  position: relative;
+  z-index: 1;
+  margin: -64px 12px 0;
+  padding: 20px;
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, #fff);
+  box-shadow: 0 10px 36px rgb(0 0 0 / 0.14);
+}
+@container (min-width: 640px) {
+  .ps-spot.ps-look--overlay .ps-spot__card {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .ps-spot.ps-look--overlay .ps-spot__gallery,
+  .ps-spot.ps-look--overlay .ps-spot__info {
+    grid-area: 1 / 1;
+  }
+  .ps-spot.ps-look--overlay .ps-spot__gallery {
+    min-height: clamp(460px, 62cqi, 640px);
+  }
+  .ps-spot.ps-look--overlay .ps-spot__image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .ps-spot.ps-look--overlay .ps-spot__thumbs {
+    top: auto;
+    right: auto;
+    bottom: 16px;
+    left: 16px;
+    flex-direction: row;
+    max-width: calc(100% - 32px);
+  }
+  .ps-spot.ps-look--overlay .ps-spot__info {
+    justify-self: end;
+    align-self: end;
+    width: min(420px, 50%);
+    margin: 28px;
+    padding: clamp(20px, 3cqi, 30px);
+  }
+  .ps-spot.ps-look--overlay .ps-spot--right .ps-spot__info {
+    justify-self: start;
+  }
+  .ps-spot.ps-look--overlay .ps-spot--right .ps-spot__thumbs {
+    right: 16px;
+    left: auto;
+  }
+}
+
+/* Centered column: name and price first, then photo and buying, all centered. */
+.ps-spot.ps-look--centered .ps-spot__card {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.ps-spot.ps-look--centered .ps-spot__info {
+  display: contents;
+}
+.ps-spot.ps-look--centered .ps-spot__card > *,
+.ps-spot.ps-look--centered .ps-spot__info > * {
+  width: min(100%, 560px);
+  min-width: 0;
+}
+.ps-spot.ps-look--centered .ps-spot__eyebrow {
+  order: -3;
+}
+.ps-spot.ps-look--centered .ps-spot__title {
+  order: -2;
+  margin: 0;
+  font-size: clamp(1.6em, 6cqi, 2.6em);
+  line-height: 1.12;
+}
+.ps-spot.ps-look--centered .ps-spot__price {
+  order: -1;
+  justify-content: center;
+}
+.ps-spot.ps-look--centered .ps-spot__gallery {
+  order: 0;
+  margin: 8px 0 4px;
+}
+.ps-spot.ps-look--centered .ps-spot__thumbs {
+  justify-content: center;
+}
+.ps-spot.ps-look--centered .ps-spot__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.ps-spot.ps-look--centered .ps-spot__highlight {
+  align-items: center;
+  padding: 5px 12px 5px 8px;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  font-size: 0.88em;
+}
+.ps-spot.ps-look--centered .ps-spot__highlight::before {
+  margin-top: -0.15em;
+}
+.ps-spot.ps-look--centered .ps-spot__option {
+  justify-items: center;
+}
+.ps-spot.ps-look--centered .ps-spot__label {
+  margin-inline: auto;
+}
+.ps-spot.ps-look--centered .ps-spot__values {
+  justify-content: center;
+}
+.ps-spot.ps-look--centered .ps-spot__link {
+  width: auto;
+}
+
+/* Compact row: a small photo beside a tight buy panel. */
+.ps-spot.ps-look--compact .ps-spot__card {
+  grid-template-columns: clamp(96px, 28cqi, 220px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(14px, 3cqi, 28px);
+  padding: clamp(12px, 2.5cqi, 22px);
+}
+.ps-spot.ps-look--compact .ps-spot__gallery {
+  order: 0;
+}
+.ps-spot.ps-look--compact .ps-spot__thumbs {
+  display: none;
+}
+.ps-spot.ps-look--compact .ps-spot__badge {
+  top: 6px;
+  left: 6px;
+  padding: 2px 8px;
+  font-size: 0.7em;
+}
+.ps-spot.ps-look--compact .ps-spot__info {
+  gap: 8px;
+}
+.ps-spot.ps-look--compact .ps-spot__eyebrow {
+  font-size: 0.7em;
+}
+.ps-spot.ps-look--compact .ps-spot__title {
+  margin: 0;
+  font-size: clamp(1.08em, 3.4cqi, 1.45em);
+}
+.ps-spot.ps-look--compact .ps-spot__now {
+  font-size: 1.05em;
+}
+.ps-spot.ps-look--compact .ps-spot__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.ps-spot.ps-look--compact .ps-spot__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  font-size: 0.86em;
+}
+.ps-spot.ps-look--compact .ps-spot__value > span {
+  min-width: 38px;
+  min-height: 34px;
+  padding: 4px 11px;
+  font-size: 0.85em;
+}
+.ps-spot.ps-look--compact .ps-spot__buy {
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.ps-spot.ps-look--compact .ps-spot__btn {
+  min-width: 150px;
+  min-height: 44px;
+}

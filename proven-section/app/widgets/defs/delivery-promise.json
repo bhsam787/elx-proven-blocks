@@ -6,6 +6,30 @@
       "content": "Message"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "ticket",
+          "label": "Ticket stub"
+        },
+        {
+          "value": "timeline",
+          "label": "Vertical timeline"
+        },
+        {
+          "value": "chip",
+          "label": "Compact chip"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "message",
       "label": "Message",

@@ -6,6 +6,30 @@
       "content": "Heading"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "cards",
+          "label": "Progress cards"
+        },
+        {
+          "value": "bars",
+          "label": "Growth bars"
+        },
+        {
+          "value": "zigzag",
+          "label": "Zigzag path"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "Small line above the heading (optional)",

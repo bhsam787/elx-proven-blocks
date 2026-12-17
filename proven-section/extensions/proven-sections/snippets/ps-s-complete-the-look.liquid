@@ -2,7 +2,7 @@
 assign limit = s.limit | plus: 0
 -%}
 <div
-  class="ps ps-ctl ps-ctl--{{ s.layout }}"
+  class="ps ps-ctl ps-ctl--{{ s.layout }} ps-ctl--{{ s.look | default: 'classic' }}"
   id="ps-{{ block.id }}"
   data-ps-widget="{{ ps_code }}"
   data-ps-ctl

@@ -155,3 +155,104 @@ html.ps-cheer-hold :is(cart-drawer, cart-notification, cart-drawer-component, #C
   visibility: hidden !important;
   opacity: 0 !important;
 }
+
+/* Design styles (look) */
+/* Banner: a full-width notice with an accent edge, a square icon and the
+   message over the subline. */
+.ps-look--banner .ps-cheer__pill {
+  gap: 14px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--ps-cheer-ok);
+  border-radius: calc(min(var(--ps-radius), 24px) * 0.5);
+  background: var(--ps-bg, color-mix(in srgb, var(--ps-cheer-ok) 8%, #fff));
+}
+.ps-look--banner .ps-cheer__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: calc(min(var(--ps-radius), 24px) * 0.5);
+}
+.ps-look--banner .ps-cheer__text {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.ps-look--banner .ps-cheer__msg {
+  font-size: 1.05em;
+}
+.ps-look--banner .ps-cheer__burst {
+  left: 34px;
+}
+
+/* Centred stamp: a big ringed tick on top, the message centred under it,
+   in a dashed frame. */
+.ps-look--stamp .ps-cheer__pill {
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 16px 16px;
+  border: 1.5px dashed color-mix(in srgb, var(--ps-cheer-ok) 55%, transparent);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, color-mix(in srgb, var(--ps-cheer-ok) 6%, #fff));
+  text-align: center;
+}
+.ps-look--stamp .ps-cheer__icon {
+  width: 44px;
+  height: 44px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--ps-cheer-ok) 18%, transparent);
+}
+.ps-look--stamp .ps-cheer__check {
+  width: 22px;
+  height: 22px;
+}
+.ps-look--stamp .ps-cheer__text {
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.ps-look--stamp .ps-cheer__msg {
+  font-size: 1.15em;
+}
+.ps-look--stamp .ps-cheer__burst {
+  top: 40px;
+  left: 50%;
+}
+
+/* Speech bubble: a compact filled bubble pointing at the Add to cart
+   button (down when above it, up when below). */
+.ps-cheer.ps-look--bubble.is-shown {
+  margin-block: 14px;
+}
+.ps-look--bubble .ps-cheer__pill {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 9px 16px 9px 9px;
+  border-radius: min(var(--ps-radius), 18px);
+  background: var(--ps-bg, var(--ps-cheer-ok));
+  color: var(--ps-text, var(--ps-accent-ink));
+  box-sizing: border-box;
+  box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.45);
+}
+.ps-look--bubble .ps-cheer__pill::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.ps-cheer--below.ps-look--bubble .ps-cheer__pill::after {
+  top: -6px;
+  bottom: auto;
+}
+.ps-look--bubble .ps-cheer__icon {
+  width: 26px;
+  height: 26px;
+  background: var(--ps-text, var(--ps-accent-ink));
+  color: var(--ps-bg, var(--ps-cheer-ok));
+}
+.ps-look--bubble .ps-cheer__sub {
+  opacity: 0.8;
+}

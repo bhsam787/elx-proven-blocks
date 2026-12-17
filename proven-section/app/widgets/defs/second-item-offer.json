@@ -6,6 +6,30 @@
       "content": "Offer"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "pair",
+          "label": "Centered pair"
+        },
+        {
+          "value": "stamp",
+          "label": "Coupon ticket"
+        },
+        {
+          "value": "strip",
+          "label": "Slim strip"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "paragraph",
       "content": "This section explains your offer, it doesn't create it. Set up the matching automatic discount in Shopify (Discounts → Create discount → “Amount off products” or “Buy X get Y”), so the saving really applies at checkout."
     },

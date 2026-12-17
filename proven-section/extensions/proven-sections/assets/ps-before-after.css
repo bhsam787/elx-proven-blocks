@@ -225,3 +225,148 @@
   .ps-ba__label--before { inset-inline-start: 10px; }
   .ps-ba__label--after { inset-inline-end: 10px; }
 }
+
+/* Design styles (look) */
+/* panel: one joined box, the text on a solid accent panel beside the photos. */
+.ps-ba.ps-look--panel .ps-ba__wrap {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: var(--ps-radius);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-ba.ps-look--panel .ps-ba__intro {
+  justify-content: center;
+  align-items: flex-start;
+  margin: 0;
+  max-width: none;
+  padding: clamp(24px, 5cqi, 56px);
+  text-align: start;
+}
+.ps-ba.ps-look--panel .ps-ba__intro::before {
+  content: "";
+  width: 34px;
+  height: 34px;
+  margin-bottom: 6px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: conic-gradient(currentColor 0 50%, transparent 0);
+}
+.ps-ba.ps-look--panel .ps-ba__heading { color: inherit; }
+.ps-ba.ps-look--panel .ps-ba__text { color: color-mix(in srgb, var(--ps-accent-ink) 82%, transparent); }
+.ps-ba.ps-look--panel .ps-ba__btn { background: var(--ps-accent-ink); color: var(--ps-accent) !important; }
+.ps-ba.ps-look--panel .ps-ba__btn:focus-visible { outline-color: var(--ps-accent-ink); }
+.ps-ba.ps-look--panel .ps-ba__pairs { padding: clamp(10px, 1.6cqi, 14px); }
+.ps-ba.ps-look--panel .ps-ba__intro + .ps-ba__pairs { padding-top: 0; }
+.ps-ba.ps-look--panel .ps-ba__pair { max-width: none; }
+.ps-ba.ps-look--panel .ps-ba__stage { border-radius: max(0px, calc(var(--ps-radius) - 6px)); }
+.ps-ba.ps-look--panel .ps-ba__caption { padding-inline: 4px; color: color-mix(in srgb, var(--ps-accent-ink) 78%, transparent); }
+.ps-ba.ps-look--panel.ps-ba--row .ps-ba__pairs { scrollbar-color: color-mix(in srgb, var(--ps-accent-ink) 40%, transparent) transparent; }
+@container (min-width: 760px) {
+  .ps-ba.ps-look--panel.ps-ba--t-left .ps-ba__wrap,
+  .ps-ba.ps-look--panel.ps-ba--t-right .ps-ba__wrap { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+  .ps-ba.ps-look--panel.ps-ba--t-left .ps-ba__intro + .ps-ba__pairs,
+  .ps-ba.ps-look--panel.ps-ba--t-right .ps-ba__intro + .ps-ba__pairs { padding-top: clamp(10px, 1.6cqi, 14px); }
+  .ps-ba.ps-look--panel.ps-ba--t-left .ps-ba__intro,
+  .ps-ba.ps-look--panel.ps-ba--t-right .ps-ba__intro { padding-inline: clamp(28px, 5cqi, 56px); }
+  .ps-ba.ps-look--panel.ps-ba--t-above .ps-ba__intro { align-items: center; text-align: center; }
+}
+
+/* zigzag: intro centred on top, then one row per pair (photo + numbered
+   caption), alternating sides. */
+.ps-ba.ps-look--zigzag .ps-ba__wrap { grid-template-columns: minmax(0, 1fr); }
+.ps-ba.ps-look--zigzag .ps-ba__intro { order: 0; align-items: center; max-width: 44rem; margin-inline: auto; padding: 0; text-align: center; }
+.ps-ba.ps-look--zigzag .ps-ba__pairs {
+  display: grid;
+  gap: clamp(28px, 5cqi, 64px);
+  overflow: visible;
+  padding-bottom: 0;
+  counter-reset: psba;
+}
+.ps-ba.ps-look--zigzag .ps-ba__pair {
+  flex: none;
+  width: 100%;
+  max-width: none;
+  gap: 14px;
+  align-items: center;
+  counter-increment: psba;
+}
+.ps-ba.ps-look--zigzag .ps-ba__caption {
+  display: grid;
+  gap: 8px;
+  color: inherit;
+  font-size: clamp(1.02em, 2.4cqi, 1.3em);
+  font-weight: 550;
+  line-height: 1.4;
+}
+.ps-ba.ps-look--zigzag .ps-ba__caption::before {
+  content: counter(psba, decimal-leading-zero);
+  justify-self: start;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--ps-accent);
+  color: var(--ps-accent);
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.ps-ba.ps-look--zigzag .ps-ba__pair:not(:has(.ps-ba__caption)) { max-width: var(--ps-ba-max); margin-inline: auto; }
+@container (min-width: 640px) {
+  .ps-ba.ps-look--zigzag .ps-ba__pair:has(.ps-ba__caption) { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 5cqi, 64px); }
+  .ps-ba.ps-look--zigzag .ps-ba__pair:nth-child(even):has(.ps-ba__caption) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .ps-ba.ps-look--zigzag .ps-ba__pair:nth-child(even) .ps-ba__stage { order: 2; }
+  .ps-ba.ps-look--zigzag .ps-ba__caption { max-width: 30ch; }
+}
+
+/* legend: each pair framed like a print, labels moved under the photo as a
+   before/after legend (never hidden by the handle). */
+.ps-ba.ps-look--legend .ps-ba__wrap { grid-template-columns: minmax(0, 1fr); }
+.ps-ba.ps-look--legend .ps-ba__intro { order: 0; align-items: center; max-width: 44rem; margin-inline: auto; padding: 0; text-align: center; }
+.ps-ba.ps-look--legend.ps-ba--row .ps-ba__pairs { padding: 2px 2px 10px; }
+.ps-ba.ps-look--legend .ps-ba__pair {
+  box-sizing: border-box;
+  align-content: start;
+  gap: 12px;
+  padding: clamp(10px, 2cqi, 16px);
+  border: 1px solid var(--ps-line);
+  border-radius: calc(var(--ps-radius) + 6px);
+  background: color-mix(in srgb, currentColor 3%, var(--ps-bg, transparent));
+  box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.45);
+}
+.ps-ba.ps-look--legend .ps-ba__stage { overflow: visible; background: none; }
+.ps-ba.ps-look--legend .ps-ba__img { border-radius: var(--ps-radius); background: var(--ps-soft); }
+.ps-ba.ps-look--legend .ps-ba__stage:has(.ps-ba__label) { margin-bottom: 3.1em; }
+.ps-ba.ps-look--legend .ps-ba__label {
+  top: calc(100% + 10px);
+  bottom: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(50% - 8px);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ps-muted);
+  align-items: flex-start;
+  font-size: 0.8em;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ps-ba.ps-look--legend .ps-ba__label--before { inset-inline: 0 auto; }
+.ps-ba.ps-look--legend .ps-ba__label--after { inset-inline: auto 0; color: inherit; }
+.ps-ba.ps-look--legend .ps-ba__label::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid currentColor;
+  margin-top: 0.2em;
+  border-radius: 50%;
+}
+.ps-ba.ps-look--legend .ps-ba__label--after::before { border-color: var(--ps-accent); background: var(--ps-accent); }
+.ps-ba.ps-look--legend .ps-ba__label.is-off { opacity: 1; }
+.ps-ba.ps-look--legend .ps-ba__caption { padding-top: 10px; border-top: 1px solid var(--ps-line); }
