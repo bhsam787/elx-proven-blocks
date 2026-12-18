@@ -1119,6 +1119,12 @@ export const THEME_BLOCK_NAME = "ELX Proven Section";
  * Proven Section block at the section's usual target. The merchant then
  * pastes the widget ID into the block.
  */
+/** "Add to theme" for another template, e.g. a product-page section on the home page ("index"). */
+export function addToThemeUrlFor(shop: string, apiKey: string, template: string, target = "newAppsSection") {
+  const params = new URLSearchParams({ template, addAppBlockId: `${apiKey}/${THEME_BLOCK_HANDLE}`, target });
+  return `https://${shop}/admin/themes/current/editor?${params.toString()}`;
+}
+
 export function addToThemeUrl(shop: string, apiKey: string, section: SectionDef) {
   const params = new URLSearchParams({
     template: section.template,

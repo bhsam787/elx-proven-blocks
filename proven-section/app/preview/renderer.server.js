@@ -470,8 +470,8 @@ async function renderBlockHtml(handle, { settings = {}, context = sampleContext(
   };
   const block = { id: `preview-${handle}`, type: "proven-section", shopify_attributes: "", settings: { widget_id: code } };
   let scope = { ...context, app, block };
-  // Like the storefront: every type sees the product's variants.
-  if (!context.product?.variants?.length) {
+  // Like the storefront: every type sees the product's variants (pages without a product excepted).
+  if (!context.noProduct && !context.product?.variants?.length) {
     scope = { ...scope, product: { ...context.product, variants: sampleVariants(context), options: [context.option?.[0] ?? "Title"], tags: [] } };
   }
   // Shopify objects (shop, cart, request, routes…) are global: snippets see them too.
@@ -552,6 +552,31 @@ a{color:inherit}
 .pdp__atc.is-busy{opacity:.6}
 .pdp__desc{color:#6a6672;font-size:13.5px}
 .cart{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.plp{max-width:1100px;margin:0 auto;display:grid;gap:16px}
+.plp h1{margin:0;font-size:26px;letter-spacing:-.02em}
+.plp__count{margin:-10px 0 0;color:#6a6672;font-size:13.5px}
+.plp__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:18px}
+.plp__card{display:grid;gap:4px;text-decoration:none;font-size:14px}
+.plp__card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#f4f3f5}
+.plp__card s{color:#8b8792}
+.home__hero{display:grid;align-items:end;min-height:300px;padding:32px;border-radius:14px;background:#2b2a2e center/cover no-repeat;color:#fff}
+.home__hero>div{display:grid;gap:10px;justify-items:start;max-width:420px}
+.home__hero small{text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+.home__hero h1{margin:0;font-size:34px;letter-spacing:-.02em;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.home__hero .pdp__atc{padding:12px 22px;text-decoration:none}
+.home__h2{margin:8px 0 0;font-size:20px}
+.search__box{display:flex;justify-content:space-between;align-items:center;max-width:520px;padding:10px 12px 10px 16px;border:1px solid #d9d7dc;border-radius:10px}
+.search__box b{padding:6px 14px;border-radius:8px;background:#1c1b1f;color:#fff;font-size:13px}
+.blog__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px}
+.blog__card{display:grid;gap:6px;text-decoration:none;font-size:14px}
+.blog__card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:#f4f3f5}
+.blog__card small{color:#6a6672}
+.blog__card span{color:#6a6672}
+.article{max-width:720px;margin:0 auto;display:grid;gap:14px;font-size:15.5px;line-height:1.65}
+.article small{color:#6a6672}
+.article h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em}
+.article img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;border-radius:12px}
+.article p{margin:0}
 .cart h1{margin:0;font-size:24px;letter-spacing:-.02em}
 .cart__line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
 .cart__line>span{display:grid;gap:2px}
@@ -657,6 +682,68 @@ function cartLines(context) {
     .join("");
 }
 
+/** Page types the editor can preview a section on, and the stage each uses. */
+const PAGE_STAGES = { product: "product", collection: "collection", cart: "cart", index: "home", search: "search", blog: "blog", article: "article", page: "page" };
+
+/** Demo product cards (collection, search, home). */
+function productGrid(context, count) {
+  const money = (cents) => moneyIn(context, cents);
+  const pool = context.recommendations?.products ?? [];
+  const items = [...pool, ...pool].slice(0, count);
+  return `<div class="plp__grid">${items
+    .map(
+      (item) =>
+        `<a class="plp__card" href="#"><img src="${imageSrc(item.featured_image)}" alt="" width="400" height="400"><b>${esc(item.title)}</b><span>${money(item.price)}${item.compare_at_price > item.price ? ` <s>${money(item.compare_at_price)}</s>` : ""}</span></a>`,
+    )
+    .join("")}</div>`;
+}
+
+const pageBlock = (blockHtml, highlight) => (blockHtml ? `<div class="${highlight ? "ps-highlight" : ""}">${blockHtml}</div>` : "");
+
+/** A collection page (PLP): title, the section, then a product grid. */
+function collectionStage(context, blockHtml, highlight) {
+  const title = context.collection?.title ?? "All products";
+  return `<div class="plp"><h1>${esc(title)}</h1><p class="plp__count">8 products</p>${pageBlock(blockHtml, highlight)}${productGrid(context, 8)}</div>`;
+}
+
+/** The home page: hero banner, the section, best sellers. */
+function homeStage(context, blockHtml, highlight) {
+  return `<div class="plp"><div class="home__hero" style="background-image:url('${photo(["demo/slide-1.jpg"], "home-hero")}')"><div><small>New season</small><h1>Merino for every day</h1><a href="#" class="pdp__atc">Shop new in</a></div></div>${pageBlock(blockHtml, highlight)}<h2 class="home__h2">Best sellers</h2>${productGrid(context, 4)}</div>`;
+}
+
+/** Search results: the query, the section, matching products. */
+function searchStage(context, blockHtml, highlight) {
+  return `<div class="plp"><h1>Search results</h1><div class="search__box"><span>merino</span><b>Search</b></div><p class="plp__count">6 results for “merino”</p>${pageBlock(blockHtml, highlight)}${productGrid(context, 6)}</div>`;
+}
+
+const POSTS = [
+  ["How to care for merino", "demo/blog-1.jpg", "Wash cold, dry flat and your merino keeps its shape for years."],
+  ["Layering for cold mornings", "demo/blog-2.jpg", "Three layers that keep you warm without the bulk."],
+  ["Where our wool comes from", "demo/blog-3.jpg", "A visit to the farms behind every Northwind piece."],
+];
+
+/** A blog page: the blog title, the section, post cards. */
+function blogStage(context, blockHtml, highlight) {
+  return `<div class="plp"><h1>Journal</h1><p class="plp__count">Stories, guides and care tips</p>${pageBlock(blockHtml, highlight)}<div class="blog__grid">${POSTS.map(
+    ([title, file, text], index) =>
+      `<a class="blog__card" href="#"><img src="${photo([file], `post-${index}`)}" alt="" width="600" height="400"><small>${index + 3} min read</small><b>${esc(title)}</b><span>${esc(text)}</span></a>`,
+  ).join("")}</div></div>`;
+}
+
+/** An article: title, byline, text, the section in the flow of the text. */
+function articleStage(context, blockHtml, highlight) {
+  const [title, file] = POSTS[0];
+  return `<article class="article"><small>Journal · 4 min read</small><h1>${esc(title)}</h1><img src="${photo([file], "post-0")}" alt="" width="900" height="500"><p>Merino is naturally soft, breathable and resists odour, so it needs less washing than you might think. A good airing between wears is often enough.</p><p>When it is time to wash, use a cold, gentle cycle with a wool detergent, then dry it flat in the shade.</p>${pageBlock(blockHtml, highlight)}<p>Store your knits folded rather than hung, and they keep their shape season after season.</p></article>`;
+}
+
+/** A content page (About us, FAQ…): title and text with the section. */
+function contentPageStage(context, blockHtml, highlight) {
+  return `<article class="article"><h1>About us</h1><p>${esc(context.shop?.name ?? "Northwind")} makes everyday basics from merino wool: soft, warm in winter, cool in summer, and made to last.</p><p>We work with a small number of farms and mills, and we ship every order carbon-neutral.</p>${pageBlock(blockHtml, highlight)}<p>Questions? Our team answers within one working day.</p></article>`;
+}
+
+/** Builders of the demo pages the editor's page picker adds. */
+const PAGE_BUILDERS = { collection: collectionStage, home: homeStage, search: searchStage, blog: blogStage, article: articleStage, page: contentPageStage };
+
 function cartStage(context, blockHtml, highlight) {
   const money = (cents) => moneyIn(context, cents);
   return `<div class="cart"><h1>Your cart</h1><div data-demo-lines>${cartLines(context)}</div><div class="${highlight ? "ps-highlight" : ""}">${blockHtml}</div><div class="cart__total"><span>Subtotal</span><span data-demo-subtotal>${money(context.cart.total_price)}</span></div><a href="/checkout" class="pdp__atc" data-demo-checkout>Check out</a></div>`;
@@ -693,10 +780,24 @@ const CART_DRAWER = `<div class="demo-drawer cart-drawer" id="CartDrawer" hidden
  */
 /**
  * @param {string} handle
- * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, highlight?: boolean, assetBase?: string, css?: string, interactive?: boolean, thumb?: boolean }} [options]
+ * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, page?: string, highlight?: boolean, assetBase?: string, css?: string, interactive?: boolean, thumb?: boolean }} [options]
  *   css: the widget's custom CSS, already scoped to data-ps-widget="PREVIEW".
  */
-export async function previewDocument(handle, { settings = {}, context = sampleContext(), stage = "product", highlight = false, assetBase = "/", css = "", interactive = false, thumb = false } = {}) {
+export async function previewDocument(handle, { settings = {}, context: given = sampleContext(), stage: givenStage = "product", page = "", highlight = false, assetBase = "/", css = "", interactive = false, thumb = false } = {}) {
+  // `page`: preview on another page type (editor's page picker). Like the
+  // storefront, pages other than product pages have no product.
+  let context = given;
+  let stage = givenStage;
+  if (page && PAGE_STAGES[page]) {
+    stage = PAGE_STAGES[page];
+    const collection = page === "collection" ? (given.collections?.[0] ?? { handle: "all", title: "All products" }) : undefined;
+    context = {
+      ...given,
+      ...(page === "product" ? {} : { product: undefined, noProduct: true }),
+      ...(collection ? { collection } : {}),
+      request: { ...given.request, page_type: page },
+    };
+  }
   const { html, schema } = await renderBlockHtml(handle, { settings, context, css });
   const { css: assetCss, js } = blockAssets(schema);
   const head = PAGE_HEAD(context);
@@ -704,6 +805,7 @@ export async function previewDocument(handle, { settings = {}, context = sampleC
   let body;
   if (stage === "product") body = `${head}<main class="stage">${productStage(context, html, highlight)}</main>${foot}`;
   else if (stage === "mini") body = `<div class="stage stage--bare">${miniStage(context, html)}</div>`;
+  else if (PAGE_BUILDERS[stage]) body = `${head}<main class="stage">${PAGE_BUILDERS[stage](context, html, highlight)}</main>${foot}`;
   else if (stage === "cart") body = `${head}<main class="stage">${cartStage(context, html, highlight)}</main>${foot}`;
   else if (stage === "header") body = `<div class="${highlight ? "ps-highlight ps-highlight--flush" : ""}">${html}</div>${head}<main class="stage">${productStage(context, "", false)}</main>${foot}`;
   else if (stage === "section") body = `${head}<main class="stage"><div class="section-page${highlight ? " ps-highlight" : ""}">${html}</div></main>${foot}`;
@@ -741,7 +843,7 @@ export async function previewDocument(handle, { settings = {}, context = sampleC
   const absolute = (text) => text.replace(/(["'(\s,])samples\//g, `$1${imgBase}`);
   body = absolute(body);
   const previewJson = absolute(data);
-  const demo = interactive ? `<script>window.PS_DEMO=${absolute(JSON.stringify(demoData(context)).replace(/</g, "\\u003c"))};</script><script>${readDemoRuntime()}</script>` : STORE_FETCH_STUB;
+  const demo = interactive ? `<script>window.PS_DEMO=${absolute(JSON.stringify(demoData(given)).replace(/</g, "\\u003c"))};</script><script>${readDemoRuntime()}</script>` : STORE_FETCH_STUB;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${STAGE_CSS}</style><style>${assetCss}</style></head><body class="${interactive ? "is-demo" : ""}">${body}<script>window.PS_PREVIEW_DATA=${previewJson};</script>${demo}<script>${js}</script></body></html>`;
 }
 

@@ -1,7 +1,13 @@
 import { useState } from "react";
 import { PolarisField, Press } from "./SettingsForm";
+import type { PageKind } from "../sections/catalog";
+import { AddToThemeLink } from "../components/WidgetId";
 import {
   describePlacement,
+  effectivePlacement,
+  lockReason,
+  REQUIRED_PAGES,
+  suggestedPages,
   hasItemRules,
   hasRules,
   PAGE_TYPES,
@@ -140,12 +146,28 @@ export function PlacementPanel({
   place,
   onChange,
   knownTags,
+  type,
+  madeFor,
+  code,
+  themeLinks,
 }: {
+  code: string;
+  /** Theme editor deep links that add the ELX block to each template ("all": header group). */
+  themeLinks: { page: string; label: string; url: string }[];
   place: Placement;
   onChange: (next: Placement, label: string) => void;
   knownTags: string[];
+  type: string;
+  madeFor?: PageKind;
 }) {
   const pages = place.pages ?? [];
+  // Locked sections only show on their own pages; the others are suggested theirs.
+  const required = REQUIRED_PAGES[type];
+  const shown = effectivePlacement(place, type);
+  const shownPages = shown.pages ?? [];
+  const suggested = required ? [] : suggestedPages(madeFor);
+  const leftSuggested = suggested.length > 0 && pages.length > 0 && !suggested.some((page) => pages.includes(page));
+  const pageLabel = (page: PageType) => PAGE_TYPES.find((item) => item.value === page)?.label.toLowerCase() ?? page;
   const set = (patch: Partial<Placement>, label: string) => onChange({ ...place, ...patch }, label);
 
   const pickCollections = async () => {
@@ -198,10 +220,10 @@ export function PlacementPanel({
           </s-button>
         )}
         <s-stack gap="base">
-          <s-banner tone={hasRules(place) ? "info" : undefined}>
+          <s-banner tone={hasRules(shown) ? "info" : undefined}>
             <s-text type="strong">Shows on: </s-text>
-            {describePlacement(place)}
-            {hasRules(place) && (
+            {describePlacement(shown)}
+            {hasRules(shown) && (
               <>
                 {" "}
                 <s-text color="subdued">(in the theme editor, a hidden section shows a short note instead)</s-text>
@@ -211,16 +233,29 @@ export function PlacementPanel({
 
           <s-stack gap="small-200">
             <s-text type="strong">Page types</s-text>
+            {required && (
+              <s-banner tone="info">
+                <s-text type="strong">Only on {required.map(pageLabel).join(" and ")}. </s-text>
+                {lockReason(type)}
+              </s-banner>
+            )}
             <div className="pve-presets" role="group" aria-label="Page types">
               {PAGE_TYPES.map((page) => {
-                const on = pages.includes(page.value);
+                const on = required ? shownPages.includes(page.value) : pages.includes(page.value);
+                // Locked: other page types can't be picked; with one page type, it can't be turned off.
+                const fixed = required && (!required.includes(page.value) || required.length === 1);
                 return (
                   <Press
                     key={page.value}
                     pressed={on}
+                    disabled={fixed || undefined}
                     onPress={() =>
                       set(
-                        { pages: on ? pages.filter((item) => item !== page.value) : [...pages, page.value as PageType] },
+                        {
+                          pages: on
+                            ? (required ? shownPages : pages).filter((item) => item !== page.value)
+                            : [...(required ? shownPages : pages), page.value as PageType],
+                        },
                         page.label,
                       )
                     }
@@ -230,7 +265,13 @@ export function PlacementPanel({
                 );
               })}
             </div>
-            <s-text color="subdued">None picked: every page where you add the block.</s-text>
+            {!required && <s-text color="subdued">None picked: every page where you add the block.</s-text>}
+            {leftSuggested && (
+              <s-banner tone="warning">
+                This section was made for {suggested.map(pageLabel).join(" and ")}, and that&apos;s where it won its A/B
+                tests. It works elsewhere too, but results may differ.
+              </s-banner>
+            )}
           </s-stack>
 
           <s-divider />
@@ -272,7 +313,7 @@ export function PlacementPanel({
             onChange={(productTags) => set({ productTags }, "Product tags")}
           />
 
-          {hasItemRules(place) && pages.length > 0 && !pages.some((page) => page === "product" || page === "collection") && (
+          {hasItemRules(place) && shownPages.length > 0 && !shownPages.some((page) => page === "product" || page === "collection") && (
             <s-banner tone="warning">
               The picked page types have no product, so with product rules this section shows nowhere. Add Product pages or
               Collection pages.
@@ -280,6 +321,34 @@ export function PlacementPanel({
           )}
         </s-stack>
       </s-section>
+
+      {themeLinks.length > 0 && (
+        <s-section heading="Add it to your theme">
+          <s-stack gap="base">
+            <s-paragraph color="subdued">
+              One click per page: your theme editor opens on that page with the ELX block added. Paste the ID {code} into
+              it and save. Save your changes here first.
+              {hasItemRules(place) && " Collection, product and tag rules hide it on pages without a product (cart, home…)."}
+            </s-paragraph>
+            <ul className="pvp-pages">
+              {themeLinks
+                .filter((link) => link.page === "all" || !shownPages.length || shownPages.includes(link.page as PageType))
+                .map((link) => (
+                  <li key={link.label}>
+                    <s-text>{link.label}</s-text>
+                    <AddToThemeLink code={code} href={link.url}>
+                      Add
+                    </AddToThemeLink>
+                  </li>
+                ))}
+            </ul>
+            <s-text color="subdued">
+              Uses each page&apos;s default template. For other templates (e.g. a special product template), switch to it in
+              the theme editor and add the ELX Proven Section block there.
+            </s-text>
+          </s-stack>
+        </s-section>
+      )}
     </s-stack>
   );
 }

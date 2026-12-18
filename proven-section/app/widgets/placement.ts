@@ -93,6 +93,54 @@ export function cleanPlacement(input: unknown): Placement | undefined {
 export const placementOf = (settings: Record<string, unknown> | null | undefined): Placement =>
   cleanPlacement(settings?.[PLACE_KEY]) ?? {};
 
+export const tagsOf = (settings: Record<string, unknown> | null | undefined): string[] => placementOf(settings).tags ?? [];
+
+/**
+ * Sections that can't work anywhere else (checked in their code, 2026-12-18):
+ * they read the product's price, variants or add-to-cart form, or the cart
+ * page itself. They only ever show on these page types, whatever the rules say.
+ */
+export const REQUIRED_PAGES: Record<string, PageType[]> = {
+  "savings-price": ["product"],
+  "stock-urgency": ["product"],
+  "bundle-picker": ["product"],
+  "sticky-atc": ["product"],
+  "price-per-unit": ["product"],
+  "option-guide": ["product"],
+  "scenario-switcher": ["product"],
+  "subscribe-save": ["product"],
+  "sold-out-alternatives": ["product"],
+  "addon-extras": ["product"],
+  "pickup-highlight": ["product", "cart"],
+  "second-item-offer": ["product", "cart"],
+  "empty-cart": ["cart"],
+};
+
+/** Why a section is locked to its page (Placement tab). */
+export function lockReason(type: string): string | null {
+  const pages = REQUIRED_PAGES[type];
+  if (!pages) return null;
+  if (pages.length === 2) return "It works with the product on product pages and with the cart on the cart page, so it only shows there.";
+  return pages[0] === "cart"
+    ? "It reacts to the shopper's cart on the cart page, so it only shows there."
+    : "It uses the product's price, variants or add-to-cart form, so it only shows on product pages.";
+}
+
+/** The page a section was made for (and won its tests on): new sections start with it picked. */
+export function suggestedPages(madeFor?: PageKind): PageType[] {
+  if (madeFor === "Product page") return ["product"];
+  if (madeFor === "Cart") return ["cart"];
+  return [];
+}
+
+/** The rules as the storefront applies them: a locked section never leaves its pages. */
+export function effectivePlacement(place: Placement, type: string): Placement {
+  const required = REQUIRED_PAGES[type];
+  if (!required) return place;
+  const picked = (place.pages ?? []).filter((page) => required.includes(page));
+  return { ...place, pages: picked.length ? picked : [...required] };
+}
+
 export const hasItemRules = (place: Placement) =>
   Boolean(place.collections?.length || place.products?.length || place.productTags?.length);
 

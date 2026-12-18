@@ -19,7 +19,7 @@ import { PageHero } from "../components/PageHero";
 import { useActiveBlocks } from "../components/useActiveBlocks";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import type { Settings } from "../widgets/registry";
-import { describePlacement, hasRules, PLACE_KEY, placeGroups, placementOf } from "../widgets/placement";
+import { PLACE_KEY, tagsOf } from "../widgets/placement";
 import { TagInput } from "../widgets/PlacementPanel";
 import { PolarisSelect } from "../widgets/SettingsForm";
 import { getAnalyticsSummary } from "../services/analytics.server";
@@ -28,7 +28,7 @@ const PER_PAGE = 10;
 /** Filter value for "every section" (Polaris selects can't hold an empty value). */
 const ANY = "all";
 const NO_TAGS = "__none";
-type GroupBy = "none" | "page" | "tag";
+type GroupBy = "none" | "tag";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
@@ -36,21 +36,13 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const context = showcaseContext();
   const url = new URL(request.url);
   const tagFilter = url.searchParams.get("tag") || ANY;
-  const onFilter = url.searchParams.get("on") || ANY;
-  const groupParam = url.searchParams.get("group");
-  const groupBy: GroupBy = groupParam === "page" || groupParam === "tag" ? groupParam : "none";
+  const groupBy: GroupBy = url.searchParams.get("group") === "tag" ? "tag" : "none";
 
-  // Tags and "Shows on" groups of every section (filters list them all).
-  const placed = shop.widgets.map((widget) => {
-    const place = placementOf(widget.settings as Settings);
-    return { widget, place, groups: placeGroups(place, findSection(widget.type)?.page), tags: place.tags ?? [] };
-  });
+  // Every section's tags (the filter lists them all).
+  const placed = shop.widgets.map((widget) => ({ widget, tags: tagsOf(widget.settings as Settings) }));
   const allTags = [...new Set(placed.flatMap((item) => item.tags))].sort((a, b) => a.localeCompare(b));
-  const allGroups = [...new Set(placed.flatMap((item) => item.groups))].sort((a, b) => a.localeCompare(b));
   const matching = placed.filter(
-    (item) =>
-      (onFilter === ANY || item.groups.includes(onFilter)) &&
-      (tagFilter === ANY || (tagFilter === NO_TAGS ? !item.tags.length : item.tags.includes(tagFilter))),
+    (item) => tagFilter === ANY || (tagFilter === NO_TAGS ? !item.tags.length : item.tags.includes(tagFilter)),
   );
   // Grouped: one row per section and group (a section with two tags is listed under both).
   const rows =
@@ -58,7 +50,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       ? matching.map((item) => ({ ...item, group: "" }))
       : matching
           .flatMap((item) => {
-            const keys = groupBy === "page" ? item.groups : item.tags.length ? item.tags : ["No tags"];
+            const keys = item.tags.length ? item.tags : ["No tags"];
             return keys.map((group) => ({ ...item, group }));
           })
           .sort((a, b) => (a.group === "No tags" ? 1 : b.group === "No tags" ? -1 : a.group.localeCompare(b.group)));
@@ -74,12 +66,11 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const page = Math.min(pages, Math.max(1, Math.floor(asked)));
   const start = (page - 1) * PER_PAGE;
   const widgets = await Promise.all(
-    rows.slice(start, start + PER_PAGE).map(async ({ widget, place, group }) => {
+    rows.slice(start, start + PER_PAGE).map(async ({ widget, tags, group }) => {
       const section = findSection(widget.type);
       return {
         group,
-        tags: place.tags ?? [],
-        showsOn: hasRules(place) ? describePlacement(place) : null,
+        tags,
         id: widget.id,
         code: widget.code,
         name: widget.name,
@@ -113,9 +104,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     start,
     all: shop.widgets.length,
     allTags,
-    allGroups,
     groupCounts,
-    filters: { tag: tagFilter, on: onFilter, group: groupBy },
+    filters: { tag: tagFilter, group: groupBy },
   };
 };
 
@@ -137,7 +127,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     }
     const settings = widget.settings as Settings;
     await updateWidget(shop.id, id, {
-      settings: { ...settings, [PLACE_KEY]: { ...placementOf(settings), tags } },
+      settings: { ...settings, [PLACE_KEY]: { tags } },
     });
     return { ok: true as const, message: "Tags saved" };
   }
@@ -157,12 +147,12 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 };
 
 export default function Widgets() {
-  const { widgets, page, pages, total, start, all, allTags, allGroups, groupCounts, filters } = useLoaderData<typeof loader>();
+  const { widgets, page, pages, total, start, all, allTags, groupCounts, filters } = useLoaderData<typeof loader>();
   const [, setParams] = useSearchParams();
   const [tagging, setTagging] = useState<{ id: string; name: string; tags: string[] } | null>(null);
   const tagModal = useRef<HTMLElementTagNameMap["s-modal"]>(null);
-  const filtered = filters.tag !== ANY || filters.on !== ANY;
-  const setFilter = (key: "tag" | "on" | "group", value: string) =>
+  const filtered = filters.tag !== ANY;
+  const setFilter = (key: "tag" | "group", value: string) =>
     setParams((current) => {
       const next = new URLSearchParams(current);
       if (value === ANY || (key === "group" && value === "none")) next.delete(key);
@@ -215,14 +205,13 @@ export default function Widgets() {
                                 <s-text type="strong">{widget.name}</s-text>
                               </s-link>
                               <s-text color="subdued">{widget.typeName}</s-text>
-                              {(widget.tags.length > 0 || widget.showsOn) && (
+                              {widget.tags.length > 0 && (
                                 <div className="pvp-rowmeta">
                                   {widget.tags.map((tag) => (
                                     <s-badge key={tag} icon="hashtag">
                                       {tag}
                                     </s-badge>
                                   ))}
-                                  {widget.showsOn && <s-text color="subdued">Shows on: {widget.showsOn}</s-text>}
                                 </div>
                               )}
                             </s-stack>
@@ -274,9 +263,6 @@ export default function Widgets() {
                                 }}
                               >
                                 Edit tags
-                              </s-button>
-                              <s-button icon="location" href={`/app/widgets/${widget.id}?tab=place`}>
-                                Where it shows
                               </s-button>
                               <s-button icon="duplicate" onClick={() => submit("duplicate", widget.id)}>
                                 Duplicate
@@ -364,19 +350,13 @@ export default function Widgets() {
               copy the section&apos;s ID and open your theme editor with the block added. Paste the ID into the block and
               save. Add the block once per section you want to show.
             </s-banner>
-            <s-section heading="Filter and group">
+            <s-section heading="Filter by tag">
               {(filtered || filters.group !== "none") && (
                 <s-button slot="secondary-actions" variant="tertiary" onClick={() => setParams(new URLSearchParams())}>
                   Clear
                 </s-button>
               )}
               <div className="pvp-filters">
-                <PolarisSelect
-                  label="Shows on"
-                  value={filters.on}
-                  options={[{ value: ANY, label: "Any page" }, ...allGroups.map((group) => ({ value: group, label: group }))]}
-                  onValue={(value) => setFilter("on", value)}
-                />
                 <PolarisSelect
                   label="Tag"
                   value={filters.tag}
@@ -392,7 +372,6 @@ export default function Widgets() {
                   value={filters.group}
                   options={[
                     { value: "none", label: "No grouping" },
-                    { value: "page", label: "Where it shows" },
                     { value: "tag", label: "Tag" },
                   ]}
                   onValue={(value) => setFilter("group", value)}
@@ -493,9 +472,8 @@ function groupRuns<T extends { group: string }>(rows: T[]) {
   return runs;
 }
 
-function pageHref(filters: { tag: string; on: string; group: string }, page: number) {
+function pageHref(filters: { tag: string; group: string }, page: number) {
   const params = new URLSearchParams();
-  if (filters.on !== ANY) params.set("on", filters.on);
   if (filters.tag !== ANY) params.set("tag", filters.tag);
   if (filters.group !== "none") params.set("group", filters.group);
   if (page > 1) params.set("page", String(page));

@@ -2151,3 +2151,21 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
   gap: 12px;
 }
+/* Placement tab: "Add it to your theme", one row per page */
+.pvp-pages {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pvp-pages li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #e3e3e3;
+}
+.pvp-pages li:first-child {
+  border-top: 0;
+}

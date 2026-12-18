@@ -13,7 +13,7 @@ import { findSection } from "../sections/catalog";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss } from "../widgets/design";
 import { CUSTOM_CSS_MAX } from "../css/cssTools";
-import { cleanPlacement, PLACE_KEY, storefrontRule } from "../widgets/placement";
+import { cleanPlacement, effectivePlacement, PLACE_KEY, REQUIRED_PAGES, storefrontRule, suggestedPages } from "../widgets/placement";
 
 /** Where the storefront reads widgets: app.metafields.proven.widgets.value */
 const NAMESPACE = "proven";
@@ -67,6 +67,9 @@ export function freshDefaults(type: string) {
   // Example discount codes show in the library preview only: a new widget starts
   // blank so a merchant never publishes a code their store doesn't have.
   for (const [forType, key] of EXAMPLE_CODES) if (type === forType) settings[key] = "";
+  // Shows on the page it was made for (and won on); merchants can add others.
+  const pages = REQUIRED_PAGES[type] ? [] : suggestedPages(findSection(type)?.page);
+  if (pages.length) settings[PLACE_KEY] = { pages };
   return settings;
 }
 
@@ -174,7 +177,7 @@ function compileWidgets(
   for (const widget of widgets) {
     const { [DESIGN_KEY]: design, [PLACE_KEY]: place, ...settings } = cleanSettings(widget.type, widget.settings as Settings);
     // "Show on" rules (tags stay in the admin).
-    const rule = storefrontRule(cleanPlacement(place) ?? {});
+    const rule = storefrontRule(effectivePlacement(cleanPlacement(place) ?? {}, widget.type));
     const translations = (widget.translations ?? {}) as Record<string, Settings>;
     const locales = Object.fromEntries(
       Object.entries(translations)

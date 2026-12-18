@@ -196,12 +196,23 @@ export async function sectionPreview(
     css,
     interactive = false,
     thumb = false,
-  }: { highlight?: boolean; stage?: Stage; settings?: Record<string, unknown>; css?: string; interactive?: boolean; thumb?: boolean } = {},
+    page,
+  }: {
+    highlight?: boolean;
+    stage?: Stage;
+    settings?: Record<string, unknown>;
+    css?: string;
+    interactive?: boolean;
+    thumb?: boolean;
+    /** Preview on this page type (product, collection, cart, index…): sets the stage and page context. */
+    page?: string;
+  } = {},
 ) {
   try {
     return await previewDocument(id, {
       context,
       stage: stage ?? stageFor(id),
+      page,
       highlight,
       settings,
       // The widget's design (Design tab) first; custom CSS after it wins.

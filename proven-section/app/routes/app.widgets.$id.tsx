@@ -6,7 +6,7 @@ import prisma from "../db.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { sectionPreview, stageFor, storeContext, type Stage } from "../services/preview.server";
 import { customCssOf, getWidget, publishWidgets, updateWidget } from "../services/widgets.server";
-import { addToThemeUrl, findSection } from "../sections/catalog";
+import { addToThemeUrl, addToThemeUrlFor, findSection } from "../sections/catalog";
 import { pct, proofFor } from "../sections/proof";
 import { researchFor } from "../sections/research";
 import { LevelChip } from "../sections/ui";
@@ -19,7 +19,7 @@ import { lineFor, lineForSetting } from "../components/guideLine";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss, partKind, partLabel, type Design, type StyleKey } from "../widgets/design";
-import { cleanPlacement, PLACE_KEY, placementOf, type Placement } from "../widgets/placement";
+import { cleanPlacement, PAGE_TYPES, effectivePlacement, PLACE_KEY, placementOf, type Placement } from "../widgets/placement";
 import { PlacementPanel } from "../widgets/PlacementPanel";
 import { DesignPanel, type DesignPart } from "../widgets/DesignPanel";
 import { DesignPicker } from "../widgets/DesignPicker";
@@ -38,6 +38,21 @@ const withoutDesign = (settings: Settings) => {
   delete rest[PLACE_KEY];
   return rest;
 };
+
+/** Theme templates a section can be added to, by "Show on" page type. */
+const THEME_TEMPLATES = [
+  { page: "product", label: "Product pages", template: "product" },
+  { page: "collection", label: "Collection pages", template: "collection" },
+  { page: "cart", label: "Cart page", template: "cart" },
+  { page: "index", label: "Home page", template: "index" },
+  { page: "search", label: "Search results", template: "search" },
+  { page: "blog", label: "Blog pages", template: "blog" },
+  { page: "blog", label: "Articles", template: "article" },
+  { page: "page", label: "Content pages", template: "page" },
+];
+
+/** The page type a section's own preview stage shows. */
+const STAGE_PAGE: Record<string, string> = { product: "product", cart: "cart", section: "index", header: "index" };
 
 const LOCALES_QUERY = `#graphql
   query Locales { shopLocales { locale name primary published } }
@@ -74,7 +89,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
       customCss,
     },
     section: section
-      ? { name: section.name, tagline: section.tagline, placement: section.placement, inBuyBox: section.target === "mainSection" }
+      ? { name: section.name, tagline: section.tagline, placement: section.placement, inBuyBox: section.target === "mainSection", page: section.page }
       : null,
     proof: (({ wins, medianLift }) => ({ wins, medianLift }))(proofFor(widget.type)),
     level: researchFor(widget.type)?.level ?? null,
@@ -84,6 +99,23 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     stage: stageFor(widget.type),
     preview: await sectionPreview(widget.type, context, { settings: withoutDesign(settings), css: scopeCss(customCss, "PREVIEW"), interactive: true }),
     addUrl: section ? addToThemeUrl(session.shop, process.env.SHOPIFY_API_KEY || "", section) : null,
+    // One-click "Add to …" per page template (Placement tab). Header sections sit in
+    // the header group, on every page: their one link is the usual Add to theme.
+    themeLinks: !section
+      ? []
+      : section.target.startsWith("sectionGroup")
+        ? [{ page: "all", label: "Header (every page)", url: addToThemeUrl(session.shop, process.env.SHOPIFY_API_KEY || "", section) }]
+        : THEME_TEMPLATES.map(({ page, label, template }) => ({
+            page,
+            label,
+            url: addToThemeUrlFor(
+              session.shop,
+              process.env.SHOPIFY_API_KEY || "",
+              template,
+              // On its own template a section keeps its usual spot (e.g. the product buy box).
+              template === section.template ? section.target : "newAppsSection",
+            ),
+          })),
     storeUrl: `https://${session.shop}${section?.template === "cart" ? "/cart" : section?.template === "product" ? "/collections/all" : "/"}`,
     // Tags used on the merchant's other sections (quick picks in the Placement tab).
     knownTags: [...new Set(shop.widgets.flatMap((item) => placementOf(item.settings as Settings).tags ?? []))].sort((a, b) =>
@@ -187,12 +219,32 @@ export default function WidgetEditor() {
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const [stage, setStage] = useState<Stage>(data.stage);
   const [source, setSource] = useState<string>("store");
+  // Page picker: preview on another page type ("" = the section's own page).
+  const [previewPage, setPreviewPage] = useState("");
   const [html, setHtml] = useState(preview ?? "");
   const [saved, setSaved] = useState(() =>
     JSON.stringify({ name: widget.name, settings: widget.settings, translations: widget.translations }),
   );
 
   const snapshot = JSON.stringify({ name, settings, translations });
+
+  // Page picker: the section's own page first, then the other pages it may show on.
+  const ownPage = STAGE_PAGE[data.stage] ?? "";
+  const shownPages = effectivePlacement(placementOf(settings), widget.type).pages;
+  const pageName = (page: string) => PAGE_TYPES.find((item) => item.value === page)?.label ?? page;
+  const previewPages = [
+    { value: "own", label: ownPage ? pageName(ownPage) : "Its usual page" },
+    ...PAGE_TYPES.filter((item) => item.value !== ownPage && (!shownPages?.length || shownPages.includes(item.value))).flatMap(
+      // "Blogs and articles" covers two different pages: preview each.
+      (item) =>
+        item.value === "blog"
+          ? [
+              { value: "blog", label: "Blog page" },
+              { value: "article", label: "Article page" },
+            ]
+          : [{ value: item.value, label: item.label }],
+    ),
+  ];
   const dirty = snapshot !== saved;
   const saving = save.state !== "idle";
 
@@ -249,12 +301,12 @@ export default function WidgetEditor() {
   // Re-render the preview shortly after the merchant stops typing.
   const first = useRef(true);
   useEffect(() => {
-    if (first.current && stage === data.stage && source === "store") {
+    if (first.current && stage === data.stage && source === "store" && !previewPage) {
       first.current = false;
       return;
     }
     const timer = setTimeout(() => {
-      render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: customCss }), {
+      render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: customCss, page: stage === "bare" ? "" : previewPage }), {
         method: "post",
         action: "/app/api/preview",
         encType: "application/json",
@@ -262,7 +314,7 @@ export default function WidgetEditor() {
     }, 220);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [contentKey, stage, source, customCss]);
+  }, [contentKey, stage, source, customCss, previewPage]);
   useEffect(() => {
     if (render.data?.html) setHtml(render.data.html);
   }, [render.data]);
@@ -542,7 +594,7 @@ export default function WidgetEditor() {
       firstCss.current = false;
       return;
     }
-    render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: widget.customCss }), {
+    render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: widget.customCss, page: stage === "bare" ? "" : previewPage }), {
       method: "post",
       action: "/app/api/preview",
       encType: "application/json",
@@ -675,6 +727,10 @@ export default function WidgetEditor() {
               <PlacementPanel
                 place={placementOf(settings)}
                 knownTags={data.knownTags}
+                type={widget.type}
+                madeFor={section?.page}
+                code={widget.code}
+                themeLinks={data.themeLinks}
                 onChange={(next: Placement, label: string) => {
                   setSettings((current) => {
                     const rest = { ...current };
@@ -838,6 +894,17 @@ export default function WidgetEditor() {
                   { value: "select", icon: "cursor", title: "Select: click any part of the section to style it", label: <span className="pve-lbl">Select</span> },
                 ]}
               />
+              {stage !== "bare" && data.stage !== "header" && previewPages.length > 1 && (
+                <div className="pve-preview__source">
+                  <PolarisSelect
+                    label="Preview on page"
+                    hideLabel
+                    value={previewPage || "own"}
+                    options={previewPages}
+                    onValue={(next) => setPreviewPage(next === "own" ? "" : next)}
+                  />
+                </div>
+              )}
               <div className="pve-preview__source">
                 <PolarisSelect
                   label="Preview with"

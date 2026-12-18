@@ -14,6 +14,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     /** "store": the merchant's products; otherwise the demo store. */
     source?: string;
     css?: string;
+    /** Preview on another page type; blank = the section's own page. */
+    page?: string;
   };
   const type = String(body.type ?? "");
   if (!WIDGET_DEFS[type]) return Response.json({ html: null }, { status: 400 });
@@ -21,6 +23,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   const html = await sectionPreview(type, context, {
     settings: cleanSettings(type, body.settings ?? {}),
     stage: body.stage,
+    page: typeof body.page === "string" && body.page ? body.page : undefined,
     css: scopeCss(String(body.css ?? ""), "PREVIEW"),
     interactive: true,
   });
