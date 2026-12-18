@@ -101,7 +101,7 @@ export function DesignPicker({
                 onClick={() => apply(design)}
               >
                 <span className="pve-dtile__stage">
-                  <Preview html={thumbs?.[design.id]} loaded={!!thumbs} name={design.name} height={96} />
+                  <Preview html={thumbs?.[design.id]} loaded={!!thumbs} name={design.name} height={148} />
                 </span>
                 <span className="pve-dtile__name">
                   {isCurrent && <s-icon type="check-circle" size="small" />}

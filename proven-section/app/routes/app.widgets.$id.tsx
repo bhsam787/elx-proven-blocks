@@ -19,6 +19,8 @@ import { lineFor, lineForSetting } from "../components/guideLine";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss, partKind, partLabel, type Design, type StyleKey } from "../widgets/design";
+import { cleanPlacement, PLACE_KEY, placementOf, type Placement } from "../widgets/placement";
+import { PlacementPanel } from "../widgets/PlacementPanel";
 import { DesignPanel, type DesignPart } from "../widgets/DesignPanel";
 import { DesignPicker } from "../widgets/DesignPicker";
 import { applyTemplate } from "../widgets/templates";
@@ -29,10 +31,11 @@ const partClassOf = (element: Element) => [...element.classList].find((name) => 
 const DZ_STYLE = `[data-pv-dz-hover]{outline:2px solid #005bd3!important;outline-offset:2px!important}
 [data-pv-dz-sel]{outline:2px dashed #005bd3!important;outline-offset:2px!important}
 html.pv-dz-picking [data-ps-widget],html.pv-dz-picking [data-ps-widget] *{cursor:crosshair!important}`;
-/** Settings without the Design tab's styles (those are painted live, not rendered). */
+/** Settings without the Design tab's styles (painted live, not rendered) and the Placement tab (admin/storefront rules only). */
 const withoutDesign = (settings: Settings) => {
   const rest = { ...settings };
   delete rest[DESIGN_KEY];
+  delete rest[PLACE_KEY];
   return rest;
 };
 
@@ -82,6 +85,10 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     preview: await sectionPreview(widget.type, context, { settings: withoutDesign(settings), css: scopeCss(customCss, "PREVIEW"), interactive: true }),
     addUrl: section ? addToThemeUrl(session.shop, process.env.SHOPIFY_API_KEY || "", section) : null,
     storeUrl: `https://${session.shop}${section?.template === "cart" ? "/cart" : section?.template === "product" ? "/collections/all" : "/"}`,
+    // Tags used on the merchant's other sections (quick picks in the Placement tab).
+    knownTags: [...new Set(shop.widgets.flatMap((item) => placementOf(item.settings as Settings).tags ?? []))].sort((a, b) =>
+      a.localeCompare(b),
+    ),
     otherOfType: shop.widgets.filter((item) => item.type === widget.type && item.id !== widget.id).length,
   };
 };
@@ -171,7 +178,9 @@ export default function WidgetEditor() {
     setGuideLine(lineFor("Redone", "History", "point"));
   };
   const [translations, setTranslations] = useState<Record<string, Settings>>(widget.translations);
-  const [tab, setTab] = useState<"content" | "design" | "translate">("content");
+  const [tab, setTab] = useState<"content" | "design" | "translate" | "place">(() =>
+    params.get("tab") === "place" ? "place" : "content",
+  );
   // Edited in the CSS studio (its own page in a max modal), saved there.
   const customCss = widget.customCss;
   const [locale, setLocale] = useState(locales[0]?.locale ?? "");
@@ -624,6 +633,7 @@ export default function WidgetEditor() {
                   { value: "content", icon: "text-block", label: "Content" },
                   { value: "design", icon: "paint-brush-flat", label: "Design" },
                   { value: "translate", icon: "language", label: "Translations" },
+                  { value: "place", icon: "location", label: "Placement" },
                 ]}
               />
               <span className="pve-tools__fill" />
@@ -661,6 +671,21 @@ export default function WidgetEditor() {
                 device={device}
                 onDevice={setDevice}
               />
+            ) : tab === "place" ? (
+              <PlacementPanel
+                place={placementOf(settings)}
+                knownTags={data.knownTags}
+                onChange={(next: Placement, label: string) => {
+                  setSettings((current) => {
+                    const rest = { ...current };
+                    const clean = cleanPlacement(next);
+                    if (clean) rest[PLACE_KEY] = clean;
+                    else delete rest[PLACE_KEY];
+                    return rest;
+                  }, null);
+                  setGuideLine(lineFor(label, "Placement", "point"));
+                }}
+              />
             ) : tab === "content" ? (
               <>
                 <DesignPicker
@@ -678,7 +703,11 @@ export default function WidgetEditor() {
                     slot="secondary-actions"
                     variant="tertiary"
                     onClick={() => {
-                      setSettings((current) => ({ ...defaultSettings(widget.type), ...(current[DESIGN_KEY] ? { [DESIGN_KEY]: current[DESIGN_KEY] } : {}) }));
+                      setSettings((current) => ({
+                        ...defaultSettings(widget.type),
+                        ...(current[DESIGN_KEY] ? { [DESIGN_KEY]: current[DESIGN_KEY] } : {}),
+                        ...(current[PLACE_KEY] ? { [PLACE_KEY]: current[PLACE_KEY] } : {}),
+                      }));
                       setGuideLine(lineFor("Back to the settings that won the tests", "Proven defaults", "celebrate"));
                     }}
                     accessibilityLabel="Reset to proven defaults: back to the settings that won the tests"

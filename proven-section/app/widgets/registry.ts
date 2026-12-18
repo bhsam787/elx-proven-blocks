@@ -1,4 +1,5 @@
 import { DESIGN_KEY } from "./design";
+import { cleanPlacement, PLACE_KEY } from "./placement";
 /**
  * Widget types and their settings forms. Each definition is the settings
  * list the theme block used to have (Shopify schema format), now edited in
@@ -66,6 +67,9 @@ export function cleanSettings(type: string, input: Settings): Settings {
   // The Design tab's styles ride along with the settings.
   const design = input?.[DESIGN_KEY];
   if (design && typeof design === "object") base[DESIGN_KEY] = design;
+  // So do its tags and "Show on" rules (Placement tab).
+  const place = cleanPlacement(input?.[PLACE_KEY]);
+  if (place) base[PLACE_KEY] = place;
   return base;
 }
 

@@ -17,8 +17,46 @@ assign ps_widget = app.metafields.proven.widgets.value.widgets[ps_code]
 assign s = ps_widget.l[request.locale.iso_code] | default: ps_widget.s
 endif
 assign t = ps_widget.type
+assign ps_r = ps_widget.r
+assign ps_hide = false
+if s and ps_r
+if ps_r.p
+assign ps_x = '|' | append: request.page_type | append: '|'
+unless ps_r.p contains ps_x
+assign ps_hide = true
+endunless
+endif
+if ps_r.i and ps_hide == false
+assign ps_hide = true
+if product
+assign ps_x = '|' | append: product.handle | append: '|'
+if ps_r.h contains ps_x
+assign ps_hide = false
+endif
+for ps_c in product.collections
+assign ps_x = '|' | append: ps_c.handle | append: '|'
+if ps_r.c contains ps_x
+assign ps_hide = false
+break
+endif
+endfor
+for ps_g in product.tags
+assign ps_x = '|' | append: ps_g | append: '|' | downcase
+if ps_r.g contains ps_x
+assign ps_hide = false
+break
+endif
+endfor
+elsif collection
+assign ps_x = '|' | append: collection.handle | append: '|'
+if ps_r.c contains ps_x
+assign ps_hide = false
+endif
+endif
+endif
+endif
 -%}
-{%- if s and t != blank -%}
+{%- if s and t != blank and ps_hide == false -%}
 {%- liquid
 assign ps_asset = 'ps-' | append: t
 assign ps_key = ' ' | append: t | append: ' '
@@ -85,6 +123,8 @@ endcase
 -%}
 <script src="{{ 'ps-core.js' | asset_url }}" defer></script>
 {%- unless ' benefit-checklist bestseller-badge category-cards comparison-table fit-confidence guarantee-seal quality-highlights review-highlights trust-badges ' contains ps_key -%}<script src="{{ ps_asset | append: '.js' | asset_url }}" defer></script>{%- endunless -%}
+{%- elsif ps_hide and request.design_mode -%}
+{%- render 'ps-missing', code: ps_code, hidden: true -%}
 {%- elsif ps_hint -%}
 {%- render 'ps-paste', code: ps_hint -%}
 {%- elsif request.design_mode -%}

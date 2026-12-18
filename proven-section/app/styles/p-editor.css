@@ -658,8 +658,9 @@
 /* Designs for this section (Content tab): small tiles + a large modal */
 .pve-dtiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
-  gap: 10px;
+  /* 3 per row; 2 (then 1) when the settings column is too narrow for 140px tiles. */
+  grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 140px), calc((100% - 24px) / 3)), 1fr));
+  gap: 12px;
 }
 .pve-dtile {
   display: grid;
@@ -698,8 +699,8 @@
   box-sizing: border-box;
 }
 .pve-dtile__stage {
-  height: 104px;
-  padding: 4px 6px;
+  height: 160px;
+  padding: 6px 8px;
   overflow: hidden;
   border-bottom: 1px solid #e3e3e3;
 }
