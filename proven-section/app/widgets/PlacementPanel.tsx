@@ -148,10 +148,13 @@ export function PlacementPanel({
   knownTags,
   type,
   madeFor,
+  savedPlace,
   code,
   themeLinks,
 }: {
   code: string;
+  /** The placement as last saved (what the store uses now). */
+  savedPlace: Placement;
   /** Theme editor deep links that add the ELX block to each template ("all": header group). */
   themeLinks: { page: string; label: string; url: string }[];
   place: Placement;
@@ -220,6 +223,13 @@ export function PlacementPanel({
           </s-button>
         )}
         <s-stack gap="base">
+          {describePlacement(effectivePlacement(savedPlace, type)) !== describePlacement(shown) && (
+            <s-banner tone="warning">
+              <s-text type="strong">Not saved yet. </s-text>
+              Your store still uses the saved rules: {describePlacement(effectivePlacement(savedPlace, type))}. Click Save
+              to apply the change.
+            </s-banner>
+          )}
           <s-banner tone={hasRules(shown) ? "info" : undefined}>
             <s-text type="strong">Shows on: </s-text>
             {describePlacement(shown)}

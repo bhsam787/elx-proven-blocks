@@ -1,3 +1,4 @@
+import { readThemeStyle, type ThemeStyle } from "./theme-style.server";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss } from "../widgets/design";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
@@ -77,9 +78,11 @@ export async function storeContext(
 
   let context = sampleContext();
   try {
-    const response = await admin.graphql(STORE_QUERY);
+    // Products and the live theme's look (fonts, colours, width) side by side.
+    const [response, theme] = await Promise.all([admin.graphql(STORE_QUERY), readThemeStyle(admin)]);
     const { data } = (await response.json()) as { data?: StoreData };
     if (data) context = contextFrom(data);
+    if (theme) (context as Context & { theme?: ThemeStyle }).theme = theme;
     errors.delete(shop);
   } catch (error) {
     console.error(`Preview store data failed for ${shop}`, error);

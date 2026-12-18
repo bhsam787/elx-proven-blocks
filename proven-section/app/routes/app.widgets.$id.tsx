@@ -66,7 +66,8 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const section = findSection(widget.type);
   const settings = cleanSettings(widget.type, widget.settings as Settings);
   const customCss = (await customCssOf([widget.id]))[widget.id] ?? "";
-  // The first preview uses the merchant's own products (the demo store is one click away).
+  // Previews use the merchant's own store: their products, photos, collections and name
+  // (the demo store only when the store has no products with photos yet).
   const context = await storeContext(admin, session.shop);
   let locales: { locale: string; name: string }[] = [];
   try {
@@ -218,7 +219,7 @@ export default function WidgetEditor() {
   const [locale, setLocale] = useState(locales[0]?.locale ?? "");
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const [stage, setStage] = useState<Stage>(data.stage);
-  const [source, setSource] = useState<string>("store");
+  const source = "store";
   // Page picker: preview on another page type ("" = the section's own page).
   const [previewPage, setPreviewPage] = useState("");
   const [html, setHtml] = useState(preview ?? "");
@@ -301,7 +302,7 @@ export default function WidgetEditor() {
   // Re-render the preview shortly after the merchant stops typing.
   const first = useRef(true);
   useEffect(() => {
-    if (first.current && stage === data.stage && source === "store" && !previewPage) {
+    if (first.current && stage === data.stage && !previewPage) {
       first.current = false;
       return;
     }
@@ -726,6 +727,7 @@ export default function WidgetEditor() {
             ) : tab === "place" ? (
               <PlacementPanel
                 place={placementOf(settings)}
+                savedPlace={placementOf((JSON.parse(saved) as { settings: Settings }).settings)}
                 knownTags={data.knownTags}
                 type={widget.type}
                 madeFor={section?.page}
@@ -905,18 +907,6 @@ export default function WidgetEditor() {
                   />
                 </div>
               )}
-              <div className="pve-preview__source">
-                <PolarisSelect
-                  label="Preview with"
-                  hideLabel
-                  value={source}
-                  options={[
-                    { value: "store", label: "My store" },
-                    { value: "demo", label: "Demo store" },
-                  ]}
-                  onValue={setSource}
-                />
-              </div>
               {render.state !== "idle" && <s-spinner size="base" accessibilityLabel="Updating preview" />}
             </div>
             <div className="pve-preview__view" ref={view}>

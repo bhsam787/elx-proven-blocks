@@ -706,39 +706,127 @@ function collectionStage(context, blockHtml, highlight) {
   return `<div class="plp"><h1>${esc(title)}</h1><p class="plp__count">8 products</p>${pageBlock(blockHtml, highlight)}${productGrid(context, 8)}</div>`;
 }
 
+/**
+ * Photos for the demo pages: the sample store's own, or the merchant's store
+ * photos (products, then collections) when previewing with their store.
+ */
+function storePhotos(context) {
+  return [...(context.recommendations?.products ?? []).map((item) => item.featured_image), ...(context.collections ?? []).map((item) => item.image)]
+    .filter(Boolean)
+    .map(imageSrc);
+}
+
 /** The home page: hero banner, the section, best sellers. */
 function homeStage(context, blockHtml, highlight) {
-  return `<div class="plp"><div class="home__hero" style="background-image:url('${photo(["demo/slide-1.jpg"], "home-hero")}')"><div><small>New season</small><h1>Merino for every day</h1><a href="#" class="pdp__atc">Shop new in</a></div></div>${pageBlock(blockHtml, highlight)}<h2 class="home__h2">Best sellers</h2>${productGrid(context, 4)}</div>`;
+  const hero = context.isSample ? photo(["demo/slide-1.jpg"], "home-hero") : (storePhotos(context)[0] ?? "");
+  const [eyebrow, title, cta] = context.isSample ? ["New season", "Merino for every day", "Shop new in"] : ["New in", `Welcome to ${context.shop?.name ?? "our store"}`, "Shop now"];
+  return `<div class="plp"><div class="home__hero" style="background-image:url('${hero}')"><div><small>${esc(eyebrow)}</small><h1>${esc(title)}</h1><a href="#" class="pdp__atc">${esc(cta)}</a></div></div>${pageBlock(blockHtml, highlight)}<h2 class="home__h2">Best sellers</h2>${productGrid(context, 4)}</div>`;
 }
 
 /** Search results: the query, the section, matching products. */
 function searchStage(context, blockHtml, highlight) {
-  return `<div class="plp"><h1>Search results</h1><div class="search__box"><span>merino</span><b>Search</b></div><p class="plp__count">6 results for “merino”</p>${pageBlock(blockHtml, highlight)}${productGrid(context, 6)}</div>`;
+  const first = context.recommendations?.products?.[0]?.title ?? "";
+  const query = context.isSample ? "merino" : (first.split(/\s+/).find((word) => word.length > 2) ?? first).toLowerCase();
+  return `<div class="plp"><h1>Search results</h1><div class="search__box"><span>${esc(query)}</span><b>Search</b></div><p class="plp__count">6 results for “${esc(query)}”</p>${pageBlock(blockHtml, highlight)}${productGrid(context, 6)}</div>`;
 }
 
-const POSTS = [
+const SAMPLE_POSTS = [
   ["How to care for merino", "demo/blog-1.jpg", "Wash cold, dry flat and your merino keeps its shape for years."],
   ["Layering for cold mornings", "demo/blog-2.jpg", "Three layers that keep you warm without the bulk."],
   ["Where our wool comes from", "demo/blog-3.jpg", "A visit to the farms behind every Northwind piece."],
 ];
+const STORE_POSTS = [
+  ["How to choose the right size", "Our quick guide to finding your perfect fit, first time."],
+  ["New arrivals this season", "A first look at the pieces we are most excited about."],
+  ["Behind the scenes", "How we pick, test and pack every order."],
+];
+
+/** Blog posts with photos: the sample journal, or neutral posts with the merchant's photos. */
+function posts(context) {
+  if (context.isSample) return SAMPLE_POSTS.map(([title, file, text], index) => ({ title, text, image: photo([file], `post-${index}`) }));
+  const photos = storePhotos(context);
+  return STORE_POSTS.map(([title, text], index) => ({ title, text, image: photos[index % Math.max(1, photos.length)] ?? "" }));
+}
 
 /** A blog page: the blog title, the section, post cards. */
 function blogStage(context, blockHtml, highlight) {
-  return `<div class="plp"><h1>Journal</h1><p class="plp__count">Stories, guides and care tips</p>${pageBlock(blockHtml, highlight)}<div class="blog__grid">${POSTS.map(
-    ([title, file, text], index) =>
-      `<a class="blog__card" href="#"><img src="${photo([file], `post-${index}`)}" alt="" width="600" height="400"><small>${index + 3} min read</small><b>${esc(title)}</b><span>${esc(text)}</span></a>`,
-  ).join("")}</div></div>`;
+  return `<div class="plp"><h1>${context.isSample ? "Journal" : "Blog"}</h1><p class="plp__count">Stories, guides and tips</p>${pageBlock(blockHtml, highlight)}<div class="blog__grid">${posts(context)
+    .map(
+      (post, index) =>
+        `<a class="blog__card" href="#">${post.image ? `<img src="${post.image}" alt="" width="600" height="400">` : ""}<small>${index + 3} min read</small><b>${esc(post.title)}</b><span>${esc(post.text)}</span></a>`,
+    )
+    .join("")}</div></div>`;
 }
 
 /** An article: title, byline, text, the section in the flow of the text. */
 function articleStage(context, blockHtml, highlight) {
-  const [title, file] = POSTS[0];
-  return `<article class="article"><small>Journal · 4 min read</small><h1>${esc(title)}</h1><img src="${photo([file], "post-0")}" alt="" width="900" height="500"><p>Merino is naturally soft, breathable and resists odour, so it needs less washing than you might think. A good airing between wears is often enough.</p><p>When it is time to wash, use a cold, gentle cycle with a wool detergent, then dry it flat in the shade.</p>${pageBlock(blockHtml, highlight)}<p>Store your knits folded rather than hung, and they keep their shape season after season.</p></article>`;
+  const [post] = posts(context);
+  const text = context.isSample
+    ? ["Merino is naturally soft, breathable and resists odour, so it needs less washing than you might think. A good airing between wears is often enough.", "When it is time to wash, use a cold, gentle cycle with a wool detergent, then dry it flat in the shade.", "Store your knits folded rather than hung, and they keep their shape season after season."]
+    : ["Finding the right fit starts with a few simple measurements. Take them in the morning, over light clothing, with a soft tape.", "Compare them with the size chart on each product page. Between two sizes? Pick the larger one for a relaxed fit.", "Still not sure? Our team is happy to help, and exchanges are easy."];
+  return `<article class="article"><small>${context.isSample ? "Journal" : "Blog"} · 4 min read</small><h1>${esc(post.title)}</h1>${post.image ? `<img src="${post.image}" alt="" width="900" height="500">` : ""}<p>${esc(text[0])}</p><p>${esc(text[1])}</p>${pageBlock(blockHtml, highlight)}<p>${esc(text[2])}</p></article>`;
 }
 
 /** A content page (About us, FAQ…): title and text with the section. */
 function contentPageStage(context, blockHtml, highlight) {
-  return `<article class="article"><h1>About us</h1><p>${esc(context.shop?.name ?? "Northwind")} makes everyday basics from merino wool: soft, warm in winter, cool in summer, and made to last.</p><p>We work with a small number of farms and mills, and we ship every order carbon-neutral.</p>${pageBlock(blockHtml, highlight)}<p>Questions? Our team answers within one working day.</p></article>`;
+  const name = esc(context.shop?.name ?? "Northwind");
+  const text = context.isSample
+    ? [`${name} makes everyday basics from merino wool: soft, warm in winter, cool in summer, and made to last.`, "We work with a small number of farms and mills, and we ship every order carbon-neutral."]
+    : [`Welcome to ${name}. We choose every product with care, so you get quality you can rely on.`, "We pack and ship your order quickly, and our team is here if you need anything."];
+  return `<article class="article"><h1>About us</h1><p>${text[0]}</p><p>${esc(text[1])}</p>${pageBlock(blockHtml, highlight)}<p>Questions? Our team answers within one working day.</p></article>`;
+}
+
+/**
+ * The merchant's live theme look over the demo page (app/services/theme-style.server.ts):
+ * fonts, page colours, header and announcement bar colours, buttons, page width.
+ * The theme's CSS variables are set too, so sections that read them (e.g.
+ * --font-heading-family) pick them up as on the store.
+ */
+function themeStyleCss(theme) {
+  if (!theme) return { head: "", css: "" };
+  const font = (item, fallback) => (item ? `"${item.family.replace(/"/g, "")}",${fallback}` : "");
+  const body = font(theme.bodyFont, 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif');
+  const heading = font(theme.headingFont, body || "inherit");
+  const width = theme.pageWidth;
+  const rules = [];
+  const vars = [];
+  if (body) vars.push(`--font-body-family:${body}`);
+  if (heading) vars.push(`--font-heading-family:${heading}`);
+  if (vars.length) rules.push(`:root{${vars.join(";")}}`);
+  const bodyRule = [body && `font-family:${body}`, theme.background && `background:${theme.background}`, theme.text && `color:${theme.text}`, theme.bodySize && `font-size:${theme.bodySize}px`].filter(Boolean);
+  if (bodyRule.length) rules.push(`body{${bodyRule.join(";")}}`);
+  const headingRule = [heading && `font-family:${heading}`, theme.headingFont && `font-weight:${theme.headingFont.weight}`, theme.headingFont?.italic && "font-style:italic", theme.heading && `color:${theme.heading}`].filter(Boolean);
+  // Type selectors, like the theme's own: a section's heading styles still win, as on the store.
+  if (headingRule.length) rules.push(`h1,h2,h3,h4,h5{${headingRule.join(";")}}`);
+  if (headingRule.length) rules.push(`.stage .pdp__title,.stage .home__h2,.demo-logo{${headingRule.join(";")}}`);
+  // Page titles at the theme's size (Dawn-style h1: 40px × heading scale on desktop).
+  const scale = theme.headingScale ?? 1;
+  rules.push(`.plp h1,.cart h1,.article h1{font-size:${Math.round(40 * scale)}px;letter-spacing:0;line-height:1.2}`);
+  rules.push(`.stage .pdp__title{font-size:${Math.round(32 * scale)}px;letter-spacing:0}`);
+  rules.push(`@media (max-width:749px){.plp h1,.cart h1,.article h1{font-size:${Math.round(30 * scale)}px}.stage .pdp__title{font-size:${Math.round(26 * scale)}px}}`);
+  if (theme.text) rules.push(`.demo-nav,.plp__count,.pdp__desc,.demo-foot{color:${theme.text};opacity:.85}`);
+  if (theme.background) rules.push(`.demo-head,.demo-foot{background:${theme.background}}`);
+  if (theme.header?.background || theme.header?.text) {
+    rules.push(`.demo-head{${[theme.header.background && `background:${theme.header.background}`, "border-color:transparent"].filter(Boolean).join(";")}}`);
+    if (theme.header.text) rules.push(`.demo-head,.demo-head a,.demo-head .demo-logo,.demo-nav,.demo-nav a,.demo-icon{color:${theme.header.text};opacity:1}`);
+  }
+  const announce = theme.announcement;
+  if (announce) rules.push(`.demo-announce{padding:9px 16px;text-align:center;font-size:13px;letter-spacing:.04em;background:${announce.background ?? theme.header?.background ?? "#1c1b1f"};color:${announce.color ?? theme.header?.text ?? "#fff"}}`);
+  if (theme.buttonBackground || theme.buttonText || theme.buttonRadius !== undefined) {
+    rules.push(`.pdp__atc{${[theme.buttonBackground && `background:${theme.buttonBackground}`, theme.buttonText && `color:${theme.buttonText}`, theme.buttonRadius !== undefined && `border-radius:${theme.buttonRadius}px`].filter(Boolean).join(";")}}`);
+  }
+  // Theme product grids: 4 per row on desktop, 2 on phones (Dawn/Horizon defaults).
+  rules.push(`.plp__grid{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:749px){.plp__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}`);
+  rules.push(`.demo-logo{font-size:24px;letter-spacing:0}`);
+  if (theme.cardRadius !== undefined) rules.push(`.plp__card img,.blog__card img{border-radius:${theme.cardRadius}px}`);
+  if (width) {
+    rules.push(`.demo-head__in,.demo-foot__in,.section-page,.plp{max-width:${width}px}`);
+    rules.push(`.pdp{max-width:${Math.min(width, 1400)}px}`);
+  }
+  const head = theme.fontsHref
+    ? `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${esc(theme.fontsHref)}">`
+    : "";
+  return { head, css: rules.join("\n") };
 }
 
 /** Builders of the demo pages the editor's page picker adds. */
@@ -759,7 +847,7 @@ const ICONS = {
 };
 
 const PAGE_HEAD = (context) =>
-  `<header class="demo-head"><div class="demo-head__in"><button type="button" class="demo-icon demo-head__menu" aria-label="Menu">${ICONS.menu}</button><a href="/" class="demo-logo">${esc(context.shop.name)}</a><nav class="demo-nav">${(context.collections ?? [])
+  `${context.theme?.announcement ? `<div class="demo-announce">${esc(context.theme.announcement.text)}</div>` : ""}<header class="demo-head"><div class="demo-head__in"><button type="button" class="demo-icon demo-head__menu" aria-label="Menu">${ICONS.menu}</button><a href="/" class="demo-logo">${esc(context.shop.name)}</a><nav class="demo-nav">${(context.collections ?? [])
     .slice(0, 4)
     .map((collection) => `<a href="/collections/${collection.handle}">${esc(collection.title)}</a>`)
     .join("")}</nav><div class="demo-head__icons"><button type="button" class="demo-icon" aria-label="Search">${ICONS.search}</button><button type="button" class="demo-icon demo-head__user" aria-label="Account">${ICONS.user}</button><a href="/cart" class="demo-icon demo-cart" data-demo-cart-open aria-label="Cart">${ICONS.bag}<span class="demo-cart__count" data-demo-count>${context.cart.item_count}</span></a></div></div></header>`;
@@ -844,7 +932,8 @@ export async function previewDocument(handle, { settings = {}, context: given = 
   body = absolute(body);
   const previewJson = absolute(data);
   const demo = interactive ? `<script>window.PS_DEMO=${absolute(JSON.stringify(demoData(given)).replace(/</g, "\\u003c"))};</script><script>${readDemoRuntime()}</script>` : STORE_FETCH_STUB;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${STAGE_CSS}</style><style>${assetCss}</style></head><body class="${interactive ? "is-demo" : ""}">${body}<script>window.PS_PREVIEW_DATA=${previewJson};</script>${demo}<script>${js}</script></body></html>`;
+  const theme = themeStyleCss(context.theme);
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1">${theme.head}<style>${STAGE_CSS}${theme.css}</style><style>${assetCss}</style></head><body class="${interactive ? "is-demo" : ""}">${body}<script>window.PS_PREVIEW_DATA=${previewJson};</script>${demo}<script>${js}</script></body></html>`;
 }
 
 /** The demo store's catalog and cart for the runtime (app/preview/demo-store.js). */

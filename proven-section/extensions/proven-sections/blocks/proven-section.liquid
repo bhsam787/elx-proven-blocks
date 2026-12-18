@@ -124,7 +124,7 @@ endcase
 <script src="{{ 'ps-core.js' | asset_url }}" defer></script>
 {%- unless ' benefit-checklist bestseller-badge category-cards comparison-table fit-confidence guarantee-seal quality-highlights review-highlights trust-badges ' contains ps_key -%}<script src="{{ ps_asset | append: '.js' | asset_url }}" defer></script>{%- endunless -%}
 {%- elsif ps_hide and request.design_mode -%}
-{%- render 'ps-missing', code: ps_code, hidden: true -%}
+{%- render 'ps-missing', code: ps_code, hidden: true, rule: ps_r -%}
 {%- elsif ps_hint -%}
 {%- render 'ps-paste', code: ps_hint -%}
 {%- elsif request.design_mode -%}
