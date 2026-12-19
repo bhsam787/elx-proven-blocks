@@ -6,7 +6,7 @@
  */
 
 /* ---------- Shared: tinted stage + phone ---------- */
-.pcg-card,
+.chm-look,
 .pcg-show,
 .pcg-other {
   --pcg-tint: #8a8a8a;
@@ -93,197 +93,6 @@
 }
 .pcg-phone .pvc-frame--phone .pvc-frame__host {
   background: #e6e6e6;
-}
-
-/* ---------- Gallery ---------- */
-.pcg {
-  container-type: inline-size;
-}
-.pcg__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 16px;
-  margin-bottom: 16px;
-}
-.pcg__bar s-paragraph {
-  flex: 1 1 280px;
-}
-.pcg-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-@container (max-width: 1000px) {
-  .pcg-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@container (max-width: 620px) {
-  .pcg-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.pcg-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid #e3e3e3;
-  border-radius: 16px;
-  background: #fff;
-  transition:
-    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.28s ease,
-    border-color 0.28s ease;
-}
-.pcg-card:hover,
-.pcg-card:focus-within {
-  border-color: #d4d4d4;
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.04),
-    0 16px 32px -12px rgba(15, 23, 42, 0.18);
-  transform: translateY(-3px);
-}
-.pcg-card__stage {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  height: 400px;
-  margin: 0;
-  padding: 0;
-  align-items: center;
-  overflow: hidden;
-  border: 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  background: var(--pcg-stage);
-  font: inherit;
-  cursor: pointer;
-}
-.pcg-card__stage:focus-visible {
-  outline: 2px solid #005bd3;
-  outline-offset: -2px;
-}
-.pcg-card__stage .pcg-phone {
-  flex: none;
-  width: min(56%, 178px);
-  height: max-content;
-  transition: transform 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.pcg-card:hover .pcg-card__stage .pcg-phone {
-  transform: translateY(-8px);
-}
-.pcg-card__hint {
-  position: absolute;
-  z-index: 3;
-  top: 12px;
-  right: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 10px 4px 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: #303030;
-  font-size: 12px;
-  font-weight: 550;
-  opacity: 0;
-  transform: translateY(-4px);
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-}
-.pcg-card__stage:hover .pcg-card__hint,
-.pcg-card__stage:focus-visible .pcg-card__hint {
-  opacity: 1;
-  transform: none;
-}
-.pcg-card__foot {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 16px 18px 18px;
-}
-.pcg-card__title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-width: 0;
-}
-.pcg-card__title s-heading {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.pcg-card__title s-badge {
-  flex: none;
-}
-.pcg-card__line {
-  margin: 4px 0 16px;
-  overflow: hidden;
-  color: #616161;
-  font-size: 13px;
-  line-height: 20px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.pcg-card__actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: auto;
-}
-
-/* Start blank / on canvas: two small tiles after the grid. */
-.pcg-starts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 20px;
-}
-@container (max-width: 760px) {
-  .pcg-starts {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.pcg-start {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 12px 12px 14px;
-  border: 1px dashed #cccccc;
-  border-radius: 12px;
-  background: #fafafa;
-  transition:
-    border-color 0.2s ease,
-    background 0.2s ease;
-}
-.pcg-start:hover {
-  border-color: #b5b5b5;
-  background: #fff;
-}
-.pcg-start__icon {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid #e3e3e3;
-  border-radius: 10px;
-  background: #fff;
-}
-.pcg-start__text {
-  display: grid;
-  gap: 1px;
-  min-width: 0;
 }
 
 /* ---------- Preview modal ---------- */
@@ -819,17 +628,37 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pcg-card,
-  .pcg-card__stage .pcg-phone,
-  .pcg-card__hint,
-  .pcg-other,
-  .pcg-start {
+  .pcg-other {
     transition: none;
   }
-  .pcg-card:hover,
-  .pcg-card:focus-within,
-  .pcg-card:hover .pcg-card__stage .pcg-phone,
   .pcg-other:hover {
     transform: none;
   }
+}
+
+/* The editor's phone preview: same phone as the gallery, at full size. */
+.pcg-phone--editor {
+  --pcg-tint: #8a8a8a;
+  width: 100%;
+  max-width: 404px;
+  margin-inline: auto;
+  padding: 7px;
+  border-radius: 48px;
+}
+.pcg-phone--editor .pcg-phone__screen {
+  border-radius: 41px;
+}
+.pcg-phone--editor .pcg-phone__time {
+  font-size: 15px;
+}
+.pcg-phone--editor .pcg-phone__icons {
+  gap: 4px;
+}
+.pcg-phone--editor .pcg-phone__icons i {
+  width: 17px;
+  height: 10px;
+}
+.pcg-phone--editor .pcg-phone__icons i:last-child {
+  width: 25px;
+  border-radius: 3px;
 }

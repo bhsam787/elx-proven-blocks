@@ -163,14 +163,17 @@ interface Values {
   basis: (kind?: "subtotal" | "total") => number;
   /** Next rewards goal not reached yet (presentment minor units), or null. */
   nextGoal: number | null;
+  /** The next goal, or the highest one once all are reached (for {goal}); null without goals. */
+  shownGoal: number | null;
   allReached: boolean;
 }
 
 function rewardsOf(design: CartDesign | undefined): RewardsBlock | undefined {
   if (!design) return undefined;
-  return [...design.body, ...design.footer, ...design.empty].find(
-    (block): block is RewardsBlock => block.type === "rewards" && !block.hidden,
-  );
+  // A shown rewards block first; a hidden one still feeds {goal} / {remaining}
+  // (the "Start on canvas" template hides it and shows the goal on the canvas).
+  const all = [...design.body, ...design.footer, ...(design.empty ?? [])].filter((block): block is RewardsBlock => block.type === "rewards");
+  return all.find((block) => !block.hidden) ?? all[0];
 }
 
 function valuesOf(ctx: CanvasRenderContext): Values {
@@ -188,6 +191,7 @@ function valuesOf(ctx: CanvasRenderContext): Values {
     cart,
     basis,
     nextGoal: next,
+    shownGoal: next ?? (goals.length ? goals[goals.length - 1] : null),
     allReached: goals.length > 0 && next === null,
   };
 }
@@ -212,7 +216,7 @@ function fillTokens(text: string, ctx: CanvasRenderContext, values: Values, extr
     total: values.money(cart?.total_price ?? 0),
     savings: values.money(savings),
     remaining: values.money(remaining),
-    goal: values.money(values.nextGoal ?? 0),
+    goal: values.money(values.shownGoal ?? 0),
     amount: values.money(savings),
   };
   out = out.replace(/\{(count|subtotal|total|savings|remaining|goal|amount)\}/g, (match, key: string) => all[key] ?? match);
@@ -527,7 +531,7 @@ export const CANVAS_CSS = `
 .elx-cv__text--h{font-family:var(--elx-heading-font,inherit);font-size:calc(18 * var(--u));line-height:1.2}
 .elx-cv__img{display:block;width:100%;height:100%;object-fit:cover}
 .elx-cv__img--empty{background:repeating-linear-gradient(45deg,#f1f1f1 0 8px,#e8e8e8 8px 16px)}
-.elx-cv__btn{display:flex;align-items:center;justify-content:center;gap:calc(8 * var(--u));min-height:44px;padding:0 calc(14 * var(--u));border:0;cursor:pointer;text-decoration:none;font-family:inherit;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.elx-cv__btn{display:flex;align-items:center;justify-content:center;gap:calc(8 * var(--u));padding:0 calc(14 * var(--u));border:0;cursor:pointer;text-decoration:none;font-family:inherit;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .elx-cv__btn svg,.elx-cv__chip svg{width:calc(18 * var(--u));height:calc(18 * var(--u));flex:none}
 .elx-cv__icon{display:flex;align-items:center;justify-content:center;color:var(--elx-accent,currentColor)}
 .elx-cv__icon svg{width:100%;height:100%}

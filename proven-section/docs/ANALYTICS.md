@@ -178,3 +178,21 @@ section is tracked automatically.
 split (show to 50/70/90%), live verdict in words, progress until the minimum
 sample. `?focus=<widgetId>` highlights one section (links from Analytics).
 `?example=1` shows labelled example results.
+
+## 8. ELX Bundles (pixel event `elx_bundle`)
+
+- The bundle block publishes `Shopify.analytics.publish("elx_bundle", { code, variant, type, value?, units? })`:
+  `code` "BND-XXXX", `variant` the test variant id ("main" without a test, "holdout" for held-out views),
+  `type` "view" | "select" | "add", `value` the added bundle's price in minor units, `units` its item count.
+- The pixel sends them as events with `action` `bundle_view` / `bundle_select` / `bundle_add` (plus `variant`, `value`, `units`).
+  Views count once per visitor, bundle and day (localStorage `bv`); adds are remembered for 7 days (`ba`).
+- Orders: on `checkout_completed` the pixel reads each line item's `properties` (`_elx_b`, `_elx_v`, `_elx_gift`)
+  and sends `order.bundles = [{ code, variant, revenue, units }]` (revenue = the lines' final price, minor units;
+  gift lines add no units). Line item properties are only exposed on checkouts upgraded to Checkout
+  Extensibility, and Shopify may hide underscore properties there: when no line carries `_elx_b`, the pixel
+  credits the bundles this visitor added in the last 7 days instead (their added value and units: an estimate,
+  flagged `estimated: true`, counted the same). The remembered adds are cleared after each order.
+- The endpoint counts into `BundleDailyStat` (bundleId, day, variant): views, selects, adds, orders, revenue
+  (minor units, shop currency; 0 when the order was in another currency, like section revenue), units.
+  Orders are deduped by order id with the section orders (`AttributedOrder`).
+- Read with `bundleStats(shopId, { bundleIds?, days })` in `app/services/bundles.server.ts`.

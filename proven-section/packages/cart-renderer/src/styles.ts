@@ -303,18 +303,16 @@ const BASE_CSS = `
 .elx--select [data-elx-block]{cursor:pointer}
 .elx--select .elx-b:hover,.elx--select .elx-header:hover{outline:1.5px dashed #005bd3;outline-offset:-1.5px}
 .elx--select [data-elx-part]:hover{outline:1.5px solid #005bd3;outline-offset:1px}
-.elx .is-selected{outline:2px solid #005bd3!important;outline-offset:-2px}
+.elx .is-selected{outline:2px dashed #005bd3!important;outline-offset:-2px}
 .elx-placeholder{display:flex;align-items:center;justify-content:center;min-height:64px;border:1px dashed var(--elx-border);border-radius:var(--elx-radius);color:var(--elx-muted);font-size:12px;text-align:center}
 `;
 
-/** The design's tokens as CSS variables on `.elx`. */
-export function tokenCss(design: CartDesign): string {
-  const t = design.tokens;
+/** Token CSS variables (one "--name:value" per entry). */
+function tokenVars(t: CartDesign["tokens"], b: CartDesign["behavior"]): string[] {
   const font = t.font === "display" && t.fontCustom ? t.fontCustom.replace(/[^a-zA-Z0-9 ,"'-]/g, "") : FONTS[t.font] ?? "inherit";
   const clean = (stack: string) => stack.replace(/[^a-zA-Z0-9 ,"'-]/g, "");
   const heading = t.headingFontCustom?.trim() ? clean(t.headingFontCustom) : t.headingFont ? FONTS[t.headingFont] ?? font : font;
-  const b = design.behavior;
-  const vars = [
+  return [
     `--elx-font:${font}`,
     `--elx-heading-font:${heading}`,
     `--elx-size:${clamp(t.baseSize, 12, 20, 14)}px`,
@@ -335,7 +333,14 @@ export function tokenCss(design: CartDesign): string {
     `--elx-overlay:${cssValue(b.overlay) || "rgba(0,0,0,.45)"}`,
     `--elx-blur:${clamp(b.overlayBlur, 0, 20, 0)}px`,
   ];
-  return `.elx{${vars.join(";")}}`;
+}
+
+/** The design's tokens as CSS variables on `.elx`, plus the phone values that differ. */
+export function tokenCss(design: CartDesign): string {
+  const vars = tokenVars(design.tokens, design.behavior);
+  const phoneTokens = design.phone?.tokens;
+  const phone = phoneTokens ? tokenVars({ ...design.tokens, ...phoneTokens }, design.behavior).filter((line) => !vars.includes(line)) : [];
+  return `.elx{${vars.join(";")}}${phone.length ? `.elx[data-device=phone]{${phone.join(";")}}` : ""}`;
 }
 
 /** Everything the shadow root needs: base, canvas, tokens, then the merchant's CSS. */

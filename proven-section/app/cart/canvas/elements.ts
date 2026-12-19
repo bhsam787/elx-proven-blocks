@@ -4,14 +4,18 @@ import {
   type CanvasElement,
   type Frame,
   type ShapeElement,
+  type TextElement,
 } from "../../../packages/cart-core/src/canvas";
 import { layoutList, type ListFrame } from "./lists";
+
+type Group = "Text" | "Shapes & media" | "Buttons" | "Cart" | "Promotion" | "Layouts";
+const GROUP_ORDER: Group[] = ["Text", "Shapes & media", "Buttons", "Cart", "Promotion", "Layouts"];
 
 /** An element merchants drag onto the canvas from the Elements panel. */
 export interface PaletteElement {
   key: string;
   label: string;
-  group: "Text" | "Shapes & media" | "Buttons" | "Cart" | "Layouts";
+  group: Group;
   /** Shown in the hover card and searched. */
   description: string;
   /** Extra search words. */
@@ -37,7 +41,7 @@ function benefitRow(text: string, icon: "truck" | "return" | "lock"): ShapeEleme
   };
 }
 
-export const PALETTE: PaletteElement[] = [
+const BASE: PaletteElement[] = [
   {
     key: "heading",
     label: "Heading",
@@ -274,6 +278,335 @@ export const PALETTE: PaletteElement[] = [
       }),
   },
 ];
+
+const MUTED = "#616161";
+const id = canvasId;
+const text = (value: string, frame: Frame, style: TextElement["style"], heading = false): TextElement => ({ id: id("tx"), type: "text", text: value, heading, frame, style });
+
+/** More ready-made layers (Chopi's element set, picked for a cart drawer). */
+const MORE: PaletteElement[] = [
+  // Text
+  {
+    key: "big-title",
+    label: "Big title",
+    group: "Text",
+    description: "A large, tight headline for a hero.",
+    keywords: "hero headline large",
+    size: { w: 326, h: 64 },
+    create: () => text("Almost there", at(326, 64), { size: 34, weight: 800, lineHeight: 1.05, letterSpacing: -0.5 }, true),
+  },
+  {
+    key: "small-label",
+    label: "Small label",
+    group: "Text",
+    description: "A small upper-case eyebrow above a title.",
+    keywords: "eyebrow kicker caps overline",
+    size: { w: 200, h: 16 },
+    create: () => text("Members' week", at(200, 16), { size: 11, weight: 700, transform: "uppercase", letterSpacing: 1.2, color: MUTED }),
+  },
+  {
+    key: "cart-total",
+    label: "Cart total",
+    group: "Text",
+    description: "The live cart total (or {subtotal}, {count}, {savings}).",
+    keywords: "price total subtotal amount money",
+    size: { w: 200, h: 30 },
+    create: () => text("{total}", at(200, 30), { size: 24, weight: 700 }),
+  },
+  {
+    key: "savings-line",
+    label: "Savings line",
+    group: "Text",
+    description: "What the shopper saves with discounts, live.",
+    keywords: "save discount you save",
+    size: { w: 240, h: 20 },
+    create: () => text("You save {savings} today", at(240, 20), { size: 14, weight: 600, color: "#29845a" }),
+  },
+  {
+    key: "check-list",
+    label: "Check list",
+    group: "Text",
+    description: "A smart list of ticked lines.",
+    keywords: "ticks bullets list usp",
+    size: { w: 326, h: 76 },
+    create: () =>
+      layoutList({
+        id: id("ls"),
+        type: "shape",
+        name: "Check list",
+        frame: at(326, 76),
+        list: { direction: "column", gap: 6 },
+        children: ["Free returns for 30 days", "Ships in 1–2 days", "Secure checkout"].map((line) => ({
+          id: id("sh"),
+          type: "shape" as const,
+          name: line,
+          frame: at(326, 20),
+          children: [
+            { id: id("ic"), type: "icon" as const, icon: "check" as const, color: "#29845a", frame: { x: 0, y: 1, w: 18, h: 18 } },
+            text(line, { x: 26, y: 1, w: 300, h: 18 }, { size: 14 }),
+          ],
+        })),
+      }),
+  },
+  // Shapes & media
+  {
+    key: "outline-box",
+    label: "Outline box",
+    group: "Shapes & media",
+    description: "A rounded box with a border, no fill.",
+    keywords: "border frame card",
+    size: { w: 326, h: 96 },
+    create: () => ({ id: id("sh"), type: "shape", frame: at(326, 96), radius: 14, borderWidth: 1, borderColor: "#d4d4d4" }),
+  },
+  {
+    key: "gradient",
+    label: "Gradient",
+    group: "Shapes & media",
+    description: "A box filled with a two-colour gradient.",
+    keywords: "background fill colour",
+    size: { w: 358, h: 120 },
+    create: () => ({ id: id("sh"), type: "shape", frame: at(358, 120), radius: 16, gradient: { from: "#1f2a44", to: "#3b5bdb", angle: 135 } }),
+  },
+  {
+    key: "photo-shade",
+    label: "Photo shade",
+    group: "Shapes & media",
+    description: "A dark fade to put over a photo so white text reads well.",
+    keywords: "overlay darken scrim",
+    size: { w: 358, h: 160 },
+    create: () => ({ id: id("sh"), type: "shape", frame: at(358, 160), radius: 16, gradient: { from: "rgba(0,0,0,0)", to: "rgba(0,0,0,0.6)", angle: 180 } }),
+  },
+  {
+    key: "vline",
+    label: "Vertical line",
+    group: "Shapes & media",
+    description: "A thin upright line between two things.",
+    keywords: "divider separator",
+    size: { w: 1, h: 40 },
+    create: () => ({ id: id("dv"), type: "divider", thickness: 1, vertical: true, color: "#e3e3e3", frame: at(1, 40) }),
+  },
+  {
+    key: "round-photo",
+    label: "Round photo",
+    group: "Shapes & media",
+    description: "A circular image, e.g. a face or a product.",
+    keywords: "avatar circle image",
+    size: { w: 72, h: 72 },
+    create: () => ({ id: id("im"), type: "image", fit: "cover", radius: 999, frame: at(72, 72) }),
+  },
+  {
+    key: "icon-circle",
+    label: "Icon in circle",
+    group: "Shapes & media",
+    description: "An icon on a soft round background.",
+    keywords: "badge icon round",
+    size: { w: 44, h: 44 },
+    create: () => ({
+      id: id("sh"),
+      type: "shape",
+      name: "Icon in circle",
+      ellipse: true,
+      fill: "#f1f1f1",
+      frame: at(44, 44),
+      children: [{ id: id("ic"), type: "icon", icon: "gift", color: INK, frame: { x: 11, y: 11, w: 22, h: 22 } }],
+    }),
+  },
+  // Buttons
+  {
+    key: "outline-button",
+    label: "Outline button",
+    group: "Buttons",
+    description: "A button with a border and no fill.",
+    keywords: "secondary ghost",
+    size: { w: 180, h: 44 },
+    create: () => ({ id: id("bt"), type: "button", label: "Shop now", variant: "outline", action: "link", link: "/collections/all", frame: at(180, 44) }),
+  },
+  {
+    key: "small-button",
+    label: "Small button",
+    group: "Buttons",
+    description: "A compact pill button.",
+    keywords: "pill mini",
+    size: { w: 110, h: 32 },
+    create: () => ({ id: id("bt"), type: "button", label: "View all", variant: "filled", action: "link", link: "/collections/all", radius: 999, frame: at(110, 32), style: { size: 13, weight: 600 } }),
+  },
+  {
+    key: "text-link",
+    label: "Text link",
+    group: "Buttons",
+    description: "Underlined text that opens a page.",
+    keywords: "link url underline",
+    size: { w: 160, h: 24 },
+    create: () => ({ id: id("bt"), type: "button", label: "See delivery times", variant: "text", action: "link", link: "/policies/shipping-policy", frame: at(160, 24), style: { size: 13, underline: true } }),
+  },
+  {
+    key: "arrow-button",
+    label: "Arrow button",
+    group: "Buttons",
+    description: "A button with an arrow.",
+    keywords: "next continue cta",
+    size: { w: 180, h: 44 },
+    create: () => ({ id: id("bt"), type: "button", label: "Shop the sale", variant: "filled", action: "link", link: "/collections/all", icon: "arrow-right", frame: at(180, 44) }),
+  },
+  {
+    key: "view-cart",
+    label: "View cart link",
+    group: "Buttons",
+    description: "Opens the full cart page.",
+    keywords: "cart page edit",
+    size: { w: 140, h: 24 },
+    create: () => ({ id: id("bt"), type: "button", label: "View cart", variant: "text", action: "cart", frame: at(140, 24), style: { size: 13, underline: true } }),
+  },
+  // Promotion
+  {
+    key: "deal-banner",
+    label: "Deal banner",
+    group: "Promotion",
+    description: "A dark card with a label, a big offer line and a button.",
+    keywords: "promo offer sale hero card",
+    size: { w: 358, h: 150 },
+    create: () => ({
+      id: id("sh"),
+      type: "shape",
+      name: "Deal banner",
+      fill: "#1f2a44",
+      radius: 16,
+      clip: true,
+      frame: at(358, 150),
+      children: [
+        { id: id("bd"), type: "badge", text: "Today only", background: "rgba(255,255,255,0.16)", color: "#fff", radius: 999, frame: { x: 20, y: 18, w: 96, h: 24 }, style: { size: 12, weight: 600 } },
+        text("Add one more, ship it free", { x: 20, y: 52, w: 318, h: 28 }, { size: 22, weight: 700, color: "#ffffff" }, true),
+        { id: id("bt"), type: "button", label: "Shop now", variant: "filled", background: "#ffffff", color: INK, action: "link", link: "/collections/all", radius: 999, frame: { x: 20, y: 96, w: 120, h: 36 }, style: { size: 13, weight: 600 } },
+      ],
+    }),
+  },
+  {
+    key: "split-banner",
+    label: "Split banner",
+    group: "Promotion",
+    description: "Photo on one side, offer text on the other.",
+    keywords: "image text promo half",
+    size: { w: 358, h: 120 },
+    create: () => ({
+      id: id("sh"),
+      type: "shape",
+      name: "Split banner",
+      fill: "#f6f6f6",
+      radius: 16,
+      clip: true,
+      frame: at(358, 120),
+      children: [
+        { id: id("im"), type: "image", fit: "cover", frame: { x: 0, y: 0, w: 140, h: 120 } },
+        { id: id("tx"), type: "text", text: "New in", frame: { x: 156, y: 22, w: 186, h: 16 }, style: { size: 11, weight: 700, transform: "uppercase", letterSpacing: 1.2, color: MUTED } },
+        text("Pair it with something new", { x: 156, y: 42, w: 186, h: 44 }, { size: 17, weight: 700, lineHeight: 1.2 }, true),
+        { id: id("bt"), type: "button", label: "Browse", variant: "text", action: "link", link: "/collections/all", icon: "arrow-right", frame: { x: 156, y: 88, w: 100, h: 22 }, style: { size: 13, weight: 600 } },
+      ],
+    }),
+  },
+  {
+    key: "promo-pill",
+    label: "Promo pill",
+    group: "Promotion",
+    description: "A small highlighted line with an icon.",
+    keywords: "badge offer strip",
+    size: { w: 260, h: 32 },
+    create: () => ({ id: id("bd"), type: "badge", text: "Free gift over {goal}", background: "#fff1e5", color: "#8a3c00", radius: 999, frame: at(260, 32), style: { size: 13, weight: 600 } }),
+  },
+  {
+    key: "perks",
+    label: "Perks row",
+    group: "Promotion",
+    description: "Three short perks side by side, each with an icon.",
+    keywords: "usp benefits trust shipping returns",
+    size: { w: 358, h: 56 },
+    create: () =>
+      layoutList({
+        id: id("ls"),
+        type: "shape",
+        name: "Perks",
+        frame: at(358, 56),
+        list: { direction: "grid", columns: 3, gap: 8 },
+        children: (
+          [
+            ["truck", "Fast shipping"],
+            ["return", "Easy returns"],
+            ["lock", "Secure pay"],
+          ] as const
+        ).map(([icon, line]) => ({
+          id: id("sh"),
+          type: "shape" as const,
+          name: line,
+          frame: at(114, 56),
+          children: [
+            { id: id("ic"), type: "icon" as const, icon, color: INK, frame: { x: 45, y: 4, w: 24, h: 24 } },
+            text(line, { x: 0, y: 32, w: 114, h: 18 }, { size: 12, weight: 600, align: "center" }),
+          ],
+        })),
+      }),
+  },
+  {
+    key: "social-proof",
+    label: "Social proof",
+    group: "Promotion",
+    description: "Stars with a short line. Only state what is true for your store.",
+    keywords: "rating stars reviews trust",
+    size: { w: 300, h: 24 },
+    create: () => ({
+      id: id("sh"),
+      type: "shape",
+      name: "Social proof",
+      frame: at(300, 24),
+      children: [
+        ...[0, 1, 2, 3, 4].map((index) => ({ id: id("ic"), type: "icon" as const, icon: "star" as const, color: "#f5a524", frame: { x: index * 18, y: 3, w: 16, h: 16 } })),
+        text("Loved by our customers", { x: 98, y: 2, w: 202, h: 20 }, { size: 13, weight: 600 }),
+      ],
+    }),
+  },
+  {
+    key: "review",
+    label: "Review",
+    group: "Promotion",
+    description: "A quote card. Paste a real customer review.",
+    keywords: "testimonial quote customer",
+    size: { w: 358, h: 110 },
+    create: () => ({
+      id: id("sh"),
+      type: "shape",
+      name: "Review",
+      fill: "#f6f6f6",
+      radius: 14,
+      frame: at(358, 110),
+      children: [
+        ...[0, 1, 2, 3, 4].map((index) => ({ id: id("ic"), type: "icon" as const, icon: "star" as const, color: "#f5a524", frame: { x: 16 + index * 16, y: 16, w: 14, h: 14 } })),
+        text("“Paste a real review from one of your customers here.”", { x: 16, y: 38, w: 326, h: 40 }, { size: 14, italic: true, lineHeight: 1.35 }),
+        text("Customer name", { x: 16, y: 82, w: 200, h: 16 }, { size: 12, weight: 600, color: MUTED }),
+      ],
+    }),
+  },
+  {
+    key: "goal-card",
+    label: "Goal card",
+    group: "Promotion",
+    description: "A card with a title and a progress bar to free shipping.",
+    keywords: "free shipping progress reward threshold",
+    size: { w: 358, h: 96 },
+    create: () => ({
+      id: id("sh"),
+      type: "shape",
+      name: "Goal card",
+      fill: "#f6f6f6",
+      radius: 14,
+      frame: at(358, 96),
+      children: [
+        { id: id("sh"), type: "shape", ellipse: true, fill: "#ffffff", frame: { x: 16, y: 16, w: 36, h: 36 }, children: [{ id: id("ic"), type: "icon", icon: "truck", color: INK, frame: { x: 8, y: 8, w: 20, h: 20 } }] },
+        text("Free shipping", { x: 62, y: 18, w: 280, h: 20 }, { size: 15, weight: 700 }, true),
+        { id: id("pg"), type: "progress", source: "rewards", amount: 5000, label: "{remaining} to go", doneLabel: "Unlocked", barHeight: 6, radius: 999, frame: { x: 16, y: 58, w: 326, h: 28 }, style: { size: 12 } },
+      ],
+    }),
+  },
+];
+
+export const PALETTE: PaletteElement[] = [...BASE, ...MORE].sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group));
 
 export function searchElements(query: string): PaletteElement[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);

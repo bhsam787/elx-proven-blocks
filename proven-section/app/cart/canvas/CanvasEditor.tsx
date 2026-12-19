@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useFetcher } from "react-router";
-import type { CanvasBlock, CartDesign } from "../../../packages/cart-core/src/types";
+import type { Block, CanvasBlock, CartDesign } from "../../../packages/cart-core/src/types";
 import {
   CANVAS_ELEMENT_LABELS,
   CANVAS_WIDTH,
@@ -43,14 +43,21 @@ import { LayerTree } from "./LayerTree";
 import { childList, duplicateElement, insertElement, locate, moveElement, removeElement, reorder, updateElement } from "./tree";
 import { ColorField, FieldRow, NumberField, SearchField, SelectField, TextField } from "./fields";
 import { previewMoney, sampleCart } from "./sampleCart";
+import { LiveBlocks } from "./LiveBlocks";
+import { newBlock } from "../design";
+import { sampleCart as storeSampleCart, type PreviewProduct } from "../sample";
 
 export interface CanvasEditorProps {
   drawerId: string;
   drawerName: string;
-  block: CanvasBlock;
-  /** The whole draft: tokens for the look, the rewards block for progress bars. */
+  /** Every canvas block of the drawer, in drawer order. */
+  canvases: CanvasBlock[];
+  /** The canvas to open, or "new": a new canvas section on top of the body. */
+  startId: string;
+  /** The whole draft: tokens for the look, the rewards block for progress bars, the other blocks around the canvases. */
   design: CartDesign;
   currency: string;
+  store: { products: PreviewProduct[]; moneyFormat?: string };
 }
 
 type LeftTab = "elements" | "layers" | "templates";
@@ -58,7 +65,29 @@ type LeftTab = "elements" | "layers" | "templates";
 interface SaveResult {
   ok: boolean;
   error?: string;
-  block?: CanvasBlock;
+  blocks?: CanvasBlock[];
+}
+
+type CanvasMap = Record<string, CanvasBlock>;
+
+function newCanvas(index: number): CanvasBlock {
+  return { ...(newBlock("canvas") as CanvasBlock), name: `Canvas ${index}` };
+}
+
+/** Body ids with the new canvas on top when the editor opens with "new". */
+function startLayout(design: CartDesign, canvases: CanvasBlock[], startId: string) {
+  const map: CanvasMap = Object.fromEntries(canvases.map((block) => [block.id, block]));
+  const body = design.body.map((block) => block.id);
+  const added: Record<string, string | null> = {};
+  let first = startId;
+  if (startId === "new") {
+    const block = newCanvas(canvases.length + 1);
+    map[block.id] = block;
+    body.unshift(block.id);
+    added[block.id] = null;
+    first = block.id;
+  }
+  return { map, body, added, first };
 }
 
 /** Drawer widths to preview the canvas at (it scales with the drawer): phone 390, desktop the drawer's own width. */
@@ -74,8 +103,8 @@ function drawerWidths(design: CartDesign) {
  * Tells the cart editor (which opened this page in a full-screen modal) that
  * the canvas is done, with the saved block so it can merge it without a reload.
  */
-function notifyDone(drawerId: string, block: CanvasBlock | null) {
-  const message = { type: "elx:cart-canvas-done", drawerId, blockId: block?.id, block };
+function notifyDone(drawerId: string, blocks: CanvasBlock[]) {
+  const message = { type: "elx:cart-canvas-done", drawerId, blocks };
   window.parent?.postMessage(message, window.location.origin);
   if (window.opener) window.opener.postMessage(message, window.location.origin);
 }
@@ -85,10 +114,46 @@ function notifyDone(drawerId: string, block: CanvasBlock | null) {
  * canvas), the canvas in the middle (move, resize, smart guides), the
  * selection's settings on the right.
  */
-export function CanvasEditor({ drawerId, drawerName, block: initial, design, currency }: CanvasEditorProps) {
-  const history = useHistory<CanvasBlock>(initial);
+export function CanvasEditor({ drawerId, drawerName, canvases, startId, design, currency, store }: CanvasEditorProps) {
+  const [start] = useState(() => startLayout(design, canvases, startId));
+  /** All canvases in one undo history; `history` below edits the active one. */
+  const all = useHistory<CanvasMap>(start.map);
+  const [activeId, setActiveId] = useState(start.first);
+  /** Body order (block ids), with canvas sections added here. */
+  const [bodyOrder, setBodyOrder] = useState(start.body);
+  /** New canvases not in the draft yet: id → the block they go after (null = first). */
+  const [added, setAdded] = useState(start.added);
+  const [saved, setSaved] = useState<CanvasMap>(start.map);
+  const history = useMemo(
+    () => ({
+      value: all.value[activeId],
+      set: (next: CanvasBlock | ((current: CanvasBlock) => CanvasBlock), key?: string) =>
+        all.set((current) => {
+          const before = current[activeId];
+          const value = typeof next === "function" ? next(before) : next;
+          return value === before ? current : { ...current, [activeId]: value };
+        }, key),
+      undo: all.undo,
+      redo: all.redo,
+      canUndo: all.canUndo,
+      canRedo: all.canRedo,
+    }),
+    [all, activeId],
+  );
   const block = history.value;
-  const [saved, setSaved] = useState(initial);
+  // Undo/redo of another canvas's change brings that canvas up.
+  const lastMap = useRef(all.value);
+  useEffect(() => {
+    const previous = lastMap.current;
+    lastMap.current = all.value;
+    if (previous[activeId] !== all.value[activeId]) return;
+    const changed = Object.keys(all.value).find((id) => previous[id] !== all.value[id]);
+    if (changed) {
+      setActiveId(changed);
+      setSelectedIds([]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [all.value]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const selectedId = selectedIds[selectedIds.length - 1] ?? null;
   const setSelectedId = useCallback((id: string | null) => setSelectedIds(id ? [id] : []), []);
@@ -103,31 +168,33 @@ export function CanvasEditor({ drawerId, drawerName, block: initial, design, cur
   /** Design px to screen px: the zoom times the drawer width over the design width. */
   const stageScale = zoom * (drawerWidth / CANVAS_WIDTH);
   const [elementQuery, setElementQuery] = useState("");
-  const [tab, setTab] = useState<LeftTab>(initial.children.length ? "elements" : "templates");
+  const [tab, setTab] = useState<LeftTab>(start.map[start.first]?.children.length ? "elements" : "templates");
   const [templatePreview, setTemplatePreview] = useState<CanvasBlock | null>(null);
   const starters = useMemo(() => canvasStarter(), []);
   const fetcher = useFetcher<SaveResult>();
   const closeAfterSave = useRef(false);
-  const submitted = useRef<CanvasBlock | null>(null);
+  const submitted = useRef<CanvasMap | null>(null);
 
   const selectedLocation = selectedId ? locate(block, selectedId) : undefined;
   const selected = selectedLocation?.element;
   const selectedParentId = selectedLocation?.parentId ?? block.id;
   const multiple = selectedIds.length > 1;
   const parentArea = areaOf(block, selectedParentId) ?? { w: CANVAS_WIDTH, h: block.height };
-  const dirty = block !== saved;
+  const dirtyIds = Object.keys(all.value).filter((id) => all.value[id] !== saved[id]);
+  const dirty = dirtyIds.length > 0;
   const saving = fetcher.state !== "idle";
 
   const context: CanvasRenderContext = useMemo(
     () => ({
       design,
-      cart: sampleCart(currency),
+      // The same sample cart as the live blocks around the canvases (the store's products).
+      cart: store.products.length ? storeSampleCart(store.products, currency) : sampleCart(currency),
       money: previewMoney(currency),
       icon: (name) => icon(name, 20),
       paymentIcons: SAMPLE_PAYMENT_ICONS,
       rate: 1,
     }),
-    [design, currency],
+    [design, currency, store.products],
   );
   const tokenVars = useMemo(() => canvasTokenVars(design.tokens), [design.tokens]);
   const canvasBackground = block.background || design.tokens?.background || "#ffffff";
@@ -136,13 +203,18 @@ export function CanvasEditor({ drawerId, drawerName, block: initial, design, cur
     (close: boolean) => {
       closeAfterSave.current = close;
       if (!dirty) {
-        if (close) notifyDone(drawerId, null);
+        if (close) notifyDone(drawerId, []);
         return;
       }
-      submitted.current = block;
-      fetcher.submit({ block: JSON.stringify(block) }, { method: "post" });
+      // Drawer order, so a new canvas placed after another new one finds it.
+      const order = [...bodyOrder, ...Object.keys(all.value).filter((id) => !bodyOrder.includes(id))];
+      const items = order
+        .filter((id) => dirtyIds.includes(id))
+        .map((id) => (id in added ? { block: all.value[id], isNew: true, after: added[id] } : { block: all.value[id] }));
+      submitted.current = Object.fromEntries(dirtyIds.map((id) => [id, all.value[id]]));
+      fetcher.submit({ items: JSON.stringify(items) }, { method: "post" });
     },
-    [block, dirty, fetcher, drawerId],
+    [all.value, bodyOrder, added, dirty, dirtyIds, fetcher, drawerId],
   );
 
   useEffect(() => {
@@ -152,9 +224,12 @@ export function CanvasEditor({ drawerId, drawerName, block: initial, design, cur
       closeAfterSave.current = false;
       return;
     }
-    if (submitted.current) setSaved(submitted.current);
+    const done = submitted.current ?? {};
+    setSaved((current) => ({ ...current, ...done }));
+    // Saved new canvases are in the draft now.
+    setAdded((current) => Object.fromEntries(Object.entries(current).filter(([id]) => !(id in done))));
     shopify.toast.show("Canvas saved");
-    if (closeAfterSave.current) notifyDone(drawerId, fetcher.data.block ?? submitted.current);
+    if (closeAfterSave.current) notifyDone(drawerId, fetcher.data.blocks ?? Object.values(done));
     closeAfterSave.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fetcher.state, fetcher.data]);
@@ -515,6 +590,76 @@ export function CanvasEditor({ drawerId, drawerName, block: initial, design, cur
     setSelectedFrame(previous ? { x: previous.x, w: previous.w } : { x: 16, w: Math.max(8, parentArea.w - 32) });
   };
 
+  /** Canvas ids in drawer order (body as edited here, then footer and empty cart). */
+  const canvasIds = useMemo(() => {
+    const rest = Object.keys(all.value).filter((id) => !bodyOrder.includes(id));
+    return [...bodyOrder.filter((id) => id in all.value), ...rest];
+  }, [all.value, bodyOrder]);
+
+  /** The drawer top to bottom: canvas sections, and runs of the other blocks between them. */
+  const drawerParts = useMemo(() => {
+    type Part = { kind: "canvas"; id: string } | { kind: "live"; key: string; zone: "body" | "footer"; blocks: Block[] };
+    const parts: Part[] = [];
+    const byId = new Map(design.body.map((candidate) => [candidate.id, candidate]));
+    let run: Block[] = [];
+    const flush = () => {
+      if (run.length) parts.push({ kind: "live", key: `b-${run[0].id}`, zone: "body", blocks: run });
+      run = [];
+    };
+    for (const id of bodyOrder) {
+      if (id in all.value) {
+        flush();
+        parts.push({ kind: "canvas", id });
+      } else {
+        const found = byId.get(id);
+        if (found && !found.hidden) run.push(found);
+      }
+    }
+    flush();
+    // Canvases in the footer: shown in their place among the footer blocks.
+    let footerRun: Block[] = [];
+    for (const candidate of design.footer ?? []) {
+      if (candidate.type === "canvas" && candidate.id in all.value) {
+        if (footerRun.length) parts.push({ kind: "live", key: `f-${footerRun[0].id}`, zone: "footer", blocks: footerRun });
+        footerRun = [];
+        parts.push({ kind: "canvas", id: candidate.id });
+      } else if (!candidate.hidden) footerRun.push(candidate);
+    }
+    if (footerRun.length) parts.push({ kind: "live", key: `f-${footerRun[0].id}`, zone: "footer", blocks: footerRun });
+    // Empty-cart canvases last.
+    for (const candidate of design.empty ?? []) if (candidate.type === "canvas" && candidate.id in all.value) parts.push({ kind: "canvas", id: candidate.id });
+    return parts;
+    // `all.value` only matters for which ids are canvases.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [design, bodyOrder, canvasIds.join(",")]);
+
+  const switchTo = (id: string) => {
+    if (id === activeId) return;
+    setTemplatePreview(null);
+    setSelectedIds([]);
+    setActiveId(id);
+    requestAnimationFrame(() =>
+      document.querySelector(".cvx-section.is-active")?.scrollIntoView({ block: "nearest", behavior: "smooth" }),
+    );
+  };
+
+  /** A new canvas section in the body, after `afterId`; saved with the next Save. */
+  const addCanvasSection = (afterId: string) => {
+    const created = newCanvas(canvasIds.length + 1);
+    const at = bodyOrder.indexOf(afterId);
+    // A canvas outside the body (footer, empty cart) adds the new one at the end of the body.
+    const index = at < 0 ? bodyOrder.length : at + 1;
+    const after = index === 0 ? null : bodyOrder[index - 1];
+    all.set((current) => ({ ...current, [created.id]: created }));
+    setSaved((current) => ({ ...current, [created.id]: created }));
+    setBodyOrder((current) => [...current.slice(0, index), created.id, ...current.slice(index)]);
+    setAdded((current) => ({ ...current, [created.id]: after }));
+    setTemplatePreview(null);
+    setSelectedIds([]);
+    setActiveId(created.id);
+    setTab("templates");
+  };
+
   const layerActions = (
     <s-stack direction="inline" gap="small-200">
       <s-button icon="duplicate" variant="tertiary" accessibilityLabel="Duplicate" onClick={duplicate} />
@@ -530,7 +675,19 @@ export function CanvasEditor({ drawerId, drawerName, block: initial, design, cur
         <div className="cvx__title">
           <s-icon type="layout-block" />
           <s-text type="strong">{drawerName}</s-text>
-          <s-text color="subdued">· {block.name || "Canvas"}</s-text>
+          {canvasIds.length > 1 ? (
+            <div className="cvx__pick">
+              <SelectField
+                label="Canvas section"
+                hideLabel
+                value={activeId}
+                options={canvasIds.map((id) => ({ value: id, label: all.value[id].name || "Canvas" }))}
+                onChange={switchTo}
+              />
+            </div>
+          ) : (
+            <s-text color="subdued">· {block.name || "Canvas"}</s-text>
+          )}
           {dirty ? <s-badge tone="warning">Unsaved changes</s-badge> : <s-badge tone="success">Saved</s-badge>}
         </div>
         <div className="cvx__tools">
@@ -553,7 +710,7 @@ export function CanvasEditor({ drawerId, drawerName, block: initial, design, cur
               variant="tertiary"
               disabled={saving || undefined}
               onClick={() => {
-                history.set(saved);
+                all.set(saved);
                 setSelectedIds([]);
               }}
             >
@@ -736,29 +893,78 @@ export function CanvasEditor({ drawerId, drawerName, block: initial, design, cur
             <s-button onClick={() => setTemplatePreview(null)}>Cancel</s-button>
           </div>
         )}
-        <div className="cvx__drawer" style={{ background: canvasBackground }}>
-          <div className="cvx__drawer-head" style={{ width: CANVAS_WIDTH * stageScale }}>
-            <s-text color="subdued">Drawer · {drawerWidth}px wide</s-text>
+        <div className="cvx__drawer" style={{ background: design.tokens?.background || "#ffffff", width: CANVAS_WIDTH * stageScale }}>
+          <div className="cvx__drawer-head">
+            <s-text type="strong">{design.header?.title || "Your cart"}</s-text>
+            <s-text color="subdued">
+              {canvasIds.length} canvas section{canvasIds.length === 1 ? "" : "s"} · {drawerWidth}px wide
+            </s-text>
           </div>
-          {templatePreview ? (
-            <CanvasPreview block={templatePreview} context={context} tokenVars={tokenVars} width={CANVAS_WIDTH * stageScale} background={canvasBackground} />
-          ) : (
-            <CanvasStage
-              block={block}
-              context={context}
-              tokenVars={tokenVars}
-              zoom={stageScale}
-              selectedIds={selectedIds}
-              canEditText
-              onSelect={setSelectedIds}
-              onFrames={updateFrames}
-              onReparent={reparent}
-              onHeight={setHeight}
-              onDropElement={(key, parentId, x, y) => addElement(key, { parentId, x, y })}
-              onContextMenu={setMenu}
-              onGestureEnd={onGestureEnd}
-              onText={(id, text) => history.set((current) => updateElement(current, id, { text }))}
-            />
+          {drawerParts.map((part) =>
+            part.kind === "live" ? (
+              <LiveBlocks
+                key={part.key}
+                design={design}
+                blocks={part.blocks}
+                zone={part.zone}
+                width={drawerWidth}
+                scale={zoom}
+                store={store}
+                currency={currency}
+              />
+            ) : part.id === activeId ? (
+              <div key={part.id} className="cvx-section is-active">
+                <span className="cvx-section__tag">
+                  <s-icon type="layout-block" size="small" />
+                  {block.name || "Canvas"} · editing
+                </span>
+                <div style={{ background: canvasBackground }}>
+                  {templatePreview ? (
+                    <CanvasPreview block={templatePreview} context={context} tokenVars={tokenVars} width={CANVAS_WIDTH * stageScale} background={canvasBackground} />
+                  ) : (
+                    <CanvasStage
+                      block={block}
+                      context={context}
+                      tokenVars={tokenVars}
+                      zoom={stageScale}
+                      selectedIds={selectedIds}
+                      canEditText
+                      onSelect={setSelectedIds}
+                      onFrames={updateFrames}
+                      onReparent={reparent}
+                      onHeight={setHeight}
+                      onDropElement={(key, parentId, x, y) => addElement(key, { parentId, x, y })}
+                      onContextMenu={setMenu}
+                      onGestureEnd={onGestureEnd}
+                      onText={(id, text) => history.set((current) => updateElement(current, id, { text }))}
+                    />
+                  )}
+                </div>
+                <button type="button" className="cvx-section__add" onClick={() => addCanvasSection(part.id)}>
+                  + Add a canvas section here
+                </button>
+              </div>
+            ) : (
+              <button
+                key={part.id}
+                type="button"
+                className="cvx-section"
+                aria-label={`Edit ${all.value[part.id].name || "Canvas"}`}
+                onClick={() => switchTo(part.id)}
+              >
+                <span className="cvx-section__tag">
+                  <s-icon type="edit" size="small" />
+                  {all.value[part.id].name || "Canvas"} · click to edit
+                </span>
+                <CanvasPreview
+                  block={all.value[part.id]}
+                  context={context}
+                  tokenVars={tokenVars}
+                  width={CANVAS_WIDTH * stageScale}
+                  background={all.value[part.id].background || design.tokens?.background || "#ffffff"}
+                />
+              </button>
+            ),
           )}
         </div>
         <p className="cvx__hint">

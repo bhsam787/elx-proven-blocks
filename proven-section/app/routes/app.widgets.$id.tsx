@@ -878,6 +878,7 @@ export default function WidgetEditor() {
           <section className="pve-preview" aria-label="Live preview">
             <div className="pve-preview__bar">
               <Segmented
+                toolbar
                 label="Preview size"
                 value={device}
                 onValue={(next) => setDevice(next as typeof device)}
@@ -887,6 +888,7 @@ export default function WidgetEditor() {
                 ]}
               />
               <Segmented
+                toolbar
                 label="Preview context"
                 value={stage === "bare" ? "bare" : "page"}
                 onValue={(next) => setStage(next === "bare" ? "bare" : data.stage)}
@@ -896,6 +898,7 @@ export default function WidgetEditor() {
                 ]}
               />
               <Segmented
+                toolbar
                 label="Preview mode"
                 value={picking ? "select" : "preview"}
                 onValue={(next) => {

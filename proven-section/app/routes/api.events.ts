@@ -9,8 +9,8 @@ import {
 /**
  * Public endpoint for the ELX web pixel (extensions/proven-pixel): no admin
  * auth, CORS *, text/plain JSON (no preflight). Body:
- * { shop, events: [{ code, type, action, day, variant }], order?: { id, total,
- *   currency, shopCurrency?, codesSeen, codesHeld } }
+ * { shop, events: [{ code, type, action, day, variant, value?, units? }], order?: { id, total,
+ *   currency, shopCurrency?, codesSeen, codesHeld, bundles? } } (bundle_* actions: ELX Bundles)
  * See docs/ANALYTICS.md. Never echoes data back.
  */
 const CORS = {

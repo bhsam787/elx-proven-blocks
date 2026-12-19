@@ -8,6 +8,7 @@
  */
 import type { Cart, CartDesign, CartLine, RewardsBlock } from "../../cart-core/src/types";
 import { numericId } from "../../cart-core/src/compile";
+import { forDevice } from "../../cart-core/src/phone";
 import { attachCanvas } from "./canvas";
 import type { RenderContext } from "./context";
 import { clock, GIFT_PROP, giftOf, giftTiers, goalGifts, renderAdded, renderDrawer, renderPanel } from "./render";
@@ -187,7 +188,7 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
     root.dataset.side = design.behavior.side === "left" ? "left" : "right";
     root.dataset.mobile = design.behavior.mobile;
     root.dataset.anim = design.behavior.animation;
-    root.dataset.density = design.tokens.density;
+    root.dataset.density = forDevice(design, ctx.device).tokens.density;
     panel().innerHTML = renderPanel(design, cart, ctx);
     if (popup) {
       const slot = root.querySelector<HTMLElement>("[data-elx-added]");

@@ -37,8 +37,8 @@ export const pulse = design({
     block("rewards", "rewards", {
       look: "milestones",
       goals: [
-        { id: "shipping", amount: 5000, label: "Free shipping 50 €", icon: "truck", reward: "shipping" },
-        { id: "gift", amount: 15000, label: "Free shaker 150 €", icon: "gift", reward: "gift" },
+        { id: "shipping", amount: 5000, label: "Free shipping", icon: "truck", reward: "shipping" },
+        { id: "gift", amount: 15000, label: "Free shaker", icon: "gift", reward: "gift" },
       ],
       progressText: "Free shipping unlocked. **{remaining} more** for a free shaker",
       doneText: "**You unlocked free shipping + a shaker!**",
@@ -73,7 +73,7 @@ export const pulse = design({
     ],
     benefitIcons: true,
   }),
-  empty: emptyState({ title: "Your bag is empty", text: "Free shipping from 50 €. Free 30-day returns.", button: "Shop bestsellers", titleStyle: { transform: "uppercase", size: 24, weight: 800 } }),
+  empty: emptyState({ title: "Your bag is empty", text: "Free shipping from {goal}. Free 30-day returns.", button: "Shop bestsellers", titleStyle: { transform: "uppercase", size: 24, weight: 800 } }),
   customCss: `
 .elx-header__title,.elx-line__title,.elx-text--heading,.elx-checkout,.elx-heading{font-family:${STACKS.condensed}}
 .elx-heading{text-transform:uppercase;font-size:17px;letter-spacing:.02em}

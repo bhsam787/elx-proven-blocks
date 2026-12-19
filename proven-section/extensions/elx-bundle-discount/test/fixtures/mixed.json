@@ -1,0 +1,20 @@
+{
+  "cart": {
+    "lines": [
+      {"id":"gid://shopify/CartLine/1","quantity":3,"cost":{"amountPerQuantity":{"amount":"20.0"}},"merchandise":{"__typename":"ProductVariant","id":"gid://shopify/ProductVariant/11","product":{"id":"gid://shopify/Product/100"}},"b":{"value":"BND-TIER"},"v":{"value":"main"},"g":null,"gift":null},
+      {"id":"gid://shopify/CartLine/2","quantity":1,"cost":{"amountPerQuantity":{"amount":"15.0"}},"merchandise":{"__typename":"ProductVariant","id":"gid://shopify/ProductVariant/901","product":{"id":"gid://shopify/Product/900"}},"b":{"value":"BND-TIER"},"v":null,"g":null,"gift":{"value":"1"}},
+      {"id":"gid://shopify/CartLine/3","quantity":2,"cost":{"amountPerQuantity":{"amount":"30.0"}},"merchandise":{"__typename":"ProductVariant","id":"gid://shopify/ProductVariant/21","product":{"id":"gid://shopify/Product/1"}},"b":{"value":"BND-SET"},"v":null,"g":{"value":"g1"},"gift":null},
+      {"id":"gid://shopify/CartLine/4","quantity":2,"cost":{"amountPerQuantity":{"amount":"20.0"}},"merchandise":{"__typename":"ProductVariant","id":"gid://shopify/ProductVariant/22","product":{"id":"gid://shopify/Product/2"}},"b":{"value":"BND-SET"},"v":null,"g":{"value":"g1"},"gift":null}
+    ],
+    "deliveryGroups": [{"id":"gid://shopify/CartDeliveryGroup/1"}]
+  },
+  "presentmentCurrencyRate": "1.0",
+  "shop": {"localTime": {"date": "2026-12-19"}},
+  "discount": {
+    "discountClasses": ["PRODUCT", "SHIPPING"],
+    "metafield": {"jsonValue": {"v":1,"b":[
+      {"c":"BND-TIER","k":"tiers","w":false,"p":["100"],"q":[{"n":1,"d":{"t":"n","v":0}},{"n":2,"d":{"t":"p","v":10}},{"n":3,"d":{"t":"p","v":15},"g":"901","s":true}],"m":"Buy more, save more"},
+      {"c":"BND-SET","k":"set","w":true,"p":["1","2"],"i":[{"p":"1","n":1},{"p":"2","n":1}],"d":{"t":"x","v":4000},"m":"Complete the set"}
+    ]}}
+  }
+}

@@ -7,7 +7,7 @@
  * - Selected: the block whose settings are open (`handle.select`).
  * - Select mode: a click on the drawer reports the block (`onSelect`).
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Cart, CartDesign } from "../../packages/cart-core/src/types";
 import { mountPreview, type PreviewHandle, type PreviewSelection } from "../../packages/cart-renderer/src/preview";
 import { sampleCart as demoCart } from "../../packages/cart-renderer/src/sample";
@@ -36,6 +36,9 @@ export function moneyFormatFor(currency: string, shopFormat?: string) {
 const HL_ID = "pvc-hl";
 const blockSelector = (id: string) =>
   id === "footer" ? ".elx-footer" : id === "drawer" ? ".elx-drawer" : `[data-elx-block="${id.replace(/["\\]/g, "")}"]`;
+
+// Measure before the first paint in the browser (useLayoutEffect warns on the server).
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export function CartPreview({
   design,
@@ -80,6 +83,9 @@ export function CartPreview({
   const handle = useRef<PreviewHandle | null>(null);
   const [width, setWidth] = useState(0);
   const [visible, setVisible] = useState(!lazy);
+  // Hidden until it's measured and the drawer is mounted, then it fades in:
+  // no tiny first frame, no empty frame before the drawer appears.
+  const [mounted, setMounted] = useState(false);
   const size = sizeOf(device, design);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
@@ -93,7 +99,7 @@ export function CartPreview({
   const latest = useRef({ design, device, selecting, selected });
   latest.current = { design, device, selecting, selected };
 
-  useEffect(() => {
+  useIsoLayoutEffect(() => {
     const element = outer.current;
     if (!element) return;
     const observer = new ResizeObserver(() => setWidth(element.clientWidth));
@@ -128,6 +134,7 @@ export function CartPreview({
     });
     handle.current = mounted;
     if (now.selected) mounted.select(now.selected);
+    setMounted(true);
     return () => {
       mounted.destroy();
       if (handle.current === mounted) handle.current = null;
@@ -162,24 +169,59 @@ export function CartPreview({
       // Drawer only: no dimmed page behind it.
       `.elx-overlay{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}` +
       (highlight && highlight !== selected ? `${blockSelector(highlight)}{outline:2px dashed #005bd3!important;outline-offset:-2px}` : "");
-    // Bring it into view inside the drawer's scroll area.
+    // Bring it into view: inside the drawer's scroll area AND in the pane/modal around the preview
+    // (after scrolling down the settings, a change still shows the part it changed).
     const target = highlight ?? selected;
     if (!target || fit !== "pane") return;
     const element = root.querySelector<HTMLElement>(blockSelector(target));
-    const scroller = element?.closest<HTMLElement>(".elx-body");
-    if (element && scroller) {
-      const top = element.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
-      if (top < scroller.scrollTop || top + element.offsetHeight > scroller.scrollTop + scroller.clientHeight)
-        scroller.scrollTo({ top: Math.max(0, top - 24), behavior: "smooth" });
-    }
+    if (!element) return;
+    const frame = requestAnimationFrame(() => {
+      // 1. Inside the drawer's own scroll area.
+      const scroller = element.closest<HTMLElement>(".elx-body");
+      if (scroller) {
+        const top = element.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+        if (top < scroller.scrollTop || top + element.offsetHeight > scroller.scrollTop + scroller.clientHeight)
+          scroller.scrollTo({ top: Math.max(0, top - 24), behavior: "smooth" });
+      }
+      // 2. The pane or modal column that scrolls the whole preview (never the admin page itself).
+      let pane = outer.current?.parentElement ?? null;
+      while (pane && pane !== document.body) {
+        const overflow = getComputedStyle(pane).overflowY;
+        if ((overflow === "auto" || overflow === "scroll") && pane.scrollHeight > pane.clientHeight) break;
+        pane = pane.parentElement;
+      }
+      if (!pane || pane === document.body) return;
+      window.setTimeout(() => {
+        const box = pane!.getBoundingClientRect();
+        const rect = element.getBoundingClientRect();
+        if (rect.top < box.top + 12 || rect.bottom > box.bottom - 12) {
+          const shift = rect.top < box.top + 12 ? rect.top - box.top - 24 : Math.min(rect.bottom - box.bottom + 24, rect.top - box.top - 24);
+          pane!.scrollBy({ top: shift, behavior: "smooth" });
+        }
+      }, scroller ? 260 : 0);
+    });
+    return () => cancelAnimationFrame(frame);
   }, [highlight, selected, design, fit]);
 
   const s = width ? Math.min(1, width / size.width) : 0.3;
+  const ready = width > 0 && mounted;
   return (
-    <div ref={outer} className={`pvc-frame pvc-frame--${device} pvc-frame--${fit}`} style={{ height: Math.round(size.height * s) }}>
+    <div
+      ref={outer}
+      className={`pvc-frame pvc-frame--${device} pvc-frame--${fit}`}
+      // Before it's measured (server render, first paint) the frame already has its final height.
+      style={width ? { height: Math.round(size.height * s) } : { aspectRatio: `${size.width} / ${size.height}`, maxHeight: size.height }}
+    >
       <div
         className="pvc-frame__screen"
-        style={{ width: size.width, height: size.height, left: Math.max(0, (width - size.width * s) / 2), transform: `scale(${s})` }}
+        style={{
+          width: size.width,
+          height: size.height,
+          left: Math.max(0, (width - size.width * s) / 2),
+          transform: `scale(${s})`,
+          opacity: ready ? 1 : 0,
+          transition: "opacity 0.2s ease",
+        }}
         role={fit === "card" ? "img" : "region"}
         aria-label={title}
       >
