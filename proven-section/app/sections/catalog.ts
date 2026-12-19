@@ -1104,6 +1104,16 @@ export const GOALS: Goal[] = [
   "Help shoppers find",
 ];
 
+/** What merchants see for each goal (user, 2026-12-19: the "Familiar" names). The Goal values stay as ids (URLs, data). */
+export const GOAL_LABEL: Record<Goal, string> = {
+  "Build trust": "Trust & reviews",
+  "Remove doubt": "Product info",
+  "Create urgency": "Urgency & scarcity",
+  "Raise order value": "Upsells & offers",
+  "Help shoppers find": "Navigation & discovery",
+};
+export const goalLabel = (goal: string) => GOAL_LABEL[goal as Goal] ?? goal;
+
 export const PAGES: PageKind[] = ["Product page", "Cart", "Any page", "Sitewide"];
 
 export function findSection(id: string) {
