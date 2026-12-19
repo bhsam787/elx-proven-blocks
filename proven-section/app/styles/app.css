@@ -85,12 +85,27 @@
   border-bottom: 1px solid #ebebeb;
   background: #f7f7f7;
 }
+/* Click anywhere on the preview to open the section page. */
+.pv-card__stagelink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+.pv-card__stagelink:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: -3px;
+  border-radius: 4px;
+}
+.pv-card:has(.pv-card__stagelink:hover) .pv-card__stage {
+  background: #f1f1f1;
+}
 .pv-card__stage.is-page {
   display: grid;
   place-items: center;
 }
 .pv-card__stage.is-desktop {
-  padding: 52px 14px 30px;
+  padding: 46px 14px 20px;
 }
 /* Section only (home): no phone, so a short stage. */
 .pv-card__stage:not(.is-page) {
@@ -119,6 +134,7 @@
 .pv-card__ribbons {
   position: absolute;
   z-index: 1;
+  pointer-events: none; /* clicks fall through to the stage link */
   top: 12px;
   left: 12px;
   display: flex;
@@ -131,13 +147,73 @@
   top: 10px;
   right: 10px;
   z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #e3e3e3;
+  border-radius: 50%;
+  background: #fff;
+  color: #616161;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: color 0.12s, border-color 0.12s, transform 0.12s;
+}
+.pv-card__save svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.pv-card__save:hover {
+  color: #303030;
+  border-color: #c9c9c9;
+}
+.pv-card__save:active {
+  transform: scale(0.9);
+}
+.pv-card__save.is-saved {
+  color: #e0245e;
+  border-color: #f5c2d2;
+}
+.pv-card__save.is-saved svg {
+  fill: currentColor;
+}
+.pv-card__save:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv-card__save {
+    transition: none;
+  }
 }
 .pv-card__info {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px;
+  gap: 10px;
+  padding: 14px 16px 16px;
+}
+.pv-card__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 20px;
+}
+.pv-card__title a {
+  color: #303030;
+  text-decoration: none;
+}
+.pv-card__title a:hover {
+  text-decoration: underline;
+}
+.pv-card__title a:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 /* The "what it is" line always takes 2 lines, so proof, badges and buttons line up across a row. */
 .pv-card__tagline {
@@ -147,38 +223,184 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
-/* Proof / evidence box (inside an s-box background="subdued"): one shape for every card. */
-.pv-cardproof {
+/* Card proof tile (design canvas option 1, user 2026-12-19). */
+.pv-kpi {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #fff;
+}
+.pv-card:hover .pv-kpi {
+  border-color: #cfe3d8;
+}
+.pv-kpi__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 10px;
+}
+.pv-kpi__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #1f7a4d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pv-kpi__meta {
+  color: #616161;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.pv-kpi__main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.pv-kpi__figure {
   display: grid;
   gap: 4px;
-}
-.pv-cardproof__head {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
   min-width: 0;
-  min-height: 28px;
+}
+.pv-kpi__num {
+  color: #303030;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.pv-kpi__label {
   overflow: hidden;
+  color: #616161;
+  font-size: 12px;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.pv-cardproof__num {
+.pv-kpi__bars {
+  --bw: 10px;
+  --gap: 4px;
+  display: flex;
   flex: none;
-  color: #303030;
-  font-size: 20px;
-  font-weight: 650;
-  line-height: 28px;
-  font-variant-numeric: tabular-nums;
+  align-items: flex-end;
+  gap: var(--gap);
+  height: 40px;
 }
-.pv-cardproof__num.is-lift {
-  color: #0c5132;
+.pv-kpi__bars.is-m {
+  --bw: 8px;
 }
-.pv-cardproof__text {
-  display: -webkit-box;
-  min-height: 40px;
+.pv-kpi__bars.is-s {
+  --bw: 6px;
+  --gap: 3px;
+}
+.pv-kpi__bars.is-xs {
+  --bw: 4px;
+  --gap: 3px;
+}
+.pv-kpi__bar {
+  flex: none;
+  width: var(--bw);
+  border-radius: 2px 2px 1px 1px;
+  background: #29845a;
+}
+.pv-kpi__bar.is-pad {
+  height: 6px;
+  background: #e3e3e3;
+}
+/* Popular cards: research evidence in the same tile (eyebrow coloured by level). */
+.pv-kpi--research .pv-kpi__eyebrow {
+  color: #1f5fbf;
+}
+.pv-kpi--insight .pv-kpi__eyebrow {
+  color: #6a32b3;
+}
+.pv-kpi--popular .pv-kpi__eyebrow {
+  color: #ad4507;
+}
+/* Research tiles: the source stays on the eyebrow line (cut with …, full name on hover) so every tile has one height. */
+.pv-kpi[class*="pv-kpi--"] .pv-kpi__top {
+  flex-wrap: nowrap;
+}
+.pv-kpi[class*="pv-kpi--"] .pv-kpi__eyebrow {
+  flex: none;
+}
+.pv-kpi[class*="pv-kpi--"] .pv-kpi__meta {
+  min-width: 0;
   overflow: hidden;
+  text-overflow: ellipsis;
+}
+@container (max-width: 330px) {
+  .pv-kpi[class*="pv-kpi--"] .pv-kpi__top {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+.pv-kpi__eyebrow s-icon {
+  color: currentColor;
+}
+.pv-kpi__research {
+  display: grid;
+  gap: 4px;
+  min-height: 72px;
+}
+.pv-kpi__quote {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #303030;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+.pv-kpi__text {
+  display: -webkit-box;
+  min-height: 36px;
+  overflow: hidden;
+  color: #303030;
+  font-size: 13px;
+  line-height: 18px;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+}
+.pv-kpi__foot {
+  overflow: hidden;
+  padding-top: 8px;
+  border-top: 1px solid #f0f0f0;
+  color: #616161;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* Narrow tiles: wins · brands always on its own line, so every tile in a row has the same height. */
+@container (max-width: 330px) {
+  .pv-kpi__top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pv-kpi__bars.is-m {
+    --bw: 6px;
+  }
+  .pv-kpi__bars.is-s,
+  .pv-kpi__bars.is-xs {
+    --bw: 3px;
+    --gap: 2px;
+  }
+}
+@container (max-width: 230px) {
+  .pv-kpi__num {
+    font-size: 24px;
+  }
 }
 .pv-card__actions {
   display: grid;
@@ -1834,10 +2056,17 @@
 
 /* ---------- CTAs: Shopify's native primary button (user: no orange buttons) ---------- */
 :root {
-  --pv-cta: #303030;
-  --pv-cta-hover: #1a1a1a;
+  --pv-cta: #0a0a0a;
+  --pv-cta-hover: #000;
   --pv-cta-shadow:
-    inset 0 -1px 0 1px rgba(0, 0, 0, 0.8), inset 0 0 0 1px #303030, inset 0 0.5px 0 1.5px rgba(255, 255, 255, 0.25);
+    inset 0 -1px 0 1px rgba(0, 0, 0, 0.8), inset 0 0 0 1px #0a0a0a, inset 0 0.5px 0 1.5px rgba(255, 255, 255, 0.25);
+}
+/* Black CTAs = #0A0A0A everywhere (user, 2026-12-19). Polaris paints s-button primary from these variables;
+   "-6e076" is Polaris' build id. root.jsx sets the same values for whatever id Polaris has after an update. */
+:root:root:root {
+  --p-color-button-primary-bg-6e076: #0a0a0a;
+  --p-color-button-primary-bg-hover-6e076: #000;
+  --p-color-button-primary-bg-active-6e076: #000;
 }
 .pv-css__modes::before {
   background: var(--pv-cta);
