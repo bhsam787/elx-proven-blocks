@@ -39,7 +39,7 @@ export const field = design({
       name: "Shipping costs",
       look: "bar",
       goals: [{ id: "shipping", amount: 9900, label: "Free shipping", icon: "truck", reward: "shipping" }],
-      progressText: "SHIPPING DE 4,95 € · FREE FROM {goal} · **{remaining} TO GO**",
+      progressText: "FREE SHIPPING FROM {goal} · **{remaining} TO GO**",
       doneText: "SHIPPING DE · **FREE**",
       showLabels: false,
       barHeight: 3,
@@ -85,7 +85,7 @@ export const field = design({
     totalsStyle: { label: { font: "mono", size: 12, transform: "uppercase" }, value: { font: "mono", size: 12, weight: 600 } },
   }),
   footerBox: { padding: 14, borderWidth: 0 },
-  empty: emptyState({ title: "CART EMPTY", text: "Free shipping in Germany from 99 €. Orders by 14:00 ship today.", button: "Browse gear", titleStyle: { transform: "uppercase", letterSpacing: 1 } }),
+  empty: emptyState({ title: "CART EMPTY", text: "Free shipping from {goal}. Orders by 14:00 ship today.", button: "Browse gear", titleStyle: { transform: "uppercase", letterSpacing: 1 } }),
   customCss: `
 .elx-header__title,.elx-checkout,.elx-text--heading{font-family:${STACKS.oswald}}
 .elx-count--text{font-family:${STACKS.plexMono};color:#b9b59f}

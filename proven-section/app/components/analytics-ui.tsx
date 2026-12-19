@@ -395,7 +395,7 @@ export function TrendChart({
       )}
       {empty && (
         <p className="pv-pa-chart__empty">
-          No orders yet in this period. The line fills in as shoppers who saw your sections buy.
+          No orders yet in this period. The line fills in with {subject}.
         </p>
       )}
       <table className="pv-pa-sr">

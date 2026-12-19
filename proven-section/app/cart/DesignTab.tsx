@@ -3,7 +3,8 @@
  * footer panel look. Settings tab: behavior (side, phones, takeover…).
  */
 import type { BoxStyle, CartDesign, Tokens, Behavior } from "../../packages/cart-core/src/types";
-import { Press } from "../widgets/SettingsForm";
+import { applyPhoneView, forDevice, phoneCount, resetPhone, type DesignDevice } from "../../packages/cart-core/src/phone";
+import { Press, Segmented } from "../widgets/SettingsForm";
 import { BoxFields, Card, Choice, ColorInput, FONTS, Pair, Slider, Text, Toggle } from "./fields";
 import { HeaderDesign } from "./BlockForm";
 
@@ -44,7 +45,67 @@ export const CART_PRESETS: { id: string; label: string; swatch: [string, string]
 const presetOf = (tokens: Tokens) =>
   CART_PRESETS.find((preset) => Object.entries(preset.tokens).every(([key, value]) => tokens[key as keyof Tokens] === value))?.id ?? null;
 
-export function DesignTab({ design, change }: { design: CartDesign; change: (next: CartDesign, key?: string) => void }) {
+/**
+ * "Desktop & all | Phones": which design the fields below edit. Synced with the preview size.
+ * On Phones every change is kept as a phone-only value; blank = same as desktop.
+ */
+export function DeviceSwitch({
+  device,
+  onDevice,
+  count,
+  onReset,
+}: {
+  device: DesignDevice;
+  onDevice: (device: DesignDevice) => void;
+  /** Phone-only values set for this part. */
+  count: number;
+  onReset: () => void;
+}) {
+  return (
+    <div className={`pvc-device${device === "phone" ? " is-phone" : ""}`}>
+      <Segmented
+        label="Edit the design for"
+        value={device}
+        fill
+        onValue={(next) => onDevice(next as DesignDevice)}
+        options={[
+          { value: "desktop", icon: "desktop", label: "Desktop & all" },
+          { value: "phone", icon: "mobile", label: count ? `Phones · ${count}` : "Phones" },
+        ]}
+      />
+      <s-text color="subdued">
+        {device === "phone"
+          ? "Changes here apply to phones only. Anything you don't change stays like desktop."
+          : count
+            ? `Applies everywhere, except the ${count} value${count === 1 ? "" : "s"} set for phones.`
+            : "Applies to desktop and phones. Switch to Phones to change sizes or spacing for phones only."}
+      </s-text>
+      {device === "phone" && count > 0 && (
+        <s-button variant="tertiary" icon="reset" onClick={onReset}>
+          Use the desktop design on phones
+        </s-button>
+      )}
+    </div>
+  );
+}
+
+export function DesignTab({
+  design: shared,
+  change: changeShared,
+  device,
+  onDevice,
+}: {
+  design: CartDesign;
+  change: (next: CartDesign, key?: string) => void;
+  device: DesignDevice;
+  onDevice: (device: DesignDevice) => void;
+}) {
+  // On Phones the fields show (and edit) the phone design; only the differences are stored.
+  const design = forDevice(shared, device);
+  const change = (next: CartDesign, key?: string) =>
+    changeShared(device === "phone" ? applyPhoneView(shared, next) : next, key && device === "phone" ? `phone:${key}` : key);
+  const phone = shared.phone;
+  const count = phoneCount(phone?.tokens) + phoneCount(phone?.header) + phoneCount(phone?.footerBox);
   const tokens = design.tokens;
   const setToken = <K extends keyof Tokens>(key: K, value: Tokens[K]) => change({ ...design, tokens: { ...tokens, [key]: value } }, `token:${key}`);
   const color = (key: keyof Tokens, label: string) => (
@@ -53,6 +114,16 @@ export function DesignTab({ design, change }: { design: CartDesign; change: (nex
   const active = presetOf(tokens);
   return (
     <s-stack gap="base">
+      <DeviceSwitch
+        device={device}
+        onDevice={onDevice}
+        count={count}
+        onReset={() => {
+          let next = resetPhone(shared, "tokens");
+          next = resetPhone(next, "header");
+          changeShared(resetPhone(next, "footerBox"));
+        }}
+      />
       <s-section heading="Quick styles">
         <div className="pve-presets" role="group" aria-label="Quick styles">
           {CART_PRESETS.map((preset) => (

@@ -1,0 +1,672 @@
+/*
+ * Cart drawer home (/app/cart): Chopi's template gallery look, copied from
+ * chopify-mobile-menu (app/components/showcase.css + gallery.css) so the two
+ * apps match: hero, "How do you want to start?", filters and template tiles.
+ * Only the bits at the end ("ELX on the stage", "cart phones") are ours.
+ */
+
+.chm-hero {
+  --chm-hero-ink: #1d2a14;
+  --chm-hero-green: #5b9a35;
+  --chm-hero-muted: #5b6455;
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  border: 1px solid rgba(29, 42, 20, 0.07);
+  border-radius: 20px;
+  background:
+    radial-gradient(70% 90% at 100% 0%, #e3f3cf 0%, rgba(227, 243, 207, 0) 70%),
+    radial-gradient(60% 80% at 0% 100%, #fbf1e2 0%, rgba(251, 241, 226, 0) 70%),
+    linear-gradient(160deg, #ffffff 0%, #f7faf3 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 1px 2px rgba(29, 42, 20, 0.06),
+    0 12px 32px -18px rgba(29, 42, 20, 0.28);
+  color: var(--chm-hero-ink);
+}
+/* A faint dotted texture, like fine paper. */
+.chm-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(29, 42, 20, 0.07) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(115deg, transparent 35%, #000 100%);
+  mask-image: linear-gradient(115deg, transparent 35%, #000 100%);
+  pointer-events: none;
+}
+
+.chm-hero__main {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 36px 24px;
+}
+
+.chm-hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 560px;
+}
+.chm-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 10px;
+  border: 1px solid rgba(91, 154, 53, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--chm-hero-green);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.chm-hero__eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #95bf47;
+  box-shadow: 0 0 0 3px rgba(149, 191, 71, 0.25);
+}
+.chm-hero__title {
+  margin: 2px 0 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  /* Even lines: never one word left alone on the second. */
+  text-wrap: balance;
+}
+.chm-hero__brand {
+  background: linear-gradient(100deg, #5b9a35 0%, #8dc45c 55%, #95bf47 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.chm-hero__lead {
+  margin: 0;
+  color: var(--chm-hero-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Chopi's stage: a soft glowing disc with sparkles, and its hello. */
+.chm-hero__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.chm-hero__say {
+  position: relative;
+  max-width: 260px;
+  margin: 0 0 6px;
+  padding: 10px 14px;
+  border: 1px solid rgba(29, 42, 20, 0.08);
+  border-radius: 16px 16px 16px 16px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--chm-hero-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: 0 10px 24px -14px rgba(29, 42, 20, 0.35);
+  animation: chm-hero-pop 0.6s cubic-bezier(0.34, 1.5, 0.5, 1) 0.3s both;
+}
+.chm-hero__say strong {
+  color: var(--chm-hero-ink);
+  font-weight: 650;
+}
+.chm-hero__say::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border-right: 1px solid rgba(29, 42, 20, 0.08);
+  border-bottom: 1px solid rgba(29, 42, 20, 0.08);
+  background: #fff;
+  transform: translateX(-50%) rotate(45deg);
+}
+.chm-hero__spot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 170px;
+}
+.chm-hero__spot::before {
+  content: "";
+  position: absolute;
+  inset: 18px 14px 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 55%,
+    #ffffff 0%,
+    #eef7e3 45%,
+    rgba(214, 236, 190, 0) 72%
+  );
+}
+.chm-hero__sparkle {
+  position: absolute;
+  color: #95bf47;
+  animation: chm-hero-twinkle 2.4s ease-in-out infinite;
+}
+.chm-hero__sparkle--a {
+  top: 18px;
+  left: 18px;
+  width: 16px;
+  height: 16px;
+}
+.chm-hero__sparkle--b {
+  top: 40px;
+  right: 14px;
+  width: 11px;
+  height: 11px;
+  color: #f5b041;
+  animation-delay: 0.8s;
+}
+.chm-hero__sparkle--c {
+  bottom: 30px;
+  left: 30px;
+  width: 9px;
+  height: 9px;
+  color: #ff8fb3;
+  animation-delay: 1.5s;
+}
+
+
+/*
+ * "Try another look": each template as a showcase tile. The phone sits on a
+ * stage in the template's colors; on hover it rises and "Preview" appears.
+ */
+.chm-looks {
+  container-type: inline-size;
+}
+.chm-looks__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.chm-look {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #ebebeb;
+  border-radius: 16px;
+  background: #fff;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.chm-look__stage {
+  position: relative;
+}
+.chm-look__stage .chm-stage {
+  /* Room above the phone for the ribbon. */
+  padding-top: 46px;
+  border-radius: 0;
+}
+/* The phone, gently rising under the pointer. */
+.chm-look__stage .chm-stage > div {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.chm-look__ribbon {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  padding: 4px 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #303030;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.chm-look__ribbon.is-new {
+  border-color: transparent;
+  background: linear-gradient(100deg, #5b9a35, #8dc45c);
+  color: #fff;
+}
+.chm-look__cta {
+  position: absolute;
+  z-index: 2;
+  bottom: 16px;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(26, 26, 26, 0.82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s cubic-bezier(0.34, 1.5, 0.5, 1);
+}
+.chm-look__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  border-top: 1px solid #f1f1f1;
+}
+.chm-look__name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #1a1a1a;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.chm-look__arrow {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #f3f3f3;
+  color: #303030;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.25s ease;
+}
+.chm-look__tagline {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #616161;
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.chm-look__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.chm-look__chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f4f6f1;
+  color: #4a5442;
+  font-size: 11px;
+  font-weight: 550;
+}
+
+/* Gallery: the three ways to start, side by side. */
+.chm-anchor {
+  scroll-margin-top: 16px;
+}
+.chm-starts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.chm-start {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid #e8e8e8;
+  border-radius: 18px;
+  background: #fff;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s ease;
+}
+.chm-start:hover {
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+.chm-start--recommended {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(140deg, #95bf47, #5b9a35) border-box;
+}
+.chm-start__picture {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  height: 132px;
+  margin-bottom: 6px;
+  border-radius: 14px;
+  background:
+    radial-gradient(70% 90% at 100% 0%, #e3f3cf 0%, rgba(227, 243, 207, 0) 70%),
+    linear-gradient(160deg, #fbfcf9, #f3f6ef);
+}
+.chm-start__picture svg {
+  width: 84px;
+  height: 105px;
+}
+.chm-start__level {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 650;
+}
+.chm-start__level--template {
+  background: linear-gradient(100deg, #5b9a35, #8dc45c);
+  color: #fff;
+}
+.chm-start__level--blank {
+  background: #eaf2fd;
+  color: #2f62a8;
+}
+.chm-start__level--canvas {
+  background: #fdeef3;
+  color: #b0436c;
+}
+.chm-start__title {
+  color: #1a1a1a;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.chm-start__text {
+  margin: 0;
+  color: #616161;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.chm-start__points {
+  display: grid;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.chm-start__points li {
+  position: relative;
+  padding-left: 18px;
+  color: #303030;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.chm-start__points li::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #95bf47;
+}
+.chm-start__plan {
+  /* Sits just above the button, at the same height in every card. */
+  margin-top: auto;
+  padding-top: 6px;
+  color: #5b9a35;
+  font-size: 12px;
+  font-weight: 600;
+}
+.chm-start__action {
+  align-self: stretch;
+  padding-top: 8px;
+}
+.chm-starts__tip {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fffaf2;
+  color: #6b5a44;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.chm-starts__tip strong {
+  color: #4a3b26;
+}
+
+/* Gallery filters: soft pills with counts; the chosen one turns green. */
+.chm-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.chm-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px 7px 14px;
+  border: 1px solid #e3e3e3;
+  border-radius: 999px;
+  background: #fff;
+  color: #303030;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.chm-filter:hover {
+  border-color: #c9c9c9;
+  background: #fafafa;
+}
+.chm-filter:focus-visible {
+  outline: 2px solid #7cb04f;
+  outline-offset: 2px;
+}
+.chm-filter__count {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #f1f1f1;
+  color: #616161;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.chm-filter[aria-pressed="true"] {
+  border-color: transparent;
+  background: linear-gradient(100deg, #5b9a35, #8dc45c);
+  color: #fff;
+  box-shadow: 0 6px 16px -8px rgba(91, 154, 53, 0.45);
+}
+.chm-filter[aria-pressed="true"] .chm-filter__count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+
+/* Gallery tiles: phones you can use, with the actions at the bottom. */
+.chm-looks__grid--gallery {
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 18px;
+}
+.chm-look__best {
+  color: #5b9a35;
+  font-size: 12px;
+  font-weight: 600;
+}
+.chm-look--live .chm-look__chips {
+  margin-top: 4px;
+}
+.chm-look__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+@media (hover: hover) {
+  .chm-look:hover {
+    border-color: #dcdcdc;
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.3);
+    transform: translateY(-3px);
+  }
+  /* Pictures rise; working phones stay put (they're being tapped). */
+  .chm-look:not(.chm-look--live):hover .chm-stage > div {
+    transform: translateY(-10px) scale(1.02);
+  }
+  .chm-look:hover .chm-look__cta {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  .chm-look:hover .chm-look__arrow {
+    background: #1a1a1a;
+    color: #fff;
+    transform: translateX(2px);
+  }
+}
+@container (max-width: 640px) {
+  .chm-looks__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* A soft backdrop tinted with the menu's accent color, phone centered. */
+.chm-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 16px 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background:
+    radial-gradient(
+      120% 80% at 50% 0%,
+      color-mix(in srgb, var(--chm-stage-tint) 22%, transparent),
+      transparent 70%
+    ),
+    color-mix(in srgb, var(--chm-stage-tint) 7%, #f7f7f7);
+}
+.chm-stage--base {
+  height: 360px;
+}
+.chm-stage--large {
+  height: 470px;
+}
+/* The phone runs off the bottom of the stage, like a product shot. */
+.chm-stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 56px;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--chm-stage-tint) 7%, #f7f7f7),
+    transparent
+  );
+  pointer-events: none;
+}
+
+@keyframes chm-hero-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(20deg);
+  }
+}
+@keyframes chm-hero-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+}
+
+/* Narrow admin: ELX above the words. */
+@container (max-width: 720px) {
+  .chm-hero__main {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 20px 16px;
+  }
+  .chm-hero__stage {
+    order: -1;
+  }
+  .chm-hero__title {
+    font-size: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chm-hero__sparkle,
+  .chm-hero__say {
+    animation: none;
+  }
+  .chm-look,
+  .chm-start,
+  .chm-filter,
+  .chm-look__stage .chm-stage > div {
+    transition: none;
+  }
+}
+
+/* ---------- Ours ---------- */
+/* ELX standing on Chopi's stage disc. */
+.chm-hero__spot .pv-elxbot {
+  position: relative;
+}
+/* The stage is a button: a click opens the big preview. */
+button.chm-stage {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+button.chm-stage:focus-visible {
+  outline: 2px solid #7cb04f;
+  outline-offset: -2px;
+}
+/* The cart phone: same size as Chopi's (390px screen at 0.56). */
+.chm-look__stage .pcg-phone {
+  flex: none;
+  width: 222px;
+}
+@media (hover: hover) {
+  .chm-look:hover .chm-look__stage .chm-stage > div {
+    transform: translateY(-8px);
+  }
+}
+/* Proven layouts: the ribbon shows the A/B win, in Chopi's "New" green. */
+.chm-look__ribbon.is-proven {
+  border-color: transparent;
+  background: linear-gradient(100deg, #5b9a35, #8dc45c);
+  color: #fff;
+}

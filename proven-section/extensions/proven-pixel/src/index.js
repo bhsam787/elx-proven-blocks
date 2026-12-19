@@ -12,11 +12,28 @@ import { register } from "@shopify/web-pixels-extension";
  * (page_viewed) and "seen_visit" once per visitor per day on their first
  * section view, so the dashboard can compare shoppers who saw a section with
  * those who didn't. Interactions count once per visitor, section and day.
+ *
+ * ELX Bundles: the bundle block publishes
+ * `Shopify.analytics.publish("elx_bundle", { code, variant, type: "view" | "select" | "add", value?, units? })`.
+ * Views count once per visitor, bundle and day. Orders are credited from
+ * the checkout's line item properties (`_elx_b`, `_elx_v`); when a checkout
+ * doesn't expose them, from the bundles this visitor added in the last 7 days
+ * (their added value and units: an estimate).
  */
 const KEY = "elx_ps_seen";
 const TTL = 7 * 864e5;
 const CODE = /^[A-Z0-9]{2,6}-[A-Z0-9]{3,8}$/;
 const ACTIONS = { view: 1, interact: 1, add_to_cart: 1, holdout_view: 1 };
+const BUNDLE = /^BND-[A-Z0-9]{3,8}$/;
+const BUNDLE_TYPES = { view: 1, select: 1, add: 1 };
+const cleanVariant = (v) => {
+  const s = String(v || "main").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
+  return s || "main";
+};
+const intOf = (v, max) => {
+  const n = Math.round(Number(v));
+  return Number.isFinite(n) && n > 0 ? Math.min(n, max) : 0;
+};
 
 register(({ analytics, browser, settings, init }) => {
   const endpoint = String(settings.endpoint || "").replace(/\/+$/, "");
@@ -34,12 +51,20 @@ register(({ analytics, browser, settings, init }) => {
       (raw) => {
         try {
           const state = JSON.parse(raw || "{}");
-          return { s: state.s || {}, h: state.h || {}, i: state.i || {}, v: state.v || "", sv: state.sv || "" };
+          return {
+            s: state.s || {},
+            h: state.h || {},
+            i: state.i || {},
+            v: state.v || "",
+            sv: state.sv || "",
+            bv: state.bv || {},
+            ba: state.ba || {},
+          };
         } catch (_) {
-          return { s: {}, h: {}, i: {}, v: "", sv: "" };
+          return { s: {}, h: {}, i: {}, v: "", sv: "", bv: {}, ba: {} };
         }
       },
-      () => ({ s: {}, h: {}, i: {}, v: "", sv: "" }),
+      () => ({ s: {}, h: {}, i: {}, v: "", sv: "", bv: {}, ba: {} }),
     );
   const prune = (map) => {
     const out = {};
@@ -56,7 +81,15 @@ register(({ analytics, browser, settings, init }) => {
     browser.localStorage
       .setItem(
         KEY,
-        JSON.stringify({ s: prune(state.s), h: prune(state.h), i: todayOnly(state.i), v: state.v, sv: state.sv }),
+        JSON.stringify({
+          s: prune(state.s),
+          h: prune(state.h),
+          i: todayOnly(state.i),
+          v: state.v,
+          sv: state.sv,
+          bv: todayOnly(state.bv),
+          ba: prune(state.ba),
+        }),
       )
       .catch(() => {});
 
@@ -127,6 +160,46 @@ register(({ analytics, browser, settings, init }) => {
     enqueue(item, action === "add_to_cart");
   });
 
+  // ELX Bundles: view (once per visitor, bundle and day), select, add.
+  analytics.subscribe("elx_bundle", (event) => {
+    const d = event && event.customData;
+    if (!d) return;
+    const code = String(d.code || "").trim().toUpperCase();
+    const type = String(d.type || "");
+    if (!BUNDLE.test(code) || !BUNDLE_TYPES[type]) return;
+    const item = {
+      code,
+      type: "bundle",
+      action: "bundle_" + type,
+      day: today(),
+      variant: cleanVariant(d.variant),
+      value: intOf(d.value, 1e9),
+      units: intOf(d.units, 1000),
+    };
+    if (type === "select") {
+      enqueue(item);
+      return;
+    }
+    chain = chain.then(load).then((state) => {
+      if (type === "view") {
+        if (state.bv[code] === item.day) return undefined;
+        state.bv[code] = item.day;
+        enqueue(item);
+        return save(state);
+      }
+      // add: remember it for the order (fallback when line properties aren't visible).
+      const prev = state.ba[code];
+      state.ba[code] = {
+        t: Date.now(),
+        v: item.variant,
+        val: (prev && prev.val ? prev.val : 0) + item.value,
+        u: (prev && prev.u ? prev.u : 0) + item.units,
+      };
+      enqueue(item, true);
+      return save(state);
+    });
+  });
+
   // Store visitors: once per visitor per day.
   analytics.subscribe("page_viewed", () => {
     const day = today();
@@ -144,9 +217,44 @@ register(({ analytics, browser, settings, init }) => {
     const id = (checkout.order && checkout.order.id) || checkout.token;
     const price = checkout.totalPrice || {};
     if (!id) return;
+    // Bundle lines: from line item properties when the checkout shows them.
+    const bundles = {};
+    const items = checkout.lineItems || [];
+    for (let i = 0; i < items.length; i++) {
+      const line = items[i] || {};
+      const props = line.properties || [];
+      let code = "";
+      let variant = "main";
+      let gift = false;
+      for (let j = 0; j < props.length; j++) {
+        const key = props[j] && props[j].key;
+        if (key === "_elx_b") code = String(props[j].value || "").toUpperCase();
+        else if (key === "_elx_v") variant = cleanVariant(props[j].value);
+        else if (key === "_elx_gift") gift = true;
+      }
+      if (!BUNDLE.test(code)) continue;
+      const k = code + "|" + variant;
+      const entry = bundles[k] || (bundles[k] = { code, variant, revenue: 0, units: 0 });
+      const price = line.finalLinePrice && Number(line.finalLinePrice.amount);
+      if (Number.isFinite(price)) entry.revenue += Math.round(price * 100);
+      if (!gift) entry.units += Number(line.quantity) || 0;
+    }
     chain = chain.then(load).then((state) => {
       const s = prune(state.s);
       const h = prune(state.h);
+      let list = Object.keys(bundles).map((k) => bundles[k]);
+      if (!list.length) {
+        const added = prune(state.ba);
+        list = Object.keys(added).map((code) => ({
+          code,
+          variant: cleanVariant(added[code].v),
+          revenue: intOf(added[code].val, 1e9),
+          units: intOf(added[code].u, 1000),
+          estimated: true,
+        }));
+      }
+      state.ba = {};
+      save(state);
       flush();
       send({
         shop,
@@ -158,6 +266,7 @@ register(({ analytics, browser, settings, init }) => {
           shopCurrency: init?.data?.shop?.paymentSettings?.currencyCode || null,
           codesSeen: Object.keys(s).slice(0, 30),
           codesHeld: Object.keys(h).slice(0, 30),
+          bundles: list.slice(0, 20),
         },
       });
     });

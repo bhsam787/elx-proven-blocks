@@ -31,9 +31,9 @@ export const clinic = design({
       name: "Shipping row",
       look: "bar",
       goals: [{ id: "shipping", amount: 3900, label: "Free shipping", icon: "truck", reward: "shipping" }],
-      progressText: "Free shipping in Germany from {goal}: **{remaining}** to go",
-      doneText: "Free shipping in Germany: **reached**",
-      note: "Otherwise 4,95 € within Germany",
+      progressText: "Free shipping from {goal}: **{remaining}** to go",
+      doneText: "Free shipping: **reached**",
+      note: "Otherwise standard shipping rates apply",
       showLabels: false,
       barHeight: 4,
       barColor: TEAL,
@@ -59,7 +59,7 @@ export const clinic = design({
       titleStyle: { weight: 700, size: 14 },
       box: { borderWidth: 1, borderColor: "#dce6e7", radius: 8, padding: 12, background: "#fbfdfd" },
     }),
-    block("notice", "made-in", { icon: "info", text: "Made in Germany · lab-tested every batch", linkLabel: "Details", popover: "Every batch is tested by an independent lab in Germany. Certificates are on each product page." }),
+    block("notice", "made-in", { icon: "info", text: "Lab-tested every batch", linkLabel: "Details", popover: "Every batch is tested by an independent lab. Certificates are on each product page." }),
     reservationNote("reserve", {}, { background: "#f2f7f7" }),
   ],
   footer: provenFooter({
@@ -74,7 +74,7 @@ export const clinic = design({
       ["chat", "Pharmacist support Mon–Fri"],
     ],
   }),
-  empty: emptyState({ title: "Your cart is empty", text: "Free shipping in Germany from 39 €. 30-day money-back guarantee.", button: "Browse products" }),
+  empty: emptyState({ title: "Your cart is empty", text: "Free shipping from {goal}. 30-day money-back guarantee.", button: "Browse products" }),
   customCss: `
 .elx{font-variant-numeric:tabular-nums}
 .elx-line__unit{display:inline-block;margin-top:4px;padding:2px 6px;border-radius:4px;background:#f2f7f7;color:#14262b;font-size:11px}

@@ -28,7 +28,7 @@ export const showcase = design({
   body: [
     block("banner", "campaign", {
       name: "Campaign card",
-      title: "Free mini serum from 60 €",
+      title: "Free mini serum with bigger orders",
       text: "Winter Glow Week · ends Sunday",
       imagePosition: "none",
       link: "/collections/all",
@@ -62,13 +62,13 @@ export const showcase = design({
   ],
   footer: provenFooter({
     codeLabel: "Got a promo code?",
-    shippingText: "Free from 49 €",
+    shippingText: "Calculated at checkout",
     benefits: [
       ["sparkle", "Free samples with every order"],
       ["return", "Free returns"],
     ],
   }),
-  empty: emptyState({ title: "Your bag is empty", text: "Winter Glow Week: a free mini serum from 60 €.", button: "Shop the edit" }),
+  empty: emptyState({ title: "Your bag is empty", text: "Winter Glow Week: a free mini serum from {goal}.", button: "Shop the edit" }),
   customCss: `
 [data-elx-block="campaign"] .elx-banner{min-height:114px;background:transparent;padding:0;color:#fff;align-items:flex-end}
 [data-elx-block="campaign"] .elx-banner__sub{opacity:.9}

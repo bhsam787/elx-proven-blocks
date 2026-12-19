@@ -586,3 +586,48 @@
     display: none;
   }
 }
+
+/* Desktop & all | Phones switch above the design fields. */
+.pvc-device {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #fff;
+}
+.pvc-device.is-phone {
+  border-color: #91d0ff;
+  background: #f2f9ff;
+}
+
+/* Customize / Design popup: ELX in a strip above the preview, bubble to its right (never over the drawer). */
+.pvc-popguide {
+  display: grid;
+  gap: 10px;
+}
+.pvc-popguide > .pv-eguide {
+  position: relative;
+  inset: auto;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  min-height: 76px;
+}
+.pvc-popguide > .pv-eguide .pv-eguide__bubble {
+  flex: 0 1 auto;
+  max-width: none;
+  margin: 0;
+  border-color: #e3e3e3;
+  border-radius: 12px 12px 12px 4px;
+  color: #303030;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  translate: none !important;
+}
+.pvc-popguide > .pv-eguide .pv-eguide__bot {
+  flex: none;
+}

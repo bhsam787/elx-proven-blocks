@@ -82,7 +82,7 @@ export const rewards = design({
       ["return", "Free returns"],
     ],
   }),
-  empty: emptyState({ title: "Your cart is empty", text: "Free shipping from 35 €, a free travel size from 60 €.", button: "Shop bestsellers" }),
+  empty: emptyState({ title: "Your cart is empty", text: "Free shipping from {goal}, plus a free travel size on bigger orders.", button: "Shop bestsellers" }),
   customCss: `
 .elx-rw__step .elx-rw__label{font-weight:500}
 .elx-rw__step.is-done .elx-rw__label{color:${GOLD}}

@@ -1,0 +1,25 @@
+# ELX Bundles: one automatic app discount per shop ("ELX Bundles", created by
+# the app in app/services/bundles.server.ts) prices every live bundle.
+# Config: the discount's metafield $app:bundles / config (FnConfig, keep < 10 kB:
+# larger metafield values aren't passed to functions).
+api_version = "2026-07"
+
+[[extensions]]
+name = "t:name"
+handle = "elx-bundle-discount"
+type = "function"
+description = "t:description"
+
+  [[extensions.targeting]]
+  target = "cart.lines.discounts.generate.run"
+  input_query = "src/cart_lines_discounts_generate_run.graphql"
+  export = "cart-lines-discounts-generate-run"
+
+  [[extensions.targeting]]
+  target = "cart.delivery-options.discounts.generate.run"
+  input_query = "src/cart_delivery_options_discounts_generate_run.graphql"
+  export = "cart-delivery-options-discounts-generate-run"
+
+  [extensions.build]
+  command = ""
+  path = "dist/function.wasm"

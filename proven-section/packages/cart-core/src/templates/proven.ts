@@ -62,7 +62,7 @@ export const codeFooter: CartDesign = design({
   footer: provenFooter({
     codeLabel: "Have a discount code?",
     shippingLabel: "Delivery 2–4 working days",
-    shippingText: "Free from 50 €",
+    shippingText: "Calculated at checkout",
     beforeCheckout: [
       block("savings", "code-savings", {
         name: "You save pill",
@@ -91,7 +91,7 @@ export const giftUnlock: CartDesign = design({
     block("rewards", "rewards", {
       look: "bar",
       goals: [{ id: "gift", amount: 15000, label: "Free socks", icon: "gift", reward: "gift" }],
-      progressText: "**{remaining}** to go for your free socks (worth 19 €)",
+      progressText: "**{remaining}** to go for your free socks",
       doneText: "**Unlocked:** your free socks are waiting below",
       showLabels: false,
       barHeight: 6,
@@ -99,9 +99,9 @@ export const giftUnlock: CartDesign = design({
       box: { background: "#f6f6f6", radius: 10, padding: 12, margin: [0, 16, 0, 16] },
     }),
     block("gift", "gift", {
-      title: "Free socks, worth 19 €",
+      title: "Free socks",
       minAmount: 15000,
-      lockedText: "Free from 150 € order value: {remaining} to go",
+      lockedText: "Free from {goal}: {remaining} to go",
       buttonLabel: "Add for free",
       priceLabel: "Free",
       single: true,
@@ -109,7 +109,7 @@ export const giftUnlock: CartDesign = design({
     }),
     ITEMS(),
   ],
-  footer: provenFooter({ shippingText: "Free from 50 €" }),
+  footer: provenFooter({ shippingText: "Calculated at checkout" }),
 });
 
 /** +3.1% / +7.4% / +2.5%: an honest "not reserved" note and a guarantee card with two ticks. */
@@ -131,7 +131,7 @@ export const calmHonest: CartDesign = design({
     }),
   ],
   footer: provenFooter({
-    shippingText: "Free from 50 €",
+    shippingText: "Calculated at checkout",
     benefits: [
       ["return", "100-day returns"],
       ["shield", "6-month guarantee"],
@@ -156,7 +156,7 @@ export const promiseStrip: CartDesign = design({
   ],
   footer: provenFooter({
     shippingLabel: "Delivery approx. 1–3 working days",
-    shippingText: "Free from 50 €",
+    shippingText: "Calculated at checkout",
     totalsStyle: { label: { color: "#1f7a4d", weight: 600 }, value: { color: "#1f7a4d", weight: 700 } },
     benefits: [
       ["return", "100-day returns"],
@@ -173,7 +173,7 @@ export const addedPopup: CartDesign = design({
   header: HEADER,
   body: [ITEMS()],
   footer: provenFooter({
-    shippingText: "Free from 50 €",
+    shippingText: "Calculated at checkout",
     viewCartLabel: "View cart",
     continueLabel: "Continue shopping",
   }),

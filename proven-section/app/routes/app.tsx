@@ -18,13 +18,15 @@ import analyticsStyles from "../styles/p-analytics.css?url";
 import editorStyles from "../styles/p-editor.css?url";
 import cartStyles from "../styles/p-cart.css?url";
 import cartGalleryStyles from "../styles/p-cart-gallery.css?url";
+import cartChopiStyles from "../styles/p-cart-chopi.css?url";
+import bundleStyles from "../styles/p-bundles.css?url";
 
 export const links: LinksFunction = () => [
   { rel: "stylesheet", href: appStyles },
   // ELX, the helper bot: on the home hero and, later, beside previews.
   { rel: "stylesheet", href: elxBotStyles },
   // Polaris restructure: one file per page group, loaded after app.css so they win.
-  ...[libraryStyles, sectionClassicStyles, popularStyles, manageStyles, analyticsStyles, editorStyles, cartStyles, cartGalleryStyles].map((href) => ({ rel: "stylesheet", href })),
+  ...[libraryStyles, sectionClassicStyles, popularStyles, manageStyles, analyticsStyles, editorStyles, cartStyles, cartGalleryStyles, cartChopiStyles, bundleStyles].map((href) => ({ rel: "stylesheet", href })),
 ];
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
@@ -49,6 +51,7 @@ export default function App() {
         <s-link href="/app/popular">Popular sections</s-link>
         <s-link href="/app/widgets">My sections</s-link>
         <s-link href="/app/cart">Cart drawer</s-link>
+        <s-link href="/app/bundles">Bundles</s-link>
         <s-link href="/app/ab-tests">A/B tests</s-link>
         <s-link href="/app/analytics">Analytics</s-link>
         <s-link href="/app/pricing">Pricing</s-link>

@@ -181,7 +181,8 @@ function Showcase({ item, device, state, currency, moneyFormat }: { item: Templa
   const cart = useMemo(() => (state === "goal" ? goalCart(item.design, currency) : undefined), [state, item.design, currency]);
   const preview = (
     <CartPreview
-      key={`${item.id}-${device}-${state}`}
+      // Not keyed by the cart state: switching Filled / Goal / Empty re-renders in place (no blank frame).
+      key={`${item.id}-${device}`}
       design={item.design}
       products={null}
       currency={currency}

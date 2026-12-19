@@ -50,4 +50,6 @@ export interface RenderContext {
   state: RenderState;
   /** Admin preview: placeholders where storefront data is missing. */
   preview?: boolean;
+  /** Admin preview: the block being edited is shown even when its rules hide it for this cart. */
+  reveal?: string;
 }

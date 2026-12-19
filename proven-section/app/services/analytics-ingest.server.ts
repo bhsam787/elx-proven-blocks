@@ -14,6 +14,18 @@ const MAX_CODES = 30;
 const SHOP_DOMAIN = /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/;
 const CODE = /^[A-Z0-9]{2,6}-[A-Z0-9]{3,8}$/;
 const ACTIONS = new Set(["view", "interact", "add_to_cart", "holdout_view"]);
+/** ELX Bundles (pixel event "elx_bundle"): counted into BundleDailyStat. */
+const BUNDLE_ACTIONS: Record<string, "views" | "selects" | "adds"> = {
+  bundle_view: "views",
+  bundle_select: "selects",
+  bundle_add: "adds",
+};
+const BUNDLE_CODE = /^BND-[A-Z0-9]{3,8}$/;
+const MAX_BUNDLES = 20;
+function cleanVariant(value: unknown) {
+  const v = String(value ?? "main").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
+  return v || "main";
+}
 /** Store-level, no widget code: one per visitor per day (deduped by the pixel). */
 const STORE_ACTIONS = new Set(["visit", "seen_visit"]);
 const DAY_MS = 864e5;
@@ -36,6 +48,8 @@ interface ShopEntry {
   id: string | null; // null: unknown or uninstalled shop
   at: number;
   widgets: Map<string, WidgetMeta>;
+  /** Bundle code -> Bundle id. */
+  bundles: Map<string, string>;
 }
 const SHOP_TTL = 60_000;
 const shops = new Map<string, ShopEntry>();
@@ -50,7 +64,17 @@ async function loadShop(domain: string): Promise<ShopEntry> {
       SELECT "code", "type", "testMode" FROM "Widget" WHERE "shopId" = ${id}`;
     for (const w of list) widgets.set(w.code, { type: w.type, testMode: w.testMode });
   }
-  const entry = { id, at: Date.now(), widgets };
+  const bundles = new Map<string, string>();
+  if (id) {
+    try {
+      const rows = await prisma.$queryRaw<{ id: string; code: string }[]>`
+        SELECT "id", "code" FROM "Bundle" WHERE "shopId" = ${id}`;
+      for (const b of rows) bundles.set(b.code, b.id);
+    } catch {
+      // Bundle table not migrated yet on this database.
+    }
+  }
+  const entry = { id, at: Date.now(), widgets, bundles };
   shops.set(domain, entry);
   if (shops.size > 5000) shops.delete(shops.keys().next().value as string);
   return entry;
@@ -61,7 +85,7 @@ async function shopFor(domain: string, codes: string[]): Promise<ShopEntry> {
   const age = cached ? Date.now() - cached.at : Infinity;
   if (cached && age < SHOP_TTL) {
     // A widget made a moment ago: refresh (at most every 10 s).
-    const unknown = cached.id && codes.some((code) => !cached.widgets.has(code));
+    const unknown = cached.id && codes.some((code) => !cached.widgets.has(code) && !cached.bundles.has(code));
     if (!unknown || age < 10_000) return cached;
   }
   return loadShop(domain);
@@ -113,6 +137,19 @@ function pickDay(value: unknown, today: Date): Date {
 function utcToday() {
   const now = new Date();
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+}
+
+interface BundleCounter {
+  bundleId: string;
+  day: Date;
+  variant: string;
+  views: number;
+  selects: number;
+  adds: number;
+  orders: number;
+  /** Minor units, shop currency (0 when the order was in another currency). */
+  revenue: number;
+  units: number;
 }
 
 interface Counter {
@@ -169,7 +206,10 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
     .map((e) => cleanCode((e as { code?: unknown })?.code))
     .filter((c): c is string => Boolean(c));
 
-  const shop = await shopFor(domain, [...eventCodes, ...seen, ...held]);
+  const orderBundleCodes = (rawOrder && Array.isArray(rawOrder.bundles) ? rawOrder.bundles.slice(0, MAX_BUNDLES) : [])
+    .map((b) => cleanCode((b as { code?: unknown })?.code))
+    .filter((c): c is string => Boolean(c));
+  const shop = await shopFor(domain, [...eventCodes, ...seen, ...held, ...orderBundleCodes]);
   if (!shop.id) return { ...none, status: 404 };
   const shopId = shop.id;
 
@@ -193,6 +233,26 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
     c.revenue += revenue;
   };
 
+  const bundleCounters = new Map<string, BundleCounter>();
+  const bumpBundle = (
+    bundleId: string,
+    day: Date,
+    variant: string,
+    field: "views" | "selects" | "adds" | "orders",
+    revenue: number,
+    units: number,
+  ) => {
+    const key = `${bundleId}|${dayKey(day)}|${variant}`;
+    let c = bundleCounters.get(key);
+    if (!c) {
+      c = { bundleId, day, variant, views: 0, selects: 0, adds: 0, orders: 0, revenue: 0, units: 0 };
+      bundleCounters.set(key, c);
+    }
+    c[field] += 1;
+    c.revenue += revenue;
+    c.units += units;
+  };
+
   let accepted = 0;
   // Store visitors per day: { day: { visitors, seenVisitors } }.
   const visits = new Map<string, { day: Date; visitors: number; seenVisitors: number }>();
@@ -207,6 +267,15 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
       if (action === "visit") v.visitors += 1;
       else v.seenVisitors += 1;
       visits.set(key, v);
+      accepted += 1;
+      continue;
+    }
+    const bundleField = BUNDLE_ACTIONS[action];
+    if (bundleField) {
+      const code = cleanCode(e.code);
+      const bundleId = code ? shop.bundles.get(code) : undefined;
+      if (!bundleId) continue;
+      bumpBundle(bundleId, pickDay(e.day, today), cleanVariant(e.variant), bundleField, 0, 0);
       accepted += 1;
       continue;
     }
@@ -263,6 +332,23 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
           if (!meta?.testMode || seen.has(code)) continue; // saw it anyway: not a clean holdout
           bump(code, meta, today, "holdout", "orders", revenue);
         }
+        // ELX Bundles bought in this order (line properties, or the pixel's estimate).
+        const sameCurrency = !(shopCurrency && currency && shopCurrency !== currency);
+        const rawBundles = Array.isArray(rawOrder.bundles) ? rawOrder.bundles.slice(0, MAX_BUNDLES) : [];
+        const credited = new Set<string>();
+        for (const raw of rawBundles) {
+          if (!raw || typeof raw !== "object") continue;
+          const b = raw as Record<string, unknown>;
+          const code = cleanCode(b.code);
+          const bundleId = code && BUNDLE_CODE.test(code) ? shop.bundles.get(code) : undefined;
+          if (!bundleId) continue;
+          const variant = cleanVariant(b.variant);
+          if (credited.has(`${bundleId}|${variant}`)) continue;
+          credited.add(`${bundleId}|${variant}`);
+          const bundleRevenue = sameCurrency ? Math.max(0, Math.min(1e9, Math.round(Number(b.revenue) || 0))) : 0;
+          const units = Math.max(0, Math.min(1000, Math.round(Number(b.units) || 0)));
+          bumpBundle(bundleId, today, variant, "orders", bundleRevenue, units);
+        }
         shopRow = {
           orders: 1,
           revenue,
@@ -277,6 +363,7 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
   try {
     await writeCounters(shopId, today, counters, shopRow);
     await writeVisits(shopId, [...visits.values()]);
+    await writeBundleCounters([...bundleCounters.values()]);
   } catch (error) {
     // Let a retry of the same order count it: undo the dedupe mark.
     if (orderResult === "counted" && rawOrder) {
@@ -290,6 +377,25 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
 
   pruneOrders().catch(() => {});
   return { ok: true, status: 202, accepted, order: orderResult };
+}
+
+async function writeBundleCounters(rows: BundleCounter[]) {
+  if (!rows.length) return;
+  const values = rows.map(
+    (c) => Prisma.sql`(gen_random_uuid()::text, ${c.bundleId}, ${c.day}::date, ${c.variant},
+      ${c.views}, ${c.selects}, ${c.adds}, ${c.orders}, ${c.revenue}, ${c.units})`,
+  );
+  await prisma.$executeRaw`
+    INSERT INTO "BundleDailyStat"
+      ("id", "bundleId", "day", "variant", "views", "selects", "adds", "orders", "revenue", "units")
+    VALUES ${Prisma.join(values)}
+    ON CONFLICT ("bundleId", "day", "variant") DO UPDATE SET
+      "views" = "BundleDailyStat"."views" + EXCLUDED."views",
+      "selects" = "BundleDailyStat"."selects" + EXCLUDED."selects",
+      "adds" = "BundleDailyStat"."adds" + EXCLUDED."adds",
+      "orders" = "BundleDailyStat"."orders" + EXCLUDED."orders",
+      "revenue" = "BundleDailyStat"."revenue" + EXCLUDED."revenue",
+      "units" = "BundleDailyStat"."units" + EXCLUDED."units"`;
 }
 
 async function writeVisits(

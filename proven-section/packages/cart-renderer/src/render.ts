@@ -31,6 +31,7 @@ import type {
   UpsellBlock,
   Zone,
 } from "../../cart-core/src/types";
+import { forDevice } from "../../cart-core/src/phone";
 import { numericId } from "../../cart-core/src/compile";
 import { renderCanvas } from "./canvas";
 import type { RenderContext } from "./context";
@@ -163,7 +164,8 @@ function shown(block: Block, scope: Scope): boolean {
 
 function wrap(block: Block, scope: Scope, inner: string, extraStyle = ""): string {
   if (!inner) return "";
-  return `<div class="elx-b elx-b--${block.type} elx-b-${block.id.replace(/[^a-zA-Z0-9_-]/g, "")}" data-elx-block="${esc(block.id)}" data-elx-zone="${scope.zone}"${styleAttr(boxCss(block.box), extraStyle)}>${inner}</div>`;
+  const revealed = scope.ctx.reveal === block.id && !shown(block, scope) ? " is-revealed" : "";
+  return `<div class="elx-b elx-b--${block.type} elx-b-${block.id.replace(/[^a-zA-Z0-9_-]/g, "")}${revealed}" data-elx-block="${esc(block.id)}" data-elx-zone="${scope.zone}"${styleAttr(boxCss(block.box), extraStyle)}>${inner}</div>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -744,7 +746,7 @@ function blockHtml(block: Block, scope: Scope): string {
 
 function blocks(list: Block[], scope: Scope): string {
   return list
-    .filter((block) => shown(block, scope))
+    .filter((block) => shown(block, scope) || scope.ctx.reveal === block.id)
     .map((block) => {
       try {
         const extra = block.type === "canvas" && block.background ? `background:${cssValue(block.background)}` : "";
@@ -783,7 +785,8 @@ function popover(design: CartDesign, ctx: RenderContext): string {
 }
 
 /** Header + body + footer (what behavior.ts re-renders on each cart change). */
-export function renderPanel(design: CartDesign, cart: Cart, ctx: RenderContext): string {
+export function renderPanel(source: CartDesign, cart: Cart, ctx: RenderContext): string {
+  const design = forDevice(source, ctx.device);
   const vars = globalVars(design, cart, ctx);
   const isEmpty = !cart.item_count;
   const scope = (zone: Zone): Scope => ({ design, cart, ctx, vars, zone });
@@ -797,7 +800,7 @@ export function renderPanel(design: CartDesign, cart: Cart, ctx: RenderContext):
 /** The whole drawer: overlay, dialog and a live region. */
 export function renderDrawer(design: CartDesign, cart: Cart, ctx: RenderContext): string {
   const b = design.behavior;
-  return `<div class="elx" data-device="${ctx.device}" data-side="${b.side === "left" ? "left" : "right"}" data-mobile="${b.mobile}" data-anim="${b.animation}" data-density="${design.tokens.density}"><div class="elx-overlay" data-elx-action="overlay"></div><div class="elx-drawer" role="dialog" aria-modal="true" aria-labelledby="elx-title" tabindex="-1"><div class="elx-panel">${renderPanel(
+  return `<div class="elx" data-device="${ctx.device}" data-side="${b.side === "left" ? "left" : "right"}" data-mobile="${b.mobile}" data-anim="${b.animation}" data-density="${forDevice(design, ctx.device).tokens.density}"><div class="elx-overlay" data-elx-action="overlay"></div><div class="elx-drawer" role="dialog" aria-modal="true" aria-labelledby="elx-title" tabindex="-1"><div class="elx-panel">${renderPanel(
     design,
     cart,
     ctx,

@@ -749,6 +749,57 @@
   gap: 12px;
   padding: 12px 14px 14px;
 }
+
+/* Preview toolbar: segmented tracks (Polaris look: grey track, raised white chip for the choice). */
+.pve-preview__bar {
+  gap: 8px 12px;
+}
+.pv-tseg {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  background: #ebebeb;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.06);
+}
+.pv-tseg__opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #303030;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.pv-tseg__opt:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+.pv-tseg__opt[aria-pressed="true"] {
+  color: #1a1a1a;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+}
+.pv-tseg__opt:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: 1px;
+}
+.pv-tseg + s-switch,
+.pve-preview__bar > s-switch {
+  margin-left: 4px;
+}
+
 /* Custom icons from Shopify Files (CustomIcon.tsx) */
 .pve-icons__item img { width: 20px; height: 20px; object-fit: contain; display: block; }
 .pve-icons__item.pve-icons__action { display: inline-flex; gap: 6px; width: auto; padding: 0 12px 0 10px; border: 1px dashed #8a8a8a; background: #f7f7f7; color: #303030; font: inherit; font-size: 13px; font-weight: 550; white-space: nowrap; }
