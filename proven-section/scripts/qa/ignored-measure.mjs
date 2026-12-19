@@ -8,6 +8,7 @@
  *
  *   node scripts/qa/ignored-measure.mjs <out-dir>
  */
+import process from "node:process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -67,6 +68,8 @@ await Promise.all([worker(), worker(), worker(), worker()]);
 await browser.close();
 
 const ignored = {};
+const NEVER_HIDE = /^(margin_top|margin_bottom|x_\d+|y_\d+|close_hour|open_hour|lightbox|fallback|hint|intent|show_other|auto_points|limit|collapse_after|select_size)$/;
+const HIDE_ONLY = /^(layout|columns|align|alignment|style|item_style|card_style|text_position|label_position|label_width|row2_style|full_width|dividers|borders|zebra|show_border|show_arrows|show_ends|fade_edges|mode|marker|ratio|size|theme_bar|icon_style)$/;
 const dead = [];
 for (const [type, ids] of Object.entries(same)) {
   for (const [id, looks] of Object.entries(ids)) {
@@ -75,6 +78,12 @@ for (const [type, ids] of Object.entries(same)) {
       dead.push(`${type}.${id}`);
       continue;
     }
+    // Never hidden: outside spacing (the crop can't see margins), positions and
+    // behaviour that a still screenshot can't show (hours, clicks, fallbacks, limits).
+    // Only structural options are hidden. Colours, radius, icons, images and data
+    // options often need another setting or content first (a background, "Step
+    // marker: Icon", an image, a quiz click), which this check doesn't try.
+    if (NEVER_HIDE.test(id) || !HIDE_ONLY.test(id)) continue;
     for (const look of looks) ((ignored[type] ??= {})[look] ??= []).push(id);
   }
 }

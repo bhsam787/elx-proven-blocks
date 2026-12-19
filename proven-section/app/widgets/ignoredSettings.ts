@@ -5,12 +5,152 @@
  * compared at 1280px and 390px. An option is listed for a design only when it works
  * in another design of the same section. Numbered list fields are measured on item 1
  * and apply to every item ("icon_1" hides icon_1…icon_12). Re-run after changing a
- * section's CSS or settings.
+ * section's CSS or settings. Only structural options (layout, columns, borders…)
+ * are hidden: colours, radius, icons and images often need another setting first.
  */
 const IGNORED: Record<string, Record<string, string[]>> = {
+  "announcement-bar": {
+    "ticker": ["mode","show_arrows"],
+  },
+  "before-after": {
+    "legend": ["label_position"],
+  },
+  "benefit-checklist": {
+    "numbered": ["icon_style","layout"],
+    "panel": ["layout"],
+    "tiles": ["layout"],
+  },
+  "bestseller-badge": {
+    "ribbon": ["layout"],
+    "seal": ["layout"],
+    "tag": ["layout"],
+  },
+  "blog-posts": {
+    "cover": ["card_style","columns"],
+    "list": ["card_style","columns","layout","ratio"],
+    "numbered": ["layout"],
+  },
+  "cart-timer": {
+    "stack": ["layout"],
+    "strip": ["layout"],
+    "tab": ["layout"],
+  },
+  "category-cards": {
+    "mosaic": ["style"],
+  },
+  "certified-seals": {
+    "ribbon": ["size"],
+  },
+  "complete-the-look": {
+    "board": ["layout"],
+  },
+  "customer-photos": {
+    "feature": ["layout"],
+  },
+  "delivery-promise": {
+    "chip": ["layout"],
+    "ticket": ["layout"],
+    "timeline": ["layout"],
+  },
+  "empty-cart": {
+    "list": ["layout"],
+  },
+  "faq": {
+    "chat": ["item_style"],
+    "tiles": ["item_style"],
+  },
+  "feature-callouts": {
+    "diagram": ["layout"],
+    "overlay": ["layout"],
+    "row": ["layout"],
+  },
   "guarantee-seal": {
-    "panel": ["show_border"],
-    "strip": ["corner_radius","layout"],
+    "certificate": ["show_border"],
+    "strip": ["layout","show_border"],
+  },
+  "how-it-works": {
+    "arrows": ["layout"],
+    "zigzag": ["layout"],
+  },
+  "limited-edition": {
+    "tab": ["layout"],
+  },
+  "popularity-badge": {
+    "headline": ["layout"],
+    "medal": ["layout"],
+  },
+  "price-per-unit": {
+    "banner": ["layout"],
+    "receipt": ["layout"],
+    "stat": ["layout"],
+  },
+  "product-spotlight": {
+    "centered": ["align"],
+    "compact": ["align"],
+  },
+  "product-tabs": {
+    "bento": ["columns"],
+  },
+  "purchase-counter": {
+    "banner": ["layout"],
+    "stat": ["layout"],
+    "tag": ["layout"],
+  },
+  "quality-highlights": {
+    "strip": ["alignment"],
+  },
+  "results-timeline": {
+    "bars": ["marker"],
+  },
+  "sale-tiles": {
+    "ladder": ["layout"],
+    "tickets": ["layout"],
+  },
+  "savings-price": {
+    "card": ["layout"],
+    "coupon": ["layout"],
+    "headline": ["layout"],
+  },
+  "size-guide": {
+    "inline": ["show_border"],
+  },
+  "spec-meters": {
+    "bars": ["show_ends","style"],
+  },
+  "spec-table": {
+    "cards": ["label_width","zebra"],
+    "leaders": ["label_width","zebra"],
+    "tiles": ["label_width","zebra"],
+  },
+  "split-hero": {
+    "arch": ["text_position"],
+    "versus": ["text_position"],
+  },
+  "stats-counter": {
+    "ledger": ["align","layout"],
+    "milestones": ["dividers","layout"],
+    "spotlight": ["dividers","layout"],
+  },
+  "sticky-atc": {
+    "classic": ["theme_bar"],
+    "dock": ["show_border","theme_bar"],
+    "express": ["theme_bar"],
+  },
+  "stock-urgency": {
+    "strip": ["layout","show_border"],
+    "tag": ["layout"],
+  },
+  "subscribe-save": {
+    "spotlight": ["show_border"],
+  },
+  "text-marquee": {
+    "capsule": ["borders","fade_edges","full_width"],
+    "chips": ["full_width","row2_style"],
+    "classic": ["row2_style"],
+    "ribbon": ["borders","row2_style"],
+  },
+  "video-spotlight": {
+    "cinema": ["layout"],
   },
 };
 
