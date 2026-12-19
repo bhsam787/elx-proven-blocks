@@ -68,7 +68,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const customCss = (await customCssOf([widget.id]))[widget.id] ?? "";
   // Previews use the merchant's own store: their products, photos, collections and name
   // (the demo store only when the store has no products with photos yet).
-  const context = await storeContext(admin, session.shop);
+  const context = await storeContext(admin, session.shop, { freshTheme: true });
   let locales: { locale: string; name: string }[] = [];
   try {
     const response = await admin.graphql(LOCALES_QUERY);
@@ -97,6 +97,9 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     defs: WIDGET_DEFS[widget.type]?.settings ?? [],
     translatable: translatableIds(widget.type),
     locales,
+    /** The preview shows the theme's own header menu (else collections, until navigation access is granted). */
+    menuFromTheme: Boolean((context as { theme?: { menu?: string[] } }).theme?.menu?.length),
+    hasTheme: Boolean((context as { theme?: unknown }).theme),
     stage: stageFor(widget.type),
     preview: await sectionPreview(widget.type, context, { settings: withoutDesign(settings), css: scopeCss(customCss, "PREVIEW"), interactive: true }),
     addUrl: section ? addToThemeUrl(session.shop, process.env.SHOPIFY_API_KEY || "", section) : null,
@@ -222,6 +225,7 @@ export default function WidgetEditor() {
   const source = "store";
   // Page picker: preview on another page type ("" = the section's own page).
   const [previewPage, setPreviewPage] = useState("");
+  const [menuGranted, setMenuGranted] = useState(false);
   const [html, setHtml] = useState(preview ?? "");
   const [saved, setSaved] = useState(() =>
     JSON.stringify({ name: widget.name, settings: widget.settings, translations: widget.translations }),
@@ -629,6 +633,13 @@ export default function WidgetEditor() {
     [defs, translatable, settings],
   );
 
+  /** Re-read the store and its theme, then re-render the preview ("Refresh from my store"). */
+  const refreshPreview = () =>
+    render.submit(
+      JSON.stringify({ type: widget.type, settings: content, stage, source, css: customCss, page: stage === "bare" ? "" : previewPage, refresh: true }),
+      { method: "post", action: "/app/api/preview", encType: "application/json" },
+    );
+
   return (
     <s-page heading={name || "Section"} inlineSize="large">
       <s-link slot="breadcrumb-actions" href="/app/widgets">
@@ -907,6 +918,34 @@ export default function WidgetEditor() {
                   />
                 </div>
               )}
+              {data.hasTheme && !data.menuFromTheme && !menuGranted && (
+                <s-button
+                  variant="tertiary"
+                  icon="menu"
+                  onClick={async () => {
+                    try {
+                      const answer = await shopify.scopes.request(["read_online_store_navigation"]);
+                      if (answer.result === "granted-all") {
+                        setMenuGranted(true);
+                        refreshPreview();
+                        shopify.toast.show("Done. The preview now uses your store's menu.");
+                      }
+                    } catch {
+                      shopify.toast.show("Couldn't ask for menu access. Try again.", { isError: true });
+                    }
+                  }}
+                >
+                  Show my real menu
+                </s-button>
+              )}
+              <s-button
+                variant="tertiary"
+                icon="refresh"
+                accessibilityLabel="Refresh from my store: re-reads your products and your live theme's look"
+                interestFor="pve-refresh-tip"
+                onClick={refreshPreview}
+              />
+              <s-tooltip id="pve-refresh-tip">Refresh from my store (products and theme)</s-tooltip>
               {render.state !== "idle" && <s-spinner size="base" accessibilityLabel="Updating preview" />}
             </div>
             <div className="pve-preview__view" ref={view}>

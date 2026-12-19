@@ -27,6 +27,17 @@ export interface ThemeStyle {
   pageWidth?: number;
   header?: { background?: string; text?: string };
   announcement?: { text: string; background?: string; color?: string };
+  footer?: { background?: string; text?: string };
+  /** The header's menu handle (theme setting, usually "main-menu"). */
+  menuHandle?: string;
+  /** The header menu's top-level links (needs read_online_store_navigation; else collections are shown). */
+  menu?: string[];
+  /** Country/currency and language switchers in the header. */
+  switchers?: { country: boolean; language: boolean };
+  /** Product cards: theme card style and what the collection grid shows on them. */
+  card?: { style: "card" | "standard"; align: "left" | "center" | "right"; vendor: boolean; rating: boolean; quickAdd: "none" | "standard" | "bulk" };
+  /** Collection page: filter and sort bar, products per row. */
+  collection?: { filtering: boolean; filterType: string; sorting: boolean; columns: number; columnsMobile: number };
 }
 
 export interface ThemeFont {
@@ -40,7 +51,7 @@ const QUERY = `#graphql
     themes(first: 1, roles: [MAIN]) {
       nodes {
         name
-        files(filenames: ["config/settings_data.json", "sections/header-group.json"], first: 2) {
+        files(filenames: ["config/settings_data.json", "sections/header-group.json", "sections/footer-group.json", "templates/collection.json"], first: 4) {
           nodes { filename body { ... on OnlineStoreThemeFileBodyText { content } } }
         }
       }
@@ -121,9 +132,17 @@ function schemeColors(scheme: Json | undefined) {
   };
 }
 
+const bool = (value: unknown, fallback: boolean) => (typeof value === "boolean" ? value : fallback);
+
 const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
-export function themeStyleFrom(name: string, settingsData: Json | null, headerGroup: Json | null): ThemeStyle | null {
+export function themeStyleFrom(
+  name: string,
+  settingsData: Json | null,
+  headerGroup: Json | null,
+  collectionTemplate: Json | null = null,
+  footerGroup: Json | null = null,
+): ThemeStyle | null {
   if (!settingsData) return null;
   // `current` is the settings object, or the name of a preset.
   const current = settingsData.current;
@@ -171,13 +190,71 @@ export function themeStyleFrom(name: string, settingsData: Json | null, headerGr
     const sectionScheme = scheme(first(sectionSettings, ["color_scheme", "color_scheme_top", "menu_color_scheme"]));
     if (type === "header" && !style.header) {
       style.header = { background: sectionScheme.background, text: sectionScheme.text };
+      style.menuHandle = str(sectionSettings.menu);
+      style.switchers = {
+        country: bool(sectionSettings.enable_country_selector, false),
+        language: bool(sectionSettings.enable_language_selector, false),
+      };
     } else if (/announcement/.test(type) && !style.announcement) {
       const blocks = Object.values((section.blocks ?? {}) as Record<string, Json>).filter((block) => !block?.disabled);
       const text = blocks.map((block) => str((block.settings as Json | undefined)?.text)).find(Boolean);
       if (text) style.announcement = { text: plain(text), background: sectionScheme.background, color: sectionScheme.text };
     }
   }
+
+  // Footer colours (Dawn "footer", Horizon "footer"/"footer-utilities").
+  const footer = Object.values((footerGroup?.sections ?? {}) as Record<string, Json>).find(
+    (section) => !section?.disabled && /^footer/.test(String(section?.type ?? "")),
+  );
+  if (footer) {
+    const footerScheme = scheme(first((footer.settings ?? {}) as Json, ["color_scheme"]));
+    style.footer = { background: footerScheme.background, text: footerScheme.text };
+  }
+
+  // Product cards (theme settings) and the collection grid (its template's main section).
+  const grid = Object.values((collectionTemplate?.sections ?? {}) as Record<string, Json>).find((section) =>
+    /product-grid|main-collection/.test(String(section?.type ?? "")),
+  );
+  const gridSettings = (grid?.settings ?? {}) as Json;
+  const quick = gridSettings.quick_add ?? (gridSettings.enable_quick_add === true ? "standard" : undefined);
+  const align = str(settings.card_text_alignment);
+  style.card = {
+    style: settings.card_style === "card" ? "card" : "standard",
+    align: align === "center" || align === "right" ? align : "left",
+    vendor: bool(gridSettings.show_vendor, false),
+    rating: bool(gridSettings.show_rating, false),
+    quickAdd: quick === "standard" || quick === "bulk" ? quick : "none",
+  };
+  if (grid) {
+    style.collection = {
+      filtering: bool(gridSettings.enable_filtering, true),
+      filterType: str(gridSettings.filter_type) ?? "horizontal",
+      sorting: bool(gridSettings.enable_sorting, true),
+      columns: Math.min(6, Math.max(1, num(gridSettings.columns_desktop) ?? 4)),
+      columnsMobile: Math.min(2, Math.max(1, num(gridSettings.columns_mobile) ?? 2)),
+    };
+  }
   return style;
+}
+
+const MENU_QUERY = `#graphql
+  query PreviewMenu($query: String!) {
+    menus(first: 1, query: $query) { nodes { handle items { title } } }
+  }
+`;
+
+/** The header menu's top-level titles; null without the navigation scope (the preview then shows collections). */
+async function readMenu(admin: AdminApiContext, handle: string): Promise<string[] | null> {
+  try {
+    const response = await admin.graphql(MENU_QUERY, { variables: { query: `handle:${handle}` } });
+    const { data } = (await response.json()) as { data?: { menus?: { nodes?: { items?: { title: string }[] }[] } } };
+    const titles = (data?.menus?.nodes?.[0]?.items ?? []).map((item) => item.title).filter(Boolean);
+    return titles.length ? titles.slice(0, 7) : null;
+  } catch (error) {
+    // No read_online_store_navigation yet (merchant hasn't granted it): collections instead.
+    console.warn("Preview menu not read (navigation access not granted?)", (error as Error)?.message ?? error);
+    return null;
+  }
 }
 
 export async function readThemeStyle(admin: AdminApiContext): Promise<ThemeStyle | null> {
@@ -189,7 +266,18 @@ export async function readThemeStyle(admin: AdminApiContext): Promise<ThemeStyle
     const theme = data?.themes?.nodes?.[0];
     if (!theme) return null;
     const file = (name: string) => parse(theme.files?.nodes?.find((node) => node.filename === name)?.body?.content);
-    return themeStyleFrom(theme.name, file("config/settings_data.json"), file("sections/header-group.json"));
+    const style = themeStyleFrom(
+      theme.name,
+      file("config/settings_data.json"),
+      file("sections/header-group.json"),
+      file("templates/collection.json"),
+      file("sections/footer-group.json"),
+    );
+    if (style) {
+      const menu = await readMenu(admin, style.menuHandle ?? "main-menu");
+      if (menu) style.menu = menu;
+    }
+    return style;
   } catch (error) {
     console.error("Preview theme style failed", error);
     return null;

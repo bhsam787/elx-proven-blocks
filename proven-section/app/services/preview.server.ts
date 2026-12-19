@@ -68,13 +68,24 @@ function image(url: string, alt = "") {
   return { src: url, alt, width: 800, height: 800 };
 }
 
-/** The preview context for this shop (cached for a few minutes). */
+/**
+ * The preview context for this shop (products cached for a few minutes).
+ * `freshTheme`: re-read the live theme's look (the editor does on each open);
+ * `refresh`: re-read everything ("Refresh from my store").
+ */
 export async function storeContext(
   admin: AdminApiContext,
   shop: string,
+  { freshTheme = false, refresh = false }: { freshTheme?: boolean; refresh?: boolean } = {},
 ): Promise<Context> {
   const hit = cache.get(shop);
-  if (hit && Date.now() - hit.at < TTL) return hit.context;
+  if (!refresh && hit && Date.now() - hit.at < TTL) {
+    if (!freshTheme) return hit.context;
+    const theme = await readThemeStyle(admin);
+    const context = { ...hit.context, theme: theme ?? undefined } as Context;
+    cache.set(shop, { at: hit.at, context });
+    return context;
+  }
 
   let context = sampleContext();
   try {

@@ -559,6 +559,21 @@ a{color:inherit}
 .plp__card{display:grid;gap:4px;text-decoration:none;font-size:14px}
 .plp__card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#f4f3f5}
 .plp__card s{color:#8b8792}
+.plp__info{display:grid;gap:4px}
+.plp__info small{opacity:.7;font-size:12.5px}
+.plp__stars{color:#e3a008;opacity:1!important}
+.plp__card--card{padding:10px;border-radius:10px;background:rgba(255,255,255,.6)}
+.plp__card--card .plp__info{padding:6px 4px}
+.plp__card--center{text-align:center}.plp__card--center .plp__info{justify-items:center}
+.plp__card--right{text-align:right}.plp__card--right .plp__info{justify-items:end}
+.plp__quick{margin-top:8px;padding:10px 12px;border:1px solid currentColor;border-radius:var(--demo-btn-radius,6px);text-align:center;font-size:14px}
+.plp__qty{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:8px 14px;border:1px solid currentColor;border-radius:var(--demo-btn-radius,6px)}
+.plp__qty i,.plp__qty em{font-style:normal}
+.plp__bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:14px;opacity:.85}
+.plp__filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.demo-switch{display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;padding:0 6px}
+.demo-head__icons{align-items:center}
+@media (max-width:749px){.demo-switch{display:none}.plp__bar .demo-switch{display:inline-flex}}
 .home__hero{display:grid;align-items:end;min-height:300px;padding:32px;border-radius:14px;background:#2b2a2e center/cover no-repeat;color:#fff}
 .home__hero>div{display:grid;gap:10px;justify-items:start;max-width:420px}
 .home__hero small{text-transform:uppercase;letter-spacing:.12em;font-size:12px}
@@ -578,6 +593,10 @@ a{color:inherit}
 .article img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;border-radius:12px}
 .article p{margin:0}
 .cart h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.cart__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px}
+.cart__head a{font-size:14px;text-underline-offset:3px}
+.plp--search>h1,.plp--search>.plp__count{text-align:center}
+.plp--search>.search__box{width:100%;margin:0 auto;box-sizing:border-box}
 .cart__line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
 .cart__line>span{display:grid;gap:2px}
 .cart__line small{color:#77737f}
@@ -685,17 +704,35 @@ function cartLines(context) {
 /** Page types the editor can preview a section on, and the stage each uses. */
 const PAGE_STAGES = { product: "product", collection: "collection", cart: "cart", index: "home", search: "search", blog: "blog", article: "article", page: "page" };
 
-/** Demo product cards (collection, search, home). */
+/** Demo product cards (collection, search, home), drawn like the theme's cards when known. */
 function productGrid(context, count) {
   const money = (cents) => moneyIn(context, cents);
   const pool = context.recommendations?.products ?? [];
   const items = [...pool, ...pool].slice(0, count);
+  const card = context.theme?.card;
+  const cls = card ? ` plp__card--${card.style} plp__card--${card.align}` : "";
+  const quick = (item, index) => {
+    if (!card || card.quickAdd === "none") return "";
+    if (card.quickAdd === "bulk") return `<span class="plp__qty"><i>−</i><em>0</em><i>+</i></span>`;
+    return `<span class="plp__quick">${index % 2 ? "Choose options" : "Add to cart"}</span>`;
+  };
   return `<div class="plp__grid">${items
     .map(
-      (item) =>
-        `<a class="plp__card" href="#"><img src="${imageSrc(item.featured_image)}" alt="" width="400" height="400"><b>${esc(item.title)}</b><span>${money(item.price)}${item.compare_at_price > item.price ? ` <s>${money(item.compare_at_price)}</s>` : ""}</span></a>`,
+      (item, index) =>
+        `<a class="plp__card${cls}" href="#"><img src="${imageSrc(item.featured_image)}" alt="" width="400" height="400"><span class="plp__info">${card?.vendor ? `<small>${esc(context.shop?.name ?? "")}</small>` : ""}<b>${esc(item.title)}</b>${card?.rating ? `<small class="plp__stars">★★★★★</small>` : ""}<span>${money(item.price)}${item.compare_at_price > item.price ? ` <s>${money(item.compare_at_price)}</s>` : ""}</span>${quick(item, index)}</span></a>`,
     )
     .join("")}</div>`;
+}
+
+/** The collection page's filter and sort bar, when the theme shows one. */
+function filterBar(context) {
+  const grid = context.theme?.collection;
+  if (!grid || (!grid.filtering && !grid.sorting)) return "";
+  const filters = grid.filtering
+    ? `<span class="plp__filters"><span>Filter:</span><span class="demo-switch">Availability${CHEVRON}</span><span class="demo-switch">Price${CHEVRON}</span></span>`
+    : "<span></span>";
+  const sort = grid.sorting ? `<span class="plp__filters"><span>Sort by:</span><span class="demo-switch">Most relevant${CHEVRON}</span><span>8 products</span></span>` : "";
+  return `<div class="plp__bar">${filters}${sort}</div>`;
 }
 
 const pageBlock = (blockHtml, highlight) => (blockHtml ? `<div class="${highlight ? "ps-highlight" : ""}">${blockHtml}</div>` : "");
@@ -703,7 +740,8 @@ const pageBlock = (blockHtml, highlight) => (blockHtml ? `<div class="${highligh
 /** A collection page (PLP): title, the section, then a product grid. */
 function collectionStage(context, blockHtml, highlight) {
   const title = context.collection?.title ?? "All products";
-  return `<div class="plp"><h1>${esc(title)}</h1><p class="plp__count">8 products</p>${pageBlock(blockHtml, highlight)}${productGrid(context, 8)}</div>`;
+  const bar = filterBar(context);
+  return `<div class="plp"><h1>${esc(title)}</h1>${bar ? "" : `<p class="plp__count">8 products</p>`}${pageBlock(blockHtml, highlight)}${bar}${productGrid(context, 8)}</div>`;
 }
 
 /**
@@ -727,7 +765,7 @@ function homeStage(context, blockHtml, highlight) {
 function searchStage(context, blockHtml, highlight) {
   const first = context.recommendations?.products?.[0]?.title ?? "";
   const query = context.isSample ? "merino" : (first.split(/\s+/).find((word) => word.length > 2) ?? first).toLowerCase();
-  return `<div class="plp"><h1>Search results</h1><div class="search__box"><span>${esc(query)}</span><b>Search</b></div><p class="plp__count">6 results for “${esc(query)}”</p>${pageBlock(blockHtml, highlight)}${productGrid(context, 6)}</div>`;
+  return `<div class="plp plp--search"><h1>Search results</h1><div class="search__box"><span>${esc(query)}</span><b>Search</b></div><p class="plp__count">6 results for “${esc(query)}”</p>${pageBlock(blockHtml, highlight)}${productGrid(context, 6)}</div>`;
 }
 
 const SAMPLE_POSTS = [
@@ -815,14 +853,32 @@ function themeStyleCss(theme) {
   if (theme.buttonBackground || theme.buttonText || theme.buttonRadius !== undefined) {
     rules.push(`.pdp__atc{${[theme.buttonBackground && `background:${theme.buttonBackground}`, theme.buttonText && `color:${theme.buttonText}`, theme.buttonRadius !== undefined && `border-radius:${theme.buttonRadius}px`].filter(Boolean).join(";")}}`);
   }
-  // Theme product grids: 4 per row on desktop, 2 on phones (Dawn/Horizon defaults).
-  rules.push(`.plp__grid{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:749px){.plp__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}`);
+  // Theme product grids: the collection template's products per row (4 / 2 by default).
+  const columns = theme.collection?.columns ?? 4;
+  const columnsMobile = theme.collection?.columnsMobile ?? 2;
+  rules.push(`.plp__grid{grid-template-columns:repeat(${columns},minmax(0,1fr))}@media (max-width:749px){.plp__grid{grid-template-columns:repeat(${columnsMobile},minmax(0,1fr))}}`);
+  if (theme.buttonRadius !== undefined) rules.push(`:root{--demo-btn-radius:${theme.buttonRadius}px}`);
+  rules.push(`.plp__card b{font-weight:${theme.headingFont?.weight ?? 400}}`);
   rules.push(`.demo-logo{font-size:24px;letter-spacing:0}`);
   if (theme.cardRadius !== undefined) rules.push(`.plp__card img,.blog__card img{border-radius:${theme.cardRadius}px}`);
-  if (width) {
-    rules.push(`.demo-head__in,.demo-foot__in,.section-page,.plp{max-width:${width}px}`);
-    rules.push(`.pdp{max-width:${Math.min(width, 1400)}px}`);
+  // One page-width box for header, content and footer (Dawn's .page-width: border-box,
+  // 50px side padding from 750px, 15px below), so their left edges line up as on the store.
+  const pageWidth = width ?? 1200;
+  rules.push(`.stage:not(.stage--bare){padding-left:0;padding-right:0;overflow-x:clip}`);
+  rules.push(`.demo-head__in,.demo-foot__in,.section-page,.plp,.pdp,.cart{max-width:${pageWidth}px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding-left:50px;padding-right:50px}`);
+  rules.push(`.article{box-sizing:border-box;max-width:826px;padding-left:50px;padding-right:50px}`);
+  rules.push(`@media (max-width:749px){.demo-head__in,.demo-foot__in,.section-page,.plp,.pdp,.cart,.article{padding-left:15px;padding-right:15px}}`);
+  // Cart: full page width, summary and checkout on the right (Dawn's cart footer).
+  rules.push(`.cart__total,.cart>.pdp__atc{justify-self:end;box-sizing:border-box;width:min(100%,360px)}`);
+  // Home: the image banner runs edge to edge, right under the header.
+  rules.push(`.home__hero{border-radius:0;margin:-28px calc(50% - 50vw) 0;min-height:420px;padding:56px max(15px,calc(50vw - ${pageWidth / 2}px + 50px))}`);
+  // Theme buttons use the body weight, not bold.
+  rules.push(`.pdp__atc,.search__box b{font-weight:${theme.bodyFont?.weight ?? 400};letter-spacing:.06em}`);
+  if (theme.footer?.background || theme.footer?.text) {
+    rules.push(`.demo-foot{${[theme.footer.background && `background:${theme.footer.background}`, theme.footer.text && `color:${theme.footer.text}`, "opacity:1", "border-color:transparent"].filter(Boolean).join(";")}}`);
+    if (theme.footer.text) rules.push(`.demo-foot .demo-logo{color:${theme.footer.text}}`);
   }
+  rules.push(`.demo-logo--sm{font-size:18px}`);
   const head = theme.fontsHref
     ? `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${esc(theme.fontsHref)}">`
     : "";
@@ -834,7 +890,7 @@ const PAGE_BUILDERS = { collection: collectionStage, home: homeStage, search: se
 
 function cartStage(context, blockHtml, highlight) {
   const money = (cents) => moneyIn(context, cents);
-  return `<div class="cart"><h1>Your cart</h1><div data-demo-lines>${cartLines(context)}</div><div class="${highlight ? "ps-highlight" : ""}">${blockHtml}</div><div class="cart__total"><span>Subtotal</span><span data-demo-subtotal>${money(context.cart.total_price)}</span></div><a href="/checkout" class="pdp__atc" data-demo-checkout>Check out</a></div>`;
+  return `<div class="cart"><div class="cart__head"><h1>Your cart</h1><a href="/collections/all">Continue shopping</a></div><div data-demo-lines>${cartLines(context)}</div><div class="${highlight ? "ps-highlight" : ""}">${blockHtml}</div><div class="cart__total"><span>Subtotal</span><span data-demo-subtotal>${money(context.cart.total_price)}</span></div><a href="/checkout" class="pdp__atc" data-demo-checkout>Check out</a></div>`;
 }
 
 const moneyIn = (context, cents) => money(cents, { currency: context.shop?.currency ?? "EUR" });
@@ -847,13 +903,34 @@ const ICONS = {
 };
 
 const PAGE_HEAD = (context) =>
-  `${context.theme?.announcement ? `<div class="demo-announce">${esc(context.theme.announcement.text)}</div>` : ""}<header class="demo-head"><div class="demo-head__in"><button type="button" class="demo-icon demo-head__menu" aria-label="Menu">${ICONS.menu}</button><a href="/" class="demo-logo">${esc(context.shop.name)}</a><nav class="demo-nav">${(context.collections ?? [])
-    .slice(0, 4)
-    .map((collection) => `<a href="/collections/${collection.handle}">${esc(collection.title)}</a>`)
-    .join("")}</nav><div class="demo-head__icons"><button type="button" class="demo-icon" aria-label="Search">${ICONS.search}</button><button type="button" class="demo-icon demo-head__user" aria-label="Account">${ICONS.user}</button><a href="/cart" class="demo-icon demo-cart" data-demo-cart-open aria-label="Cart">${ICONS.bag}<span class="demo-cart__count" data-demo-count>${context.cart.item_count}</span></a></div></div></header>`;
+  `${context.theme?.announcement ? `<div class="demo-announce">${esc(context.theme.announcement.text)}</div>` : ""}<header class="demo-head"><div class="demo-head__in"><button type="button" class="demo-icon demo-head__menu" aria-label="Menu">${ICONS.menu}</button><a href="/" class="demo-logo">${esc(context.shop.name)}</a><nav class="demo-nav">${
+    // The theme's own header menu when the app may read it; else the store's collections.
+    context.theme?.menu?.length
+      ? context.theme.menu.map((title) => `<a href="#">${esc(title)}</a>`).join("")
+      : (context.collections ?? [])
+          .slice(0, 4)
+          .map((collection) => `<a href="/collections/${collection.handle}">${esc(collection.title)}</a>`)
+          .join("")
+  }</nav><div class="demo-head__icons">${headerSwitchers(context)}<button type="button" class="demo-icon" aria-label="Search">${ICONS.search}</button><button type="button" class="demo-icon demo-head__user" aria-label="Account">${ICONS.user}</button><a href="/cart" class="demo-icon demo-cart" data-demo-cart-open aria-label="Cart">${ICONS.bag}<span class="demo-cart__count" data-demo-count>${context.cart.item_count}</span></a></div></div></header>`;
+
+const CURRENCY_SIGNS = { USD: "$", CAD: "$", AUD: "$", NZD: "$", EUR: "€", GBP: "£", JPY: "¥", INR: "₹", CHF: "CHF", SEK: "kr", DKK: "kr", NOK: "kr", BDT: "৳" };
+const CHEVRON = '<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+
+/** Country/currency and language switchers, when the theme shows them in its header. */
+function headerSwitchers(context) {
+  const on = context.theme?.switchers;
+  if (!on?.country && !on?.language) return "";
+  const currency = context.shop?.currency ?? "USD";
+  const parts = [];
+  if (on.country) parts.push(`<span class="demo-switch">${esc(currency)} ${esc(CURRENCY_SIGNS[currency] ?? "")}${CHEVRON}</span>`);
+  if (on.language) parts.push(`<span class="demo-switch">English${CHEVRON}</span>`);
+  return parts.join("");
+}
 
 const PAGE_FOOT = (context) =>
-  `<footer class="demo-foot"><div class="demo-foot__in"><span class="demo-logo demo-logo--sm">${esc(context.shop.name)}</span><span>Free shipping over €50 · 30-day returns · Secure checkout</span></div></footer>`;
+  `<footer class="demo-foot"><div class="demo-foot__in"><span class="demo-logo demo-logo--sm">${esc(context.shop.name)}</span><span>${
+    context.isSample ? "Free shipping over €50 · 30-day returns · Secure checkout" : `© ${new Date().getFullYear()}, ${esc(context.shop.name)} · Powered by Shopify`
+  }</span></div></footer>`;
 
 /** Static previews have no store: answer store URLs with a local 404 (same result for sections, no network request or console error). */
 const STORE_FETCH_STUB = `<script>(()=>{const f=window.fetch;window.fetch=(u,o)=>{const p=new URL(String(u&&u.url||u),location.href).pathname;return /^\\/(products|cart|recommendations|collections|search)\\b/.test(p)?Promise.resolve(new Response("{}",{status:404,headers:{"Content-Type":"application/json"}})):f(u,o)}})()</script>`;
