@@ -73,7 +73,7 @@
       "id": "count",
       "label": "Number of posts",
       "min": 2,
-      "max": 8,
+      "max": 12,
       "step": 1,
       "default": 3
     },
@@ -315,6 +315,198 @@
       "id": "post_excerpt_4",
       "label": "Short description (optional)",
       "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Post 5"
+    },
+    {
+      "type": "text",
+      "id": "post_title_5",
+      "label": "Title"
+    },
+    {
+      "type": "url",
+      "id": "post_url_5",
+      "label": "Link to the post"
+    },
+    {
+      "type": "image_picker",
+      "id": "post_image_5",
+      "label": "Image"
+    },
+    {
+      "type": "textarea",
+      "id": "post_excerpt_5",
+      "label": "Short description (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Post 6"
+    },
+    {
+      "type": "text",
+      "id": "post_title_6",
+      "label": "Title"
+    },
+    {
+      "type": "url",
+      "id": "post_url_6",
+      "label": "Link to the post"
+    },
+    {
+      "type": "image_picker",
+      "id": "post_image_6",
+      "label": "Image"
+    },
+    {
+      "type": "textarea",
+      "id": "post_excerpt_6",
+      "label": "Short description (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Post 7"
+    },
+    {
+      "type": "text",
+      "id": "post_title_7",
+      "label": "Title"
+    },
+    {
+      "type": "url",
+      "id": "post_url_7",
+      "label": "Link to the post"
+    },
+    {
+      "type": "image_picker",
+      "id": "post_image_7",
+      "label": "Image"
+    },
+    {
+      "type": "textarea",
+      "id": "post_excerpt_7",
+      "label": "Short description (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Post 8"
+    },
+    {
+      "type": "text",
+      "id": "post_title_8",
+      "label": "Title"
+    },
+    {
+      "type": "url",
+      "id": "post_url_8",
+      "label": "Link to the post"
+    },
+    {
+      "type": "image_picker",
+      "id": "post_image_8",
+      "label": "Image"
+    },
+    {
+      "type": "textarea",
+      "id": "post_excerpt_8",
+      "label": "Short description (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Post 9"
+    },
+    {
+      "type": "text",
+      "id": "post_title_9",
+      "label": "Title"
+    },
+    {
+      "type": "url",
+      "id": "post_url_9",
+      "label": "Link to the post"
+    },
+    {
+      "type": "image_picker",
+      "id": "post_image_9",
+      "label": "Image"
+    },
+    {
+      "type": "textarea",
+      "id": "post_excerpt_9",
+      "label": "Short description (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Post 10"
+    },
+    {
+      "type": "text",
+      "id": "post_title_10",
+      "label": "Title"
+    },
+    {
+      "type": "url",
+      "id": "post_url_10",
+      "label": "Link to the post"
+    },
+    {
+      "type": "image_picker",
+      "id": "post_image_10",
+      "label": "Image"
+    },
+    {
+      "type": "textarea",
+      "id": "post_excerpt_10",
+      "label": "Short description (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Post 11"
+    },
+    {
+      "type": "text",
+      "id": "post_title_11",
+      "label": "Title"
+    },
+    {
+      "type": "url",
+      "id": "post_url_11",
+      "label": "Link to the post"
+    },
+    {
+      "type": "image_picker",
+      "id": "post_image_11",
+      "label": "Image"
+    },
+    {
+      "type": "textarea",
+      "id": "post_excerpt_11",
+      "label": "Short description (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Post 12"
+    },
+    {
+      "type": "text",
+      "id": "post_title_12",
+      "label": "Title"
+    },
+    {
+      "type": "url",
+      "id": "post_url_12",
+      "label": "Link to the post"
+    },
+    {
+      "type": "image_picker",
+      "id": "post_image_12",
+      "label": "Image"
+    },
+    {
+      "type": "textarea",
+      "id": "post_excerpt_12",
+      "label": "Short description (optional)"
     },
     {
       "type": "header",

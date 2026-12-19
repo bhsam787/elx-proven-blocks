@@ -77,6 +77,11 @@ ${s.show_apply && s.apply_label ? `<a class="ps-cod__apply" href="${PS.esc(apply
       }, 3000);
     });
     el.querySelector(".ps-cod__apply")?.addEventListener("click", track);
+    // Editor preview "Show:": the code right after copying.
+    if (PS.previewState === "copied") {
+      button.classList.add("is-copied");
+      label.textContent = s.copied_label || "✓";
+    }
 
     // Hide the box when the campaign ends while the page is open.
     if (end && live) {

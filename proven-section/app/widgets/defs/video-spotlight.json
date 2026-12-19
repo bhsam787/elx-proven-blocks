@@ -113,10 +113,18 @@
       "default": "<p>A 30-second look at the details photos can't show: the fabric, the fit and how it moves when you do.</p>"
     },
     {
+      "type": "header",
+      "content": "Bullet 1"
+    },
+    {
       "type": "text",
       "id": "bullet_1",
       "label": "Point 1 (blank: hidden)",
       "default": "Filmed on real customers, unedited"
+    },
+    {
+      "type": "header",
+      "content": "Bullet 2"
     },
     {
       "type": "text",
@@ -125,10 +133,99 @@
       "default": "Size M on 1.80 m, regular fit"
     },
     {
+      "type": "header",
+      "content": "Bullet 3"
+    },
+    {
       "type": "text",
       "id": "bullet_3",
       "label": "Point 3",
       "default": "Soft merino that keeps its shape"
+    },
+    {
+      "type": "header",
+      "content": "Bullet 4"
+    },
+    {
+      "type": "text",
+      "id": "bullet_4",
+      "label": "Point 3"
+    },
+    {
+      "type": "header",
+      "content": "Bullet 5"
+    },
+    {
+      "type": "text",
+      "id": "bullet_5",
+      "label": "Point 3"
+    },
+    {
+      "type": "header",
+      "content": "Bullet 6"
+    },
+    {
+      "type": "text",
+      "id": "bullet_6",
+      "label": "Point 3"
+    },
+    {
+      "type": "header",
+      "content": "Bullet 7"
+    },
+    {
+      "type": "text",
+      "id": "bullet_7",
+      "label": "Point 3"
+    },
+    {
+      "type": "header",
+      "content": "Bullet 8"
+    },
+    {
+      "type": "text",
+      "id": "bullet_8",
+      "label": "Point 3"
+    },
+    {
+      "type": "header",
+      "content": "Bullet 9"
+    },
+    {
+      "type": "text",
+      "id": "bullet_9",
+      "label": "Point 3"
+    },
+    {
+      "type": "header",
+      "content": "Bullet 10"
+    },
+    {
+      "type": "text",
+      "id": "bullet_10",
+      "label": "Point 3"
+    },
+    {
+      "type": "header",
+      "content": "Bullet 11"
+    },
+    {
+      "type": "text",
+      "id": "bullet_11",
+      "label": "Point 3"
+    },
+    {
+      "type": "header",
+      "content": "Bullet 12"
+    },
+    {
+      "type": "text",
+      "id": "bullet_12",
+      "label": "Point 3"
+    },
+    {
+      "type": "header",
+      "content": "Button"
     },
     {
       "type": "text",

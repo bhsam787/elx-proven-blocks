@@ -15,13 +15,14 @@
     PS.tokens(el, s);
     const line = s.layout === "line";
     el.classList.add("ps-ret", line ? "ps-ret--line" : "ps-ret--block");
-    const icon = ICONS[s.icon] ? `<span class="ps-icon-badge ps-ret__badge">${svg(ICONS[s.icon])}</span>` : "";
+    const img = PS.iconImg(s.icon);
+    const icon = img || ICONS[s.icon] ? `<span class="ps-icon-badge ps-ret__badge">${img || svg(ICONS[s.icon])}</span>` : "";
     const href = safeUrl(s.link_url);
     const link =
       s.link_label && href
         ? `<a class="ps-ret__link" href="${PS.esc(href)}">${PS.esc(s.link_label)}<svg class="ps-ret__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>`
         : "";
-    const steps = !line && s.show_steps ? [s.step_1, s.step_2, s.step_3].filter((step) => String(step || "").trim()) : [];
+    const steps = !line && s.show_steps ? Array.from({ length: 12 }, (_, i) => s[`step_${i + 1}`]).filter((step) => String(step || "").trim()) : [];
     const text = s.text ? `<p class="ps-ret__text">${PS.esc(s.text)}</p>` : "";
     // Nothing to say: no empty box.
     if (!s.headline && !text && !steps.length && !link) return void (el.hidden = true);

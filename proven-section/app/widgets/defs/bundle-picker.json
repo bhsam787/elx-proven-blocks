@@ -31,6 +31,42 @@
         {
           "value": "3",
           "label": "Tier 3"
+        },
+        {
+          "value": "4",
+          "label": "Tier 4"
+        },
+        {
+          "value": "5",
+          "label": "Tier 5"
+        },
+        {
+          "value": "6",
+          "label": "Tier 6"
+        },
+        {
+          "value": "7",
+          "label": "Tier 7"
+        },
+        {
+          "value": "8",
+          "label": "Tier 8"
+        },
+        {
+          "value": "9",
+          "label": "Tier 9"
+        },
+        {
+          "value": "10",
+          "label": "Tier 10"
+        },
+        {
+          "value": "11",
+          "label": "Tier 11"
+        },
+        {
+          "value": "12",
+          "label": "Tier 12"
         }
       ],
       "default": "2",
@@ -64,7 +100,7 @@
       "id": "qty_1",
       "label": "Quantity",
       "min": 1,
-      "max": 10,
+      "max": 12,
       "step": 1,
       "default": 1
     },
@@ -100,7 +136,7 @@
       "id": "qty_2",
       "label": "Quantity",
       "min": 1,
-      "max": 10,
+      "max": 12,
       "step": 1,
       "default": 2
     },
@@ -135,7 +171,7 @@
       "id": "qty_3",
       "label": "Quantity",
       "min": 1,
-      "max": 10,
+      "max": 12,
       "step": 1,
       "default": 3
     },
@@ -154,6 +190,303 @@
       "id": "badge_3",
       "label": "Tag (e.g. Most popular)",
       "default": "Best value"
+    },
+    {
+      "type": "header",
+      "content": "Tier 4"
+    },
+    {
+      "type": "text",
+      "id": "label_4",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "range",
+      "id": "qty_4",
+      "label": "Quantity",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "discount_4",
+      "label": "Discount",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "text",
+      "id": "badge_4",
+      "label": "Tag (e.g. Most popular)"
+    },
+    {
+      "type": "header",
+      "content": "Tier 5"
+    },
+    {
+      "type": "text",
+      "id": "label_5",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "range",
+      "id": "qty_5",
+      "label": "Quantity",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "discount_5",
+      "label": "Discount",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "text",
+      "id": "badge_5",
+      "label": "Tag (e.g. Most popular)"
+    },
+    {
+      "type": "header",
+      "content": "Tier 6"
+    },
+    {
+      "type": "text",
+      "id": "label_6",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "range",
+      "id": "qty_6",
+      "label": "Quantity",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "discount_6",
+      "label": "Discount",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "text",
+      "id": "badge_6",
+      "label": "Tag (e.g. Most popular)"
+    },
+    {
+      "type": "header",
+      "content": "Tier 7"
+    },
+    {
+      "type": "text",
+      "id": "label_7",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "range",
+      "id": "qty_7",
+      "label": "Quantity",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 7
+    },
+    {
+      "type": "range",
+      "id": "discount_7",
+      "label": "Discount",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "text",
+      "id": "badge_7",
+      "label": "Tag (e.g. Most popular)"
+    },
+    {
+      "type": "header",
+      "content": "Tier 8"
+    },
+    {
+      "type": "text",
+      "id": "label_8",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "range",
+      "id": "qty_8",
+      "label": "Quantity",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "discount_8",
+      "label": "Discount",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "text",
+      "id": "badge_8",
+      "label": "Tag (e.g. Most popular)"
+    },
+    {
+      "type": "header",
+      "content": "Tier 9"
+    },
+    {
+      "type": "text",
+      "id": "label_9",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "range",
+      "id": "qty_9",
+      "label": "Quantity",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 9
+    },
+    {
+      "type": "range",
+      "id": "discount_9",
+      "label": "Discount",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "text",
+      "id": "badge_9",
+      "label": "Tag (e.g. Most popular)"
+    },
+    {
+      "type": "header",
+      "content": "Tier 10"
+    },
+    {
+      "type": "text",
+      "id": "label_10",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "range",
+      "id": "qty_10",
+      "label": "Quantity",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "discount_10",
+      "label": "Discount",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "text",
+      "id": "badge_10",
+      "label": "Tag (e.g. Most popular)"
+    },
+    {
+      "type": "header",
+      "content": "Tier 11"
+    },
+    {
+      "type": "text",
+      "id": "label_11",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "range",
+      "id": "qty_11",
+      "label": "Quantity",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 11
+    },
+    {
+      "type": "range",
+      "id": "discount_11",
+      "label": "Discount",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "text",
+      "id": "badge_11",
+      "label": "Tag (e.g. Most popular)"
+    },
+    {
+      "type": "header",
+      "content": "Tier 12"
+    },
+    {
+      "type": "text",
+      "id": "label_12",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "range",
+      "id": "qty_12",
+      "label": "Quantity",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "discount_12",
+      "label": "Discount",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "text",
+      "id": "badge_12",
+      "label": "Tag (e.g. Most popular)"
     },
     {
       "type": "header",

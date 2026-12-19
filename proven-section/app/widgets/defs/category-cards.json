@@ -84,8 +84,7 @@
     },
     {
       "type": "header",
-      "content": "Collections",
-      "info": "Leave all empty to show your first collections."
+      "content": "Collection 1"
     },
     {
       "type": "collection",
@@ -93,9 +92,17 @@
       "label": "Collection 1"
     },
     {
+      "type": "header",
+      "content": "Collection 2"
+    },
+    {
       "type": "collection",
       "id": "collection_2",
       "label": "Collection 2"
+    },
+    {
+      "type": "header",
+      "content": "Collection 3"
     },
     {
       "type": "collection",
@@ -103,9 +110,17 @@
       "label": "Collection 3"
     },
     {
+      "type": "header",
+      "content": "Collection 4"
+    },
+    {
       "type": "collection",
       "id": "collection_4",
       "label": "Collection 4"
+    },
+    {
+      "type": "header",
+      "content": "Collection 5"
     },
     {
       "type": "collection",
@@ -113,8 +128,66 @@
       "label": "Collection 5"
     },
     {
+      "type": "header",
+      "content": "Collection 6"
+    },
+    {
       "type": "collection",
       "id": "collection_6",
+      "label": "Collection 6"
+    },
+    {
+      "type": "header",
+      "content": "Collection 7"
+    },
+    {
+      "type": "collection",
+      "id": "collection_7",
+      "label": "Collection 6"
+    },
+    {
+      "type": "header",
+      "content": "Collection 8"
+    },
+    {
+      "type": "collection",
+      "id": "collection_8",
+      "label": "Collection 6"
+    },
+    {
+      "type": "header",
+      "content": "Collection 9"
+    },
+    {
+      "type": "collection",
+      "id": "collection_9",
+      "label": "Collection 6"
+    },
+    {
+      "type": "header",
+      "content": "Collection 10"
+    },
+    {
+      "type": "collection",
+      "id": "collection_10",
+      "label": "Collection 6"
+    },
+    {
+      "type": "header",
+      "content": "Collection 11"
+    },
+    {
+      "type": "collection",
+      "id": "collection_11",
+      "label": "Collection 6"
+    },
+    {
+      "type": "header",
+      "content": "Collection 12"
+    },
+    {
+      "type": "collection",
+      "id": "collection_12",
       "label": "Collection 6"
     },
     {

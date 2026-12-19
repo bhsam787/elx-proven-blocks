@@ -1,5 +1,11 @@
+{%- liquid
+assign nm = false
+if s.video == blank and s.video_url == blank and s.poster == blank and request.design_mode != true
+assign nm = true
+endif
+-%}
 <div
-  class="ps ps-video ps-video--{{ s.layout }} ps-video--{{ s.aspect }} ps-video--{{ s.look | default: 'classic' }}"
+  class="ps ps-video ps-video--{{ s.layout }} ps-video--{{ s.aspect }} ps-video--{{ s.look | default: 'classic' }}{% if nm %} ps-video--nomedia{% endif %}"
   id="ps-{{ block.id }}"
   data-ps-widget="{{ ps_code }}"
   data-ps-video
@@ -7,6 +13,7 @@
   {{ block.shopify_attributes }}
 >
   <div class="ps-video__inner{% if s.background_color != blank %} ps-video__inner--filled{% endif %} ps-surface">
+    {%- unless nm -%}
     <div class="ps-video__media">
       {%- if s.video.preview_image != blank -%}
         {%- if s.autoplay -%}
@@ -37,12 +44,13 @@
         {%- endif -%}
       {%- endif -%}
     </div>
+    {%- endunless -%}
     <div class="ps-video__copy">
       {%- if s.eyebrow != blank -%}<p class="ps-video__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
       {%- if s.heading != blank -%}<h2 class="ps-video__heading ps-heading">{{ s.heading }}</h2>{%- endif -%}
       {%- if s.text != blank -%}<div class="ps-video__text ps-muted">{{ s.text }}</div>{%- endif -%}
       <ul class="ps-video__points" role="list">
-        {%- for i in (1..3) -%}
+        {%- for i in (1..12) -%}
           {%- capture b_key -%}bullet_{{ i }}{%- endcapture -%}
           {%- if s[b_key] != blank -%}<li><span class="ps-icon-badge">{% render 'ps-icon', name: 'check' %}</span>{{ s[b_key] }}</li>{%- endif -%}
         {%- endfor -%}

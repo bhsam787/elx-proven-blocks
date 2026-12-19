@@ -83,7 +83,8 @@
       "type": "text",
       "id": "text",
       "label": "Text",
-      "default": "1,240 bought this month"
+      "default": "A customer favourite",
+      "info": "Use a real number if you have one, e.g. \"300+ bought this month\"."
     },
     {
       "type": "select",
@@ -133,7 +134,8 @@
       "max": 28,
       "step": 1,
       "unit": "px",
-      "default": 999
+      "default": 28,
+      "info": "Rounds the Pill and Banner styles (Classic design)."
     },
     {
       "type": "range",

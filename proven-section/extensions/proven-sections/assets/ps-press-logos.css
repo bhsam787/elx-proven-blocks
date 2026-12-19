@@ -10,8 +10,11 @@
   border-radius: var(--ps-radius);
   background: var(--ps-bg, transparent);
 }
+.ps-prs--bg .ps-prs__box {
+  padding: 18px 20px;
+}
 .ps-prs__eyebrow {
-  color: var(--ps-muted);
+  color: var(--ps-accent);
   font-size: 0.74em;
   font-weight: 650;
   letter-spacing: 0.16em;

@@ -180,8 +180,31 @@ export function partKind(selector: string): PartKind {
   return "box";
 }
 
-export function partLabel(selector: string): string {
+/** Generic per-item parts get the section's own item word: "title" → "Benefit title". */
+const ITEM_PART: Record<string, string> = {
+  item: "card", card: "card", tile: "card", step: "card", box: "card",
+  title: "title", name: "title", ptitle: "title",
+  text: "text", desc: "text", description: "text", copy: "text",
+  icon: "icon", ico: "icon", i: "icon", xi: "icon",
+  img: "photo", image: "photo", photo: "photo", media: "photo", thumb: "photo",
+  num: "number", n: "number",
+};
+
+/** The section's item word from its settings ("Benefit 1" → "Benefit"), for part names. */
+export function itemNoun(settings: { type: string; content?: string }[] = []): string | null {
+  for (const setting of settings) {
+    const match = setting.type === "header" ? /^(.*\S)\s+1$/.exec(setting.content ?? "") : null;
+    if (match) return match[1];
+  }
+  return null;
+}
+
+export function partLabel(selector: string, noun?: string | null): string {
   const suffix = partSuffix(selector);
+  if (suffix === "heading") return "Section heading";
+  if (noun && ITEM_PART[suffix]) return `${noun} ${ITEM_PART[suffix]}`;
+  if (suffix === "item") return "Item card";
+  if (suffix === "copy") return "Text block";
   if (NAMES[suffix]) return NAMES[suffix];
   const text = suffix.replace(/-/g, " ");
   return text.charAt(0).toUpperCase() + text.slice(1);

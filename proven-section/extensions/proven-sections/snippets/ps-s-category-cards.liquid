@@ -1,6 +1,6 @@
 {%- liquid
 assign picked = 0
-for i in (1..6)
+for i in (1..12)
 capture key
 echo 'collection_' | append: i
 endcapture
@@ -25,7 +25,7 @@ endfor
     {%- endif -%}
     <ul class="ps-cats__list" role="list">
       {%- if picked > 0 -%}
-        {%- for i in (1..6) -%}
+        {%- for i in (1..12) -%}
           {%- capture key -%}collection_{{ i }}{%- endcapture -%}
           {%- if s[key] != blank -%}
             {%- assign c = s[key] -%}

@@ -110,7 +110,7 @@
       "id": "show_sizes",
       "label": "Compare the unit price of every option",
       "default": false,
-      "info": "Lists each option (e.g. 1, 3 and 6 pairs) with its unit price, and marks the cheapest. Shows when the options have different unit prices."
+      "info": "Lists each option (e.g. 1, 3 and 6 pairs) with its unit price, and marks the cheapest. Shows only when the options have different unit prices, e.g. with a number in each option name (“3 pairs”) or a metafield per variant."
     },
     {
       "type": "text",
@@ -136,7 +136,7 @@
     {
       "type": "color",
       "id": "background_color",
-      "label": "Background (pill and option list; blank: soft accent)"
+      "label": "Background (blank: none; soft accent in the pill)"
     },
     {
       "type": "range",
@@ -146,7 +146,8 @@
       "max": 28,
       "step": 1,
       "unit": "px",
-      "default": 20
+      "default": 20,
+      "info": "Rounds the pill, the option list and the background colour."
     },
     {
       "type": "range",

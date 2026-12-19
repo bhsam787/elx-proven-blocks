@@ -10,10 +10,22 @@
       "id": "look",
       "label": "Design style",
       "options": [
-        { "value": "classic", "label": "Classic" },
-        { "value": "label", "label": "Return label" },
-        { "value": "timeline", "label": "Side timeline" },
-        { "value": "tiles", "label": "Step tiles" }
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "label",
+          "label": "Return label"
+        },
+        {
+          "value": "timeline",
+          "label": "Side timeline"
+        },
+        {
+          "value": "tiles",
+          "label": "Step tiles"
+        }
       ],
       "default": "classic"
     },
@@ -22,8 +34,14 @@
       "id": "layout",
       "label": "Layout",
       "options": [
-        { "value": "block", "label": "Highlighted block (proven)" },
-        { "value": "line", "label": "One line" }
+        {
+          "value": "block",
+          "label": "Highlighted block (proven)"
+        },
+        {
+          "value": "line",
+          "label": "One line"
+        }
       ],
       "default": "block",
       "info": "The highlighted block won in testing right below the Add to cart button. One line fits best above the checkout button in the cart."
@@ -33,10 +51,22 @@
       "id": "icon",
       "label": "Icon",
       "options": [
-        { "value": "return", "label": "Return arrow" },
-        { "value": "box", "label": "Parcel" },
-        { "value": "shield", "label": "Shield" },
-        { "value": "none", "label": "No icon" }
+        {
+          "value": "return",
+          "label": "Return arrow"
+        },
+        {
+          "value": "box",
+          "label": "Parcel"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
       ],
       "default": "return"
     },
@@ -66,22 +96,115 @@
       "info": "Only in the highlighted block. Shows how simple a return is."
     },
     {
+      "type": "header",
+      "content": "Step 1"
+    },
+    {
       "type": "text",
       "id": "step_1",
-      "label": "Step 1",
+      "label": "Step",
       "default": "Send it back for free"
+    },
+    {
+      "type": "header",
+      "content": "Step 2"
     },
     {
       "type": "text",
       "id": "step_2",
-      "label": "Step 2",
+      "label": "Step",
       "default": "We check your return"
+    },
+    {
+      "type": "header",
+      "content": "Step 3"
     },
     {
       "type": "text",
       "id": "step_3",
-      "label": "Step 3",
+      "label": "Step",
       "default": "Your money is back"
+    },
+    {
+      "type": "header",
+      "content": "Step 4"
+    },
+    {
+      "type": "text",
+      "id": "step_4",
+      "label": "Step"
+    },
+    {
+      "type": "header",
+      "content": "Step 5"
+    },
+    {
+      "type": "text",
+      "id": "step_5",
+      "label": "Step"
+    },
+    {
+      "type": "header",
+      "content": "Step 6"
+    },
+    {
+      "type": "text",
+      "id": "step_6",
+      "label": "Step"
+    },
+    {
+      "type": "header",
+      "content": "Step 7"
+    },
+    {
+      "type": "text",
+      "id": "step_7",
+      "label": "Step"
+    },
+    {
+      "type": "header",
+      "content": "Step 8"
+    },
+    {
+      "type": "text",
+      "id": "step_8",
+      "label": "Step"
+    },
+    {
+      "type": "header",
+      "content": "Step 9"
+    },
+    {
+      "type": "text",
+      "id": "step_9",
+      "label": "Step"
+    },
+    {
+      "type": "header",
+      "content": "Step 10"
+    },
+    {
+      "type": "text",
+      "id": "step_10",
+      "label": "Step"
+    },
+    {
+      "type": "header",
+      "content": "Step 11"
+    },
+    {
+      "type": "text",
+      "id": "step_11",
+      "label": "Step"
+    },
+    {
+      "type": "header",
+      "content": "Step 12"
+    },
+    {
+      "type": "text",
+      "id": "step_12",
+      "label": "Step"
     },
     {
       "type": "header",

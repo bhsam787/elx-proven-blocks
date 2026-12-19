@@ -104,13 +104,15 @@
       "type": "color",
       "id": "ring_color_1",
       "label": "Gradient start",
-      "default": "#2f6b4f"
+      "default": "#2f6b4f",
+      "info": "Used when Ring is Gradient (Accent and Dashed rings use the accent colour)."
     },
     {
       "type": "color",
       "id": "ring_color_2",
       "label": "Gradient end",
-      "default": "#c9a46a"
+      "default": "#c9a46a",
+      "info": "Used when Ring is Gradient."
     },
     {
       "type": "checkbox",

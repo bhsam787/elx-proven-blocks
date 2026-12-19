@@ -6,7 +6,7 @@ import { AppProvider } from "@shopify/shopify-app-react-router/react";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { customCssOf, publishWidgets, updateWidget } from "../services/widgets.server";
-import { sectionPreview, showcaseContext } from "../services/preview.server";
+import { sectionPreview, storeContext } from "../services/preview.server";
 import { cleanSettings, type Settings } from "../widgets/registry";
 import { findSection } from "../sections/catalog";
 import { CustomCssPanel, DEFAULT_DEVICE, PREVIEW_DEVICES, deviceLabel, type PreviewDevice } from "../css/CustomCssPanel";
@@ -29,7 +29,7 @@ export const links: LinksFunction = () => [
 ];
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
-  const { session } = await authenticate.admin(request);
+  const { admin, session } = await authenticate.admin(request);
   // One lookup for the widget (scoped to this shop) and its CSS, side by side: the studio opens faster.
   const id = params.widgetId ?? "";
   const [widget, cssById] = await Promise.all([
@@ -47,7 +47,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     settings,
     vocabulary,
     preview:
-      (await sectionPreview(widget.type, showcaseContext(), {
+      (await sectionPreview(widget.type, await storeContext(admin, session.shop), {
         settings,
         // On a real page, like the store (picking still only takes the section's parts).
         interactive: true,

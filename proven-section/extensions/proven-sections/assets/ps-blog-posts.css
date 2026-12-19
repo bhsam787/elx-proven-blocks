@@ -510,6 +510,22 @@
     grid-row: auto;
   }
 }
+/* Image shape: square or portrait covers (the wide lead story keeps its size). */
+.ps-blog.ps-blog.ps-look--cover:is(.ps-blog--square, .ps-blog--portrait) .ps-blog__item .ps-blog__card {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+}
+.ps-blog.ps-blog.ps-look--cover.ps-blog--portrait .ps-blog__item .ps-blog__card {
+  aspect-ratio: 4 / 5;
+}
+@container (min-width: 600px) {
+  .ps-blog.ps-blog.ps-look--cover:is(.ps-blog--square, .ps-blog--portrait) .ps-blog__item:first-child .ps-blog__card {
+    height: 100%;
+    min-height: 380px;
+    aspect-ratio: auto;
+  }
+}
 
 /* Numbered picks: big outlined numbers lead each post; the photo comes last. */
 .ps-blog.ps-blog.ps-look--numbered .ps-blog__list {

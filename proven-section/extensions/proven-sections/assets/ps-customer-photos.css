@@ -491,7 +491,7 @@ button.ps-ugc__tile:hover .ps-ugc__img {
   .ps-ugc.ps-look--feature .ps-ugc__list:has(> :nth-child(3):last-child) .ps-ugc__item:first-child { grid-row: span 1; grid-column: span 1; }
   .ps-ugc.ps-look--feature .ps-ugc__list:not(:has(> :nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ps-ugc.ps-look--feature .ps-ugc__list:not(:has(> :nth-child(3))) .ps-ugc__item:first-child { grid-column: span 1; grid-row: span 2; }
-  .ps-ugc.ps-look--feature .ps-ugc__item:nth-child(6):last-child { grid-column: span 4; }
-  .ps-ugc.ps-look--feature .ps-ugc__item:nth-child(7):last-child { grid-column: span 3; }
-  .ps-ugc.ps-look--feature .ps-ugc__item:nth-child(8):last-child { grid-column: span 2; }
+  .ps-ugc.ps-look--feature .ps-ugc__item:nth-child(4n + 6):last-child { grid-column: span 4; }
+  .ps-ugc.ps-look--feature .ps-ugc__item:nth-child(4n + 7):last-child { grid-column: span 3; }
+  .ps-ugc.ps-look--feature .ps-ugc__item:nth-child(4n + 8):last-child { grid-column: span 2; }
 }

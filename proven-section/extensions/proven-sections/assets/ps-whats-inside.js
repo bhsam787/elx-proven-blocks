@@ -25,7 +25,7 @@
       const key = keys.find((k) => k != null && Array.isArray(meta[k]));
       return key != null ? meta[key] : Object.values(meta).find(Array.isArray) || null;
     };
-    const fromSettings = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({
+    const fromSettings = Array.from({ length: 12 }, (_, i) => i + 1).map((i) => ({
       name: s[`name_${i}`] || "",
       qty: s[`qty_${i}`] || "",
       text: s[`text_${i}`] || "",

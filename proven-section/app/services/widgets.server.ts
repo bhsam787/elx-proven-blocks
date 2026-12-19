@@ -199,7 +199,7 @@ function compileWidgets(
 }
 
 const INSTALLATION = `#graphql
-  query Installation { currentAppInstallation { id } }
+  query Installation { currentAppInstallation { id } shop { ianaTimezone } }
 `;
 const SET = `#graphql
   mutation SetWidgets($metafields: [MetafieldsSetInput!]!) {
@@ -209,6 +209,8 @@ const SET = `#graphql
 
 /** The app installation's id never changes for a shop: ask Shopify once. */
 const installationIds = new Map<string, string>();
+/** The store's time zone (e.g. "Europe/Berlin"), published as `tz` so sections use store time, not the shopper's clock. */
+const shopTimezones = new Map<string, string>();
 async function installationId(admin: AdminApiContext, shopId: string) {
   const cached = installationIds.get(shopId);
   if (cached) return cached;
@@ -216,6 +218,7 @@ async function installationId(admin: AdminApiContext, shopId: string) {
   const { data } = await response.json();
   const id = data?.currentAppInstallation?.id;
   if (!id) throw new Error("No app installation id");
+  if (data?.shop?.ianaTimezone) shopTimezones.set(shopId, data.shop.ianaTimezone as string);
   installationIds.set(shopId, id);
   return id as string;
 }
@@ -242,7 +245,8 @@ export async function publishWidgets(admin: AdminApiContext, shopId: string) {
   const testSplitById = Object.fromEntries(
     cssRows.filter((row) => row.testMode).map((row) => [row.id, row.testSplit || 50]),
   );
-  await setAppMetafield(admin, ownerId, KEY, JSON.stringify(compileWidgets(widgets, cssById, testSplitById)));
+  const tz = shopTimezones.get(shopId);
+  await setAppMetafield(admin, ownerId, KEY, JSON.stringify({ ...compileWidgets(widgets, cssById, testSplitById), ...(tz ? { tz } : {}) }));
 }
 
 /**

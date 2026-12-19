@@ -10,7 +10,7 @@
     const KEY = "elx_ps_rv";
     const base = (ctx.routes.root || "/").replace(/\/?$/, "/");
     const current = ctx.product?.handle;
-    const limit = Math.min(8, Math.max(1, Number(s.limit) || 4));
+    const limit = Math.min(12, Math.max(1, Number(s.limit) || 4));
     let touched = false;
     const touch = () => {
       if (!touched) PS.track(data, "interact");
@@ -27,7 +27,7 @@
     };
     const save = (list) => {
       try {
-        if (list.length) localStorage.setItem(KEY, JSON.stringify(list.slice(0, 12)));
+        if (list.length) localStorage.setItem(KEY, JSON.stringify(list.slice(0, 16)));
         else localStorage.removeItem(KEY);
       } catch {}
     };

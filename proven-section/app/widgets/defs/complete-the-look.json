@@ -39,7 +39,7 @@
       "type": "product_list",
       "id": "products",
       "label": "Products",
-      "limit": 4,
+      "limit": 12,
       "info": "Leave empty to show Shopify's recommendations for each product (Search & Discovery app)."
     },
     {
@@ -64,7 +64,7 @@
       "id": "limit",
       "label": "Products shown",
       "min": 2,
-      "max": 4,
+      "max": 12,
       "step": 1,
       "default": 3
     },

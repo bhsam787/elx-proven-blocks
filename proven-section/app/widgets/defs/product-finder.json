@@ -122,7 +122,8 @@
           "label": "Check"
         }
       ],
-      "default": "heart"
+      "default": "heart",
+      "info": "Shown when the tile has no photo. Previews fill empty photos with samples."
     },
     {
       "type": "image_picker",
@@ -188,7 +189,8 @@
           "label": "Check"
         }
       ],
-      "default": "gift"
+      "default": "gift",
+      "info": "Shown when the tile has no photo. Previews fill empty photos with samples."
     },
     {
       "type": "image_picker",
@@ -254,7 +256,8 @@
           "label": "Check"
         }
       ],
-      "default": "sparkle"
+      "default": "sparkle",
+      "info": "Shown when the tile has no photo. Previews fill empty photos with samples."
     },
     {
       "type": "image_picker",
@@ -320,7 +323,8 @@
           "label": "Check"
         }
       ],
-      "default": "tag"
+      "default": "tag",
+      "info": "Shown when the tile has no photo. Previews fill empty photos with samples."
     },
     {
       "type": "image_picker",
@@ -386,7 +390,8 @@
           "label": "Check"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shown when the tile has no photo. Previews fill empty photos with samples."
     },
     {
       "type": "image_picker",
@@ -452,7 +457,8 @@
           "label": "Check"
         }
       ],
-      "default": "star"
+      "default": "star",
+      "info": "Shown when the tile has no photo. Previews fill empty photos with samples."
     },
     {
       "type": "image_picker",
@@ -466,7 +472,7 @@
     },
     {
       "type": "paragraph",
-      "content": "Each answer points to the result with the same number: the 1st answer of every question to result 1, the 2nd to result 2, and so on. The result with the most answers wins (ties go to question 1)."
+      "content": "Under each question, pick the result every answer leads to. The result with the most answers wins (ties go to question 1)."
     },
     {
       "type": "text",
@@ -482,6 +488,102 @@
       "info": "Separate answers with commas, up to 4."
     },
     {
+      "type": "select",
+      "id": "q1_to_1",
+      "label": "Answer 1 leads to",
+      "options": [
+        {
+          "value": "1",
+          "label": "Result 1"
+        },
+        {
+          "value": "2",
+          "label": "Result 2"
+        },
+        {
+          "value": "3",
+          "label": "Result 3"
+        },
+        {
+          "value": "4",
+          "label": "Result 4"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "q1_to_2",
+      "label": "Answer 2 leads to",
+      "options": [
+        {
+          "value": "1",
+          "label": "Result 1"
+        },
+        {
+          "value": "2",
+          "label": "Result 2"
+        },
+        {
+          "value": "3",
+          "label": "Result 3"
+        },
+        {
+          "value": "4",
+          "label": "Result 4"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "q1_to_3",
+      "label": "Answer 3 leads to",
+      "options": [
+        {
+          "value": "1",
+          "label": "Result 1"
+        },
+        {
+          "value": "2",
+          "label": "Result 2"
+        },
+        {
+          "value": "3",
+          "label": "Result 3"
+        },
+        {
+          "value": "4",
+          "label": "Result 4"
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "q1_to_4",
+      "label": "Answer 4 leads to",
+      "options": [
+        {
+          "value": "1",
+          "label": "Result 1"
+        },
+        {
+          "value": "2",
+          "label": "Result 2"
+        },
+        {
+          "value": "3",
+          "label": "Result 3"
+        },
+        {
+          "value": "4",
+          "label": "Result 4"
+        }
+      ],
+      "default": "4"
+    },
+    {
       "type": "text",
       "id": "q2",
       "label": "Question 2",
@@ -492,6 +594,102 @@
       "id": "q2_answers",
       "label": "Question 2 answers",
       "default": "Comfort, Style, Value"
+    },
+    {
+      "type": "select",
+      "id": "q2_to_1",
+      "label": "Answer 1 leads to",
+      "options": [
+        {
+          "value": "1",
+          "label": "Result 1"
+        },
+        {
+          "value": "2",
+          "label": "Result 2"
+        },
+        {
+          "value": "3",
+          "label": "Result 3"
+        },
+        {
+          "value": "4",
+          "label": "Result 4"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "q2_to_2",
+      "label": "Answer 2 leads to",
+      "options": [
+        {
+          "value": "1",
+          "label": "Result 1"
+        },
+        {
+          "value": "2",
+          "label": "Result 2"
+        },
+        {
+          "value": "3",
+          "label": "Result 3"
+        },
+        {
+          "value": "4",
+          "label": "Result 4"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "q2_to_3",
+      "label": "Answer 3 leads to",
+      "options": [
+        {
+          "value": "1",
+          "label": "Result 1"
+        },
+        {
+          "value": "2",
+          "label": "Result 2"
+        },
+        {
+          "value": "3",
+          "label": "Result 3"
+        },
+        {
+          "value": "4",
+          "label": "Result 4"
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "q2_to_4",
+      "label": "Answer 4 leads to",
+      "options": [
+        {
+          "value": "1",
+          "label": "Result 1"
+        },
+        {
+          "value": "2",
+          "label": "Result 2"
+        },
+        {
+          "value": "3",
+          "label": "Result 3"
+        },
+        {
+          "value": "4",
+          "label": "Result 4"
+        }
+      ],
+      "default": "4"
     },
     {
       "type": "text",
@@ -505,6 +703,102 @@
       "id": "q3_answers",
       "label": "Question 3 answers",
       "default": ""
+    },
+    {
+      "type": "select",
+      "id": "q3_to_1",
+      "label": "Answer 1 leads to",
+      "options": [
+        {
+          "value": "1",
+          "label": "Result 1"
+        },
+        {
+          "value": "2",
+          "label": "Result 2"
+        },
+        {
+          "value": "3",
+          "label": "Result 3"
+        },
+        {
+          "value": "4",
+          "label": "Result 4"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "q3_to_2",
+      "label": "Answer 2 leads to",
+      "options": [
+        {
+          "value": "1",
+          "label": "Result 1"
+        },
+        {
+          "value": "2",
+          "label": "Result 2"
+        },
+        {
+          "value": "3",
+          "label": "Result 3"
+        },
+        {
+          "value": "4",
+          "label": "Result 4"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "q3_to_3",
+      "label": "Answer 3 leads to",
+      "options": [
+        {
+          "value": "1",
+          "label": "Result 1"
+        },
+        {
+          "value": "2",
+          "label": "Result 2"
+        },
+        {
+          "value": "3",
+          "label": "Result 3"
+        },
+        {
+          "value": "4",
+          "label": "Result 4"
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "q3_to_4",
+      "label": "Answer 4 leads to",
+      "options": [
+        {
+          "value": "1",
+          "label": "Result 1"
+        },
+        {
+          "value": "2",
+          "label": "Result 2"
+        },
+        {
+          "value": "3",
+          "label": "Result 3"
+        },
+        {
+          "value": "4",
+          "label": "Result 4"
+        }
+      ],
+      "default": "4"
     },
     {
       "type": "text",
@@ -575,7 +869,7 @@
       "type": "product_list",
       "id": "r1_products",
       "label": "Result 1 products",
-      "limit": 3
+      "limit": 6
     },
     {
       "type": "text",
@@ -600,7 +894,7 @@
       "type": "product_list",
       "id": "r2_products",
       "label": "Result 2 products",
-      "limit": 3
+      "limit": 6
     },
     {
       "type": "text",
@@ -625,7 +919,7 @@
       "type": "product_list",
       "id": "r3_products",
       "label": "Result 3 products",
-      "limit": 3
+      "limit": 6
     },
     {
       "type": "text",
@@ -650,7 +944,7 @@
       "type": "product_list",
       "id": "r4_products",
       "label": "Result 4 products",
-      "limit": 3
+      "limit": 6
     },
     {
       "type": "header",

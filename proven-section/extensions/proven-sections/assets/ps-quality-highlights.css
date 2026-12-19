@@ -177,8 +177,61 @@
   border-width: 0 2px 2px 0;
   transform: rotate(45deg) translate(-2px, -1px);
 }
+/* Five or more tiles: even columns, a short last row is centred. */
+.ps-quality--tiles .ps-quality__list:has(> :nth-child(5)) {
+  --ps-c: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.ps-quality--tiles .ps-quality__list:has(> :is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child) {
+  --ps-c: 3;
+}
+.ps-quality--tiles .ps-quality__list:has(> :nth-child(5)) > .ps-quality__badge {
+  box-sizing: border-box;
+  flex: 0 0 calc((100% - (var(--ps-c) - 1) * 8px) / var(--ps-c));
+}
 @container (max-width: 480px) {
+  .ps-quality.ps-quality--tiles .ps-quality__list:has(> :nth-child(5)) {
+    --ps-c: 2;
+  }
   .ps-quality--tiles .ps-quality__list:has(> :nth-child(4)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+/* Badge style inside the designs (soft = the design's own look). */
+.ps-quality--tiles.ps-quality--outline .ps-quality__badge {
+  border-color: color-mix(in srgb, var(--ps-accent) 35%, transparent);
+  background: none;
+}
+.ps-quality--tiles.ps-quality--plain .ps-quality__badge {
+  padding-block: 6px;
+  border-color: transparent;
+  background: none;
+}
+.ps-quality--strip.ps-quality--outline .ps-quality__list {
+  border-color: color-mix(in srgb, var(--ps-accent) 45%, transparent);
+}
+.ps-quality--strip.ps-quality--plain .ps-quality__list {
+  border-color: transparent;
+  background: none;
+}
+.ps-quality--ledger.ps-quality--outline .ps-quality__badge .ps-icon {
+  background: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ps-accent) 40%, transparent);
+}
+.ps-quality--ledger.ps-quality--plain .ps-quality__badge .ps-icon {
+  width: 1.3em;
+  height: 1.3em;
+  padding: 0;
+  background: none;
+}
+/* Alignment in tiles (the design picks centre; left = icon and text start). */
+.ps-quality--tiles.ps-quality--left .ps-quality__badge {
+  justify-items: start;
+  padding-inline: 12px;
+  text-align: start;
+}
+.ps-quality--tiles.ps-quality--left .ps-quality__list:has(> :nth-child(5)) {
+  justify-content: flex-start;
 }

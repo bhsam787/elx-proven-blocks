@@ -731,3 +731,14 @@
   background: var(--ps-accent-ink);
   color: var(--ps-accent);
 }
+/* 5-6 result products: two even rows of 3, no lone card on a second row */
+@container (min-width: 481px) {
+  .ps-fnd.ps-look--classic .ps-fnd__products:has(> :nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 200px));
+  }
+}
+@container (min-width: 900px) {
+  .ps-fnd.ps-look--chips .ps-fnd__products:has(> :nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

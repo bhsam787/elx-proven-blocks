@@ -389,3 +389,14 @@
   transform: scale(0.85);
   margin-block: -4px;
 }
+/* Level bars with 7+ meters: even rows of 4 (6 on wide columns) instead of 5 + orphans. */
+@container (min-width: 400px) {
+  .ps-js.ps-mtr.ps-look--bars .ps-mtr__list:has(> :nth-child(7)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container (min-width: 760px) {
+  .ps-js.ps-mtr.ps-look--bars .ps-mtr__list:has(> :nth-child(7)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

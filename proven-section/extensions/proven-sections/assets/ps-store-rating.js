@@ -1,6 +1,6 @@
 /* Store rating badge: the shop's overall score ("4.8 ★★★★★ Excellent ·
    12,400 reviews on Trustpilot"), typed in by the merchant. Modes: badge
-   (below Add to cart, with up to 3 reviews), wide strip, or a floating tab in
+   (below Add to cart, with up to 12 reviews), wide strip, or a floating tab in
    the bottom corner of every page that opens the reviews (PS.portal). */
 (window.PSQ = window.PSQ || []).push([
   "store-rating",
@@ -9,7 +9,7 @@
     const esc = PS.esc;
     const text = (value) => String(value ?? "").trim();
     const score = Math.max(0, Math.min(5, parseFloat(text(s.score).replace(",", ".")) || 0));
-    const quotes = [1, 2, 3].map((n) => [text(s[`quote_${n}`]), text(s[`name_${n}`])]).filter(([q]) => q);
+    const quotes = Array.from({ length: 12 }, (_, n) => [text(s[`quote_${n + 1}`]), text(s[`name_${n + 1}`])]).filter(([q]) => q);
     const mode = ["strip", "floating"].includes(s.mode) ? s.mode : "inline";
     PS.tokens(el, s);
     if (s.star_color) el.style.setProperty("--ps-rtg-star", s.star_color);
@@ -24,11 +24,16 @@
       if (s.source_logo) return `<img class="ps-rtg__logo" src="${esc(s.source_logo)}" alt="${esc(text(s.source) || "Reviews")}" width="88" height="20" loading="lazy">`;
       return text(s.source) ? `<b class="ps-rtg__source">${esc(s.source)}</b>` : "";
     };
+    // No review count typed in: "{count} reviews on X" reads "Reviews on X".
+    const fillCount = (t) => {
+      if (!text(s.count)) t = t.replace(/\{count\}\s*/g, "").trim().replace(/^./, (c) => c.toUpperCase());
+      return PS.fill(t, { count: text(s.count), source: "\u0001" });
+    };
     const summary = () => {
       let template = text(s.summary) || "{count}";
       const src = source();
       if (!src) template = template.replace(/\s*\S*\s*\{source\}/, "");
-      return PS.fill(template, { count: text(s.count), source: "\u0001" }).replace("\u0001", src);
+      return fillCount(template).replace("\u0001", src);
     };
     const link = () =>
       text(s.link_label) && text(s.link_url)
@@ -80,7 +85,7 @@
         ${link()}
       </div>
       <button type="button" class="ps-rtg__tab" aria-expanded="false" aria-controls="${id}">
-        ${stars(score, "ps-rtg__stars--sm")}<span class="ps-rtg__tab-score">${esc(text(s.score))}</span><span class="ps-rtg__tab-count">${PS.fill(text(s.summary).replace(/\s*\S*\s*\{source\}/, "") || "{count}", { count: text(s.count) })}</span>
+        ${stars(score, "ps-rtg__stars--sm")}<span class="ps-rtg__tab-score">${esc(text(s.score))}</span><span class="ps-rtg__tab-count">${fillCount(text(s.summary).replace(/\s*\S*\s*\{source\}/, "") || "{count}")}</span>
       </button>`;
     const panel = layer.querySelector(".ps-rtg__panel");
     const tab = layer.querySelector(".ps-rtg__tab");

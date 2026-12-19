@@ -1,5 +1,5 @@
 /* Sold-Out Alternatives: when the selected variant is sold out, offers the
-   same product's in-stock options and 2-4 similar products that are in stock
+   same product's in-stock options and up to 12 similar products that are in stock
    (in the shopper's size when they have it). Hidden while the variant is
    available. Products: Shopify recommendations or a collection. */
 (window.PSQ = window.PSQ || []).push([
@@ -11,7 +11,7 @@
     el.classList.add("ps-alt");
     if (!product) return void (el.hidden = true);
     const demo = PS.preview || ctx.design;
-    const limit = Math.min(4, Math.max(1, Number(s.limit) || 2));
+    const limit = Math.min(12, Math.max(1, Number(s.limit) || 2));
     const base = `${(ctx.routes.root || "/").replace(/\/?$/, "/")}`;
     let touched = false;
     const touch = () => {
@@ -56,7 +56,7 @@
       try {
         const url =
           s.source === "collection" && s.collection
-            ? `${base}collections/${encodeURIComponent(s.collection)}/products.json?limit=16`
+            ? `${base}collections/${encodeURIComponent(s.collection)}/products.json?limit=32`
             : `${ctx.routes.recommendations || `${base}recommendations/products`}.json?product_id=${product.id}&limit=10&intent=related`;
         const response = await fetch(url, { headers: { Accept: "application/json" } });
         pool = response.ok ? ((await response.json()).products || []).map(norm) : [];

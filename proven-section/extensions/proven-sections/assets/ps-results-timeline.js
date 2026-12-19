@@ -16,8 +16,8 @@
     }
     let steps = Array.isArray(meta)
       ? meta.map((m) => ({ label: m.label || m.when || "", title: m.title || "", text: m.text || "" }))
-      : [1, 2, 3, 4, 5].map((i) => ({ label: s[`label_${i}`] || "", title: s[`title_${i}`] || "", text: s[`text_${i}`] || "" }));
-    steps = steps.filter((m) => m.label || m.title).slice(0, 6);
+      : Array.from({ length: 12 }, (_, i) => i + 1).map((i) => ({ label: s[`label_${i}`] || "", title: s[`title_${i}`] || "", text: s[`text_${i}`] || "" }));
+    steps = steps.filter((m) => m.label || m.title).slice(0, 12);
     if (!steps.length) return;
 
     PS.tokens(el, s);
@@ -57,9 +57,17 @@ ${
 ${s.note || action ? `<div class="ps-tml__foot">${s.note ? `<p class="ps-tml__note">${esc(s.note)}</p>` : ""}${action}</div>` : ""}
 </div>`;
 
-    // Across when the column is wide enough for the milestones, else down.
-    const min = dir === "horizontal" ? 480 : Math.max(560, steps.length * 150);
-    const fit = () => el.classList.toggle("is-row", dir !== "vertical" && el.clientWidth >= min);
+    // Auto: across when the column is wide enough for the milestones, else
+    // down. Across: always across; a narrow column (product buy box, phone)
+    // gets a sideways scroll strip (classic look only, looks set their own).
+    const min = Math.max(560, steps.length * 150);
+    const strip = dir === "horizontal" && (!s.look || s.look === "classic");
+    const fit = () => {
+      const wide = el.clientWidth >= min;
+      const across = dir === "horizontal" ? strip || el.clientWidth >= 480 : dir === "auto" && wide;
+      el.classList.toggle("is-row", across);
+      el.classList.toggle("is-scroll", strip && !wide);
+    };
     fit();
     if (window.ResizeObserver) new ResizeObserver(fit).observe(el);
 

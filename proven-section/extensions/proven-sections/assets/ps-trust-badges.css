@@ -123,6 +123,31 @@
   background: var(--ps-accent);
   color: var(--ps-accent-ink);
 }
+/* Five or more points: wrap into even rows (a short last row is centred). */
+.ps-trust.ps-trust--tiles .ps-trust__points:has(> :nth-child(5)) {
+  --ps-c: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.ps-trust.ps-trust--tiles .ps-trust__points:has(> :nth-child(3n):last-child) {
+  --ps-c: 3;
+}
+.ps-trust.ps-trust--tiles .ps-trust__points:has(> :nth-child(5)) > .ps-trust__point {
+  box-sizing: border-box;
+  flex: 0 0 calc((100% - (var(--ps-c) - 1) * 10px) / var(--ps-c));
+}
+.ps-trust.ps-trust--tiles .ps-trust__point .ps-icon {
+  flex: none;
+}
+@container (min-width: 560px) {
+  .ps-trust.ps-trust--tiles .ps-trust__points:has(> :nth-child(5)) {
+    --ps-c: 4;
+  }
+  .ps-trust.ps-trust--tiles .ps-trust__points:has(> :is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child) {
+    --ps-c: 3;
+  }
+}
 .ps-trust.ps-trust--tiles .ps-trust__pay {
   order: 2;
   justify-content: center;

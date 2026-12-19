@@ -405,3 +405,40 @@
   margin-top: 2px;
   padding-left: 0;
 }
+/* Many steps (up to 12): wrap into numbered rows instead of squeezing one row. */
+.ps-ret:is(.ps-look--classic, :not([class*="ps-look--"])) .ps-ret__steps:has(> li:nth-child(5)) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  grid-auto-flow: row;
+  gap: 8px 18px;
+}
+.ps-ret:is(.ps-look--classic, :not([class*="ps-look--"])) .ps-ret__steps:has(> li:nth-child(5)) .ps-ret__step {
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-items: start;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.ps-ret:is(.ps-look--classic, :not([class*="ps-look--"])) .ps-ret__steps:has(> li:nth-child(5)) .ps-ret__step::after {
+  display: none;
+}
+@container (max-width: 480px) {
+  .ps-ret:is(.ps-look--classic, :not([class*="ps-look--"])) .ps-ret__steps:has(> li:nth-child(4)) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    gap: 8px;
+  }
+  .ps-ret:is(.ps-look--classic, :not([class*="ps-look--"])) .ps-ret__steps:has(> li:nth-child(4)) .ps-ret__step {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+  .ps-ret:is(.ps-look--classic, :not([class*="ps-look--"])) .ps-ret__steps:has(> li:nth-child(4)) .ps-ret__step::after {
+    display: none;
+  }
+}
+.ps-ret.ps-look--tiles .ps-ret__steps:has(> li:nth-child(5)) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+  grid-auto-flow: row;
+}

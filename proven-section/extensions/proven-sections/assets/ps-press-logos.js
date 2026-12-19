@@ -22,11 +22,11 @@
         chat: '<path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
       };
       el.classList.add("ps-prs--badge");
-      el.innerHTML = `<p class="ps-prs__badge"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[s.badge_icon] || ICONS.play}</svg><span>${esc(s.badge_text)}</span></p>`;
+      el.innerHTML = `<p class="ps-prs__badge">${(PS.iconImg && PS.iconImg(s.badge_icon)) || `<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[s.badge_icon] || ICONS.play}</svg>`}<span>${esc(s.badge_text)}</span></p>`;
       return;
     }
 
-    let logos = [1, 2, 3, 4, 5, 6]
+    let logos = Array.from({ length: 12 }, (_, i) => i + 1)
       .map((n) => ({ img: text(s[`logo_${n}`]), name: text(s[`name_${n}`]), link: text(s[`link_${n}`]) }))
       .filter((logo) => logo.img || logo.name);
     // Admin preview with nothing added yet: sample wordmarks show the look.
@@ -37,6 +37,7 @@
       return;
     }
     el.classList.add("ps-prs--strip");
+    if (s.background_color) el.classList.add("ps-prs--bg");
     if (s.greyscale !== false) el.classList.add("ps-prs--grey");
     el.style.setProperty("--ps-prs-h", `${Number(s.logo_height) || 28}px`);
     el.style.setProperty("--ps-prs-speed", `${Number(s.speed) || 28}s`);

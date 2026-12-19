@@ -96,7 +96,7 @@
         }
       ],
       "default": "big-left",
-      "info": "Every pattern adapts to the number of photos (3 to 8), with no gaps."
+      "info": "Every pattern adapts to the number of photos (3 to 12), with no gaps."
     },
     {
       "type": "select",
@@ -458,6 +458,122 @@
       "id": "alt_8",
       "label": "Photo description (for screen readers)",
       "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Tile 9"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "caption_9",
+      "label": "Caption"
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "label_9",
+      "label": "Tag (optional)"
+    },
+    {
+      "type": "text",
+      "id": "alt_9",
+      "label": "Photo description (for screen readers)"
+    },
+    {
+      "type": "header",
+      "content": "Tile 10"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "caption_10",
+      "label": "Caption"
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "label_10",
+      "label": "Tag (optional)"
+    },
+    {
+      "type": "text",
+      "id": "alt_10",
+      "label": "Photo description (for screen readers)"
+    },
+    {
+      "type": "header",
+      "content": "Tile 11"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "caption_11",
+      "label": "Caption"
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "label_11",
+      "label": "Tag (optional)"
+    },
+    {
+      "type": "text",
+      "id": "alt_11",
+      "label": "Photo description (for screen readers)"
+    },
+    {
+      "type": "header",
+      "content": "Tile 12"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "caption_12",
+      "label": "Caption"
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "label_12",
+      "label": "Tag (optional)"
+    },
+    {
+      "type": "text",
+      "id": "alt_12",
+      "label": "Photo description (for screen readers)"
     },
     {
       "type": "header",

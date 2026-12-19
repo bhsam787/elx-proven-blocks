@@ -159,7 +159,7 @@
       "type": "video",
       "id": "video_1",
       "label": "Video",
-      "info": "An MP4 file link (Shopify: Content → Files → upload, then copy the link). Blank video and cover: this reel is skipped."
+      "info": "MP4 video from Shopify Files (YouTube links are not supported). Blank video and cover: this reel is skipped."
     },
     {
       "type": "image_picker",
@@ -352,6 +352,102 @@
     {
       "type": "product",
       "id": "product_8",
+      "label": "Product in the video"
+    },
+    {
+      "type": "header",
+      "content": "Reel 9"
+    },
+    {
+      "type": "video",
+      "id": "video_9",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_9",
+      "label": "Cover image"
+    },
+    {
+      "type": "text",
+      "id": "caption_9",
+      "label": "Caption"
+    },
+    {
+      "type": "product",
+      "id": "product_9",
+      "label": "Product in the video"
+    },
+    {
+      "type": "header",
+      "content": "Reel 10"
+    },
+    {
+      "type": "video",
+      "id": "video_10",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_10",
+      "label": "Cover image"
+    },
+    {
+      "type": "text",
+      "id": "caption_10",
+      "label": "Caption"
+    },
+    {
+      "type": "product",
+      "id": "product_10",
+      "label": "Product in the video"
+    },
+    {
+      "type": "header",
+      "content": "Reel 11"
+    },
+    {
+      "type": "video",
+      "id": "video_11",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_11",
+      "label": "Cover image"
+    },
+    {
+      "type": "text",
+      "id": "caption_11",
+      "label": "Caption"
+    },
+    {
+      "type": "product",
+      "id": "product_11",
+      "label": "Product in the video"
+    },
+    {
+      "type": "header",
+      "content": "Reel 12"
+    },
+    {
+      "type": "video",
+      "id": "video_12",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_12",
+      "label": "Cover image"
+    },
+    {
+      "type": "text",
+      "id": "caption_12",
+      "label": "Caption"
+    },
+    {
+      "type": "product",
+      "id": "product_12",
       "label": "Product in the video"
     },
     {

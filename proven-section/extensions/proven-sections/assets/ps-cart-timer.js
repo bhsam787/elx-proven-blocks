@@ -77,11 +77,18 @@
       clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
       fire: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.4 3.5-8.3.4 2 1.4 3 2.4 3.6C11.3 7 12.6 4.6 15 3c-.3 2.9.9 4.9 2.2 6.6 1 1.4 1.8 3 1.8 5.1 0 3.7-3.1 6.3-7 6.3Z"/>',
     };
-    const icon = ICONS[s.icon]
+    const icon = PS.iconImg(s.icon, "ps-icon ps-hld__icon") || (ICONS[s.icon]
       ? `<svg class="ps-icon ps-hld__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[s.icon]}</svg>`
-      : "";
+      : "");
     PS.tokens(el, s);
     el.classList.add("ps-hld", s.layout === "inline" ? "ps-hld--inline" : "ps-hld--bar");
+    // A background colour on the bar: dark or light text to match, unless a text colour is set.
+    const hex = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(s.background_color || "");
+    if (hex && !s.text_color) {
+      const h = hex[1].length === 3 ? hex[1].replace(/./g, "$&$&") : hex[1];
+      const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+      el.style.setProperty("--ps-bar-ink", 0.299 * r + 0.587 * g + 0.114 * b > 150 ? "#1a1a1a" : "#ffffff");
+    }
     el.style.display = "none";
 
     const clock = (ms) => {

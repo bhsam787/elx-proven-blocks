@@ -4,7 +4,7 @@ assign limit = s.limit | plus: 0
 <div class="ps ps-tabs ps-tabs--{{ s.image_ratio }} ps-tabs--{{ s.look | default: 'classic' }}" id="ps-{{ block.id }}" data-ps-widget="{{ ps_code }}" data-ps-tabs data-added="{{ s.added_label | escape }}" data-prev="{{ s.prev_label | escape }}" data-next="{{ s.next_label | escape }}" style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; --ps-cols: {{ s.columns }}; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;" {{ block.shopify_attributes }}>
 <div class="ps-tabs__box ps-surface{% if s.show_border %} ps-surface--bordered{% endif %}">
 {% if s.heading != blank %}<h2 class="ps-heading">{{ s.heading }}</h2>{% endif %}
-{% for t in (1..3) %}
+{% for t in (1..6) %}
 {%- liquid
 assign k = 'tab_' | append: t
 assign lk = k | append: '_label'

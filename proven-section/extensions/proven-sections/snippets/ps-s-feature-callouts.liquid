@@ -18,7 +18,7 @@
         {{ 'product-1' | placeholder_svg_tag: 'ps-callouts__img ps-callouts__img--placeholder' }}
       {%- endif -%}
       {%- assign n = 0 -%}
-      {%- for i in (1..4) -%}
+      {%- for i in (1..12) -%}
         {%- capture t_key -%}title_{{ i }}{%- endcapture -%}
         {%- capture x_key -%}x_{{ i }}{%- endcapture -%}
         {%- capture y_key -%}y_{{ i }}{%- endcapture -%}
@@ -43,7 +43,7 @@
       {%- if s.subheading != blank -%}<p class="ps-muted ps-callouts__sub">{{ s.subheading }}</p>{%- endif -%}
       <ol class="ps-callouts__list" role="list">
         {%- assign n = 0 -%}
-        {%- for i in (1..4) -%}
+        {%- for i in (1..12) -%}
           {%- capture t_key -%}title_{{ i }}{%- endcapture -%}
           {%- capture d_key -%}text_{{ i }}{%- endcapture -%}
           {%- if s[t_key] != blank -%}

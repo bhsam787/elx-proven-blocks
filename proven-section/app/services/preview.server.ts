@@ -17,6 +17,7 @@ const STORE_QUERY = `#graphql
       nodes {
         title
         vendor
+        descriptionHtml
         featuredMedia { preview { image { url altText } } }
         images(first: 4) { nodes { url altText } }
         priceRangeV2 { minVariantPrice { amount } }
@@ -35,6 +36,7 @@ interface StoreData {
     nodes: {
       title: string;
       vendor: string;
+      descriptionHtml: string | null;
       featuredMedia: { preview: { image: { url: string } | null } | null } | null;
       images: { nodes: { url: string; altText: string | null }[] };
       priceRangeV2: { minVariantPrice: { amount: string } };
@@ -81,25 +83,28 @@ export async function storeContext(
   const hit = cache.get(shop);
   if (!refresh && hit && Date.now() - hit.at < TTL) {
     if (!freshTheme) return hit.context;
-    const theme = await readThemeStyle(admin);
+    const theme = await readThemeStyle(admin, shop);
     const context = { ...hit.context, theme: theme ?? undefined } as Context;
     cache.set(shop, { at: hit.at, context });
     return context;
   }
 
   let context = sampleContext();
+  // The live theme's look (fonts, colours, width), read beside the products; a product
+  // failure doesn't lose the theme.
+  const themeRead = readThemeStyle(admin, shop);
   try {
-    // Products and the live theme's look (fonts, colours, width) side by side.
-    const [response, theme] = await Promise.all([admin.graphql(STORE_QUERY), readThemeStyle(admin)]);
+    const response = await admin.graphql(STORE_QUERY);
     const { data } = (await response.json()) as { data?: StoreData };
     if (data) context = contextFrom(data);
-    if (theme) (context as Context & { theme?: ThemeStyle }).theme = theme;
     errors.delete(shop);
   } catch (error) {
     console.error(`Preview store data failed for ${shop}`, error);
     const detail = (error as { body?: { errors?: unknown }; message?: string });
     errors.set(shop, JSON.stringify(detail.body?.errors ?? detail.message ?? String(error)).slice(0, 600));
   }
+  const theme = await themeRead;
+  if (theme) (context as Context & { theme?: ThemeStyle }).theme = theme;
   cache.set(shop, { at: Date.now(), context });
   return context;
 }
@@ -122,6 +127,7 @@ function contextFrom(data: StoreData): Context {
     const compareAt = compare && compare > price ? compare : Math.round(price / 0.75 / 100) * 100;
     Object.assign(base.product, {
       title: main.title,
+      description: main.descriptionHtml || base.product.description,
       vendor: main.vendor,
       price,
       compare_at_price: compareAt,
@@ -211,6 +217,7 @@ export async function sectionPreview(
     interactive = false,
     thumb = false,
     page,
+    state,
   }: {
     highlight?: boolean;
     stage?: Stage;
@@ -220,10 +227,12 @@ export async function sectionPreview(
     thumb?: boolean;
     /** Preview on this page type (product, collection, cart, index…): sets the stage and page context. */
     page?: string;
+    /** A moment the shopper only sees after acting (app/widgets/previewStates.ts). */
+    state?: string;
   } = {},
 ) {
   try {
-    return await previewDocument(id, {
+    const html = await previewDocument(id, {
       context,
       stage: stage ?? stageFor(id),
       page,
@@ -233,7 +242,9 @@ export async function sectionPreview(
       css: [scopeCss(designCss(settings?.[DESIGN_KEY]), "PREVIEW"), css ?? ""].filter(Boolean).join("\n"),
       interactive,
       thumb,
+      state,
     });
+    return html;
   } catch (error) {
     console.error(`Preview failed for ${id}`, error);
     return null;

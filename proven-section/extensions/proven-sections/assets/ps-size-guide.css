@@ -605,3 +605,12 @@ html.ps-size-lock {
   height: 1.55em;
   color: var(--ps-accent-ink);
 }
+/* Show border off: the link card loses its outline (and shadow). */
+.ps-size.ps-size--flat .ps-size__link,
+.ps-size.ps-size--flat .ps-size__link:hover {
+  border-color: transparent;
+  box-shadow: none;
+}
+.ps-size.ps-size--flat.ps-look--pill .ps-size__link:not(:hover) {
+  background: var(--ps-bg, var(--ps-soft));
+}

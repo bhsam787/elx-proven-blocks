@@ -159,7 +159,7 @@
         }
       ],
       "default": "right",
-      "info": "With an image or video, steps sit in one column next to it."
+      "info": "Used once an image or video is added above. The steps then sit in one column next to it."
     },
     {
       "type": "header",
@@ -275,7 +275,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "bag"
+      "default": "bag",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -369,7 +370,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "box"
+      "default": "box",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -462,7 +464,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "truck"
+      "default": "truck",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -555,7 +558,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "heart"
+      "default": "heart",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -648,7 +652,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "check"
+      "default": "check",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -741,11 +746,564 @@
           "label": "Personalize"
         }
       ],
-      "default": "check"
+      "default": "check",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
       "id": "image_6",
+      "label": "Photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Step 7"
+    },
+    {
+      "type": "text",
+      "id": "title_7",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "text_7",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "icon_7",
+      "label": "Icon (when the marker is an icon)",
+      "options": [
+        {
+          "value": "bag",
+          "label": "Shopping bag"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "ruler",
+          "label": "Measure / size"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery truck"
+        },
+        {
+          "value": "home",
+          "label": "Home"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "refresh",
+          "label": "Repeat / subscription"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "pen",
+          "label": "Personalize"
+        }
+      ],
+      "default": "check",
+      "info": "Shown when Step marker is set to Icon."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Step 8"
+    },
+    {
+      "type": "text",
+      "id": "title_8",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "text_8",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "icon_8",
+      "label": "Icon (when the marker is an icon)",
+      "options": [
+        {
+          "value": "bag",
+          "label": "Shopping bag"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "ruler",
+          "label": "Measure / size"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery truck"
+        },
+        {
+          "value": "home",
+          "label": "Home"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "refresh",
+          "label": "Repeat / subscription"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "pen",
+          "label": "Personalize"
+        }
+      ],
+      "default": "check",
+      "info": "Shown when Step marker is set to Icon."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Step 9"
+    },
+    {
+      "type": "text",
+      "id": "title_9",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "text_9",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "icon_9",
+      "label": "Icon (when the marker is an icon)",
+      "options": [
+        {
+          "value": "bag",
+          "label": "Shopping bag"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "ruler",
+          "label": "Measure / size"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery truck"
+        },
+        {
+          "value": "home",
+          "label": "Home"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "refresh",
+          "label": "Repeat / subscription"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "pen",
+          "label": "Personalize"
+        }
+      ],
+      "default": "check",
+      "info": "Shown when Step marker is set to Icon."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Step 10"
+    },
+    {
+      "type": "text",
+      "id": "title_10",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "text_10",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "icon_10",
+      "label": "Icon (when the marker is an icon)",
+      "options": [
+        {
+          "value": "bag",
+          "label": "Shopping bag"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "ruler",
+          "label": "Measure / size"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery truck"
+        },
+        {
+          "value": "home",
+          "label": "Home"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "refresh",
+          "label": "Repeat / subscription"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "pen",
+          "label": "Personalize"
+        }
+      ],
+      "default": "check",
+      "info": "Shown when Step marker is set to Icon."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Step 11"
+    },
+    {
+      "type": "text",
+      "id": "title_11",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "text_11",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "icon_11",
+      "label": "Icon (when the marker is an icon)",
+      "options": [
+        {
+          "value": "bag",
+          "label": "Shopping bag"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "ruler",
+          "label": "Measure / size"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery truck"
+        },
+        {
+          "value": "home",
+          "label": "Home"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "refresh",
+          "label": "Repeat / subscription"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "pen",
+          "label": "Personalize"
+        }
+      ],
+      "default": "check",
+      "info": "Shown when Step marker is set to Icon."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Step 12"
+    },
+    {
+      "type": "text",
+      "id": "title_12",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "text_12",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "icon_12",
+      "label": "Icon (when the marker is an icon)",
+      "options": [
+        {
+          "value": "bag",
+          "label": "Shopping bag"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "ruler",
+          "label": "Measure / size"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "truck",
+          "label": "Delivery truck"
+        },
+        {
+          "value": "home",
+          "label": "Home"
+        },
+        {
+          "value": "calendar",
+          "label": "Calendar"
+        },
+        {
+          "value": "refresh",
+          "label": "Repeat / subscription"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "pen",
+          "label": "Personalize"
+        }
+      ],
+      "default": "check",
+      "info": "Shown when Step marker is set to Icon."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
       "label": "Photo (optional)"
     },
     {
@@ -776,7 +1334,8 @@
       "max": 28,
       "step": 1,
       "default": 16,
-      "unit": "px"
+      "unit": "px",
+      "info": "Rounds cards, step photos and the image or video."
     },
     {
       "type": "range",

@@ -524,3 +524,15 @@
 .ps-sum.ps-look--memo .ps-sum__head:not(:has(.ps-sum__time)):has(.ps-sum__title span:empty) {
   display: none;
 }
+/* Tiles with many points: even rows of 4, two per row on phones. */
+.ps-sum.ps-look--tiles .ps-sum__points:has(> li:nth-child(6)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ps-sum.ps-look--tiles .ps-sum__points:has(> li:nth-child(6)) li {
+  padding: 12px 12px 14px;
+}
+@container (min-width: 680px) {
+  .ps-sum.ps-look--tiles .ps-sum__points:has(> li:nth-child(7)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

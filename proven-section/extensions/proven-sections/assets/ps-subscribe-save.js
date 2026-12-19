@@ -10,6 +10,7 @@
     const product = ctx.product;
     PS.tokens(el, s);
     el.classList.add("ps-sub");
+    if (s.show_border === false) el.classList.add("ps-sub--flat");
     if (!product) return;
     const svg = (path, cls = "ps-icon") =>
       `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;

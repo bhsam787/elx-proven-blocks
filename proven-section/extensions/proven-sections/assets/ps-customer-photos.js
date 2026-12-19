@@ -7,7 +7,7 @@
   (el, data, PS) => {
     const { s, ctx } = data;
     const photos = [];
-    for (let i = 1; i <= 8; i++) {
+    for (let i = 1; i <= 12; i++) {
       if (s[`image_${i}`]) {
         photos.push({
           img: s[`image_${i}`],

@@ -103,6 +103,11 @@
   -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
 }
+/* Show border: a thin line round the slip (the torn edge stays open). */
+.ps-csv.ps-look--receipt .ps-csv__box.ps-surface--bordered {
+  border: 1px solid color-mix(in srgb, var(--ps-accent) 28%, transparent);
+  border-bottom: 0;
+}
 .ps-csv.ps-look--receipt .ps-csv__badge {
   width: 2.6em;
   height: 2.6em;
@@ -141,7 +146,7 @@
 
 /* Big saving: the amount becomes the headline; the breakdown sits beside it on wide screens. */
 .ps-csv.ps-look--bignum .ps-csv__badge {
-  display: none;
+  align-self: flex-start;
 }
 .ps-csv.ps-look--bignum .ps-csv__box {
   padding: 18px 20px;

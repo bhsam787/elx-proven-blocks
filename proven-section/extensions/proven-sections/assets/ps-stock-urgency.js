@@ -19,12 +19,22 @@
     } catch (error) {
       return;
     }
-    const id = variantId();
-    const variant = id && data[id];
-    if (!variant) return;
     const threshold = Number(root.dataset.threshold || 10);
+    const id = variantId();
+    let variant = id && data[id];
+    // Editor preview "Show:": low stock, or plenty in stock (the generic line, or nothing).
+    const state = window.PS_PREVIEW_DATA && window.PS_PREVIEW_STATE;
+    if (state === "low") variant = { t: true, q: Math.max(1, Math.min(3, threshold)) };
+    if (state === "plenty") variant = { t: true, q: threshold + 20 };
+    if (!variant) return;
     const low = variant.t && variant.q > 0 && variant.q <= threshold;
     root.dataset.state = low ? "low" : root.dataset.fallback === "generic" ? "generic" : "hidden";
+    // Preview of "plenty" with the nudge hidden: a note instead of a blank frame.
+    if (state === "plenty" && root.dataset.state === "hidden") {
+      root.dataset.state = "generic";
+      const line = root.querySelector(".ps-stock__generic span");
+      if (line) line.textContent = "(Hidden while stock isn't low. Pick a general line under “When stock is higher” to show one.)";
+    }
     if (!low) return;
     const text = root.querySelector(".ps-stock__low");
     if (text?.dataset.template) {

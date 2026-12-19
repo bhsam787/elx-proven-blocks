@@ -1,6 +1,6 @@
 /* Shop the Look: a styled photo with numbered dots on each product and a
    list beside it (size menu, Add, Add all). Or a "Shop the look" button
-   below Add to cart that opens the same look in place. Products: up to 6
+   below Add to cart that opens the same look in place. Products: up to 12
    handles from the settings, loaded with /products/<handle>.js. */
 (window.PSQ = window.PSQ || []).push([
   "shop-the-look",
@@ -54,7 +54,7 @@
 
     async function spots() {
       const list = [];
-      for (let n = 1; n <= 6; n++) {
+      for (let n = 1; n <= 12; n++) {
         let x = Number(s[`x_${n}`] ?? 50);
         let y = Number(s[`y_${n}`] ?? 50);
         const handle = s[`product_${n}`];

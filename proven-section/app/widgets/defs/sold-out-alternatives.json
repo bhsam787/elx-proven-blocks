@@ -90,7 +90,7 @@
       "id": "limit",
       "label": "Products shown",
       "min": 1,
-      "max": 4,
+      "max": 12,
       "step": 1,
       "default": 2,
       "info": "Two won in testing. Products that are sold out, or sold out in the shopper's size, are skipped."

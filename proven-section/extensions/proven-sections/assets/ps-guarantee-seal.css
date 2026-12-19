@@ -217,7 +217,6 @@
   gap: 0;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--ps-line);
 }
 .ps-guarantee.ps-guarantee--panel .ps-guarantee__seal {
   display: grid;

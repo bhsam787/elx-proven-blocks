@@ -18,6 +18,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     page?: string;
     /** Re-read the store and its theme ("Refresh from my store"). */
     refresh?: boolean;
+    /** A moment the shopper only sees after acting ("Show:" in the preview bar). */
+    state?: string;
   };
   const type = String(body.type ?? "");
   if (!WIDGET_DEFS[type]) return Response.json({ html: null }, { status: 400 });
@@ -29,6 +31,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     page: typeof body.page === "string" && body.page ? body.page : undefined,
     css: scopeCss(String(body.css ?? ""), "PREVIEW"),
     interactive: true,
+    state: typeof body.state === "string" ? body.state.slice(0, 40) : undefined,
   });
   return Response.json({ html });
 };

@@ -207,6 +207,246 @@
     },
     {
       "type": "header",
+      "content": "Tile 5"
+    },
+    {
+      "type": "text",
+      "id": "label_5",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "sub_5",
+      "label": "Small text"
+    },
+    {
+      "type": "collection",
+      "id": "collection_5",
+      "label": "Collection"
+    },
+    {
+      "type": "url",
+      "id": "url_5",
+      "label": "Link (instead of the collection)",
+      "info": "e.g. a filtered sale collection: /collections/sale?filter.v.price.lte=25"
+    },
+    {
+      "type": "color",
+      "id": "color_5",
+      "label": "Tile colour (blank: automatic)"
+    },
+    {
+      "type": "header",
+      "content": "Tile 6"
+    },
+    {
+      "type": "text",
+      "id": "label_6",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "sub_6",
+      "label": "Small text"
+    },
+    {
+      "type": "collection",
+      "id": "collection_6",
+      "label": "Collection"
+    },
+    {
+      "type": "url",
+      "id": "url_6",
+      "label": "Link (instead of the collection)",
+      "info": "e.g. a filtered sale collection: /collections/sale?filter.v.price.lte=25"
+    },
+    {
+      "type": "color",
+      "id": "color_6",
+      "label": "Tile colour (blank: automatic)"
+    },
+    {
+      "type": "header",
+      "content": "Tile 7"
+    },
+    {
+      "type": "text",
+      "id": "label_7",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "sub_7",
+      "label": "Small text"
+    },
+    {
+      "type": "collection",
+      "id": "collection_7",
+      "label": "Collection"
+    },
+    {
+      "type": "url",
+      "id": "url_7",
+      "label": "Link (instead of the collection)",
+      "info": "e.g. a filtered sale collection: /collections/sale?filter.v.price.lte=25"
+    },
+    {
+      "type": "color",
+      "id": "color_7",
+      "label": "Tile colour (blank: automatic)"
+    },
+    {
+      "type": "header",
+      "content": "Tile 8"
+    },
+    {
+      "type": "text",
+      "id": "label_8",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "sub_8",
+      "label": "Small text"
+    },
+    {
+      "type": "collection",
+      "id": "collection_8",
+      "label": "Collection"
+    },
+    {
+      "type": "url",
+      "id": "url_8",
+      "label": "Link (instead of the collection)",
+      "info": "e.g. a filtered sale collection: /collections/sale?filter.v.price.lte=25"
+    },
+    {
+      "type": "color",
+      "id": "color_8",
+      "label": "Tile colour (blank: automatic)"
+    },
+    {
+      "type": "header",
+      "content": "Tile 9"
+    },
+    {
+      "type": "text",
+      "id": "label_9",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "sub_9",
+      "label": "Small text"
+    },
+    {
+      "type": "collection",
+      "id": "collection_9",
+      "label": "Collection"
+    },
+    {
+      "type": "url",
+      "id": "url_9",
+      "label": "Link (instead of the collection)",
+      "info": "e.g. a filtered sale collection: /collections/sale?filter.v.price.lte=25"
+    },
+    {
+      "type": "color",
+      "id": "color_9",
+      "label": "Tile colour (blank: automatic)"
+    },
+    {
+      "type": "header",
+      "content": "Tile 10"
+    },
+    {
+      "type": "text",
+      "id": "label_10",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "sub_10",
+      "label": "Small text"
+    },
+    {
+      "type": "collection",
+      "id": "collection_10",
+      "label": "Collection"
+    },
+    {
+      "type": "url",
+      "id": "url_10",
+      "label": "Link (instead of the collection)",
+      "info": "e.g. a filtered sale collection: /collections/sale?filter.v.price.lte=25"
+    },
+    {
+      "type": "color",
+      "id": "color_10",
+      "label": "Tile colour (blank: automatic)"
+    },
+    {
+      "type": "header",
+      "content": "Tile 11"
+    },
+    {
+      "type": "text",
+      "id": "label_11",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "sub_11",
+      "label": "Small text"
+    },
+    {
+      "type": "collection",
+      "id": "collection_11",
+      "label": "Collection"
+    },
+    {
+      "type": "url",
+      "id": "url_11",
+      "label": "Link (instead of the collection)",
+      "info": "e.g. a filtered sale collection: /collections/sale?filter.v.price.lte=25"
+    },
+    {
+      "type": "color",
+      "id": "color_11",
+      "label": "Tile colour (blank: automatic)"
+    },
+    {
+      "type": "header",
+      "content": "Tile 12"
+    },
+    {
+      "type": "text",
+      "id": "label_12",
+      "label": "Label (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "sub_12",
+      "label": "Small text"
+    },
+    {
+      "type": "collection",
+      "id": "collection_12",
+      "label": "Collection"
+    },
+    {
+      "type": "url",
+      "id": "url_12",
+      "label": "Link (instead of the collection)",
+      "info": "e.g. a filtered sale collection: /collections/sale?filter.v.price.lte=25"
+    },
+    {
+      "type": "color",
+      "id": "color_12",
+      "label": "Tile colour (blank: automatic)"
+    },
+    {
+      "type": "header",
       "content": "Style"
     },
     {

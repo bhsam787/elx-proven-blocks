@@ -599,3 +599,16 @@
 .ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__quote figcaption::before {
   content: "\2014\00a0";
 }
+/* Up to 12 reviews: the panel keeps its width, the dots tighten and wrap. */
+.ps-rtg__panel {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ps-rtg__dots {
+  flex-wrap: wrap;
+}
+.ps-rtg__dots:has(> :nth-child(9)) {
+  gap: 0;
+}
+.ps-rtg__dots:has(> :nth-child(9)) button {
+  width: 22px;
+}
