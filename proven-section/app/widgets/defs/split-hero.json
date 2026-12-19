@@ -561,7 +561,8 @@
     {
       "type": "color",
       "id": "text_color",
-      "label": "Text (blank: theme text color)"
+      "label": "Text (blank: theme text color)",
+      "info": "Text on a photo stays white when blank; pick a light colour there so it reads well."
     },
     {
       "type": "color",

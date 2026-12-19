@@ -23,6 +23,12 @@
 .ps-ppu--inline .ps-ppu__line .ps-icon {
   display: none;
 }
+/* Inline with a background colour: the line sits on a rounded panel. */
+.ps-ppu--inline .ps-ppu__line {
+  padding: var(--ps-ppu-pad, 0);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, none);
+}
 .ps-ppu--pill .ps-ppu__line {
   padding: 5px 13px 5px 10px;
   border-radius: var(--ps-radius);

@@ -69,7 +69,8 @@
           "label": "Across (down on phones)"
         }
       ],
-      "default": "auto"
+      "default": "auto",
+      "info": "Across: in a narrow column (next to the product, on phones) the milestones scroll sideways. Auto: across only when there is room."
     },
     {
       "type": "select",

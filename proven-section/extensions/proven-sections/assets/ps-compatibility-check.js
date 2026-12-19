@@ -97,5 +97,12 @@
       event.preventDefault();
       submit();
     });
+    // Editor preview "Show:": a search that fits (part of the first model), one that doesn't, one too short.
+    const st = PS.previewState;
+    const demo = { fits: models[0].slice(0, Math.max(2, Math.ceil(models[0].length * 0.7))), nofit: "XQ-9000", short: models[0].charAt(0) }[st];
+    if (demo) {
+      input.value = demo;
+      check(true);
+    }
   },
 ]);

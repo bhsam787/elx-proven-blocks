@@ -1,5 +1,5 @@
 /* Product Finder: "What's your goal?" tiles that lead to a collection, or a
-   2-3 question quiz whose answers point to a result (collection + up to 3
+   2-3 question quiz whose answers each lead to a chosen result (collection + up to 6
    products with quick add). The last quiz result is kept in localStorage. */
 (window.PSQ = window.PSQ || []).push([
   "product-finder",
@@ -58,7 +58,7 @@
 
     /* ---------- Quiz ---------- */
     const questions = [1, 2, 3]
-      .map((n) => ({ q: s[`q${n}`], answers: String(s[`q${n}_answers`] || "").split(",").map((a) => a.trim()).filter(Boolean).slice(0, 4) }))
+      .map((n) => ({ n, q: s[`q${n}`], answers: String(s[`q${n}_answers`] || "").split(",").map((a) => a.trim()).filter(Boolean).slice(0, 4) }))
       .filter((step) => step.q && step.answers.length);
     const results = [1, 2, 3, 4].map((n) => ({
       n,
@@ -120,7 +120,7 @@
     async function products(res) {
       if (PS.preview && !res.products.length) return (window.PS_PREVIEW_DATA?.recommendations || []).slice(0, 3).map(norm);
       const list = await Promise.all(
-        res.products.slice(0, 3).map((handle) =>
+        res.products.slice(0, 6).map((handle) =>
           fetch(`${base}products/${encodeURIComponent(handle)}.js`, { headers: { Accept: "application/json" } })
             .then((r) => (r.ok ? r.json() : null))
             .then((p) => p && norm(p))
@@ -163,7 +163,9 @@
       if (!target) return;
       touch();
       if (target.matches(".ps-fnd__answer")) {
-        answers.push(Number(target.dataset.answer));
+        // Each answer's "leads to" result (default: the same number).
+        const a = +target.dataset.answer + 1;
+        answers.push((+s[`q${questions[answers.length].n}_to_${a}`] || a) - 1);
         step();
       } else if (target.matches(".ps-fnd__back")) {
         answers.pop();

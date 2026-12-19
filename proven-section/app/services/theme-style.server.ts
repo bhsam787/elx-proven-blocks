@@ -1,18 +1,4 @@
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
-import { appendFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-
-/** TEMPORARY (development only): what each theme read returned, for debugging the preview. */
-export function debugNote(entry: Record<string, unknown>) {
-  if (process.env.NODE_ENV === "production") return;
-  try {
-    appendFileSync(join(tmpdir(), "elx-theme-debug.log"), JSON.stringify({ at: new Date().toISOString(), ...entry }) + "\n");
-  } catch {
-    // debugging only
-  }
-}
-
 /**
  * The live theme's look, for the editor preview: fonts, colours, page width,
  * button radius, header colours and the announcement bar. Read from the main
@@ -303,7 +289,6 @@ export const themeReadError = (shop: string) => themeErrors.get(shop) ?? null;
 export async function readThemeStyle(admin: AdminApiContext, shop = ""): Promise<ThemeStyle | null> {
   const fail = (reason: string) => {
     themeErrors.set(shop, reason);
-    debugNote({ shop, ok: false, reason });
     console.warn(`Preview theme not read for ${shop}: ${reason}`);
     return null;
   };
@@ -328,7 +313,6 @@ export async function readThemeStyle(admin: AdminApiContext, shop = ""): Promise
       if (menu) style.menu = menu;
     }
     if (style) themeErrors.delete(shop);
-    debugNote({ shop, ok: Boolean(style), theme: theme.name, files: theme.files?.nodes?.map((node) => node.filename), style });
     return style;
   } catch (error) {
     const detail = error as { body?: { errors?: unknown }; message?: string };

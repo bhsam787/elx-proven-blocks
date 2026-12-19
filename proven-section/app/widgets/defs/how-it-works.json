@@ -159,7 +159,7 @@
         }
       ],
       "default": "right",
-      "info": "With an image or video, steps sit in one column next to it."
+      "info": "Used once an image or video is added above. The steps then sit in one column next to it."
     },
     {
       "type": "header",
@@ -275,7 +275,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "bag"
+      "default": "bag",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -369,7 +370,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "box"
+      "default": "box",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -462,7 +464,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "truck"
+      "default": "truck",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -555,7 +558,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "heart"
+      "default": "heart",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -648,7 +652,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "check"
+      "default": "check",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -741,7 +746,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "check"
+      "default": "check",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -832,7 +838,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "check"
+      "default": "check",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -923,7 +930,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "check"
+      "default": "check",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -1014,7 +1022,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "check"
+      "default": "check",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -1105,7 +1114,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "check"
+      "default": "check",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -1196,7 +1206,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "check"
+      "default": "check",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -1287,7 +1298,8 @@
           "label": "Personalize"
         }
       ],
-      "default": "check"
+      "default": "check",
+      "info": "Shown when Step marker is set to Icon."
     },
     {
       "type": "image_picker",
@@ -1322,7 +1334,8 @@
       "max": 28,
       "step": 1,
       "default": 16,
-      "unit": "px"
+      "unit": "px",
+      "info": "Rounds cards, step photos and the image or video."
     },
     {
       "type": "range",

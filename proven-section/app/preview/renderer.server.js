@@ -359,6 +359,8 @@ export function sampleContext(overrides = {}) {
   const product = {
     id: 1,
     title: store.product.title,
+    // Liquid's product.description is HTML (e.g. details-accordion's "use the product description").
+    description: `<p>${esc(store.description)}</p>`,
     handle: store.product.title.toLowerCase().replace(/\W+/g, "-"),
     vendor: store.shop,
     type: store.product.type,
@@ -945,10 +947,10 @@ const CART_DRAWER = `<div class="demo-drawer cart-drawer" id="CartDrawer" hidden
  */
 /**
  * @param {string} handle
- * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, page?: string, highlight?: boolean, assetBase?: string, css?: string, interactive?: boolean, thumb?: boolean }} [options]
+ * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, page?: string, highlight?: boolean, assetBase?: string, css?: string, interactive?: boolean, thumb?: boolean, state?: string }} [options]
  *   css: the widget's custom CSS, already scoped to data-ps-widget="PREVIEW".
  */
-export async function previewDocument(handle, { settings = {}, context: given = sampleContext(), stage: givenStage = "product", page = "", highlight = false, assetBase = "/", css = "", interactive = false, thumb = false } = {}) {
+export async function previewDocument(handle, { settings = {}, context: given = sampleContext(), stage: givenStage = "product", page = "", highlight = false, assetBase = "/", css = "", interactive = false, thumb = false, state = "" } = {}) {
   // `page`: preview on another page type (editor's page picker). Like the
   // storefront, pages other than product pages have no product.
   let context = given;
@@ -1010,7 +1012,7 @@ export async function previewDocument(handle, { settings = {}, context: given = 
   const previewJson = absolute(data);
   const demo = interactive ? `<script>window.PS_DEMO=${absolute(JSON.stringify(demoData(given)).replace(/</g, "\\u003c"))};</script><script>${readDemoRuntime()}</script>` : STORE_FETCH_STUB;
   const theme = themeStyleCss(context.theme);
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1">${theme.head}<style>${STAGE_CSS}${theme.css}</style><style>${assetCss}</style></head><body class="${interactive ? "is-demo" : ""}">${body}<script>window.PS_PREVIEW_DATA=${previewJson};</script>${demo}<script>${js}</script></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1">${theme.head}<style>${STAGE_CSS}${theme.css}</style><style>${assetCss}</style></head><body class="${interactive ? "is-demo" : ""}">${body}<script>window.PS_PREVIEW_DATA=${previewJson};${state ? `window.PS_PREVIEW_STATE=${JSON.stringify(String(state))};` : ""}</script>${demo}<script>${js}</script></body></html>`;
 }
 
 /** The demo store's catalog and cart for the runtime (app/preview/demo-store.js). */

@@ -74,11 +74,44 @@
       "label": "Tab 3 collection"
     },
     {
+      "type": "text",
+      "id": "tab_4_label",
+      "label": "Tab 4 name (optional)",
+      "default": ""
+    },
+    {
+      "type": "collection",
+      "id": "tab_4_collection",
+      "label": "Tab 4 collection"
+    },
+    {
+      "type": "text",
+      "id": "tab_5_label",
+      "label": "Tab 5 name (optional)",
+      "default": ""
+    },
+    {
+      "type": "collection",
+      "id": "tab_5_collection",
+      "label": "Tab 5 collection"
+    },
+    {
+      "type": "text",
+      "id": "tab_6_label",
+      "label": "Tab 6 name (optional)",
+      "default": ""
+    },
+    {
+      "type": "collection",
+      "id": "tab_6_collection",
+      "label": "Tab 6 collection"
+    },
+    {
       "type": "range",
       "id": "limit",
       "label": "Products per tab",
       "min": 4,
-      "max": 8,
+      "max": 12,
       "step": 1,
       "default": 8
     },

@@ -504,13 +504,9 @@
     height: auto;
   }
 }
-/* Wide columns: square small cards; with 4 products the 3 small ones become
-   rows beside the feature card so it doesn't grow 3 cards tall. */
+/* Wide columns: small cards follow the photo shape; with 4 products the 3 small
+   ones become rows beside the feature card so it doesn't grow 3 cards tall. */
 @container (min-width: 600px) {
-  .ps-tabs--bento li:not(:first-child) {
-    --ps-ratio-n: 100;
-    --ps-ratio: 100%;
-  }
   .ps-tabs--bento .ps-tabs__box > [data-label] > ul:has(> li:nth-child(4)):not(:has(> li:nth-child(5))) {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   }

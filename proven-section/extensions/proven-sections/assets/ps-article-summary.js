@@ -1,5 +1,5 @@
 /* Article Summary: a "key takeaways" box for blog articles with reading time,
-   jump links built from the article's headings, and up to 3 products with
+   jump links built from the article's headings, and up to 12 products with
    Add to cart. Points come from the widget; when they're blank, from the
    article itself (its own "Key takeaways" list, else the first sentence of
    each part). Off article pages it shows the merchant's points and products.
@@ -73,7 +73,7 @@
     const handles = (Array.isArray(s.products) ? s.products : String(s.products || "").split(","))
       .map((h) => String(h).trim())
       .filter(Boolean)
-      .slice(0, 3);
+      .slice(0, 12);
     const wantProducts = s.show_products !== false && (handles.length || PS.preview);
     if (!points.length && !toc.length && !wantProducts) return;
 

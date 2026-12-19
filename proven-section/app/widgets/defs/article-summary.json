@@ -202,8 +202,8 @@
     {
       "type": "product_list",
       "id": "products",
-      "label": "Products (up to 3)",
-      "limit": 3,
+      "label": "Products (up to 12)",
+      "limit": 12,
       "info": "Shoppers can add them to the cart right from the article."
     },
     {

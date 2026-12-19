@@ -74,7 +74,8 @@
       "type": "text",
       "id": "label_2",
       "label": "Scale: slightly small",
-      "default": "Slightly small"
+      "default": "Slightly small",
+      "info": "Shown as the verdict when “This product” is on this step. The scale itself shows the two ends and the middle."
     },
     {
       "type": "text",
@@ -86,7 +87,8 @@
       "type": "text",
       "id": "label_4",
       "label": "Scale: slightly large",
-      "default": "Slightly large"
+      "default": "Slightly large",
+      "info": "Shown as the verdict when “This product” is on this step. The scale itself shows the two ends and the middle."
     },
     {
       "type": "text",

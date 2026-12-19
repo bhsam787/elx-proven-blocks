@@ -89,13 +89,15 @@
           "label": "With an image beside"
         }
       ],
-      "default": "row"
+      "default": "row",
+      "info": "With an image beside: pick the image below. Until an image is added, the stats show in one row."
     },
     {
       "type": "checkbox",
       "id": "dividers",
       "label": "Divider lines between stats",
-      "default": true
+      "default": true,
+      "info": "Lines between the stats in One row and With an image, and the ruled rows of the Ledger design."
     },
     {
       "type": "select",
@@ -157,7 +159,8 @@
           "label": "Right"
         }
       ],
-      "default": "left"
+      "default": "left",
+      "info": "Used once an image is added."
     },
     {
       "type": "header",
@@ -1387,7 +1390,8 @@
       "max": 28,
       "step": 1,
       "default": 16,
-      "unit": "px"
+      "unit": "px",
+      "info": "Rounds the cards, the image, the design tiles and the background panel (when a background colour is set). One row without a background has no corners to round."
     },
     {
       "type": "range",

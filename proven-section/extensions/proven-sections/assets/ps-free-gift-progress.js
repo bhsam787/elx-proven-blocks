@@ -232,7 +232,12 @@ ${pick}</div></div>`;
       gift = g;
       if (PS.preview) {
         const total = Number(window.PS_PREVIEW_DATA?.cart?.total_price) || 0;
-        return draw(read({ item_count: 2, total_price: total, items: [] }));
+        // "Show:" in the editor: unlocked (with option chips when the gift has options), added, empty cart.
+        const st = PS.previewState;
+        const opts = String(s.gift_options || "").split(",").map((x) => x.trim()).filter(Boolean);
+        if (st === "reached" && opts.length > 1) gift.choices = opts.slice(0, 3).map((title, i) => ({ id: i + 1, title }));
+        if (st === "reached" || st === "added") return draw({ lines: st === "added" ? [{}] : [], base: goal, others: 1, unlocked: true });
+        return draw(read({ item_count: st === "empty" ? 0 : 2, total_price: st === "empty" ? 0 : total, items: [] }));
       }
       cart.on(sync, true);
     });

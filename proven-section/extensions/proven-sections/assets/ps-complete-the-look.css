@@ -280,6 +280,18 @@
   gap: 28px;
   padding: 0;
 }
+/* 5+ pieces: one row that scrolls sideways instead of squeezing. */
+.ps-ctl.ps-ctl--bundle .ps-ctl__list:has(> .ps-ctl__item:nth-child(5)) {
+  grid-auto-columns: max(104px, calc(var(--ps-m) + 28px));
+  justify-content: start;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  padding: 6px 8px 8px;
+}
+.ps-ctl.ps-ctl--bundle .ps-ctl__list:has(> .ps-ctl__item:nth-child(5)) > .ps-ctl__item {
+  scroll-snap-align: start;
+}
 .ps-ctl.ps-ctl--bundle .ps-ctl__item {
   position: relative;
   display: flex;

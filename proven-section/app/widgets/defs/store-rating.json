@@ -70,7 +70,8 @@
       "type": "text",
       "id": "count",
       "label": "Number of reviews",
-      "default": "12,400"
+      "default": "",
+      "info": "Your real count from your review platform, e.g. 1,250. Blank: the count is left out."
     },
     {
       "type": "text",

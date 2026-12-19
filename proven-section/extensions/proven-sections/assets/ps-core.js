@@ -12,6 +12,8 @@
   const requested = {};
   const doc = document;
   PS.preview = !!window.PS_PREVIEW_DATA;
+  /** Editor preview only: the moment to show ("reached", "copied"…), see app/widgets/previewStates.ts. */
+  PS.previewState = (PS.preview && window.PS_PREVIEW_STATE) || "";
 
   const ENT = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   /** Text safe for innerHTML. */

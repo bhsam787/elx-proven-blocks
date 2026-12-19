@@ -208,7 +208,8 @@
           "label": "Lock"
         }
       ],
-      "default": "sparkle"
+      "default": "sparkle",
+      "info": "Shows when this reason has no image."
     },
     {
       "type": "text",
@@ -315,7 +316,8 @@
           "label": "Lock"
         }
       ],
-      "default": "award"
+      "default": "award",
+      "info": "Shows when this reason has no image."
     },
     {
       "type": "text",
@@ -421,7 +423,8 @@
           "label": "Lock"
         }
       ],
-      "default": "ruler"
+      "default": "ruler",
+      "info": "Shows when this reason has no image."
     },
     {
       "type": "text",
@@ -527,7 +530,8 @@
           "label": "Lock"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shows when this reason has no image."
     },
     {
       "type": "text",
@@ -633,7 +637,8 @@
           "label": "Lock"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shows when this reason has no image."
     },
     {
       "type": "text",
@@ -737,7 +742,8 @@
           "label": "Lock"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shows when this reason has no image."
     },
     {
       "type": "text",
@@ -841,7 +847,8 @@
           "label": "Lock"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shows when this reason has no image."
     },
     {
       "type": "text",
@@ -945,7 +952,8 @@
           "label": "Lock"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shows when this reason has no image."
     },
     {
       "type": "text",
@@ -1049,7 +1057,8 @@
           "label": "Lock"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shows when this reason has no image."
     },
     {
       "type": "text",
@@ -1153,7 +1162,8 @@
           "label": "Lock"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shows when this reason has no image."
     },
     {
       "type": "text",
@@ -1257,7 +1267,8 @@
           "label": "Lock"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shows when this reason has no image."
     },
     {
       "type": "text",
@@ -1361,7 +1372,8 @@
           "label": "Lock"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shows when this reason has no image."
     },
     {
       "type": "text",

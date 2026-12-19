@@ -254,7 +254,8 @@
           "label": "Right"
         }
       ],
-      "default": "left"
+      "default": "left",
+      "info": "Used once an image is added above."
     },
     {
       "type": "header",

@@ -51,7 +51,7 @@
     };
 
     async function products() {
-      const count = Math.min(4, Number(s.count) || 4);
+      const count = Math.min(6, Number(s.count) || 4);
       if (PS.preview) return (window.PS_PREVIEW_DATA?.recommendations || []).slice(0, count);
       try {
         const handle = encodeURIComponent(s.collection || "all");

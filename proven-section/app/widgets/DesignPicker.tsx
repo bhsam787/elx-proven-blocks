@@ -79,11 +79,11 @@ export function DesignPicker({
   const apply = (design: SectionTemplate, fromModal = false) => {
     onApply(design);
     if (fromModal) modal.current?.hideOverlay();
-    shopify.toast.show(`${design.name} design applied. Undo with ⌘Z.`);
+    shopify.toast.show(`${design.name} layout applied. Undo with ⌘Z.`);
   };
 
   return (
-    <s-section heading="Design">
+    <s-section heading="Layout">
       {onReset && (
         <s-button
           slot="secondary-actions"
@@ -95,13 +95,13 @@ export function DesignPicker({
         </s-button>
       )}
       <s-button slot="secondary-actions" variant="tertiary" icon="maximize" commandFor={modalId} command="--show">
-        Browse designs
+        Browse layouts
       </s-button>
       <s-stack gap="base">
         <s-paragraph color="subdued">
           Different layouts for this section. Pick one, then edit the text and colors below as you like.
         </s-paragraph>
-        <div className="pve-dtiles" role="group" aria-label={`Designs for ${sectionName}`}>
+        <div className="pve-dtiles" role="group" aria-label={`Layouts for ${sectionName}`}>
           {designs.map((design) => {
             const isCurrent = current === design.id;
             return (
@@ -126,7 +126,7 @@ export function DesignPicker({
         </div>
       </s-stack>
 
-      <s-modal ref={modal as never} id={modalId} size="large-100" heading={`Designs for ${sectionName}`}>
+      <s-modal ref={modal as never} id={modalId} size="large-100" heading={`Layouts for ${sectionName}`}>
         <div className="pve-dmodal">
           {designs.map((design) => {
             const isCurrent = current === design.id;
@@ -148,7 +148,7 @@ export function DesignPicker({
                     disabled={isCurrent || undefined}
                     onClick={() => apply(design, true)}
                   >
-                    {isCurrent ? "In use" : "Use this design"}
+                    {isCurrent ? "In use" : "Use this layout"}
                   </s-button>
                 </div>
               </article>

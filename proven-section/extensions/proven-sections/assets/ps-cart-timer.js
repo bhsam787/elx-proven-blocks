@@ -82,6 +82,13 @@
       : "");
     PS.tokens(el, s);
     el.classList.add("ps-hld", s.layout === "inline" ? "ps-hld--inline" : "ps-hld--bar");
+    // A background colour on the bar: dark or light text to match, unless a text colour is set.
+    const hex = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(s.background_color || "");
+    if (hex && !s.text_color) {
+      const h = hex[1].length === 3 ? hex[1].replace(/./g, "$&$&") : hex[1];
+      const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+      el.style.setProperty("--ps-bar-ink", 0.299 * r + 0.587 * g + 0.114 * b > 150 ? "#1a1a1a" : "#ffffff");
+    }
     el.style.display = "none";
 
     const clock = (ms) => {

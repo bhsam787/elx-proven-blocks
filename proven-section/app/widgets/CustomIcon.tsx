@@ -7,7 +7,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * setting. The storefront's ps-icon snippet / PS.iconImg show any value with "//"
  * as an image. Uploading asks for the optional write_files scope the first time.
  */
-type FileItem = { id: string; url: string; alt: string; name: string };
+type FileItem = { id: string; url: string; alt: string; name: string; thumb?: string };
+export type FileKind = "image" | "video";
 type Page = { files?: FileItem[]; next?: string | null; error?: string };
 
 export const isCustomIcon = (value: unknown): value is string => typeof value === "string" && value.includes("//");
@@ -16,7 +17,14 @@ export const isCustomIcon = (value: unknown): value is string => typeof value ==
 const thumb = (url: string, width = 96) =>
   /cdn\.shopify\.com/.test(url) && !/\.svg(\?|$)/i.test(url) ? `${url}${url.includes("?") ? "&" : "?"}width=${width}` : url;
 
-const ACCEPT = "image/png,image/jpeg,image/webp,image/gif,image/svg+xml";
+const ACCEPT: Record<FileKind, string> = {
+  image: "image/png,image/jpeg,image/webp,image/gif,image/svg+xml",
+  video: "video/mp4,video/quicktime,video/webm",
+};
+const HINT: Record<FileKind, string> = {
+  image: "Drag and drop images (PNG, JPG, WebP, GIF or SVG, up to 20 MB)",
+  video: "Drag and drop videos (MP4, MOV or WebM, up to 250 MB). Shopify converts them; larger videos take a minute.",
+};
 let modalCount = 0;
 
 export function CustomIconTiles({ value, onChange }: { value: unknown; onChange: (value: string) => void }) {
@@ -43,13 +51,24 @@ export function CustomIconTiles({ value, onChange }: { value: unknown; onChange:
           current={isCustomIcon(value) ? value : null}
           onClose={close}
           onPick={onChange}
+          kind="image"
         />
       )}
     </>
   );
 }
 
-function FilePicker({ current, onClose, onPick }: { current: string | null; onClose: () => void; onPick: (url: string) => void }) {
+export function FilePicker({
+  current,
+  onClose,
+  onPick,
+  kind = "image",
+}: {
+  current: string | null;
+  onClose: () => void;
+  onPick: (url: string) => void;
+  kind?: FileKind;
+}) {
   const modal = useRef<HTMLElementTagNameMap["s-modal"]>(null);
   const input = useRef<HTMLInputElement>(null);
   const search = useRef<HTMLElement>(null);
@@ -75,7 +94,7 @@ function FilePicker({ current, onClose, onPick }: { current: string | null; onCl
 
   const load = useCallback(
     async (after: string | null) => {
-      const params = new URLSearchParams({ sort });
+      const params = new URLSearchParams({ sort, kind });
       if (query.trim()) params.set("q", query.trim());
       if (after) params.set("after", after);
       const page = (await fetch(`/app/api/files?${params}`)
@@ -85,7 +104,7 @@ function FilePicker({ current, onClose, onPick }: { current: string | null; onCl
       setNext(page.next ?? null);
       setFiles((list) => (after ? [...(list ?? []), ...(page.files ?? [])] : (page.files ?? [])));
     },
-    [query, sort],
+    [query, sort, kind],
   );
 
   // Reload when the search (debounced) or the sort changes.
@@ -106,6 +125,7 @@ function FilePicker({ current, onClose, onPick }: { current: string | null; onCl
   const uploadOne = async (file: File, retried = false): Promise<FileItem | null> => {
     const body = new FormData();
     body.append("file", file);
+    body.append("kind", kind);
     const result = (await fetch("/app/api/files", { method: "POST", body })
       .then((response) => response.json())
       .catch(() => ({ error: "The upload failed. Try again." }))) as { file?: FileItem; error?: string };
@@ -126,9 +146,9 @@ function FilePicker({ current, onClose, onPick }: { current: string | null; onCl
   };
 
   const upload = async (list: FileList | File[]) => {
-    const images = [...list].filter((file) => ACCEPT.split(",").includes(file.type));
+    const images = [...list].filter((file) => ACCEPT[kind].split(",").includes(file.type));
     if (!images.length) {
-      shopify.toast.show("Use a PNG, JPG, WebP, GIF or SVG image.", { isError: true });
+      shopify.toast.show(kind === "video" ? "Use an MP4, MOV or WebM video." : "Use a PNG, JPG, WebP, GIF or SVG image.", { isError: true });
       return;
     }
     setUploading(images.length);
@@ -155,7 +175,7 @@ function FilePicker({ current, onClose, onPick }: { current: string | null; onCl
   };
 
   return (
-    <s-modal ref={modal as never} id={id} heading="Select file" size="large">
+    <s-modal ref={modal as never} id={id} heading={kind === "video" ? "Select video" : "Select file"} size="large">
       <div className="pve-fp">
         <div className="pve-fp__bar">
           <div className="pve-fp__search">
@@ -192,11 +212,11 @@ function FilePicker({ current, onClose, onPick }: { current: string | null; onCl
           ) : (
             <s-button onClick={() => input.current?.click()}>Upload file</s-button>
           )}
-          <s-text color="subdued">Drag and drop images (PNG, JPG, WebP, GIF or SVG, up to 2 MB)</s-text>
+          <s-text color="subdued">{HINT[kind]}</s-text>
           <input
             ref={input}
             type="file"
-            accept={ACCEPT}
+            accept={ACCEPT[kind]}
             multiple
             hidden
             onChange={(event) => {
@@ -209,10 +229,10 @@ function FilePicker({ current, onClose, onPick }: { current: string | null; onCl
 
         {files === null ? (
           <div className="pve-fp__empty">
-            <s-spinner size="large" accessibilityLabel="Loading your files" />
+            <s-spinner size="large" accessibilityLabel={`Loading your ${kind}s`} />
           </div>
         ) : files.length ? (
-          <div className="pve-fp__grid" role="listbox" aria-label="Your images">
+          <div className="pve-fp__grid" role="listbox" aria-label={kind === "video" ? "Your videos" : "Your images"}>
             {files.map((file) => (
               <button
                 key={file.id}
@@ -225,7 +245,12 @@ function FilePicker({ current, onClose, onPick }: { current: string | null; onCl
                 onDoubleClick={() => choose(file.url)}
               >
                 <span className="pve-fp__img">
-                  <img src={thumb(file.url, 240)} alt={file.alt} loading="lazy" />
+                  {kind === "video" && !file.thumb ? (
+                    <s-icon type="video" color="subdued" />
+                  ) : (
+                    <img src={thumb(file.thumb || file.url, 240)} alt={file.alt} loading="lazy" />
+                  )}
+                  {kind === "video" && <span className="pve-fp__play" aria-hidden="true" />}
                 </span>
                 <span className="pve-fp__name">{file.name}</span>
               </button>
@@ -233,7 +258,7 @@ function FilePicker({ current, onClose, onPick }: { current: string | null; onCl
           </div>
         ) : (
           <div className="pve-fp__empty">
-            <s-text color="subdued">{error || (query ? `No images match “${query}”.` : "No images in Shopify Files yet. Upload one above.")}</s-text>
+            <s-text color="subdued">{error || (query ? `No ${kind}s match “${query}”.` : `No ${kind}s in Shopify Files yet. Upload one above.`)}</s-text>
           </div>
         )}
         {next && files?.length ? (

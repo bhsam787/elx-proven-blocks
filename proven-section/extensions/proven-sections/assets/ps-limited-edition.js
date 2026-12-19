@@ -22,6 +22,7 @@
     const layout = ["ribbon", "pill", "banner"].includes(s.layout) ? s.layout : "ribbon";
     el.classList.add("ps-ltd", `ps-ltd--${layout}`);
     if (last) el.classList.add("ps-ltd--last");
+    if (s.background_color) el.classList.add("ps-ltd--bg");
     const ICONS = {
       sparkle: '<path d="M12 3c.7 4.6 2.6 6.6 7 7.3v.1c-4.4.7-6.3 2.7-7 7.3h-.1c-.7-4.6-2.6-6.6-7-7.3v-.1c4.4-.7 6.4-2.7 7-7.3Z"/>',
       clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
@@ -41,7 +42,7 @@
     const handle = text(s.collection);
     if (s.show_more === false || (!handle && !PS.preview)) return;
     const more = el.querySelector(".ps-ltd__more");
-    const count = Math.min(4, Math.max(1, Number(s.more_count) || 3));
+    const count = Math.min(12, Math.max(1, Number(s.more_count) || 3));
     const root = (ctx.routes?.root || "/").replace(/\/?$/, "/");
     const draw = (items) => {
       items = items.filter((item) => item.id !== ctx.product?.id).slice(0, count);
@@ -51,7 +52,9 @@
           (item) => `<li><a class="ps-ltd__card" href="${esc(item.url)}">${item.image ? `<img src="${esc(item.image)}" alt="" width="56" height="56" loading="lazy">` : '<span class="ps-ltd__ph"></span>'}<span class="ps-ltd__meta"><span class="ps-ltd__title">${esc(item.title)}</span><span class="ps-ltd__price">${esc(PS.money(item.price, ctx))}</span></span></a></li>`,
         )
         .join("")}</ul>`;
-      more.style.setProperty("--ps-ltd-n", Math.max(3, items.length));
+      // Columns: 3 or 4, whichever leaves no lone card on the last row.
+      const n = items.length;
+      more.style.setProperty("--ps-ltd-n", n <= 4 ? Math.max(3, n) : n % 4 === 0 || n % 4 === 3 || n % 3 === 1 ? 4 : 3);
       more.hidden = false;
       more.addEventListener("click", (event) => event.target.closest("a") && PS.track(data, "interact"));
     };

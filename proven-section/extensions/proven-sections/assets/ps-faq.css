@@ -556,6 +556,22 @@
   }
 }
 
+/* Numbered index with Question style "Cards": each numbered row is its own card. */
+.ps-js.ps-faq.ps-look--numbered.ps-faq--cards .ps-faq__col {
+  gap: 10px;
+}
+.ps-js.ps-faq.ps-look--numbered.ps-faq--cards .ps-faq__item,
+.ps-js.ps-faq.ps-look--numbered.ps-faq--cards .ps-faq__item.is-open + .ps-faq__item,
+.ps-js.ps-faq.ps-look--numbered.ps-faq--cards .ps-faq__col > .ps-faq__item:last-child,
+.ps-js.ps-faq.ps-look--numbered.ps-faq--cards .ps-faq__item:has(+ .ps-faq__group) {
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: var(--ps-radius);
+}
+.ps-js.ps-faq.ps-look--numbered.ps-faq--cards .ps-faq__item.is-open {
+  border-color: color-mix(in srgb, var(--ps-accent) 45%, transparent);
+  border-radius: var(--ps-radius);
+}
+
 /* Chat bubbles: the question is a message, the answer comes back as a reply. */
 .ps-js.ps-faq.ps-look--chat .ps-faq__col {
   gap: 14px;

@@ -99,7 +99,7 @@
       "id": "hours_enabled",
       "label": "Show when you're online",
       "default": false,
-      "info": "Outside these hours the card says you're away. Shoppers can still send a message."
+      "info": "Hours are counted in your store's time zone (Shopify Settings > General), daylight saving included. Outside these hours the card says you're away. Shoppers can still send a message."
     },
     {
       "type": "select",
@@ -144,115 +144,6 @@
       "max": 24,
       "step": 1,
       "unit": "h"
-    },
-    {
-      "type": "select",
-      "id": "utc_offset",
-      "label": "Your time zone",
-      "options": [
-        {
-          "value": "-10",
-          "label": "UTC−10"
-        },
-        {
-          "value": "-9",
-          "label": "UTC−9"
-        },
-        {
-          "value": "-8",
-          "label": "UTC−8"
-        },
-        {
-          "value": "-7",
-          "label": "UTC−7"
-        },
-        {
-          "value": "-6",
-          "label": "UTC−6"
-        },
-        {
-          "value": "-5",
-          "label": "UTC−5"
-        },
-        {
-          "value": "-4",
-          "label": "UTC−4"
-        },
-        {
-          "value": "-3",
-          "label": "UTC−3"
-        },
-        {
-          "value": "-2",
-          "label": "UTC−2"
-        },
-        {
-          "value": "-1",
-          "label": "UTC−1"
-        },
-        {
-          "value": "0",
-          "label": "UTC+0 (London in winter)"
-        },
-        {
-          "value": "1",
-          "label": "UTC+1"
-        },
-        {
-          "value": "2",
-          "label": "UTC+2"
-        },
-        {
-          "value": "3",
-          "label": "UTC+3"
-        },
-        {
-          "value": "3.5",
-          "label": "UTC+3:30"
-        },
-        {
-          "value": "4",
-          "label": "UTC+4"
-        },
-        {
-          "value": "5",
-          "label": "UTC+5"
-        },
-        {
-          "value": "5.5",
-          "label": "UTC+5:30"
-        },
-        {
-          "value": "6",
-          "label": "UTC+6"
-        },
-        {
-          "value": "7",
-          "label": "UTC+7"
-        },
-        {
-          "value": "8",
-          "label": "UTC+8"
-        },
-        {
-          "value": "9",
-          "label": "UTC+9"
-        },
-        {
-          "value": "10",
-          "label": "UTC+10"
-        },
-        {
-          "value": "11",
-          "label": "UTC+11"
-        },
-        {
-          "value": "12",
-          "label": "UTC+12"
-        }
-      ],
-      "default": "0",
-      "info": "Hours are counted in this time zone. Change it when daylight saving time starts or ends."
     },
     {
       "type": "text",

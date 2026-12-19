@@ -338,6 +338,10 @@
   background: none;
   text-align: left;
 }
+.ps-js.ps-num.ps-look--ledger:not(.ps-num--div) .ps-num__list,
+.ps-js.ps-num.ps-look--ledger:not(.ps-num--div) .ps-num__stat {
+  border: 0;
+}
 .ps-js.ps-num.ps-look--ledger .ps-num__icon {
   display: none;
 }

@@ -354,7 +354,8 @@
       "type": "text",
       "id": "badge_text",
       "label": "Badge text",
-      "default": "As seen on TV"
+      "default": "As seen on TV",
+      "info": "Used by the Single badge style."
     },
     {
       "type": "select",
@@ -378,7 +379,8 @@
           "label": "Press"
         }
       ],
-      "default": "play"
+      "default": "play",
+      "info": "Used by the Single badge style."
     },
     {
       "type": "text",
@@ -415,7 +417,8 @@
       "max": 28,
       "step": 1,
       "default": 12,
-      "unit": "px"
+      "unit": "px",
+      "info": "Rounds the background colour, so it shows once a background is set."
     },
     {
       "type": "range",

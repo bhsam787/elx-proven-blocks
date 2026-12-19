@@ -159,7 +159,7 @@
       "type": "video",
       "id": "video_1",
       "label": "Video",
-      "info": "An MP4 file link (Shopify: Content → Files → upload, then copy the link). Blank video and cover: this reel is skipped."
+      "info": "MP4 video from Shopify Files (YouTube links are not supported). Blank video and cover: this reel is skipped."
     },
     {
       "type": "image_picker",

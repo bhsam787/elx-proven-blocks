@@ -471,3 +471,13 @@
     transition: none;
   }
 }
+/* Show border off: options without an outline sit on a soft tint; the
+   picked one keeps its accent outline so the choice stays clear. */
+.ps-js.ps-sub.ps-sub--flat .ps-sub__card:not(.is-on),
+.ps-js.ps-sub.ps-sub--flat.ps-look--toggle .ps-sub__card:not(.is-on) .ps-sub__radio {
+  border-color: transparent;
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-js.ps-sub.ps-sub--flat .ps-sub__callout {
+  background: var(--ps-bg, var(--ps-softer));
+}

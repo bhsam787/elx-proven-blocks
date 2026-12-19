@@ -37,6 +37,7 @@
       return;
     }
     el.classList.add("ps-prs--strip");
+    if (s.background_color) el.classList.add("ps-prs--bg");
     if (s.greyscale !== false) el.classList.add("ps-prs--grey");
     el.style.setProperty("--ps-prs-h", `${Number(s.logo_height) || 28}px`);
     el.style.setProperty("--ps-prs-speed", `${Number(s.speed) || 28}s`);

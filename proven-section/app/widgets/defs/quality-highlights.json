@@ -1272,7 +1272,8 @@
           "label": "Text color"
         }
       ],
-      "default": "muted"
+      "default": "muted",
+      "info": "Used when the value line shows (turn on \"Show the value line\", or Layout: subtitle)."
     },
     {
       "type": "select",

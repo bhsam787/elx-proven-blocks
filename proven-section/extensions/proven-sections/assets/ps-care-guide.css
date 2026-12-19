@@ -272,6 +272,10 @@ details[open] > summary .ps-care__chev {
   outline: 1px dashed color-mix(in srgb, var(--ps-accent) 45%, transparent);
   outline-offset: -7px;
 }
+/* Show border off: only the stitching stays. */
+.ps-care.ps-js.ps-look--tag .ps-care__box.ps-surface:not(.ps-surface--bordered) {
+  border-color: transparent;
+}
 .ps-care.ps-js.ps-look--tag .ps-care__box .ps-care__summary {
   justify-content: center;
   padding: 18px 20px 14px;

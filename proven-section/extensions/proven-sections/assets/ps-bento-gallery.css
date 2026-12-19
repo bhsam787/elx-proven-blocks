@@ -238,6 +238,17 @@ a.ps-bn__tile:focus-visible .ps-bn__media { outline: 3px solid var(--ps-accent);
 .ps-bn.ps-look--spotlight.ps-bn--cap-overlay .ps-bn__item:not(:first-child) .ps-bn__caption { padding: 36px 10px 10px; }
 .ps-bn.ps-look--spotlight.ps-bn--cap-overlay .ps-bn__item:first-child .ps-bn__caption { padding: 90px clamp(16px, 3cqi, 30px) clamp(14px, 2.6cqi, 26px); font-size: clamp(1.15em, 2.8cqi, 1.9em); }
 .ps-bn.ps-look--spotlight .ps-bn__item:not(:first-child) .ps-bn__arrow { width: 24px; height: 24px; }
+/* Tile height: shorter or taller banner and thumbnails. */
+@container (min-width: 600px) {
+  .ps-bn.ps-look--spotlight.ps-bn--rh-short .ps-bn__media { aspect-ratio: 1 / 1; }
+  .ps-bn.ps-look--spotlight.ps-bn--rh-short .ps-bn__item:first-child .ps-bn__media { aspect-ratio: 3 / 1; }
+  .ps-bn.ps-look--spotlight.ps-bn--rh-tall .ps-bn__media { aspect-ratio: 2 / 3; }
+  .ps-bn.ps-look--spotlight.ps-bn--rh-tall .ps-bn__item:first-child .ps-bn__media { aspect-ratio: 16 / 9; }
+}
+@container (max-width: 599px) {
+  .ps-bn.ps-look--spotlight.ps-bn--rh-short .ps-bn__item:first-child .ps-bn__media { aspect-ratio: 16 / 9; }
+  .ps-bn.ps-look--spotlight.ps-bn--rh-tall .ps-bn__item:first-child .ps-bn__media { aspect-ratio: 1 / 1; }
+}
 @container (max-width: 599px) {
   .ps-bn.ps-look--spotlight .ps-bn__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
   .ps-bn.ps-look--spotlight .ps-bn__item:first-child { grid-column: 1 / -1 !important; }

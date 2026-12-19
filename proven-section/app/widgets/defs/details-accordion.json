@@ -39,13 +39,15 @@
       "type": "checkbox",
       "id": "use_description",
       "label": "Use the product description as the first row",
-      "default": false
+      "default": false,
+      "info": "Product pages only, when the product has a description."
     },
     {
       "type": "text",
       "id": "description_title",
       "label": "Title for the description row",
-      "default": "Description"
+      "default": "Description",
+      "info": "Used when \"Use the product description\" is on."
     },
     {
       "type": "checkbox",
@@ -63,7 +65,8 @@
       "type": "checkbox",
       "id": "show_icons",
       "label": "Show icons",
-      "default": true
+      "default": true,
+      "info": "The Numbered editorial design shows numbers instead of icons."
     },
     {
       "type": "header",

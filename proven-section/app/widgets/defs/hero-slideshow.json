@@ -367,8 +367,7 @@
       "type": "color",
       "id": "text_color_1",
       "label": "Text colour",
-      "default": "#1d2420",
-      "info": "Dark text gets a light shade, light text a dark one. Use the shade only on busy photos."
+      "info": "Blank: uses the section text colour (Design tab). Dark text gets a light shade, light text a dark one. Use the shade only on busy photos."
     },
     {
       "type": "range",
@@ -515,7 +514,7 @@
       "type": "color",
       "id": "text_color_2",
       "label": "Text colour",
-      "default": "#1d2420"
+      "info": "Blank: uses the section text colour (Design tab)."
     },
     {
       "type": "range",
@@ -662,7 +661,7 @@
       "type": "color",
       "id": "text_color_3",
       "label": "Text colour",
-      "default": "#1d2420"
+      "info": "Blank: uses the section text colour (Design tab)."
     },
     {
       "type": "range",
@@ -809,7 +808,7 @@
       "type": "color",
       "id": "text_color_4",
       "label": "Text colour",
-      "default": "#1d2420"
+      "info": "Blank: uses the section text colour (Design tab)."
     },
     {
       "type": "range",
@@ -956,7 +955,7 @@
       "type": "color",
       "id": "text_color_5",
       "label": "Text colour",
-      "default": "#1d2420"
+      "info": "Blank: uses the section text colour (Design tab)."
     },
     {
       "type": "range",
@@ -1095,7 +1094,7 @@
       "type": "color",
       "id": "text_color_6",
       "label": "Text colour",
-      "default": "#1d2420"
+      "info": "Blank: uses the section text colour (Design tab)."
     },
     {
       "type": "range",
@@ -1234,7 +1233,7 @@
       "type": "color",
       "id": "text_color_7",
       "label": "Text colour",
-      "default": "#1d2420"
+      "info": "Blank: uses the section text colour (Design tab)."
     },
     {
       "type": "range",
@@ -1373,7 +1372,7 @@
       "type": "color",
       "id": "text_color_8",
       "label": "Text colour",
-      "default": "#1d2420"
+      "info": "Blank: uses the section text colour (Design tab)."
     },
     {
       "type": "range",
@@ -1512,7 +1511,7 @@
       "type": "color",
       "id": "text_color_9",
       "label": "Text colour",
-      "default": "#1d2420"
+      "info": "Blank: uses the section text colour (Design tab)."
     },
     {
       "type": "range",
@@ -1651,7 +1650,7 @@
       "type": "color",
       "id": "text_color_10",
       "label": "Text colour",
-      "default": "#1d2420"
+      "info": "Blank: uses the section text colour (Design tab)."
     },
     {
       "type": "range",
@@ -1790,7 +1789,7 @@
       "type": "color",
       "id": "text_color_11",
       "label": "Text colour",
-      "default": "#1d2420"
+      "info": "Blank: uses the section text colour (Design tab)."
     },
     {
       "type": "range",
@@ -1929,7 +1928,7 @@
       "type": "color",
       "id": "text_color_12",
       "label": "Text colour",
-      "default": "#1d2420"
+      "info": "Blank: uses the section text colour (Design tab)."
     },
     {
       "type": "range",
@@ -1954,7 +1953,9 @@
     {
       "type": "color",
       "id": "text_color",
-      "label": "Text (blank: theme text color)"
+      "label": "Text (blank: theme text color)",
+      "default": "#1d2420",
+      "info": "Slide text, unless a slide picks its own colour."
     },
     {
       "type": "color",

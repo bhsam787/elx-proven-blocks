@@ -24,11 +24,16 @@
       if (s.source_logo) return `<img class="ps-rtg__logo" src="${esc(s.source_logo)}" alt="${esc(text(s.source) || "Reviews")}" width="88" height="20" loading="lazy">`;
       return text(s.source) ? `<b class="ps-rtg__source">${esc(s.source)}</b>` : "";
     };
+    // No review count typed in: "{count} reviews on X" reads "Reviews on X".
+    const fillCount = (t) => {
+      if (!text(s.count)) t = t.replace(/\{count\}\s*/g, "").trim().replace(/^./, (c) => c.toUpperCase());
+      return PS.fill(t, { count: text(s.count), source: "\u0001" });
+    };
     const summary = () => {
       let template = text(s.summary) || "{count}";
       const src = source();
       if (!src) template = template.replace(/\s*\S*\s*\{source\}/, "");
-      return PS.fill(template, { count: text(s.count), source: "\u0001" }).replace("\u0001", src);
+      return fillCount(template).replace("\u0001", src);
     };
     const link = () =>
       text(s.link_label) && text(s.link_url)
@@ -80,7 +85,7 @@
         ${link()}
       </div>
       <button type="button" class="ps-rtg__tab" aria-expanded="false" aria-controls="${id}">
-        ${stars(score, "ps-rtg__stars--sm")}<span class="ps-rtg__tab-score">${esc(text(s.score))}</span><span class="ps-rtg__tab-count">${PS.fill(text(s.summary).replace(/\s*\S*\s*\{source\}/, "") || "{count}", { count: text(s.count) })}</span>
+        ${stars(score, "ps-rtg__stars--sm")}<span class="ps-rtg__tab-score">${esc(text(s.score))}</span><span class="ps-rtg__tab-count">${fillCount(text(s.summary).replace(/\s*\S*\s*\{source\}/, "") || "{count}")}</span>
       </button>`;
     const panel = layer.querySelector(".ps-rtg__panel");
     const tab = layer.querySelector(".ps-rtg__tab");

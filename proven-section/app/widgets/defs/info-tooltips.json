@@ -187,7 +187,8 @@
           "label": "Info"
         }
       ],
-      "default": "shield"
+      "default": "shield",
+      "info": "Shows once this term has a label."
     },
     {
       "type": "text",
@@ -317,7 +318,8 @@
           "label": "Info"
         }
       ],
-      "default": "truck"
+      "default": "truck",
+      "info": "Shows once this term has a label."
     },
     {
       "type": "text",
@@ -445,7 +447,8 @@
           "label": "Info"
         }
       ],
-      "default": "return"
+      "default": "return",
+      "info": "Shows once this term has a label."
     },
     {
       "type": "text",
@@ -573,7 +576,8 @@
           "label": "Info"
         }
       ],
-      "default": "check-circle"
+      "default": "check-circle",
+      "info": "Shows once this term has a label."
     },
     {
       "type": "text",
@@ -701,7 +705,8 @@
           "label": "Info"
         }
       ],
-      "default": "check-circle"
+      "default": "check-circle",
+      "info": "Shows once this term has a label."
     },
     {
       "type": "text",
@@ -829,7 +834,8 @@
           "label": "Info"
         }
       ],
-      "default": "check-circle"
+      "default": "check-circle",
+      "info": "Shows once this term has a label."
     },
     {
       "type": "text",
@@ -955,7 +961,8 @@
           "label": "Info"
         }
       ],
-      "default": "check-circle"
+      "default": "check-circle",
+      "info": "Shows once this term has a label."
     },
     {
       "type": "text",
@@ -1081,7 +1088,8 @@
           "label": "Info"
         }
       ],
-      "default": "check-circle"
+      "default": "check-circle",
+      "info": "Shows once this term has a label."
     },
     {
       "type": "text",
@@ -1207,7 +1215,8 @@
           "label": "Info"
         }
       ],
-      "default": "check-circle"
+      "default": "check-circle",
+      "info": "Shows once this term has a label."
     },
     {
       "type": "text",
@@ -1333,7 +1342,8 @@
           "label": "Info"
         }
       ],
-      "default": "check-circle"
+      "default": "check-circle",
+      "info": "Shows once this term has a label."
     },
     {
       "type": "text",
@@ -1459,7 +1469,8 @@
           "label": "Info"
         }
       ],
-      "default": "check-circle"
+      "default": "check-circle",
+      "info": "Shows once this term has a label."
     },
     {
       "type": "text",
@@ -1585,7 +1596,8 @@
           "label": "Info"
         }
       ],
-      "default": "check-circle"
+      "default": "check-circle",
+      "info": "Shows once this term has a label."
     },
     {
       "type": "text",

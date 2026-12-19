@@ -125,7 +125,7 @@
       "type": "text",
       "id": "text_1",
       "label": "Message 1 (blank: hidden)",
-      "default": "Free shipping on orders over €50"
+      "default": "Free shipping on orders over {amount}"
     },
     {
       "type": "url",
@@ -331,7 +331,7 @@
       "type": "text",
       "id": "text_3",
       "label": "Message 3 (blank: hidden)",
-      "default": "Rated 4.8/5 by 2,400+ customers"
+      "default": "Easy 30-day returns"
     },
     {
       "type": "url",
@@ -1259,6 +1259,13 @@
     {
       "type": "header",
       "content": "Behaviour"
+    },
+    {
+      "type": "number",
+      "id": "amount",
+      "label": "Amount for {amount}",
+      "default": 50,
+      "info": "Write {amount} in any message to show this amount in your store's currency, e.g. \"Free shipping over {amount}\"."
     },
     {
       "type": "select",

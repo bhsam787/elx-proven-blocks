@@ -18,13 +18,15 @@ import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } fr
 import { lineFor, lineForSetting } from "../components/guideLine";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import { scopeCss } from "../css/scope";
-import { DESIGN_KEY, designCss, partKind, partLabel, type Design, type StyleKey } from "../widgets/design";
+import { DESIGN_KEY, designCss, itemNoun, partKind, partLabel, type Design, type StyleKey } from "../widgets/design";
 import { cleanPlacement, PAGE_TYPES, effectivePlacement, PLACE_KEY, placementOf, type Placement } from "../widgets/placement";
 import { PlacementPanel } from "../widgets/PlacementPanel";
 import { DesignPanel, type DesignPart } from "../widgets/DesignPanel";
 import { DesignPicker } from "../widgets/DesignPicker";
 import { applyTemplate, designsFor } from "../widgets/templates";
-import { layoutIgnored } from "../widgets/layoutIgnored";
+import { ignoredSettings } from "../widgets/ignoredSettings";
+import { previewStatesFor } from "../widgets/previewStates";
+import type { PlaceRequest } from "../widgets/SettingsForm";
 
 /** A section part's class (BEM element), the only selectors the Design tab styles. */
 const PART_CLASS = /^ps-[a-z0-9-]+__[a-z0-9-]+$/;
@@ -228,6 +230,9 @@ export default function WidgetEditor() {
   const source = "store";
   // Page picker: preview on another page type ("" = the section's own page).
   const [previewPage, setPreviewPage] = useState("");
+  // "Show:" a moment the shopper only sees after acting (goal reached, code copied…).
+  const [previewState, setPreviewState] = useState("");
+  const states = previewStatesFor(widget.type);
   const [menuGranted, setMenuGranted] = useState(false);
   const [html, setHtml] = useState(preview ?? "");
   const [saved, setSaved] = useState(() =>
@@ -309,12 +314,12 @@ export default function WidgetEditor() {
   // Re-render the preview shortly after the merchant stops typing.
   const first = useRef(true);
   useEffect(() => {
-    if (first.current && stage === data.stage && !previewPage) {
+    if (first.current && stage === data.stage && !previewPage && !previewState) {
       first.current = false;
       return;
     }
     const timer = setTimeout(() => {
-      render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: customCss, page: stage === "bare" ? "" : previewPage }), {
+      render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: customCss, page: stage === "bare" ? "" : previewPage, state: previewState }), {
         method: "post",
         action: "/app/api/preview",
         encType: "application/json",
@@ -322,7 +327,7 @@ export default function WidgetEditor() {
     }, 220);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [contentKey, stage, source, customCss, previewPage]);
+  }, [contentKey, stage, source, customCss, previewPage, previewState]);
   useEffect(() => {
     if (render.data?.html) setHtml(render.data.html);
   }, [render.data]);
@@ -462,6 +467,57 @@ export default function WidgetEditor() {
     if (!on) mark("data-pv-dz-hover", hover);
   };
   /** The section's parts, in page order, from the shown preview. */
+  // "Place on photo": the next click on the preview photo sets a hotspot's x/y (in % of the photo box).
+  const [placing, setPlacing] = useState<PlaceRequest | null>(null);
+  useEffect(() => {
+    if (!placing) return;
+    const ready = new WeakSet<Document>();
+    const cleanups: (() => void)[] = [];
+    const attach = () => {
+      stageBox.current?.querySelectorAll<HTMLIFrameElement>(".pv-devices iframe").forEach((frame) => {
+        const doc = frame.contentDocument;
+        if (!doc?.body || ready.has(doc)) return;
+        ready.add(doc);
+        const style = doc.createElement("style");
+        style.textContent = "[data-ps-widget], [data-ps-widget] * { cursor: crosshair !important; }";
+        doc.head.appendChild(style);
+        const onClick = (event: MouseEvent) => {
+          const root = doc.querySelector("[data-ps-widget]");
+          if (!root) return;
+          // The photo box = what the dots are positioned in (left/top or --x/--y in %).
+          const spot = [...root.querySelectorAll<HTMLElement>("[style]")].find((el) => /(?:left|--x)\s*:\s*[\d.]+%/.test(el.getAttribute("style") ?? ""));
+          const box = (spot?.offsetParent as HTMLElement | null) ?? root.querySelector("img")?.parentElement;
+          if (!box) return;
+          const rect = box.getBoundingClientRect();
+          if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) return;
+          event.preventDefault();
+          event.stopPropagation();
+          const at = (value: number) => Math.max(0, Math.min(100, Math.round(value)));
+          const x = at(((event.clientX - rect.left) / rect.width) * 100);
+          const y = at(((event.clientY - rect.top) / rect.height) * 100);
+          setSettings((current) => ({ ...current, [placing.x]: x, [placing.y]: y }));
+          shopify.toast.show(`${placing.label} placed`);
+          setPlacing(null);
+        };
+        doc.addEventListener("click", onClick, true);
+        cleanups.push(() => {
+          doc.removeEventListener("click", onClick, true);
+          style.remove();
+        });
+      });
+    };
+    attach();
+    const timer = window.setInterval(attach, 300);
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setPlacing(null);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("keydown", onKey);
+      cleanups.forEach((cleanup) => cleanup());
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [placing]);
+
   const readParts = () => {
     const frame = stageBox.current?.querySelector<HTMLIFrameElement>(".pv-devices__layer.is-on iframe[data-active]");
     const root = frame?.contentDocument?.querySelector("[data-ps-widget]");
@@ -473,7 +529,7 @@ export default function WidgetEditor() {
     });
     const next = [...found].map(([name, count]) => {
       const selector = `.${name}`;
-      return { selector, label: partLabel(selector), kind: partKind(selector), count };
+      return { selector, label: partLabel(selector, itemNoun(defs as { type: string; content?: string }[])), kind: partKind(selector), count };
     });
     setParts((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
   };
@@ -494,6 +550,8 @@ export default function WidgetEditor() {
   }, [liveDesign, picking, part, hoverPart, html, device, tab]);
   // The section's own "Style" settings live in the Design tab (Whole section).
   const ownStyle = useMemo(() => styleDefs(defs), [defs]);
+  // Options that change nothing in the picked layout are hidden (measured, app/widgets/ignoredSettings.ts).
+  const hiddenIds = useMemo(() => ignoredSettings(widget.type, settings.look), [widget.type, settings.look]);
   const hideRoot = useMemo(() => {
     const ids = new Set(ownStyle.map((def) => def.id));
     const map: [string, StyleKey][] = [
@@ -602,7 +660,7 @@ export default function WidgetEditor() {
       firstCss.current = false;
       return;
     }
-    render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: widget.customCss, page: stage === "bare" ? "" : previewPage }), {
+    render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: widget.customCss, page: stage === "bare" ? "" : previewPage, state: previewState }), {
       method: "post",
       action: "/app/api/preview",
       encType: "application/json",
@@ -639,7 +697,7 @@ export default function WidgetEditor() {
   /** Re-read the store and its theme, then re-render the preview ("Refresh from my store"). */
   const refreshPreview = () =>
     render.submit(
-      JSON.stringify({ type: widget.type, settings: content, stage, source, css: customCss, page: stage === "bare" ? "" : previewPage, refresh: true }),
+      JSON.stringify({ type: widget.type, settings: content, stage, source, css: customCss, page: stage === "bare" ? "" : previewPage, state: previewState, refresh: true }),
       { method: "post", action: "/app/api/preview", encType: "application/json" },
     );
 
@@ -734,7 +792,7 @@ export default function WidgetEditor() {
                 sectionFields={
                   ownStyle.length ? (
                     <FieldGrid
-                      defs={ownStyle}
+                      defs={ownStyle.filter((def) => !def.id || !hiddenIds.includes(def.id))}
                       values={settings}
                       onChange={(id, value) => {
                         setGuideLine((last) => lineForSetting(defs, id, settings[id], value, last));
@@ -794,7 +852,11 @@ export default function WidgetEditor() {
                   defs={defs}
                   values={settings}
                   hideStyle
-                  hideIds={layoutIgnored(widget.type, settings.look) ? ["layout"] : undefined}
+                  hideIds={hiddenIds}
+                  onPlace={(request) => {
+                    setPlacing(request);
+                    if (stage === "bare") setStage(data.stage);
+                  }}
                   onChangeMany={(patch, label) => {
                     setSettings((current) => ({ ...current, ...patch }));
                     setGuideLine(lineFor(label, "Content", "point"));
@@ -907,6 +969,17 @@ export default function WidgetEditor() {
                   />
                 </div>
               )}
+              {states.length > 0 && (
+                <div className="pve-preview__source">
+                  <PolarisSelect
+                    label="Show"
+                    hideLabel
+                    value={previewState || "normal"}
+                    options={[{ value: "normal", label: "Show: first view" }, ...states.map((item) => ({ value: item.value, label: `Show: ${item.label}` }))]}
+                    onValue={(next) => setPreviewState(next === "normal" ? "" : next)}
+                  />
+                </div>
+              )}
               {!data.menuFromTheme && !menuGranted && (
                 <s-button
                   variant="tertiary"
@@ -944,6 +1017,14 @@ export default function WidgetEditor() {
             )}
             <div className="pve-preview__view" ref={view}>
               <div className="pv-eguide-wrap" ref={stageBox}>
+                {placing && (
+                  <div className="pve-placing" role="status">
+                    Click the photo where {placing.label.toLowerCase()} goes
+                    <s-button variant="secondary" onClick={() => setPlacing(null)}>
+                      Cancel
+                    </s-button>
+                  </div>
+                )}
                 <DevicePreview html={html} device={device} title={name || "Preview"} live />
                 <ElxGuide line={guideLine} spot={spot} />
               </div>

@@ -82,7 +82,8 @@
       "min": 2,
       "max": 4,
       "step": 1,
-      "default": 4
+      "default": 4,
+      "info": "For full-width pages. In a narrow column, like next to the product, fewer cards fit per row."
     },
     {
       "type": "select",
@@ -230,7 +231,8 @@
           "label": "Grain"
         }
       ],
-      "default": "feather"
+      "default": "feather",
+      "info": "Shown when this ingredient has no image."
     },
     {
       "type": "header",
@@ -319,7 +321,8 @@
           "label": "Grain"
         }
       ],
-      "default": "recycle"
+      "default": "recycle",
+      "info": "Shown when this ingredient has no image."
     },
     {
       "type": "header",
@@ -408,7 +411,8 @@
           "label": "Grain"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shown when this ingredient has no image."
     },
     {
       "type": "header",
@@ -497,7 +501,8 @@
           "label": "Grain"
         }
       ],
-      "default": "recycle"
+      "default": "recycle",
+      "info": "Shown when this ingredient has no image."
     },
     {
       "type": "header",
@@ -586,7 +591,8 @@
           "label": "Grain"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shown when this ingredient has no image."
     },
     {
       "type": "header",
@@ -675,7 +681,8 @@
           "label": "Grain"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shown when this ingredient has no image."
     },
     {
       "type": "header",
@@ -764,7 +771,8 @@
           "label": "Grain"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shown when this ingredient has no image."
     },
     {
       "type": "header",
@@ -853,7 +861,8 @@
           "label": "Grain"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shown when this ingredient has no image."
     },
     {
       "type": "header",
@@ -938,7 +947,8 @@
           "label": "Grain"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shown when this ingredient has no image."
     },
     {
       "type": "header",
@@ -1023,7 +1033,8 @@
           "label": "Grain"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shown when this ingredient has no image."
     },
     {
       "type": "header",
@@ -1108,7 +1119,8 @@
           "label": "Grain"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shown when this ingredient has no image."
     },
     {
       "type": "header",
@@ -1193,7 +1205,8 @@
           "label": "Grain"
         }
       ],
-      "default": "leaf"
+      "default": "leaf",
+      "info": "Shown when this ingredient has no image."
     },
     {
       "type": "header",

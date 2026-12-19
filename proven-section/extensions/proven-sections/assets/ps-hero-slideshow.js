@@ -10,7 +10,7 @@
     if (g("image") || g("video") || g("heading") || g("text"))
       slides.push({ img: g("image"), mob: g("image_mobile"), vid: g("video"), alt: g("alt"), eye: g("eyebrow"), h: g("heading"), t: g("text"),
         b1: g("button_label"), u1: g("button_url"), b2: g("button2_label"), u2: g("button2_url"),
-        pos: g("position") || "middle-left", f: g("focus") || "center", c: g("text_color"), ov: Math.min(90, Math.max(0, Number(s[`overlay_${i}`]) || 0)) });
+        pos: g("position") || "middle-left", f: g("focus") || "center", c: g("text_color") || s.text_color, ov: Math.min(90, Math.max(0, Number(s[`overlay_${i}`]) || 0)) });
   }
   PS.tokens(el, s);
   const fade = s.transition === "fade";

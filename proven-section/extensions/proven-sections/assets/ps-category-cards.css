@@ -112,13 +112,13 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--ps-accent);
   transition: transform 0.25s ease;
 }
 .ps-cats--overlay .ps-cats__go .ps-icon {
   width: 15px;
   height: 15px;
-  color: #111;
+  color: var(--ps-accent-ink);
 }
 .ps-cats--overlay .ps-cats__card:hover .ps-cats__go {
   transform: translateX(3px);
@@ -126,6 +126,10 @@
 /* Tiles: square photo, label below. */
 .ps-cats--tiles .ps-cats__media {
   aspect-ratio: 1;
+}
+.ps-cats--tiles .ps-cats__count,
+.ps-cats--tiles .ps-cats__card:hover .ps-cats__title {
+  color: var(--ps-accent);
 }
 /* Bubbles: round story circles with a ring. */
 .ps-cats--bubbles .ps-cats__list {
@@ -510,6 +514,7 @@
   transform: scaleX(0);
   transition: transform 0.4s ease;
 }
+.ps-cats--panels.ps-cats .ps-cats__item:first-child .ps-cats__card::after,
 .ps-cats--panels.ps-cats .ps-cats__item:hover .ps-cats__card::after,
 .ps-cats--panels.ps-cats .ps-cats__item:focus-within .ps-cats__card::after {
   transform: scaleX(1);
@@ -541,6 +546,9 @@
 .ps-cats--panels.ps-cats .ps-cats__item:hover :is(.ps-cats__go, .ps-cats__count),
 .ps-cats--panels.ps-cats .ps-cats__item:focus-within :is(.ps-cats__go, .ps-cats__count) {
   opacity: 1;
+}
+.ps-cats--panels.ps-cats .ps-cats__list:hover > .ps-cats__item:first-child:not(:hover) .ps-cats__card::after {
+  transform: scaleX(0);
 }
 .ps-cats--panels.ps-cats .ps-cats__list:hover > .ps-cats__item:first-child:not(:hover) .ps-cats__label {
   right: 14px;

@@ -1,7 +1,4 @@
-import { writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { debugNote, readThemeStyle, type ThemeStyle } from "./theme-style.server";
+import { readThemeStyle, type ThemeStyle } from "./theme-style.server";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss } from "../widgets/design";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
@@ -20,6 +17,7 @@ const STORE_QUERY = `#graphql
       nodes {
         title
         vendor
+        descriptionHtml
         featuredMedia { preview { image { url altText } } }
         images(first: 4) { nodes { url altText } }
         priceRangeV2 { minVariantPrice { amount } }
@@ -38,6 +36,7 @@ interface StoreData {
     nodes: {
       title: string;
       vendor: string;
+      descriptionHtml: string | null;
       featuredMedia: { preview: { image: { url: string } | null } | null } | null;
       images: { nodes: { url: string; altText: string | null }[] };
       priceRangeV2: { minVariantPrice: { amount: string } };
@@ -103,7 +102,6 @@ export async function storeContext(
     console.error(`Preview store data failed for ${shop}`, error);
     const detail = (error as { body?: { errors?: unknown }; message?: string });
     errors.set(shop, JSON.stringify(detail.body?.errors ?? detail.message ?? String(error)).slice(0, 600));
-    debugNote({ shop, products: "failed", reason: errors.get(shop) });
   }
   const theme = await themeRead;
   if (theme) (context as Context & { theme?: ThemeStyle }).theme = theme;
@@ -129,6 +127,7 @@ function contextFrom(data: StoreData): Context {
     const compareAt = compare && compare > price ? compare : Math.round(price / 0.75 / 100) * 100;
     Object.assign(base.product, {
       title: main.title,
+      description: main.descriptionHtml || base.product.description,
       vendor: main.vendor,
       price,
       compare_at_price: compareAt,
@@ -218,6 +217,7 @@ export async function sectionPreview(
     interactive = false,
     thumb = false,
     page,
+    state,
   }: {
     highlight?: boolean;
     stage?: Stage;
@@ -227,6 +227,8 @@ export async function sectionPreview(
     thumb?: boolean;
     /** Preview on this page type (product, collection, cart, index…): sets the stage and page context. */
     page?: string;
+    /** A moment the shopper only sees after acting (app/widgets/previewStates.ts). */
+    state?: string;
   } = {},
 ) {
   try {
@@ -240,12 +242,8 @@ export async function sectionPreview(
       css: [scopeCss(designCss(settings?.[DESIGN_KEY]), "PREVIEW"), css ?? ""].filter(Boolean).join("\n"),
       interactive,
       thumb,
+      state,
     });
-    // TEMPORARY (development only): keep the last editor preview to debug the theme look.
-    if (!thumb && process.env.NODE_ENV !== "production") {
-      debugNote({ preview: id, stage: stage ?? stageFor(id), page, hasTheme: Boolean((context as { theme?: unknown }).theme), themeCss: /demo-announce\{/.test(html) });
-      writeFileSync(join(tmpdir(), "elx-last-preview.html"), html);
-    }
     return html;
   } catch (error) {
     console.error(`Preview failed for ${id}`, error);

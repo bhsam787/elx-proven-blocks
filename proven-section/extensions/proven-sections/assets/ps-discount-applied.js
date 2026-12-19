@@ -43,7 +43,12 @@
     const fromUrl = (params.get("discount") || custom || "").trim();
     let code = fromUrl || cookie() || session()?.getItem(KEY) || "";
     code = code.split(",")[0].trim().slice(0, 60).toUpperCase();
-    if (instant && !code) code = Object.keys(offers)[0] || "SAVE15";
+    // Editor preview "Show:": a code that isn't on the list (the fallback offer text; hidden when only listed codes show).
+    const other = PS.previewState === "other";
+    if (other) code = "SPRING20";
+    // With "Only show for codes in the list" on, the store shows nothing: say so in the preview.
+    const hiddenNote = other && s.only_listed && !(code in offers);
+    if (instant && !code) code =Object.keys(offers)[0] || "SAVE15";
     // Your own parameter (?code=SAVE15): apply it the way Shopify's discount links do.
     if (custom && !instant) fetch(`${root}discount/${encodeURIComponent(custom.trim())}`, { credentials: "same-origin" }).catch(() => {});
 
@@ -58,7 +63,9 @@
       store?.setItem(KEY, code);
     }
 
-    const message = PS.fill(s.message || "Your code {code} is active: {offer} at checkout.", {
+    const message = hiddenNote
+      ? "(Hidden for codes that aren't in your list. Turn off “Only show for codes in the list” to show it with your fallback text.)"
+      : PS.fill(s.message || "Your code {code} is active: {offer} at checkout.", {
       code,
       offer: listed ? offers[upper] : s.fallback_offer || "your discount applies",
     }).replace(PS.esc(code), `<b class="ps-dsc__code">${PS.esc(code)}</b>`);

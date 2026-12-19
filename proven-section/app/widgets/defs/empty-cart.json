@@ -43,7 +43,8 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Your cart is empty"
+      "default": "Start with a favourite",
+      "info": "Your theme already says the cart is empty, so use a line that points shoppers to the picks below."
     },
     {
       "type": "textarea",
@@ -79,8 +80,8 @@
       "type": "product_list",
       "id": "products",
       "label": "Products",
-      "info": "Up to 4 products you'd recommend to anyone: your bestsellers or easy first buys. Sold-out ones are skipped.",
-      "limit": 4
+      "info": "Up to 12 products you'd recommend to anyone: your bestsellers or easy first buys. Sold-out ones are skipped.",
+      "limit": 12
     },
     {
       "type": "collection",

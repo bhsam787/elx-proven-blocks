@@ -41,7 +41,7 @@
   width: 100%;
   padding: 11px 14px;
   border: 1px solid color-mix(in srgb, var(--ps-accent) 22%, transparent);
-  border-radius: min(var(--ps-radius), 14px);
+  border-radius: min(var(--ps-radius) / 2, 14px);
   background: var(--ps-bg, linear-gradient(100deg, var(--ps-soft), var(--ps-softer)));
 }
 .ps-best--banner .ps-best__badge {

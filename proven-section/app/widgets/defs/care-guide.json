@@ -86,7 +86,12 @@
       "type": "checkbox",
       "id": "show_numbers",
       "label": "Show step numbers",
-      "default": true
+      "default": true,
+      "info": "Numbered steps style only."
+    },
+    {
+      "type": "paragraph",
+      "content": "Per product: add a product metafield proven.care (JSON list) like [{\"icon\": \"drop\", \"title\": \"…\", \"text\": \"…\"}]. It replaces the steps above on that product."
     },
     {
       "type": "header",
@@ -730,10 +735,6 @@
       "default": ""
     },
     {
-      "type": "paragraph",
-      "content": "Per product: add a product metafield proven.care (JSON list) like [{\"icon\": \"drop\", \"title\": \"…\", \"text\": \"…\"}]. It replaces the steps above on that product."
-    },
-    {
       "type": "header",
       "content": "Step 6"
     },
@@ -858,10 +859,6 @@
       "type": "textarea",
       "id": "text_6",
       "label": "Text (optional)"
-    },
-    {
-      "type": "paragraph",
-      "content": "Per product: add a product metafield proven.care (JSON list) like [{\"icon\": \"drop\", \"title\": \"…\", \"text\": \"…\"}]. It replaces the steps above on that product."
     },
     {
       "type": "header",
@@ -990,10 +987,6 @@
       "label": "Text (optional)"
     },
     {
-      "type": "paragraph",
-      "content": "Per product: add a product metafield proven.care (JSON list) like [{\"icon\": \"drop\", \"title\": \"…\", \"text\": \"…\"}]. It replaces the steps above on that product."
-    },
-    {
       "type": "header",
       "content": "Step 8"
     },
@@ -1118,10 +1111,6 @@
       "type": "textarea",
       "id": "text_8",
       "label": "Text (optional)"
-    },
-    {
-      "type": "paragraph",
-      "content": "Per product: add a product metafield proven.care (JSON list) like [{\"icon\": \"drop\", \"title\": \"…\", \"text\": \"…\"}]. It replaces the steps above on that product."
     },
     {
       "type": "header",
@@ -1250,10 +1239,6 @@
       "label": "Text (optional)"
     },
     {
-      "type": "paragraph",
-      "content": "Per product: add a product metafield proven.care (JSON list) like [{\"icon\": \"drop\", \"title\": \"…\", \"text\": \"…\"}]. It replaces the steps above on that product."
-    },
-    {
       "type": "header",
       "content": "Step 10"
     },
@@ -1378,10 +1363,6 @@
       "type": "textarea",
       "id": "text_10",
       "label": "Text (optional)"
-    },
-    {
-      "type": "paragraph",
-      "content": "Per product: add a product metafield proven.care (JSON list) like [{\"icon\": \"drop\", \"title\": \"…\", \"text\": \"…\"}]. It replaces the steps above on that product."
     },
     {
       "type": "header",
@@ -1510,10 +1491,6 @@
       "label": "Text (optional)"
     },
     {
-      "type": "paragraph",
-      "content": "Per product: add a product metafield proven.care (JSON list) like [{\"icon\": \"drop\", \"title\": \"…\", \"text\": \"…\"}]. It replaces the steps above on that product."
-    },
-    {
       "type": "header",
       "content": "Step 12"
     },
@@ -1638,10 +1615,6 @@
       "type": "textarea",
       "id": "text_12",
       "label": "Text (optional)"
-    },
-    {
-      "type": "paragraph",
-      "content": "Per product: add a product metafield proven.care (JSON list) like [{\"icon\": \"drop\", \"title\": \"…\", \"text\": \"…\"}]. It replaces the steps above on that product."
     },
     {
       "type": "header",

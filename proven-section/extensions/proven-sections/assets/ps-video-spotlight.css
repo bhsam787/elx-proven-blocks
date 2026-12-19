@@ -413,3 +413,42 @@ button.ps-video__play:hover {
     animation: none;
   }
 }
+/* Video shape inside the designs (landscape = the design's own frame). */
+.ps-video--portrait.ps-video--overlay .ps-video__inner {
+  max-width: min(var(--ps-max, 100%), 560px);
+}
+.ps-video--square.ps-video--overlay .ps-video__inner {
+  max-width: min(var(--ps-max, 100%), 720px);
+}
+.ps-video--portrait.ps-video--overlay .ps-video__inner::before {
+  aspect-ratio: 4 / 5;
+}
+.ps-video--square.ps-video--overlay .ps-video__inner::before {
+  aspect-ratio: 1;
+}
+.ps-video--portrait.ps-video--cinema .ps-video__media {
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+}
+.ps-video--square.ps-video--cinema .ps-video__media {
+  max-width: 560px;
+  aspect-ratio: 1;
+}
+/* No video, link or cover image on the storefront: copy only, full width. */
+.ps-video.ps-video--nomedia .ps-video__inner {
+  grid-template-columns: minmax(0, 1fr);
+  margin-block: 0;
+  padding-block: clamp(18px, 3vw, 30px);
+}
+.ps-video--nomedia .ps-video__inner::before {
+  content: none;
+}
+.ps-video--nomedia.ps-video--overlay .ps-video__copy,
+.ps-video--nomedia.ps-video--overlay :is(.ps-video__heading, .ps-video__text) {
+  color: inherit;
+  text-shadow: none;
+}
+.ps-video--nomedia.ps-video--overlay .ps-video__points :is(.ps-icon-badge, .ps-icon) {
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}

@@ -495,3 +495,9 @@ summary.ps-why__head::-webkit-details-marker {
     grid-auto-columns: calc((100% - 42px) / 3.4);
   }
 }
+/* Numbered list + Heading alignment "Center": the heading column centres. */
+.ps-why.ps-why--split.ps-why--center .ps-why__head {
+  justify-self: stretch;
+  justify-content: center;
+  text-align: center;
+}

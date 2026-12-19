@@ -269,23 +269,6 @@
 }
 
 /* Image / video link with its thumbnail. */
-.pve-media {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: 10px;
-}
-.pve-media__thumb {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  margin-top: 22px;
-  border: 1px solid #e3e3e3;
-  border-radius: 8px;
-  background: #f7f7f7;
-  overflow: hidden;
-}
 
 /* Repeatable items ("Photo 1…8" as one list). */
 .pve-list {
@@ -789,3 +772,21 @@
 .pve-fp__name { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pve-fp__empty { display: grid; place-items: center; min-height: 160px; }
 .pve-fp__more { display: flex; justify-content: center; }
+/* Image / video settings (MediaField in SettingsForm.tsx) */
+.pve-mpick { border: 1px dashed #b5b5b5; border-radius: 12px; background: #f7f7f7; }
+.pve-mpick.has-file { display: flex; gap: 12px; align-items: center; padding: 8px; border-style: solid; border-color: #e3e3e3; background: #fff; }
+.pve-mpick__empty { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; padding: 22px 12px; }
+.pve-mpick__preview { flex: none; display: grid; place-items: center; width: 72px; height: 72px; padding: 0; border: 0; border-radius: 8px; background: #f1f1f1; overflow: hidden; cursor: pointer; }
+.pve-mpick__preview img, .pve-mpick__preview video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pve-mpick__meta { display: grid; gap: 8px; min-width: 0; }
+.pve-mpick__name { font-size: 12px; color: #616161; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pve-fp__img { position: relative; }
+.pve-fp__img img[src*=".mp4"] { display: none; }
+.pve-fp__play { position: absolute; inset: auto auto 8px 8px; width: 22px; height: 22px; border-radius: 50%; background: rgba(0,0,0,.6); }
+.pve-fp__play::after { content: ""; position: absolute; left: 8px; top: 6px; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent #fff; }
+/* Link settings (LinkField in SettingsForm.tsx) */
+.pve-link { display: grid; gap: 4px; }
+.pve-link__pick { display: flex; flex-wrap: wrap; gap: 0 2px; margin-left: -6px; }
+/* "Place on photo" for hotspot items (PlaceButton in SettingsForm.tsx) */
+.pve-place { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: 12px; }
+.pve-placing { position: absolute; z-index: 5; top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 8px 8px 8px 14px; border-radius: 999px; background: #303030; color: #fff; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.2); white-space: nowrap; }

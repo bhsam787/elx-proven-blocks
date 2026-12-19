@@ -129,7 +129,8 @@
       "type": "checkbox",
       "id": "show_total",
       "label": "Show the extras total",
-      "default": true
+      "default": true,
+      "info": "Shows under the extras once the shopper ticks one, with the number ticked and their price."
     },
     {
       "type": "text",
