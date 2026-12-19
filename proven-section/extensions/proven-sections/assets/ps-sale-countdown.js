@@ -30,8 +30,10 @@
       return false;
     }
     const left = Math.max(0, end.getTime() - Date.now());
-    if (left === 0) {
-      const ended = root.dataset.ended;
+    // Editor preview "Show:": the moment after the sale ends.
+    const after = window.PS_PREVIEW_DATA && window.PS_PREVIEW_STATE === "ended";
+    if (left === 0 || after) {
+      const ended = root.dataset.ended || (after ? "(Hidden after the sale ends. Add an “after it ends” text to show one.)" : "");
       if (!ended) {
         root.hidden = true;
         return false;

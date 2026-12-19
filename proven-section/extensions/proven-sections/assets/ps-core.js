@@ -12,11 +12,17 @@
   const requested = {};
   const doc = document;
   PS.preview = !!window.PS_PREVIEW_DATA;
+  /** Editor preview only: the moment to show ("reached", "copied"…), see app/widgets/previewStates.ts. */
+  PS.previewState = (PS.preview && window.PS_PREVIEW_STATE) || "";
 
   const ENT = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   /** Text safe for innerHTML. */
   PS.esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ENT[c]);
   /** "Only {count} left" + { count: 3 } → "Only 3 left" (values escaped). */
+  /** An uploaded icon (a Shopify Files URL stored in an icon setting) as an <img>; "" for built-in icon names. */
+  PS.isIconUrl = (name) => typeof name === "string" && name.includes("//");
+  PS.iconImg = (name, cls = "ps-icon") =>
+    PS.isIconUrl(name) ? `<img class="${cls} ps-icon--img" src="${PS.esc(name)}" alt="" width="24" height="24" loading="lazy">` : "";
   PS.fill = (template, values = {}) =>
     PS.esc(template).replace(/\{(\w+)\}/g, (all, key) => (key in values ? PS.esc(values[key]) : all));
   PS.reducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;

@@ -21,7 +21,7 @@
     if (Array.isArray(specs)) meters = specs;
     else if (specs && typeof specs === "object") meters = Object.entries(specs).map(([label, value]) => ({ label, value }));
     else
-      meters = [1, 2, 3, 4].map((i) => ({
+      meters = Array.from({ length: 12 }, (_, i) => i + 1).map((i) => ({
         label: s[`label_${i}`],
         value: s[`value_${i}`],
         low: s[`low_${i}`],
@@ -31,7 +31,7 @@
     meters = meters
       .map((m) => ({ ...m, value: Math.min(5, Math.max(1, Math.round(Number(m.value) || 0))) }))
       .filter((m) => m.label && Number(m.value))
-      .slice(0, 4);
+      .slice(0, 12);
     let facts = read("facts") ?? s.facts ?? "";
     facts = (Array.isArray(facts) ? facts : String(facts).split(/\n|\s·\s|\|/))
       .map((f) => String(f).trim())

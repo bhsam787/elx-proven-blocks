@@ -9,8 +9,9 @@
     {%- if s.heading != blank -%}
       <h3 class="ps-benefits__heading ps-heading">{{ s.heading }}</h3>
     {%- endif -%}
+    {%- assign ps_tok = '{amount}' -%}{%- assign ps_amt = s.amount | default: 50 | times: 100 | money -%}
     <ul class="ps-benefits__list">
-      {%- for i in (1..4) -%}
+      {%- for i in (1..12) -%}
         {%- capture title_key -%}title_{{ i }}{%- endcapture -%}
         {%- capture text_key -%}text_{{ i }}{%- endcapture -%}
         {%- capture icon_key -%}icon_{{ i }}{%- endcapture -%}
@@ -23,9 +24,9 @@
               {% render 'ps-icon', name: s[icon_key] %}
             {%- endif -%}
             <span class="ps-benefits__copy">
-              <strong class="ps-benefits__title">{{ title }}</strong>
+              <strong class="ps-benefits__title">{{ title | replace: ps_tok, ps_amt }}</strong>
               {%- if s.show_text and s[text_key] != blank -%}
-                <span class="ps-benefits__text ps-muted">{{ s[text_key] }}</span>
+                <span class="ps-benefits__text ps-muted">{{ s[text_key] | replace: ps_tok, ps_amt }}</span>
               {%- endif -%}
             </span>
           </li>

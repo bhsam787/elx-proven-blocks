@@ -279,6 +279,7 @@
 }
 .ps-mq.ps-look--chips .ps-mq__img { width: calc(var(--ps-mq-size, 1.2em) * 1.6); height: calc(var(--ps-mq-size, 1.2em) * 1.6); border-radius: 999px; }
 .ps-mq.ps-look--chips.ps-mq--img-pill .ps-mq__img { width: calc(var(--ps-mq-size, 1.2em) * 2.6); }
+.ps-mq.ps-look--chips.ps-mq--img-rounded .ps-mq__img { border-radius: 0.3em; }
 
 /* Badge capsule */
 .ps-mq.ps-look--capsule .ps-mq__band {

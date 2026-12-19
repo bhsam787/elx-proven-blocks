@@ -14,6 +14,13 @@
 .ps-callouts--right .ps-callouts__stage {
   order: 2;
 }
+/* Background colour: a coloured panel behind the whole section (Overlay uses it on its glass panel). */
+.ps-callouts[style*="--ps-bg"]:not(.ps-callouts--overlay) {
+  box-sizing: border-box;
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg);
+}
 .ps-callouts__stage {
   position: relative;
   aspect-ratio: 1;
@@ -292,6 +299,55 @@
     right: calc(100% + 6px);
     left: auto;
   }
+  /* Five or more callouts: half on each side, the image spans all their rows. */
+  .ps-callouts--diagram .ps-callouts__inner:has(.ps-callouts__item:nth-child(5)) .ps-callouts__stage {
+    grid-row: span 3;
+  }
+  .ps-callouts--diagram .ps-callouts__list:has(> :nth-child(5)) > .ps-callouts__item:nth-child(-n + 3) {
+    grid-column: 1;
+    justify-items: end;
+    text-align: right;
+  }
+  .ps-callouts--diagram .ps-callouts__list:has(> :nth-child(5)) > .ps-callouts__item:nth-child(-n + 3) .ps-callouts__num::after {
+    right: auto;
+    left: calc(100% + 6px);
+  }
+  .ps-callouts--diagram .ps-callouts__inner:has(.ps-callouts__item:nth-child(7)) .ps-callouts__stage {
+    grid-row: span 4;
+  }
+  .ps-callouts--diagram .ps-callouts__list:has(> :nth-child(7)) > .ps-callouts__item:nth-child(-n + 4) {
+    grid-column: 1;
+    justify-items: end;
+    text-align: right;
+  }
+  .ps-callouts--diagram .ps-callouts__list:has(> :nth-child(7)) > .ps-callouts__item:nth-child(-n + 4) .ps-callouts__num::after {
+    right: auto;
+    left: calc(100% + 6px);
+  }
+  .ps-callouts--diagram .ps-callouts__inner:has(.ps-callouts__item:nth-child(9)) .ps-callouts__stage {
+    grid-row: span 5;
+  }
+  .ps-callouts--diagram .ps-callouts__list:has(> :nth-child(9)) > .ps-callouts__item:nth-child(-n + 5) {
+    grid-column: 1;
+    justify-items: end;
+    text-align: right;
+  }
+  .ps-callouts--diagram .ps-callouts__list:has(> :nth-child(9)) > .ps-callouts__item:nth-child(-n + 5) .ps-callouts__num::after {
+    right: auto;
+    left: calc(100% + 6px);
+  }
+  .ps-callouts--diagram .ps-callouts__inner:has(.ps-callouts__item:nth-child(11)) .ps-callouts__stage {
+    grid-row: span 6;
+  }
+  .ps-callouts--diagram .ps-callouts__list:has(> :nth-child(11)) > .ps-callouts__item:nth-child(-n + 6) {
+    grid-column: 1;
+    justify-items: end;
+    text-align: right;
+  }
+  .ps-callouts--diagram .ps-callouts__list:has(> :nth-child(11)) > .ps-callouts__item:nth-child(-n + 6) .ps-callouts__num::after {
+    right: auto;
+    left: calc(100% + 6px);
+  }
   /* Two callouts: one on each side. */
   .ps-callouts--diagram .ps-callouts__item:nth-child(2):last-child {
     grid-column: 3;
@@ -396,6 +452,9 @@
 .ps-callouts--row .ps-callouts__num::before {
   content: "0";
 }
+.ps-callouts--row .ps-callouts__item:nth-child(n + 10) .ps-callouts__num::before {
+  content: none;
+}
 @container (min-width: 750px) {
   .ps-callouts--row .ps-callouts__inner {
     grid-template-columns: repeat(var(--ps-n, 4), minmax(0, 1fr));
@@ -403,6 +462,9 @@
   }
   .ps-callouts--row .ps-callouts__stage {
     margin-bottom: 20px;
+  }
+  .ps-callouts--row .ps-callouts__inner:has(.ps-callouts__item:is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child) {
+    --ps-n: 3;
   }
   .ps-callouts--row .ps-callouts__inner:not(:has(.ps-callouts__item:nth-child(4))) {
     --ps-n: 3;

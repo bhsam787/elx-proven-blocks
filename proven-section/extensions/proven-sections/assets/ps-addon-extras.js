@@ -43,7 +43,7 @@ async function render(el, data, PS) {
   const tag = (t, c, x, more = "") => (x ? `<${t} class="ps-addon__${c}"${more}>${esc(x)}</${t}>` : "");
   const added = s.added_label || "Added";
 
-  const slots = [1, 2, 3, 4].filter((n) => s[`product_${n}`]);
+  const slots = Array.from({ length: 12 }, (_, i) => i + 1).filter((n) => s[`product_${n}`]);
   let items = [];
   if (slots.length && (!preview || W.PS_DEMO)) {
     items = await Promise.all(

@@ -222,13 +222,140 @@
     },
     {
       "type": "header",
+      "content": "Logo 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_7",
+      "label": "Logo image",
+      "info": "A transparent PNG or SVG works best. Without an image the name is shown as text."
+    },
+    {
+      "type": "text",
+      "id": "name_7",
+      "label": "Name (blank: hidden)",
+      "info": "Shown as text when there is no image, and read by screen readers."
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Logo 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_8",
+      "label": "Logo image",
+      "info": "A transparent PNG or SVG works best. Without an image the name is shown as text."
+    },
+    {
+      "type": "text",
+      "id": "name_8",
+      "label": "Name (blank: hidden)",
+      "info": "Shown as text when there is no image, and read by screen readers."
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Logo 9"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_9",
+      "label": "Logo image",
+      "info": "A transparent PNG or SVG works best. Without an image the name is shown as text."
+    },
+    {
+      "type": "text",
+      "id": "name_9",
+      "label": "Name (blank: hidden)",
+      "info": "Shown as text when there is no image, and read by screen readers."
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Logo 10"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_10",
+      "label": "Logo image",
+      "info": "A transparent PNG or SVG works best. Without an image the name is shown as text."
+    },
+    {
+      "type": "text",
+      "id": "name_10",
+      "label": "Name (blank: hidden)",
+      "info": "Shown as text when there is no image, and read by screen readers."
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Logo 11"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_11",
+      "label": "Logo image",
+      "info": "A transparent PNG or SVG works best. Without an image the name is shown as text."
+    },
+    {
+      "type": "text",
+      "id": "name_11",
+      "label": "Name (blank: hidden)",
+      "info": "Shown as text when there is no image, and read by screen readers."
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Logo 12"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_12",
+      "label": "Logo image",
+      "info": "A transparent PNG or SVG works best. Without an image the name is shown as text."
+    },
+    {
+      "type": "text",
+      "id": "name_12",
+      "label": "Name (blank: hidden)",
+      "info": "Shown as text when there is no image, and read by screen readers."
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "header",
       "content": "Single badge"
     },
     {
       "type": "text",
       "id": "badge_text",
       "label": "Badge text",
-      "default": "As seen on TV"
+      "default": "As seen on TV",
+      "info": "Used by the Single badge style."
     },
     {
       "type": "select",
@@ -252,7 +379,8 @@
           "label": "Press"
         }
       ],
-      "default": "play"
+      "default": "play",
+      "info": "Used by the Single badge style."
     },
     {
       "type": "text",
@@ -289,7 +417,8 @@
       "max": 28,
       "step": 1,
       "default": 12,
-      "unit": "px"
+      "unit": "px",
+      "info": "Rounds the background colour, so it shows once a background is set."
     },
     {
       "type": "range",

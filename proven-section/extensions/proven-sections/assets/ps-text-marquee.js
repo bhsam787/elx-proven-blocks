@@ -27,10 +27,10 @@
       }><path d="${d}"/></svg>`;
 
     const items = [];
-    for (let i = 1; i <= 8; i++) {
+    for (let i = 1; i <= 12; i++) {
       const text = String(s[`text_${i}`] || "").trim();
       const img = s[`image_${i}`];
-      if (text || img) items.push({ text, img, icon: P[s[`icon_${i}`]] ? s[`icon_${i}`] : "", link: String(s[`link_${i}`] || "").trim() });
+      if (text || img) items.push({ text, img, icon: P[s[`icon_${i}`]] || PS.isIconUrl(s[`icon_${i}`]) ? s[`icon_${i}`] : "", link: String(s[`link_${i}`] || "").trim() });
     }
     PS.tokens(el, s);
     const size = ["s", "m", "l", "xl"].includes(s.text_size) ? s.text_size : "m";
@@ -62,7 +62,7 @@
       const media = it.img
         ? `<img class="ps-mq__img" src="${esc(it.img)}" alt="" width="80" height="80" loading="lazy">`
         : it.icon
-          ? svg(P[it.icon], "ps-mq__icon")
+          ? PS.iconImg(it.icon, "ps-mq__icon") || svg(P[it.icon], "ps-mq__icon")
           : "";
       const inner = `${media}${it.text ? `<span class="ps-mq__text">${esc(it.text)}</span>` : ""}`;
       return `<li class="ps-mq__item${outline(k) ? " is-outline" : ""}">${

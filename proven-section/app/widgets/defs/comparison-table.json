@@ -367,6 +367,300 @@
     },
     {
       "type": "header",
+      "content": "Row 7"
+    },
+    {
+      "type": "text",
+      "id": "feature_7",
+      "label": "Feature (blank: hidden)"
+    },
+    {
+      "type": "select",
+      "id": "us_7",
+      "label": "You",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "partial",
+          "label": "Partly"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "default": "yes"
+    },
+    {
+      "type": "select",
+      "id": "them_7",
+      "label": "Others",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "partial",
+          "label": "Partly"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "default": "partial"
+    },
+    {
+      "type": "header",
+      "content": "Row 8"
+    },
+    {
+      "type": "text",
+      "id": "feature_8",
+      "label": "Feature (blank: hidden)"
+    },
+    {
+      "type": "select",
+      "id": "us_8",
+      "label": "You",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "partial",
+          "label": "Partly"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "default": "yes"
+    },
+    {
+      "type": "select",
+      "id": "them_8",
+      "label": "Others",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "partial",
+          "label": "Partly"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "default": "partial"
+    },
+    {
+      "type": "header",
+      "content": "Row 9"
+    },
+    {
+      "type": "text",
+      "id": "feature_9",
+      "label": "Feature (blank: hidden)"
+    },
+    {
+      "type": "select",
+      "id": "us_9",
+      "label": "You",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "partial",
+          "label": "Partly"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "default": "yes"
+    },
+    {
+      "type": "select",
+      "id": "them_9",
+      "label": "Others",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "partial",
+          "label": "Partly"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "default": "partial"
+    },
+    {
+      "type": "header",
+      "content": "Row 10"
+    },
+    {
+      "type": "text",
+      "id": "feature_10",
+      "label": "Feature (blank: hidden)"
+    },
+    {
+      "type": "select",
+      "id": "us_10",
+      "label": "You",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "partial",
+          "label": "Partly"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "default": "yes"
+    },
+    {
+      "type": "select",
+      "id": "them_10",
+      "label": "Others",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "partial",
+          "label": "Partly"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "default": "partial"
+    },
+    {
+      "type": "header",
+      "content": "Row 11"
+    },
+    {
+      "type": "text",
+      "id": "feature_11",
+      "label": "Feature (blank: hidden)"
+    },
+    {
+      "type": "select",
+      "id": "us_11",
+      "label": "You",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "partial",
+          "label": "Partly"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "default": "yes"
+    },
+    {
+      "type": "select",
+      "id": "them_11",
+      "label": "Others",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "partial",
+          "label": "Partly"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "default": "partial"
+    },
+    {
+      "type": "header",
+      "content": "Row 12"
+    },
+    {
+      "type": "text",
+      "id": "feature_12",
+      "label": "Feature (blank: hidden)"
+    },
+    {
+      "type": "select",
+      "id": "us_12",
+      "label": "You",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "partial",
+          "label": "Partly"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "default": "yes"
+    },
+    {
+      "type": "select",
+      "id": "them_12",
+      "label": "Others",
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "partial",
+          "label": "Partly"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ],
+      "default": "partial"
+    },
+    {
+      "type": "header",
       "content": "Style"
     },
     {

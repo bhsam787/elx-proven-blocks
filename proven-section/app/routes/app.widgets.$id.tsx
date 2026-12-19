@@ -5,25 +5,28 @@ import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { sectionPreview, stageFor, storeContext, type Stage } from "../services/preview.server";
+import { themeReadError } from "../services/theme-style.server";
 import { customCssOf, getWidget, publishWidgets, updateWidget } from "../services/widgets.server";
 import { addToThemeUrl, addToThemeUrlFor, findSection } from "../sections/catalog";
 import { pct, proofFor } from "../sections/proof";
 import { researchFor } from "../sections/research";
 import { LevelChip } from "../sections/ui";
 import { cleanSettings, defaultSettings, translatableIds, WIDGET_DEFS, type Settings } from "../widgets/registry";
-import { STYLE_PRESETS, activePreset, applyPreset } from "../widgets/presets";
-import { FieldGrid, PolarisField, PolarisSelect, Press, Segmented, SettingsForm, styleDefs } from "../widgets/SettingsForm";
+import { FieldGrid, PolarisField, PolarisSelect, Segmented, SettingsForm, styleDefs } from "../widgets/SettingsForm";
 import { DevicePreview } from "../components/DevicePreview";
 import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } from "../components/ElxGuide";
 import { lineFor, lineForSetting } from "../components/guideLine";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import { scopeCss } from "../css/scope";
-import { DESIGN_KEY, designCss, partKind, partLabel, type Design, type StyleKey } from "../widgets/design";
+import { DESIGN_KEY, designCss, itemNoun, partKind, partLabel, type Design, type StyleKey } from "../widgets/design";
 import { cleanPlacement, PAGE_TYPES, effectivePlacement, PLACE_KEY, placementOf, type Placement } from "../widgets/placement";
 import { PlacementPanel } from "../widgets/PlacementPanel";
 import { DesignPanel, type DesignPart } from "../widgets/DesignPanel";
 import { DesignPicker } from "../widgets/DesignPicker";
-import { applyTemplate } from "../widgets/templates";
+import { applyTemplate, designsFor } from "../widgets/templates";
+import { ignoredSettings } from "../widgets/ignoredSettings";
+import { previewStatesFor } from "../widgets/previewStates";
+import type { PlaceRequest } from "../widgets/SettingsForm";
 
 /** A section part's class (BEM element), the only selectors the Design tab styles. */
 const PART_CLASS = /^ps-[a-z0-9-]+__[a-z0-9-]+$/;
@@ -100,6 +103,8 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     /** The preview shows the theme's own header menu (else collections, until navigation access is granted). */
     menuFromTheme: Boolean((context as { theme?: { menu?: string[] } }).theme?.menu?.length),
     hasTheme: Boolean((context as { theme?: unknown }).theme),
+    /** Why the live theme couldn't be read (the preview then has a plain look). */
+    themeError: themeReadError(session.shop),
     stage: stageFor(widget.type),
     preview: await sectionPreview(widget.type, context, { settings: withoutDesign(settings), css: scopeCss(customCss, "PREVIEW"), interactive: true }),
     addUrl: section ? addToThemeUrl(session.shop, process.env.SHOPIFY_API_KEY || "", section) : null,
@@ -225,6 +230,9 @@ export default function WidgetEditor() {
   const source = "store";
   // Page picker: preview on another page type ("" = the section's own page).
   const [previewPage, setPreviewPage] = useState("");
+  // "Show:" a moment the shopper only sees after acting (goal reached, code copied…).
+  const [previewState, setPreviewState] = useState("");
+  const states = previewStatesFor(widget.type);
   const [menuGranted, setMenuGranted] = useState(false);
   const [html, setHtml] = useState(preview ?? "");
   const [saved, setSaved] = useState(() =>
@@ -306,12 +314,12 @@ export default function WidgetEditor() {
   // Re-render the preview shortly after the merchant stops typing.
   const first = useRef(true);
   useEffect(() => {
-    if (first.current && stage === data.stage && !previewPage) {
+    if (first.current && stage === data.stage && !previewPage && !previewState) {
       first.current = false;
       return;
     }
     const timer = setTimeout(() => {
-      render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: customCss, page: stage === "bare" ? "" : previewPage }), {
+      render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: customCss, page: stage === "bare" ? "" : previewPage, state: previewState }), {
         method: "post",
         action: "/app/api/preview",
         encType: "application/json",
@@ -319,7 +327,7 @@ export default function WidgetEditor() {
     }, 220);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [contentKey, stage, source, customCss, previewPage]);
+  }, [contentKey, stage, source, customCss, previewPage, previewState]);
   useEffect(() => {
     if (render.data?.html) setHtml(render.data.html);
   }, [render.data]);
@@ -459,6 +467,57 @@ export default function WidgetEditor() {
     if (!on) mark("data-pv-dz-hover", hover);
   };
   /** The section's parts, in page order, from the shown preview. */
+  // "Place on photo": the next click on the preview photo sets a hotspot's x/y (in % of the photo box).
+  const [placing, setPlacing] = useState<PlaceRequest | null>(null);
+  useEffect(() => {
+    if (!placing) return;
+    const ready = new WeakSet<Document>();
+    const cleanups: (() => void)[] = [];
+    const attach = () => {
+      stageBox.current?.querySelectorAll<HTMLIFrameElement>(".pv-devices iframe").forEach((frame) => {
+        const doc = frame.contentDocument;
+        if (!doc?.body || ready.has(doc)) return;
+        ready.add(doc);
+        const style = doc.createElement("style");
+        style.textContent = "[data-ps-widget], [data-ps-widget] * { cursor: crosshair !important; }";
+        doc.head.appendChild(style);
+        const onClick = (event: MouseEvent) => {
+          const root = doc.querySelector("[data-ps-widget]");
+          if (!root) return;
+          // The photo box = what the dots are positioned in (left/top or --x/--y in %).
+          const spot = [...root.querySelectorAll<HTMLElement>("[style]")].find((el) => /(?:left|--x)\s*:\s*[\d.]+%/.test(el.getAttribute("style") ?? ""));
+          const box = (spot?.offsetParent as HTMLElement | null) ?? root.querySelector("img")?.parentElement;
+          if (!box) return;
+          const rect = box.getBoundingClientRect();
+          if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) return;
+          event.preventDefault();
+          event.stopPropagation();
+          const at = (value: number) => Math.max(0, Math.min(100, Math.round(value)));
+          const x = at(((event.clientX - rect.left) / rect.width) * 100);
+          const y = at(((event.clientY - rect.top) / rect.height) * 100);
+          setSettings((current) => ({ ...current, [placing.x]: x, [placing.y]: y }));
+          shopify.toast.show(`${placing.label} placed`);
+          setPlacing(null);
+        };
+        doc.addEventListener("click", onClick, true);
+        cleanups.push(() => {
+          doc.removeEventListener("click", onClick, true);
+          style.remove();
+        });
+      });
+    };
+    attach();
+    const timer = window.setInterval(attach, 300);
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setPlacing(null);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("keydown", onKey);
+      cleanups.forEach((cleanup) => cleanup());
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [placing]);
+
   const readParts = () => {
     const frame = stageBox.current?.querySelector<HTMLIFrameElement>(".pv-devices__layer.is-on iframe[data-active]");
     const root = frame?.contentDocument?.querySelector("[data-ps-widget]");
@@ -470,7 +529,7 @@ export default function WidgetEditor() {
     });
     const next = [...found].map(([name, count]) => {
       const selector = `.${name}`;
-      return { selector, label: partLabel(selector), kind: partKind(selector), count };
+      return { selector, label: partLabel(selector, itemNoun(defs as { type: string; content?: string }[])), kind: partKind(selector), count };
     });
     setParts((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
   };
@@ -491,6 +550,8 @@ export default function WidgetEditor() {
   }, [liveDesign, picking, part, hoverPart, html, device, tab]);
   // The section's own "Style" settings live in the Design tab (Whole section).
   const ownStyle = useMemo(() => styleDefs(defs), [defs]);
+  // Options that change nothing in the picked layout are hidden (measured, app/widgets/ignoredSettings.ts).
+  const hiddenIds = useMemo(() => ignoredSettings(widget.type, settings.look), [widget.type, settings.look]);
   const hideRoot = useMemo(() => {
     const ids = new Set(ownStyle.map((def) => def.id));
     const map: [string, StyleKey][] = [
@@ -599,7 +660,7 @@ export default function WidgetEditor() {
       firstCss.current = false;
       return;
     }
-    render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: widget.customCss, page: stage === "bare" ? "" : previewPage }), {
+    render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: widget.customCss, page: stage === "bare" ? "" : previewPage, state: previewState }), {
       method: "post",
       action: "/app/api/preview",
       encType: "application/json",
@@ -636,9 +697,19 @@ export default function WidgetEditor() {
   /** Re-read the store and its theme, then re-render the preview ("Refresh from my store"). */
   const refreshPreview = () =>
     render.submit(
-      JSON.stringify({ type: widget.type, settings: content, stage, source, css: customCss, page: stage === "bare" ? "" : previewPage, refresh: true }),
+      JSON.stringify({ type: widget.type, settings: content, stage, source, css: customCss, page: stage === "bare" ? "" : previewPage, state: previewState, refresh: true }),
       { method: "post", action: "/app/api/preview", encType: "application/json" },
     );
+
+  /** Back to the settings that won the tests (keeps the Design tab's styles and the placement). */
+  const resetToDefaults = () => {
+    setSettings((current) => ({
+      ...defaultSettings(widget.type),
+      ...(current[DESIGN_KEY] ? { [DESIGN_KEY]: current[DESIGN_KEY] } : {}),
+      ...(current[PLACE_KEY] ? { [PLACE_KEY]: current[PLACE_KEY] } : {}),
+    }));
+    setGuideLine(lineFor("Back to the settings that won the tests", "Proven defaults", "celebrate"));
+  };
 
   return (
     <s-page heading={name || "Section"} inlineSize="large">
@@ -721,7 +792,7 @@ export default function WidgetEditor() {
                 sectionFields={
                   ownStyle.length ? (
                     <FieldGrid
-                      defs={ownStyle}
+                      defs={ownStyle.filter((def) => !def.id || !hiddenIds.includes(def.id))}
                       values={settings}
                       onChange={(id, value) => {
                         setGuideLine((last) => lineForSetting(defs, id, settings[id], value, last));
@@ -766,46 +837,26 @@ export default function WidgetEditor() {
                     setSettings((current) => applyTemplate(current, template));
                     setGuideLine(lineFor(`${template.name} design`, "Design", "dance"));
                   }}
+                  onReset={resetToDefaults}
                 />
-                <s-section heading="Quick styles">
-                  <s-button
-                    slot="secondary-actions"
-                    variant="tertiary"
-                    onClick={() => {
-                      setSettings((current) => ({
-                        ...defaultSettings(widget.type),
-                        ...(current[DESIGN_KEY] ? { [DESIGN_KEY]: current[DESIGN_KEY] } : {}),
-                        ...(current[PLACE_KEY] ? { [PLACE_KEY]: current[PLACE_KEY] } : {}),
-                      }));
-                      setGuideLine(lineFor("Back to the settings that won the tests", "Proven defaults", "celebrate"));
-                    }}
-                    accessibilityLabel="Reset to proven defaults: back to the settings that won the tests"
-                  >
-                    Reset to proven defaults
-                  </s-button>
-                  <div className="pve-presets" role="group" aria-label="Quick styles">
-                    {STYLE_PRESETS.map((preset) => (
-                      <Press
-                        key={preset.id}
-                        pressed={activePreset(settings) === preset.id}
-                        accessibilityLabel={`${preset.label} look`}
-                        onPress={() => {
-                          setSettings((current) => applyPreset(current, preset.values));
-                          setGuideLine(lineFor(`${preset.label} look`, "Quick style", "dance"));
-                        }}
-                      >
-                        <span className="pve-swatch" style={{ background: preset.swatch[0] }}>
-                          <i style={{ background: preset.swatch[1] }} />
-                        </span>
-                        {preset.label}
-                      </Press>
-                    ))}
-                  </div>
-                </s-section>
+                {!designsFor(widget.type, defaultSettings(widget.type)).length && (
+                  // Sections without designs (Bundle picker) still get the reset.
+                  <s-section heading="Proven defaults">
+                    <s-button slot="secondary-actions" variant="tertiary" onClick={resetToDefaults}>
+                      Reset to proven defaults
+                    </s-button>
+                    <s-paragraph color="subdued">Go back to the settings that won the tests.</s-paragraph>
+                  </s-section>
+                )}
                 <SettingsForm
                   defs={defs}
                   values={settings}
                   hideStyle
+                  hideIds={hiddenIds}
+                  onPlace={(request) => {
+                    setPlacing(request);
+                    if (stage === "bare") setStage(data.stage);
+                  }}
                   onChangeMany={(patch, label) => {
                     setSettings((current) => ({ ...current, ...patch }));
                     setGuideLine(lineFor(label, "Content", "point"));
@@ -921,7 +972,18 @@ export default function WidgetEditor() {
                   />
                 </div>
               )}
-              {data.hasTheme && !data.menuFromTheme && !menuGranted && (
+              {states.length > 0 && (
+                <div className="pve-preview__source">
+                  <PolarisSelect
+                    label="Show"
+                    hideLabel
+                    value={previewState || "normal"}
+                    options={[{ value: "normal", label: "Show: first view" }, ...states.map((item) => ({ value: item.value, label: `Show: ${item.label}` }))]}
+                    onValue={(next) => setPreviewState(next === "normal" ? "" : next)}
+                  />
+                </div>
+              )}
+              {!data.menuFromTheme && !menuGranted && (
                 <s-button
                   variant="tertiary"
                   icon="menu"
@@ -941,6 +1003,9 @@ export default function WidgetEditor() {
                   Show my real menu
                 </s-button>
               )}
+              <s-button variant="secondary" icon="split" href={`/app/ab-tests?example=0&focus=${widget.id}`}>
+                Set up A/B test
+              </s-button>
               <s-button
                 variant="tertiary"
                 icon="refresh"
@@ -951,8 +1016,21 @@ export default function WidgetEditor() {
               <s-tooltip id="pve-refresh-tip">Refresh from my store (products and theme)</s-tooltip>
               {render.state !== "idle" && <s-spinner size="base" accessibilityLabel="Updating preview" />}
             </div>
+            {data.themeError && !data.hasTheme && (
+              <s-banner tone="warning">
+                The preview couldn&apos;t read your live theme, so it uses a plain look ({data.themeError}). Try ↻ Refresh from my store.
+              </s-banner>
+            )}
             <div className="pve-preview__view" ref={view}>
               <div className="pv-eguide-wrap" ref={stageBox}>
+                {placing && (
+                  <div className="pve-placing" role="status">
+                    Click the photo where {placing.label.toLowerCase()} goes
+                    <s-button variant="secondary" onClick={() => setPlacing(null)}>
+                      Cancel
+                    </s-button>
+                  </div>
+                )}
                 <DevicePreview html={html} device={device} title={name || "Preview"} live />
                 <ElxGuide line={guideLine} spot={spot} />
               </div>

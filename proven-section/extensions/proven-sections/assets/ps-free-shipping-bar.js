@@ -59,6 +59,10 @@
     roots().forEach((root) => {
       if (root.dataset.psReady) return;
       root.dataset.psReady = "1";
+      // Editor preview only: show the moment the merchant picked under "Show:".
+      const state = window.PS_PREVIEW_DATA && window.PS_PREVIEW_STATE;
+      if (state === "reached") return update(root, threshold(root));
+      if (state === "empty") return update(root, 0);
       // Markets: the Liquid amount is in the store currency; fix it up.
       if (Number(window.Shopify?.currency?.rate || 1) !== 1) refresh();
     });

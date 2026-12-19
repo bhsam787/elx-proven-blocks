@@ -121,6 +121,7 @@
   border: 2px solid var(--ps-accent);
   color: var(--ps-accent);
 }
+.ps-how__marker .ps-icon--img { width: 22px; height: 22px; }
 .ps-how__marker svg,
 .ps-how__btn svg,
 .ps-how__play-icon svg {
@@ -226,6 +227,9 @@
 }
 .ps-how--row.ps-how--center.is-across .ps-how__step:not(:last-child) .ps-how__track::after {
   left: calc(50% + var(--ps-m) / 2 + 14px);
+}
+.ps-how--row.is-across .ps-how__step.is-end .ps-how__track::after {
+  content: none;
 }
 
 /* Image or video beside */
@@ -463,6 +467,9 @@
   .ps-js.ps-how.ps-look--panels:not(.has-media) .ps-how__list:has(> :nth-child(5)) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .ps-js.ps-how.ps-look--panels:not(.has-media) .ps-how__list:has(> :nth-child(7)) {
+    grid-template-columns: repeat(var(--ps-c4), minmax(0, 1fr));
+  }
 }
 @container (min-width: 1000px) {
   .ps-js.ps-how.ps-look--panels.has-media .ps-how__list {
@@ -647,11 +654,11 @@
   }
 }
 @container (min-width: 960px) {
-  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:has(> :nth-child(5)) {
+  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:has(> :nth-child(5)):not(:has(> :nth-child(7))) {
     grid-template-columns: repeat(var(--ps-n), minmax(0, 1fr));
     max-width: none;
   }
-  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:has(> :nth-child(5)) > .ps-how__step {
+  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:has(> :nth-child(5)):not(:has(> :nth-child(7))) > .ps-how__step {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "track" "photo" "copy";
     align-content: start;
@@ -662,14 +669,14 @@
     padding: 22px 32px 24px 38px;
     clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%, 20px 50%);
   }
-  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:has(> :nth-child(5)) > .ps-how__step:first-child {
+  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:has(> :nth-child(5)):not(:has(> :nth-child(7))) > .ps-how__step:first-child {
     width: 100%;
     margin-left: 0;
     padding-left: 22px;
     border-radius: var(--ps-radius) 0 0 var(--ps-radius);
     clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%);
   }
-  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:has(> :nth-child(5)) > .ps-how__step:last-child {
+  .ps-js.ps-how.ps-look--arrows:not(.has-media) .ps-how__list:has(> :nth-child(5)):not(:has(> :nth-child(7))) > .ps-how__step:last-child {
     padding-right: 22px;
     border-radius: 0 var(--ps-radius) var(--ps-radius) 0;
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 20px 50%);

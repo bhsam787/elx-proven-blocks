@@ -513,6 +513,9 @@
 .ps-lok.ps-look--index .ps-lok__num::before {
   content: "0";
 }
+.ps-lok.ps-look--index .ps-lok__item:nth-child(n + 10) .ps-lok__num::before {
+  content: none;
+}
 .ps-lok.ps-look--index .ps-lok__title {
   font-size: 1em;
 }

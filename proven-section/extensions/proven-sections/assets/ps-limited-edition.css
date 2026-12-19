@@ -65,6 +65,13 @@
   font-style: normal;
 }
 
+/* Background colour set: ribbon and pill sit on a soft panel of that colour. */
+.ps-ltd--bg:not(.ps-ltd--banner):where(.ps-look--classic, :not([class*="ps-look--"])) .ps-ltd__box {
+  padding: 10px 14px;
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg);
+}
+
 /* Other limited pieces */
 .ps-ltd__more {
   display: grid;

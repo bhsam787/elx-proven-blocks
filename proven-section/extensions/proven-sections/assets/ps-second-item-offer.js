@@ -73,7 +73,9 @@
     const box = (inner) => `<div class="ps-duo__box ps-surface${s.show_border ? " ps-surface--bordered" : ""}">${inner}</div>`;
     const badge = '<span class="ps-duo__badge" aria-hidden="true">2×</span>';
     const track = (action = "interact") => live && PS.track(data, action);
-    const onCartPage = ctx.page === "cart" || ctx.template === "cart";
+    // Editor preview "Show:": "added" (button after adding 2), "cart" (the cart page nudge).
+    const state = PS.previewState;
+    const onCartPage = ctx.page === "cart" || ctx.template === "cart" || state === "cart";
 
     if (!onCartPage) {
       // Product page
@@ -99,6 +101,10 @@
           s.show_button && s.button_label ? `<button type="button" class="ps-duo__btn">${PS.esc(s.button_label)}</button>` : ""
         }<p class="ps-duo__error" role="alert"></p>`);
         const button = el.querySelector(".ps-duo__btn");
+        if (state === "added" && button) {
+          button.textContent = s.added_label || "✓";
+          button.classList.add("is-added");
+        }
         button?.addEventListener("click", async () => {
           if (button.getAttribute("aria-busy")) return;
           button.setAttribute("aria-busy", "true");
@@ -136,7 +142,7 @@
           .catch(() => []));
     const update = async (c) => {
       let lines = (c.items || []).filter((item) => item.quantity === 1 && item.final_line_price > 0 && !item.properties?._gift);
-      if (tag) {
+      if (tag && !PS.preview) {
         const found = await Promise.all(lines.map((item) => loadTags(item.handle)));
         lines = lines.filter((item, i) => tagged(found[i]));
       }
@@ -175,6 +181,7 @@
         }),
       );
     };
-    if (!PS.preview) cart.on((c) => update(c).catch(() => {}), Number(ctx.cart?.item_count) > 0);
+    if (PS.preview) update(window.PS_PREVIEW_DATA?.cart || {}).catch(() => {});
+    else cart.on((c) => update(c).catch(() => {}), Number(ctx.cart?.item_count) > 0);
   },
 ]);

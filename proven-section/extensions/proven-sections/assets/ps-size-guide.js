@@ -9,6 +9,7 @@
     const product = ctx.product;
     PS.tokens(el, s);
     el.classList.add("ps-size");
+    if (s.show_border === false) el.classList.add("ps-size--flat");
     const svg = (path, cls = "ps-icon") =>
       `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
     const RULER = '<rect x="2.8" y="8" width="18.4" height="8" rx="1.5"/><path d="M6.5 8v3M10 8v4.5M13.5 8v3M17 8v4.5"/>';

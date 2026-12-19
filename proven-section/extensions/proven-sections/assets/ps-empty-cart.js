@@ -17,13 +17,13 @@ async function render(el, data, PS) {
   const samples = () => (W.PS_PREVIEW_DATA?.recommendations || []).map((r) => ({ ...r, one: true }));
   async function products() {
     if (PS.preview && !W.PS_DEMO) return samples();
-    const handles = Array.isArray(s.products) ? s.products.slice(0, 4) : [];
+    const handles = Array.isArray(s.products) ? s.products.slice(0, 12) : [];
     let list = [];
     try {
       if (handles.length) {
         list = await Promise.all(handles.map((h) => fetch(`${ctx.routes.products}/${encodeURIComponent(h)}.js`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
       } else if (s.collection) {
-        const found = (await (await fetch(`${root}collections/${encodeURIComponent(s.collection)}/products.json?limit=8`)).json()).products || [];
+        const found = (await (await fetch(`${root}collections/${encodeURIComponent(s.collection)}/products.json?limit=16`)).json()).products || [];
         // Prices in the shopper's currency come from each product's .js.
         list = await Promise.all(found.map((p) => fetch(`${ctx.routes.products}/${p.handle}.js`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
       }
@@ -32,7 +32,7 @@ async function render(el, data, PS) {
     // Previews: picks the demo store doesn't have show the samples.
     if (PS.preview && !list.length) return samples();
     return list
-      .slice(0, 4)
+      .slice(0, 12)
       .map((p) => {
         const v = p.variants.find((x) => x.available) || p.variants[0];
         return { title: p.title, url: p.url, image: p.featured_image, price: v.price, compare_at_price: v.compare_at_price, variant_id: v.id, one: p.variants.length === 1 };
@@ -50,7 +50,7 @@ async function render(el, data, PS) {
     return `<li class="ps-empty__card"><a class="ps-empty__media" href="${esc(p.url)}" tabindex="-1" aria-hidden="true">${p.image ? `<img src="${sized(p.image, 400)}" alt="" width="300" height="300" loading="lazy">` : ""}</a><a class="ps-empty__name" href="${esc(p.url)}">${esc(p.title)}</a><span class="ps-empty__price"><b>${money(p.price)}</b>${was}</span>${action}</li>`;
   };
 
-  const links = [1, 2, 3, 4]
+  const links = Array.from({ length: 12 }, (_, i) => i + 1)
     .map((n) => ({ label: s[`link_label_${n}`], url: s[`link_url_${n}`], image: s[`link_image_${n}`] }))
     .filter((l) => l.label && l.url);
   const tiles = s.link_style === "tiles";

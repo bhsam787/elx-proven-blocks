@@ -37,11 +37,11 @@
       info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/>',
     };
     const icon = (name, cls = "ps-icon") =>
-      `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${
+      PS.iconImg(name, cls) || `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${
         P[name] || P["check-circle"]
       }</svg>`;
 
-    const items = [1, 2, 3, 4, 5]
+    const items = Array.from({ length: 12 }, (_, i) => i + 1)
       .map((i) => ({ icon: s[`icon_${i}`], label: s[`label_${i}`] || "", text: s[`text_${i}`] || "" }))
       .filter((m) => m.label);
     if (!items.length) return;

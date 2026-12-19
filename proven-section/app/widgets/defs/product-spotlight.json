@@ -118,7 +118,7 @@
         }
       ],
       "default": "buttons",
-      "info": "Swatches are used for options named Color or Colour; other options show as buttons."
+      "info": "Swatches are used for options named Color or Colour; other options show as buttons. Swatches read colour names (also navy, charcoal, sand, olive, burgundy, cream…) and hex codes like #1f2a44; other names get a neutral swatch."
     },
     {
       "type": "checkbox",

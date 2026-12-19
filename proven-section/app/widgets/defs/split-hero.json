@@ -217,6 +217,339 @@
     },
     {
       "type": "header",
+      "content": "Panel 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading_4",
+      "label": "Headline",
+      "info": "Blank: panel hidden."
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "“Best for” line"
+    },
+    {
+      "type": "product",
+      "id": "product_4",
+      "label": "Product",
+      "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "A collection or page, e.g. /collections/bestsellers. Blank: the product."
+    },
+    {
+      "type": "text",
+      "id": "button_4",
+      "label": "Button text"
+    },
+    {
+      "type": "header",
+      "content": "Panel 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading_5",
+      "label": "Headline",
+      "info": "Blank: panel hidden."
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "“Best for” line"
+    },
+    {
+      "type": "product",
+      "id": "product_5",
+      "label": "Product",
+      "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "A collection or page, e.g. /collections/bestsellers. Blank: the product."
+    },
+    {
+      "type": "text",
+      "id": "button_5",
+      "label": "Button text"
+    },
+    {
+      "type": "header",
+      "content": "Panel 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading_6",
+      "label": "Headline",
+      "info": "Blank: panel hidden."
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "“Best for” line"
+    },
+    {
+      "type": "product",
+      "id": "product_6",
+      "label": "Product",
+      "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "A collection or page, e.g. /collections/bestsellers. Blank: the product."
+    },
+    {
+      "type": "text",
+      "id": "button_6",
+      "label": "Button text"
+    },
+    {
+      "type": "header",
+      "content": "Panel 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading_7",
+      "label": "Headline",
+      "info": "Blank: panel hidden."
+    },
+    {
+      "type": "text",
+      "id": "text_7",
+      "label": "“Best for” line"
+    },
+    {
+      "type": "product",
+      "id": "product_7",
+      "label": "Product",
+      "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "A collection or page, e.g. /collections/bestsellers. Blank: the product."
+    },
+    {
+      "type": "text",
+      "id": "button_7",
+      "label": "Button text"
+    },
+    {
+      "type": "header",
+      "content": "Panel 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading_8",
+      "label": "Headline",
+      "info": "Blank: panel hidden."
+    },
+    {
+      "type": "text",
+      "id": "text_8",
+      "label": "“Best for” line"
+    },
+    {
+      "type": "product",
+      "id": "product_8",
+      "label": "Product",
+      "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "A collection or page, e.g. /collections/bestsellers. Blank: the product."
+    },
+    {
+      "type": "text",
+      "id": "button_8",
+      "label": "Button text"
+    },
+    {
+      "type": "header",
+      "content": "Panel 9"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading_9",
+      "label": "Headline",
+      "info": "Blank: panel hidden."
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "“Best for” line"
+    },
+    {
+      "type": "product",
+      "id": "product_9",
+      "label": "Product",
+      "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "A collection or page, e.g. /collections/bestsellers. Blank: the product."
+    },
+    {
+      "type": "text",
+      "id": "button_9",
+      "label": "Button text"
+    },
+    {
+      "type": "header",
+      "content": "Panel 10"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading_10",
+      "label": "Headline",
+      "info": "Blank: panel hidden."
+    },
+    {
+      "type": "text",
+      "id": "text_10",
+      "label": "“Best for” line"
+    },
+    {
+      "type": "product",
+      "id": "product_10",
+      "label": "Product",
+      "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "A collection or page, e.g. /collections/bestsellers. Blank: the product."
+    },
+    {
+      "type": "text",
+      "id": "button_10",
+      "label": "Button text"
+    },
+    {
+      "type": "header",
+      "content": "Panel 11"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading_11",
+      "label": "Headline",
+      "info": "Blank: panel hidden."
+    },
+    {
+      "type": "text",
+      "id": "text_11",
+      "label": "“Best for” line"
+    },
+    {
+      "type": "product",
+      "id": "product_11",
+      "label": "Product",
+      "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "A collection or page, e.g. /collections/bestsellers. Blank: the product."
+    },
+    {
+      "type": "text",
+      "id": "button_11",
+      "label": "Button text"
+    },
+    {
+      "type": "header",
+      "content": "Panel 12"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading_12",
+      "label": "Headline",
+      "info": "Blank: panel hidden."
+    },
+    {
+      "type": "text",
+      "id": "text_12",
+      "label": "“Best for” line"
+    },
+    {
+      "type": "product",
+      "id": "product_12",
+      "label": "Product",
+      "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "A collection or page, e.g. /collections/bestsellers. Blank: the product."
+    },
+    {
+      "type": "text",
+      "id": "button_12",
+      "label": "Button text"
+    },
+    {
+      "type": "header",
       "content": "Style"
     },
     {
@@ -228,7 +561,8 @@
     {
       "type": "color",
       "id": "text_color",
-      "label": "Text (blank: theme text color)"
+      "label": "Text (blank: theme text color)",
+      "info": "Text on a photo stays white when blank; pick a light colour there so it reads well."
     },
     {
       "type": "color",

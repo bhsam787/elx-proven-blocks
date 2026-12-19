@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigation, useSubmit } from "react-router";
+import { Link } from "react-router";
 import { WHAT } from "./what";
+import { splitMatches } from "./search";
+import { goalLabel } from "./catalog";
+import { pagesBadge } from "./pages";
 import { defaultSettings } from "../widgets/registry";
 import { ThumbFrame } from "../components/ThumbFrame";
 import { FullPreview } from "../components/FullPreview";
@@ -52,30 +55,29 @@ function ResearchBlock({ research }: { research: Research }) {
   else if (!fact.usesPopularity) foot = isCount(pop.stat) ? `Popularity: ${pop.stat} installs on the top section store` : `Popularity: ${pop.label}`;
   else foot = "Sources linked on the section page";
   return (
-    <s-box padding="small-100" borderRadius="base" background="subdued">
-      <div className="pv-cardproof" title={LEVEL_NOTE[research.level]}>
-        <s-stack direction="inline" gap="small-300" alignItems="center">
-          <s-icon type={LEVEL_ICON[research.level]} size="small" color="subdued" />
-          <s-text color="subdued">{LEVEL_LABEL[research.level]}</s-text>
-        </s-stack>
-        <span className="pv-cardproof__head">
-          {fact.stat ? (
-            <>
-              <b className="pv-cardproof__num">{fact.stat}</b>
-              {fact.source && <s-text color="subdued">{fact.source}</s-text>}
-            </>
-          ) : fact.source ? (
-            <s-text type="strong">{fact.source}</s-text>
-          ) : (
-            <s-text type="strong">“{research.hook}”</s-text>
-          )}
+    // Same tile shell as the A/B proof (CardProof, user: apply to Popular too); no bars, popular sections have no test data.
+    <div className={`pv-kpi pv-kpi--${research.level}`} title={LEVEL_NOTE[research.level]}>
+      <div className="pv-kpi__top">
+        <span className="pv-kpi__eyebrow">
+          <s-icon type={LEVEL_ICON[research.level]} size="small" />
+          {LEVEL_LABEL[research.level]}
         </span>
-        <span className="pv-cardproof__text">
-          <s-text>{fact.text}</s-text>
-        </span>
-        <s-text color="subdued">{foot}</s-text>
+        {fact.stat && fact.source && (
+          <span className="pv-kpi__meta" title={fact.source}>
+            {fact.source}
+          </span>
+        )}
       </div>
-    </s-box>
+      <div className="pv-kpi__research">
+        {fact.stat ? (
+          <b className="pv-kpi__num">{fact.stat}</b>
+        ) : (
+          <b className="pv-kpi__quote">{fact.source ?? `“${research.hook}”`}</b>
+        )}
+        <span className="pv-kpi__text">{fact.text}</span>
+      </div>
+      <span className="pv-kpi__foot">{foot}</span>
+    </div>
   );
 }
 
@@ -106,6 +108,24 @@ export function EarlyEvidenceChip({ proof, short }: { proof: Pick<Proof, "wins" 
 }
 
 /** A section in the library: live thumbnail, promise and its proof. */
+/** Text with the searched words wrapped in <mark>. */
+export function Highlight({ text, terms }: { text: string; terms?: string[] }) {
+  if (!terms?.length) return <>{text}</>;
+  return (
+    <>
+      {splitMatches(text, terms).map((part, index) =>
+        part.hit ? (
+          <mark key={index} className="pv-hl">
+            {part.text}
+          </mark>
+        ) : (
+          part.text
+        ),
+      )}
+    </>
+  );
+}
+
 export function SectionCard({
   entry,
   thumb,
@@ -114,6 +134,8 @@ export function SectionCard({
   inUse = 0,
   query = "",
   device = "section",
+  terms,
+  matchExcerpt = null,
 }: {
   entry: LibraryEntry | PopularEntry;
   thumb: string | null;
@@ -128,6 +150,10 @@ export function SectionCard({
    * window; mobile: in a phone. Both scroll to the highlighted section.
    */
   device?: "section" | "desktop" | "mobile";
+  /** searched words to highlight on the card */
+  terms?: string[];
+  /** when a searched word only matches text the card doesn't show: an excerpt of that text */
+  matchExcerpt?: { label: string; text: string } | null;
 }) {
   const research = "research" in entry ? entry.research : null;
   const proof = "proof" in entry ? entry.proof : null;
@@ -137,9 +163,6 @@ export function SectionCard({
   const [pageHtml, setPageHtml] = useState<string | null>(null);
   const mobile = device === "mobile";
   const page = device !== "section";
-  const submit = useSubmit();
-  const navigation = useNavigation();
-  const creating = navigation.state !== "idle" && navigation.formAction === `${base}/${entry.id}`;
   const what = WHAT[entry.id] ?? entry.tagline;
   // Like Chopi: the stage is softly tinted with the section's own accent color.
   const accent = defaultSettings(entry.id).accent_color;
@@ -150,6 +173,8 @@ export function SectionCard({
         className={`pv-card__stage${page ? ` is-page is-${device}` : ""}`}
         style={{ "--pv-stage-tint": tint } as React.CSSProperties}
       >
+        {/* The preview is an iframe (it swallows clicks), so a link layer over it opens the section page (user, 2026-12-19). */}
+        <Link to={href} className="pv-card__stagelink" aria-label={`Open ${entry.name}`} />
         {page ? (
           <PageThumb key={device} kind={mobile ? "phone" : "desktop"} id={entry.id} title={entry.name} onHtml={setPageHtml} />
         ) : (
@@ -161,62 +186,54 @@ export function SectionCard({
           {inUse > 0 && <s-badge tone="success">In use</s-badge>}
         </div>
         {onToggleSave && (
-          <span className="pv-card__save">
-            <s-button
-              icon={saved ? "star-filled" : "star"}
-              accessibilityLabel={saved ? "Remove from saved" : "Save for later"}
-              onClick={onToggleSave}
-            />
-          </span>
+          // A native button (not s-button) so the heart repaints the moment it's clicked (BUG-005).
+          <button
+            type="button"
+            className={`pv-card__save${saved ? " is-saved" : ""}`}
+            aria-pressed={Boolean(saved)}
+            aria-label={saved ? "Remove from saved" : "Save for later"}
+            title={saved ? "Saved" : "Save for later"}
+            onClick={onToggleSave}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+            </svg>
+          </button>
         )}
       </div>
       <div className="pv-card__info">
         <s-stack gap="small-300">
-          <s-link href={href}>
-            <s-heading>{entry.name}</s-heading>
-          </s-link>
+          {/* Own link + heading: s-link drew the s-heading at link weight, so titles looked washed out (user). */}
+          <h3 className="pv-card__title">
+            <Link to={href}>
+              <Highlight text={entry.name} terms={terms} />
+            </Link>
+          </h3>
           <span className="pv-card__tagline">
-            <s-paragraph color="subdued">{what}</s-paragraph>
+            <s-paragraph color="subdued">
+              <Highlight text={what} terms={terms} />
+            </s-paragraph>
           </span>
+          {matchExcerpt && (
+            <p className="pv-card__match">
+              <span className="pv-card__matchlabel">Matches in {matchExcerpt.label.toLowerCase()}:</span>{" "}
+              <Highlight text={matchExcerpt.text} terms={terms} />
+            </p>
+          )}
         </s-stack>
         {research && <ResearchBlock research={research} />}
         {proof && (
-          <s-box padding="small-100" borderRadius="base" background="subdued">
-            <div className="pv-cardproof" title="From our winning A/B tests">
-              <s-stack direction="inline" gap="small-300" alignItems="center">
-                <s-icon type="reward" size="small" color="subdued" />
-                <s-text color="subdued">Proven in A/B tests</s-text>
-              </s-stack>
-              <span className="pv-cardproof__head">
-                <b className="pv-cardproof__num is-lift">
-                  {proof.medianLift !== null ? <CountUp value={proof.medianLift} /> : proof.wins}
-                </b>
-                <s-text color="subdued">
-                  {proof.medianLift !== null ? "typical revenue lift" : proof.wins === 1 ? "A/B test won" : "A/B tests won"}
-                </s-text>
-              </span>
-              <s-text>
-                <s-text type="strong">{proof.wins}</s-text> {proof.wins === 1 ? "test won" : "tests won"} ·{" "}
-                <s-text type="strong">{proof.brands}</s-text> {proof.brands === 1 ? "brand" : "brands"}
-              </s-text>
-            </div>
-          </s-box>
+          <CardProof proof={proof} />
         )}
         <s-stack direction="inline" gap="small-300">
-          <s-badge>{entry.goal}</s-badge>
-          <s-badge>{entry.page}</s-badge>
+          <s-badge>{goalLabel(entry.goal)}</s-badge>
+          <s-badge>{pagesBadge(entry)}</s-badge>
           <TierChip tier={entry.tier} />
           {proof && <EarlyEvidenceChip proof={proof} short />}
         </s-stack>
         <div className="pv-card__actions">
-          <s-button
-            variant="primary"
-            inlineSize="fill"
-            loading={creating || undefined}
-            disabled={(navigation.state !== "idle" && navigation.formMethod === "POST") || undefined}
-            onClick={() => submit(null, { method: "post", action: `${base}/${entry.id}` })}
-          >
-            Use section
+          <s-button variant="primary" inlineSize="fill" href={href}>
+            View details
           </s-button>
           <s-button icon="maximize" accessibilityLabel={`Preview ${entry.name} larger`} onClick={() => setExpanded(true)}>
             Preview
@@ -301,18 +318,18 @@ function PageThumb({
   const [html, setHtml] = useState<string | null>(() => THUMB_HTML.get(id) ?? null);
   const phone = kind === "phone";
   // The device grows with the card. Phone: iPhone-shaped, minus padding and bezel.
-  // Desktop: the stage width minus its padding, a laptop-like 16:11 screen.
+  // Desktop: the stage width minus its padding, a laptop-like 16:9.3 screen (was 16:11; user: cards too tall).
   const [screen, setScreen] = useState(phone ? PHONE_SCREEN : DESKTOP_SCREEN);
   useEffect(() => {
     const stage = ref.current?.parentElement;
     if (!stage) return;
     const fit = () => {
       if (phone) {
-        const width = Math.round(Math.min(270, Math.max(160, stage.clientWidth - 40 - 14)));
+        const width = Math.round(Math.min(250, Math.max(160, stage.clientWidth - 40 - 14)));
         setScreen({ width, height: Math.round(width * 2.17) });
       } else {
         const width = Math.round(Math.max(200, stage.clientWidth - 28 - 2));
-        setScreen({ width, height: Math.round(width * 0.69) });
+        setScreen({ width, height: Math.round(width * 0.58) });
       }
     };
     fit();
@@ -383,7 +400,60 @@ function PageThumb({
 const PHONE_SCREEN = { width: 220, height: 477 };
 /** Desktop: the page is laid out at a small-laptop width (desktop layouts, still readable when scaled). */
 const DESKTOP_PAGE_WIDTH = 1024;
-const DESKTOP_SCREEN = { width: 340, height: 235 };
+const DESKTOP_SCREEN = { width: 340, height: 197 };
+
+/** The card's proof tile (design canvas option 1): eyebrow + wins/brands, big typical lift, one bar per winning test with revenue data.
+ * Bar heights use a square-root scale so one outlier doesn't flatten the rest. */
+function CardProof({ proof }: { proof: Proof }) {
+  // Only the tests that raised revenue are drawn (user: no bars hanging below a zero line); the lift number still uses every test.
+  const series = proof.liftSeries.filter((value) => value > 0);
+  const max = Math.max(...series, 0.01);
+  // Square-root scale so one outlier doesn't flatten the rest; whole pixels so bars stay crisp.
+  const barHeight = (value: number) => Math.max(3, Math.round(Math.sqrt(value / max) * 40));
+  // At least 12 slots: short grey stubs in front fill a sparse chart (user). They are all the same height, so they read as filler, not tests.
+  const pad = Math.max(0, 12 - series.length);
+  const slots = series.length + pad;
+  const size = slots > 20 ? "xs" : slots > 12 ? "s" : "m";
+  return (
+    <div className="pv-kpi" title="From our winning A/B tests">
+      <div className="pv-kpi__top">
+        <span className="pv-kpi__eyebrow">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" />
+          </svg>
+          Proven in A/B tests
+        </span>
+        <span className="pv-kpi__meta">
+          {proof.wins} {proof.wins === 1 ? "win" : "wins"} · {proof.brands} {proof.brands === 1 ? "brand" : "brands"}
+        </span>
+      </div>
+      <div className="pv-kpi__main">
+        <div className="pv-kpi__figure">
+          <b className="pv-kpi__num">
+            {proof.medianLift !== null ? <CountUp value={proof.medianLift} /> : proof.wins}
+          </b>
+          <span className="pv-kpi__label">
+            {proof.medianLift !== null ? "typical revenue lift" : proof.wins === 1 ? "A/B test won" : "A/B tests won"}
+          </span>
+        </div>
+        {series.length > 0 && (
+          <div
+            className={`pv-kpi__bars is-${size}`}
+            role="img"
+            aria-label={`Revenue lift of the ${series.length} ${series.length === 1 ? "test" : "tests"} that raised revenue, from ${pct(series[0])} to ${pct(series[series.length - 1])}`}
+          >
+            {Array.from({ length: pad }, (_, index) => (
+              <span key={`pad-${index}`} className="pv-kpi__bar is-pad" aria-hidden="true" />
+            ))}
+            {series.map((value, index) => (
+              <span key={index} className="pv-kpi__bar" style={{ height: barHeight(value) }} title={pct(value)} />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 /** The lift as a percentage that counts up once, when the card scrolls into view. */
 function CountUp({ value }: { value: number }) {

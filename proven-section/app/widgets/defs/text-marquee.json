@@ -682,6 +682,306 @@
     },
     {
       "type": "header",
+      "content": "Item 9"
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "icon_9",
+      "label": "Icon before the text",
+      "options": [
+        {
+          "value": "none",
+          "label": "No icon"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Small image (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Item 10"
+    },
+    {
+      "type": "text",
+      "id": "text_10",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "icon_10",
+      "label": "Icon before the text",
+      "options": [
+        {
+          "value": "none",
+          "label": "No icon"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Small image (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Item 11"
+    },
+    {
+      "type": "text",
+      "id": "text_11",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "icon_11",
+      "label": "Icon before the text",
+      "options": [
+        {
+          "value": "none",
+          "label": "No icon"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Small image (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Item 12"
+    },
+    {
+      "type": "text",
+      "id": "text_12",
+      "label": "Text"
+    },
+    {
+      "type": "select",
+      "id": "icon_12",
+      "label": "Icon before the text",
+      "options": [
+        {
+          "value": "none",
+          "label": "No icon"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Small image (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "header",
       "content": "Motion"
     },
     {
@@ -832,7 +1132,8 @@
           "label": "None"
         }
       ],
-      "default": "dot"
+      "default": "dot",
+      "info": "Not shown in the Pill chips design or when the shopper prefers reduced motion."
     },
     {
       "type": "select",
@@ -852,7 +1153,8 @@
           "label": "Pill"
         }
       ],
-      "default": "circle"
+      "default": "circle",
+      "info": "For the small images you add to the lines above."
     },
     {
       "type": "range",
@@ -922,7 +1224,8 @@
       "max": 28,
       "step": 1,
       "unit": "px",
-      "default": 0
+      "default": 0,
+      "info": "Rounds the background band. Turn off \"spans the full screen width\" to see it: a full-width band has square ends."
     },
     {
       "type": "range",

@@ -465,3 +465,28 @@
     aspect-ratio: 4 / 5;
   }
 }
+/* sidebar in a narrow column with 6+ situations: a sideways strip instead of a tall menu. */
+@container (max-width: 619px) {
+  .ps-scn.ps-look--sidebar .ps-scn__tabs:has(> :nth-child(6)) {
+    flex-direction: row;
+    gap: 0;
+    overflow-x: auto;
+    border-left: 0;
+    border-bottom: 2px solid var(--ps-line);
+  }
+  .ps-scn.ps-look--sidebar .ps-scn__tabs:has(> :nth-child(6)) .ps-scn__tab {
+    margin: 0 0 -2px;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: min(var(--ps-radius), 12px) min(var(--ps-radius), 12px) 0 0;
+    white-space: nowrap;
+  }
+  .ps-scn.ps-look--sidebar .ps-scn__tabs:has(> :nth-child(6)) .ps-scn__tab[aria-selected="true"] {
+    border-bottom-color: var(--ps-accent);
+  }
+}
+
+/* Edge fades when the tab row scrolls (set in JS). */
+.ps-scn__tabs.is-fade-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
+.ps-scn__tabs.is-fade-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px); mask-image: linear-gradient(90deg, transparent, #000 48px); }
+.ps-scn__tabs.is-fade-l.is-fade-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); }

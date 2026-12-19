@@ -314,6 +314,272 @@
     },
     {
       "type": "header",
+      "content": "Situation 6"
+    },
+    {
+      "type": "text",
+      "id": "label_6",
+      "label": "Tab label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Image",
+      "info": "A photo of the product in this situation. Square or 4:3 works best."
+    },
+    {
+      "type": "text",
+      "id": "title_6",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "text_6",
+      "label": "How it helps",
+      "info": "One point per line, 2–3 lines work best."
+    },
+    {
+      "type": "text",
+      "id": "badge_6",
+      "label": "Badge on the image",
+      "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "text",
+      "id": "option_6",
+      "label": "Linked option (optional)",
+      "info": "An option value of the product, e.g. “Firm”. Adds a button that selects it."
+    },
+    {
+      "type": "header",
+      "content": "Situation 7"
+    },
+    {
+      "type": "text",
+      "id": "label_7",
+      "label": "Tab label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Image",
+      "info": "A photo of the product in this situation. Square or 4:3 works best."
+    },
+    {
+      "type": "text",
+      "id": "title_7",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "text_7",
+      "label": "How it helps",
+      "info": "One point per line, 2–3 lines work best."
+    },
+    {
+      "type": "text",
+      "id": "badge_7",
+      "label": "Badge on the image",
+      "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "text",
+      "id": "option_7",
+      "label": "Linked option (optional)",
+      "info": "An option value of the product, e.g. “Firm”. Adds a button that selects it."
+    },
+    {
+      "type": "header",
+      "content": "Situation 8"
+    },
+    {
+      "type": "text",
+      "id": "label_8",
+      "label": "Tab label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Image",
+      "info": "A photo of the product in this situation. Square or 4:3 works best."
+    },
+    {
+      "type": "text",
+      "id": "title_8",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "text_8",
+      "label": "How it helps",
+      "info": "One point per line, 2–3 lines work best."
+    },
+    {
+      "type": "text",
+      "id": "badge_8",
+      "label": "Badge on the image",
+      "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "text",
+      "id": "option_8",
+      "label": "Linked option (optional)",
+      "info": "An option value of the product, e.g. “Firm”. Adds a button that selects it."
+    },
+    {
+      "type": "header",
+      "content": "Situation 9"
+    },
+    {
+      "type": "text",
+      "id": "label_9",
+      "label": "Tab label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Image",
+      "info": "A photo of the product in this situation. Square or 4:3 works best."
+    },
+    {
+      "type": "text",
+      "id": "title_9",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "text_9",
+      "label": "How it helps",
+      "info": "One point per line, 2–3 lines work best."
+    },
+    {
+      "type": "text",
+      "id": "badge_9",
+      "label": "Badge on the image",
+      "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "text",
+      "id": "option_9",
+      "label": "Linked option (optional)",
+      "info": "An option value of the product, e.g. “Firm”. Adds a button that selects it."
+    },
+    {
+      "type": "header",
+      "content": "Situation 10"
+    },
+    {
+      "type": "text",
+      "id": "label_10",
+      "label": "Tab label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Image",
+      "info": "A photo of the product in this situation. Square or 4:3 works best."
+    },
+    {
+      "type": "text",
+      "id": "title_10",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "text_10",
+      "label": "How it helps",
+      "info": "One point per line, 2–3 lines work best."
+    },
+    {
+      "type": "text",
+      "id": "badge_10",
+      "label": "Badge on the image",
+      "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "text",
+      "id": "option_10",
+      "label": "Linked option (optional)",
+      "info": "An option value of the product, e.g. “Firm”. Adds a button that selects it."
+    },
+    {
+      "type": "header",
+      "content": "Situation 11"
+    },
+    {
+      "type": "text",
+      "id": "label_11",
+      "label": "Tab label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Image",
+      "info": "A photo of the product in this situation. Square or 4:3 works best."
+    },
+    {
+      "type": "text",
+      "id": "title_11",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "text_11",
+      "label": "How it helps",
+      "info": "One point per line, 2–3 lines work best."
+    },
+    {
+      "type": "text",
+      "id": "badge_11",
+      "label": "Badge on the image",
+      "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "text",
+      "id": "option_11",
+      "label": "Linked option (optional)",
+      "info": "An option value of the product, e.g. “Firm”. Adds a button that selects it."
+    },
+    {
+      "type": "header",
+      "content": "Situation 12"
+    },
+    {
+      "type": "text",
+      "id": "label_12",
+      "label": "Tab label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Image",
+      "info": "A photo of the product in this situation. Square or 4:3 works best."
+    },
+    {
+      "type": "text",
+      "id": "title_12",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "text_12",
+      "label": "How it helps",
+      "info": "One point per line, 2–3 lines work best."
+    },
+    {
+      "type": "text",
+      "id": "badge_12",
+      "label": "Badge on the image",
+      "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "text",
+      "id": "option_12",
+      "label": "Linked option (optional)",
+      "info": "An option value of the product, e.g. “Firm”. Adds a button that selects it."
+    },
+    {
+      "type": "header",
       "content": "Style"
     },
     {

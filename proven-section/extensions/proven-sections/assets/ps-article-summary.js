@@ -1,5 +1,5 @@
 /* Article Summary: a "key takeaways" box for blog articles with reading time,
-   jump links built from the article's headings, and up to 3 products with
+   jump links built from the article's headings, and up to 12 products with
    Add to cart. Points come from the widget; when they're blank, from the
    article itself (its own "Key takeaways" list, else the first sentence of
    each part). Off article pages it shows the merchant's points and products.
@@ -29,7 +29,7 @@
     const heads = body ? [...body.querySelectorAll("h2")] : [];
     const headings = (heads.length >= 2 ? heads : body ? [...body.querySelectorAll("h2, h3")] : []).filter((h) => text(h)).slice(0, 8);
 
-    let points = [1, 2, 3, 4, 5].map((i) => String(s[`point_${i}`] || "").trim()).filter(Boolean);
+    let points = Array.from({ length: 12 }, (_, i) => String(s[`point_${i + 1}`] || "").trim()).filter(Boolean);
     if (!points.length && body && s.auto_points !== false) {
       // 1. The article's own summary list.
       const summary = [...body.querySelectorAll("h2, h3, h4, p > strong, p > b")].find((h) =>
@@ -73,7 +73,7 @@
     const handles = (Array.isArray(s.products) ? s.products : String(s.products || "").split(","))
       .map((h) => String(h).trim())
       .filter(Boolean)
-      .slice(0, 3);
+      .slice(0, 12);
     const wantProducts = s.show_products !== false && (handles.length || PS.preview);
     if (!points.length && !toc.length && !wantProducts) return;
 

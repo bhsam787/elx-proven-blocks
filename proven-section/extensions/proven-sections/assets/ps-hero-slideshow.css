@@ -294,7 +294,13 @@
   .ps-hs--m-bottom .ps-hs__btn { flex: 1 1 auto; }
   .ps-hs__controls { align-items: flex-end; justify-content: space-between; padding: 0 12px 14px; }
   .ps-hs__arrow { position: static; translate: none; width: 40px; height: 40px; }
-  .ps-hs__dots { margin-inline: auto; }
+  .ps-hs__dots { margin-inline: auto; min-width: 0; }
+  /* 8+ slides: smaller dots so they fit between the arrows. */
+  .ps-hs:not(.ps-look--caption) .ps-hs__dots:has(> :nth-child(8)) { gap: 0; padding-inline: 4px; }
+  .ps-hs:not(.ps-look--caption) .ps-hs__dots:has(> :nth-child(8)) .ps-hs__dot { flex: 0 1 18px; width: 18px; min-width: 12px; }
+  .ps-hs:not(.ps-look--caption) .ps-hs__dots:has(> :nth-child(8)) .ps-hs__dot::before { width: 6px; height: 6px; }
+  .ps-hs:not(.ps-look--caption) .ps-hs__dots:has(> :nth-child(8)) .ps-hs__dot[aria-current]::before { width: 12px; }
+  .ps-hs.is-running:not(.ps-look--caption) .ps-hs__dots:has(> :nth-child(8)) .ps-hs__dot[aria-current]::after { left: 50%; width: 12px; height: 6px; margin: -3px 0 0 -6px; }
 }
 
 /* Design styles (look) */
@@ -310,6 +316,9 @@
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+/* Split + overlap: the copy sets the height, so Small also tightens the spacing. */
+.ps-hs:is(.ps-look--split, .ps-look--overlap).ps-hs--h-small { --ps-hs-pad: clamp(18px, 3.6cqi, 44px); }
 
 /* Split screen */
 .ps-hs.ps-look--split .ps-hs__slide {

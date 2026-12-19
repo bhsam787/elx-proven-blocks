@@ -3,7 +3,7 @@
   "settings": [
     {
       "type": "header",
-      "content": "Messages"
+      "content": "Content"
     },
     {
       "type": "select",
@@ -28,6 +28,10 @@
         }
       ],
       "default": "classic"
+    },
+    {
+      "type": "header",
+      "content": "Message 1"
     },
     {
       "type": "select",
@@ -121,12 +125,16 @@
       "type": "text",
       "id": "text_1",
       "label": "Message 1 (blank: hidden)",
-      "default": "Free shipping on orders over €50"
+      "default": "Free shipping on orders over {amount}"
     },
     {
       "type": "url",
       "id": "link_1",
       "label": "Message 1 link"
+    },
+    {
+      "type": "header",
+      "content": "Message 2"
     },
     {
       "type": "select",
@@ -228,6 +236,10 @@
       "label": "Message 2 link"
     },
     {
+      "type": "header",
+      "content": "Message 3"
+    },
+    {
       "type": "select",
       "id": "icon_3",
       "label": "Message 3 icon",
@@ -319,7 +331,7 @@
       "type": "text",
       "id": "text_3",
       "label": "Message 3 (blank: hidden)",
-      "default": "Rated 4.8/5 by 2,400+ customers"
+      "default": "Easy 30-day returns"
     },
     {
       "type": "url",
@@ -328,7 +340,932 @@
     },
     {
       "type": "header",
+      "content": "Message 4"
+    },
+    {
+      "type": "select",
+      "id": "icon_4",
+      "label": "Message 3 icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        }
+      ],
+      "default": "star"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Message 3 (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Message 3 link"
+    },
+    {
+      "type": "header",
+      "content": "Message 5"
+    },
+    {
+      "type": "select",
+      "id": "icon_5",
+      "label": "Message 3 icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        }
+      ],
+      "default": "star"
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Message 3 (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Message 3 link"
+    },
+    {
+      "type": "header",
+      "content": "Message 6"
+    },
+    {
+      "type": "select",
+      "id": "icon_6",
+      "label": "Message 3 icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        }
+      ],
+      "default": "star"
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Message 3 (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Message 3 link"
+    },
+    {
+      "type": "header",
+      "content": "Message 7"
+    },
+    {
+      "type": "select",
+      "id": "icon_7",
+      "label": "Message 3 icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        }
+      ],
+      "default": "star"
+    },
+    {
+      "type": "text",
+      "id": "text_7",
+      "label": "Message 3 (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Message 3 link"
+    },
+    {
+      "type": "header",
+      "content": "Message 8"
+    },
+    {
+      "type": "select",
+      "id": "icon_8",
+      "label": "Message 3 icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        }
+      ],
+      "default": "star"
+    },
+    {
+      "type": "text",
+      "id": "text_8",
+      "label": "Message 3 (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Message 3 link"
+    },
+    {
+      "type": "header",
+      "content": "Message 9"
+    },
+    {
+      "type": "select",
+      "id": "icon_9",
+      "label": "Message 3 icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        }
+      ],
+      "default": "star"
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "Message 3 (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Message 3 link"
+    },
+    {
+      "type": "header",
+      "content": "Message 10"
+    },
+    {
+      "type": "select",
+      "id": "icon_10",
+      "label": "Message 3 icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        }
+      ],
+      "default": "star"
+    },
+    {
+      "type": "text",
+      "id": "text_10",
+      "label": "Message 3 (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Message 3 link"
+    },
+    {
+      "type": "header",
+      "content": "Message 11"
+    },
+    {
+      "type": "select",
+      "id": "icon_11",
+      "label": "Message 3 icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        }
+      ],
+      "default": "star"
+    },
+    {
+      "type": "text",
+      "id": "text_11",
+      "label": "Message 3 (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Message 3 link"
+    },
+    {
+      "type": "header",
+      "content": "Message 12"
+    },
+    {
+      "type": "select",
+      "id": "icon_12",
+      "label": "Message 3 icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        }
+      ],
+      "default": "star"
+    },
+    {
+      "type": "text",
+      "id": "text_12",
+      "label": "Message 3 (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Message 3 link"
+    },
+    {
+      "type": "header",
       "content": "Behaviour"
+    },
+    {
+      "type": "number",
+      "id": "amount",
+      "label": "Amount for {amount}",
+      "default": 50,
+      "info": "Write {amount} in any message to show this amount in your store's currency, e.g. \"Free shipping over {amount}\"."
     },
     {
       "type": "select",
@@ -344,7 +1281,8 @@
           "label": "Rotate messages"
         }
       ],
-      "default": "inline"
+      "default": "inline",
+      "info": "Messages that don't fit on one line rotate instead."
     },
     {
       "type": "range",

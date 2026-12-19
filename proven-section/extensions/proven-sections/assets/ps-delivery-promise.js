@@ -26,8 +26,24 @@
     return next;
   }
 
-  function render(root) {
+  /** The store's wall-clock time (its time zone) as a local Date, so the
+      cutoff and dates follow the store, not the shopper. Blank zone: the browser's. */
+  function storeNow(tz) {
     const now = new Date();
+    if (!tz) return now;
+    try {
+      const p = {};
+      new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" })
+        .formatToParts(now)
+        .forEach((x) => (p[x.type] = +x.value));
+      return new Date(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second);
+    } catch {
+      return now;
+    }
+  }
+
+  function render(root) {
+    const now = storeNow(root.dataset.tz);
     const cutoff = Number(root.dataset.cutoff || 14);
     const weekends = root.dataset.weekends === "true";
     const processing = Number(root.dataset.processing || 0);

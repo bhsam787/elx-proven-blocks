@@ -8,7 +8,7 @@
     const esc = PS.esc;
     const lang = document.documentElement.lang || ctx.locale || undefined;
     const stats = [];
-    for (let i = 1; i <= 6; i++) {
+    for (let i = 1; i <= 12; i++) {
       const raw = String(s[`number_${i}`] ?? "").trim();
       if (!raw) continue;
       const clean = raw.replace(/[\s,']/g, "");
@@ -64,7 +64,7 @@
     if (s.dividers) el.classList.add("ps-num--div");
     if (s.image_position === "right") el.classList.add("ps-num--img-right");
     el.style.setProperty("--ps-num-size", `${Number(s.number_size) || 48}px`);
-    el.style.setProperty("--ps-num-n", stats.length);
+    el.style.setProperty("--ps-num-n", stats.length > 6 ? Math.ceil(stats.length / 2) : stats.length);
     const m = stats.length === 4 ? 2 : Math.min(stats.length, 3);
     el.style.setProperty("--ps-num-m", m);
     el.classList.add(`ps-num--m${m}`);
@@ -80,8 +80,8 @@
         : ""
     }<ul class="ps-num__list"${s.phone === "slider" ? ` tabindex="0"${s.heading ? ` aria-labelledby="${id}-h"` : ' aria-label="Stats"'}` : ""}>${stats
       .map(
-        (st) => `<li class="ps-num__stat">${
-          P[st.icon] ? `<span class="ps-num__icon"><svg viewBox="0 0 24 24" aria-hidden="true">${P[st.icon]}</svg></span>` : ""
+        (st, i) => `<li class="ps-num__stat${stats.length > 6 && i === Math.ceil(stats.length / 2) ? " ps-num__stat--r2" : ""}">${
+          P[st.icon] || PS.isIconUrl(st.icon) ? `<span class="ps-num__icon">${PS.iconImg(st.icon, "ps-num__img") || `<svg viewBox="0 0 24 24" aria-hidden="true">${P[st.icon]}</svg>`}</span>` : ""
         }<p class="ps-num__value"><span class="ps-visually-hidden">${esc(st.pre + fmt(st, st.num) + st.suf)}</span><span aria-hidden="true">${
           st.pre ? `<span class="ps-num__affix">${esc(st.pre)}</span>` : ""
         }<span class="ps-num__digits">${esc(fmt(st, st.num))}</span>${st.suf ? `<span class="ps-num__affix">${esc(st.suf)}</span>` : ""}</span></p>${

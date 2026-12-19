@@ -296,7 +296,7 @@
 .ps-empty.ps-look--hero .ps-empty__subheading {
   text-align: left;
 }
-.ps-empty.ps-look--hero .ps-empty__grid {
+.ps-empty.ps-look--hero .ps-empty__grid--grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   justify-content: stretch;
@@ -334,11 +334,23 @@
   .ps-empty.ps-look--hero .ps-empty__note {
     grid-column: 1 / -1;
   }
-  .ps-empty.ps-look--hero .ps-empty__grid,
-  .ps-empty.ps-look--hero .ps-empty__grid:has(> :nth-child(4)) {
+  .ps-empty.ps-look--hero .ps-empty__grid--grid,
+  .ps-empty.ps-look--hero .ps-empty__grid--grid:has(> :nth-child(4)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px 14px;
   }
+}
+
+/* Split hero, centred: the panel text and the links follow Alignment. */
+.ps-empty.ps-look--hero .ps-empty--center .ps-empty__intro {
+  justify-items: center;
+  text-align: center;
+}
+.ps-empty.ps-look--hero .ps-empty--center :is(.ps-empty__subheading, .ps-empty__browse) {
+  text-align: center;
+}
+.ps-empty.ps-look--hero .ps-empty--center .ps-empty__links--chips {
+  justify-content: center;
 }
 
 /* Compact list: one tidy column; the message sits beside its icon, picks are slim rows with add on the right. */

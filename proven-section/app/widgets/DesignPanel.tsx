@@ -517,8 +517,9 @@ export function DesignPanel({
           <span className="pvz-part__name">
             <s-text type="strong">{part.label}</s-text>
             <s-text color="subdued">
-              {KIND_NAME[part.kind]}
-              {part.count > 1 ? ` · styles all ${part.count}` : ""}
+              {[part.label.toLowerCase() === KIND_NAME[part.kind].toLowerCase() ? "" : KIND_NAME[part.kind], part.count > 1 ? `styles all ${part.count}` : ""]
+                .filter(Boolean)
+                .join(" · ")}
             </s-text>
           </span>
           {count > 0 && <s-badge tone="info">{count} edited</s-badge>}

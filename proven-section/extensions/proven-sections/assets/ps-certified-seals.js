@@ -9,7 +9,7 @@
     const text = (value) => String(value ?? "").trim();
     const tags = (ctx.product?.tags || []).map((t) => t.toLowerCase());
     const loose = PS.preview || ctx.design;
-    const seals = [1, 2, 3, 4]
+    const seals = Array.from({ length: 12 }, (_, i) => i + 1)
       .map((n) => ({ n, img: text(s[`image_${n}`]), cap: text(s[`caption_${n}`]), info: text(s[`text_${n}`]), link: text(s[`link_${n}`]), tag: text(s[`tag_${n}`]).toLowerCase() }))
       .filter((seal) => (seal.img || seal.cap) && (!seal.tag || loose || tags.includes(seal.tag)));
     if (!seals.length) {

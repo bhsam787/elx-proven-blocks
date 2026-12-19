@@ -431,6 +431,13 @@
   .ps-spot.ps-look--overlay .ps-spot--right .ps-spot__info {
     justify-self: start;
   }
+  .ps-spot.ps-look--overlay .ps-spot--top .ps-spot__info {
+    align-self: start;
+  }
+  .ps-spot.ps-look--overlay .ps-spot--top .ps-spot__thumbs {
+    top: auto;
+    bottom: 16px;
+  }
   .ps-spot.ps-look--overlay .ps-spot--right .ps-spot__thumbs {
     right: 16px;
     left: auto;

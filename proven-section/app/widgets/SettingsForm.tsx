@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { CustomIconTiles, FilePicker, type FileKind } from "./CustomIcon";
 import { Icon, hasIcon } from "../components/Icon";
 import type { SettingDef, Settings } from "./registry";
 
@@ -122,13 +123,7 @@ export function PolarisSelect({
   };
   const ref = usePolaris({ value }, { input: emit, change: emit });
   return (
-    <s-select
-      ref={ref as never}
-      label={label}
-      value={value}
-      details={details || undefined}
-      labelAccessibilityVisibility={hideLabel ? "exclusive" : undefined}
-    >
+    <s-select ref={ref as never} label={label} value={value} details={details || undefined} labelAccessibilityVisibility={hideLabel ? "exclusive" : undefined}>
       {options.map((option) => (
         <s-option key={option.value} value={option.value}>
           {option.label}
@@ -211,7 +206,12 @@ export function Segmented({
 }: {
   label: string;
   value: string | undefined;
-  options: { value: string; label?: ReactNode; icon?: string; title?: string }[];
+  options: {
+    value: string;
+    label?: ReactNode;
+    icon?: string;
+    title?: string;
+  }[];
   /** A second press on the chosen option gives `undefined` only when the caller allows it (it decides). */
   onValue: (value: string) => void;
   fill?: boolean;
@@ -274,9 +274,11 @@ interface Group {
 }
 
 /** Splits the definition at its "header" entries into groups. */
-function groupSettings(defs: SettingDef[]): Group[] {
+function groupSettings(defs: SettingDef[], hidden: string[] = []): Group[] {
   const groups: Group[] = [];
   for (const setting of defs) {
+    // "Design style" (look) is picked in the Design card above the form, not here.
+    if (setting.id === "look" || (setting.id && hidden.includes(setting.id))) continue;
     if (setting.type === "header") groups.push({ title: setting.content ?? "", settings: [] });
     else {
       if (!groups.length) groups.push({ title: "Content", settings: [] });
@@ -287,10 +289,7 @@ function groupSettings(defs: SettingDef[]): Group[] {
 }
 
 const NUMBERED = /^(.*\S)\s+(\d+)$/;
-const stem = (group: Group) =>
-  group.settings
-    .map((setting) => `${setting.type}:${(setting.id ?? "").replace(/_?\d+$/, "")}`)
-    .join("|");
+const stem = (group: Group) => group.settings.map((setting) => `${setting.type}:${(setting.id ?? "").replace(/_?\d+$/, "")}`).join("|");
 /** Runs of "Noun 1", "Noun 2"… with the same fields become one list group. */
 function listGroups(groups: Group[]): Group[] {
   const out: Group[] = [];
@@ -308,12 +307,16 @@ function listGroups(groups: Group[]): Group[] {
     }
     if (items.length < 2) out.push(items[0]);
     // Titles key the groups: "Add-ons" may already be a plain group's title.
-    else out.push({ title: groups.some((g) => g.title === plural(match[1])) ? `${match[1]} list` : plural(match[1]), settings: items.flatMap((item) => item.settings), list: { noun: match[1], items } });
+    else
+      out.push({
+        title: groups.some((g) => g.title === plural(match[1])) ? `${match[1]} list` : plural(match[1]),
+        settings: items.flatMap((item) => item.settings),
+        list: { noun: match[1], items },
+      });
   }
   return out;
 }
-const plural = (noun: string) =>
-  /[^aeiou]y$/i.test(noun) ? `${noun.slice(0, -1)}ies` : /(s|x|ch|sh)$/i.test(noun) ? `${noun}es` : `${noun}s`;
+const plural = (noun: string) => (/[^aeiou]y$/i.test(noun) ? `${noun.slice(0, -1)}ies` : /(s|x|ch|sh)$/i.test(noun) ? `${noun}es` : `${noun}s`);
 
 /** The section's own "Style" group: shown in the Design tab, not with the content. */
 const isStyleGroup = (title: string) => /^(style|design|look)$/i.test(title.trim());
@@ -331,13 +334,22 @@ const hasContent = (item: Group, values: Settings) =>
   item.settings.some((setting) => {
     if (!setting.id || ["range", "number", "select", "radio", "checkbox", "color"].includes(setting.type)) return false;
     const value = values[setting.id];
-    return value !== undefined && value !== null && String(value).replace(/<[^>]+>/g, "").trim() !== "";
+    return (
+      value !== undefined &&
+      value !== null &&
+      String(value)
+        .replace(/<[^>]+>/g, "")
+        .trim() !== ""
+    );
   });
 /** A short name for an item: its first filled text. */
 const summary = (item: Group, values: Settings) => {
   for (const setting of item.settings) {
     if (!setting.id || !["text", "textarea", "richtext", "inline_richtext"].includes(setting.type)) continue;
-    const text = String(values[setting.id] ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const text = String(values[setting.id] ?? "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
     if (text) return text.length > 42 ? `${text.slice(0, 40)}…` : text;
   }
   return "";
@@ -359,24 +371,12 @@ const GROUP_ICON = (title: string) => {
 const HALF = new Set(["color", "range", "number", "select", "checkbox"]);
 
 /** Fields in a grid (two to a row where they're small). */
-export function FieldGrid({
-  defs,
-  values,
-  onChange,
-}: {
-  defs: SettingDef[];
-  values: Settings;
-  onChange: (id: string, value: unknown) => void;
-}) {
+export function FieldGrid({ defs, values, onChange }: { defs: SettingDef[]; values: Settings; onChange: (id: string, value: unknown) => void }) {
   return (
     <div className="pve-fields">
       {defs.map((setting, index) => (
         <div key={setting.id ?? `p-${index}`} className={`pve-cell${HALF.has(setting.type) ? " is-half" : ""}`}>
-          <Field
-            setting={setting}
-            value={setting.id ? values[setting.id] : undefined}
-            onChange={(value) => setting.id && onChange(setting.id, value)}
-          />
+          <Field setting={setting} value={setting.id ? values[setting.id] : undefined} onChange={(value) => setting.id && onChange(setting.id, value)} />
         </div>
       ))}
     </div>
@@ -384,6 +384,10 @@ export function FieldGrid({
 }
 
 /** "Photo 1…8" as a list: only the used items, add, move, remove. */
+/** "Place on photo": the editor sets a hotspot's x/y by a click on the preview photo. */
+export type PlaceRequest = { x: string; y: string; label: string };
+const PlaceContext = createContext<((request: PlaceRequest) => void) | null>(null);
+
 function ListGroup({
   group,
   values,
@@ -489,6 +493,7 @@ function ListGroup({
             </div>
             {isOpen && (
               <div className="pve-list__body">
+                <PlaceButton item={item} label={`${noun} ${index + 1}`} />
                 <FieldGrid defs={item.settings} values={values} onChange={onChange} />
               </div>
             )}
@@ -518,12 +523,30 @@ function ListGroup({
 }
 
 /** The editor's settings: one Polaris card with a collapsible row per group. */
+/** For list items with a position (x_N / y_N): pick it by clicking the photo in the preview. */
+function PlaceButton({ item, label }: { item: { settings: SettingDef[] }; label: string }) {
+  const place = useContext(PlaceContext);
+  const x = item.settings.find((setting) => /^x_\d+$/.test(setting.id ?? ""))?.id;
+  const y = item.settings.find((setting) => /^y_\d+$/.test(setting.id ?? ""))?.id;
+  if (!place || !x || !y) return null;
+  return (
+    <div className="pve-place">
+      <s-button icon="location" onClick={() => place({ x, y, label })}>
+        Place on photo
+      </s-button>
+      <s-text color="subdued">Click the photo in the preview where this dot goes.</s-text>
+    </div>
+  );
+}
+
 export function SettingsForm({
   defs,
   values,
   onChange,
   onChangeMany,
   hideStyle = false,
+  hideIds,
+  onPlace,
 }: {
   defs: SettingDef[];
   values: Settings;
@@ -532,10 +555,15 @@ export function SettingsForm({
   onChangeMany?: (patch: Settings, label: string) => void;
   /** The "Style" group lives in the Design tab. */
   hideStyle?: boolean;
+  /** Settings not shown right now (e.g. Layout when the chosen design sets its own). */
+  hideIds?: string[];
+  /** Lets list items with x/y positions be placed by clicking the preview photo. */
+  onPlace?: (request: PlaceRequest) => void;
 }) {
+  const hiddenKey = (hideIds ?? []).join("|");
   const groups = useMemo(
-    () => groupSettings(defs).filter((group) => !(hideStyle && isStyleGroup(group.title))),
-    [defs, hideStyle],
+    () => groupSettings(defs, hiddenKey ? hiddenKey.split("|") : []).filter((group) => !(hideStyle && isStyleGroup(group.title))),
+    [defs, hideStyle, hiddenKey],
   );
   // Several groups can be open at once (the first one is open to start).
   const [open, setOpen] = useState<Set<string>>(() => new Set(groups[0] ? [groups[0].title] : []));
@@ -549,44 +577,49 @@ export function SettingsForm({
   const allOpen = groups.length > 1 && groups.every((group) => open.has(group.title));
   const many = onChangeMany ?? ((patch: Settings) => Object.entries(patch).forEach(([id, value]) => onChange(id, value)));
   return (
-    <s-section heading="Settings">
-      {groups.length > 1 && (
-        <s-button slot="secondary-actions" variant="tertiary" onClick={() => setOpen(allOpen ? new Set() : new Set(groups.map((group) => group.title)))}>
-          {allOpen ? "Collapse all" : "Expand all"}
-        </s-button>
-      )}
-      <div className="pve-rows">
-        {groups.map((group, index) => {
-          const isOpen = open.has(group.title);
-          const list = group.list;
-          const count = list
-            ? `${Math.max(1, list.items.reduce((last, item, at) => (hasContent(item, values) ? at + 1 : last), 0))} / ${list.items.length}`
-            : String(group.settings.filter((s) => s.id).length);
-          return (
-            <div key={group.title} className={`pve-row${isOpen ? " is-open" : ""}`}>
-              {index > 0 && <s-divider />}
-              <button type="button" className="pve-row__head" aria-expanded={isOpen} onClick={() => toggle(group.title)}>
-                <s-icon type={GROUP_ICON(group.title) as never} color="subdued" />
-                <span className="pve-row__title">
-                  <s-text type="strong">{group.title}</s-text>
-                </span>
-                <s-badge>{count}</s-badge>
-                <s-icon type={isOpen ? "chevron-up" : "chevron-down"} color="subdued" />
-              </button>
-              {isOpen && (
-                <div className="pve-row__body">
-                  {list ? (
-                    <ListGroup group={{ ...group, list }} values={values} onChange={onChange} onChangeMany={many} />
-                  ) : (
-                    <FieldGrid defs={group.settings} values={values} onChange={onChange} />
-                  )}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </s-section>
+    <PlaceContext.Provider value={onPlace ?? null}>
+      <s-section heading="Settings">
+        {groups.length > 1 && (
+          <s-button slot="secondary-actions" variant="tertiary" onClick={() => setOpen(allOpen ? new Set() : new Set(groups.map((group) => group.title)))}>
+            {allOpen ? "Collapse all" : "Expand all"}
+          </s-button>
+        )}
+        <div className="pve-rows">
+          {groups.map((group, index) => {
+            const isOpen = open.has(group.title);
+            const list = group.list;
+            const count = list
+              ? `${Math.max(
+                  1,
+                  list.items.reduce((last, item, at) => (hasContent(item, values) ? at + 1 : last), 0),
+                )} / ${list.items.length}`
+              : String(group.settings.filter((s) => s.id).length);
+            return (
+              <div key={group.title} className={`pve-row${isOpen ? " is-open" : ""}`}>
+                {index > 0 && <s-divider />}
+                <button type="button" className="pve-row__head" aria-expanded={isOpen} onClick={() => toggle(group.title)}>
+                  <s-icon type={GROUP_ICON(group.title) as never} color="subdued" />
+                  <span className="pve-row__title">
+                    <s-text type="strong">{group.title}</s-text>
+                  </span>
+                  <s-badge>{count}</s-badge>
+                  <s-icon type={isOpen ? "chevron-up" : "chevron-down"} color="subdued" />
+                </button>
+                {isOpen && (
+                  <div className="pve-row__body">
+                    {list ? (
+                      <ListGroup group={{ ...group, list }} values={values} onChange={onChange} onChangeMany={many} />
+                    ) : (
+                      <FieldGrid defs={group.settings} values={values} onChange={onChange} />
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </s-section>
+    </PlaceContext.Provider>
   );
 }
 
@@ -658,15 +691,7 @@ export function RangeField({
   );
 }
 
-function Field({
-  setting,
-  value,
-  onChange,
-}: {
-  setting: SettingDef;
-  value: unknown;
-  onChange: (value: unknown) => void;
-}) {
+function Field({ setting, value, onChange }: { setting: SettingDef; value: unknown; onChange: (value: unknown) => void }) {
   const label = setting.label ?? "";
   const info = setting.info ?? undefined;
 
@@ -690,7 +715,10 @@ function Field({
       );
     case "select": {
       const options = setting.options ?? [];
-      const icons = options.length > 4 && options.every((option) => hasIcon(option.value));
+      // Icon grids: every option has an icon, or an icon setting ("icon", "icon_3", "badge_icon"…)
+      // where a few options ("none", "info") have none and show as text tiles. All get Upload / Your files.
+      const withIcon = options.filter((option) => hasIcon(option.value)).length;
+      const icons = (options.length > 4 && withIcon === options.length) || (/(^|_)icon(_\d+)?$/.test(setting.id ?? "") && withIcon >= 2);
       if (icons) {
         return (
           <div className="pve-field">
@@ -706,9 +734,10 @@ function Field({
                   className={`pve-icons__item${value === option.value ? " is-on" : ""}`}
                   onClick={() => onChange(option.value)}
                 >
-                  <Icon name={option.value} size={18} />
+                  {hasIcon(option.value) ? <Icon name={option.value} size={18} /> : <span className="pve-icons__text">{option.label}</span>}
                 </button>
               ))}
+              <CustomIconTiles value={value} onChange={onChange} />
             </div>
             {info && <s-text color="subdued">{info}</s-text>}
           </div>
@@ -721,7 +750,10 @@ function Field({
             <Segmented
               label={label}
               value={String(value ?? "")}
-              options={options.map((option) => ({ value: option.value, label: option.label }))}
+              options={options.map((option) => ({
+                value: option.value,
+                label: option.label,
+              }))}
               onValue={(next) => next !== value && onChange(next)}
               fill
             />
@@ -767,34 +799,13 @@ function Field({
       );
     case "number":
       return (
-        <PolarisField
-          kind="number"
-          label={label}
-          value={String(value ?? "")}
-          details={info}
-          onValue={(next) => onChange(next === "" ? "" : Number(next))}
-        />
+        <PolarisField kind="number" label={label} value={String(value ?? "")} details={info} onValue={(next) => onChange(next === "" ? "" : Number(next))} />
       );
     case "image_picker":
     case "video":
-      return (
-        <div className="pve-media">
-          <span className="pve-media__thumb">
-            {value && setting.type === "image_picker" ? (
-              <s-thumbnail src={String(value)} alt="" size="small" />
-            ) : (
-              <s-icon type={setting.type === "video" ? "video" : "image"} color="subdued" />
-            )}
-          </span>
-          <PolarisField
-            label={label}
-            value={String(value ?? "")}
-            placeholder="https://cdn.shopify.com/…"
-            details={setting.info ?? "Paste a link to the file. In Shopify: Content → Files → copy link."}
-            onValue={(next) => onChange(next.trim())}
-          />
-        </div>
-      );
+      return <MediaField label={label} info={setting.info} kind={setting.type === "video" ? "video" : "image"} value={value} onChange={onChange} />;
+    case "url":
+      return <LinkField label={label} info={info} value={value} onChange={onChange} />;
     case "collection":
       return <ResourceField setting={setting} value={value} onChange={onChange} kind="collection" />;
     case "product":
@@ -811,6 +822,119 @@ function Field({
         />
       );
   }
+}
+
+/**
+ * Image and video settings, like the theme editor's: a preview box with
+ * "Select image" (Shopify Files picker with upload), Change / Remove, and
+ * "Use a link" for a file hosted elsewhere. The value is the file's url.
+ */
+function MediaField({
+  label,
+  info,
+  kind,
+  value,
+  onChange,
+}: {
+  label: string;
+  info?: string;
+  kind: FileKind;
+  value: unknown;
+  onChange: (value: unknown) => void;
+}) {
+  const url = typeof value === "string" ? value : "";
+  const [picking, setPicking] = useState(false);
+  const [linking, setLinking] = useState(false);
+  const closePicker = useCallback(() => setPicking(false), []);
+  const name = url ? decodeURIComponent(url.split("?")[0].split("/").pop() ?? "") : "";
+  const noun = kind === "video" ? "video" : "image";
+  return (
+    <div className="pve-field">
+      <s-text>{label}</s-text>
+      <div className={`pve-mpick${url ? " has-file" : ""}`}>
+        {url ? (
+          <>
+            <button type="button" className="pve-mpick__preview" title={`Change ${noun}`} onClick={() => setPicking(true)}>
+              {kind === "video" ? (
+                <video src={url} muted playsInline preload="metadata" />
+              ) : (
+                <img src={/cdn\.shopify\.com/.test(url) && !/\.svg(\?|$)/i.test(url) ? `${url}${url.includes("?") ? "&" : "?"}width=320` : url} alt="" />
+              )}
+            </button>
+            <div className="pve-mpick__meta">
+              <span className="pve-mpick__name" title={name}>
+                {name}
+              </span>
+              <s-stack direction="inline" gap="small-200">
+                <s-button onClick={() => setPicking(true)}>Change</s-button>
+                <s-button variant="tertiary" tone="critical" onClick={() => onChange("")}>
+                  Remove
+                </s-button>
+              </s-stack>
+            </div>
+          </>
+        ) : (
+          <div className="pve-mpick__empty">
+            <s-button onClick={() => setPicking(true)}>{`Select ${noun}`}</s-button>
+            <s-button variant="tertiary" onClick={() => setLinking((open) => !open)}>
+              Use a link
+            </s-button>
+          </div>
+        )}
+      </div>
+      {linking && !url && (
+        <PolarisField
+          label={`${noun === "video" ? "Video" : "Image"} link`}
+          value=""
+          placeholder="https://…"
+          details="A file hosted elsewhere. Shopify Files is faster and safer."
+          onValue={(next) => next.trim() && onChange(next.trim())}
+        />
+      )}
+      {info && <s-text color="subdued">{info}</s-text>}
+      {picking && <FilePicker kind={kind} current={url || null} onClose={closePicker} onPick={(next) => onChange(next)} />}
+    </div>
+  );
+}
+
+/**
+ * Link settings: type a link, or pick a product or collection with Shopify's own
+ * picker, or one of the store's standard pages. Stored as a store-relative path.
+ */
+const QUICK_LINKS = [
+  { label: "Home", url: "/" },
+  { label: "All products", url: "/collections/all" },
+  { label: "Cart", url: "/cart" },
+  { label: "Search", url: "/search" },
+];
+function LinkField({ label, info, value, onChange }: { label: string; info?: string; value: unknown; onChange: (value: unknown) => void }) {
+  const pick = async (type: "product" | "collection") => {
+    const selection = await shopify.resourcePicker({
+      type,
+      multiple: false,
+      action: "select",
+    });
+    const handle = (selection as unknown as { handle?: string }[] | undefined)?.[0]?.handle;
+    if (handle) onChange(`/${type === "product" ? "products" : "collections"}/${handle}`);
+  };
+  return (
+    <div className="pve-link">
+      <PolarisField label={label} value={String(value ?? "")} placeholder="/collections/all or https://…" details={info} onValue={(next) => onChange(next)} />
+      <div className="pve-link__pick">
+        <s-button variant="tertiary" icon="product" onClick={() => void pick("product")}>
+          Product
+        </s-button>
+        <s-button variant="tertiary" icon="collection" onClick={() => void pick("collection")}>
+          Collection
+        </s-button>
+        {QUICK_LINKS.map((link) => (
+          <s-button key={link.url} variant="tertiary" onClick={() => onChange(link.url)}>
+            {link.label}
+          </s-button>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 /** Collections and products are stored by handle (Liquid looks them up). */

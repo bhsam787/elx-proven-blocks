@@ -1,4 +1,4 @@
-/* Care & Use Guide: 3 to 5 numbered steps with icons ("Rinse warm · No
+/* Care & Use Guide: 3 to 12 numbered steps with icons ("Rinse warm · No
    dishwasher · Dry fully"), or a row of how-to-use facts. Starts as a closed
    dropdown by default (what won). Per product, the proven.care metafield
    ([{ icon, title, text }]) wins. Contract: docs/SECTION_CONTRACT.md */
@@ -36,6 +36,7 @@
       info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/>',
     };
     const icon = (name) =>
+      PS.iconImg(name) ||
       `<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${
         P[name] || P["check-circle"]
       }</svg>`;
@@ -51,10 +52,10 @@
     const steps = (
       Array.isArray(meta)
         ? meta.map((m) => (typeof m === "string" ? { title: m } : m))
-        : [1, 2, 3, 4, 5].map((i) => ({ icon: s[`icon_${i}`], title: s[`title_${i}`], text: s[`text_${i}`] }))
+        : Array.from({ length: 12 }, (_, i) => i + 1).map((i) => ({ icon: s[`icon_${i}`], title: s[`title_${i}`], text: s[`text_${i}`] }))
     )
       .filter((m) => m && m.title)
-      .slice(0, 6);
+      .slice(0, 12);
     if (!steps.length) return;
 
     PS.tokens(el, s);

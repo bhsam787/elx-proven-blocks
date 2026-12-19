@@ -135,22 +135,115 @@
       "info": "Three short reasons, shown under the checker. This block of reasons won on its own in testing."
     },
     {
+      "type": "header",
+      "content": "Reason 1"
+    },
+    {
       "type": "text",
       "id": "why_1",
-      "label": "Reason 1",
+      "label": "Reason",
       "default": "Made to the exact size and connection of the original"
+    },
+    {
+      "type": "header",
+      "content": "Reason 2"
     },
     {
       "type": "text",
       "id": "why_2",
-      "label": "Reason 2",
+      "label": "Reason",
       "default": "Checked against every model on the list"
+    },
+    {
+      "type": "header",
+      "content": "Reason 3"
     },
     {
       "type": "text",
       "id": "why_3",
-      "label": "Reason 3",
+      "label": "Reason",
       "default": "Unsure? Ask us and we'll find the right one for you"
+    },
+    {
+      "type": "header",
+      "content": "Reason 4"
+    },
+    {
+      "type": "text",
+      "id": "why_4",
+      "label": "Reason"
+    },
+    {
+      "type": "header",
+      "content": "Reason 5"
+    },
+    {
+      "type": "text",
+      "id": "why_5",
+      "label": "Reason"
+    },
+    {
+      "type": "header",
+      "content": "Reason 6"
+    },
+    {
+      "type": "text",
+      "id": "why_6",
+      "label": "Reason"
+    },
+    {
+      "type": "header",
+      "content": "Reason 7"
+    },
+    {
+      "type": "text",
+      "id": "why_7",
+      "label": "Reason"
+    },
+    {
+      "type": "header",
+      "content": "Reason 8"
+    },
+    {
+      "type": "text",
+      "id": "why_8",
+      "label": "Reason"
+    },
+    {
+      "type": "header",
+      "content": "Reason 9"
+    },
+    {
+      "type": "text",
+      "id": "why_9",
+      "label": "Reason"
+    },
+    {
+      "type": "header",
+      "content": "Reason 10"
+    },
+    {
+      "type": "text",
+      "id": "why_10",
+      "label": "Reason"
+    },
+    {
+      "type": "header",
+      "content": "Reason 11"
+    },
+    {
+      "type": "text",
+      "id": "why_11",
+      "label": "Reason"
+    },
+    {
+      "type": "header",
+      "content": "Reason 12"
+    },
+    {
+      "type": "text",
+      "id": "why_12",
+      "label": "Reason"
     },
     {
       "type": "header",

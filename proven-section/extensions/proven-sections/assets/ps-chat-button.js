@@ -22,13 +22,17 @@
       if (s[key] === false) return;
     }
 
-    // Opening hours, counted in the store's UTC offset.
+    // Opening hours, in the store's time zone (ctx.tz, IANA; DST included). Blank (admin preview): the browser's zone.
     let online = true;
     if (s.hours_enabled) {
-      const now = new Date(Date.now() + (Number(s.utc_offset) || 0) * 36e5);
+      const fmt = (timeZone) => new Intl.DateTimeFormat("en-US", { timeZone, weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" });
+      let f;
+      try { f = fmt(ctx.tz || PS.ctx?.tz || undefined); } catch { f = fmt(); }
+      const p = {};
+      for (const x of f.formatToParts(new Date())) p[x.type] = x.value;
       const [d0, d1] = String(s.days || "1-5").split("-").map(Number);
-      const day = now.getUTCDay();
-      const hour = now.getUTCHours() + now.getUTCMinutes() / 60;
+      const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday);
+      const hour = (Number(p.hour) % 24) + Number(p.minute) / 60;
       const from = Number(s.open_hour ?? 9);
       const to = Number(s.close_hour ?? 18);
       const inDays = d0 <= d1 ? day >= d0 && day <= d1 : day >= d0 || day <= d1;

@@ -704,3 +704,19 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+/* Spotlight with many reels: even last rows on phones; on wide columns the
+   lead reel spans two rows from 7 reels up (7 and 12 fill every row). */
+@container (max-width: 639px) {
+  .ps-reel.ps-look--spotlight .ps-reel__item:nth-child(3n + 2):nth-last-child(2),
+  .ps-reel.ps-look--spotlight .ps-reel__item:nth-child(3n):last-child {
+    grid-column: span 3;
+  }
+  .ps-reel.ps-look--spotlight .ps-reel__item:nth-child(3n + 2):last-child:not(:first-child) {
+    grid-column: 3 / span 2;
+  }
+}
+@container (min-width: 640px) {
+  .ps-reel.ps-look--spotlight .ps-reel__list:has(> :nth-child(7)) > .ps-reel__item:first-child {
+    grid-row: span 2;
+  }
+}

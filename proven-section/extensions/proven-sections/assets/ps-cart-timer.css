@@ -37,10 +37,10 @@
   letter-spacing: 0.02em;
 }
 
-/* Bar: solid colour, white text. */
+/* Bar: solid colour (the background colour, else the accent), white text. */
 .ps-hld--bar .ps-hld__box {
-  background: var(--ps-accent);
-  color: var(--ps-text, var(--ps-accent-ink));
+  background: var(--ps-bg, var(--ps-accent));
+  color: var(--ps-text, var(--ps-bar-ink, var(--ps-accent-ink)));
 }
 .ps-hld--bar .ps-hld__icon {
   color: currentColor;

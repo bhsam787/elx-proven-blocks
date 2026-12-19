@@ -22,6 +22,7 @@
     const layout = ["ribbon", "pill", "banner"].includes(s.layout) ? s.layout : "ribbon";
     el.classList.add("ps-ltd", `ps-ltd--${layout}`);
     if (last) el.classList.add("ps-ltd--last");
+    if (s.background_color) el.classList.add("ps-ltd--bg");
     const ICONS = {
       sparkle: '<path d="M12 3c.7 4.6 2.6 6.6 7 7.3v.1c-4.4.7-6.3 2.7-7 7.3h-.1c-.7-4.6-2.6-6.6-7-7.3v-.1c4.4-.7 6.4-2.7 7-7.3Z"/>',
       clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
@@ -29,7 +30,7 @@
       award: '<circle cx="12" cy="9" r="5.5"/><path d="m8.6 13.4-1.6 7.1 5-2.6 5 2.6-1.6-7.1"/>',
       fire: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.4 3.5-8.3.4 2 1.4 3 2.4 3.6C11.3 7 12.6 4.6 15 3c-.3 2.9.9 4.9 2.2 6.6 1 1.4 1.8 3 1.8 5.1 0 3.7-3.1 6.3-7 6.3Z"/>',
     };
-    const icon = `<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[last ? "clock" : s.icon] || ICONS.sparkle}</svg>`;
+    const icon = (!last && PS.iconImg(s.icon)) || `<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[last ? "clock" : s.icon] || ICONS.sparkle}</svg>`;
     const label = text(last ? s.last_label : s.label);
     const line = text(last ? s.last_line : s.line);
     el.innerHTML = `<div class="ps-ltd__box">
@@ -41,7 +42,7 @@
     const handle = text(s.collection);
     if (s.show_more === false || (!handle && !PS.preview)) return;
     const more = el.querySelector(".ps-ltd__more");
-    const count = Math.min(4, Math.max(1, Number(s.more_count) || 3));
+    const count = Math.min(12, Math.max(1, Number(s.more_count) || 3));
     const root = (ctx.routes?.root || "/").replace(/\/?$/, "/");
     const draw = (items) => {
       items = items.filter((item) => item.id !== ctx.product?.id).slice(0, count);
@@ -51,7 +52,9 @@
           (item) => `<li><a class="ps-ltd__card" href="${esc(item.url)}">${item.image ? `<img src="${esc(item.image)}" alt="" width="56" height="56" loading="lazy">` : '<span class="ps-ltd__ph"></span>'}<span class="ps-ltd__meta"><span class="ps-ltd__title">${esc(item.title)}</span><span class="ps-ltd__price">${esc(PS.money(item.price, ctx))}</span></span></a></li>`,
         )
         .join("")}</ul>`;
-      more.style.setProperty("--ps-ltd-n", Math.max(3, items.length));
+      // Columns: 3 or 4, whichever leaves no lone card on the last row.
+      const n = items.length;
+      more.style.setProperty("--ps-ltd-n", n <= 4 ? Math.max(3, n) : n % 4 === 0 || n % 4 === 3 || n % 3 === 1 ? 4 : 3);
       more.hidden = false;
       more.addEventListener("click", (event) => event.target.closest("a") && PS.track(data, "interact"));
     };

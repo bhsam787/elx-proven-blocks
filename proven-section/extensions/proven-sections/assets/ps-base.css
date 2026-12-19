@@ -117,3 +117,5 @@
 .shopify-app-block:has(> .ps-js:not(:has(> :not(script)))) {
   display: none;
 }
+/* Uploaded icons (Shopify Files) */
+.ps-icon--img { object-fit: contain; stroke: none; }

@@ -102,15 +102,19 @@
       "content": "Pick up to 6 products and place each dot on the photo: across is 0% at the left edge, 100% at the right; down is 0% at the top."
     },
     {
+      "type": "header",
+      "content": "Product 1"
+    },
+    {
       "type": "product",
       "id": "product_1",
-      "label": "Product 1",
+      "label": "Product",
       "info": "Blank: no dot."
     },
     {
       "type": "range",
       "id": "x_1",
-      "label": "Product 1: position across",
+      "label": "Position across",
       "min": 0,
       "max": 100,
       "step": 1,
@@ -120,7 +124,7 @@
     {
       "type": "range",
       "id": "y_1",
-      "label": "Product 1: position down",
+      "label": "Position down",
       "min": 0,
       "max": 100,
       "step": 1,
@@ -128,14 +132,18 @@
       "unit": "%"
     },
     {
+      "type": "header",
+      "content": "Product 2"
+    },
+    {
       "type": "product",
       "id": "product_2",
-      "label": "Product 2"
+      "label": "Product"
     },
     {
       "type": "range",
       "id": "x_2",
-      "label": "Product 2: position across",
+      "label": "Position across",
       "min": 0,
       "max": 100,
       "step": 1,
@@ -145,7 +153,7 @@
     {
       "type": "range",
       "id": "y_2",
-      "label": "Product 2: position down",
+      "label": "Position down",
       "min": 0,
       "max": 100,
       "step": 1,
@@ -153,14 +161,18 @@
       "unit": "%"
     },
     {
+      "type": "header",
+      "content": "Product 3"
+    },
+    {
       "type": "product",
       "id": "product_3",
-      "label": "Product 3"
+      "label": "Product"
     },
     {
       "type": "range",
       "id": "x_3",
-      "label": "Product 3: position across",
+      "label": "Position across",
       "min": 0,
       "max": 100,
       "step": 1,
@@ -170,7 +182,7 @@
     {
       "type": "range",
       "id": "y_3",
-      "label": "Product 3: position down",
+      "label": "Position down",
       "min": 0,
       "max": 100,
       "step": 1,
@@ -178,14 +190,18 @@
       "unit": "%"
     },
     {
+      "type": "header",
+      "content": "Product 4"
+    },
+    {
       "type": "product",
       "id": "product_4",
-      "label": "Product 4"
+      "label": "Product"
     },
     {
       "type": "range",
       "id": "x_4",
-      "label": "Product 4: position across",
+      "label": "Position across",
       "min": 0,
       "max": 100,
       "step": 1,
@@ -195,7 +211,7 @@
     {
       "type": "range",
       "id": "y_4",
-      "label": "Product 4: position down",
+      "label": "Position down",
       "min": 0,
       "max": 100,
       "step": 1,
@@ -203,14 +219,18 @@
       "unit": "%"
     },
     {
+      "type": "header",
+      "content": "Product 5"
+    },
+    {
       "type": "product",
       "id": "product_5",
-      "label": "Product 5"
+      "label": "Product"
     },
     {
       "type": "range",
       "id": "x_5",
-      "label": "Product 5: position across",
+      "label": "Position across",
       "min": 0,
       "max": 100,
       "step": 1,
@@ -220,7 +240,7 @@
     {
       "type": "range",
       "id": "y_5",
-      "label": "Product 5: position down",
+      "label": "Position down",
       "min": 0,
       "max": 100,
       "step": 1,
@@ -228,14 +248,18 @@
       "unit": "%"
     },
     {
+      "type": "header",
+      "content": "Product 6"
+    },
+    {
       "type": "product",
       "id": "product_6",
-      "label": "Product 6"
+      "label": "Product"
     },
     {
       "type": "range",
       "id": "x_6",
-      "label": "Product 6: position across",
+      "label": "Position across",
       "min": 0,
       "max": 100,
       "step": 1,
@@ -245,11 +269,185 @@
     {
       "type": "range",
       "id": "y_6",
-      "label": "Product 6: position down",
+      "label": "Position down",
       "min": 0,
       "max": 100,
       "step": 1,
       "default": 60,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Product 7"
+    },
+    {
+      "type": "product",
+      "id": "product_7",
+      "label": "Product"
+    },
+    {
+      "type": "range",
+      "id": "x_7",
+      "label": "Position across",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 30,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "y_7",
+      "label": "Position down",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 30,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Product 8"
+    },
+    {
+      "type": "product",
+      "id": "product_8",
+      "label": "Product"
+    },
+    {
+      "type": "range",
+      "id": "x_8",
+      "label": "Position across",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 70,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "y_8",
+      "label": "Position down",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 30,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Product 9"
+    },
+    {
+      "type": "product",
+      "id": "product_9",
+      "label": "Product"
+    },
+    {
+      "type": "range",
+      "id": "x_9",
+      "label": "Position across",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 30,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "y_9",
+      "label": "Position down",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 75,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Product 10"
+    },
+    {
+      "type": "product",
+      "id": "product_10",
+      "label": "Product"
+    },
+    {
+      "type": "range",
+      "id": "x_10",
+      "label": "Position across",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 70,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "y_10",
+      "label": "Position down",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 75,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Product 11"
+    },
+    {
+      "type": "product",
+      "id": "product_11",
+      "label": "Product"
+    },
+    {
+      "type": "range",
+      "id": "x_11",
+      "label": "Position across",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 20,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "y_11",
+      "label": "Position down",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 20,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Product 12"
+    },
+    {
+      "type": "product",
+      "id": "product_12",
+      "label": "Product"
+    },
+    {
+      "type": "range",
+      "id": "x_12",
+      "label": "Position across",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 80,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "y_12",
+      "label": "Position down",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 80,
       "unit": "%"
     },
     {

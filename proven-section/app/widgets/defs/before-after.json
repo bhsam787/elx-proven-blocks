@@ -345,6 +345,238 @@
     },
     {
       "type": "header",
+      "content": "Pair 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image_5",
+      "label": "Before photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image_5",
+      "label": "After photo"
+    },
+    {
+      "type": "text",
+      "id": "before_label_5",
+      "label": "Before label"
+    },
+    {
+      "type": "text",
+      "id": "after_label_5",
+      "label": "After label"
+    },
+    {
+      "type": "text",
+      "id": "caption_5",
+      "label": "Caption (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Pair 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image_6",
+      "label": "Before photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image_6",
+      "label": "After photo"
+    },
+    {
+      "type": "text",
+      "id": "before_label_6",
+      "label": "Before label"
+    },
+    {
+      "type": "text",
+      "id": "after_label_6",
+      "label": "After label"
+    },
+    {
+      "type": "text",
+      "id": "caption_6",
+      "label": "Caption (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Pair 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image_7",
+      "label": "Before photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image_7",
+      "label": "After photo"
+    },
+    {
+      "type": "text",
+      "id": "before_label_7",
+      "label": "Before label"
+    },
+    {
+      "type": "text",
+      "id": "after_label_7",
+      "label": "After label"
+    },
+    {
+      "type": "text",
+      "id": "caption_7",
+      "label": "Caption (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Pair 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image_8",
+      "label": "Before photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image_8",
+      "label": "After photo"
+    },
+    {
+      "type": "text",
+      "id": "before_label_8",
+      "label": "Before label"
+    },
+    {
+      "type": "text",
+      "id": "after_label_8",
+      "label": "After label"
+    },
+    {
+      "type": "text",
+      "id": "caption_8",
+      "label": "Caption (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Pair 9"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image_9",
+      "label": "Before photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image_9",
+      "label": "After photo"
+    },
+    {
+      "type": "text",
+      "id": "before_label_9",
+      "label": "Before label"
+    },
+    {
+      "type": "text",
+      "id": "after_label_9",
+      "label": "After label"
+    },
+    {
+      "type": "text",
+      "id": "caption_9",
+      "label": "Caption (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Pair 10"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image_10",
+      "label": "Before photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image_10",
+      "label": "After photo"
+    },
+    {
+      "type": "text",
+      "id": "before_label_10",
+      "label": "Before label"
+    },
+    {
+      "type": "text",
+      "id": "after_label_10",
+      "label": "After label"
+    },
+    {
+      "type": "text",
+      "id": "caption_10",
+      "label": "Caption (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Pair 11"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image_11",
+      "label": "Before photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image_11",
+      "label": "After photo"
+    },
+    {
+      "type": "text",
+      "id": "before_label_11",
+      "label": "Before label"
+    },
+    {
+      "type": "text",
+      "id": "after_label_11",
+      "label": "After label"
+    },
+    {
+      "type": "text",
+      "id": "caption_11",
+      "label": "Caption (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Pair 12"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image_12",
+      "label": "Before photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image_12",
+      "label": "After photo"
+    },
+    {
+      "type": "text",
+      "id": "before_label_12",
+      "label": "Before label"
+    },
+    {
+      "type": "text",
+      "id": "after_label_12",
+      "label": "After label"
+    },
+    {
+      "type": "text",
+      "id": "caption_12",
+      "label": "Caption (optional)"
+    },
+    {
+      "type": "header",
       "content": "Style"
     },
     {

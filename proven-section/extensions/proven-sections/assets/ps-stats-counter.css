@@ -76,7 +76,8 @@
   background: var(--ps-soft);
   color: var(--ps-accent);
 }
-.ps-num__icon svg {
+.ps-num__icon svg,
+.ps-num__icon img {
   width: 22px;
   height: 22px;
   fill: none;
@@ -337,6 +338,10 @@
   background: none;
   text-align: left;
 }
+.ps-js.ps-num.ps-look--ledger:not(.ps-num--div) .ps-num__list,
+.ps-js.ps-num.ps-look--ledger:not(.ps-num--div) .ps-num__stat {
+  border: 0;
+}
 .ps-js.ps-num.ps-look--ledger .ps-num__icon {
   display: none;
 }
@@ -455,5 +460,13 @@
   .ps-js.ps-num.ps-look--milestones.ps-num--center .ps-num__head {
     justify-items: start;
     text-align: left;
+  }
+}
+/* 7+ stats: two rows on wide columns (JS sets the column count); no
+   divider before the second row and no milestone line off the first row's end. */
+@container psnum (min-width: 861px) {
+  .ps-num--div.ps-num--row .ps-num__stat--r2::before,
+  .ps-js.ps-num.ps-look--milestones .ps-num__stat:has(+ .ps-num__stat--r2)::before {
+    display: none;
   }
 }

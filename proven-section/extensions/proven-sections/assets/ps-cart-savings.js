@@ -81,8 +81,9 @@
         return;
       }
       el.style.display = "";
-      const icon = ICONS[s.icon]
-        ? `<span class="ps-icon-badge ps-csv__badge"><svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[s.icon]}</svg></span>`
+      const img = PS.iconImg(s.icon);
+      const icon = img || ICONS[s.icon]
+        ? `<span class="ps-icon-badge ps-csv__badge">${img || `<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[s.icon]}</svg>`}</span>`
         : "";
       const msg = PS.esc(s.message || "{amount}").replace("{amount}", `<strong class="ps-csv__amount">${PS.esc(PS.money(total, ctx))}</strong>`);
       const list =

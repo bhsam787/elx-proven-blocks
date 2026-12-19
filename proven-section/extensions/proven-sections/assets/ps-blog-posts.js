@@ -11,7 +11,7 @@
     const k = (c) => ` class="ps-blog__${c.replace(/~/g, "ps-blog__")}"`;
     const handle = String(s.blog_handle || "news").trim().replace(/^\/?(blogs\/)?|\/$/g, "") || "news";
     const root = (ctx.routes?.root || "/").replace(/\/?$/, "/");
-    const count = Math.min(8, Math.max(2, Number(s.count) || 3));
+    const count = Math.min(12, Math.max(2, Number(s.count) || 3));
     const max = Number(s.excerpt_length) || 120;
     const layout = ["row", "featured"].includes(s.layout) ? s.layout : "grid";
     PS.tokens(el, s);
@@ -52,7 +52,7 @@
 
     const manual = () => {
       const out = [];
-      for (let i = 1; i <= 4; i++) {
+      for (let i = 1; i <= 12; i++) {
         const title = String(s[`post_title_${i}`] || "").trim();
         if (title) out.push({ title, url: s[`post_url_${i}`] || "", img: s[`post_image_${i}`] || "", text: s[`post_excerpt_${i}`] || "" });
       }

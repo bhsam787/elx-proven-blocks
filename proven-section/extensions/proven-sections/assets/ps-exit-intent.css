@@ -101,6 +101,10 @@
 .ps-exit__grid[data-count="2"] {
   --ps-exit-cols: 2;
 }
+/* 5-6 products: two even rows of 3 */
+.ps-exit__grid:is([data-count="5"], [data-count="6"]) {
+  --ps-exit-cols: 3;
+}
 .ps-exit__grid[data-count="1"] {
   --ps-exit-cols: 1;
   max-width: 240px;
@@ -342,6 +346,9 @@ html.ps-exit-lock body {
 }
 .ps-look--split .ps-exit__grid[data-count="4"] {
   --ps-exit-cols: 2;
+}
+.ps-look--split .ps-exit__grid:is([data-count="5"], [data-count="6"]) {
+  --ps-exit-cols: 3;
 }
 /* 2 x 2 square photos made the card taller than most screens */
 .ps-look--split .ps-exit__grid[data-count="4"] .ps-exit__media {
@@ -626,7 +633,7 @@ html.ps-exit-lock body {
   max-height: none;
 }
 @container (max-width: 640px) {
-  .ps-look--split .ps-exit__grid[data-count="4"] {
+  .ps-look--split .ps-exit__grid:is([data-count="4"], [data-count="5"], [data-count="6"]) {
     --ps-exit-cols: 1;
   }
 }
@@ -637,5 +644,11 @@ html.ps-exit-lock body {
   .ps-look--ranked .ps-exit__copy {
     grid-column: 1;
     grid-row: auto;
+  }
+}
+/* 5-6 products in rows of 3: shorter photos keep the popup compact */
+@container (min-width: 641px) {
+  :is(.ps-look--classic, .ps-look--split) .ps-exit__grid:is([data-count="5"], [data-count="6"]) .ps-exit__media {
+    aspect-ratio: 4 / 3;
   }
 }

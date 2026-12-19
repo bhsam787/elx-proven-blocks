@@ -39,7 +39,16 @@ async function render(el, data, PS) {
   const use = () => PS.track(data, "interact");
   const highlights = String(s.highlights || "").split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 6);
   const desc = s.show_description && p.description ? String(p.description).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "";
-  const swatch = (val, c = String(val).toLowerCase().replace(/\s+/g, "")) => (CSS.supports("color", c) ? c : "");
+  // Swatch colour: hex, CSS names, common apparel names; unknown: a neutral swatch.
+  const SW = { charcoal: "#36454f", sand: "#d6c4a1", cream: "#f3ead6", burgundy: "#7a1f2b", oatmeal: "#d9ccb4", stone: "#b5ab9c", camel: "#c19a6b", mustard: "#d9a514", rust: "#b4532a", sage: "#9caf88", taupe: "#8b7f74", ecru: "#e6dcc7", natural: "#e8dcc4", offwhite: "#f6f3ec", heather: "#b8b8b6", forest: "#2f4f3a", wine: "#6d2433", denim: "#3b5b85", mocha: "#7b5b47", blush: "#e8b4b0", mint: "#b4e3cd", nude: "#e3bc9a", bone: "#e8e1d3", espresso: "#4b3428", cognac: "#9a4a22", slate: "#5a6670" };
+  const swatch = (val) => {
+    const w = String(val).toLowerCase().trim().split(/[\s/&+,-]+/).filter(Boolean);
+    for (const c of [w.join(""), ...w]) {
+      const x = SW[c] || (/^[0-9a-f]{6}$/.test(c) ? `#${c}` : CSS.supports("color", c) && !/^(inherit|initial|unset|revert|currentcolor)$/.test(c) ? c : "");
+      if (x) return x;
+    }
+    return "#d9d6d0";
+  };
   // An available variant with this value and the other current choices?
   const avail = (o, val) => p.variants.some((x) => x.available && x[`option${o.i + 1}`] === val && opts.every((k) => k === o || x[`option${k.i + 1}`] === v[`option${k.i + 1}`]));
 

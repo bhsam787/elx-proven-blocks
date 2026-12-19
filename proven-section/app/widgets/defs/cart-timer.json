@@ -141,12 +141,12 @@
     {
       "type": "color",
       "id": "text_color",
-      "label": "Text (blank: theme text color, white on the bar)"
+      "label": "Text (blank: theme text color; on the bar, white or dark to match)"
     },
     {
       "type": "color",
       "id": "background_color",
-      "label": "Background of the soft box (blank: soft tint of the accent)"
+      "label": "Background (blank: the accent on the bar, a soft tint in the soft box)"
     },
     {
       "type": "range",

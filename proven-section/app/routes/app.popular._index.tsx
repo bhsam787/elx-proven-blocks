@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs, ShouldRevalidateFunction } from "react-router";
-import { useFetcher, useLoaderData, useSearchParams } from "react-router";
+import { useLoaderData, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { shopWithWidgets } from "../services/shop-data.server";
@@ -10,9 +10,18 @@ import {
   popularEntries,
   type EvidenceLevel,
 } from "../sections/research";
-import { GOALS, PAGES } from "../sections/catalog";
+import { GOALS, goalLabel } from "../sections/catalog";
+import { FIT_PAGES, fitPageParam, pagesOf } from "../sections/pages";
 import { SUMMARY } from "../sections/proof";
+import { matchSection, searchTerms, sectionSearchFields } from "../sections/search";
 import { LevelChip, SectionCard } from "../sections/ui";
+import { useSavedSections } from "../sections/useSaved";
+import {
+  BAR_ICONS,
+  GOAL_LOOK,
+  SegmentBar,
+  type BarItem,
+} from "../components/SegmentBar";
 import { SearchField, SelectField } from "../sections/popular-ui";
 import { PageHero } from "../components/PageHero";
 
@@ -45,16 +54,25 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     where: { shop: session.shop },
   });
   if (form.get("intent") === "toggle-save" && sectionId) {
-    const existing = await prisma.savedSection.findUnique({
-      where: { shopId_sectionId: { shopId: shop.id, sectionId } },
-    });
-    if (existing)
-      await prisma.savedSection.delete({ where: { id: existing.id } });
-    else
-      await prisma.savedSection.create({
-        data: { shopId: shop.id, sectionId },
+    // "save" = the state the merchant wants (1/0), so repeated or crossed requests can't flip it twice.
+    // Without it (old clients): toggle.
+    const want = form.get("save");
+    const key = { shopId_sectionId: { shopId: shop.id, sectionId } };
+    const on =
+      want === "1" || want === "0"
+        ? want === "1"
+        : !(await prisma.savedSection.findUnique({ where: key }));
+    if (on)
+      await prisma.savedSection.upsert({
+        where: key,
+        create: { shopId: shop.id, sectionId },
+        update: {},
       });
-    return { ok: true, saved: !existing };
+    else
+      await prisma.savedSection.deleteMany({
+        where: { shopId: shop.id, sectionId },
+      });
+    return { ok: true, saved: on };
   }
   return { ok: false };
 };
@@ -77,7 +95,6 @@ export default function PopularSections() {
   const { entries, inUse, saved, winningTests } =
     useLoaderData<typeof loader>();
   const [params, setParams] = useSearchParams();
-  const fetcher = useFetcher<typeof action>();
   const [query, setQuery] = useState("");
   // Desktop / Mobile previews, shared with the library (one remembered choice).
   const [view, setView] = useState<"desktop" | "mobile">("desktop");
@@ -98,17 +115,13 @@ export default function PopularSections() {
     }
   };
   const goal = params.get("goal");
-  const page = params.get("page");
+  const page = fitPageParam(params.get("page"));
   const level = params.get("level") as EvidenceLevel | null;
   const onlySaved = params.get("saved") === "1";
   const sort = (params.get("sort") as Sort) || "popular";
 
-  const pendingId = fetcher.formData?.get("sectionId");
-  const savedSet = new Set(saved);
-  if (pendingId) {
-    if (savedSet.has(String(pendingId))) savedSet.delete(String(pendingId));
-    else savedSet.add(String(pendingId));
-  }
+  // The heart flips at once; the server catches up (BUG-005).
+  const { savedSet, toggle: toggleSave } = useSavedSections(saved);
 
   /** Sets a filter to exactly this value (selects), unlike `set`, which toggles. */
   const setOnly = (key: string, value: string | null) => {
@@ -125,18 +138,15 @@ export default function PopularSections() {
     setParams(next, { replace: true, preventScrollReset: true });
   };
 
+  const terms = useMemo(() => searchTerms(query), [query]);
   const shown = useMemo(() => {
-    const needle = query.trim().toLowerCase();
     const list = entries.filter(
       (entry) =>
         (!goal || entry.goal === goal) &&
-        (!page || entry.page === page) &&
+        (!page || pagesOf(entry).includes(page)) &&
         (!level || entry.research.level === level) &&
         (!onlySaved || savedSet.has(entry.id)) &&
-        (!needle ||
-          `${entry.name} ${entry.tagline} ${entry.pitch} ${entry.research.hook}`
-            .toLowerCase()
-            .includes(needle)),
+        Boolean(matchSection(sectionSearchFields(entry), terms)),
     );
     const byAdds = (a: (typeof list)[number], b: (typeof list)[number]) =>
       adds(b.research.popularity.stat) - adds(a.research.popularity.stat);
@@ -148,12 +158,59 @@ export default function PopularSections() {
           LEVEL_RANK[a.research.level] - LEVEL_RANK[b.research.level],
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [entries, goal, page, level, onlySaved, query, sort, saved, pendingId]);
+  }, [entries, goal, page, level, onlySaved, terms, sort, savedSet]);
 
   const countBy = (key: "goal" | "page", value: string) =>
     entries.filter((entry) => entry[key] === value).length;
   const countLevel = (value: EvidenceLevel) =>
     entries.filter((entry) => entry.research.level === value).length;
+
+  /** Goal bar: one item at a time; a goal clears Saved and the other way round (same as the library). */
+  const browse = (key: "goal" | "saved", value: string | null) => {
+    const next = new URLSearchParams(params);
+    ["goal", "saved"].forEach((name) => next.delete(name));
+    if (value !== null && params.get(key) !== value) next.set(key, value);
+    setParams(next, { replace: true, preventScrollReset: true });
+  };
+  const barItems: BarItem[] = [
+    {
+      key: "all",
+      label: "All sections",
+      count: entries.length,
+      color: GOAL_LOOK.all.color,
+      path: GOAL_LOOK.all.icon,
+      active: !goal && !onlySaved,
+      onPick: () => browse("goal", null),
+    },
+    ...GOALS.filter((item) => countBy("goal", item) > 0).map((item) => {
+      const look = GOAL_LOOK[item] ?? GOAL_LOOK.all;
+      return {
+        key: `goal:${item}`,
+        label: goalLabel(item),
+        count: countBy("goal", item),
+        color: look.color,
+        path: look.icon,
+        active: goal === item,
+        onPick: () => browse("goal", item),
+      };
+    }),
+    {
+      key: "list:saved",
+      label: "Saved",
+      count: savedSet.size,
+      color: "#303030",
+      path: BAR_ICONS.saved,
+      active: onlySaved,
+      onPick: () => browse("saved", "1"),
+    },
+  ];
+  const heading = goal
+    ? goalLabel(goal)
+    : onlySaved
+      ? "Saved"
+      : level
+        ? LEVEL_LABEL[level]
+        : "All sections";
 
   return (
     <s-page heading="Popular sections" inlineSize="large">
@@ -241,65 +298,32 @@ export default function PopularSections() {
         </s-section>
 
         <s-section padding="base" accessibilityLabel="Filter sections">
-          <s-query-container>
-            <s-stack gap="base">
+          <s-stack gap="base">
+            <s-query-container>
               <s-grid
-                gridTemplateColumns="@container (inline-size <= 720px) 1fr, 1fr auto auto"
-                gap="base"
-                alignItems="center"
+                gridTemplateColumns="@container (inline-size <= 760px) 1fr, 2fr 1fr 1fr 1fr"
+                gap="small-200"
+                alignItems="end"
               >
                 <SearchField value={query} onValue={setQuery} />
-                <s-button-group accessibilityLabel="Preview on">
-                  {(["desktop", "mobile"] as const).map((item) => (
-                    <s-press-button
-                      key={item}
-                      slot="secondary-actions"
-                      icon={item === "desktop" ? "desktop" : "mobile"}
-                      pressed={view === item || undefined}
-                      onClick={() => chooseView(item)}
-                    >
-                      {item === "desktop" ? "Desktop" : "Mobile"}
-                    </s-press-button>
-                  ))}
-                </s-button-group>
-                <s-press-button
-                  icon="heart"
-                  pressed={onlySaved || undefined}
-                  onClick={() => set("saved", "1")}
-                >
-                  Saved ({saved.length})
-                </s-press-button>
-              </s-grid>
-              <s-grid
-                gridTemplateColumns="@container (inline-size <= 720px) 1fr 1fr, 1fr 1fr 1fr 1fr"
-                gap="base"
-              >
-                <SelectField
-                  label="Goal"
-                  value={goal ?? ""}
-                  onValue={(value) => setOnly("goal", value || null)}
-                  options={[
-                    { value: "", label: `All goals (${entries.length})` },
-                    ...GOALS.filter((item) => countBy("goal", item) > 0).map(
-                      (item) => ({
-                        value: item,
-                        label: `${item} (${countBy("goal", item)})`,
-                      }),
-                    ),
-                  ]}
-                />
                 <SelectField
                   label="Page"
                   value={page ?? ""}
                   onValue={(value) => setOnly("page", value || null)}
                   options={[
-                    { value: "", label: "All pages" },
-                    ...PAGES.filter((item) => countBy("page", item) > 0).map(
-                      (item) => ({
-                        value: item,
-                        label: `${item} (${countBy("page", item)})`,
-                      }),
-                    ),
+                    { value: "", label: `All pages (${entries.length})` },
+                    ...FIT_PAGES.map((item) => ({
+                      id: item.id,
+                      label: item.label,
+                      count: entries.filter((entry) =>
+                        pagesOf(entry).includes(item.id),
+                      ).length,
+                    }))
+                      .filter((item) => item.count > 0)
+                      .map((item) => ({
+                        value: item.id,
+                        label: `${item.label} (${item.count})`,
+                      })),
                   ]}
                 />
                 <SelectField
@@ -321,19 +345,23 @@ export default function PopularSections() {
                     setOnly("sort", value === "popular" ? null : value)
                   }
                   options={[
-                    { value: "popular", label: "Most popular" },
-                    { value: "evidence", label: "Strongest evidence" },
+                    { value: "popular", label: "Sort: Most popular" },
+                    { value: "evidence", label: "Sort: Strongest evidence" },
                   ]}
                 />
               </s-grid>
-              <s-stack
-                direction="inline"
-                gap="base"
-                alignItems="center"
-                justifyContent="space-between"
-              >
+            </s-query-container>
+            <SegmentBar items={barItems} />
+            <s-stack
+              direction="inline"
+              gap="small-200"
+              alignItems="center"
+              justifyContent="space-between"
+            >
+              <s-stack direction="inline" gap="small-200" alignItems="center">
                 <s-text color="subdued">
-                  Showing <s-text type="strong">{shown.length}</s-text> of{" "}
+                  <s-text type="strong">{heading}</s-text> · Showing{" "}
+                  <s-text type="strong">{shown.length}</s-text> of{" "}
                   {entries.length} sections
                 </s-text>
                 {(goal || page || level || onlySaved || query) && (
@@ -356,8 +384,21 @@ export default function PopularSections() {
                   </s-button>
                 )}
               </s-stack>
+              <s-button-group gap="none" accessibilityLabel="Preview on">
+                {(["desktop", "mobile"] as const).map((item) => (
+                  <s-press-button
+                    key={item}
+                    slot="secondary-actions"
+                    icon={item === "desktop" ? "desktop" : "mobile"}
+                    pressed={view === item || undefined}
+                    onClick={() => chooseView(item)}
+                  >
+                    {item === "desktop" ? "Desktop" : "Mobile"}
+                  </s-press-button>
+                ))}
+              </s-button-group>
             </s-stack>
-          </s-query-container>
+          </s-stack>
         </s-section>
 
         {shown.length ? (
@@ -372,13 +413,10 @@ export default function PopularSections() {
                 index={index}
                 inUse={inUse[entry.id] ?? 0}
                 device={view}
+                terms={terms}
+                matchExcerpt={matchSection(sectionSearchFields(entry), terms)?.excerpt ?? null}
                 saved={savedSet.has(entry.id)}
-                onToggleSave={() =>
-                  fetcher.submit(
-                    { intent: "toggle-save", sectionId: entry.id },
-                    { method: "post" },
-                  )
-                }
+                onToggleSave={() => toggleSave(entry.id)}
               />
             ))}
           </div>
