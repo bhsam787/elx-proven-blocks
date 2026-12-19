@@ -1000,6 +1000,9 @@ export default function WidgetEditor() {
                   Show my real menu
                 </s-button>
               )}
+              <s-button variant="secondary" icon="split" href={`/app/ab-tests?example=0&focus=${widget.id}`}>
+                Set up A/B test
+              </s-button>
               <s-button
                 variant="tertiary"
                 icon="refresh"
