@@ -100,6 +100,8 @@
     opacity: 1;
     visibility: visible;
     transform: none;
+    flex: none;
+    white-space: nowrap;
     padding-inline: 22px;
   }
   .ps-bar--inline .ps-bar__msg + .ps-bar__msg {

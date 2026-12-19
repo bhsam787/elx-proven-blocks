@@ -36,41 +36,124 @@
       "default": "In short"
     },
     {
-      "type": "textarea",
-      "id": "point_1",
-      "label": "Point 1",
-      "default": "",
-      "info": "Blank points: the box takes them from the article (a \"Key takeaways\" list, or the first line of each part)."
-    },
-    {
-      "type": "textarea",
-      "id": "point_2",
-      "label": "Point 2",
-      "default": ""
-    },
-    {
-      "type": "textarea",
-      "id": "point_3",
-      "label": "Point 3",
-      "default": ""
-    },
-    {
-      "type": "textarea",
-      "id": "point_4",
-      "label": "Point 4",
-      "default": ""
-    },
-    {
-      "type": "textarea",
-      "id": "point_5",
-      "label": "Point 5",
-      "default": ""
-    },
-    {
       "type": "checkbox",
       "id": "auto_points",
       "label": "Take points from the article when the ones above are blank",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "Point 1"
+    },
+    {
+      "type": "textarea",
+      "id": "point_1",
+      "label": "Point",
+      "default": "",
+      "info": "Blank points: the box takes them from the article (a \"Key takeaways\" list, or the first line of each part)."
+    },
+    {
+      "type": "header",
+      "content": "Point 2"
+    },
+    {
+      "type": "textarea",
+      "id": "point_2",
+      "label": "Point",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Point 3"
+    },
+    {
+      "type": "textarea",
+      "id": "point_3",
+      "label": "Point",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Point 4"
+    },
+    {
+      "type": "textarea",
+      "id": "point_4",
+      "label": "Point",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Point 5"
+    },
+    {
+      "type": "textarea",
+      "id": "point_5",
+      "label": "Point",
+      "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Point 6"
+    },
+    {
+      "type": "textarea",
+      "id": "point_6",
+      "label": "Point"
+    },
+    {
+      "type": "header",
+      "content": "Point 7"
+    },
+    {
+      "type": "textarea",
+      "id": "point_7",
+      "label": "Point"
+    },
+    {
+      "type": "header",
+      "content": "Point 8"
+    },
+    {
+      "type": "textarea",
+      "id": "point_8",
+      "label": "Point"
+    },
+    {
+      "type": "header",
+      "content": "Point 9"
+    },
+    {
+      "type": "textarea",
+      "id": "point_9",
+      "label": "Point"
+    },
+    {
+      "type": "header",
+      "content": "Point 10"
+    },
+    {
+      "type": "textarea",
+      "id": "point_10",
+      "label": "Point"
+    },
+    {
+      "type": "header",
+      "content": "Point 11"
+    },
+    {
+      "type": "textarea",
+      "id": "point_11",
+      "label": "Point"
+    },
+    {
+      "type": "header",
+      "content": "Point 12"
+    },
+    {
+      "type": "textarea",
+      "id": "point_12",
+      "label": "Point"
     },
     {
       "type": "header",

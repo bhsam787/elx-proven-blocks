@@ -453,6 +453,17 @@ summary.ps-why__head::-webkit-details-marker {
   .ps-why.ps-why--bento .ps-why__item:first-child:last-child {
     grid-column: 1 / -1;
   }
+  /* Five or more: rows of four after the big tiles; the last row is filled. */
+  .ps-why.ps-why--bento .ps-why__item:nth-child(n + 5):last-child {
+    grid-column: span 1;
+  }
+  .ps-why.ps-why--bento .ps-why__item:nth-child(4n + 5):last-child {
+    grid-column: 1 / -1;
+  }
+  .ps-why.ps-why--bento .ps-why__items:has(> :nth-child(4n + 6):last-child) > .ps-why__item:nth-last-child(-n + 2),
+  .ps-why.ps-why--bento .ps-why__item:nth-child(4n + 7):last-child {
+    grid-column: span 2;
+  }
   .ps-why.ps-why--split .ps-why__box,
   .ps-why.ps-why--split .ps-why__fold {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);

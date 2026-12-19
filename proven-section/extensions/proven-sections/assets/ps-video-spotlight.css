@@ -201,13 +201,19 @@ button.ps-video__play:hover {
   gap: 0;
 }
 .ps-video--overlay .ps-video__media,
-.ps-video--overlay .ps-video__copy {
+.ps-video--overlay .ps-video__copy,
+.ps-video--overlay .ps-video__inner::before {
   grid-area: 1 / 1;
+}
+/* The frame keeps its shape via ::before and grows (never widens) when long copy needs room. */
+.ps-video--overlay .ps-video__inner::before {
+  content: "";
+  aspect-ratio: 16 / 9;
 }
 .ps-video--overlay .ps-video__media {
   align-self: stretch;
   order: 0;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: auto;
 }
 .ps-video--overlay .ps-video__media::after {
   content: "";
@@ -293,6 +299,22 @@ button.ps-video__play:hover {
   max-width: 960px;
   margin-top: 6px;
 }
+/* Five or more points: up to four per row, a short last row centred. */
+@container (min-width: 750px) {
+  .ps-video--cinema .ps-video__points:has(> :nth-child(5)) {
+    --ps-c: 4;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .ps-video--cinema .ps-video__points:has(> :is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child) {
+    --ps-c: 3;
+  }
+  .ps-video--cinema .ps-video__points:has(> :nth-child(5)) > li {
+    box-sizing: border-box;
+    flex: 0 0 calc((100% - (var(--ps-c) - 1) * 10px) / var(--ps-c));
+  }
+}
 .ps-video--cinema .ps-video__points:empty {
   display: none;
 }
@@ -357,7 +379,7 @@ button.ps-video__play:hover {
   height: 56px;
 }
 @container (max-width: 749px) {
-  .ps-video--overlay .ps-video__media {
+  .ps-video--overlay .ps-video__inner::before {
     aspect-ratio: 4 / 5;
   }
   .ps-video--cinema .ps-video__points li {

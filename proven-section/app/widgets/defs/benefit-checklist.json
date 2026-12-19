@@ -463,6 +463,790 @@
     },
     {
       "type": "header",
+      "content": "Benefit 5"
+    },
+    {
+      "type": "select",
+      "id": "icon_5",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_5",
+      "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Description"
+    },
+    {
+      "type": "header",
+      "content": "Benefit 6"
+    },
+    {
+      "type": "select",
+      "id": "icon_6",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_6",
+      "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Description"
+    },
+    {
+      "type": "header",
+      "content": "Benefit 7"
+    },
+    {
+      "type": "select",
+      "id": "icon_7",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_7",
+      "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "text_7",
+      "label": "Description"
+    },
+    {
+      "type": "header",
+      "content": "Benefit 8"
+    },
+    {
+      "type": "select",
+      "id": "icon_8",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_8",
+      "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "text_8",
+      "label": "Description"
+    },
+    {
+      "type": "header",
+      "content": "Benefit 9"
+    },
+    {
+      "type": "select",
+      "id": "icon_9",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_9",
+      "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "Description"
+    },
+    {
+      "type": "header",
+      "content": "Benefit 10"
+    },
+    {
+      "type": "select",
+      "id": "icon_10",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_10",
+      "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "text_10",
+      "label": "Description"
+    },
+    {
+      "type": "header",
+      "content": "Benefit 11"
+    },
+    {
+      "type": "select",
+      "id": "icon_11",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_11",
+      "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "text_11",
+      "label": "Description"
+    },
+    {
+      "type": "header",
+      "content": "Benefit 12"
+    },
+    {
+      "type": "select",
+      "id": "icon_12",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_12",
+      "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "text_12",
+      "label": "Description"
+    },
+    {
+      "type": "header",
       "content": "Style"
     },
     {

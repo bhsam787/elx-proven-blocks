@@ -857,6 +857,346 @@
     },
     {
       "type": "header",
+      "content": "Ingredient 9"
+    },
+    {
+      "type": "text",
+      "id": "name_9",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "benefit_9",
+      "label": "What it does (short)"
+    },
+    {
+      "type": "textarea",
+      "id": "detail_9",
+      "label": "More detail (optional)"
+    },
+    {
+      "type": "text",
+      "id": "amount_9",
+      "label": "Percentage or amount (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_9",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "feather",
+          "label": "Feather (soft)"
+        },
+        {
+          "value": "drop",
+          "label": "Drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun"
+        },
+        {
+          "value": "snow",
+          "label": "Snowflake"
+        },
+        {
+          "value": "flame",
+          "label": "Flame (warm)"
+        },
+        {
+          "value": "recycle",
+          "label": "Recycle"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "flask",
+          "label": "Flask"
+        },
+        {
+          "value": "wheat",
+          "label": "Grain"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 10"
+    },
+    {
+      "type": "text",
+      "id": "name_10",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "benefit_10",
+      "label": "What it does (short)"
+    },
+    {
+      "type": "textarea",
+      "id": "detail_10",
+      "label": "More detail (optional)"
+    },
+    {
+      "type": "text",
+      "id": "amount_10",
+      "label": "Percentage or amount (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_10",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "feather",
+          "label": "Feather (soft)"
+        },
+        {
+          "value": "drop",
+          "label": "Drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun"
+        },
+        {
+          "value": "snow",
+          "label": "Snowflake"
+        },
+        {
+          "value": "flame",
+          "label": "Flame (warm)"
+        },
+        {
+          "value": "recycle",
+          "label": "Recycle"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "flask",
+          "label": "Flask"
+        },
+        {
+          "value": "wheat",
+          "label": "Grain"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 11"
+    },
+    {
+      "type": "text",
+      "id": "name_11",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "benefit_11",
+      "label": "What it does (short)"
+    },
+    {
+      "type": "textarea",
+      "id": "detail_11",
+      "label": "More detail (optional)"
+    },
+    {
+      "type": "text",
+      "id": "amount_11",
+      "label": "Percentage or amount (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_11",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "feather",
+          "label": "Feather (soft)"
+        },
+        {
+          "value": "drop",
+          "label": "Drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun"
+        },
+        {
+          "value": "snow",
+          "label": "Snowflake"
+        },
+        {
+          "value": "flame",
+          "label": "Flame (warm)"
+        },
+        {
+          "value": "recycle",
+          "label": "Recycle"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "flask",
+          "label": "Flask"
+        },
+        {
+          "value": "wheat",
+          "label": "Grain"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "header",
+      "content": "Ingredient 12"
+    },
+    {
+      "type": "text",
+      "id": "name_12",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "benefit_12",
+      "label": "What it does (short)"
+    },
+    {
+      "type": "textarea",
+      "id": "detail_12",
+      "label": "More detail (optional)"
+    },
+    {
+      "type": "text",
+      "id": "amount_12",
+      "label": "Percentage or amount (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_12",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "feather",
+          "label": "Feather (soft)"
+        },
+        {
+          "value": "drop",
+          "label": "Drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun"
+        },
+        {
+          "value": "snow",
+          "label": "Snowflake"
+        },
+        {
+          "value": "flame",
+          "label": "Flame (warm)"
+        },
+        {
+          "value": "recycle",
+          "label": "Recycle"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "flask",
+          "label": "Flask"
+        },
+        {
+          "value": "wheat",
+          "label": "Grain"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "header",
       "content": "Free from"
     },
     {
@@ -1160,6 +1500,44 @@
       "id": "fact_dv_10",
       "label": "% daily value (optional)",
       "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Fact 11"
+    },
+    {
+      "type": "text",
+      "id": "fact_label_11",
+      "label": "Label"
+    },
+    {
+      "type": "text",
+      "id": "fact_amount_11",
+      "label": "Amount"
+    },
+    {
+      "type": "text",
+      "id": "fact_dv_11",
+      "label": "% daily value (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Fact 12"
+    },
+    {
+      "type": "text",
+      "id": "fact_label_12",
+      "label": "Label"
+    },
+    {
+      "type": "text",
+      "id": "fact_amount_12",
+      "label": "Amount"
+    },
+    {
+      "type": "text",
+      "id": "fact_dv_12",
+      "label": "% daily value (optional)"
     },
     {
       "type": "header",

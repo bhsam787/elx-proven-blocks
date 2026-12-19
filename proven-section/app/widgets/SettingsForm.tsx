@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { CustomIconTiles } from "./CustomIcon";
 import { Icon, hasIcon } from "../components/Icon";
 import type { SettingDef, Settings } from "./registry";
 
@@ -252,9 +253,11 @@ interface Group {
 }
 
 /** Splits the definition at its "header" entries into groups. */
-function groupSettings(defs: SettingDef[]): Group[] {
+function groupSettings(defs: SettingDef[], hidden: string[] = []): Group[] {
   const groups: Group[] = [];
   for (const setting of defs) {
+    // "Design style" (look) is picked in the Design card above the form, not here.
+    if (setting.id === "look" || (setting.id && hidden.includes(setting.id))) continue;
     if (setting.type === "header") groups.push({ title: setting.content ?? "", settings: [] });
     else {
       if (!groups.length) groups.push({ title: "Content", settings: [] });
@@ -502,6 +505,7 @@ export function SettingsForm({
   onChange,
   onChangeMany,
   hideStyle = false,
+  hideIds,
 }: {
   defs: SettingDef[];
   values: Settings;
@@ -510,10 +514,13 @@ export function SettingsForm({
   onChangeMany?: (patch: Settings, label: string) => void;
   /** The "Style" group lives in the Design tab. */
   hideStyle?: boolean;
+  /** Settings not shown right now (e.g. Layout when the chosen design sets its own). */
+  hideIds?: string[];
 }) {
+  const hiddenKey = (hideIds ?? []).join("|");
   const groups = useMemo(
-    () => groupSettings(defs).filter((group) => !(hideStyle && isStyleGroup(group.title))),
-    [defs, hideStyle],
+    () => groupSettings(defs, hiddenKey ? hiddenKey.split("|") : []).filter((group) => !(hideStyle && isStyleGroup(group.title))),
+    [defs, hideStyle, hiddenKey],
   );
   // Several groups can be open at once (the first one is open to start).
   const [open, setOpen] = useState<Set<string>>(() => new Set(groups[0] ? [groups[0].title] : []));
@@ -668,7 +675,12 @@ function Field({
       );
     case "select": {
       const options = setting.options ?? [];
-      const icons = options.length > 4 && options.every((option) => hasIcon(option.value));
+      // Icon grids: every option has an icon, or an icon setting ("icon", "icon_3", "badge_icon"…)
+      // where a few options ("none", "info") have none and show as text tiles. All get Upload / Your files.
+      const withIcon = options.filter((option) => hasIcon(option.value)).length;
+      const icons =
+        (options.length > 4 && withIcon === options.length) ||
+        (/(^|_)icon(_\d+)?$/.test(setting.id ?? "") && withIcon >= 2);
       if (icons) {
         return (
           <div className="pve-field">
@@ -684,9 +696,10 @@ function Field({
                   className={`pve-icons__item${value === option.value ? " is-on" : ""}`}
                   onClick={() => onChange(option.value)}
                 >
-                  <Icon name={option.value} size={18} />
+                  {hasIcon(option.value) ? <Icon name={option.value} size={18} /> : <span className="pve-icons__text">{option.label}</span>}
                 </button>
               ))}
+              <CustomIconTiles value={value} onChange={onChange} />
             </div>
             {info && <s-text color="subdued">{info}</s-text>}
           </div>

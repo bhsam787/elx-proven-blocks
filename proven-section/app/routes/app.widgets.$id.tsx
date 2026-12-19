@@ -12,8 +12,7 @@ import { pct, proofFor } from "../sections/proof";
 import { researchFor } from "../sections/research";
 import { LevelChip } from "../sections/ui";
 import { cleanSettings, defaultSettings, translatableIds, WIDGET_DEFS, type Settings } from "../widgets/registry";
-import { STYLE_PRESETS, activePreset, applyPreset } from "../widgets/presets";
-import { FieldGrid, PolarisField, PolarisSelect, Press, Segmented, SettingsForm, styleDefs } from "../widgets/SettingsForm";
+import { FieldGrid, PolarisField, PolarisSelect, Segmented, SettingsForm, styleDefs } from "../widgets/SettingsForm";
 import { DevicePreview } from "../components/DevicePreview";
 import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } from "../components/ElxGuide";
 import { lineFor, lineForSetting } from "../components/guideLine";
@@ -24,7 +23,8 @@ import { cleanPlacement, PAGE_TYPES, effectivePlacement, PLACE_KEY, placementOf,
 import { PlacementPanel } from "../widgets/PlacementPanel";
 import { DesignPanel, type DesignPart } from "../widgets/DesignPanel";
 import { DesignPicker } from "../widgets/DesignPicker";
-import { applyTemplate } from "../widgets/templates";
+import { applyTemplate, designsFor } from "../widgets/templates";
+import { layoutIgnored } from "../widgets/layoutIgnored";
 
 /** A section part's class (BEM element), the only selectors the Design tab styles. */
 const PART_CLASS = /^ps-[a-z0-9-]+__[a-z0-9-]+$/;
@@ -643,6 +643,16 @@ export default function WidgetEditor() {
       { method: "post", action: "/app/api/preview", encType: "application/json" },
     );
 
+  /** Back to the settings that won the tests (keeps the Design tab's styles and the placement). */
+  const resetToDefaults = () => {
+    setSettings((current) => ({
+      ...defaultSettings(widget.type),
+      ...(current[DESIGN_KEY] ? { [DESIGN_KEY]: current[DESIGN_KEY] } : {}),
+      ...(current[PLACE_KEY] ? { [PLACE_KEY]: current[PLACE_KEY] } : {}),
+    }));
+    setGuideLine(lineFor("Back to the settings that won the tests", "Proven defaults", "celebrate"));
+  };
+
   return (
     <s-page heading={name || "Section"} inlineSize="large">
       <s-link slot="breadcrumb-actions" href="/app/widgets">
@@ -769,46 +779,22 @@ export default function WidgetEditor() {
                     setSettings((current) => applyTemplate(current, template));
                     setGuideLine(lineFor(`${template.name} design`, "Design", "dance"));
                   }}
+                  onReset={resetToDefaults}
                 />
-                <s-section heading="Quick styles">
-                  <s-button
-                    slot="secondary-actions"
-                    variant="tertiary"
-                    onClick={() => {
-                      setSettings((current) => ({
-                        ...defaultSettings(widget.type),
-                        ...(current[DESIGN_KEY] ? { [DESIGN_KEY]: current[DESIGN_KEY] } : {}),
-                        ...(current[PLACE_KEY] ? { [PLACE_KEY]: current[PLACE_KEY] } : {}),
-                      }));
-                      setGuideLine(lineFor("Back to the settings that won the tests", "Proven defaults", "celebrate"));
-                    }}
-                    accessibilityLabel="Reset to proven defaults: back to the settings that won the tests"
-                  >
-                    Reset to proven defaults
-                  </s-button>
-                  <div className="pve-presets" role="group" aria-label="Quick styles">
-                    {STYLE_PRESETS.map((preset) => (
-                      <Press
-                        key={preset.id}
-                        pressed={activePreset(settings) === preset.id}
-                        accessibilityLabel={`${preset.label} look`}
-                        onPress={() => {
-                          setSettings((current) => applyPreset(current, preset.values));
-                          setGuideLine(lineFor(`${preset.label} look`, "Quick style", "dance"));
-                        }}
-                      >
-                        <span className="pve-swatch" style={{ background: preset.swatch[0] }}>
-                          <i style={{ background: preset.swatch[1] }} />
-                        </span>
-                        {preset.label}
-                      </Press>
-                    ))}
-                  </div>
-                </s-section>
+                {!designsFor(widget.type, defaultSettings(widget.type)).length && (
+                  // Sections without designs (Bundle picker) still get the reset.
+                  <s-section heading="Proven defaults">
+                    <s-button slot="secondary-actions" variant="tertiary" onClick={resetToDefaults}>
+                      Reset to proven defaults
+                    </s-button>
+                    <s-paragraph color="subdued">Go back to the settings that won the tests.</s-paragraph>
+                  </s-section>
+                )}
                 <SettingsForm
                   defs={defs}
                   values={settings}
                   hideStyle
+                  hideIds={layoutIgnored(widget.type, settings.look) ? ["layout"] : undefined}
                   onChangeMany={(patch, label) => {
                     setSettings((current) => ({ ...current, ...patch }));
                     setGuideLine(lineFor(label, "Content", "point"));

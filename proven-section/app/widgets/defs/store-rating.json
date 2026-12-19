@@ -118,12 +118,12 @@
     },
     {
       "type": "header",
-      "content": "Reviews"
+      "content": "Review 1"
     },
     {
       "type": "textarea",
       "id": "quote_1",
-      "label": "Review 1 (blank: hidden)",
+      "label": "Review",
       "default": "Ordered on Monday, arrived on Wednesday. Lovely quality and the fit is perfect."
     },
     {
@@ -133,9 +133,13 @@
       "default": "Sophie M."
     },
     {
+      "type": "header",
+      "content": "Review 2"
+    },
+    {
       "type": "textarea",
       "id": "quote_2",
-      "label": "Review 2 (blank: hidden)",
+      "label": "Review",
       "default": "Friendly service and an easy exchange when I needed another size. Will order again."
     },
     {
@@ -145,9 +149,13 @@
       "default": "Daniel K."
     },
     {
+      "type": "header",
+      "content": "Review 3"
+    },
+    {
       "type": "textarea",
       "id": "quote_3",
-      "label": "Review 3 (blank: hidden)",
+      "label": "Review",
       "default": "Exactly as described and beautifully packed. My third order here and never disappointed."
     },
     {
@@ -155,6 +163,132 @@
       "id": "name_3",
       "label": "Name",
       "default": "Laura P."
+    },
+    {
+      "type": "header",
+      "content": "Review 4"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_4",
+      "label": "Review"
+    },
+    {
+      "type": "text",
+      "id": "name_4",
+      "label": "Name"
+    },
+    {
+      "type": "header",
+      "content": "Review 5"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_5",
+      "label": "Review"
+    },
+    {
+      "type": "text",
+      "id": "name_5",
+      "label": "Name"
+    },
+    {
+      "type": "header",
+      "content": "Review 6"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_6",
+      "label": "Review"
+    },
+    {
+      "type": "text",
+      "id": "name_6",
+      "label": "Name"
+    },
+    {
+      "type": "header",
+      "content": "Review 7"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_7",
+      "label": "Review"
+    },
+    {
+      "type": "text",
+      "id": "name_7",
+      "label": "Name"
+    },
+    {
+      "type": "header",
+      "content": "Review 8"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_8",
+      "label": "Review"
+    },
+    {
+      "type": "text",
+      "id": "name_8",
+      "label": "Name"
+    },
+    {
+      "type": "header",
+      "content": "Review 9"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_9",
+      "label": "Review"
+    },
+    {
+      "type": "text",
+      "id": "name_9",
+      "label": "Name"
+    },
+    {
+      "type": "header",
+      "content": "Review 10"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_10",
+      "label": "Review"
+    },
+    {
+      "type": "text",
+      "id": "name_10",
+      "label": "Name"
+    },
+    {
+      "type": "header",
+      "content": "Review 11"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_11",
+      "label": "Review"
+    },
+    {
+      "type": "text",
+      "id": "name_11",
+      "label": "Name"
+    },
+    {
+      "type": "header",
+      "content": "Review 12"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_12",
+      "label": "Review"
+    },
+    {
+      "type": "text",
+      "id": "name_12",
+      "label": "Name"
     },
     {
       "type": "header",

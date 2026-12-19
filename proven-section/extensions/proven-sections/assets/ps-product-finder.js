@@ -47,7 +47,7 @@
               `<li><a class="ps-fnd__tile${tile.image ? " ps-fnd__tile--image" : ""}" href="${PS.esc(tile.link)}">${
                 tile.image
                   ? `<img src="${PS.esc(tile.image)}" alt="" width="400" height="400" loading="lazy">`
-                  : `<span class="ps-icon-badge ps-fnd__icon">${svg(ICONS[tile.icon] || ICONS.sparkle)}</span>`
+                  : `<span class="ps-icon-badge ps-fnd__icon">${(PS.iconImg && PS.iconImg(tile.icon)) || svg(ICONS[tile.icon] || ICONS.sparkle)}</span>`
               }<span class="ps-fnd__label">${PS.esc(tile.label)}</span><span class="ps-fnd__go">${arrow}</span></a></li>`,
           )
           .join("")}</ul>`,

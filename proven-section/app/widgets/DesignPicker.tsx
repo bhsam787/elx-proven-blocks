@@ -49,12 +49,15 @@ export function DesignPicker({
   settings,
   defaults,
   onApply,
+  onReset,
 }: {
   type: string;
   sectionName: string;
   settings: Settings;
   defaults: Settings;
   onApply: (design: SectionTemplate) => void;
+  /** "Reset to proven defaults" in the card's header. */
+  onReset?: () => void;
 }) {
   const designs = designsFor(type, defaults);
   const [thumbs, setThumbs] = useState<Record<string, string | null> | null>(null);
@@ -81,6 +84,16 @@ export function DesignPicker({
 
   return (
     <s-section heading="Design">
+      {onReset && (
+        <s-button
+          slot="secondary-actions"
+          variant="tertiary"
+          onClick={onReset}
+          accessibilityLabel="Reset to proven defaults: back to the settings that won the tests"
+        >
+          Reset to proven defaults
+        </s-button>
+      )}
       <s-button slot="secondary-actions" variant="tertiary" icon="maximize" commandFor={modalId} command="--show">
         Browse designs
       </s-button>

@@ -1,11 +1,11 @@
-/* Bento Gallery: 3-8 photo tiles in a mixed-size grid. Each pattern has a
+/* Bento Gallery: 3-12 photo tiles in a mixed-size grid. Each pattern has a
    gap-free template (grid-template-areas) per tile count; phones get two
    columns (first tile wide, odd last tile wide) or a swipe row. */
 (window.PSQ = window.PSQ || []).push(["bento-gallery", (el, data, PS) => {
   const { s, ctx } = data;
   const esc = PS.esc;
   const tiles = [];
-  for (let i = 1; i <= 8; i++) {
+  for (let i = 1; i <= 12; i++) {
     const g = (k) => String(s[`${k}_${i}`] ?? "").trim();
     if (g("image")) tiles.push({ img: g("image"), c: g("caption"), u: g("link"), l: g("label"), alt: g("alt") });
   }
@@ -16,7 +16,7 @@
     `ps-bn--m-${s.phone_layout === "row" ? "row" : "grid"}`, `ps-bn--a-${s.header_align === "center" ? "center" : "left"}`);
   if (s.hover_zoom !== false) el.classList.add("ps-bn--zoom");
   if (n < 1) {
-    if (ctx.design || PS.preview) el.innerHTML = `<p class="ps-bn__empty">Add 3 to 8 photos in the ELX - Proven Section app.</p>`;
+    if (ctx.design || PS.preview) el.innerHTML = `<p class="ps-bn__empty">Add 3 to 12 photos in the ELX - Proven Section app.</p>`;
     return;
   }
   // Rows of tile letters (a = tile 1), 4 columns, for 3..8 tiles. "big-right" mirrors "big-left".
@@ -30,6 +30,12 @@
   let rows;
   if (n < 3) rows = n === 1 ? ["aaaa"] : ["aabb"];
   else rows = list[Math.min(n, 8) - 3].split(" ");
+  // 9-12 tiles: extra rows of up to 4 under the 8-tile pattern.
+  for (let i = 8; i < n; i += 4) {
+    const k = Math.min(4, n - i);
+    rows.push([0, 1, 2, 3].map((c) => String.fromCharCode(97 + i + Math.min(k - 1, Math.floor((c * k) / 4)))).join(""));
+  }
+  el.style.setProperty("--ps-bn-per", Math.ceil((n - 1) / Math.ceil((n - 1) / 6)));
   if (pat === "big-right") rows = rows.map((r) => [...r].reverse().join(""));
   const areas = (r) => r.map((x) => `"${[...x].join(" ")}"`).join(" ");
   el.style.setProperty("--ps-bn-areas", areas(rows));

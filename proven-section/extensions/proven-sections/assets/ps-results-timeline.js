@@ -16,8 +16,8 @@
     }
     let steps = Array.isArray(meta)
       ? meta.map((m) => ({ label: m.label || m.when || "", title: m.title || "", text: m.text || "" }))
-      : [1, 2, 3, 4, 5].map((i) => ({ label: s[`label_${i}`] || "", title: s[`title_${i}`] || "", text: s[`text_${i}`] || "" }));
-    steps = steps.filter((m) => m.label || m.title).slice(0, 6);
+      : Array.from({ length: 12 }, (_, i) => i + 1).map((i) => ({ label: s[`label_${i}`] || "", title: s[`title_${i}`] || "", text: s[`text_${i}`] || "" }));
+    steps = steps.filter((m) => m.label || m.title).slice(0, 12);
     if (!steps.length) return;
 
     PS.tokens(el, s);

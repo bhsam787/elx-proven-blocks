@@ -215,6 +215,254 @@
     },
     {
       "type": "header",
+      "content": "Seal 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Seal image",
+      "info": "The certificate or award logo. Without an image a simple seal icon is shown."
+    },
+    {
+      "type": "text",
+      "id": "caption_5",
+      "label": "Caption (blank: hidden)"
+    },
+    {
+      "type": "textarea",
+      "id": "text_5",
+      "label": "What it means"
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Learn more link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "tag_5",
+      "label": "Only on products tagged (blank: all)",
+      "info": "e.g. “seal:tuv” to show this seal on some products only."
+    },
+    {
+      "type": "header",
+      "content": "Seal 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Seal image",
+      "info": "The certificate or award logo. Without an image a simple seal icon is shown."
+    },
+    {
+      "type": "text",
+      "id": "caption_6",
+      "label": "Caption (blank: hidden)"
+    },
+    {
+      "type": "textarea",
+      "id": "text_6",
+      "label": "What it means"
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Learn more link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "tag_6",
+      "label": "Only on products tagged (blank: all)",
+      "info": "e.g. “seal:tuv” to show this seal on some products only."
+    },
+    {
+      "type": "header",
+      "content": "Seal 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Seal image",
+      "info": "The certificate or award logo. Without an image a simple seal icon is shown."
+    },
+    {
+      "type": "text",
+      "id": "caption_7",
+      "label": "Caption (blank: hidden)"
+    },
+    {
+      "type": "textarea",
+      "id": "text_7",
+      "label": "What it means"
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Learn more link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "tag_7",
+      "label": "Only on products tagged (blank: all)",
+      "info": "e.g. “seal:tuv” to show this seal on some products only."
+    },
+    {
+      "type": "header",
+      "content": "Seal 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Seal image",
+      "info": "The certificate or award logo. Without an image a simple seal icon is shown."
+    },
+    {
+      "type": "text",
+      "id": "caption_8",
+      "label": "Caption (blank: hidden)"
+    },
+    {
+      "type": "textarea",
+      "id": "text_8",
+      "label": "What it means"
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Learn more link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "tag_8",
+      "label": "Only on products tagged (blank: all)",
+      "info": "e.g. “seal:tuv” to show this seal on some products only."
+    },
+    {
+      "type": "header",
+      "content": "Seal 9"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Seal image",
+      "info": "The certificate or award logo. Without an image a simple seal icon is shown."
+    },
+    {
+      "type": "text",
+      "id": "caption_9",
+      "label": "Caption (blank: hidden)"
+    },
+    {
+      "type": "textarea",
+      "id": "text_9",
+      "label": "What it means"
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Learn more link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "tag_9",
+      "label": "Only on products tagged (blank: all)",
+      "info": "e.g. “seal:tuv” to show this seal on some products only."
+    },
+    {
+      "type": "header",
+      "content": "Seal 10"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Seal image",
+      "info": "The certificate or award logo. Without an image a simple seal icon is shown."
+    },
+    {
+      "type": "text",
+      "id": "caption_10",
+      "label": "Caption (blank: hidden)"
+    },
+    {
+      "type": "textarea",
+      "id": "text_10",
+      "label": "What it means"
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Learn more link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "tag_10",
+      "label": "Only on products tagged (blank: all)",
+      "info": "e.g. “seal:tuv” to show this seal on some products only."
+    },
+    {
+      "type": "header",
+      "content": "Seal 11"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Seal image",
+      "info": "The certificate or award logo. Without an image a simple seal icon is shown."
+    },
+    {
+      "type": "text",
+      "id": "caption_11",
+      "label": "Caption (blank: hidden)"
+    },
+    {
+      "type": "textarea",
+      "id": "text_11",
+      "label": "What it means"
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Learn more link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "tag_11",
+      "label": "Only on products tagged (blank: all)",
+      "info": "e.g. “seal:tuv” to show this seal on some products only."
+    },
+    {
+      "type": "header",
+      "content": "Seal 12"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Seal image",
+      "info": "The certificate or award logo. Without an image a simple seal icon is shown."
+    },
+    {
+      "type": "text",
+      "id": "caption_12",
+      "label": "Caption (blank: hidden)"
+    },
+    {
+      "type": "textarea",
+      "id": "text_12",
+      "label": "What it means"
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Learn more link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "tag_12",
+      "label": "Only on products tagged (blank: all)",
+      "info": "e.g. “seal:tuv” to show this seal on some products only."
+    },
+    {
+      "type": "header",
       "content": "Story layout"
     },
     {

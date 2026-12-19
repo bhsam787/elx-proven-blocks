@@ -231,6 +231,7 @@ a.ps-bn__tile:focus-visible .ps-bn__media { outline: 3px solid var(--ps-accent);
 .ps-bn.ps-look--spotlight .ps-bn__grid { display: flex; flex-wrap: wrap; overflow: visible; padding: 0; }
 .ps-bn.ps-look--spotlight .ps-bn__item { flex: 1 1 0; min-width: 104px; }
 .ps-bn.ps-look--spotlight .ps-bn__item:first-child { flex-basis: 100%; }
+.ps-bn.ps-look--spotlight .ps-bn__grid:has(> :nth-child(8)) .ps-bn__item:not(:first-child) { flex: 1 0 calc((100% - (var(--ps-bn-per, 6) - 1) * var(--ps-bn-gap)) / var(--ps-bn-per, 6)); }
 .ps-bn.ps-look--spotlight .ps-bn__media { aspect-ratio: 4 / 5; }
 .ps-bn.ps-look--spotlight .ps-bn__item:first-child .ps-bn__media { aspect-ratio: 21 / 9; }
 .ps-bn.ps-look--spotlight .ps-bn__item:not(:first-child) .ps-bn__caption { font-size: 0.88em; }

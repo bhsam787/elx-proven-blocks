@@ -239,6 +239,10 @@
 .ps-reviews--spotlight .ps-reviews__card:only-child {
   grid-column: 1 / -1;
 }
+/* An even count from four up leaves one card alone in the last row: it takes the full width. */
+.ps-reviews--spotlight .ps-reviews__list:has(> :nth-child(2n + 4):last-child) > .ps-reviews__card:last-child {
+  grid-column: 1 / -1;
+}
 .ps-reviews--spotlight .ps-reviews__card:first-child::before {
   content: "\201C";
   position: absolute;

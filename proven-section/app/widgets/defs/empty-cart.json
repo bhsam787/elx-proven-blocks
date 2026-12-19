@@ -10,10 +10,22 @@
       "id": "look",
       "label": "Design style",
       "options": [
-        { "value": "classic", "label": "Classic" },
-        { "value": "hero", "label": "Split hero" },
-        { "value": "list", "label": "Compact list" },
-        { "value": "spotlight", "label": "Spotlight" }
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "hero",
+          "label": "Split hero"
+        },
+        {
+          "value": "list",
+          "label": "Compact list"
+        },
+        {
+          "value": "spotlight",
+          "label": "Spotlight"
+        }
       ],
       "default": "classic"
     },
@@ -235,6 +247,158 @@
     {
       "type": "image_picker",
       "id": "link_image_4",
+      "label": "Image (photo tiles)"
+    },
+    {
+      "type": "header",
+      "content": "Link 5"
+    },
+    {
+      "type": "text",
+      "id": "link_label_5",
+      "label": "Label"
+    },
+    {
+      "type": "url",
+      "id": "link_url_5",
+      "label": "Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "link_image_5",
+      "label": "Image (photo tiles)"
+    },
+    {
+      "type": "header",
+      "content": "Link 6"
+    },
+    {
+      "type": "text",
+      "id": "link_label_6",
+      "label": "Label"
+    },
+    {
+      "type": "url",
+      "id": "link_url_6",
+      "label": "Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "link_image_6",
+      "label": "Image (photo tiles)"
+    },
+    {
+      "type": "header",
+      "content": "Link 7"
+    },
+    {
+      "type": "text",
+      "id": "link_label_7",
+      "label": "Label"
+    },
+    {
+      "type": "url",
+      "id": "link_url_7",
+      "label": "Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "link_image_7",
+      "label": "Image (photo tiles)"
+    },
+    {
+      "type": "header",
+      "content": "Link 8"
+    },
+    {
+      "type": "text",
+      "id": "link_label_8",
+      "label": "Label"
+    },
+    {
+      "type": "url",
+      "id": "link_url_8",
+      "label": "Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "link_image_8",
+      "label": "Image (photo tiles)"
+    },
+    {
+      "type": "header",
+      "content": "Link 9"
+    },
+    {
+      "type": "text",
+      "id": "link_label_9",
+      "label": "Label"
+    },
+    {
+      "type": "url",
+      "id": "link_url_9",
+      "label": "Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "link_image_9",
+      "label": "Image (photo tiles)"
+    },
+    {
+      "type": "header",
+      "content": "Link 10"
+    },
+    {
+      "type": "text",
+      "id": "link_label_10",
+      "label": "Label"
+    },
+    {
+      "type": "url",
+      "id": "link_url_10",
+      "label": "Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "link_image_10",
+      "label": "Image (photo tiles)"
+    },
+    {
+      "type": "header",
+      "content": "Link 11"
+    },
+    {
+      "type": "text",
+      "id": "link_label_11",
+      "label": "Label"
+    },
+    {
+      "type": "url",
+      "id": "link_url_11",
+      "label": "Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "link_image_11",
+      "label": "Image (photo tiles)"
+    },
+    {
+      "type": "header",
+      "content": "Link 12"
+    },
+    {
+      "type": "text",
+      "id": "link_label_12",
+      "label": "Label"
+    },
+    {
+      "type": "url",
+      "id": "link_url_12",
+      "label": "Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "link_image_12",
       "label": "Image (photo tiles)"
     },
     {

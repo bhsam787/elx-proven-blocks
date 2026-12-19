@@ -970,6 +970,979 @@
     },
     {
       "type": "header",
+      "content": "Slide 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_6",
+      "label": "Phone photo (optional)"
+    },
+    {
+      "type": "video",
+      "id": "video_6",
+      "label": "Background video (optional)"
+    },
+    {
+      "type": "text",
+      "id": "alt_6",
+      "label": "Photo description (for screen readers)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_6",
+      "label": "Small line above the headline"
+    },
+    {
+      "type": "text",
+      "id": "heading_6",
+      "label": "Headline"
+    },
+    {
+      "type": "textarea",
+      "id": "text_6",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label_6",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "button_url_6",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button2_label_6",
+      "label": "Second button text (optional)"
+    },
+    {
+      "type": "url",
+      "id": "button2_url_6",
+      "label": "Second button link"
+    },
+    {
+      "type": "select",
+      "id": "position_6",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-center",
+          "label": "Top center"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "middle-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "middle-center",
+          "label": "Middle center"
+        },
+        {
+          "value": "middle-right",
+          "label": "Middle right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        }
+      ],
+      "default": "middle-left"
+    },
+    {
+      "type": "select",
+      "id": "focus_6",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top of the photo"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom of the photo"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "text_color_6",
+      "label": "Text colour",
+      "default": "#1d2420"
+    },
+    {
+      "type": "range",
+      "id": "overlay_6",
+      "label": "Shade over the photo",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 0,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Slide 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_7",
+      "label": "Phone photo (optional)"
+    },
+    {
+      "type": "video",
+      "id": "video_7",
+      "label": "Background video (optional)"
+    },
+    {
+      "type": "text",
+      "id": "alt_7",
+      "label": "Photo description (for screen readers)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_7",
+      "label": "Small line above the headline"
+    },
+    {
+      "type": "text",
+      "id": "heading_7",
+      "label": "Headline"
+    },
+    {
+      "type": "textarea",
+      "id": "text_7",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label_7",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "button_url_7",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button2_label_7",
+      "label": "Second button text (optional)"
+    },
+    {
+      "type": "url",
+      "id": "button2_url_7",
+      "label": "Second button link"
+    },
+    {
+      "type": "select",
+      "id": "position_7",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-center",
+          "label": "Top center"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "middle-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "middle-center",
+          "label": "Middle center"
+        },
+        {
+          "value": "middle-right",
+          "label": "Middle right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        }
+      ],
+      "default": "middle-left"
+    },
+    {
+      "type": "select",
+      "id": "focus_7",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top of the photo"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom of the photo"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "text_color_7",
+      "label": "Text colour",
+      "default": "#1d2420"
+    },
+    {
+      "type": "range",
+      "id": "overlay_7",
+      "label": "Shade over the photo",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 0,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Slide 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_8",
+      "label": "Phone photo (optional)"
+    },
+    {
+      "type": "video",
+      "id": "video_8",
+      "label": "Background video (optional)"
+    },
+    {
+      "type": "text",
+      "id": "alt_8",
+      "label": "Photo description (for screen readers)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_8",
+      "label": "Small line above the headline"
+    },
+    {
+      "type": "text",
+      "id": "heading_8",
+      "label": "Headline"
+    },
+    {
+      "type": "textarea",
+      "id": "text_8",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label_8",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "button_url_8",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button2_label_8",
+      "label": "Second button text (optional)"
+    },
+    {
+      "type": "url",
+      "id": "button2_url_8",
+      "label": "Second button link"
+    },
+    {
+      "type": "select",
+      "id": "position_8",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-center",
+          "label": "Top center"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "middle-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "middle-center",
+          "label": "Middle center"
+        },
+        {
+          "value": "middle-right",
+          "label": "Middle right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        }
+      ],
+      "default": "middle-left"
+    },
+    {
+      "type": "select",
+      "id": "focus_8",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top of the photo"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom of the photo"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "text_color_8",
+      "label": "Text colour",
+      "default": "#1d2420"
+    },
+    {
+      "type": "range",
+      "id": "overlay_8",
+      "label": "Shade over the photo",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 0,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Slide 9"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_9",
+      "label": "Phone photo (optional)"
+    },
+    {
+      "type": "video",
+      "id": "video_9",
+      "label": "Background video (optional)"
+    },
+    {
+      "type": "text",
+      "id": "alt_9",
+      "label": "Photo description (for screen readers)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_9",
+      "label": "Small line above the headline"
+    },
+    {
+      "type": "text",
+      "id": "heading_9",
+      "label": "Headline"
+    },
+    {
+      "type": "textarea",
+      "id": "text_9",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label_9",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "button_url_9",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button2_label_9",
+      "label": "Second button text (optional)"
+    },
+    {
+      "type": "url",
+      "id": "button2_url_9",
+      "label": "Second button link"
+    },
+    {
+      "type": "select",
+      "id": "position_9",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-center",
+          "label": "Top center"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "middle-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "middle-center",
+          "label": "Middle center"
+        },
+        {
+          "value": "middle-right",
+          "label": "Middle right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        }
+      ],
+      "default": "middle-left"
+    },
+    {
+      "type": "select",
+      "id": "focus_9",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top of the photo"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom of the photo"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "text_color_9",
+      "label": "Text colour",
+      "default": "#1d2420"
+    },
+    {
+      "type": "range",
+      "id": "overlay_9",
+      "label": "Shade over the photo",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 0,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Slide 10"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_10",
+      "label": "Phone photo (optional)"
+    },
+    {
+      "type": "video",
+      "id": "video_10",
+      "label": "Background video (optional)"
+    },
+    {
+      "type": "text",
+      "id": "alt_10",
+      "label": "Photo description (for screen readers)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_10",
+      "label": "Small line above the headline"
+    },
+    {
+      "type": "text",
+      "id": "heading_10",
+      "label": "Headline"
+    },
+    {
+      "type": "textarea",
+      "id": "text_10",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label_10",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "button_url_10",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button2_label_10",
+      "label": "Second button text (optional)"
+    },
+    {
+      "type": "url",
+      "id": "button2_url_10",
+      "label": "Second button link"
+    },
+    {
+      "type": "select",
+      "id": "position_10",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-center",
+          "label": "Top center"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "middle-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "middle-center",
+          "label": "Middle center"
+        },
+        {
+          "value": "middle-right",
+          "label": "Middle right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        }
+      ],
+      "default": "middle-left"
+    },
+    {
+      "type": "select",
+      "id": "focus_10",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top of the photo"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom of the photo"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "text_color_10",
+      "label": "Text colour",
+      "default": "#1d2420"
+    },
+    {
+      "type": "range",
+      "id": "overlay_10",
+      "label": "Shade over the photo",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 0,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Slide 11"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_11",
+      "label": "Phone photo (optional)"
+    },
+    {
+      "type": "video",
+      "id": "video_11",
+      "label": "Background video (optional)"
+    },
+    {
+      "type": "text",
+      "id": "alt_11",
+      "label": "Photo description (for screen readers)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_11",
+      "label": "Small line above the headline"
+    },
+    {
+      "type": "text",
+      "id": "heading_11",
+      "label": "Headline"
+    },
+    {
+      "type": "textarea",
+      "id": "text_11",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label_11",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "button_url_11",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button2_label_11",
+      "label": "Second button text (optional)"
+    },
+    {
+      "type": "url",
+      "id": "button2_url_11",
+      "label": "Second button link"
+    },
+    {
+      "type": "select",
+      "id": "position_11",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-center",
+          "label": "Top center"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "middle-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "middle-center",
+          "label": "Middle center"
+        },
+        {
+          "value": "middle-right",
+          "label": "Middle right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        }
+      ],
+      "default": "middle-left"
+    },
+    {
+      "type": "select",
+      "id": "focus_11",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top of the photo"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom of the photo"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "text_color_11",
+      "label": "Text colour",
+      "default": "#1d2420"
+    },
+    {
+      "type": "range",
+      "id": "overlay_11",
+      "label": "Shade over the photo",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 0,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Slide 12"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_12",
+      "label": "Phone photo (optional)"
+    },
+    {
+      "type": "video",
+      "id": "video_12",
+      "label": "Background video (optional)"
+    },
+    {
+      "type": "text",
+      "id": "alt_12",
+      "label": "Photo description (for screen readers)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_12",
+      "label": "Small line above the headline"
+    },
+    {
+      "type": "text",
+      "id": "heading_12",
+      "label": "Headline"
+    },
+    {
+      "type": "textarea",
+      "id": "text_12",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label_12",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "button_url_12",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button2_label_12",
+      "label": "Second button text (optional)"
+    },
+    {
+      "type": "url",
+      "id": "button2_url_12",
+      "label": "Second button link"
+    },
+    {
+      "type": "select",
+      "id": "position_12",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "top-center",
+          "label": "Top center"
+        },
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "middle-left",
+          "label": "Middle left"
+        },
+        {
+          "value": "middle-center",
+          "label": "Middle center"
+        },
+        {
+          "value": "middle-right",
+          "label": "Middle right"
+        },
+        {
+          "value": "bottom-left",
+          "label": "Bottom left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "Bottom center"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        }
+      ],
+      "default": "middle-left"
+    },
+    {
+      "type": "select",
+      "id": "focus_12",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top of the photo"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom of the photo"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "text_color_12",
+      "label": "Text colour",
+      "default": "#1d2420"
+    },
+    {
+      "type": "range",
+      "id": "overlay_12",
+      "label": "Shade over the photo",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 0,
+      "unit": "%"
+    },
+    {
+      "type": "header",
       "content": "Style"
     },
     {

@@ -197,6 +197,312 @@
     },
     {
       "type": "header",
+      "content": "Review 4"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_4",
+      "label": "Review (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "name_4",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "meta_4",
+      "label": "Detail (city, product…)"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_4",
+      "label": "Customer photo (optional)",
+      "info": "A small round photo. Leave blank to show the first letter of the name."
+    },
+    {
+      "type": "range",
+      "id": "stars_4",
+      "label": "Stars",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Review 5"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_5",
+      "label": "Review (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "name_5",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "meta_5",
+      "label": "Detail (city, product…)"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_5",
+      "label": "Customer photo (optional)",
+      "info": "A small round photo. Leave blank to show the first letter of the name."
+    },
+    {
+      "type": "range",
+      "id": "stars_5",
+      "label": "Stars",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Review 6"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_6",
+      "label": "Review (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "name_6",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "meta_6",
+      "label": "Detail (city, product…)"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_6",
+      "label": "Customer photo (optional)",
+      "info": "A small round photo. Leave blank to show the first letter of the name."
+    },
+    {
+      "type": "range",
+      "id": "stars_6",
+      "label": "Stars",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Review 7"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_7",
+      "label": "Review (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "name_7",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "meta_7",
+      "label": "Detail (city, product…)"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_7",
+      "label": "Customer photo (optional)",
+      "info": "A small round photo. Leave blank to show the first letter of the name."
+    },
+    {
+      "type": "range",
+      "id": "stars_7",
+      "label": "Stars",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Review 8"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_8",
+      "label": "Review (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "name_8",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "meta_8",
+      "label": "Detail (city, product…)"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_8",
+      "label": "Customer photo (optional)",
+      "info": "A small round photo. Leave blank to show the first letter of the name."
+    },
+    {
+      "type": "range",
+      "id": "stars_8",
+      "label": "Stars",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Review 9"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_9",
+      "label": "Review (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "name_9",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "meta_9",
+      "label": "Detail (city, product…)"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_9",
+      "label": "Customer photo (optional)",
+      "info": "A small round photo. Leave blank to show the first letter of the name."
+    },
+    {
+      "type": "range",
+      "id": "stars_9",
+      "label": "Stars",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Review 10"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_10",
+      "label": "Review (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "name_10",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "meta_10",
+      "label": "Detail (city, product…)"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_10",
+      "label": "Customer photo (optional)",
+      "info": "A small round photo. Leave blank to show the first letter of the name."
+    },
+    {
+      "type": "range",
+      "id": "stars_10",
+      "label": "Stars",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Review 11"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_11",
+      "label": "Review (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "name_11",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "meta_11",
+      "label": "Detail (city, product…)"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_11",
+      "label": "Customer photo (optional)",
+      "info": "A small round photo. Leave blank to show the first letter of the name."
+    },
+    {
+      "type": "range",
+      "id": "stars_11",
+      "label": "Stars",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Review 12"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_12",
+      "label": "Review (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "name_12",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "meta_12",
+      "label": "Detail (city, product…)"
+    },
+    {
+      "type": "image_picker",
+      "id": "avatar_12",
+      "label": "Customer photo (optional)",
+      "info": "A small round photo. Leave blank to show the first letter of the name."
+    },
+    {
+      "type": "range",
+      "id": "stars_12",
+      "label": "Stars",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
       "content": "Style"
     },
     {

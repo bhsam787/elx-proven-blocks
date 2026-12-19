@@ -543,6 +543,838 @@
     },
     {
       "type": "header",
+      "content": "Reason 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Image (optional)",
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+    },
+    {
+      "type": "select",
+      "id": "icon_5",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "eye",
+          "label": "Eye"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_5",
+      "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "textarea",
+      "id": "text_5",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Reason 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Image (optional)",
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+    },
+    {
+      "type": "select",
+      "id": "icon_6",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "eye",
+          "label": "Eye"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_6",
+      "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "textarea",
+      "id": "text_6",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Reason 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Image (optional)",
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+    },
+    {
+      "type": "select",
+      "id": "icon_7",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "eye",
+          "label": "Eye"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_7",
+      "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "textarea",
+      "id": "text_7",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Reason 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Image (optional)",
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+    },
+    {
+      "type": "select",
+      "id": "icon_8",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "eye",
+          "label": "Eye"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_8",
+      "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "textarea",
+      "id": "text_8",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Reason 9"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Image (optional)",
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+    },
+    {
+      "type": "select",
+      "id": "icon_9",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "eye",
+          "label": "Eye"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_9",
+      "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "textarea",
+      "id": "text_9",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Reason 10"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Image (optional)",
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+    },
+    {
+      "type": "select",
+      "id": "icon_10",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "eye",
+          "label": "Eye"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_10",
+      "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "textarea",
+      "id": "text_10",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Reason 11"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Image (optional)",
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+    },
+    {
+      "type": "select",
+      "id": "icon_11",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "eye",
+          "label": "Eye"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_11",
+      "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "textarea",
+      "id": "text_11",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Reason 12"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Image (optional)",
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+    },
+    {
+      "type": "select",
+      "id": "icon_12",
+      "label": "Icon (when there's no image)",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "eye",
+          "label": "Eye"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        }
+      ],
+      "default": "leaf"
+    },
+    {
+      "type": "text",
+      "id": "title_12",
+      "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "textarea",
+      "id": "text_12",
+      "label": "Text"
+    },
+    {
+      "type": "header",
       "content": "Style"
     },
     {

@@ -33,7 +33,7 @@
       if (q.length < 2) return null;
       return index.filter(([, n]) => n.includes(q) || (n.length >= 3 && q.includes(n))).map(([m]) => m);
     };
-    const why = [1, 2, 3].map((n) => s[`why_${n}`]).filter(Boolean);
+    const why = Array.from({ length: 12 }, (_, n) => s[`why_${n + 1}`]).filter(Boolean);
     const fieldId = `${el.id}-q`;
     let used = false;
 

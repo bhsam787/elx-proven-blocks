@@ -355,3 +355,14 @@
     text-underline-offset: 4px;
   }
 }
+/* Stickers with 5+ deals: 3 or 4 per row instead of one squeezed row. */
+@container (min-width: 481px) {
+  .ps-off.ps-look--stickers .ps-off__tiles:has(> li:nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (min-width: 760px) {
+  .ps-off.ps-look--stickers .ps-off__tiles:has(> li:nth-child(5)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

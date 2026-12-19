@@ -1,11 +1,11 @@
-/* Hero Slideshow: up to 5 slides. Slide mode = native scroll-snap track; fade
+/* Hero Slideshow: up to 12 slides. Slide mode = native scroll-snap track; fade
    mode stacks slides. Autoplay is opt-in, never on phones or reduced motion,
    pauses on hover/focus/off-screen, stops after any manual use. */
 (window.PSQ = window.PSQ || []).push(["hero-slideshow", (el, data, PS) => {
   const { s, ctx } = data;
   const esc = PS.esc;
   const slides = [];
-  for (let i = 1; i <= 5; i++) {
+  for (let i = 1; i <= 12; i++) {
     const g = (k) => String(s[`${k}_${i}`] ?? "").trim();
     if (g("image") || g("video") || g("heading") || g("text"))
       slides.push({ img: g("image"), mob: g("image_mobile"), vid: g("video"), alt: g("alt"), eye: g("eyebrow"), h: g("heading"), t: g("text"),

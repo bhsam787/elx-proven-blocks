@@ -25,7 +25,7 @@
     PS.tokens(el, s);
     const layout = ["pill", "line", "card"].includes(s.layout) ? s.layout : "pill";
     el.classList.add("ps-pop", `ps-pop--${layout}`);
-    const icon = `<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[s.icon] || ICONS.heart}</svg>`;
+    const icon = PS.iconImg(s.icon) || `<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[s.icon] || ICONS.heart}</svg>`;
     const sub = String(s.sub_line || "").trim();
     el.innerHTML = `<div class="ps-pop__box${layout === "card" ? " ps-surface ps-surface--bordered" : ""}">
       <span class="ps-pop__icon">${icon}</span>

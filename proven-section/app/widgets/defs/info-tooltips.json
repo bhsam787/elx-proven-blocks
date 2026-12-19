@@ -717,6 +717,888 @@
     },
     {
       "type": "header",
+      "content": "Term 6"
+    },
+    {
+      "type": "select",
+      "id": "icon_6",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "drop",
+          "label": "Water drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun / morning"
+        },
+        {
+          "value": "moon",
+          "label": "Moon / evening"
+        },
+        {
+          "value": "hand",
+          "label": "Hand wash"
+        },
+        {
+          "value": "wind",
+          "label": "Air dry"
+        },
+        {
+          "value": "spoon",
+          "label": "Scoop / spoon"
+        },
+        {
+          "value": "thermo",
+          "label": "Temperature"
+        },
+        {
+          "value": "no",
+          "label": "Don't (crossed circle)"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "info",
+          "label": "Info"
+        }
+      ],
+      "default": "check-circle"
+    },
+    {
+      "type": "text",
+      "id": "label_6",
+      "label": "Term"
+    },
+    {
+      "type": "textarea",
+      "id": "text_6",
+      "label": "Explanation"
+    },
+    {
+      "type": "header",
+      "content": "Term 7"
+    },
+    {
+      "type": "select",
+      "id": "icon_7",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "drop",
+          "label": "Water drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun / morning"
+        },
+        {
+          "value": "moon",
+          "label": "Moon / evening"
+        },
+        {
+          "value": "hand",
+          "label": "Hand wash"
+        },
+        {
+          "value": "wind",
+          "label": "Air dry"
+        },
+        {
+          "value": "spoon",
+          "label": "Scoop / spoon"
+        },
+        {
+          "value": "thermo",
+          "label": "Temperature"
+        },
+        {
+          "value": "no",
+          "label": "Don't (crossed circle)"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "info",
+          "label": "Info"
+        }
+      ],
+      "default": "check-circle"
+    },
+    {
+      "type": "text",
+      "id": "label_7",
+      "label": "Term"
+    },
+    {
+      "type": "textarea",
+      "id": "text_7",
+      "label": "Explanation"
+    },
+    {
+      "type": "header",
+      "content": "Term 8"
+    },
+    {
+      "type": "select",
+      "id": "icon_8",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "drop",
+          "label": "Water drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun / morning"
+        },
+        {
+          "value": "moon",
+          "label": "Moon / evening"
+        },
+        {
+          "value": "hand",
+          "label": "Hand wash"
+        },
+        {
+          "value": "wind",
+          "label": "Air dry"
+        },
+        {
+          "value": "spoon",
+          "label": "Scoop / spoon"
+        },
+        {
+          "value": "thermo",
+          "label": "Temperature"
+        },
+        {
+          "value": "no",
+          "label": "Don't (crossed circle)"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "info",
+          "label": "Info"
+        }
+      ],
+      "default": "check-circle"
+    },
+    {
+      "type": "text",
+      "id": "label_8",
+      "label": "Term"
+    },
+    {
+      "type": "textarea",
+      "id": "text_8",
+      "label": "Explanation"
+    },
+    {
+      "type": "header",
+      "content": "Term 9"
+    },
+    {
+      "type": "select",
+      "id": "icon_9",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "drop",
+          "label": "Water drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun / morning"
+        },
+        {
+          "value": "moon",
+          "label": "Moon / evening"
+        },
+        {
+          "value": "hand",
+          "label": "Hand wash"
+        },
+        {
+          "value": "wind",
+          "label": "Air dry"
+        },
+        {
+          "value": "spoon",
+          "label": "Scoop / spoon"
+        },
+        {
+          "value": "thermo",
+          "label": "Temperature"
+        },
+        {
+          "value": "no",
+          "label": "Don't (crossed circle)"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "info",
+          "label": "Info"
+        }
+      ],
+      "default": "check-circle"
+    },
+    {
+      "type": "text",
+      "id": "label_9",
+      "label": "Term"
+    },
+    {
+      "type": "textarea",
+      "id": "text_9",
+      "label": "Explanation"
+    },
+    {
+      "type": "header",
+      "content": "Term 10"
+    },
+    {
+      "type": "select",
+      "id": "icon_10",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "drop",
+          "label": "Water drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun / morning"
+        },
+        {
+          "value": "moon",
+          "label": "Moon / evening"
+        },
+        {
+          "value": "hand",
+          "label": "Hand wash"
+        },
+        {
+          "value": "wind",
+          "label": "Air dry"
+        },
+        {
+          "value": "spoon",
+          "label": "Scoop / spoon"
+        },
+        {
+          "value": "thermo",
+          "label": "Temperature"
+        },
+        {
+          "value": "no",
+          "label": "Don't (crossed circle)"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "info",
+          "label": "Info"
+        }
+      ],
+      "default": "check-circle"
+    },
+    {
+      "type": "text",
+      "id": "label_10",
+      "label": "Term"
+    },
+    {
+      "type": "textarea",
+      "id": "text_10",
+      "label": "Explanation"
+    },
+    {
+      "type": "header",
+      "content": "Term 11"
+    },
+    {
+      "type": "select",
+      "id": "icon_11",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "drop",
+          "label": "Water drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun / morning"
+        },
+        {
+          "value": "moon",
+          "label": "Moon / evening"
+        },
+        {
+          "value": "hand",
+          "label": "Hand wash"
+        },
+        {
+          "value": "wind",
+          "label": "Air dry"
+        },
+        {
+          "value": "spoon",
+          "label": "Scoop / spoon"
+        },
+        {
+          "value": "thermo",
+          "label": "Temperature"
+        },
+        {
+          "value": "no",
+          "label": "Don't (crossed circle)"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "info",
+          "label": "Info"
+        }
+      ],
+      "default": "check-circle"
+    },
+    {
+      "type": "text",
+      "id": "label_11",
+      "label": "Term"
+    },
+    {
+      "type": "textarea",
+      "id": "text_11",
+      "label": "Explanation"
+    },
+    {
+      "type": "header",
+      "content": "Term 12"
+    },
+    {
+      "type": "select",
+      "id": "icon_12",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "drop",
+          "label": "Water drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun / morning"
+        },
+        {
+          "value": "moon",
+          "label": "Moon / evening"
+        },
+        {
+          "value": "hand",
+          "label": "Hand wash"
+        },
+        {
+          "value": "wind",
+          "label": "Air dry"
+        },
+        {
+          "value": "spoon",
+          "label": "Scoop / spoon"
+        },
+        {
+          "value": "thermo",
+          "label": "Temperature"
+        },
+        {
+          "value": "no",
+          "label": "Don't (crossed circle)"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "info",
+          "label": "Info"
+        }
+      ],
+      "default": "check-circle"
+    },
+    {
+      "type": "text",
+      "id": "label_12",
+      "label": "Term"
+    },
+    {
+      "type": "textarea",
+      "id": "text_12",
+      "label": "Explanation"
+    },
+    {
+      "type": "header",
       "content": "Style"
     },
     {

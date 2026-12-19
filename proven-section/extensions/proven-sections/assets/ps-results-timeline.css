@@ -494,3 +494,21 @@
     text-align: center;
   }
 }
+/* cards with 7+ steps: even rows (3 in medium columns; 4-6 on wide ones) instead of one crammed row. */
+@container (min-width: 480px) {
+  .ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list:has(> :nth-child(7)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (min-width: 820px) {
+  .ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list:has(> :nth-child(7)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list:has(> :nth-child(9):last-child),
+  .ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list:has(> :nth-child(10):last-child) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list:has(> :nth-child(11)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

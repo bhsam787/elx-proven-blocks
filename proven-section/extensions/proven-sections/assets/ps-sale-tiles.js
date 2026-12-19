@@ -15,7 +15,7 @@
       if (Date.now() > new Date(+y, +m - 1, +d, +h, +min, 59).getTime()) return hide();
     }
     const root = (ctx.routes?.root || "/").replace(/\/?$/, "/");
-    const tiles = [1, 2, 3, 4]
+    const tiles = Array.from({ length: 12 }, (_, i) => i + 1)
       .map((n) => ({ label: text(s[`label_${n}`]), sub: text(s[`sub_${n}`]), handle: text(s[`collection_${n}`]), url: text(s[`url_${n}`]), color: text(s[`color_${n}`]) }))
       .filter((tile) => tile.label);
     if (!tiles.length) return hide();
@@ -24,7 +24,7 @@
     el.style.setProperty("--ps-off-n", tiles.length);
 
     // Automatic colours: a heat scale from soft to full accent.
-    const levels = { 1: [100], 2: [22, 100], 3: [14, 40, 100], 4: [12, 30, 82, 100] }[tiles.length];
+    const levels = { 1: [100], 2: [22, 100], 3: [14, 40, 100], 4: [12, 30, 82, 100] }[tiles.length] || tiles.map((_, i) => Math.round(12 + (88 * i) / (tiles.length - 1)));
     const dark = (hex) => {
       const m = hex.match(/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i);
       if (!m) return true;
@@ -40,7 +40,7 @@
           const href = tile.url || `${root}collections/${tile.handle ? encodeURIComponent(tile.handle) : "all"}`;
           const style = tile.color
             ? `--ps-off-bg:${tile.color};--ps-off-ink:${dark(tile.color) ? "#fff" : "#111"}`
-            : `--ps-off-mix:${levels[i]}%`;
+            : `--ps-off-mix:${levels[i]}%${tiles.length > 4 ? `;--ps-off-w:${(0.15 + (0.85 * i) / (tiles.length - 1)).toFixed(2)}` : ""}`;
           const solid = tile.color ? dark(tile.color) : levels[i] >= 60;
           return `<li><a class="ps-off__tile${solid ? " is-solid" : ""}${tile.color ? " is-custom" : ""}" href="${esc(href)}" style="${esc(style)}">
             <span class="ps-off__label">${esc(tile.label)}</span>

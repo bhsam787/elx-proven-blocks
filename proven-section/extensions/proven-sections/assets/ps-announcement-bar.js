@@ -54,8 +54,18 @@
     root.addEventListener("mouseleave", resume);
     root.addEventListener("focusin", pause);
     root.addEventListener("focusout", resume);
-    inline.addEventListener?.("change", start);
-    start();
+    // "Side by side" only while every message fits on one line; otherwise rotate them.
+    const wantsInline = root.classList.contains("ps-bar--inline");
+    let frame = 0;
+    const fit = () => {
+      if (!wantsInline || !track) return start();
+      root.classList.replace("ps-bar--rotate", "ps-bar--inline");
+      if (inline.matches && track.scrollWidth > track.clientWidth + 1) root.classList.replace("ps-bar--inline", "ps-bar--rotate");
+      start();
+    };
+    if (window.ResizeObserver && wantsInline) new ResizeObserver(() => cancelAnimationFrame(frame) || (frame = requestAnimationFrame(fit))).observe(root);
+    inline.addEventListener?.("change", fit);
+    fit();
   }
 
   // "Scrolling ticker" look: every message in one endless row (mode and arrows don't apply).

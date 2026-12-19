@@ -7,7 +7,7 @@
     const { s, ctx } = data;
     PS.tokens(el, s);
     el.classList.add("ps-scn");
-    const items = [1, 2, 3, 4, 5]
+    const items = Array.from({ length: 12 }, (_, i) => i + 1)
       .map((n) => ({
         label: s[`label_${n}`],
         image: s[`image_${n}`],
@@ -134,6 +134,17 @@
       show(index + step, true);
       use();
     });
+
+    // Edge fades on a tab row that scrolls sideways, so shoppers see there are more tabs.
+    const strip = el.querySelector(".ps-scn__tabs");
+    const fade = () => {
+      const max = strip.scrollWidth - strip.clientWidth;
+      strip.classList.toggle("is-fade-l", strip.scrollLeft > 2);
+      strip.classList.toggle("is-fade-r", max > 2 && strip.scrollLeft < max - 2);
+    };
+    strip.addEventListener("scroll", fade, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(fade).observe(strip);
+    fade();
 
     // Swipe the image on touch screens.
     let startX = null;

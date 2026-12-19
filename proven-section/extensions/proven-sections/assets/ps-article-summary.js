@@ -29,7 +29,7 @@
     const heads = body ? [...body.querySelectorAll("h2")] : [];
     const headings = (heads.length >= 2 ? heads : body ? [...body.querySelectorAll("h2, h3")] : []).filter((h) => text(h)).slice(0, 8);
 
-    let points = [1, 2, 3, 4, 5].map((i) => String(s[`point_${i}`] || "").trim()).filter(Boolean);
+    let points = Array.from({ length: 12 }, (_, i) => String(s[`point_${i + 1}`] || "").trim()).filter(Boolean);
     if (!points.length && body && s.auto_points !== false) {
       // 1. The article's own summary list.
       const summary = [...body.querySelectorAll("h2, h3, h4, p > strong, p > b")].find((h) =>

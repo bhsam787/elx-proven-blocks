@@ -316,7 +316,18 @@
 .ps-cats--mosaic .ps-cats__list:has(> :nth-child(6):last-child) > :nth-child(6) {
   grid-column: 1 / -1;
 }
+/* More tiles (up to 12): fill the last row of four. */
+.ps-cats--mosaic .ps-cats__list:has(> :nth-child(4n+6):last-child) > :last-child {
+  grid-column: 1 / -1;
+}
+.ps-cats--mosaic .ps-cats__list:has(> :nth-child(4n+7):last-child) > :nth-last-child(-n+2),
+.ps-cats--mosaic .ps-cats__list:has(> :nth-child(4n+8):last-child) > :last-child {
+  grid-column: span 2;
+}
 @container (max-width: 749px) {
+  .ps-cats--mosaic .ps-cats__list:has(> :nth-child(4n+7):last-child) > :nth-last-child(-n+2) {
+    grid-column: auto;
+  }
   .ps-cats--mosaic.ps-cats .ps-cats__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: clamp(120px, 36cqi, 190px);
@@ -536,6 +547,24 @@
 }
 .ps-cats--panels.ps-cats .ps-cats__list:hover > .ps-cats__item:first-child:not(:hover) :is(.ps-cats__go, .ps-cats__count) {
   opacity: 0;
+}
+/* Seven or more panels: two rows, so each panel keeps room for its title. */
+@container (min-width: 750px) {
+  .ps-cats--panels.ps-cats .ps-cats__list:has(> :nth-child(7)) {
+    --ps-k: 4;
+    flex-wrap: wrap;
+    height: auto;
+  }
+  .ps-cats--panels.ps-cats .ps-cats__list:has(> :nth-child(9)) {
+    --ps-k: 5;
+  }
+  .ps-cats--panels.ps-cats .ps-cats__list:has(> :nth-child(11)) {
+    --ps-k: 6;
+  }
+  .ps-cats--panels.ps-cats .ps-cats__list:has(> :nth-child(7)) > .ps-cats__item {
+    flex-basis: calc((100% - (var(--ps-k) - 1) * 10px) / var(--ps-k));
+    height: clamp(220px, 30cqi, 340px);
+  }
 }
 /* Narrow places: a stack of wide banners, all labels shown. */
 @container (max-width: 749px) {

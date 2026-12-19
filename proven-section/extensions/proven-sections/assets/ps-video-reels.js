@@ -8,7 +8,7 @@
     const k = (c) => ` class="ps-reel__${c.replace(/~/g, "ps-reel__")}"`;
     const still = PS.reducedMotion();
     const reels = [];
-    for (let i = 1; i <= 8; i++) {
+    for (let i = 1; i <= 12; i++) {
       const video = String(s[`video_${i}`] || "").trim();
       const poster = s[`poster_${i}`] || "";
       if (video || poster) reels.push({ video, poster, cap: s[`caption_${i}`] || "", handle: String(s[`product_${i}`] || "").trim() });

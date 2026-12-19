@@ -47,7 +47,7 @@
     },
     {
       "type": "paragraph",
-      "content": "Add up to 4 small extras below: gift wrap, a care kit, an extended warranty, a matching accessory. Create each one as a product first (a free add-on can cost 0)."
+      "content": "Add up to 12 small extras below: gift wrap, a care kit, an extended warranty, a matching accessory. Create each one as a product first (a free add-on can cost 0)."
     },
     {
       "type": "checkbox",
@@ -346,6 +346,238 @@
       "id": "info_4",
       "label": "Details (optional)",
       "default": ""
+    },
+    {
+      "type": "header",
+      "content": "Add-on 5"
+    },
+    {
+      "type": "product",
+      "id": "product_5",
+      "label": "Add-on product"
+    },
+    {
+      "type": "text",
+      "id": "title_5",
+      "label": "Custom title (optional)"
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Short line (optional)"
+    },
+    {
+      "type": "text",
+      "id": "badge_5",
+      "label": "Badge (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "info_5",
+      "label": "Details (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Add-on 6"
+    },
+    {
+      "type": "product",
+      "id": "product_6",
+      "label": "Add-on product"
+    },
+    {
+      "type": "text",
+      "id": "title_6",
+      "label": "Custom title (optional)"
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Short line (optional)"
+    },
+    {
+      "type": "text",
+      "id": "badge_6",
+      "label": "Badge (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "info_6",
+      "label": "Details (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Add-on 7"
+    },
+    {
+      "type": "product",
+      "id": "product_7",
+      "label": "Add-on product"
+    },
+    {
+      "type": "text",
+      "id": "title_7",
+      "label": "Custom title (optional)"
+    },
+    {
+      "type": "text",
+      "id": "text_7",
+      "label": "Short line (optional)"
+    },
+    {
+      "type": "text",
+      "id": "badge_7",
+      "label": "Badge (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "info_7",
+      "label": "Details (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Add-on 8"
+    },
+    {
+      "type": "product",
+      "id": "product_8",
+      "label": "Add-on product"
+    },
+    {
+      "type": "text",
+      "id": "title_8",
+      "label": "Custom title (optional)"
+    },
+    {
+      "type": "text",
+      "id": "text_8",
+      "label": "Short line (optional)"
+    },
+    {
+      "type": "text",
+      "id": "badge_8",
+      "label": "Badge (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "info_8",
+      "label": "Details (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Add-on 9"
+    },
+    {
+      "type": "product",
+      "id": "product_9",
+      "label": "Add-on product"
+    },
+    {
+      "type": "text",
+      "id": "title_9",
+      "label": "Custom title (optional)"
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "Short line (optional)"
+    },
+    {
+      "type": "text",
+      "id": "badge_9",
+      "label": "Badge (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "info_9",
+      "label": "Details (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Add-on 10"
+    },
+    {
+      "type": "product",
+      "id": "product_10",
+      "label": "Add-on product"
+    },
+    {
+      "type": "text",
+      "id": "title_10",
+      "label": "Custom title (optional)"
+    },
+    {
+      "type": "text",
+      "id": "text_10",
+      "label": "Short line (optional)"
+    },
+    {
+      "type": "text",
+      "id": "badge_10",
+      "label": "Badge (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "info_10",
+      "label": "Details (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Add-on 11"
+    },
+    {
+      "type": "product",
+      "id": "product_11",
+      "label": "Add-on product"
+    },
+    {
+      "type": "text",
+      "id": "title_11",
+      "label": "Custom title (optional)"
+    },
+    {
+      "type": "text",
+      "id": "text_11",
+      "label": "Short line (optional)"
+    },
+    {
+      "type": "text",
+      "id": "badge_11",
+      "label": "Badge (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "info_11",
+      "label": "Details (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Add-on 12"
+    },
+    {
+      "type": "product",
+      "id": "product_12",
+      "label": "Add-on product"
+    },
+    {
+      "type": "text",
+      "id": "title_12",
+      "label": "Custom title (optional)"
+    },
+    {
+      "type": "text",
+      "id": "text_12",
+      "label": "Short line (optional)"
+    },
+    {
+      "type": "text",
+      "id": "badge_12",
+      "label": "Badge (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "info_12",
+      "label": "Details (optional)"
     },
     {
       "type": "header",

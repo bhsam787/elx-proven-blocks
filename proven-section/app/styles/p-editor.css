@@ -766,3 +766,26 @@
   gap: 12px;
   padding: 12px 14px 14px;
 }
+/* Custom icons from Shopify Files (CustomIcon.tsx) */
+.pve-icons__item img { width: 20px; height: 20px; object-fit: contain; display: block; }
+.pve-icons__item.pve-icons__action { display: inline-flex; gap: 6px; width: auto; padding: 0 12px 0 10px; border: 1px dashed #8a8a8a; background: #f7f7f7; color: #303030; font: inherit; font-size: 13px; font-weight: 550; white-space: nowrap; }
+.pve-icons__item.pve-icons__action:hover { border-color: #303030; background: #f1f1f1; }
+.pve-icons__item:has(.pve-icons__text) { width: auto; padding: 0 10px; }
+.pve-icons__text { font-size: 12px; white-space: nowrap; }
+/* "Select file" picker for custom icons (CustomIcon.tsx), modelled on Shopify's own */
+.pve-fp { display: grid; gap: 16px; }
+.pve-fp__bar { display: flex; gap: 8px; align-items: center; }
+.pve-fp__search { flex: 1; min-width: 0; }
+.pve-fp__drop { display: grid; justify-items: center; gap: 10px; padding: 32px 16px; border: 1px dashed #8a8a8a; border-radius: 12px; text-align: center; transition: background .15s, border-color .15s; }
+.pve-fp__drop.is-drag { background: #f1f1f1; border-color: #303030; }
+.pve-fp__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 16px 12px; }
+.pve-fp__file { display: grid; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; text-align: center; min-width: 0; font: inherit; color: #303030; }
+.pve-fp__img { display: grid; place-items: center; aspect-ratio: 1; border-radius: 12px; background: #f7f7f7; box-shadow: 0 0 0 1px #e3e3e3; overflow: hidden; transition: box-shadow .12s; }
+.pve-fp__img img { width: 82%; height: 82%; object-fit: contain; }
+.pve-fp__file:hover .pve-fp__img { box-shadow: 0 0 0 1px #b5b5b5; }
+.pve-fp__file.is-on .pve-fp__img { box-shadow: 0 0 0 2px #303030; }
+.pve-fp__file:focus-visible { outline: none; }
+.pve-fp__file:focus-visible .pve-fp__img { box-shadow: 0 0 0 2px #005bd3; }
+.pve-fp__name { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pve-fp__empty { display: grid; place-items: center; min-height: 160px; }
+.pve-fp__more { display: flex; justify-content: center; }

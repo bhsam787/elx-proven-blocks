@@ -1,4 +1,4 @@
-/* Before & After Slider: up to 4 photo pairs, dragged apart with a handle
+/* Before & After Slider: up to 12 photo pairs, dragged apart with a handle
    (pointer events, click to jump, arrow keys, role="slider"). Horizontal mode
    keeps vertical page scroll (touch-action: pan-y); in a swipe row only the
    handle drags on touch screens, so the row still swipes. */
@@ -6,7 +6,7 @@
   const { s, ctx } = data;
   const esc = PS.esc;
   const pairs = [];
-  for (let i = 1; i <= 4; i++) {
+  for (let i = 1; i <= 12; i++) {
     const g = (k) => String(s[`${k}_${i}`] ?? "").trim();
     if (g("before_image") && g("after_image")) pairs.push({ b: g("before_image"), a: g("after_image"), bl: g("before_label"), al: g("after_label"), c: g("caption") });
   }

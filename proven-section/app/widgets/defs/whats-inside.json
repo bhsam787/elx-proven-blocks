@@ -289,6 +289,102 @@
     },
     {
       "type": "header",
+      "content": "Item 9"
+    },
+    {
+      "type": "text",
+      "id": "name_9",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "qty_9",
+      "label": "Quantity (optional)"
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "What it's for (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Picture (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Item 10"
+    },
+    {
+      "type": "text",
+      "id": "name_10",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "qty_10",
+      "label": "Quantity (optional)"
+    },
+    {
+      "type": "text",
+      "id": "text_10",
+      "label": "What it's for (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Picture (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Item 11"
+    },
+    {
+      "type": "text",
+      "id": "name_11",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "qty_11",
+      "label": "Quantity (optional)"
+    },
+    {
+      "type": "text",
+      "id": "text_11",
+      "label": "What it's for (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Picture (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Item 12"
+    },
+    {
+      "type": "text",
+      "id": "name_12",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "qty_12",
+      "label": "Quantity (optional)"
+    },
+    {
+      "type": "text",
+      "id": "text_12",
+      "label": "What it's for (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Picture (optional)"
+    },
+    {
+      "type": "header",
       "content": "Sample preview (optional)"
     },
     {

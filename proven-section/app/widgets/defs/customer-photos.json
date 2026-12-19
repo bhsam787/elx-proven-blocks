@@ -389,6 +389,138 @@
     },
     {
       "type": "header",
+      "content": "Photo 9"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "name_9",
+      "label": "Customer first name"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_9",
+      "label": "What they said (optional)"
+    },
+    {
+      "type": "range",
+      "id": "stars_9",
+      "label": "Star rating (0: hidden)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "product",
+      "id": "product_9",
+      "label": "Product in the photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Photo 10"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "name_10",
+      "label": "Customer first name"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_10",
+      "label": "What they said (optional)"
+    },
+    {
+      "type": "range",
+      "id": "stars_10",
+      "label": "Star rating (0: hidden)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "product",
+      "id": "product_10",
+      "label": "Product in the photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Photo 11"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "name_11",
+      "label": "Customer first name"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_11",
+      "label": "What they said (optional)"
+    },
+    {
+      "type": "range",
+      "id": "stars_11",
+      "label": "Star rating (0: hidden)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "product",
+      "id": "product_11",
+      "label": "Product in the photo (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Photo 12"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "name_12",
+      "label": "Customer first name"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_12",
+      "label": "What they said (optional)"
+    },
+    {
+      "type": "range",
+      "id": "stars_12",
+      "label": "Star rating (0: hidden)",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "product",
+      "id": "product_12",
+      "label": "Product in the photo (optional)"
+    },
+    {
+      "type": "header",
       "content": "Style"
     },
     {

@@ -125,7 +125,7 @@
       el.innerHTML = `<div class="ps-optg__box ps-surface${s.show_border !== false ? " ps-surface--bordered" : ""}">
         ${s.heading ? `<p class="ps-optg__heading ps-heading">${PS.esc(s.heading)}</p>` : ""}
         <div class="ps-optg__now" aria-live="polite">
-          <span class="ps-icon-badge">${svg(icon)}</span>
+          <span class="ps-icon-badge">${PS.iconImg(s.icon) || svg(icon)}</span>
           <p class="ps-optg__text">${
             note
               ? `<strong class="ps-optg__value">${PS.esc(current)}</strong><span class="ps-optg__sep" aria-hidden="true"> · </span>${PS.esc(note)}`

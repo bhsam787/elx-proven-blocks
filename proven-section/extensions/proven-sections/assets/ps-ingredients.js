@@ -25,15 +25,15 @@
       x: "M6.5 6.5l11 11M17.5 6.5l-11 11",
       back: "M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11",
     };
-    const ico = (n, c = "icon") => `<svg${k(c)} viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n] || P.leaf}"/></svg>`;
+    const ico = (n, c = "icon") => PS.iconImg(n, k(c).slice(8, -1)) || `<svg${k(c)} viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n] || P.leaf}"/></svg>`;
 
     const cards = [];
-    for (let i = 1; i <= 8; i++) {
+    for (let i = 1; i <= 12; i++) {
       const name = String(s[`name_${i}`] || "").trim();
       if (name) cards.push({ name, benefit: s[`benefit_${i}`] || "", detail: String(s[`detail_${i}`] || "").trim(), amount: s.show_amount !== false ? s[`amount_${i}`] || "" : "", img: s[`image_${i}`], icon: s[`icon_${i}`] });
     }
     const facts = [];
-    for (let i = 1; i <= 10; i++) {
+    for (let i = 1; i <= 12; i++) {
       const label = String(s[`fact_label_${i}`] || "").trim();
       if (label) facts.push([label, s[`fact_amount_${i}`] || "", s[`fact_dv_${i}`] || ""]);
     }

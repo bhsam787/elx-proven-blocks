@@ -50,7 +50,7 @@ async function render(el, data, PS) {
     return `<li class="ps-empty__card"><a class="ps-empty__media" href="${esc(p.url)}" tabindex="-1" aria-hidden="true">${p.image ? `<img src="${sized(p.image, 400)}" alt="" width="300" height="300" loading="lazy">` : ""}</a><a class="ps-empty__name" href="${esc(p.url)}">${esc(p.title)}</a><span class="ps-empty__price"><b>${money(p.price)}</b>${was}</span>${action}</li>`;
   };
 
-  const links = [1, 2, 3, 4]
+  const links = Array.from({ length: 12 }, (_, i) => i + 1)
     .map((n) => ({ label: s[`link_label_${n}`], url: s[`link_url_${n}`], image: s[`link_image_${n}`] }))
     .filter((l) => l.label && l.url);
   const tiles = s.link_style === "tiles";

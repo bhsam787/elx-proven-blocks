@@ -235,6 +235,270 @@
     },
     {
       "type": "header",
+      "content": "Meter 5"
+    },
+    {
+      "type": "text",
+      "id": "label_5",
+      "label": "Label"
+    },
+    {
+      "type": "range",
+      "id": "value_5",
+      "label": "Level",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "low_5",
+      "label": "Low end"
+    },
+    {
+      "type": "text",
+      "id": "high_5",
+      "label": "High end"
+    },
+    {
+      "type": "text",
+      "id": "word_5",
+      "label": "Level word (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Meter 6"
+    },
+    {
+      "type": "text",
+      "id": "label_6",
+      "label": "Label"
+    },
+    {
+      "type": "range",
+      "id": "value_6",
+      "label": "Level",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "low_6",
+      "label": "Low end"
+    },
+    {
+      "type": "text",
+      "id": "high_6",
+      "label": "High end"
+    },
+    {
+      "type": "text",
+      "id": "word_6",
+      "label": "Level word (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Meter 7"
+    },
+    {
+      "type": "text",
+      "id": "label_7",
+      "label": "Label"
+    },
+    {
+      "type": "range",
+      "id": "value_7",
+      "label": "Level",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "low_7",
+      "label": "Low end"
+    },
+    {
+      "type": "text",
+      "id": "high_7",
+      "label": "High end"
+    },
+    {
+      "type": "text",
+      "id": "word_7",
+      "label": "Level word (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Meter 8"
+    },
+    {
+      "type": "text",
+      "id": "label_8",
+      "label": "Label"
+    },
+    {
+      "type": "range",
+      "id": "value_8",
+      "label": "Level",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "low_8",
+      "label": "Low end"
+    },
+    {
+      "type": "text",
+      "id": "high_8",
+      "label": "High end"
+    },
+    {
+      "type": "text",
+      "id": "word_8",
+      "label": "Level word (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Meter 9"
+    },
+    {
+      "type": "text",
+      "id": "label_9",
+      "label": "Label"
+    },
+    {
+      "type": "range",
+      "id": "value_9",
+      "label": "Level",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "low_9",
+      "label": "Low end"
+    },
+    {
+      "type": "text",
+      "id": "high_9",
+      "label": "High end"
+    },
+    {
+      "type": "text",
+      "id": "word_9",
+      "label": "Level word (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Meter 10"
+    },
+    {
+      "type": "text",
+      "id": "label_10",
+      "label": "Label"
+    },
+    {
+      "type": "range",
+      "id": "value_10",
+      "label": "Level",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "low_10",
+      "label": "Low end"
+    },
+    {
+      "type": "text",
+      "id": "high_10",
+      "label": "High end"
+    },
+    {
+      "type": "text",
+      "id": "word_10",
+      "label": "Level word (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Meter 11"
+    },
+    {
+      "type": "text",
+      "id": "label_11",
+      "label": "Label"
+    },
+    {
+      "type": "range",
+      "id": "value_11",
+      "label": "Level",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "low_11",
+      "label": "Low end"
+    },
+    {
+      "type": "text",
+      "id": "high_11",
+      "label": "High end"
+    },
+    {
+      "type": "text",
+      "id": "word_11",
+      "label": "Level word (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Meter 12"
+    },
+    {
+      "type": "text",
+      "id": "label_12",
+      "label": "Label"
+    },
+    {
+      "type": "range",
+      "id": "value_12",
+      "label": "Level",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "low_12",
+      "label": "Low end"
+    },
+    {
+      "type": "text",
+      "id": "high_12",
+      "label": "High end"
+    },
+    {
+      "type": "text",
+      "id": "word_12",
+      "label": "Level word (optional)"
+    },
+    {
+      "type": "header",
       "content": "Key facts"
     },
     {
