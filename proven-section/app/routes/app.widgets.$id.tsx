@@ -5,6 +5,7 @@ import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { sectionPreview, stageFor, storeContext, type Stage } from "../services/preview.server";
+import { themeReadError } from "../services/theme-style.server";
 import { customCssOf, getWidget, publishWidgets, updateWidget } from "../services/widgets.server";
 import { addToThemeUrl, addToThemeUrlFor, findSection } from "../sections/catalog";
 import { pct, proofFor } from "../sections/proof";
@@ -100,6 +101,8 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     /** The preview shows the theme's own header menu (else collections, until navigation access is granted). */
     menuFromTheme: Boolean((context as { theme?: { menu?: string[] } }).theme?.menu?.length),
     hasTheme: Boolean((context as { theme?: unknown }).theme),
+    /** Why the live theme couldn't be read (the preview then has a plain look). */
+    themeError: themeReadError(session.shop),
     stage: stageFor(widget.type),
     preview: await sectionPreview(widget.type, context, { settings: withoutDesign(settings), css: scopeCss(customCss, "PREVIEW"), interactive: true }),
     addUrl: section ? addToThemeUrl(session.shop, process.env.SHOPIFY_API_KEY || "", section) : null,
@@ -918,7 +921,7 @@ export default function WidgetEditor() {
                   />
                 </div>
               )}
-              {data.hasTheme && !data.menuFromTheme && !menuGranted && (
+              {!data.menuFromTheme && !menuGranted && (
                 <s-button
                   variant="tertiary"
                   icon="menu"
@@ -948,6 +951,11 @@ export default function WidgetEditor() {
               <s-tooltip id="pve-refresh-tip">Refresh from my store (products and theme)</s-tooltip>
               {render.state !== "idle" && <s-spinner size="base" accessibilityLabel="Updating preview" />}
             </div>
+            {data.themeError && !data.hasTheme && (
+              <s-banner tone="warning">
+                The preview couldn&apos;t read your live theme, so it uses a plain look ({data.themeError}). Try ↻ Refresh from my store.
+              </s-banner>
+            )}
             <div className="pve-preview__view" ref={view}>
               <div className="pv-eguide-wrap" ref={stageBox}>
                 <DevicePreview html={html} device={device} title={name || "Preview"} live />

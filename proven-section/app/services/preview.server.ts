@@ -1,4 +1,7 @@
-import { readThemeStyle, type ThemeStyle } from "./theme-style.server";
+import { writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { debugNote, readThemeStyle, type ThemeStyle } from "./theme-style.server";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss } from "../widgets/design";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
@@ -81,25 +84,29 @@ export async function storeContext(
   const hit = cache.get(shop);
   if (!refresh && hit && Date.now() - hit.at < TTL) {
     if (!freshTheme) return hit.context;
-    const theme = await readThemeStyle(admin);
+    const theme = await readThemeStyle(admin, shop);
     const context = { ...hit.context, theme: theme ?? undefined } as Context;
     cache.set(shop, { at: hit.at, context });
     return context;
   }
 
   let context = sampleContext();
+  // The live theme's look (fonts, colours, width), read beside the products; a product
+  // failure doesn't lose the theme.
+  const themeRead = readThemeStyle(admin, shop);
   try {
-    // Products and the live theme's look (fonts, colours, width) side by side.
-    const [response, theme] = await Promise.all([admin.graphql(STORE_QUERY), readThemeStyle(admin)]);
+    const response = await admin.graphql(STORE_QUERY);
     const { data } = (await response.json()) as { data?: StoreData };
     if (data) context = contextFrom(data);
-    if (theme) (context as Context & { theme?: ThemeStyle }).theme = theme;
     errors.delete(shop);
   } catch (error) {
     console.error(`Preview store data failed for ${shop}`, error);
     const detail = (error as { body?: { errors?: unknown }; message?: string });
     errors.set(shop, JSON.stringify(detail.body?.errors ?? detail.message ?? String(error)).slice(0, 600));
+    debugNote({ shop, products: "failed", reason: errors.get(shop) });
   }
+  const theme = await themeRead;
+  if (theme) (context as Context & { theme?: ThemeStyle }).theme = theme;
   cache.set(shop, { at: Date.now(), context });
   return context;
 }
@@ -223,7 +230,7 @@ export async function sectionPreview(
   } = {},
 ) {
   try {
-    return await previewDocument(id, {
+    const html = await previewDocument(id, {
       context,
       stage: stage ?? stageFor(id),
       page,
@@ -234,6 +241,12 @@ export async function sectionPreview(
       interactive,
       thumb,
     });
+    // TEMPORARY (development only): keep the last editor preview to debug the theme look.
+    if (!thumb && process.env.NODE_ENV !== "production") {
+      debugNote({ preview: id, stage: stage ?? stageFor(id), page, hasTheme: Boolean((context as { theme?: unknown }).theme), themeCss: /demo-announce\{/.test(html) });
+      writeFileSync(join(tmpdir(), "elx-last-preview.html"), html);
+    }
+    return html;
   } catch (error) {
     console.error(`Preview failed for ${id}`, error);
     return null;

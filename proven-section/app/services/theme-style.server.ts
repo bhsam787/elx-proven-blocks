@@ -1,4 +1,17 @@
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
+import { appendFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+/** TEMPORARY (development only): what each theme read returned, for debugging the preview. */
+export function debugNote(entry: Record<string, unknown>) {
+  if (process.env.NODE_ENV === "production") return;
+  try {
+    appendFileSync(join(tmpdir(), "elx-theme-debug.log"), JSON.stringify({ at: new Date().toISOString(), ...entry }) + "\n");
+  } catch {
+    // debugging only
+  }
+}
 
 /**
  * The live theme's look, for the editor preview: fonts, colours, page width,
@@ -148,6 +161,16 @@ export function themeStyleFrom(
   const current = settingsData.current;
   const presets = (settingsData.presets ?? {}) as Record<string, Json>;
   const settings = (typeof current === "string" ? presets[current] : (current as Json)) ?? {};
+  // Newer Horizon themes (Tinker…) keep colours in a palette that other settings point at:
+  // "{{ settings.color_palette.background }}". Follow those references.
+  const resolve = (value: unknown, depth = 0): string | undefined => {
+    const text = str(value);
+    const ref = text?.match(/^\{\{\s*settings\.([\w.]+)\s*\}\}$/);
+    if (!ref || depth > 3) return text;
+    const [key, sub] = ref[1].split(".");
+    return resolve(sub ? (settings[key] as Json | undefined)?.[sub] : settings[key], depth + 1);
+  };
+  const tone = (value: unknown) => color(resolve(value));
   const schemes = (settings.color_schemes ?? {}) as Record<string, Json>;
   const schemeIds = Object.keys(schemes);
   const scheme = (id: string | undefined) => schemeColors(id && schemes[id] ? schemes[id] : undefined);
@@ -155,11 +178,13 @@ export function themeStyleFrom(
   const page = schemeIds.length
     ? scheme(schemeIds[0])
     : {
-        background: color(first(settings, ["colors_background_1", "color_background"])),
-        text: color(first(settings, ["colors_text", "color_text"])),
-        heading: color(first(settings, ["colors_text", "color_text"])),
-        buttonBackground: color(first(settings, ["colors_accent_1", "color_button"])),
-        buttonText: color(first(settings, ["colors_solid_button_labels", "color_button_text"])),
+        background: tone(settings.page_background_color) ?? color(first(settings, ["colors_background_1", "color_background"])),
+        text: tone(settings.page_text_color) ?? color(first(settings, ["colors_text", "color_text"])),
+        heading: tone(settings.page_text_color) ?? color(first(settings, ["colors_text", "color_text"])),
+        buttonBackground:
+          tone(settings.palette_primary_button_background) ?? color(first(settings, ["colors_accent_1", "color_button"])),
+        buttonText:
+          tone(settings.palette_primary_button_text) ?? color(first(settings, ["colors_solid_button_labels", "color_button_text"])),
       };
 
   const bodyFont = fontFromHandle(first(settings, ["type_body_font", "body_font"]));
@@ -173,7 +198,7 @@ export function themeStyleFrom(
     bodyFont,
     headingFont,
     fontsHref: fontsHref([bodyFont, headingFont]),
-    bodySize: bodyScale ? Math.round(15 * (bodyScale / 100) * 10) / 10 : undefined,
+    bodySize: bodyScale ? Math.round(15 * (bodyScale / 100) * 10) / 10 : num(settings.type_size_paragraph),
     headingScale: num(settings.heading_scale) ? num(settings.heading_scale)! / 100 : undefined,
     ...page,
     buttonRadius: num(settings.buttons_radius ?? settings.button_border_radius_primary ?? settings.button_border_radius),
@@ -189,16 +214,26 @@ export function themeStyleFrom(
     const sectionSettings = (section.settings ?? {}) as Json;
     const sectionScheme = scheme(first(sectionSettings, ["color_scheme", "color_scheme_top", "menu_color_scheme"]));
     if (type === "header" && !style.header) {
-      style.header = { background: sectionScheme.background, text: sectionScheme.text };
-      style.menuHandle = str(sectionSettings.menu);
+      const blocks = Object.values((section.blocks ?? {}) as Record<string, Json>);
+      const menuBlock = blocks.find((block) => /menu/.test(String(block?.type ?? "")));
+      style.header = {
+        background: sectionScheme.background ?? tone(sectionSettings.background_color_top ?? sectionSettings.background_color),
+        text: sectionScheme.text ?? tone(sectionSettings.text_color) ?? style.text,
+      };
+      style.menuHandle = str(sectionSettings.menu) ?? str((menuBlock?.settings as Json | undefined)?.menu);
       style.switchers = {
-        country: bool(sectionSettings.enable_country_selector, false),
-        language: bool(sectionSettings.enable_language_selector, false),
+        country: bool(sectionSettings.enable_country_selector ?? sectionSettings.show_country, false),
+        language: bool(sectionSettings.enable_language_selector ?? sectionSettings.show_language, false),
       };
     } else if (/announcement/.test(type) && !style.announcement) {
       const blocks = Object.values((section.blocks ?? {}) as Record<string, Json>).filter((block) => !block?.disabled);
       const text = blocks.map((block) => str((block.settings as Json | undefined)?.text)).find(Boolean);
-      if (text) style.announcement = { text: plain(text), background: sectionScheme.background, color: sectionScheme.text };
+      if (text)
+        style.announcement = {
+          text: plain(text),
+          background: sectionScheme.background ?? tone(sectionSettings.background_color),
+          color: sectionScheme.text ?? tone(sectionSettings.text_color) ?? style.text,
+        };
     }
   }
 
@@ -207,8 +242,12 @@ export function themeStyleFrom(
     (section) => !section?.disabled && /^footer/.test(String(section?.type ?? "")),
   );
   if (footer) {
-    const footerScheme = scheme(first((footer.settings ?? {}) as Json, ["color_scheme"]));
-    style.footer = { background: footerScheme.background, text: footerScheme.text };
+    const footerSettings = (footer.settings ?? {}) as Json;
+    const footerScheme = scheme(first(footerSettings, ["color_scheme"]));
+    style.footer = {
+      background: footerScheme.background ?? tone(footerSettings.background_color),
+      text: footerScheme.text ?? tone(footerSettings.text_color) ?? style.text,
+    };
   }
 
   // Product cards (theme settings) and the collection grid (its template's main section).
@@ -257,15 +296,26 @@ async function readMenu(admin: AdminApiContext, handle: string): Promise<string[
   }
 }
 
-export async function readThemeStyle(admin: AdminApiContext): Promise<ThemeStyle | null> {
+/** Why the live theme couldn't be read, per shop (shown in the editor). */
+const themeErrors = new Map<string, string>();
+export const themeReadError = (shop: string) => themeErrors.get(shop) ?? null;
+
+export async function readThemeStyle(admin: AdminApiContext, shop = ""): Promise<ThemeStyle | null> {
+  const fail = (reason: string) => {
+    themeErrors.set(shop, reason);
+    debugNote({ shop, ok: false, reason });
+    console.warn(`Preview theme not read for ${shop}: ${reason}`);
+    return null;
+  };
   try {
     const response = await admin.graphql(QUERY);
     const { data } = (await response.json()) as {
       data?: { themes?: { nodes?: { name: string; files?: { nodes?: { filename: string; body?: { content?: string } }[] } }[] } };
     };
     const theme = data?.themes?.nodes?.[0];
-    if (!theme) return null;
+    if (!theme) return fail("no published theme found");
     const file = (name: string) => parse(theme.files?.nodes?.find((node) => node.filename === name)?.body?.content);
+    if (!file("config/settings_data.json")) return fail(`couldn't read the settings of "${theme.name}"`);
     const style = themeStyleFrom(
       theme.name,
       file("config/settings_data.json"),
@@ -277,9 +327,11 @@ export async function readThemeStyle(admin: AdminApiContext): Promise<ThemeStyle
       const menu = await readMenu(admin, style.menuHandle ?? "main-menu");
       if (menu) style.menu = menu;
     }
+    if (style) themeErrors.delete(shop);
+    debugNote({ shop, ok: Boolean(style), theme: theme.name, files: theme.files?.nodes?.map((node) => node.filename), style });
     return style;
   } catch (error) {
-    console.error("Preview theme style failed", error);
-    return null;
+    const detail = error as { body?: { errors?: unknown }; message?: string };
+    return fail(JSON.stringify(detail.body?.errors ?? detail.message ?? String(error)).slice(0, 300));
   }
 }

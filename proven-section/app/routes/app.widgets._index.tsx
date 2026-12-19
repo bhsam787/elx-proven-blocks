@@ -4,7 +4,7 @@ import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { Link, useFetcher, useLoaderData, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
-import { sectionPreview, showcaseContext, thumbStage } from "../services/preview.server";
+import { sectionPreview, storeContext, thumbStage } from "../services/preview.server";
 import {
   deleteWidget,
   duplicateWidget,
@@ -31,9 +31,10 @@ const NO_TAGS = "__none";
 type GroupBy = "none" | "tag";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-  const { session } = await authenticate.admin(request);
+  const { admin, session } = await authenticate.admin(request);
   const shop = await shopWithWidgets(session.shop);
-  const context = showcaseContext();
+  // Thumbnails show the merchant's store and live theme, like the editor.
+  const context = await storeContext(admin, session.shop, { freshTheme: true });
   const url = new URL(request.url);
   const tagFilter = url.searchParams.get("tag") || ANY;
   const groupBy: GroupBy = url.searchParams.get("group") === "tag" ? "tag" : "none";
