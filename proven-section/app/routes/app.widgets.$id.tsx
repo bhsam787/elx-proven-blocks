@@ -6,7 +6,7 @@ import prisma from "../db.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { sectionPreview, stageFor, storeContext, type Stage } from "../services/preview.server";
 import { customCssOf, getWidget, publishWidgets, updateWidget } from "../services/widgets.server";
-import { addToThemeUrl, findSection } from "../sections/catalog";
+import { addToThemeUrl, addToThemeUrlFor, findSection } from "../sections/catalog";
 import { pct, proofFor } from "../sections/proof";
 import { researchFor } from "../sections/research";
 import { LevelChip } from "../sections/ui";
@@ -19,7 +19,11 @@ import { lineFor, lineForSetting } from "../components/guideLine";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss, partKind, partLabel, type Design, type StyleKey } from "../widgets/design";
+import { cleanPlacement, PAGE_TYPES, effectivePlacement, PLACE_KEY, placementOf, type Placement } from "../widgets/placement";
+import { PlacementPanel } from "../widgets/PlacementPanel";
 import { DesignPanel, type DesignPart } from "../widgets/DesignPanel";
+import { DesignPicker } from "../widgets/DesignPicker";
+import { applyTemplate } from "../widgets/templates";
 
 /** A section part's class (BEM element), the only selectors the Design tab styles. */
 const PART_CLASS = /^ps-[a-z0-9-]+__[a-z0-9-]+$/;
@@ -27,12 +31,28 @@ const partClassOf = (element: Element) => [...element.classList].find((name) => 
 const DZ_STYLE = `[data-pv-dz-hover]{outline:2px solid #005bd3!important;outline-offset:2px!important}
 [data-pv-dz-sel]{outline:2px dashed #005bd3!important;outline-offset:2px!important}
 html.pv-dz-picking [data-ps-widget],html.pv-dz-picking [data-ps-widget] *{cursor:crosshair!important}`;
-/** Settings without the Design tab's styles (those are painted live, not rendered). */
+/** Settings without the Design tab's styles (painted live, not rendered) and the Placement tab (admin/storefront rules only). */
 const withoutDesign = (settings: Settings) => {
   const rest = { ...settings };
   delete rest[DESIGN_KEY];
+  delete rest[PLACE_KEY];
   return rest;
 };
+
+/** Theme templates a section can be added to, by "Show on" page type. */
+const THEME_TEMPLATES = [
+  { page: "product", label: "Product pages", template: "product" },
+  { page: "collection", label: "Collection pages", template: "collection" },
+  { page: "cart", label: "Cart page", template: "cart" },
+  { page: "index", label: "Home page", template: "index" },
+  { page: "search", label: "Search results", template: "search" },
+  { page: "blog", label: "Blog pages", template: "blog" },
+  { page: "blog", label: "Articles", template: "article" },
+  { page: "page", label: "Content pages", template: "page" },
+];
+
+/** The page type a section's own preview stage shows. */
+const STAGE_PAGE: Record<string, string> = { product: "product", cart: "cart", section: "index", header: "index" };
 
 const LOCALES_QUERY = `#graphql
   query Locales { shopLocales { locale name primary published } }
@@ -46,8 +66,9 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const section = findSection(widget.type);
   const settings = cleanSettings(widget.type, widget.settings as Settings);
   const customCss = (await customCssOf([widget.id]))[widget.id] ?? "";
-  // The first preview uses the merchant's own products (the demo store is one click away).
-  const context = await storeContext(admin, session.shop);
+  // Previews use the merchant's own store: their products, photos, collections and name
+  // (the demo store only when the store has no products with photos yet).
+  const context = await storeContext(admin, session.shop, { freshTheme: true });
   let locales: { locale: string; name: string }[] = [];
   try {
     const response = await admin.graphql(LOCALES_QUERY);
@@ -69,17 +90,41 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
       customCss,
     },
     section: section
-      ? { name: section.name, tagline: section.tagline, placement: section.placement, inBuyBox: section.target === "mainSection" }
+      ? { name: section.name, tagline: section.tagline, placement: section.placement, inBuyBox: section.target === "mainSection", page: section.page }
       : null,
     proof: (({ wins, medianLift }) => ({ wins, medianLift }))(proofFor(widget.type)),
     level: researchFor(widget.type)?.level ?? null,
     defs: WIDGET_DEFS[widget.type]?.settings ?? [],
     translatable: translatableIds(widget.type),
     locales,
+    /** The preview shows the theme's own header menu (else collections, until navigation access is granted). */
+    menuFromTheme: Boolean((context as { theme?: { menu?: string[] } }).theme?.menu?.length),
+    hasTheme: Boolean((context as { theme?: unknown }).theme),
     stage: stageFor(widget.type),
     preview: await sectionPreview(widget.type, context, { settings: withoutDesign(settings), css: scopeCss(customCss, "PREVIEW"), interactive: true }),
     addUrl: section ? addToThemeUrl(session.shop, process.env.SHOPIFY_API_KEY || "", section) : null,
+    // One-click "Add to …" per page template (Placement tab). Header sections sit in
+    // the header group, on every page: their one link is the usual Add to theme.
+    themeLinks: !section
+      ? []
+      : section.target.startsWith("sectionGroup")
+        ? [{ page: "all", label: "Header (every page)", url: addToThemeUrl(session.shop, process.env.SHOPIFY_API_KEY || "", section) }]
+        : THEME_TEMPLATES.map(({ page, label, template }) => ({
+            page,
+            label,
+            url: addToThemeUrlFor(
+              session.shop,
+              process.env.SHOPIFY_API_KEY || "",
+              template,
+              // On its own template a section keeps its usual spot (e.g. the product buy box).
+              template === section.template ? section.target : "newAppsSection",
+            ),
+          })),
     storeUrl: `https://${session.shop}${section?.template === "cart" ? "/cart" : section?.template === "product" ? "/collections/all" : "/"}`,
+    // Tags used on the merchant's other sections (quick picks in the Placement tab).
+    knownTags: [...new Set(shop.widgets.flatMap((item) => placementOf(item.settings as Settings).tags ?? []))].sort((a, b) =>
+      a.localeCompare(b),
+    ),
     otherOfType: shop.widgets.filter((item) => item.type === widget.type && item.id !== widget.id).length,
   };
 };
@@ -169,19 +214,42 @@ export default function WidgetEditor() {
     setGuideLine(lineFor("Redone", "History", "point"));
   };
   const [translations, setTranslations] = useState<Record<string, Settings>>(widget.translations);
-  const [tab, setTab] = useState<"content" | "design" | "translate">("content");
+  const [tab, setTab] = useState<"content" | "design" | "translate" | "place">(() =>
+    params.get("tab") === "place" ? "place" : "content",
+  );
   // Edited in the CSS studio (its own page in a max modal), saved there.
   const customCss = widget.customCss;
   const [locale, setLocale] = useState(locales[0]?.locale ?? "");
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const [stage, setStage] = useState<Stage>(data.stage);
-  const [source, setSource] = useState<string>("store");
+  const source = "store";
+  // Page picker: preview on another page type ("" = the section's own page).
+  const [previewPage, setPreviewPage] = useState("");
+  const [menuGranted, setMenuGranted] = useState(false);
   const [html, setHtml] = useState(preview ?? "");
   const [saved, setSaved] = useState(() =>
     JSON.stringify({ name: widget.name, settings: widget.settings, translations: widget.translations }),
   );
 
   const snapshot = JSON.stringify({ name, settings, translations });
+
+  // Page picker: the section's own page first, then the other pages it may show on.
+  const ownPage = STAGE_PAGE[data.stage] ?? "";
+  const shownPages = effectivePlacement(placementOf(settings), widget.type).pages;
+  const pageName = (page: string) => PAGE_TYPES.find((item) => item.value === page)?.label ?? page;
+  const previewPages = [
+    { value: "own", label: ownPage ? pageName(ownPage) : "Its usual page" },
+    ...PAGE_TYPES.filter((item) => item.value !== ownPage && (!shownPages?.length || shownPages.includes(item.value))).flatMap(
+      // "Blogs and articles" covers two different pages: preview each.
+      (item) =>
+        item.value === "blog"
+          ? [
+              { value: "blog", label: "Blog page" },
+              { value: "article", label: "Article page" },
+            ]
+          : [{ value: item.value, label: item.label }],
+    ),
+  ];
   const dirty = snapshot !== saved;
   const saving = save.state !== "idle";
 
@@ -238,12 +306,12 @@ export default function WidgetEditor() {
   // Re-render the preview shortly after the merchant stops typing.
   const first = useRef(true);
   useEffect(() => {
-    if (first.current && stage === data.stage && source === "store") {
+    if (first.current && stage === data.stage && !previewPage) {
       first.current = false;
       return;
     }
     const timer = setTimeout(() => {
-      render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: customCss }), {
+      render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: customCss, page: stage === "bare" ? "" : previewPage }), {
         method: "post",
         action: "/app/api/preview",
         encType: "application/json",
@@ -251,7 +319,7 @@ export default function WidgetEditor() {
     }, 220);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [contentKey, stage, source, customCss]);
+  }, [contentKey, stage, source, customCss, previewPage]);
   useEffect(() => {
     if (render.data?.html) setHtml(render.data.html);
   }, [render.data]);
@@ -531,7 +599,7 @@ export default function WidgetEditor() {
       firstCss.current = false;
       return;
     }
-    render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: widget.customCss }), {
+    render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: widget.customCss, page: stage === "bare" ? "" : previewPage }), {
       method: "post",
       action: "/app/api/preview",
       encType: "application/json",
@@ -564,6 +632,13 @@ export default function WidgetEditor() {
     () => defs.filter((def) => def.id && translatable.includes(def.id) && typeof settings[def.id] === "string" && String(settings[def.id]).trim()),
     [defs, translatable, settings],
   );
+
+  /** Re-read the store and its theme, then re-render the preview ("Refresh from my store"). */
+  const refreshPreview = () =>
+    render.submit(
+      JSON.stringify({ type: widget.type, settings: content, stage, source, css: customCss, page: stage === "bare" ? "" : previewPage, refresh: true }),
+      { method: "post", action: "/app/api/preview", encType: "application/json" },
+    );
 
   return (
     <s-page heading={name || "Section"} inlineSize="large">
@@ -622,6 +697,7 @@ export default function WidgetEditor() {
                   { value: "content", icon: "text-block", label: "Content" },
                   { value: "design", icon: "paint-brush-flat", label: "Design" },
                   { value: "translate", icon: "language", label: "Translations" },
+                  { value: "place", icon: "location", label: "Placement" },
                 ]}
               />
               <span className="pve-tools__fill" />
@@ -659,14 +735,48 @@ export default function WidgetEditor() {
                 device={device}
                 onDevice={setDevice}
               />
+            ) : tab === "place" ? (
+              <PlacementPanel
+                place={placementOf(settings)}
+                savedPlace={placementOf((JSON.parse(saved) as { settings: Settings }).settings)}
+                knownTags={data.knownTags}
+                type={widget.type}
+                madeFor={section?.page}
+                code={widget.code}
+                themeLinks={data.themeLinks}
+                onChange={(next: Placement, label: string) => {
+                  setSettings((current) => {
+                    const rest = { ...current };
+                    const clean = cleanPlacement(next);
+                    if (clean) rest[PLACE_KEY] = clean;
+                    else delete rest[PLACE_KEY];
+                    return rest;
+                  }, null);
+                  setGuideLine(lineFor(label, "Placement", "point"));
+                }}
+              />
             ) : tab === "content" ? (
               <>
+                <DesignPicker
+                  type={widget.type}
+                  sectionName={section?.name ?? widget.name}
+                  defaults={defaultSettings(widget.type)}
+                  settings={settings}
+                  onApply={(template) => {
+                    setSettings((current) => applyTemplate(current, template));
+                    setGuideLine(lineFor(`${template.name} design`, "Design", "dance"));
+                  }}
+                />
                 <s-section heading="Quick styles">
                   <s-button
                     slot="secondary-actions"
                     variant="tertiary"
                     onClick={() => {
-                      setSettings((current) => ({ ...defaultSettings(widget.type), ...(current[DESIGN_KEY] ? { [DESIGN_KEY]: current[DESIGN_KEY] } : {}) }));
+                      setSettings((current) => ({
+                        ...defaultSettings(widget.type),
+                        ...(current[DESIGN_KEY] ? { [DESIGN_KEY]: current[DESIGN_KEY] } : {}),
+                        ...(current[PLACE_KEY] ? { [PLACE_KEY]: current[PLACE_KEY] } : {}),
+                      }));
                       setGuideLine(lineFor("Back to the settings that won the tests", "Proven defaults", "celebrate"));
                     }}
                     accessibilityLabel="Reset to proven defaults: back to the settings that won the tests"
@@ -797,18 +907,45 @@ export default function WidgetEditor() {
                   { value: "select", icon: "cursor", title: "Select: click any part of the section to style it", label: <span className="pve-lbl">Select</span> },
                 ]}
               />
-              <div className="pve-preview__source">
-                <PolarisSelect
-                  label="Preview with"
-                  hideLabel
-                  value={source}
-                  options={[
-                    { value: "store", label: "My store" },
-                    { value: "demo", label: "Demo store" },
-                  ]}
-                  onValue={setSource}
-                />
-              </div>
+              {stage !== "bare" && data.stage !== "header" && previewPages.length > 1 && (
+                <div className="pve-preview__source">
+                  <PolarisSelect
+                    label="Preview on page"
+                    hideLabel
+                    value={previewPage || "own"}
+                    options={previewPages}
+                    onValue={(next) => setPreviewPage(next === "own" ? "" : next)}
+                  />
+                </div>
+              )}
+              {data.hasTheme && !data.menuFromTheme && !menuGranted && (
+                <s-button
+                  variant="tertiary"
+                  icon="menu"
+                  onClick={async () => {
+                    try {
+                      const answer = await shopify.scopes.request(["read_online_store_navigation"]);
+                      if (answer.result === "granted-all") {
+                        setMenuGranted(true);
+                        refreshPreview();
+                        shopify.toast.show("Done. The preview now uses your store's menu.");
+                      }
+                    } catch {
+                      shopify.toast.show("Couldn't ask for menu access. Try again.", { isError: true });
+                    }
+                  }}
+                >
+                  Show my real menu
+                </s-button>
+              )}
+              <s-button
+                variant="tertiary"
+                icon="refresh"
+                accessibilityLabel="Refresh from my store: re-reads your products and your live theme's look"
+                interestFor="pve-refresh-tip"
+                onClick={refreshPreview}
+              />
+              <s-tooltip id="pve-refresh-tip">Refresh from my store (products and theme)</s-tooltip>
               {render.state !== "idle" && <s-spinner size="base" accessibilityLabel="Updating preview" />}
             </div>
             <div className="pve-preview__view" ref={view}>

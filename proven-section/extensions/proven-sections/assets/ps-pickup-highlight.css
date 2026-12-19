@@ -123,3 +123,240 @@
     text-align: left;
   }
 }
+
+/* Design styles (look) */
+
+/* Pick-up pass: a ticket with the store on top, a perforation, then the
+   ready time and the other-stores button. */
+.ps-pik.ps-look--pass .ps-pik__box {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 14px;
+  padding: 16px 18px;
+}
+.ps-pik.ps-look--pass .ps-pik__copy {
+  display: contents;
+}
+.ps-pik.ps-look--pass .ps-icon-badge {
+  grid-column: 1;
+  grid-row: 1;
+  width: 2.6em;
+  height: 2.6em;
+  border-radius: calc(var(--ps-radius) * 0.6 + 4px);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-pik.ps-look--pass .ps-icon-badge .ps-icon {
+  color: var(--ps-accent-ink);
+}
+.ps-pik.ps-look--pass .is-off .ps-icon-badge {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.ps-pik.ps-look--pass .is-off .ps-icon-badge .ps-icon {
+  color: var(--ps-muted);
+}
+.ps-pik.ps-look--pass .ps-pik__main {
+  grid-column: 2 / -1;
+  grid-row: 1;
+  padding-top: 0;
+  font-size: 1.06em;
+  line-height: 1.35;
+}
+.ps-pik.ps-look--pass .ps-pik__main strong {
+  display: block;
+  font-size: 1.12em;
+}
+.ps-pik.ps-look--pass .ps-pik__time,
+.ps-pik.ps-look--pass .ps-pik__toggle {
+  grid-row: 2;
+  align-self: stretch;
+  box-sizing: border-box;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--ps-line);
+}
+.ps-pik.ps-look--pass .ps-pik__time {
+  grid-column: 1 / 3;
+  margin-left: -18px;
+  padding-left: 18px;
+  font-size: 0.92em;
+}
+.ps-pik.ps-look--pass .ps-pik__toggle {
+  grid-column: 3;
+  justify-content: flex-end;
+  margin-right: -18px;
+  margin-left: -14px;
+  padding: 12px 18px 0 14px;
+  border-top-style: dashed;
+}
+.ps-pik.ps-look--pass .ps-pik__box:not(:has(.ps-pik__time)) .ps-pik__toggle {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  margin-left: -18px;
+  padding-left: 18px;
+}
+.ps-pik.ps-look--pass .ps-pik__box:not(:has(.ps-pik__toggle)) .ps-pik__time {
+  grid-column: 1 / -1;
+  margin-right: -18px;
+}
+.ps-pik.ps-look--pass .ps-pik__stores {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin-top: 10px;
+}
+
+/* Accent bar: one filled strip, store and ready time side by side, the
+   button as a pill; the store list opens inside the strip. */
+.ps-pik.ps-look--bar .ps-pik__box {
+  --ps-line: color-mix(in srgb, var(--ps-accent-ink) 26%, transparent);
+  --ps-muted: color-mix(in srgb, var(--ps-accent-ink) 80%, transparent);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-color: transparent;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-pik.ps-look--bar .ps-icon-badge {
+  width: 2em;
+  height: 2em;
+  background: color-mix(in srgb, var(--ps-accent-ink) 18%, transparent);
+}
+.ps-pik.ps-look--bar .ps-icon,
+.ps-pik.ps-look--bar .ps-pik__time .ps-icon {
+  color: var(--ps-accent-ink);
+}
+.ps-pik.ps-look--bar .ps-pik__copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.ps-pik.ps-look--bar .ps-pik__main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 0;
+}
+.ps-pik.ps-look--bar .ps-pik__time {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ps-accent-ink) 16%, transparent);
+  color: var(--ps-accent-ink);
+  font-size: 0.82em;
+}
+.ps-pik.ps-look--bar .ps-pik__toggle {
+  margin: 0;
+  padding: 4px 12px;
+  border: 1px solid color-mix(in srgb, var(--ps-accent-ink) 55%, transparent);
+  border-radius: 999px;
+  font-size: 0.82em;
+  text-decoration: none;
+}
+.ps-pik.ps-look--bar .ps-pik__toggle:hover {
+  background: color-mix(in srgb, var(--ps-accent-ink) 14%, transparent);
+}
+.ps-pik.ps-look--bar .ps-pik__toggle:focus-visible {
+  outline-color: var(--ps-accent-ink);
+}
+.ps-pik.ps-look--bar .ps-pik__stores {
+  flex: 1 0 100%;
+}
+.ps-pik.ps-look--bar .ps-pik__dot,
+.ps-pik.ps-look--bar .is-out .ps-pik__dot {
+  background: var(--ps-accent-ink);
+}
+.ps-pik.ps-look--bar .is-out .ps-pik__dot {
+  opacity: 0.35;
+}
+.ps-pik.ps-look--bar .is-in .ps-pik__status {
+  color: var(--ps-accent-ink);
+}
+.ps-pik.ps-look--bar .is-off {
+  --ps-line: var(--ps-soft);
+  --ps-muted: color-mix(in srgb, currentColor 66%, transparent);
+  background: var(--ps-soft);
+  color: var(--ps-text, inherit);
+}
+.ps-pik.ps-look--bar .is-off .ps-icon {
+  color: var(--ps-muted);
+}
+
+/* Store list: the store and ready time as a header, every store always
+   listed below with an availability chip (no button). */
+.ps-pik.ps-look--finder .ps-pik__box {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 12px;
+  padding: 14px 16px;
+  overflow: hidden;
+  background: var(--ps-softer);
+}
+.ps-pik.ps-look--finder .ps-pik__copy {
+  display: contents;
+}
+.ps-pik.ps-look--finder .ps-icon-badge {
+  grid-row: 1 / span 2;
+  align-self: center;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-pik.ps-look--finder .ps-icon-badge .ps-icon {
+  color: var(--ps-accent-ink);
+}
+.ps-pik.ps-look--finder .is-off .ps-icon-badge {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.ps-pik.ps-look--finder .is-off .ps-icon-badge .ps-icon {
+  color: var(--ps-muted);
+}
+.ps-pik.ps-look--finder .ps-pik__main {
+  grid-column: 2;
+  padding-top: 0;
+}
+.ps-pik.ps-look--finder .ps-pik__box:not(:has(.ps-pik__time)) .ps-icon-badge {
+  grid-row: 1;
+}
+.ps-pik.ps-look--finder .ps-pik__time {
+  grid-column: 2;
+  font-size: 0.84em;
+}
+.ps-pik.ps-look--finder .ps-pik__toggle {
+  display: none;
+}
+.ps-pik.ps-look--finder .ps-pik__stores,
+.ps-pik.ps-look--finder .ps-pik__stores[hidden] {
+  display: grid;
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  width: auto;
+  margin: 12px -16px -14px;
+  border-top: 1px solid var(--ps-line);
+  background: var(--ps-bg, #fff);
+}
+.ps-pik.ps-look--finder .ps-pik__stores li {
+  padding: 11px 16px;
+}
+.ps-pik.ps-look--finder .ps-pik__stores li:last-child {
+  border-bottom: 0;
+}
+.ps-pik.ps-look--finder .ps-pik__dot {
+  box-shadow: 0 0 0 3px var(--ps-soft);
+}
+.ps-pik.ps-look--finder .ps-pik__status {
+  justify-self: end;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  font-size: 0.92em;
+  font-weight: 600;
+}
+.ps-pik.ps-look--finder .is-in .ps-pik__status {
+  background: var(--ps-soft);
+}
+@container (max-width: 380px) {
+  .ps-pik.ps-look--finder .ps-pik__status {
+    justify-self: start;
+  }
+}

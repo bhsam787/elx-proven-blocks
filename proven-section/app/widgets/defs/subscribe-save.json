@@ -6,6 +6,30 @@
       "content": "Cards"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "toggle",
+          "label": "Toggle"
+        },
+        {
+          "value": "columns",
+          "label": "Side by side"
+        },
+        {
+          "value": "spotlight",
+          "label": "Spotlight offer"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "paragraph",
       "content": "Uses your real subscription plans (from a subscription app such as Shopify Subscriptions). On products without a plan the section stays hidden, or shows the note below. If your theme or subscription app already shows its own plan picker, use one or the other, not both."
     },

@@ -6,6 +6,30 @@
       "content": "Options"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "cards",
+          "label": "Option cards"
+        },
+        {
+          "value": "bubble",
+          "label": "Speech bubble"
+        },
+        {
+          "value": "segments",
+          "label": "Segmented bar"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "option_name",
       "label": "Option to explain",

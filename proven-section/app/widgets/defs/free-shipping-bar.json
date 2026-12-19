@@ -6,6 +6,30 @@
       "content": "Content"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic bar"
+        },
+        {
+          "value": "ring",
+          "label": "Progress ring"
+        },
+        {
+          "value": "road",
+          "label": "Road with truck"
+        },
+        {
+          "value": "pill",
+          "label": "Fill-up pill"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "number",
       "id": "threshold",
       "label": "Free shipping from (in your store currency)",

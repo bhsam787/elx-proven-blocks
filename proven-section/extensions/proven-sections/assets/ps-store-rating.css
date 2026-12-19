@@ -371,3 +371,231 @@
   color: var(--ps-muted);
   font-size: 0.85em;
 }
+
+/* Design styles (look): badge and strip only; the floating tab keeps its own look. */
+/* Scorecard: one centred stack with a big score, reviews as cards below. */
+.ps-rtg.ps-look--scorecard:not(.ps-rtg-float) .ps-rtg__box {
+  justify-items: center;
+  gap: 18px;
+  padding: 24px 20px;
+  text-align: center;
+}
+.ps-rtg.ps-look--scorecard:not(.ps-rtg-float) .ps-rtg__top {
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  max-width: 100%;
+}
+.ps-rtg.ps-look--scorecard:not(.ps-rtg-float) .ps-rtg__head {
+  flex-direction: column;
+  gap: 8px;
+  max-width: 100%;
+}
+.ps-rtg.ps-look--scorecard:not(.ps-rtg-float) .ps-rtg__score {
+  font-size: 3.4em;
+}
+.ps-rtg.ps-look--scorecard:not(.ps-rtg-float) .ps-rtg__meta,
+.ps-rtg.ps-look--scorecard:not(.ps-rtg-float) .ps-rtg__line,
+.ps-rtg.ps-look--scorecard:not(.ps-rtg-float) .ps-rtg__count {
+  justify-content: center;
+  justify-items: center;
+}
+.ps-rtg.ps-look--scorecard:not(.ps-rtg-float) .ps-rtg__line {
+  flex-direction: column-reverse;
+  gap: 6px;
+}
+.ps-rtg.ps-look--scorecard:not(.ps-rtg-float) .ps-rtg__line .ps-rtg__stars svg {
+  width: 24px;
+  height: 24px;
+}
+.ps-rtg.ps-look--scorecard:not(.ps-rtg-float) .ps-rtg__word {
+  font-size: 0.82em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ps-rtg.ps-look--scorecard:not(.ps-rtg-float) .ps-rtg__claim {
+  flex: none;
+  max-width: 46ch;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+.ps-rtg.ps-look--scorecard:not(.ps-rtg-float) .ps-rtg__link {
+  margin: 0;
+}
+.ps-rtg.ps-look--scorecard:not(.ps-rtg-float) .ps-rtg__quotes {
+  justify-self: stretch;
+  text-align: left;
+}
+.ps-rtg.ps-look--scorecard:not(.ps-rtg-float) .ps-rtg__quote {
+  border: 1px solid var(--ps-line);
+  background: var(--ps-bg, transparent);
+}
+@container (min-width: 620px) {
+  .ps-rtg.ps-look--scorecard:not(.ps-rtg-float) .ps-rtg__quotes {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    overflow: visible;
+  }
+}
+
+/* Split: an accent score panel beside a stacked column of reviews. */
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__box {
+  gap: 14px;
+  padding: 10px;
+}
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__top {
+  --ps-rtg-star: currentColor;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  border-radius: max(calc(var(--ps-radius) - 4px), 0px);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__head {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 8px;
+}
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__score {
+  font-size: 3em;
+}
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__count,
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__source {
+  color: inherit;
+}
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__count {
+  opacity: 0.85;
+}
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__claim {
+  flex: none;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__link {
+  margin: 0;
+}
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__link:focus-visible {
+  outline-color: currentColor;
+}
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__quotes {
+  grid-auto-flow: row;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  overflow: visible;
+  margin: 0;
+  padding: 0 8px;
+}
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__quote {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  padding: 12px 4px;
+  border-radius: 0;
+  background: none;
+}
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__quote + .ps-rtg__quote {
+  border-top: 1px solid var(--ps-line);
+}
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__quote .ps-rtg__stars {
+  grid-column: 2;
+  grid-row: 1;
+}
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__quote blockquote,
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__quote figcaption {
+  grid-column: 1;
+}
+.ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__quote blockquote {
+  grid-row: 1;
+}
+@container (min-width: 620px) {
+  .ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__box:has(> .ps-rtg__quotes) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    align-items: center;
+  }
+  .ps-rtg.ps-look--split:not(.ps-rtg-float) .ps-rtg__top {
+    align-self: stretch;
+  }
+}
+
+/* Capsule: the score in a round accent coin inside a pill, reviews as a quiet list. */
+.ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__top {
+  justify-content: flex-start;
+  gap: 10px 16px;
+}
+.ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__head {
+  flex: 0 1 auto;
+  gap: 10px;
+  max-width: 100%;
+  padding: 5px 18px 5px 5px;
+  border: 1px solid var(--ps-line);
+  border-radius: 999px;
+  background: var(--ps-softer);
+  box-sizing: border-box;
+}
+.ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__score {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.7em;
+  height: 2.7em;
+  border-radius: 999px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 1.15em;
+  letter-spacing: -0.02em;
+}
+.ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__meta {
+  gap: 1px;
+}
+.ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__count {
+  font-size: 0.8em;
+}
+.ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__claim {
+  flex: 1 1 200px;
+  padding: 0;
+  border: 0;
+  color: var(--ps-muted);
+  font-style: italic;
+  font-weight: 450;
+  text-align: left;
+}
+.ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__quotes {
+  grid-auto-flow: row;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ps-line);
+}
+.ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__quote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ps-line);
+  border-radius: 0;
+  background: none;
+}
+.ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__quote:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__quote blockquote {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__quote blockquote::before {
+  content: "\201C";
+}
+.ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__quote blockquote::after {
+  content: "\201D";
+}
+.ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__quote figcaption::before {
+  content: "\2014\00a0";
+}

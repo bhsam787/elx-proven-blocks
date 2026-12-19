@@ -6,6 +6,30 @@
       "content": "Tiles"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "tickets",
+          "label": "Coupon tickets"
+        },
+        {
+          "value": "ladder",
+          "label": "Deal ladder"
+        },
+        {
+          "value": "stickers",
+          "label": "Round stickers"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading (blank: hidden)",

@@ -6,6 +6,18 @@
       "content": "Code"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        { "value": "classic", "label": "Classic" },
+        { "value": "ticket", "label": "Ticket stub" },
+        { "value": "card", "label": "Gift card" },
+        { "value": "sticker", "label": "Sticker" }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "code",
       "label": "Discount code",

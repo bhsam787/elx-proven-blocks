@@ -149,3 +149,130 @@
   color: var(--ps-muted);
   font-size: 0.85em;
 }
+
+/* Design styles (look): logo strip only; the single badge keeps its own look. */
+/* Logo wall: every logo in its own cell of a ruled grid, no marquee. */
+.ps-prs--strip.ps-look--wall .ps-prs__box {
+  gap: 12px;
+  padding: 0;
+}
+.ps-prs--strip.ps-look--wall .ps-prs__eyebrow {
+  text-align: left;
+}
+.ps-prs--strip.ps-look--wall .ps-prs__viewport {
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  mask-image: none;
+}
+.ps-prs--strip.ps-look--wall .ps-prs__track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  width: auto;
+  min-width: 0;
+  margin: 0 -1px -1px 0;
+  padding: 0;
+  animation: none;
+  transform: none;
+}
+.ps-prs--strip.ps-look--wall .ps-prs__item {
+  flex: 1 1 165px;
+  justify-content: center;
+  min-width: 0;
+  min-height: calc(var(--ps-prs-h) + 44px);
+  padding: 14px 10px;
+  border-right: 1px solid var(--ps-line);
+  border-bottom: 1px solid var(--ps-line);
+  box-sizing: border-box;
+}
+.ps-prs--strip.ps-look--wall .ps-prs__item[data-ps-copy] {
+  display: none;
+}
+.ps-prs--strip.ps-look--wall .ps-prs__item img {
+  max-width: 100%;
+}
+.ps-prs--strip.ps-look--wall .ps-prs__word {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: min(calc(var(--ps-prs-h) * 0.72), 1.15em, 4.4cqi);
+  line-height: 1.15;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Side label: the eyebrow as a label on the left, a divider, logos on the right. */
+.ps-prs--strip.ps-look--label .ps-prs__box {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 28px;
+  padding: 16px 20px;
+  border: 1px solid var(--ps-line);
+}
+.ps-prs--strip.ps-look--label .ps-prs__eyebrow {
+  color: var(--ps-text, currentColor);
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+}
+@container (min-width: 600px) {
+  .ps-prs--strip.ps-look--label .ps-prs__box:has(> .ps-prs__eyebrow) {
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  }
+  .ps-prs--strip.ps-look--label .ps-prs__eyebrow {
+    padding-right: 28px;
+    white-space: nowrap;
+    border-right: 2px solid var(--ps-accent);
+    text-align: left;
+  }
+  .ps-prs--strip.ps-look--label:not(.is-marquee) .ps-prs__track {
+    justify-content: space-around;
+  }
+}
+
+/* Dark band: logos knocked out in the accent ink on a solid accent band. */
+.ps-prs--strip.ps-look--band .ps-prs__box {
+  gap: 16px;
+  padding: 22px 0;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-prs--strip.ps-look--band .ps-prs__eyebrow {
+  display: grid;
+  grid-template-columns: minmax(16px, 1fr) auto minmax(16px, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+  color: inherit;
+  opacity: 0.85;
+}
+.ps-prs--strip.ps-look--band .ps-prs__eyebrow::before,
+.ps-prs--strip.ps-look--band .ps-prs__eyebrow::after {
+  content: "";
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+.ps-prs--strip.ps-look--band .ps-prs__viewport {
+  padding: 0 20px;
+}
+.ps-prs--strip.ps-look--band.is-marquee .ps-prs__viewport {
+  padding: 0;
+}
+.ps-prs--strip.ps-look--band .ps-prs__item {
+  color: inherit;
+}
+.ps-prs--strip.ps-look--band .ps-prs__item img {
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+.ps-prs--strip.ps-look--band.ps-prs--grey .ps-prs__item {
+  color: color-mix(in srgb, currentColor 80%, transparent);
+}
+.ps-prs--strip.ps-look--band .ps-prs__item a:hover img {
+  filter: brightness(0) invert(1);
+  opacity: 1;
+}
+.ps-prs--strip.ps-look--band .ps-prs__item a:focus-visible {
+  outline-color: currentColor;
+}

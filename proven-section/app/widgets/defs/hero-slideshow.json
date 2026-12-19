@@ -6,6 +6,30 @@
       "content": "Slideshow"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "split",
+          "label": "Split screen"
+        },
+        {
+          "value": "overlap",
+          "label": "Overlap card"
+        },
+        {
+          "value": "caption",
+          "label": "Bottom caption"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "label",
       "label": "Slideshow name (for screen readers)",

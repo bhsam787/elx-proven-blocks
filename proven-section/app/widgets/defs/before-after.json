@@ -6,6 +6,30 @@
       "content": "Heading"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "panel",
+          "label": "Colour panel"
+        },
+        {
+          "value": "zigzag",
+          "label": "Story rows"
+        },
+        {
+          "value": "legend",
+          "label": "Framed prints"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",

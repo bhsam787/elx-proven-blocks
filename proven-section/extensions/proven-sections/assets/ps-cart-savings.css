@@ -86,3 +86,149 @@
     transform: translateY(4px);
   }
 }
+
+/* Design styles (look) */
+/* Receipt: a paper slip with a torn edge; centred total, then dotted lines. */
+.ps-csv.ps-look--receipt .ps-csv__box {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 480px;
+  margin-inline: auto;
+  padding: 22px 22px 32px;
+  border: 0;
+  border-radius: var(--ps-radius) var(--ps-radius) 0 0;
+  background: var(--ps-bg, var(--ps-softer));
+  text-align: center;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+}
+.ps-csv.ps-look--receipt .ps-csv__badge {
+  width: 2.6em;
+  height: 2.6em;
+}
+.ps-csv.ps-look--receipt .ps-csv__copy {
+  width: 100%;
+  gap: 4px;
+  padding-top: 0;
+}
+.ps-csv.ps-look--receipt .ps-csv__msg {
+  font-size: 1.12em;
+}
+.ps-csv.ps-look--receipt .ps-csv__rows {
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--ps-line);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.ps-csv.ps-look--receipt .ps-csv__row {
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 8px;
+}
+.ps-csv.ps-look--receipt .ps-csv__row::before {
+  content: "";
+  flex: 1 1 12px;
+  order: 1;
+  min-width: 12px;
+  border-bottom: 2px dotted color-mix(in srgb, currentColor 28%, transparent);
+}
+.ps-csv.ps-look--receipt .ps-csv__value {
+  order: 2;
+}
+
+/* Big saving: the amount becomes the headline; the breakdown sits beside it on wide screens. */
+.ps-csv.ps-look--bignum .ps-csv__badge {
+  display: none;
+}
+.ps-csv.ps-look--bignum .ps-csv__box {
+  padding: 18px 20px;
+  border-left: 5px solid var(--ps-accent);
+}
+.ps-csv.ps-look--bignum .ps-csv__copy {
+  gap: 6px;
+  padding-top: 0;
+}
+.ps-csv.ps-look--bignum .ps-csv__msg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.3em;
+  font-size: 0.95em;
+}
+.ps-csv.ps-look--bignum .ps-csv__amount {
+  order: -1;
+  flex-basis: 100%;
+  margin-bottom: 4px;
+  font-size: clamp(2em, 9cqi, 2.8em);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.ps-csv.ps-look--bignum .ps-csv__rows {
+  margin-top: 6px;
+}
+@container (min-width: 560px) {
+  .ps-csv.ps-look--bignum .ps-csv__copy {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 24px;
+    align-items: center;
+  }
+  .ps-csv.ps-look--bignum .ps-csv__msg,
+  .ps-csv.ps-look--bignum .ps-csv__sub {
+    grid-column: 1;
+  }
+  .ps-csv.ps-look--bignum .ps-csv__rows {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    padding: 4px 0 4px 24px;
+    border-top: 0;
+    border-left: 1px dashed color-mix(in srgb, var(--ps-accent) 30%, transparent);
+  }
+}
+
+/* Chips: one compact line; the breakdown turns into small pills next to the message. */
+.ps-csv.ps-look--chips .ps-csv__box {
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+}
+.ps-csv.ps-look--chips .ps-csv__badge {
+  align-self: flex-start;
+  width: 1.9em;
+  height: 1.9em;
+  font-size: 0.95em;
+}
+.ps-csv.ps-look--chips .ps-csv__copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding-top: 0;
+}
+.ps-csv.ps-look--chips .ps-csv__msg {
+  font-size: 0.95em;
+}
+.ps-csv.ps-look--chips .ps-csv__sub {
+  flex-basis: 100%;
+  order: 3;
+  font-size: 0.8em;
+}
+.ps-csv.ps-look--chips .ps-csv__rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.8em;
+}
+.ps-csv.ps-look--chips .ps-csv__row {
+  gap: 6px;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ps-accent) 12%, var(--ps-bg, #fff));
+}

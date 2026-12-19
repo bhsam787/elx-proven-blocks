@@ -222,3 +222,238 @@
   outline: 2px solid var(--ps-accent);
   outline-offset: 4px;
 }
+
+/* Design styles (look) */
+/* Shared: the looks lay out their own grid, so the image sits above as a banner,
+   the phone slider becomes a plain grid and the row dividers step aside. */
+.ps-js.ps-num:is(.ps-look--spotlight, .ps-look--ledger, .ps-look--milestones) .ps-num__wrap {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ps-js.ps-num:is(.ps-look--spotlight, .ps-look--ledger, .ps-look--milestones) .ps-num__media {
+  order: 0;
+}
+.ps-js.ps-num:is(.ps-look--spotlight, .ps-look--ledger, .ps-look--milestones) .ps-num__img {
+  max-height: 300px;
+  aspect-ratio: auto;
+}
+.ps-js.ps-num:is(.ps-look--spotlight, .ps-look--ledger, .ps-look--milestones) .ps-num__list {
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+  margin-inline: 0;
+  padding: 0;
+  overflow: visible;
+}
+/* these looks align numbers left: the count-up width reserve must not indent them */
+.ps-js.ps-num:is(.ps-look--spotlight, .ps-look--ledger, .ps-look--milestones) .ps-num__digits {
+  min-width: 0 !important;
+}
+.ps-js.ps-num:is(.ps-look--spotlight, .ps-look--ledger, .ps-look--milestones) .ps-num__stat.ps-num__stat::before {
+  display: none;
+}
+
+/* Spotlight: the first number is a bold accent tile, the rest sit in soft tiles below. */
+.ps-js.ps-num.ps-look--spotlight .ps-num__list,
+.ps-js.ps-num.ps-look--spotlight.ps-num--image .ps-num__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ps-js.ps-num.ps-look--spotlight .ps-num__stat {
+  align-content: start;
+  gap: 4px;
+  padding: clamp(16px, 7cqi, 24px);
+  border: 0;
+  border-radius: var(--ps-radius);
+  background: var(--ps-soft);
+  flex: 1 1 150px;
+}
+.ps-js.ps-num.ps-look--spotlight .ps-num__stat:first-child {
+  flex-basis: 100%;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "icon icon" "value label";
+  align-items: end;
+  justify-items: start;
+  gap: 6px clamp(14px, 4cqi, 32px);
+  padding: clamp(20px, 5cqi, 40px);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  text-align: left;
+}
+.ps-js.ps-num.ps-look--spotlight .ps-num__stat:first-child .ps-num__icon {
+  grid-area: icon;
+  background: color-mix(in srgb, var(--ps-accent-ink) 18%, transparent);
+  color: inherit;
+}
+.ps-js.ps-num.ps-look--spotlight .ps-num__stat:first-child .ps-num__value {
+  grid-area: value;
+  color: inherit;
+  font-size: min(calc(var(--ps-num-size, 48px) * 1.6), 24cqi);
+  line-height: 0.95;
+}
+.ps-js.ps-num.ps-look--spotlight .ps-num__stat:first-child .ps-num__label {
+  grid-area: label;
+  max-width: 30ch;
+  padding-bottom: 0.3em;
+  color: color-mix(in srgb, var(--ps-accent-ink) 86%, transparent);
+  font-size: 1.05em;
+  font-weight: 600;
+}
+.ps-js.ps-num.ps-look--spotlight .ps-num__stat:not(:first-child) .ps-num__icon {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 4px;
+  background: var(--ps-bg, #fff);
+}
+.ps-js.ps-num.ps-look--spotlight .ps-num__stat:not(:first-child) .ps-num__value {
+  font-size: min(calc(var(--ps-num-size, 48px) * 0.8), 20cqi);
+}
+@container psstat (max-width: 420px) {
+  .ps-js.ps-num.ps-look--spotlight .ps-num__stat:first-child {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "icon" "value" "label";
+  }
+}
+/* Ledger: heading on the left, numbers as ruled rows on the right, like an annual report. */
+.ps-js.ps-num.ps-look--ledger .ps-num__head {
+  justify-items: start;
+  align-content: start;
+  text-align: left;
+}
+.ps-js.ps-num.ps-look--ledger .ps-num__list,
+.ps-js.ps-num.ps-look--ledger.ps-num--image .ps-num__list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-bottom: 1px solid var(--ps-line);
+}
+.ps-js.ps-num.ps-look--ledger .ps-num__stat {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: baseline;
+  justify-items: start;
+  gap: 4px 20px;
+  padding: clamp(14px, 3cqi, 22px) 0;
+  border: 0;
+  border-top: 1px solid var(--ps-line);
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+.ps-js.ps-num.ps-look--ledger .ps-num__icon {
+  display: none;
+}
+.ps-js.ps-num.ps-look--ledger .ps-num__value {
+  font-size: min(var(--ps-num-size, 48px), 11cqi);
+}
+.ps-js.ps-num.ps-look--ledger .ps-num__label {
+  max-width: 34ch;
+  color: inherit;
+  font-size: 1em;
+  font-weight: 500;
+}
+@container psnum (min-width: 700px) {
+  .ps-js.ps-num.ps-look--ledger .ps-num__main:has(.ps-num__head) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    column-gap: clamp(28px, 5cqi, 64px);
+    align-items: start;
+  }
+}
+@container psnum (max-width: 420px) {
+  .ps-js.ps-num.ps-look--ledger .ps-num__stat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ps-js.ps-num.ps-look--ledger .ps-num__value {
+    font-size: min(var(--ps-num-size, 48px), 16cqi);
+  }
+}
+
+/* Milestones: the numbers hang from one line with a dot each; on phones the line runs down. */
+.ps-js.ps-num.ps-look--milestones .ps-num__list,
+.ps-js.ps-num.ps-look--milestones.ps-num--image .ps-num__list {
+  --ps-ms-gap: clamp(16px, 3cqi, 32px);
+  grid-template-columns: repeat(var(--ps-num-n), minmax(0, 1fr));
+  gap: var(--ps-ms-gap);
+}
+.ps-js.ps-num.ps-look--milestones .ps-num__stat {
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.ps-js.ps-num.ps-look--milestones .ps-num__icon {
+  display: none;
+}
+.ps-js.ps-num.ps-look--milestones .ps-num__stat::after {
+  content: "";
+  order: -1;
+  width: 16px;
+  height: 16px;
+  margin-bottom: 10px;
+  border: 4px solid var(--ps-accent);
+  border-radius: 50%;
+  background: var(--ps-bg, transparent);
+  box-shadow: 0 0 0 5px var(--ps-soft);
+}
+.ps-js.ps-num.ps-look--milestones .ps-num__stat:not(:last-child)::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 7px;
+  left: 26px;
+  width: calc(100% + var(--ps-ms-gap) - 36px);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--ps-accent), var(--ps-soft));
+}
+.ps-js.ps-num.ps-look--milestones.ps-num--center .ps-num__stat:not(:last-child)::before {
+  left: calc(50% + 18px);
+}
+.ps-js.ps-num.ps-look--milestones .ps-num__value {
+  font-size: min(var(--ps-num-size, 48px), 24cqi);
+}
+@container psnum (max-width: 860px) {
+  .ps-js.ps-num.ps-look--milestones .ps-num__list {
+    grid-template-columns: repeat(var(--ps-num-n), minmax(0, 1fr));
+  }
+}
+@container psnum (max-width: 560px) {
+  .ps-js.ps-num.ps-look--milestones .ps-num__list,
+  .ps-js.ps-num.ps-look--milestones.ps-num--image .ps-num__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .ps-js.ps-num.ps-look--milestones .ps-num__stat,
+  .ps-js.ps-num.ps-look--milestones.ps-num--center .ps-num__stat {
+    grid-template-columns: 16px minmax(0, 1fr);
+    justify-items: start;
+    column-gap: 18px;
+    row-gap: 2px;
+    text-align: left;
+  }
+  .ps-js.ps-num.ps-look--milestones .ps-num__stat::after {
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin: 0.35em 0 0;
+  }
+  .ps-js.ps-num.ps-look--milestones .ps-num__value,
+  .ps-js.ps-num.ps-look--milestones .ps-num__label {
+    grid-column: 2;
+  }
+  .ps-js.ps-num.ps-look--milestones .ps-num__value {
+    font-size: min(var(--ps-num-size, 48px), 12cqi);
+  }
+  .ps-js.ps-num.ps-look--milestones .ps-num__stat:not(:last-child)::before,
+  .ps-js.ps-num.ps-look--milestones.ps-num--center .ps-num__stat:not(:last-child)::before {
+    top: calc(0.35em + 24px);
+    bottom: -18px;
+    left: 7px;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(var(--ps-accent), var(--ps-soft));
+  }
+}
+@container psnum (max-width: 560px) {
+  .ps-js.ps-num.ps-look--milestones.ps-num--center .ps-num__head {
+    justify-items: start;
+    text-align: left;
+  }
+}

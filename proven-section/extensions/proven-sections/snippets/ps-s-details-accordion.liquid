@@ -1,5 +1,5 @@
 <div
-  class="ps ps-acc{% if s.show_border %} ps-acc--boxed{% endif %}"
+  class="ps ps-acc ps-acc--{{ s.look | default: 'classic' }}{% if s.show_border %} ps-acc--boxed{% endif %}"
   id="ps-{{ block.id }}"
   data-ps-widget="{{ ps_code }}"
   data-ps-acc{% if s.single_open %} data-single{% endif %}

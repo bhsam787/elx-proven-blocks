@@ -62,7 +62,7 @@ const STEPS = [
   { title: "Open the section in the app", text: "Pick a section in the Section library and click “Customize & add to my store”, or open one you already made in My sections. Set texts, colors and layout with the live preview, then Save." },
   { title: "Click “Add to theme”", text: "We copy the section's ID (like DLV-4K2P) to your clipboard and open your theme editor on the right page." },
   { title: "The block is added for you", text: "The theme editor adds the “ELX Proven Section” block in the section's usual spot. Every section in the app shows through this one block." },
-  { title: "Paste the ID", text: "The new block already previews your section with an orange “Almost there!” note showing its ID. Click the block's Section ID field and press Cmd/Ctrl + V (the ID is already copied). Lost the clipboard? Click the ID in the note, or use the Copy button in My sections." },
+  { title: "Paste the ID", text: "The new block shows an orange “Almost there!” note with your section ID; the section itself appears once the ID is pasted. Click the block's Section ID field and press Cmd/Ctrl + V (the ID is already copied). Lost the clipboard? Click the ID in the note, or use the Copy button in My sections." },
   { title: "Save the theme", text: "Click Save in the theme editor. Your section is live." },
 ];
 

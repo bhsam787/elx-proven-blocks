@@ -62,7 +62,7 @@
       ? `<button type="button" class="ps-chat__btn" aria-expanded="${preview ? "true" : "false"}" aria-controls="${id}" aria-label="${aria}">${icon}${label}</button>`
       : `<a class="ps-chat__btn" href="${esc(href())}" target="_blank" rel="noopener" aria-label="${aria}">${icon}${label}</a>`;
 
-    const layer = preview ? el : PS.portal(el, "ps-chat");
+    const layer = preview ? el : PS.portal(el, `ps-chat ps-look--${s.look || "classic"}`);
     if (preview) el.classList.add("ps-chat", "ps-chat--inline");
     const st = layer.style;
     st.setProperty("--chat-size", `${Number(s.size) || 56}px`);

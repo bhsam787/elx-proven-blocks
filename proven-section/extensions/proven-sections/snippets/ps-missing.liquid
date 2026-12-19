@@ -1,7 +1,40 @@
-{%- comment -%} Theme editor only: the block has no section ID, or the ID matches no section {%- endcomment -%}
+{%- comment -%} Theme editor only: the block has no section ID, the ID matches no section, or the section's Show on rules hide it here {%- endcomment -%}
 <div class="ps ps-missing" style="padding:14px 16px;border:1px dashed rgba(252,76,2,.5);border-radius:12px;background:rgba(252,76,2,.05);font-size:13px;line-height:1.5;">
   <strong>ELX Proven Section</strong><br>
-  {%- if code != blank -%}
+  {%- if hidden -%}
+    {%- liquid
+      assign ps_on = ''
+      assign ps_list = rule.p | split: '|'
+      for ps_t in ps_list
+        case ps_t
+        when 'product'
+          assign ps_n = 'product pages'
+        when 'collection'
+          assign ps_n = 'collection pages'
+        when 'cart'
+          assign ps_n = 'the cart page'
+        when 'index'
+          assign ps_n = 'the home page'
+        when 'search'
+          assign ps_n = 'search results'
+        when 'blog'
+          assign ps_n = 'blogs and articles'
+        when 'page'
+          assign ps_n = 'content pages'
+        else
+          continue
+        endcase
+        if ps_on != blank
+          assign ps_on = ps_on | append: ', '
+        endif
+        assign ps_on = ps_on | append: ps_n
+      endfor
+    -%}
+    Section {{ code }} is hidden here by its saved “Show on” rules.
+    {%- if ps_on != blank %} It is set to show only on {{ ps_on }}.{% endif -%}
+    {%- if rule.i %} It only shows for the collections, products or product tags you picked.{% endif %}
+    Changed it in the app? Save there, then reload this page. To change it: My sections → Edit → Placement.
+  {%- elsif code != blank -%}
     No section with the ID “{{ code }}” was found. Copy the ID again from My sections in the ELX - Proven Section app, and make sure the section is saved.
   {%- else -%}
     Paste your section ID from the ELX - Proven Section app in this block's settings.

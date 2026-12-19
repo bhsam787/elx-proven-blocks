@@ -1,0 +1,148 @@
+import { useEffect, useRef, useState } from "react";
+import { ThumbFrame } from "../components/ThumbFrame";
+import { DESIGN_KEY } from "./design";
+import type { Settings } from "./registry";
+import { designsFor, type SectionTemplate } from "./templates";
+
+/** Previews per section type, kept for the session (one request per type). */
+const THUMBS = new Map<string, Promise<Record<string, string | null>>>();
+function loadThumbs(type: string) {
+  let pending = THUMBS.get(type);
+  if (!pending) {
+    pending = fetch(`/app/api/template-thumbs?type=${encodeURIComponent(type)}`)
+      .then((response) => (response.ok ? response.json() : { items: [] }))
+      .then((data: { items: { id: string; html: string | null }[] }) =>
+        Object.fromEntries(data.items.map((item) => [item.id, item.html])),
+      )
+      .catch(() => {
+        THUMBS.delete(type);
+        return {};
+      });
+    THUMBS.set(type, pending);
+  }
+  return pending;
+}
+
+/** The design the section matches right now, if any. */
+function currentDesign(designs: SectionTemplate[], settings: Settings) {
+  return designs.find(
+    (design) =>
+      Object.entries(design.settings).every(([key, value]) => !(key in settings) || settings[key] === value) &&
+      JSON.stringify(settings[DESIGN_KEY] ?? null) === JSON.stringify(design.design ?? null),
+  )?.id;
+}
+
+function Preview({ html, loaded, name, height }: { html?: string | null; loaded: boolean; name: string; height: number }) {
+  if (html) return <ThumbFrame html={html} title={`${name} preview`} width={390} height={height} />;
+  if (loaded) return <s-text color="subdued">Preview unavailable</s-text>;
+  return <s-spinner accessibilityLabel="Loading preview" />;
+}
+
+/**
+ * Editor (Content tab): the designs made for this section. Small tiles in the
+ * settings column, and "Browse designs" opens them large in a modal. Picking
+ * one applies it to the section being edited (Undo works as usual).
+ */
+export function DesignPicker({
+  type,
+  sectionName,
+  settings,
+  defaults,
+  onApply,
+}: {
+  type: string;
+  sectionName: string;
+  settings: Settings;
+  defaults: Settings;
+  onApply: (design: SectionTemplate) => void;
+}) {
+  const designs = designsFor(type, defaults);
+  const [thumbs, setThumbs] = useState<Record<string, string | null> | null>(null);
+  const modal = useRef<HTMLElementTagNameMap["s-modal"]>(null);
+
+  useEffect(() => {
+    if (!designs.length) return;
+    let live = true;
+    loadThumbs(type).then((result) => live && setThumbs(result));
+    return () => {
+      live = false;
+    };
+  }, [type, designs.length]);
+
+  if (!designs.length) return null;
+  const current = currentDesign(designs, settings);
+  const modalId = `pve-designs-${type}`;
+
+  const apply = (design: SectionTemplate, fromModal = false) => {
+    onApply(design);
+    if (fromModal) modal.current?.hideOverlay();
+    shopify.toast.show(`${design.name} design applied. Undo with ⌘Z.`);
+  };
+
+  return (
+    <s-section heading="Design">
+      <s-button slot="secondary-actions" variant="tertiary" icon="maximize" commandFor={modalId} command="--show">
+        Browse designs
+      </s-button>
+      <s-stack gap="base">
+        <s-paragraph color="subdued">
+          Different layouts for this section. Pick one, then edit the text and colors below as you like.
+        </s-paragraph>
+        <div className="pve-dtiles" role="group" aria-label={`Designs for ${sectionName}`}>
+          {designs.map((design) => {
+            const isCurrent = current === design.id;
+            return (
+              <button
+                key={design.id}
+                type="button"
+                className={`pve-dtile${isCurrent ? " is-current" : ""}`}
+                aria-pressed={isCurrent}
+                aria-label={`${design.name}: ${design.blurb}`}
+                onClick={() => apply(design)}
+              >
+                <span className="pve-dtile__stage">
+                  <Preview html={thumbs?.[design.id]} loaded={!!thumbs} name={design.name} height={148} />
+                </span>
+                <span className="pve-dtile__name">
+                  {isCurrent && <s-icon type="check-circle" size="small" />}
+                  {design.name}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </s-stack>
+
+      <s-modal ref={modal as never} id={modalId} size="large-100" heading={`Designs for ${sectionName}`}>
+        <div className="pve-dmodal">
+          {designs.map((design) => {
+            const isCurrent = current === design.id;
+            return (
+              <article key={design.id} className={`pve-dcard${isCurrent ? " is-current" : ""}`}>
+                <div className="pve-dcard__stage">
+                  <Preview html={thumbs?.[design.id]} loaded={!!thumbs} name={design.name} height={230} />
+                </div>
+                <div className="pve-dcard__info">
+                  <s-stack gap="small-200">
+                    <s-stack direction="inline" gap="small-200" alignItems="center">
+                      <s-heading>{design.name}</s-heading>
+                      {isCurrent && <s-badge tone="success">Current</s-badge>}
+                    </s-stack>
+                    <s-text color="subdued">{design.blurb}</s-text>
+                  </s-stack>
+                  <s-button
+                    variant={isCurrent ? "secondary" : "primary"}
+                    disabled={isCurrent || undefined}
+                    onClick={() => apply(design, true)}
+                  >
+                    {isCurrent ? "In use" : "Use this design"}
+                  </s-button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </s-modal>
+    </s-section>
+  );
+}

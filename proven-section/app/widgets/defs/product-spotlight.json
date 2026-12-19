@@ -6,6 +6,30 @@
       "content": "Product"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "overlay",
+          "label": "Photo overlay"
+        },
+        {
+          "value": "centered",
+          "label": "Centered column"
+        },
+        {
+          "value": "compact",
+          "label": "Compact row"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "product",
       "id": "product",
       "label": "Product to feature",

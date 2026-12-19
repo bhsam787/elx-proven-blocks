@@ -290,3 +290,280 @@
 .ps-chat--inline .ps-chat__card {
   width: min(340px, 100%);
 }
+
+/* Design styles (look). The portal layer carries the ps-look class too. */
+/* profile: a centred profile card with a coloured header band, a big photo and a
+   full-width start bar; the button is a rounded square. */
+.ps-chat.ps-look--profile .ps-chat__btn {
+  border-radius: calc(var(--chat-size) * 0.32);
+}
+.ps-chat.ps-look--profile .ps-chat__head {
+  position: relative;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 44px 18px;
+  border-bottom: 0;
+  background: var(--chat-btn);
+  color: var(--chat-ink);
+  text-align: center;
+}
+.ps-chat.ps-look--profile .ps-chat__avatar {
+  width: 64px;
+  height: 64px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--chat-ink) 85%, transparent);
+}
+.ps-chat.ps-look--profile .ps-chat__avatar--initial {
+  background: var(--ps-bg, #fff);
+  color: var(--chat-btn);
+  font-size: 1.5em;
+}
+.ps-chat.ps-look--profile .ps-chat__dot {
+  right: 2px;
+  bottom: 2px;
+  width: 14px;
+  height: 14px;
+  border-color: var(--chat-btn);
+}
+.ps-chat.ps-look--profile .ps-chat__meta {
+  justify-items: center;
+}
+.ps-chat.ps-look--profile .ps-chat__name {
+  font-size: 1.1em;
+}
+.ps-chat.ps-look--profile :is(.ps-chat__reply, .ps-chat__status) {
+  color: inherit;
+  opacity: 0.88;
+}
+.ps-chat.ps-look--profile .ps-chat__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.ps-chat.ps-look--profile .ps-chat__close:hover {
+  background: color-mix(in srgb, var(--chat-ink) 18%, transparent);
+}
+.ps-chat.ps-look--profile .ps-chat__close:focus-visible {
+  outline-color: var(--chat-ink);
+  outline-offset: -3px;
+}
+.ps-chat.ps-look--profile .ps-chat__body {
+  padding: 18px 18px 6px;
+  background: var(--ps-bg, #fff);
+}
+.ps-chat.ps-look--profile .ps-chat__bubble {
+  justify-self: center;
+  max-width: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-align: center;
+}
+.ps-chat.ps-look--profile .ps-chat__start {
+  margin: 14px 0 0;
+  min-height: 52px;
+  border-radius: 0;
+}
+.ps-chat.ps-look--profile .ps-chat__start:focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--chat-ink);
+}
+
+/* toast: a compact message beside the button (photo, name, greeting and a
+   small start button), with a speech tail pointing at the button. */
+.ps-chat.ps-look--toast .ps-chat__dock {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.ps-chat.ps-look--toast.ps-chat--left .ps-chat__dock {
+  flex-direction: row-reverse;
+}
+.ps-chat.ps-look--toast .ps-chat__card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "who meta close" "who body body" "who start start";
+  column-gap: 12px;
+  box-sizing: border-box;
+  width: min(330px, calc(100vw - 2 * var(--chat-x, 24px) - var(--chat-size) - 10px));
+  padding: 14px 10px 14px 14px;
+  border-radius: min(var(--ps-radius), 22px) min(var(--ps-radius), 22px) 4px min(var(--ps-radius), 22px);
+}
+.ps-chat.ps-look--toast.ps-chat--left .ps-chat__card {
+  border-radius: min(var(--ps-radius), 22px) min(var(--ps-radius), 22px) min(var(--ps-radius), 22px) 4px;
+}
+.ps-chat.ps-look--toast .ps-chat__card[hidden] {
+  display: none;
+}
+.ps-chat.ps-look--toast .ps-chat__head {
+  display: contents;
+}
+.ps-chat.ps-look--toast .ps-chat__who {
+  grid-area: who;
+  align-self: start;
+}
+.ps-chat.ps-look--toast .ps-chat__avatar {
+  width: 40px;
+  height: 40px;
+}
+.ps-chat.ps-look--toast .ps-chat__meta {
+  grid-area: meta;
+  align-self: center;
+}
+.ps-chat.ps-look--toast .ps-chat__close {
+  grid-area: close;
+  width: 30px;
+  height: 30px;
+  margin: -6px 0 0;
+}
+.ps-chat.ps-look--toast .ps-chat__body {
+  grid-area: body;
+  padding: 6px 4px 0 0;
+  background: none;
+}
+.ps-chat.ps-look--toast .ps-chat__bubble {
+  max-width: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.ps-chat.ps-look--toast .ps-chat__start {
+  grid-area: start;
+  justify-self: start;
+  min-height: 38px;
+  margin: 10px 0 0;
+  padding: 7px 16px 7px 12px;
+  font-size: 0.9em;
+}
+.ps-chat.ps-look--toast .ps-chat__start .ps-chat__icon {
+  width: 17px;
+  height: 17px;
+}
+.ps-chat--inline.ps-look--toast .ps-chat__card {
+  width: min(330px, calc(100% - var(--chat-size) - 10px));
+}
+/* A narrow toast: greeting and start button use the full card width. */
+@container (max-width: 480px) {
+  .ps-chat--inline.ps-look--toast .ps-chat__card {
+    grid-template-areas: "who meta close" "body body body" "start start start";
+  }
+}
+@media (max-width: 480px) {
+  .ps-chat.ps-look--toast:not(.ps-chat--inline) .ps-chat__card {
+    grid-template-areas: "who meta close" "body body body" "start start start";
+  }
+}
+@media (max-width: 749px) {
+  .ps-chat.ps-look--toast:not(.ps-chat--inline) .ps-chat__card {
+    width: min(330px, calc(100vw - 2 * var(--chat-xm, 16px) - var(--chat-size) - 10px));
+  }
+}
+
+/* tab: a vertical tab on the screen edge; the card opens beside it. */
+.ps-chat.ps-look--tab:not(.ps-chat--inline) {
+  bottom: 28vh;
+}
+.ps-chat.ps-look--tab.ps-chat--right:not(.ps-chat--inline) {
+  right: 0;
+}
+.ps-chat.ps-look--tab.ps-chat--left:not(.ps-chat--inline) {
+  left: 0;
+}
+.ps-chat.ps-look--tab .ps-chat__dock {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+.ps-chat.ps-look--tab.ps-chat--left .ps-chat__dock {
+  flex-direction: row-reverse;
+}
+.ps-chat.ps-look--tab .ps-chat__btn {
+  min-width: 0;
+  height: auto;
+  min-height: calc(var(--chat-size) * 1.1);
+  padding: 16px calc(var(--chat-size) * 0.2);
+  border-radius: 14px 0 0 14px;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.02em;
+}
+.ps-chat.ps-look--tab.ps-chat--left .ps-chat__btn {
+  border-radius: 0 14px 14px 0;
+  transform: rotate(180deg);
+}
+.ps-chat.ps-look--tab .ps-chat__btn:hover {
+  transform: translateX(-3px);
+}
+.ps-chat.ps-look--tab.ps-chat--left .ps-chat__btn:hover {
+  transform: rotate(180deg) translateX(-3px);
+}
+.ps-chat.ps-look--tab .ps-chat__icon {
+  width: calc(var(--chat-size) * 0.42);
+  height: calc(var(--chat-size) * 0.42);
+}
+.ps-chat.ps-look--tab .ps-chat__card {
+  width: min(330px, calc(100vw - var(--chat-size) - 32px));
+  transform-origin: center right;
+}
+.ps-chat.ps-look--tab.ps-chat--left .ps-chat__card {
+  transform-origin: center left;
+}
+.ps-chat--inline.ps-look--tab .ps-chat__stage {
+  align-items: center;
+  padding-right: 0;
+}
+.ps-chat--inline.ps-look--tab.ps-chat--left .ps-chat__stage {
+  padding-right: var(--chat-x, 24px);
+  padding-left: 0;
+}
+.ps-chat--inline.ps-look--tab .ps-chat__card {
+  width: min(330px, calc(100% - var(--chat-size) - 12px));
+}
+@media (max-width: 749px) {
+  .ps-chat.ps-look--tab.ps-chat--right:not(.ps-chat--inline) {
+    right: 0;
+  }
+  .ps-chat.ps-look--tab.ps-chat--left:not(.ps-chat--inline) {
+    left: 0;
+  }
+  .ps-chat.ps-look--tab:not(.ps-chat--inline) {
+    bottom: 24vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-chat.ps-look--tab .ps-chat__btn:hover {
+    transform: none;
+  }
+  .ps-chat.ps-look--tab.ps-chat--left .ps-chat__btn,
+  .ps-chat.ps-look--tab.ps-chat--left .ps-chat__btn:hover {
+    transform: rotate(180deg);
+  }
+}
+/* toast with a text button on small screens: the card sits above the button. */
+@container (max-width: 560px) {
+  .ps-chat--labelled.ps-look--toast .ps-chat__dock {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .ps-chat--labelled.ps-look--toast.ps-chat--left .ps-chat__dock {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ps-chat--inline.ps-chat--labelled.ps-look--toast .ps-chat__card {
+    width: min(330px, 100%);
+  }
+}
+@media (max-width: 749px) {
+  .ps-chat--labelled.ps-look--toast:not(.ps-chat--inline) .ps-chat__dock {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .ps-chat--labelled.ps-look--toast.ps-chat--left:not(.ps-chat--inline) .ps-chat__dock {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ps-chat--labelled.ps-look--toast:not(.ps-chat--inline) .ps-chat__card {
+    width: min(330px, calc(100vw - 2 * var(--chat-xm, 16px)));
+  }
+}

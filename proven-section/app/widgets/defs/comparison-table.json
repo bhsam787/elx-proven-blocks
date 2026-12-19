@@ -6,6 +6,30 @@
       "content": "Content"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "versus",
+          "label": "Versus"
+        },
+        {
+          "value": "panel",
+          "label": "Side panel"
+        },
+        {
+          "value": "cards",
+          "label": "Row cards"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "Small label above heading",

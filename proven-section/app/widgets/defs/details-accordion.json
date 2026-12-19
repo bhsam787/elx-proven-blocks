@@ -6,6 +6,30 @@
       "content": "Content"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "cards",
+          "label": "Separate cards"
+        },
+        {
+          "value": "editorial",
+          "label": "Numbered editorial"
+        },
+        {
+          "value": "tiles",
+          "label": "Icon tiles"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading (optional)",

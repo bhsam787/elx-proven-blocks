@@ -14,13 +14,19 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     /** "store": the merchant's products; otherwise the demo store. */
     source?: string;
     css?: string;
+    /** Preview on another page type; blank = the section's own page. */
+    page?: string;
+    /** Re-read the store and its theme ("Refresh from my store"). */
+    refresh?: boolean;
   };
   const type = String(body.type ?? "");
   if (!WIDGET_DEFS[type]) return Response.json({ html: null }, { status: 400 });
-  const context = body.source === "store" ? await storeContext(admin, session.shop) : showcaseContext();
+  const context =
+    body.source === "store" ? await storeContext(admin, session.shop, { refresh: body.refresh === true }) : showcaseContext();
   const html = await sectionPreview(type, context, {
     settings: cleanSettings(type, body.settings ?? {}),
     stage: body.stage,
+    page: typeof body.page === "string" && body.page ? body.page : undefined,
     css: scopeCss(String(body.css ?? ""), "PREVIEW"),
     interactive: true,
   });

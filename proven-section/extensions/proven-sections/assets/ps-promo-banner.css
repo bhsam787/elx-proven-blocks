@@ -308,3 +308,243 @@
     justify-content: center;
   }
 }
+
+/* Design styles (look): ticket, poster, headline. Classic is the default above.
+   Looks set their own structure, so they override the layout rules. */
+.ps-promo:is(.ps-promo--ticket, .ps-promo--headline) .ps-promo__media {
+  display: none;
+}
+.ps-promo.ps-promo--ticket .ps-promo__box,
+.ps-promo.ps-promo--headline .ps-promo__box {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ps-promo.ps-promo--ticket .ps-promo__text,
+.ps-promo.ps-promo--headline .ps-promo__text,
+.ps-promo.ps-promo--poster .ps-promo__text {
+  display: block;
+}
+
+/* Ticket: a tear-off coupon. Offer on the left, code and button on the stub. */
+.ps-promo--ticket {
+  --ps-stub: clamp(200px, 34cqi, 300px);
+}
+.ps-promo.ps-promo--ticket .ps-promo__copy {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  align-items: start;
+  gap: 12px;
+  padding: 24px 22px;
+  text-align: left;
+}
+.ps-promo.ps-promo--ticket .ps-promo__actions {
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  margin: 8px 0 0;
+  padding-top: 20px;
+  border-top: 2px dashed color-mix(in srgb, currentColor 22%, transparent);
+}
+.ps-promo--ticket.ps-promo--strip .ps-promo__heading {
+  max-width: 18ch;
+  font-size: clamp(1.9em, 6.4cqi, 3.5em);
+  line-height: 1.04;
+}
+.ps-promo--ticket.ps-promo--strip.ps-promo--medium .ps-promo__heading {
+  font-size: clamp(1.5em, 4.4cqi, 2.4em);
+}
+.ps-promo--ticket :is(.ps-promo__btn, .ps-promo__code) {
+  justify-content: center;
+}
+.ps-promo--ticket .ps-promo__code {
+  order: -1;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  text-align: center;
+}
+.ps-promo--ticket .ps-promo__code b {
+  font-size: 1.45em;
+  letter-spacing: 0.12em;
+}
+@container (min-width: 640px) {
+  .ps-promo--ticket .ps-promo__box {
+    /* Two half-circle notches where the stub tears off. */
+    --ps-cut: calc(100% - 64px - var(--ps-stub));
+    -webkit-mask: radial-gradient(circle 13px at var(--ps-cut) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle 13px at var(--ps-cut) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+    mask: radial-gradient(circle 13px at var(--ps-cut) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle 13px at var(--ps-cut) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  }
+  .ps-promo.ps-promo--ticket .ps-promo__copy {
+    grid-template-columns: minmax(0, 1fr) var(--ps-stub);
+    grid-auto-flow: row dense;
+    column-gap: 64px;
+    row-gap: 12px;
+    padding: clamp(24px, 4cqi, 40px) 32px;
+    background: linear-gradient(to left, var(--ps-soft) calc(var(--ps-stub) + 64px), transparent 0);
+  }
+  .ps-promo--ticket .ps-promo__copy::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    bottom: 18px;
+    left: var(--ps-cut);
+    border-left: 2px dashed color-mix(in srgb, currentColor 22%, transparent);
+  }
+  .ps-promo--ticket .ps-promo__copy > :not(.ps-promo__actions) {
+    grid-column: 1;
+  }
+  .ps-promo.ps-promo--ticket .ps-promo__actions {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    align-self: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}
+
+/* Poster: the image fills the banner, the offer sits on top of it. */
+.ps-promo.ps-promo--poster .ps-promo__box {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ps-promo--poster .ps-promo__box > * {
+  grid-area: 1 / 1;
+}
+.ps-promo.ps-promo--poster .ps-promo__media {
+  order: 0;
+  aspect-ratio: auto;
+  min-height: clamp(380px, 56cqi, 560px);
+}
+.ps-promo--poster .ps-promo__art {
+  opacity: 0.16;
+}
+.ps-promo--poster .ps-promo__box:not(:has(.ps-promo__img)) .ps-promo__badge {
+  background: var(--ps-promo-ink);
+  color: var(--ps-accent);
+}
+.ps-promo.ps-promo--poster .ps-promo__copy {
+  position: relative;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: clamp(28px, 6cqi, 64px) clamp(20px, 5cqi, 52px);
+  --ps-muted: color-mix(in srgb, currentColor 84%, transparent);
+  color: var(--ps-promo-ink);
+  text-align: center;
+}
+.ps-promo--poster .ps-promo__box:has(.ps-promo__img) .ps-promo__copy {
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.74), rgba(0, 0, 0, 0.42) 55%, rgba(0, 0, 0, 0.3));
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
+}
+.ps-promo.ps-promo--poster .ps-promo__heading {
+  max-width: 16ch;
+  font-size: clamp(2.2em, 8cqi, 4.4em);
+}
+.ps-promo.ps-promo--poster .ps-promo__actions {
+  justify-content: center;
+  margin: 6px 0 0;
+}
+.ps-promo--poster .ps-promo__new {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  color: inherit;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.ps-promo--poster .ps-promo__btn {
+  background: #fff;
+  color: #111 !important;
+  text-shadow: none;
+}
+.ps-promo--poster .ps-promo__code {
+  border-color: color-mix(in srgb, currentColor 75%, transparent);
+  background: color-mix(in srgb, #000 22%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.ps-promo--poster .ps-promo__code:hover {
+  background: color-mix(in srgb, #000 36%, transparent);
+}
+.ps-promo--poster :is(.ps-promo__cp, .ps-promo__timer strong, .ps-icon) {
+  color: inherit;
+}
+.ps-promo--poster :is(.ps-promo__btn, .ps-promo__code):focus-visible {
+  outline-color: currentColor;
+}
+
+/* Headline: oversized offer, countdown up top, details on a ruled bottom row. */
+.ps-promo.ps-promo--headline .ps-promo__copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "badge" "timer" "heading" "new" "text" "actions";
+  justify-items: start;
+  align-items: center;
+  gap: 0;
+  padding: clamp(22px, 5cqi, 48px);
+  text-align: left;
+}
+.ps-promo--headline .ps-promo__badge {
+  grid-area: badge;
+  margin-bottom: 12px;
+}
+.ps-promo--headline .ps-promo__timer {
+  grid-area: timer;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.ps-promo.ps-promo--headline .ps-promo__heading {
+  grid-area: heading;
+  justify-self: stretch;
+  max-width: none;
+  margin: 4px 0 16px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid currentColor;
+  font-size: clamp(2.6em, 12.5cqi, 7.2em);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+.ps-promo.ps-promo--headline.ps-promo--medium .ps-promo__heading {
+  font-size: clamp(2.1em, 8.5cqi, 4.8em);
+}
+.ps-promo--headline .ps-promo__new {
+  grid-area: new;
+  margin-bottom: 12px;
+}
+.ps-promo--headline .ps-promo__text {
+  grid-area: text;
+  margin-bottom: 14px;
+}
+.ps-promo.ps-promo--headline .ps-promo__actions {
+  grid-area: actions;
+  margin: 0;
+}
+@container (min-width: 640px) {
+  .ps-promo.ps-promo--headline .ps-promo__copy {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "badge timer" "heading heading" "new new" "text actions";
+    column-gap: 32px;
+  }
+  .ps-promo--headline .ps-promo__timer {
+    justify-self: end;
+  }
+  .ps-promo--headline .ps-promo__text {
+    margin: 0;
+  }
+  .ps-promo.ps-promo--headline .ps-promo__actions {
+    justify-content: flex-end;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-promo:is(.ps-promo--ticket, .ps-promo--poster, .ps-promo--headline) * {
+    transition: none !important;
+  }
+}

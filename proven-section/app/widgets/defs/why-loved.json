@@ -6,6 +6,30 @@
       "content": "Heading"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "bento",
+          "label": "Bento grid"
+        },
+        {
+          "value": "split",
+          "label": "Numbered list"
+        },
+        {
+          "value": "swipe",
+          "label": "Swipe cards"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "Small line above the heading (optional)",

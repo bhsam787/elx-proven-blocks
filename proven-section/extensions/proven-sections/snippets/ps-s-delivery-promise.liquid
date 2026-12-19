@@ -2,7 +2,7 @@
 assign style = s.layout
 -%}
 <div
-  class="ps ps-delivery ps-delivery--{{ style }}"
+  class="ps ps-delivery ps-delivery--{{ style }} ps-delivery--{{ s.look | default: 'classic' }}"
   id="ps-{{ block.id }}"
   data-ps-widget="{{ ps_code }}"
   data-ps-delivery

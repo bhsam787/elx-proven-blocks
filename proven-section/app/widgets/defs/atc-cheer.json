@@ -6,6 +6,30 @@
       "content": "Message"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "banner",
+          "label": "Banner"
+        },
+        {
+          "value": "stamp",
+          "label": "Centred stamp"
+        },
+        {
+          "value": "bubble",
+          "label": "Speech bubble"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "message",
       "label": "Message",

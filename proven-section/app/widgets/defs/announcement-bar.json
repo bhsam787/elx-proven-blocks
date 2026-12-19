@@ -7,6 +7,30 @@
     },
     {
       "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic bar"
+        },
+        {
+          "value": "ticker",
+          "label": "Scrolling ticker"
+        },
+        {
+          "value": "float",
+          "label": "Floating pill"
+        },
+        {
+          "value": "badge",
+          "label": "Two-tone badges"
+        }
+      ],
+      "default": "classic"
+    },
+    {
+      "type": "select",
       "id": "icon_1",
       "label": "Message 1 icon",
       "options": [

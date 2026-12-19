@@ -87,3 +87,110 @@
     transform: scale(1);
   }
 }
+/* Design styles (look): ring, road, pill. Classic is the default above. */
+.ps-ship--ring .ps-ship__top {
+  gap: 14px;
+}
+.ps-ship--ring .ps-ship__badge {
+  width: 3.4em;
+  height: 3.4em;
+  background:
+    radial-gradient(closest-side, var(--ps-bg, #fff) 76%, transparent 78%),
+    conic-gradient(var(--ps-accent) calc(var(--ps-p, 0) * 1%), var(--ps-soft) 0);
+  transition: none;
+}
+.ps-ship--ring.is-unlocked .ps-ship__badge {
+  background: var(--ps-accent);
+}
+.ps-ship--ring .ps-ship__copy {
+  font-size: 1em;
+}
+.ps-ship--ring .ps-ship__box:has(.ps-ship__badge) .ps-ship__track {
+  display: none;
+}
+.ps-ship--road .ps-ship__box {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: 16px 18px 20px;
+}
+.ps-ship--road .ps-ship__top {
+  display: contents;
+}
+.ps-ship--road .ps-ship__copy {
+  grid-row: 1;
+  text-align: center;
+}
+.ps-ship--road .ps-ship__track {
+  grid-row: 2;
+  grid-column: 1;
+  align-self: center;
+  height: 4px;
+  margin: 0 6px;
+  overflow: visible;
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--ps-line) 0 10px, transparent 10px 18px);
+}
+.ps-ship--road .ps-ship__fill {
+  border-radius: 4px;
+  background: var(--ps-accent);
+}
+.ps-ship--road .ps-ship__fill::after {
+  display: none;
+}
+.ps-ship--road .ps-ship__track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -6px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ps-accent);
+  border-radius: 50%;
+  background: var(--ps-bg, #fff);
+  box-sizing: border-box;
+  transform: translateY(-50%);
+}
+.ps-ship--road .ps-ship__badge {
+  position: relative;
+  z-index: 1;
+  grid-row: 2;
+  grid-column: 1;
+  align-self: center;
+  justify-self: start;
+  margin-left: clamp(0px, calc(var(--ps-p, 0) * 1% - 1.1em), calc(100% - 2.25em));
+  background: var(--ps-accent);
+  box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--ps-accent) 70%, transparent);
+  transition: margin-left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ps-ship--road .ps-ship__badge .ps-icon {
+  color: var(--ps-accent-ink);
+}
+.ps-ship--pill .ps-ship__box {
+  position: relative;
+  padding: 11px 20px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.ps-ship--pill .ps-ship__track {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  border-radius: inherit;
+}
+.ps-ship--pill .ps-ship__fill {
+  background: color-mix(in srgb, var(--ps-accent) 24%, transparent);
+}
+.ps-ship--pill .ps-ship__top {
+  position: relative;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.ps-ship--pill .ps-ship__badge {
+  width: 1.6em;
+  height: 1.6em;
+  background: none;
+}
+.ps-ship--pill .ps-ship__cheer {
+  display: none !important;
+}

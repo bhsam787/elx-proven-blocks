@@ -6,6 +6,30 @@
       "content": "Press"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "wall",
+          "label": "Logo wall"
+        },
+        {
+          "value": "label",
+          "label": "Side label"
+        },
+        {
+          "value": "band",
+          "label": "Dark band"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "paragraph",
       "content": "Only show claims and numbers that are true for your store: invented popularity, press or scarcity claims break consumer law and Shopify's terms."
     },

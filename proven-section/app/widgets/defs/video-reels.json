@@ -6,6 +6,30 @@
       "content": "Heading"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "spotlight",
+          "label": "Feature reel"
+        },
+        {
+          "value": "split",
+          "label": "Side panel"
+        },
+        {
+          "value": "list",
+          "label": "Shop list"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",

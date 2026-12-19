@@ -6,6 +6,30 @@
       "content": "Heading"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "spotlight",
+          "label": "Spotlight tile"
+        },
+        {
+          "value": "ledger",
+          "label": "Ledger list"
+        },
+        {
+          "value": "milestones",
+          "label": "Milestone line"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "paragraph",
       "content": "Use your store's real numbers. The examples are placeholders: replace them with figures you can stand behind (orders shipped, years in business, average rating). Made-up numbers erode trust fast."
     },

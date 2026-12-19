@@ -6,6 +6,30 @@
       "content": "Badge"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "ribbon",
+          "label": "Ribbon"
+        },
+        {
+          "value": "seal",
+          "label": "Seal"
+        },
+        {
+          "value": "tag",
+          "label": "Hang tag"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "paragraph",
       "content": "Only show claims and numbers that are true for your store: false scarcity or popularity claims break consumer law and Shopify's terms."
     },

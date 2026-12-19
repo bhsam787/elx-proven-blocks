@@ -5,7 +5,7 @@ if product.featured_image
 assign img = product.featured_image | image_url: width: 800
 endif
 -%}
-<div class="ps ps-js" id="ps-{{ block.id }}" data-ps-type="{{ t }}" data-ps-widget="{{ ps_code }}" data-ps-js="{{ 'ps-' | append: t | append: '.js' | asset_url }}" {{ block.shopify_attributes }}>
+<div class="ps ps-js{% if s.look != blank %} ps-look--{{ s.look }}{% endif %}" id="ps-{{ block.id }}" data-ps-type="{{ t }}" data-ps-widget="{{ ps_code }}" data-ps-js="{{ 'ps-' | append: t | append: '.js' | asset_url }}" {{ block.shopify_attributes }}>
 <script type="application/json" data-ps-data>{"type":{{ t | json }},"code":{{ ps_code | json }},"block":{{ block.id | json }},"s":{{ s | json }},"ctx":{"currency":{{ cart.currency.iso_code | default: shop.currency | json }},"money_format":{{ shop.money_format | json }},"locale":{{ request.locale.iso_code | json }},"page":{{ request.page_type | json }},"design":{{ request.design_mode | json }},"routes":{"root":{{ routes.root_url | json }},"cart":{{ routes.cart_url | json }},"cart_add":{{ routes.cart_add_url | json }},"recommendations":{{ routes.product_recommendations_url | json }} },"template":{{ template.name | json }},"template_suffix":{{ template.suffix | json }},"cart":{"item_count":{{ cart.item_count | json }},"total_price":{{ cart.total_price | json }},"total_discount":{{ cart.total_discount | json }}
 {%- if request.page_type == 'cart' -%},"items":[
 {%- for x in cart.items -%}

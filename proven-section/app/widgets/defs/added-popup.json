@@ -6,6 +6,30 @@
       "content": "Message"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "drawer",
+          "label": "Side panel"
+        },
+        {
+          "value": "corner",
+          "label": "Corner card"
+        },
+        {
+          "value": "showcase",
+          "label": "Product showcase"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Headline",

@@ -7,6 +7,30 @@
     },
     {
       "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "spotlight",
+          "label": "Centered spotlight"
+        },
+        {
+          "value": "letter",
+          "label": "Signed note"
+        },
+        {
+          "value": "split",
+          "label": "Photo panel"
+        }
+      ],
+      "default": "classic"
+    },
+    {
+      "type": "select",
       "id": "layout",
       "label": "Layout",
       "options": [

@@ -470,8 +470,8 @@ async function renderBlockHtml(handle, { settings = {}, context = sampleContext(
   };
   const block = { id: `preview-${handle}`, type: "proven-section", shopify_attributes: "", settings: { widget_id: code } };
   let scope = { ...context, app, block };
-  // Like the storefront: every type sees the product's variants.
-  if (!context.product?.variants?.length) {
+  // Like the storefront: every type sees the product's variants (pages without a product excepted).
+  if (!context.noProduct && !context.product?.variants?.length) {
     scope = { ...scope, product: { ...context.product, variants: sampleVariants(context), options: [context.option?.[0] ?? "Title"], tags: [] } };
   }
   // Shopify objects (shop, cart, request, routes…) are global: snippets see them too.
@@ -552,7 +552,51 @@ a{color:inherit}
 .pdp__atc.is-busy{opacity:.6}
 .pdp__desc{color:#6a6672;font-size:13.5px}
 .cart{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.plp{max-width:1100px;margin:0 auto;display:grid;gap:16px}
+.plp h1{margin:0;font-size:26px;letter-spacing:-.02em}
+.plp__count{margin:-10px 0 0;color:#6a6672;font-size:13.5px}
+.plp__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:18px}
+.plp__card{display:grid;gap:4px;text-decoration:none;font-size:14px}
+.plp__card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#f4f3f5}
+.plp__card s{color:#8b8792}
+.plp__info{display:grid;gap:4px}
+.plp__info small{opacity:.7;font-size:12.5px}
+.plp__stars{color:#e3a008;opacity:1!important}
+.plp__card--card{padding:10px;border-radius:10px;background:rgba(255,255,255,.6)}
+.plp__card--card .plp__info{padding:6px 4px}
+.plp__card--center{text-align:center}.plp__card--center .plp__info{justify-items:center}
+.plp__card--right{text-align:right}.plp__card--right .plp__info{justify-items:end}
+.plp__quick{margin-top:8px;padding:10px 12px;border:1px solid currentColor;border-radius:var(--demo-btn-radius,6px);text-align:center;font-size:14px}
+.plp__qty{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:8px 14px;border:1px solid currentColor;border-radius:var(--demo-btn-radius,6px)}
+.plp__qty i,.plp__qty em{font-style:normal}
+.plp__bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:14px;opacity:.85}
+.plp__filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.demo-switch{display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;padding:0 6px}
+.demo-head__icons{align-items:center}
+@media (max-width:749px){.demo-switch{display:none}.plp__bar .demo-switch{display:inline-flex}}
+.home__hero{display:grid;align-items:end;min-height:300px;padding:32px;border-radius:14px;background:#2b2a2e center/cover no-repeat;color:#fff}
+.home__hero>div{display:grid;gap:10px;justify-items:start;max-width:420px}
+.home__hero small{text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+.home__hero h1{margin:0;font-size:34px;letter-spacing:-.02em;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.home__hero .pdp__atc{padding:12px 22px;text-decoration:none}
+.home__h2{margin:8px 0 0;font-size:20px}
+.search__box{display:flex;justify-content:space-between;align-items:center;max-width:520px;padding:10px 12px 10px 16px;border:1px solid #d9d7dc;border-radius:10px}
+.search__box b{padding:6px 14px;border-radius:8px;background:#1c1b1f;color:#fff;font-size:13px}
+.blog__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px}
+.blog__card{display:grid;gap:6px;text-decoration:none;font-size:14px}
+.blog__card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:#f4f3f5}
+.blog__card small{color:#6a6672}
+.blog__card span{color:#6a6672}
+.article{max-width:720px;margin:0 auto;display:grid;gap:14px;font-size:15.5px;line-height:1.65}
+.article small{color:#6a6672}
+.article h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em}
+.article img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;border-radius:12px}
+.article p{margin:0}
 .cart h1{margin:0;font-size:24px;letter-spacing:-.02em}
+.cart__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px}
+.cart__head a{font-size:14px;text-underline-offset:3px}
+.plp--search>h1,.plp--search>.plp__count{text-align:center}
+.plp--search>.search__box{width:100%;margin:0 auto;box-sizing:border-box}
 .cart__line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eeedf0;font-size:14px}
 .cart__line>span{display:grid;gap:2px}
 .cart__line small{color:#77737f}
@@ -657,9 +701,196 @@ function cartLines(context) {
     .join("");
 }
 
+/** Page types the editor can preview a section on, and the stage each uses. */
+const PAGE_STAGES = { product: "product", collection: "collection", cart: "cart", index: "home", search: "search", blog: "blog", article: "article", page: "page" };
+
+/** Demo product cards (collection, search, home), drawn like the theme's cards when known. */
+function productGrid(context, count) {
+  const money = (cents) => moneyIn(context, cents);
+  const pool = context.recommendations?.products ?? [];
+  const items = [...pool, ...pool].slice(0, count);
+  const card = context.theme?.card;
+  const cls = card ? ` plp__card--${card.style} plp__card--${card.align}` : "";
+  const quick = (item, index) => {
+    if (!card || card.quickAdd === "none") return "";
+    if (card.quickAdd === "bulk") return `<span class="plp__qty"><i>−</i><em>0</em><i>+</i></span>`;
+    return `<span class="plp__quick">${index % 2 ? "Choose options" : "Add to cart"}</span>`;
+  };
+  return `<div class="plp__grid">${items
+    .map(
+      (item, index) =>
+        `<a class="plp__card${cls}" href="#"><img src="${imageSrc(item.featured_image)}" alt="" width="400" height="400"><span class="plp__info">${card?.vendor ? `<small>${esc(context.shop?.name ?? "")}</small>` : ""}<b>${esc(item.title)}</b>${card?.rating ? `<small class="plp__stars">★★★★★</small>` : ""}<span>${money(item.price)}${item.compare_at_price > item.price ? ` <s>${money(item.compare_at_price)}</s>` : ""}</span>${quick(item, index)}</span></a>`,
+    )
+    .join("")}</div>`;
+}
+
+/** The collection page's filter and sort bar, when the theme shows one. */
+function filterBar(context) {
+  const grid = context.theme?.collection;
+  if (!grid || (!grid.filtering && !grid.sorting)) return "";
+  const filters = grid.filtering
+    ? `<span class="plp__filters"><span>Filter:</span><span class="demo-switch">Availability${CHEVRON}</span><span class="demo-switch">Price${CHEVRON}</span></span>`
+    : "<span></span>";
+  const sort = grid.sorting ? `<span class="plp__filters"><span>Sort by:</span><span class="demo-switch">Most relevant${CHEVRON}</span><span>8 products</span></span>` : "";
+  return `<div class="plp__bar">${filters}${sort}</div>`;
+}
+
+const pageBlock = (blockHtml, highlight) => (blockHtml ? `<div class="${highlight ? "ps-highlight" : ""}">${blockHtml}</div>` : "");
+
+/** A collection page (PLP): title, the section, then a product grid. */
+function collectionStage(context, blockHtml, highlight) {
+  const title = context.collection?.title ?? "All products";
+  const bar = filterBar(context);
+  return `<div class="plp"><h1>${esc(title)}</h1>${bar ? "" : `<p class="plp__count">8 products</p>`}${pageBlock(blockHtml, highlight)}${bar}${productGrid(context, 8)}</div>`;
+}
+
+/**
+ * Photos for the demo pages: the sample store's own, or the merchant's store
+ * photos (products, then collections) when previewing with their store.
+ */
+function storePhotos(context) {
+  return [...(context.recommendations?.products ?? []).map((item) => item.featured_image), ...(context.collections ?? []).map((item) => item.image)]
+    .filter(Boolean)
+    .map(imageSrc);
+}
+
+/** The home page: hero banner, the section, best sellers. */
+function homeStage(context, blockHtml, highlight) {
+  const hero = context.isSample ? photo(["demo/slide-1.jpg"], "home-hero") : (storePhotos(context)[0] ?? "");
+  const [eyebrow, title, cta] = context.isSample ? ["New season", "Merino for every day", "Shop new in"] : ["New in", `Welcome to ${context.shop?.name ?? "our store"}`, "Shop now"];
+  return `<div class="plp"><div class="home__hero" style="background-image:url('${hero}')"><div><small>${esc(eyebrow)}</small><h1>${esc(title)}</h1><a href="#" class="pdp__atc">${esc(cta)}</a></div></div>${pageBlock(blockHtml, highlight)}<h2 class="home__h2">Best sellers</h2>${productGrid(context, 4)}</div>`;
+}
+
+/** Search results: the query, the section, matching products. */
+function searchStage(context, blockHtml, highlight) {
+  const first = context.recommendations?.products?.[0]?.title ?? "";
+  const query = context.isSample ? "merino" : (first.split(/\s+/).find((word) => word.length > 2) ?? first).toLowerCase();
+  return `<div class="plp plp--search"><h1>Search results</h1><div class="search__box"><span>${esc(query)}</span><b>Search</b></div><p class="plp__count">6 results for “${esc(query)}”</p>${pageBlock(blockHtml, highlight)}${productGrid(context, 6)}</div>`;
+}
+
+const SAMPLE_POSTS = [
+  ["How to care for merino", "demo/blog-1.jpg", "Wash cold, dry flat and your merino keeps its shape for years."],
+  ["Layering for cold mornings", "demo/blog-2.jpg", "Three layers that keep you warm without the bulk."],
+  ["Where our wool comes from", "demo/blog-3.jpg", "A visit to the farms behind every Northwind piece."],
+];
+const STORE_POSTS = [
+  ["How to choose the right size", "Our quick guide to finding your perfect fit, first time."],
+  ["New arrivals this season", "A first look at the pieces we are most excited about."],
+  ["Behind the scenes", "How we pick, test and pack every order."],
+];
+
+/** Blog posts with photos: the sample journal, or neutral posts with the merchant's photos. */
+function posts(context) {
+  if (context.isSample) return SAMPLE_POSTS.map(([title, file, text], index) => ({ title, text, image: photo([file], `post-${index}`) }));
+  const photos = storePhotos(context);
+  return STORE_POSTS.map(([title, text], index) => ({ title, text, image: photos[index % Math.max(1, photos.length)] ?? "" }));
+}
+
+/** A blog page: the blog title, the section, post cards. */
+function blogStage(context, blockHtml, highlight) {
+  return `<div class="plp"><h1>${context.isSample ? "Journal" : "Blog"}</h1><p class="plp__count">Stories, guides and tips</p>${pageBlock(blockHtml, highlight)}<div class="blog__grid">${posts(context)
+    .map(
+      (post, index) =>
+        `<a class="blog__card" href="#">${post.image ? `<img src="${post.image}" alt="" width="600" height="400">` : ""}<small>${index + 3} min read</small><b>${esc(post.title)}</b><span>${esc(post.text)}</span></a>`,
+    )
+    .join("")}</div></div>`;
+}
+
+/** An article: title, byline, text, the section in the flow of the text. */
+function articleStage(context, blockHtml, highlight) {
+  const [post] = posts(context);
+  const text = context.isSample
+    ? ["Merino is naturally soft, breathable and resists odour, so it needs less washing than you might think. A good airing between wears is often enough.", "When it is time to wash, use a cold, gentle cycle with a wool detergent, then dry it flat in the shade.", "Store your knits folded rather than hung, and they keep their shape season after season."]
+    : ["Finding the right fit starts with a few simple measurements. Take them in the morning, over light clothing, with a soft tape.", "Compare them with the size chart on each product page. Between two sizes? Pick the larger one for a relaxed fit.", "Still not sure? Our team is happy to help, and exchanges are easy."];
+  return `<article class="article"><small>${context.isSample ? "Journal" : "Blog"} · 4 min read</small><h1>${esc(post.title)}</h1>${post.image ? `<img src="${post.image}" alt="" width="900" height="500">` : ""}<p>${esc(text[0])}</p><p>${esc(text[1])}</p>${pageBlock(blockHtml, highlight)}<p>${esc(text[2])}</p></article>`;
+}
+
+/** A content page (About us, FAQ…): title and text with the section. */
+function contentPageStage(context, blockHtml, highlight) {
+  const name = esc(context.shop?.name ?? "Northwind");
+  const text = context.isSample
+    ? [`${name} makes everyday basics from merino wool: soft, warm in winter, cool in summer, and made to last.`, "We work with a small number of farms and mills, and we ship every order carbon-neutral."]
+    : [`Welcome to ${name}. We choose every product with care, so you get quality you can rely on.`, "We pack and ship your order quickly, and our team is here if you need anything."];
+  return `<article class="article"><h1>About us</h1><p>${text[0]}</p><p>${esc(text[1])}</p>${pageBlock(blockHtml, highlight)}<p>Questions? Our team answers within one working day.</p></article>`;
+}
+
+/**
+ * The merchant's live theme look over the demo page (app/services/theme-style.server.ts):
+ * fonts, page colours, header and announcement bar colours, buttons, page width.
+ * The theme's CSS variables are set too, so sections that read them (e.g.
+ * --font-heading-family) pick them up as on the store.
+ */
+function themeStyleCss(theme) {
+  if (!theme) return { head: "", css: "" };
+  const font = (item, fallback) => (item ? `"${item.family.replace(/"/g, "")}",${fallback}` : "");
+  const body = font(theme.bodyFont, 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif');
+  const heading = font(theme.headingFont, body || "inherit");
+  const width = theme.pageWidth;
+  const rules = [];
+  const vars = [];
+  if (body) vars.push(`--font-body-family:${body}`);
+  if (heading) vars.push(`--font-heading-family:${heading}`);
+  if (vars.length) rules.push(`:root{${vars.join(";")}}`);
+  const bodyRule = [body && `font-family:${body}`, theme.background && `background:${theme.background}`, theme.text && `color:${theme.text}`, theme.bodySize && `font-size:${theme.bodySize}px`].filter(Boolean);
+  if (bodyRule.length) rules.push(`body{${bodyRule.join(";")}}`);
+  const headingRule = [heading && `font-family:${heading}`, theme.headingFont && `font-weight:${theme.headingFont.weight}`, theme.headingFont?.italic && "font-style:italic", theme.heading && `color:${theme.heading}`].filter(Boolean);
+  // Type selectors, like the theme's own: a section's heading styles still win, as on the store.
+  if (headingRule.length) rules.push(`h1,h2,h3,h4,h5{${headingRule.join(";")}}`);
+  if (headingRule.length) rules.push(`.stage .pdp__title,.stage .home__h2,.demo-logo{${headingRule.join(";")}}`);
+  // Page titles at the theme's size (Dawn-style h1: 40px × heading scale on desktop).
+  const scale = theme.headingScale ?? 1;
+  rules.push(`.plp h1,.cart h1,.article h1{font-size:${Math.round(40 * scale)}px;letter-spacing:0;line-height:1.2}`);
+  rules.push(`.stage .pdp__title{font-size:${Math.round(32 * scale)}px;letter-spacing:0}`);
+  rules.push(`@media (max-width:749px){.plp h1,.cart h1,.article h1{font-size:${Math.round(30 * scale)}px}.stage .pdp__title{font-size:${Math.round(26 * scale)}px}}`);
+  if (theme.text) rules.push(`.demo-nav,.plp__count,.pdp__desc,.demo-foot{color:${theme.text};opacity:.85}`);
+  if (theme.background) rules.push(`.demo-head,.demo-foot{background:${theme.background}}`);
+  if (theme.header?.background || theme.header?.text) {
+    rules.push(`.demo-head{${[theme.header.background && `background:${theme.header.background}`, "border-color:transparent"].filter(Boolean).join(";")}}`);
+    if (theme.header.text) rules.push(`.demo-head,.demo-head a,.demo-head .demo-logo,.demo-nav,.demo-nav a,.demo-icon{color:${theme.header.text};opacity:1}`);
+  }
+  const announce = theme.announcement;
+  if (announce) rules.push(`.demo-announce{padding:9px 16px;text-align:center;font-size:13px;letter-spacing:.04em;background:${announce.background ?? theme.header?.background ?? "#1c1b1f"};color:${announce.color ?? theme.header?.text ?? "#fff"}}`);
+  if (theme.buttonBackground || theme.buttonText || theme.buttonRadius !== undefined) {
+    rules.push(`.pdp__atc{${[theme.buttonBackground && `background:${theme.buttonBackground}`, theme.buttonText && `color:${theme.buttonText}`, theme.buttonRadius !== undefined && `border-radius:${theme.buttonRadius}px`].filter(Boolean).join(";")}}`);
+  }
+  // Theme product grids: the collection template's products per row (4 / 2 by default).
+  const columns = theme.collection?.columns ?? 4;
+  const columnsMobile = theme.collection?.columnsMobile ?? 2;
+  rules.push(`.plp__grid{grid-template-columns:repeat(${columns},minmax(0,1fr))}@media (max-width:749px){.plp__grid{grid-template-columns:repeat(${columnsMobile},minmax(0,1fr))}}`);
+  if (theme.buttonRadius !== undefined) rules.push(`:root{--demo-btn-radius:${theme.buttonRadius}px}`);
+  rules.push(`.plp__card b{font-weight:${theme.headingFont?.weight ?? 400}}`);
+  rules.push(`.demo-logo{font-size:24px;letter-spacing:0}`);
+  if (theme.cardRadius !== undefined) rules.push(`.plp__card img,.blog__card img{border-radius:${theme.cardRadius}px}`);
+  // One page-width box for header, content and footer (Dawn's .page-width: border-box,
+  // 50px side padding from 750px, 15px below), so their left edges line up as on the store.
+  const pageWidth = width ?? 1200;
+  rules.push(`.stage:not(.stage--bare){padding-left:0;padding-right:0;overflow-x:clip}`);
+  rules.push(`.demo-head__in,.demo-foot__in,.section-page,.plp,.pdp,.cart{max-width:${pageWidth}px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding-left:50px;padding-right:50px}`);
+  rules.push(`.article{box-sizing:border-box;max-width:826px;padding-left:50px;padding-right:50px}`);
+  rules.push(`@media (max-width:749px){.demo-head__in,.demo-foot__in,.section-page,.plp,.pdp,.cart,.article{padding-left:15px;padding-right:15px}}`);
+  // Cart: full page width, summary and checkout on the right (Dawn's cart footer).
+  rules.push(`.cart__total,.cart>.pdp__atc{justify-self:end;box-sizing:border-box;width:min(100%,360px)}`);
+  // Home: the image banner runs edge to edge, right under the header.
+  rules.push(`.home__hero{border-radius:0;margin:-28px calc(50% - 50vw) 0;min-height:420px;padding:56px max(15px,calc(50vw - ${pageWidth / 2}px + 50px))}`);
+  // Theme buttons use the body weight, not bold.
+  rules.push(`.pdp__atc,.search__box b{font-weight:${theme.bodyFont?.weight ?? 400};letter-spacing:.06em}`);
+  if (theme.footer?.background || theme.footer?.text) {
+    rules.push(`.demo-foot{${[theme.footer.background && `background:${theme.footer.background}`, theme.footer.text && `color:${theme.footer.text}`, "opacity:1", "border-color:transparent"].filter(Boolean).join(";")}}`);
+    if (theme.footer.text) rules.push(`.demo-foot .demo-logo{color:${theme.footer.text}}`);
+  }
+  rules.push(`.demo-logo--sm{font-size:18px}`);
+  const head = theme.fontsHref
+    ? `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${esc(theme.fontsHref)}">`
+    : "";
+  return { head, css: rules.join("\n") };
+}
+
+/** Builders of the demo pages the editor's page picker adds. */
+const PAGE_BUILDERS = { collection: collectionStage, home: homeStage, search: searchStage, blog: blogStage, article: articleStage, page: contentPageStage };
+
 function cartStage(context, blockHtml, highlight) {
   const money = (cents) => moneyIn(context, cents);
-  return `<div class="cart"><h1>Your cart</h1><div data-demo-lines>${cartLines(context)}</div><div class="${highlight ? "ps-highlight" : ""}">${blockHtml}</div><div class="cart__total"><span>Subtotal</span><span data-demo-subtotal>${money(context.cart.total_price)}</span></div><a href="/checkout" class="pdp__atc" data-demo-checkout>Check out</a></div>`;
+  return `<div class="cart"><div class="cart__head"><h1>Your cart</h1><a href="/collections/all">Continue shopping</a></div><div data-demo-lines>${cartLines(context)}</div><div class="${highlight ? "ps-highlight" : ""}">${blockHtml}</div><div class="cart__total"><span>Subtotal</span><span data-demo-subtotal>${money(context.cart.total_price)}</span></div><a href="/checkout" class="pdp__atc" data-demo-checkout>Check out</a></div>`;
 }
 
 const moneyIn = (context, cents) => money(cents, { currency: context.shop?.currency ?? "EUR" });
@@ -672,13 +903,34 @@ const ICONS = {
 };
 
 const PAGE_HEAD = (context) =>
-  `<header class="demo-head"><div class="demo-head__in"><button type="button" class="demo-icon demo-head__menu" aria-label="Menu">${ICONS.menu}</button><a href="/" class="demo-logo">${esc(context.shop.name)}</a><nav class="demo-nav">${(context.collections ?? [])
-    .slice(0, 4)
-    .map((collection) => `<a href="/collections/${collection.handle}">${esc(collection.title)}</a>`)
-    .join("")}</nav><div class="demo-head__icons"><button type="button" class="demo-icon" aria-label="Search">${ICONS.search}</button><button type="button" class="demo-icon demo-head__user" aria-label="Account">${ICONS.user}</button><a href="/cart" class="demo-icon demo-cart" data-demo-cart-open aria-label="Cart">${ICONS.bag}<span class="demo-cart__count" data-demo-count>${context.cart.item_count}</span></a></div></div></header>`;
+  `${context.theme?.announcement ? `<div class="demo-announce">${esc(context.theme.announcement.text)}</div>` : ""}<header class="demo-head"><div class="demo-head__in"><button type="button" class="demo-icon demo-head__menu" aria-label="Menu">${ICONS.menu}</button><a href="/" class="demo-logo">${esc(context.shop.name)}</a><nav class="demo-nav">${
+    // The theme's own header menu when the app may read it; else the store's collections.
+    context.theme?.menu?.length
+      ? context.theme.menu.map((title) => `<a href="#">${esc(title)}</a>`).join("")
+      : (context.collections ?? [])
+          .slice(0, 4)
+          .map((collection) => `<a href="/collections/${collection.handle}">${esc(collection.title)}</a>`)
+          .join("")
+  }</nav><div class="demo-head__icons">${headerSwitchers(context)}<button type="button" class="demo-icon" aria-label="Search">${ICONS.search}</button><button type="button" class="demo-icon demo-head__user" aria-label="Account">${ICONS.user}</button><a href="/cart" class="demo-icon demo-cart" data-demo-cart-open aria-label="Cart">${ICONS.bag}<span class="demo-cart__count" data-demo-count>${context.cart.item_count}</span></a></div></div></header>`;
+
+const CURRENCY_SIGNS = { USD: "$", CAD: "$", AUD: "$", NZD: "$", EUR: "€", GBP: "£", JPY: "¥", INR: "₹", CHF: "CHF", SEK: "kr", DKK: "kr", NOK: "kr", BDT: "৳" };
+const CHEVRON = '<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+
+/** Country/currency and language switchers, when the theme shows them in its header. */
+function headerSwitchers(context) {
+  const on = context.theme?.switchers;
+  if (!on?.country && !on?.language) return "";
+  const currency = context.shop?.currency ?? "USD";
+  const parts = [];
+  if (on.country) parts.push(`<span class="demo-switch">${esc(currency)} ${esc(CURRENCY_SIGNS[currency] ?? "")}${CHEVRON}</span>`);
+  if (on.language) parts.push(`<span class="demo-switch">English${CHEVRON}</span>`);
+  return parts.join("");
+}
 
 const PAGE_FOOT = (context) =>
-  `<footer class="demo-foot"><div class="demo-foot__in"><span class="demo-logo demo-logo--sm">${esc(context.shop.name)}</span><span>Free shipping over €50 · 30-day returns · Secure checkout</span></div></footer>`;
+  `<footer class="demo-foot"><div class="demo-foot__in"><span class="demo-logo demo-logo--sm">${esc(context.shop.name)}</span><span>${
+    context.isSample ? "Free shipping over €50 · 30-day returns · Secure checkout" : `© ${new Date().getFullYear()}, ${esc(context.shop.name)} · Powered by Shopify`
+  }</span></div></footer>`;
 
 /** Static previews have no store: answer store URLs with a local 404 (same result for sections, no network request or console error). */
 const STORE_FETCH_STUB = `<script>(()=>{const f=window.fetch;window.fetch=(u,o)=>{const p=new URL(String(u&&u.url||u),location.href).pathname;return /^\\/(products|cart|recommendations|collections|search)\\b/.test(p)?Promise.resolve(new Response("{}",{status:404,headers:{"Content-Type":"application/json"}})):f(u,o)}})()</script>`;
@@ -693,10 +945,24 @@ const CART_DRAWER = `<div class="demo-drawer cart-drawer" id="CartDrawer" hidden
  */
 /**
  * @param {string} handle
- * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, highlight?: boolean, assetBase?: string, css?: string, interactive?: boolean, thumb?: boolean }} [options]
+ * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, page?: string, highlight?: boolean, assetBase?: string, css?: string, interactive?: boolean, thumb?: boolean }} [options]
  *   css: the widget's custom CSS, already scoped to data-ps-widget="PREVIEW".
  */
-export async function previewDocument(handle, { settings = {}, context = sampleContext(), stage = "product", highlight = false, assetBase = "/", css = "", interactive = false, thumb = false } = {}) {
+export async function previewDocument(handle, { settings = {}, context: given = sampleContext(), stage: givenStage = "product", page = "", highlight = false, assetBase = "/", css = "", interactive = false, thumb = false } = {}) {
+  // `page`: preview on another page type (editor's page picker). Like the
+  // storefront, pages other than product pages have no product.
+  let context = given;
+  let stage = givenStage;
+  if (page && PAGE_STAGES[page]) {
+    stage = PAGE_STAGES[page];
+    const collection = page === "collection" ? (given.collections?.[0] ?? { handle: "all", title: "All products" }) : undefined;
+    context = {
+      ...given,
+      ...(page === "product" ? {} : { product: undefined, noProduct: true }),
+      ...(collection ? { collection } : {}),
+      request: { ...given.request, page_type: page },
+    };
+  }
   const { html, schema } = await renderBlockHtml(handle, { settings, context, css });
   const { css: assetCss, js } = blockAssets(schema);
   const head = PAGE_HEAD(context);
@@ -704,6 +970,7 @@ export async function previewDocument(handle, { settings = {}, context = sampleC
   let body;
   if (stage === "product") body = `${head}<main class="stage">${productStage(context, html, highlight)}</main>${foot}`;
   else if (stage === "mini") body = `<div class="stage stage--bare">${miniStage(context, html)}</div>`;
+  else if (PAGE_BUILDERS[stage]) body = `${head}<main class="stage">${PAGE_BUILDERS[stage](context, html, highlight)}</main>${foot}`;
   else if (stage === "cart") body = `${head}<main class="stage">${cartStage(context, html, highlight)}</main>${foot}`;
   else if (stage === "header") body = `<div class="${highlight ? "ps-highlight ps-highlight--flush" : ""}">${html}</div>${head}<main class="stage">${productStage(context, "", false)}</main>${foot}`;
   else if (stage === "section") body = `${head}<main class="stage"><div class="section-page${highlight ? " ps-highlight" : ""}">${html}</div></main>${foot}`;
@@ -741,8 +1008,9 @@ export async function previewDocument(handle, { settings = {}, context = sampleC
   const absolute = (text) => text.replace(/(["'(\s,])samples\//g, `$1${imgBase}`);
   body = absolute(body);
   const previewJson = absolute(data);
-  const demo = interactive ? `<script>window.PS_DEMO=${absolute(JSON.stringify(demoData(context)).replace(/</g, "\\u003c"))};</script><script>${readDemoRuntime()}</script>` : STORE_FETCH_STUB;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${STAGE_CSS}</style><style>${assetCss}</style></head><body class="${interactive ? "is-demo" : ""}">${body}<script>window.PS_PREVIEW_DATA=${previewJson};</script>${demo}<script>${js}</script></body></html>`;
+  const demo = interactive ? `<script>window.PS_DEMO=${absolute(JSON.stringify(demoData(given)).replace(/</g, "\\u003c"))};</script><script>${readDemoRuntime()}</script>` : STORE_FETCH_STUB;
+  const theme = themeStyleCss(context.theme);
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1">${theme.head}<style>${STAGE_CSS}${theme.css}</style><style>${assetCss}</style></head><body class="${interactive ? "is-demo" : ""}">${body}<script>window.PS_PREVIEW_DATA=${previewJson};</script>${demo}<script>${js}</script></body></html>`;
 }
 
 /** The demo store's catalog and cart for the runtime (app/preview/demo-store.js). */

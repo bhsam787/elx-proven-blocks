@@ -8,8 +8,7 @@ assign ps_p = app.metafields.proven.pending.value
 if ps_p.c != blank and app.metafields.proven.widgets.value.widgets[ps_p.c]
 assign ps_age = 'now' | date: '%s' | plus: 0 | minus: ps_p.at
 if ps_age < 1800
-assign ps_code = ps_p.c
-assign ps_hint = true
+assign ps_hint = ps_p.c
 endif
 endif
 endif
@@ -18,8 +17,46 @@ assign ps_widget = app.metafields.proven.widgets.value.widgets[ps_code]
 assign s = ps_widget.l[request.locale.iso_code] | default: ps_widget.s
 endif
 assign t = ps_widget.type
+assign ps_r = ps_widget.r
+assign ps_hide = false
+if s and ps_r
+if ps_r.p
+assign ps_x = '|' | append: request.page_type | append: '|'
+unless ps_r.p contains ps_x
+assign ps_hide = true
+endunless
+endif
+if ps_r.i and ps_hide == false
+assign ps_hide = true
+if product
+assign ps_x = '|' | append: product.handle | append: '|'
+if ps_r.h contains ps_x
+assign ps_hide = false
+endif
+for ps_c in product.collections
+assign ps_x = '|' | append: ps_c.handle | append: '|'
+if ps_r.c contains ps_x
+assign ps_hide = false
+break
+endif
+endfor
+for ps_g in product.tags
+assign ps_x = '|' | append: ps_g | append: '|' | downcase
+if ps_r.g contains ps_x
+assign ps_hide = false
+break
+endif
+endfor
+elsif collection
+assign ps_x = '|' | append: collection.handle | append: '|'
+if ps_r.c contains ps_x
+assign ps_hide = false
+endif
+endif
+endif
+endif
 -%}
-{%- if s and t != blank -%}
+{%- if s and t != blank and ps_hide == false -%}
 {%- liquid
 assign ps_asset = 'ps-' | append: t
 assign ps_key = ' ' | append: t | append: ' '
@@ -28,7 +65,6 @@ echo ps_asset | append: '.css' | asset_url | stylesheet_tag
 {%- if ps_widget.css != blank -%}<style>{{ ps_widget.css }}</style>{%- endif -%}
 {%- comment -%} Analytics + holdout test (docs/ANALYTICS.md): registers the block for ps-core.js; a holdout visitor's block is hidden before paint {%- endcomment -%}
 {%- unless request.design_mode -%}<script>(function(a){(window.PSA=window.PSA||[]).push(a);if(a[3]==null)return;var c=a[1],k='elx_ps_ab',m;try{try{m=JSON.parse(localStorage[k])}catch(e){}if(!m||typeof m!='object')m={};if(typeof m[c]!='number'){m[c]=Math.random();localStorage[k]=JSON.stringify(m)}a[4]=a[3]>m[c]*100?'show':'holdout'}catch(e){}if(a[4]=='holdout')document.head.appendChild(document.createElement('style')).textContent='[data-ps-widget="'+c+'"]{display:none!important}'})([{{ 'ps-' | append: block.id | json }},{{ ps_code | json }},{{ t | json }},{{ ps_widget.t | json }},null,document.currentScript])</script>{%- endunless -%}
-{%- if ps_hint -%}{%- render 'ps-paste', code: ps_code -%}{%- endif -%}
 {%- liquid
 case t
 when 'announcement-bar'
@@ -87,6 +123,10 @@ endcase
 -%}
 <script src="{{ 'ps-core.js' | asset_url }}" defer></script>
 {%- unless ' benefit-checklist bestseller-badge category-cards comparison-table fit-confidence guarantee-seal quality-highlights review-highlights trust-badges ' contains ps_key -%}<script src="{{ ps_asset | append: '.js' | asset_url }}" defer></script>{%- endunless -%}
+{%- elsif ps_hide and request.design_mode -%}
+{%- render 'ps-missing', code: ps_code, hidden: true, rule: ps_r -%}
+{%- elsif ps_hint -%}
+{%- render 'ps-paste', code: ps_hint -%}
 {%- elsif request.design_mode -%}
 {%- render 'ps-missing', code: ps_code -%}
 {%- endif -%}

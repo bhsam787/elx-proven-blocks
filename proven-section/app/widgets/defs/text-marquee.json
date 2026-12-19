@@ -6,6 +6,30 @@
       "content": "Content"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "ribbon",
+          "label": "Tilted ribbon"
+        },
+        {
+          "value": "chips",
+          "label": "Pill chips"
+        },
+        {
+          "value": "capsule",
+          "label": "Badge capsule"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "paragraph",
       "content": "Short lines work best: 2-5 words each. Use promises you really keep (shipping, returns, materials)."
     },

@@ -6,6 +6,30 @@
       "content": "Rating"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "scorecard",
+          "label": "Scorecard"
+        },
+        {
+          "value": "split",
+          "label": "Split panel"
+        },
+        {
+          "value": "capsule",
+          "label": "Capsule"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "paragraph",
       "content": "Shows your shop's overall rating (not one product's). Type in the score and count from your review platform and keep them current."
     },

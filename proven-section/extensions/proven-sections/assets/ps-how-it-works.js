@@ -86,7 +86,7 @@
       .join("")}</ol></div>${btn}</div>`;
 
     // Row when the column fits the steps, else top to bottom.
-    const fit = () => el.classList.toggle("is-across", layout !== "timeline" && !media && el.clientWidth >= Math.max(600, steps.length * 170));
+    const fit = () => el.classList.toggle("is-across", layout !== "timeline" && s.look !== "zigzag" && !media && el.clientWidth >= Math.max(600, steps.length * 170));
     fit();
     if (window.ResizeObserver) new ResizeObserver(fit).observe(el);
 

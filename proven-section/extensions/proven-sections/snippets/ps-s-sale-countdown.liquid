@@ -2,7 +2,7 @@
 {%- assign ps_inline = false -%}
 {%- if s.message contains ps_tok -%}{%- assign ps_inline = true -%}{%- endif -%}
 <div
-  class="ps ps-count ps-count--{{ s.style }}{% if ps_inline %} ps-count--inline-timer{% endif %}"
+  class="ps ps-count ps-count--{{ s.look | default: 'classic' }} ps-count--{{ s.style }}{% if ps_inline %} ps-count--inline-timer{% endif %}"
   id="ps-{{ block.id }}"
   data-ps-widget="{{ ps_code }}"
   data-ps-count

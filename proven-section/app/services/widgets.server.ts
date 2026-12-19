@@ -13,6 +13,7 @@ import { findSection } from "../sections/catalog";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss } from "../widgets/design";
 import { CUSTOM_CSS_MAX } from "../css/cssTools";
+import { cleanPlacement, effectivePlacement, PLACE_KEY, REQUIRED_PAGES, storefrontRule, suggestedPages } from "../widgets/placement";
 
 /** Where the storefront reads widgets: app.metafields.proven.widgets.value */
 const NAMESPACE = "proven";
@@ -57,7 +58,7 @@ const EXAMPLE_CODES: [string, string][] = [
  * Default settings for a new widget. A fixed date default would expire (a
  * countdown made next year would hide itself), so date settings start 7 days out.
  */
-function freshDefaults(type: string) {
+export function freshDefaults(type: string) {
   const settings = defaultSettings(type);
   if (typeof settings.end_at === "string" && /^\d{4}-\d{2}-\d{2}/.test(settings.end_at)) {
     const end = new Date(Date.now() + 7 * 864e5);
@@ -66,6 +67,9 @@ function freshDefaults(type: string) {
   // Example discount codes show in the library preview only: a new widget starts
   // blank so a merchant never publishes a code their store doesn't have.
   for (const [forType, key] of EXAMPLE_CODES) if (type === forType) settings[key] = "";
+  // Shows on the page it was made for (and won on); merchants can add others.
+  const pages = REQUIRED_PAGES[type] ? [] : suggestedPages(findSection(type)?.page);
+  if (pages.length) settings[PLACE_KEY] = { pages };
   return settings;
 }
 
@@ -168,10 +172,12 @@ function compileWidgets(
 ) {
   const compiled: Record<
     string,
-    { type: string; s: Settings; l?: Record<string, Settings>; css?: string; t?: number }
+    { type: string; s: Settings; l?: Record<string, Settings>; css?: string; t?: number; r?: ReturnType<typeof storefrontRule> }
   > = {};
   for (const widget of widgets) {
-    const { [DESIGN_KEY]: design, ...settings } = cleanSettings(widget.type, widget.settings as Settings);
+    const { [DESIGN_KEY]: design, [PLACE_KEY]: place, ...settings } = cleanSettings(widget.type, widget.settings as Settings);
+    // "Show on" rules (tags stay in the admin).
+    const rule = storefrontRule(effectivePlacement(cleanPlacement(place) ?? {}, widget.type));
     const translations = (widget.translations ?? {}) as Record<string, Settings>;
     const locales = Object.fromEntries(
       Object.entries(translations)
@@ -186,6 +192,7 @@ function compileWidgets(
       ...(css ? { css } : {}),
       ...(Object.keys(locales).length ? { l: locales } : {}),
       ...(testSplitById[widget.id] ? { t: testSplitById[widget.id] } : {}),
+      ...(rule ? { r: rule } : {}),
     };
   }
   return { v: 1, widgets: compiled };

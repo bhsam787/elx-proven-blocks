@@ -6,6 +6,30 @@
       "content": "Message"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "strip",
+          "label": "Accent strip"
+        },
+        {
+          "value": "meter",
+          "label": "Battery meter"
+        },
+        {
+          "value": "tag",
+          "label": "Compact tag"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "message",
       "label": "Low-stock message",

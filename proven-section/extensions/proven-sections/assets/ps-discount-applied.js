@@ -27,8 +27,9 @@
       }
     };
     const cookie = () => {
-      const match = document.cookie.match(/(?:^|;\s*)discount_code=([^;]+)/);
       try {
+        // Sandboxed frames throw on document.cookie.
+        const match = document.cookie.match(/(?:^|;\s*)discount_code=([^;]+)/);
         return match ? decodeURIComponent(match[1]) : "";
       } catch {
         return "";
@@ -62,7 +63,7 @@
       offer: listed ? offers[upper] : s.fallback_offer || "your discount applies",
     }).replace(PS.esc(code), `<b class="ps-dsc__code">${PS.esc(code)}</b>`);
     const toast = s.style === "toast";
-    const target = toast && !PS.preview ? PS.portal(el, "ps-dsc ps-dsc--toast") : el;
+    const target = toast && !PS.preview ? PS.portal(el, `ps-dsc ps-dsc--toast${s.look ? ` ps-look--${s.look}` : ""}`) : el;
     if (toast) el.classList.add("ps-dsc--toast");
     target.innerHTML = `<div class="ps-dsc__bar${fresh || instant ? " is-new" : ""}" role="status">
 <span class="ps-dsc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>

@@ -18,7 +18,7 @@ endcapture
 assign message = s.message | replace: '{amount}', amount_html | replace: '{percent}', percent_html
 -%}
 <div
-  class="ps ps-save ps-save--{{ s.layout }}"
+  class="ps ps-save ps-save--{{ s.layout }} ps-save--{{ s.look | default: 'classic' }}"
   id="ps-{{ block.id }}"
   data-ps-widget="{{ ps_code }}"
   data-ps-save

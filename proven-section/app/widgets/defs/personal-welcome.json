@@ -6,6 +6,30 @@
       "content": "Message"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "card",
+          "label": "Greeting card"
+        },
+        {
+          "value": "split",
+          "label": "Split banner"
+        },
+        {
+          "value": "bubble",
+          "label": "Chat bubble"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "message",
       "label": "Greeting for logged-in customers",

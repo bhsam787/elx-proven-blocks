@@ -27,7 +27,7 @@
     const close = toast
       ? `<button type="button" class="ps-hey__x" aria-label="${PS.esc(s.close_label || "Close")}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`
       : "";
-    const target = toast && !PS.preview ? PS.portal(el, "ps-hey ps-hey--toast") : el;
+    const target = toast && !PS.preview ? PS.portal(el, `ps-hey ps-hey--toast ps-look--${s.look || "classic"}`) : el;
     if (toast) el.classList.add("ps-hey--toast");
     target.innerHTML = `<div class="ps-hey__bar" role="status"><span class="ps-hey__icon">${wave}</span><p class="ps-hey__text"><span class="ps-hey__msg">${PS.fill(template, { first_name: name, name })}</span>${s.subline ? ` <span class="ps-hey__sub">${PS.esc(s.subline)}</span>` : ""}${link ? ` ${link}` : ""}</p>${close}</div>`;
 

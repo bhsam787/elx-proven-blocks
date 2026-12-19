@@ -177,7 +177,7 @@ ${body}${s.dismiss_label ? `<button type="button" class="ps-exit__no" data-close
       if (!offer && !list.length) return; // Nothing to show: stay quiet.
       if (!instant) remember();
       opener = document.activeElement;
-      layer = PS.portal(el, "ps-exit");
+      layer = PS.portal(el, `ps-exit ps-look--${s.look || "classic"}`);
       layer.innerHTML = html(list);
       bind(layer);
       document.documentElement.classList.add("ps-exit-lock");

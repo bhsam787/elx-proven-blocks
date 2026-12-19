@@ -7,6 +7,30 @@
     },
     {
       "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "tiles",
+          "label": "Icon tiles"
+        },
+        {
+          "value": "strip",
+          "label": "Divided strip"
+        },
+        {
+          "value": "ledger",
+          "label": "Spec list"
+        }
+      ],
+      "default": "classic"
+    },
+    {
+      "type": "select",
       "id": "layout",
       "label": "Layout",
       "options": [

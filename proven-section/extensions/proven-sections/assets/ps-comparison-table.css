@@ -171,3 +171,255 @@
     height: 26px;
   }
 }
+
+/* Design styles (look): versus, panel, cards. Classic is the default above. */
+
+/* Versus: "You VS Others" header; each feature sits in a pill in the middle,
+   your mark on the left, theirs on the right. */
+.ps-compare--versus .ps-compare__table {
+  --ps-col: 120px;
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+}
+.ps-compare--versus .ps-compare__table::before {
+  top: 8px;
+  bottom: 8px;
+  right: auto;
+  left: 12px;
+  width: var(--ps-col);
+  border: 0;
+  box-shadow: none;
+  background: linear-gradient(90deg, var(--ps-soft), transparent);
+}
+.ps-compare--versus .ps-compare__row {
+  grid-template-columns: var(--ps-col) minmax(0, 1fr) var(--ps-col);
+  grid-template-areas: "us f them";
+  min-height: 0;
+  border-bottom: 0;
+}
+.ps-compare--versus .ps-compare__feature {
+  grid-area: f;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  text-align: center;
+  text-wrap: balance;
+}
+.ps-compare--versus .ps-compare__col--us {
+  grid-area: us;
+}
+.ps-compare--versus .ps-compare__col--them {
+  grid-area: them;
+}
+.ps-compare--versus .ps-compare__row--head {
+  min-height: 0;
+  margin-bottom: 6px;
+}
+.ps-compare--versus .ps-compare__row--head .ps-compare__feature {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1.5px solid var(--ps-accent);
+  border-radius: 50%;
+  background: var(--ps-bg, #fff);
+}
+.ps-compare--versus .ps-compare__row--head .ps-compare__feature::after {
+  content: "VS";
+  color: var(--ps-accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.ps-compare--versus .ps-compare__row--head .ps-compare__col--us strong {
+  font-size: 1.2em;
+}
+.ps-compare--versus .ps-compare__row--head .ps-compare__col--them {
+  font-size: 1em;
+}
+.ps-compare--versus .ps-compare__mark {
+  width: 34px;
+  height: 34px;
+}
+@container (max-width: 749px) {
+  .ps-compare--versus .ps-compare__table {
+    --ps-col: 74px;
+    gap: 6px;
+    padding: 12px 6px;
+  }
+  .ps-compare--versus .ps-compare__row--head .ps-compare__col--us strong {
+    font-size: 0.95em;
+    overflow-wrap: normal;
+    word-break: break-word;
+  }
+  .ps-compare--versus .ps-compare__table::before {
+    left: 4px;
+    right: auto;
+  }
+  .ps-compare--versus .ps-compare__feature {
+    padding: 9px 12px;
+    border-radius: 18px;
+  }
+  .ps-compare--versus .ps-compare__row--head .ps-compare__feature {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+  }
+  .ps-compare--versus .ps-compare__mark {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Panel: heading on the left, table on the right with your column as a
+   solid accent pillar. Stacks in narrow places. */
+.ps-compare--panel .ps-compare__inner {
+  max-width: 1080px;
+}
+@container (min-width: 980px) {
+  .ps-compare--panel .ps-compare__inner {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 44px;
+  }
+  .ps-compare--panel .ps-compare__head {
+    gap: 12px;
+  }
+  .ps-compare--panel .ps-compare__table {
+    --ps-col: 118px;
+  }
+}
+.ps-compare--panel .ps-compare__head {
+  justify-items: start;
+  text-align: start;
+}
+.ps-compare--panel .ps-compare__heading {
+  font-size: clamp(1.6em, 1.1em + 2cqi, 2.4em);
+  line-height: 1.12;
+}
+.ps-compare--panel .ps-compare__head:has(.ps-compare__heading)::after {
+  content: "";
+  order: -1;
+  width: 40px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--ps-accent);
+}
+.ps-compare--panel .ps-compare__table::before {
+  top: -14px;
+  bottom: -14px;
+  border: 0;
+  background: var(--ps-accent);
+  box-shadow: 0 22px 40px -24px color-mix(in srgb, var(--ps-accent) 90%, transparent);
+}
+.ps-compare--panel .ps-compare__row {
+  border-bottom-style: dashed;
+}
+.ps-compare--panel .ps-compare__col--us {
+  color: var(--ps-accent-ink);
+}
+.ps-compare--panel .ps-compare__row--head .ps-compare__col--us strong {
+  color: var(--ps-accent-ink);
+}
+.ps-compare--panel .ps-compare__badge {
+  background: var(--ps-accent-ink);
+  color: var(--ps-accent);
+}
+.ps-compare--panel .ps-compare__col--us .ps-compare__mark--yes {
+  background: var(--ps-accent-ink);
+}
+.ps-compare--panel .ps-compare__col--us .ps-compare__mark--yes .ps-icon {
+  color: var(--ps-accent);
+}
+.ps-compare--panel .ps-compare__col--us .ps-compare__mark:not(.ps-compare__mark--yes) {
+  background: color-mix(in srgb, var(--ps-accent-ink) 20%, transparent);
+}
+.ps-compare--panel .ps-compare__col--us .ps-compare__mark:not(.ps-compare__mark--yes) .ps-icon {
+  color: var(--ps-accent-ink);
+}
+
+/* Cards: every feature is its own card with a "you" tile and an "others"
+   tile below it. The header row stays for screen readers only. */
+.ps-compare--cards .ps-compare__table {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.ps-compare--cards .ps-compare__table::before {
+  display: none;
+}
+.ps-compare--cards .ps-compare__row--head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.ps-compare--cards .ps-compare__row:not(.ps-compare__row--head) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-content: start;
+  gap: 8px;
+  min-height: 0;
+  padding: 14px;
+  border: 1px solid transparent;
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, color-mix(in srgb, currentColor 3%, transparent));
+}
+.ps-compare--cards .ps-surface--bordered > .ps-compare__row:not(.ps-compare__row--head) {
+  border-color: var(--ps-line);
+}
+.ps-compare--cards .ps-compare__feature {
+  grid-column: 1 / -1;
+  padding: 0 2px 4px;
+  font-size: 1em;
+  font-weight: 650;
+}
+.ps-compare--cards .ps-compare__row .ps-compare__col {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: start;
+  gap: 8px;
+  padding: 8px 8px 8px 12px;
+  border-radius: max(4px, calc(var(--ps-radius) - 6px));
+  text-align: start;
+}
+.ps-compare--cards .ps-compare__row .ps-compare__col::before {
+  content: attr(data-l);
+  content: attr(data-l) / "";
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.88em;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ps-compare--cards .ps-compare__row .ps-compare__col--us {
+  background: var(--ps-soft);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ps-accent) 40%, transparent);
+}
+.ps-compare--cards .ps-compare__row .ps-compare__col--them {
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  color: var(--ps-muted);
+}
+.ps-compare--cards .ps-compare__mark {
+  width: 28px;
+  height: 28px;
+}
+@container (max-width: 749px) {
+  .ps-compare--cards .ps-compare__table {
+    padding: 0;
+  }
+  .ps-compare--cards .ps-compare__row .ps-compare__col {
+    font-size: 0.9em;
+    padding-inline: 10px 6px;
+  }
+}

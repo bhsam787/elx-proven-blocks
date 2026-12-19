@@ -6,6 +6,30 @@
       "content": "Heading"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "zigzag",
+          "label": "Zigzag path"
+        },
+        {
+          "value": "panels",
+          "label": "Big number panels"
+        },
+        {
+          "value": "arrows",
+          "label": "Arrow band"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "Small line above the heading (optional)",

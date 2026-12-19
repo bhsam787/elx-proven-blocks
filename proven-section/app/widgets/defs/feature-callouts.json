@@ -6,6 +6,30 @@
       "content": "Content"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "diagram",
+          "label": "Spec diagram"
+        },
+        {
+          "value": "overlay",
+          "label": "Image with panel"
+        },
+        {
+          "value": "row",
+          "label": "Feature row"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "Small label above heading",

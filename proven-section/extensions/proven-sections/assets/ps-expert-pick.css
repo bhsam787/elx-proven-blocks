@@ -230,3 +230,215 @@
   color: var(--ps-muted);
   font-size: 0.8em;
 }
+
+/* Design styles (look): card layout only; the one-line version is unchanged. */
+/* Centered spotlight: portrait on top, a big quote mark behind, all centered. */
+.ps-expert.ps-look--spotlight .ps-expert__card {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 14px;
+  padding: 28px 20px 24px;
+  overflow: hidden;
+  text-align: center;
+}
+.ps-expert.ps-look--spotlight .ps-expert__card::before {
+  content: "\201C";
+  position: absolute;
+  top: -0.08em;
+  left: 50%;
+  color: var(--ps-accent);
+  font: 700 10em/1 Georgia, "Times New Roman", serif;
+  opacity: 0.08;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.ps-expert.ps-look--spotlight .ps-expert__card .ps-expert__face {
+  width: 84px;
+  height: 84px;
+}
+.ps-expert.ps-look--spotlight .ps-expert__card .ps-expert__body {
+  position: relative;
+  justify-items: center;
+  max-width: 38em;
+}
+.ps-expert.ps-look--spotlight .ps-expert__card .ps-expert__by {
+  justify-items: center;
+}
+.ps-expert.ps-look--spotlight .ps-expert__card .ps-expert__by::before {
+  content: "";
+  width: 32px;
+  height: 2px;
+  margin-bottom: 8px;
+  border-radius: 2px;
+  background: var(--ps-accent);
+}
+.ps-expert.ps-look--spotlight .ps-expert__card .ps-expert__foot {
+  justify-content: center;
+}
+@container (min-width: 520px) {
+  .ps-expert.ps-look--spotlight .ps-expert__card {
+    padding: 40px 36px 34px;
+  }
+  .ps-expert.ps-look--spotlight .ps-expert__card .ps-expert__face {
+    width: 104px;
+    height: 104px;
+  }
+}
+
+/* Signed note: the quote leads with a hanging mark, the expert signs below. */
+.ps-expert.ps-look--letter .ps-expert__card {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "eb eb" "q q" "face by" "foot foot";
+  align-items: center;
+  gap: 12px 14px;
+  border-left: 4px solid var(--ps-accent);
+}
+.ps-expert.ps-look--letter .ps-expert__card .ps-expert__body {
+  display: contents;
+}
+.ps-expert.ps-look--letter .ps-expert__card .ps-expert__eyebrow {
+  grid-area: eb;
+}
+.ps-expert.ps-look--letter .ps-expert__card .ps-expert__quote {
+  grid-area: q;
+  font-style: italic;
+  font-weight: 500;
+}
+.ps-expert.ps-look--letter .ps-expert__card .ps-expert__quote::before {
+  content: "\201C";
+  display: block;
+  height: 0.5em;
+  color: var(--ps-accent);
+  font: 700 3.2em/1 Georgia, "Times New Roman", serif;
+  font-style: normal;
+}
+.ps-expert.ps-look--letter .ps-expert__card .ps-expert__quote p::before,
+.ps-expert.ps-look--letter .ps-expert__card .ps-expert__quote p::after {
+  content: none;
+}
+.ps-expert.ps-look--letter .ps-expert__card .ps-expert__face {
+  grid-area: face;
+  width: 52px;
+  height: 52px;
+}
+.ps-expert.ps-look--letter .ps-expert__card .ps-expert__badge {
+  right: -4px;
+  bottom: -3px;
+  width: 20px;
+  height: 20px;
+}
+.ps-expert.ps-look--letter .ps-expert__card .ps-expert__tick {
+  width: 12px;
+  height: 12px;
+}
+.ps-expert.ps-look--letter .ps-expert__card .ps-expert__by {
+  grid-area: by;
+  padding-left: 14px;
+  border-left: 1px solid var(--ps-line);
+}
+.ps-expert.ps-look--letter .ps-expert__card .ps-expert__name {
+  font-family: var(--ps-heading-font);
+  font-size: 1.12em;
+}
+.ps-expert.ps-look--letter .ps-expert__card .ps-expert__foot {
+  grid-area: foot;
+}
+@container (min-width: 520px) {
+  .ps-expert.ps-look--letter .ps-expert__card {
+    padding: 28px 32px;
+  }
+  .ps-expert.ps-look--letter .ps-expert__card .ps-expert__face {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* Photo panel: a large photo beside an accent-colored quote panel. */
+.ps-expert.ps-look--split .ps-expert__card {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.ps-expert.ps-look--split .ps-expert__card .ps-expert__face {
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  aspect-ratio: 16 / 11;
+}
+.ps-expert.ps-look--split .ps-expert__card .ps-expert__img,
+.ps-expert.ps-look--split .ps-expert__card .ps-expert__initials {
+  border-radius: 0;
+  box-shadow: none;
+}
+.ps-expert.ps-look--split .ps-expert__card .ps-expert__img {
+  object-position: 50% 25%;
+}
+.ps-expert.ps-look--split .ps-expert__card .ps-expert__initials {
+  font-size: 3.4em;
+}
+.ps-expert.ps-look--split .ps-expert__card .ps-expert__badge {
+  right: auto;
+  bottom: 14px;
+  left: 14px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.2);
+}
+.ps-expert.ps-look--split .ps-expert__card .ps-expert__tick {
+  width: 18px;
+  height: 18px;
+}
+.ps-expert.ps-look--split .ps-expert__card .ps-expert__body {
+  align-content: center;
+  gap: 12px;
+  padding: 22px 20px 24px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-expert.ps-look--split .ps-expert__card .ps-expert__eyebrow {
+  color: inherit;
+  opacity: 0.8;
+}
+.ps-expert.ps-look--split .ps-expert__card .ps-expert__cred {
+  color: inherit;
+  opacity: 0.78;
+}
+.ps-expert.ps-look--split .ps-expert__card .ps-expert__verified {
+  background: color-mix(in srgb, var(--ps-accent-ink) 18%, transparent);
+  color: inherit;
+}
+.ps-expert.ps-look--split .ps-expert__card .ps-expert__btn {
+  border-color: currentColor;
+  color: inherit;
+}
+.ps-expert.ps-look--split .ps-expert__card .ps-expert__btn:hover {
+  background: var(--ps-accent-ink);
+  color: var(--ps-accent);
+}
+.ps-expert.ps-look--split .ps-expert__card .ps-expert__btn:focus-visible {
+  outline-color: currentColor;
+}
+@container (min-width: 460px) {
+  .ps-expert.ps-look--split .ps-expert__card {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+  .ps-expert.ps-look--split .ps-expert__card .ps-expert__face {
+    width: auto;
+    height: auto;
+    max-height: none;
+    min-height: 240px;
+    aspect-ratio: auto;
+  }
+  .ps-expert.ps-look--split .ps-expert__card .ps-expert__img,
+  .ps-expert.ps-look--split .ps-expert__card .ps-expert__initials {
+    position: absolute;
+    inset: 0;
+  }
+  .ps-expert.ps-look--split .ps-expert__card .ps-expert__body {
+    padding: 32px clamp(24px, 5cqi, 48px);
+  }
+}

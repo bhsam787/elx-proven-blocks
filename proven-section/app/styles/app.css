@@ -2102,3 +2102,70 @@
     scale: 1.25;
   }
 }
+
+/* Placement: tag input and removable chips (editor Placement tab, My sections tags) */
+.pvp-taginput {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+}
+/* Level with the field (below its label), also when the field has help text. */
+.pvp-taginput > s-button {
+  margin-top: 24px;
+}
+.pvp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pvp-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 1px 2px 1px 10px;
+  border-radius: 8px;
+  background: #f1f1f1;
+  color: #303030;
+  font-size: 13px;
+}
+.pvp-chips li > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* My sections: tags and "Shows on" under a section's name */
+.pvp-rowmeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  max-width: 420px;
+}
+.pvp-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+}
+/* Placement tab: "Add it to your theme", one row per page */
+.pvp-pages {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pvp-pages li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #e3e3e3;
+}
+.pvp-pages li:first-child {
+  border-top: 0;
+}

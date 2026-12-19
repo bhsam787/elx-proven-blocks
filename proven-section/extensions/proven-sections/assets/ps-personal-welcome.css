@@ -133,3 +133,210 @@
 .ps-hey--toast:not(.ps-portal) {
   max-width: 380px;
 }
+
+/* Design styles (look) */
+/* Greeting card: centred card, icon on top, big greeting, link as a button. */
+.ps-hey.ps-look--card .ps-hey__bar {
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: clamp(18px, 4cqi, 28px) clamp(16px, 5cqi, 40px);
+  border: 1px solid var(--ps-line);
+  border-top: 4px solid var(--ps-accent);
+  background: var(--ps-bg, #fff);
+  text-align: center;
+}
+.ps-hey.ps-look--card .ps-hey__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ps-soft);
+}
+.ps-hey.ps-look--card .ps-hey__icon svg {
+  width: 22px;
+  height: 22px;
+}
+.ps-hey.ps-look--card .ps-hey__text {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 1em;
+}
+.ps-hey.ps-look--card .ps-hey__msg {
+  font-family: var(--ps-heading-font, inherit);
+  font-size: clamp(1.25em, 1em + 1.6cqi, 1.7em);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.ps-hey.ps-look--card .ps-hey__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 42px;
+  margin: 10px 0 0;
+  padding: 9px 20px;
+  border-radius: min(var(--ps-radius), 999px);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 0.92em;
+  text-decoration: none;
+}
+.ps-hey.ps-look--card.ps-hey--toast .ps-hey__bar {
+  padding-inline: 44px;
+}
+
+/* Split banner: solid accent panel with the icon, text and a button beside it. */
+.ps-hey.ps-look--split .ps-hey__bar {
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  min-height: 56px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--ps-accent) 30%, var(--ps-line));
+  background: var(--ps-bg, #fff);
+  text-align: left;
+  overflow: hidden;
+}
+.ps-hey.ps-look--split .ps-hey__icon {
+  width: clamp(48px, 9cqi, 72px);
+  border-radius: 0;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-hey.ps-look--split .ps-hey__icon svg {
+  width: 22px;
+  height: 22px;
+}
+.ps-hey.ps-look--split .ps-hey__text {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: center;
+  gap: 2px 16px;
+  padding: 10px clamp(12px, 2.4cqi, 20px);
+  font-size: 1em;
+}
+.ps-hey.ps-look--split .ps-hey__msg,
+.ps-hey.ps-look--split .ps-hey__sub {
+  grid-column: 1;
+}
+.ps-hey.ps-look--split .ps-hey__msg {
+  font-size: 1.06em;
+}
+.ps-hey.ps-look--split .ps-hey__sub {
+  font-size: 0.9em;
+}
+.ps-hey.ps-look--split .ps-hey__link {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+  padding: 8px 16px;
+  border: 1.5px solid var(--ps-accent);
+  border-radius: min(var(--ps-radius), 999px);
+  text-decoration: none;
+}
+.ps-hey.ps-look--split.ps-hey--toast .ps-hey__bar {
+  padding: 0;
+}
+.ps-hey.ps-look--split.ps-hey--toast .ps-hey__text,
+.ps-hey.ps-look--split.ps-hey--toast .ps-hey__text > * {
+  grid-column: 1;
+  grid-row: auto;
+}
+.ps-hey.ps-look--split.ps-hey--toast .ps-hey__text {
+  padding-right: 44px;
+}
+.ps-hey.ps-look--split.ps-hey--toast .ps-hey__link {
+  justify-self: start;
+  margin-top: 6px;
+}
+@container (max-width: 520px) {
+  .ps-hey.ps-look--split .ps-hey__text > * {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .ps-hey.ps-look--split .ps-hey__link {
+    justify-self: start;
+    margin-top: 6px;
+  }
+}
+
+/* Chat bubble: a round avatar with the greeting in a speech bubble. */
+.ps-hey.ps-look--bubble .ps-hey__bar {
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 0;
+  background: none;
+  text-align: left;
+}
+.ps-hey.ps-look--bubble .ps-hey__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-hey.ps-look--bubble .ps-hey__icon svg {
+  width: 20px;
+  height: 20px;
+}
+.ps-hey.ps-look--bubble .ps-hey__text {
+  position: relative;
+  display: grid;
+  flex: 0 1 auto;
+  justify-items: start;
+  gap: 2px;
+  max-width: 560px;
+  padding: 12px 16px;
+  border-radius: 20px 20px 20px 6px;
+  background: var(--ps-bg, var(--ps-soft));
+  font-size: 1em;
+}
+.ps-hey.ps-look--bubble .ps-hey__text::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.ps-hey.ps-look--bubble .ps-hey__msg {
+  font-size: 1.04em;
+}
+.ps-hey.ps-look--bubble .ps-hey__sub {
+  font-size: 0.92em;
+}
+.ps-hey.ps-look--bubble .ps-hey__link {
+  margin: 6px 0 0;
+}
+.ps-hey.ps-look--bubble.ps-hey--toast .ps-hey__bar {
+  justify-content: flex-start;
+  padding: 0;
+  box-shadow: none;
+}
+.ps-hey.ps-look--bubble.ps-hey--toast .ps-hey__text {
+  flex: 1;
+  padding-right: 44px;
+  background: var(--ps-bg, #fff);
+  box-shadow: 0 16px 40px -14px rgba(15, 23, 42, 0.4), 0 0 0 1px var(--ps-line);
+}
+.ps-hey.ps-look--bubble.ps-hey--toast .ps-hey__text::before {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-hey.ps-look--bubble .ps-hey__text {
+    animation: ps-hey-pop 0.4s 0.15s ease-out both;
+    transform-origin: 0 100%;
+  }
+}
+@keyframes ps-hey-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}

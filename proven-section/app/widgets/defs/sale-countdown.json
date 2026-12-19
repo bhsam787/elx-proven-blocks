@@ -6,6 +6,30 @@
       "content": "Content"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "ticket",
+          "label": "Ticket"
+        },
+        {
+          "value": "tiles",
+          "label": "Big tiles"
+        },
+        {
+          "value": "open",
+          "label": "Open numbers"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "Label",

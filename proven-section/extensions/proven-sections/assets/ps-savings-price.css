@@ -49,3 +49,140 @@
   height: 1.05em;
   color: currentColor;
 }
+
+/* Design styles (look): coupon, card, headline. Classic is the default above. */
+/* Coupon: a tear-off ticket, accent stub with the icon, perforation, notched sides. */
+.ps-save--coupon .ps-save__badge {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+  max-width: 100%;
+  padding: 0;
+  border: 1.5px dashed color-mix(in srgb, var(--ps-accent) 55%, transparent);
+  border-radius: min(var(--ps-radius), 10px);
+  background: var(--ps-bg, var(--ps-softer));
+  color: var(--ps-text, inherit);
+  font-size: 0.92em;
+  box-shadow: none;
+  clip-path: none;
+  -webkit-mask: radial-gradient(circle 7px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 7px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 7px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 7px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.ps-save--coupon .ps-save__badge .ps-icon {
+  box-sizing: content-box;
+  width: 1.25em;
+  margin: -1.5px 0 -1.5px -1.5px;
+  padding: 0 14px 0 18px;
+  align-self: stretch;
+  height: auto;
+  min-height: 1.25em;
+  border-radius: min(var(--ps-radius), 10px) 0 0 min(var(--ps-radius), 10px);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-save--coupon .ps-save__text {
+  align-self: center;
+  min-width: 0;
+  padding: 10px 20px 10px 22px;
+  background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--ps-accent) 55%, transparent) 0 4px, transparent 4px 8px) 7px 0 / 1.5px 100% no-repeat;
+}
+.ps-save--coupon .ps-save__badge strong {
+  color: var(--ps-accent);
+}
+
+/* Info card: full-width card, round icon badge spanning the message and the note. */
+.ps-save--card {
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-items: stretch;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 2px;
+  padding: 12px 16px 12px 12px;
+  border: 1px solid var(--ps-line);
+  border-left: 4px solid var(--ps-accent);
+  border-radius: min(var(--ps-radius), 14px);
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-save--card .ps-save__badge,
+.ps-save--card .ps-save__note {
+  display: contents;
+  color: var(--ps-text, inherit);
+}
+.ps-save--card .ps-save__badge .ps-icon {
+  grid-row: 1 / span 2;
+  align-self: center;
+  box-sizing: content-box;
+  width: 1.2em;
+  height: 1.2em;
+  padding: 0.55em;
+  border-radius: 50%;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 0.95em;
+}
+.ps-save--card .ps-save__text {
+  grid-column: 2;
+  font-size: 0.95em;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.ps-save--card .ps-save__badge strong {
+  color: var(--ps-accent);
+}
+.ps-save--card .ps-save__note > .ps-icon {
+  display: none;
+}
+.ps-save--card .ps-save__note > span {
+  grid-column: 2;
+  font-size: 0.8em;
+  color: var(--ps-muted);
+}
+.ps-save--card:not(:has(.ps-save__note)) .ps-save__badge .ps-icon {
+  grid-row: 1;
+}
+
+/* Big type: a bold statement line, amounts on a marker swipe, note set off by a rule. */
+.ps-save--headline {
+  container-type: inline-size;
+  gap: 8px;
+  padding: 8px 14px;
+  border-left: 3px solid var(--ps-accent);
+  border-radius: 0 min(var(--ps-radius), 12px) min(var(--ps-radius), 12px) 0;
+  background: var(--ps-bg, transparent);
+}
+.ps-save--headline .ps-save__badge {
+  display: block;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ps-text, inherit);
+  font-family: var(--ps-heading-font);
+  font-size: clamp(1.15em, 4.5cqi, 1.45em);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  box-shadow: none;
+  clip-path: none;
+}
+.ps-save--headline .ps-save__badge .ps-icon {
+  display: none;
+}
+.ps-save--headline .ps-save__badge strong {
+  padding: 0 0.12em;
+  color: var(--ps-accent);
+  font-weight: 800;
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--ps-accent) 18%, transparent) 62% 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.ps-save--headline .ps-save__note {
+  font-size: 0.78em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ps-save--headline .ps-save__note .ps-icon {
+  color: var(--ps-accent);
+}

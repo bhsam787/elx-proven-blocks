@@ -6,6 +6,30 @@
       "content": "Link"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "inline",
+          "label": "Text link"
+        },
+        {
+          "value": "feature",
+          "label": "Feature card"
+        },
+        {
+          "value": "pill",
+          "label": "Pill button"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "link_text",
       "label": "Link text",

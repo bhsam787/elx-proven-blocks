@@ -6,6 +6,30 @@
       "content": "Layout"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "tiles",
+          "label": "Icon tiles"
+        },
+        {
+          "value": "strip",
+          "label": "Divided strip"
+        },
+        {
+          "value": "rows",
+          "label": "List rows"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading (optional)",

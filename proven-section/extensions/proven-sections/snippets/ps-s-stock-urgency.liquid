@@ -21,7 +21,7 @@ echo '<strong data-ps-stock-count>' | append: qty | append: '</strong>'
 endcapture
 -%}
 <div
-  class="ps ps-stock ps-stock--{{ s.layout }}"
+  class="ps ps-stock ps-stock--{{ s.layout }} ps-stock--{{ s.look | default: 'classic' }}"
   id="ps-{{ block.id }}"
   data-ps-widget="{{ ps_code }}"
   data-ps-stock

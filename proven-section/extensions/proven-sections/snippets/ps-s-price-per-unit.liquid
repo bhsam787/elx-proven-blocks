@@ -42,7 +42,7 @@ assign template = s.message | replace: '{unit}', s.unit | escape
 assign line = template | replace: '{price}', price_html
 -%}
 <div
-  class="ps ps-ppu ps-ppu--{{ s.layout }}"
+  class="ps ps-ppu ps-ppu--{{ s.layout }} ps-ppu--{{ s.look | default: 'classic' }}"
   id="ps-{{ block.id }}"
   data-ps-widget="{{ ps_code }}"
   data-ps-ppu

@@ -140,3 +140,192 @@
     animation: ps-seal-spin 40s linear infinite;
   }
 }
+
+/* Design styles (look): certificate, panel, strip. Classic is the default above. */
+/* Certificate: centered, framed card with the seal and ribbon tails on top. */
+.ps-guarantee.ps-guarantee--certificate .ps-guarantee__box {
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 26px 22px 24px;
+  border: 1px solid var(--ps-line);
+  background: var(--ps-bg, var(--ps-softer));
+  outline: 1px solid color-mix(in srgb, var(--ps-accent) 35%, transparent);
+  outline-offset: -7px;
+  text-align: center;
+}
+.ps-guarantee.ps-guarantee--certificate .ps-guarantee__seal {
+  isolation: isolate;
+  width: 104px;
+  height: 104px;
+  margin-bottom: 12px;
+}
+.ps-guarantee--certificate .ps-guarantee__seal::before,
+.ps-guarantee--certificate .ps-guarantee__seal::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: -16px;
+  left: 28%;
+  width: 20px;
+  height: 36px;
+  background: var(--ps-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+  transform: rotate(16deg);
+}
+.ps-guarantee--certificate .ps-guarantee__seal::after {
+  right: 28%;
+  left: auto;
+  transform: rotate(-16deg);
+}
+.ps-guarantee.ps-guarantee--certificate .ps-guarantee__outer {
+  fill: var(--ps-bg, #fff);
+}
+.ps-guarantee.ps-guarantee--certificate .ps-guarantee__ringtext {
+  display: inline;
+}
+.ps-guarantee.ps-guarantee--certificate .ps-guarantee__days strong {
+  font-size: 24px;
+}
+.ps-guarantee.ps-guarantee--certificate .ps-guarantee__days small {
+  font-size: 9px;
+}
+.ps-guarantee.ps-guarantee--certificate .ps-guarantee__copy {
+  flex: none;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 52ch;
+}
+.ps-guarantee.ps-guarantee--certificate .ps-guarantee__title {
+  justify-content: center;
+  font-size: 1.18em;
+}
+.ps-guarantee--certificate .ps-guarantee__title .ps-icon {
+  display: none;
+}
+.ps-guarantee.ps-guarantee--certificate .ps-guarantee__link {
+  justify-self: center;
+  margin-top: 2px;
+}
+
+/* Panel: a ticket with a solid accent stub holding a big day count, no ring. */
+.ps-guarantee.ps-guarantee--panel .ps-guarantee__box {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ps-line);
+}
+.ps-guarantee.ps-guarantee--panel .ps-guarantee__seal {
+  display: grid;
+  place-content: center;
+  width: auto;
+  min-width: 112px;
+  height: auto;
+  padding: 16px 20px;
+  box-sizing: border-box;
+  background: var(--ps-accent);
+}
+.ps-guarantee--panel .ps-guarantee__seal::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 6px;
+  bottom: 10px;
+  border-left: 1.5px dashed color-mix(in srgb, var(--ps-accent-ink, #fff) 45%, transparent);
+}
+.ps-guarantee--panel .ps-guarantee__ring {
+  display: none;
+}
+.ps-guarantee.ps-guarantee--panel .ps-guarantee__days {
+  position: static;
+}
+.ps-guarantee.ps-guarantee--panel .ps-guarantee__days strong {
+  font-size: 46px;
+  letter-spacing: -0.03em;
+}
+.ps-guarantee.ps-guarantee--panel .ps-guarantee__days small {
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+.ps-guarantee.ps-guarantee--panel .ps-guarantee__copy {
+  align-self: center;
+  gap: 6px;
+  padding: 16px 20px;
+}
+.ps-guarantee.ps-guarantee--panel .ps-guarantee__title {
+  font-size: 1.1em;
+}
+.ps-guarantee--panel .ps-guarantee__title .ps-icon {
+  display: none;
+}
+@container (max-width: 420px) {
+  .ps-guarantee.ps-guarantee--panel .ps-guarantee__seal {
+    min-width: 88px;
+    padding: 14px 16px;
+  }
+  .ps-guarantee.ps-guarantee--panel .ps-guarantee__days strong {
+    font-size: 34px;
+  }
+  .ps-guarantee.ps-guarantee--panel .ps-guarantee__copy {
+    padding: 14px 16px;
+  }
+}
+
+/* Strip: a slim tinted bar with a small solid seal, title and link on one line. */
+.ps-guarantee.ps-guarantee--strip .ps-guarantee__box {
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px 8px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ps-bg, var(--ps-soft));
+}
+.ps-guarantee.ps-guarantee--strip .ps-guarantee__seal {
+  display: grid;
+  place-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--ps-accent);
+}
+.ps-guarantee--strip .ps-guarantee__ring,
+.ps-guarantee--strip .ps-guarantee__text,
+.ps-guarantee--strip .ps-guarantee__title .ps-icon {
+  display: none;
+}
+.ps-guarantee.ps-guarantee--strip .ps-guarantee__days {
+  position: static;
+}
+.ps-guarantee.ps-guarantee--strip .ps-guarantee__days strong {
+  font-size: 16px;
+}
+.ps-guarantee.ps-guarantee--strip .ps-guarantee__days small {
+  margin-top: 1px;
+  font-size: 7px;
+}
+.ps-guarantee.ps-guarantee--strip .ps-guarantee__copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 16px;
+}
+.ps-guarantee.ps-guarantee--strip .ps-guarantee__title {
+  flex: 1 1 14em;
+  font-size: 0.95em;
+}
+.ps-guarantee.ps-guarantee--strip .ps-guarantee__link {
+  white-space: nowrap;
+}
+@container (max-width: 520px) {
+  .ps-guarantee.ps-guarantee--strip .ps-guarantee__box {
+    border-radius: 26px;
+  }
+  .ps-guarantee.ps-guarantee--strip .ps-guarantee__link {
+    white-space: normal;
+  }
+}

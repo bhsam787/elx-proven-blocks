@@ -6,6 +6,30 @@
       "content": "Message"
     },
     {
+      "type": "select",
+      "id": "look",
+      "label": "Design style",
+      "options": [
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "coupon",
+          "label": "Coupon"
+        },
+        {
+          "value": "card",
+          "label": "Info card"
+        },
+        {
+          "value": "headline",
+          "label": "Big type"
+        }
+      ],
+      "default": "classic"
+    },
+    {
       "type": "paragraph",
       "content": "Shows only when the chosen variant has a compare-at price. Add it in Products → variant → Compare-at price."
     },

@@ -654,3 +654,115 @@
 .pvc-bar__device {
   width: 230px;
 }
+
+/* Designs for this section (Content tab): small tiles + a large modal */
+.pve-dtiles {
+  display: grid;
+  /* 3 per row; 2 (then 1) when the settings column is too narrow for 140px tiles. */
+  grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 140px), calc((100% - 24px) / 3)), 1fr));
+  gap: 12px;
+}
+.pve-dtile {
+  display: grid;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  background: #fff;
+  color: #303030;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.pve-dtile:hover {
+  border-color: #b5b5b5;
+}
+.pve-dtile:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: 2px;
+}
+.pve-dtile.is-current {
+  border-color: #303030;
+  box-shadow: 0 0 0 1px #303030;
+}
+.pve-dtile__stage,
+.pve-dcard__stage {
+  display: grid;
+  /* One column as wide as the tile: the 390px-wide preview inside must not
+     widen it, or it isn't scaled down and its right side is cut off. */
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-width: 0;
+  background: #f7f7f7;
+  box-sizing: border-box;
+}
+.pve-dtile__stage {
+  height: 160px;
+  padding: 6px 8px;
+  overflow: hidden;
+  border-bottom: 1px solid #e3e3e3;
+}
+.pve-dtile__stage > *,
+.pve-dcard__stage > * {
+  width: 100%;
+  min-width: 0;
+}
+.pve-dtile__stage .pv-thumbframe,
+.pve-dcard__stage .pv-thumbframe {
+  width: 100%;
+  min-width: 0;
+}
+.pve-dtile__stage > s-spinner,
+.pve-dtile__stage > s-text,
+.pve-dcard__stage > s-spinner,
+.pve-dcard__stage > s-text {
+  width: auto;
+}
+/* The tile is the button: the preview inside doesn't take clicks. */
+.pve-dtile__stage iframe {
+  pointer-events: none;
+}
+.pve-dtile__name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 7px 10px 8px;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pve-dmodal {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  padding: 4px 0 8px;
+}
+.pve-dcard {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #fff;
+}
+.pve-dcard.is-current {
+  border-color: #303030;
+  box-shadow: 0 0 0 1px #303030;
+}
+.pve-dcard__stage {
+  min-height: 250px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e3e3e3;
+}
+.pve-dcard__info {
+  display: grid;
+  align-content: space-between;
+  gap: 12px;
+  padding: 12px 14px 14px;
+}

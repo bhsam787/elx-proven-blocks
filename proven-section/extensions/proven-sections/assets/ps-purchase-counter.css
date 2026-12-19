@@ -55,3 +55,90 @@
   color: var(--ps-muted);
   font-size: 0.85em;
 }
+
+/* Design styles (look) */
+/* Stat: a tile with the number big on its own line, the message under it. */
+.ps-sld.ps-look--stat .ps-sld__box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, transparent);
+  font-size: 1em;
+}
+.ps-sld.ps-look--stat .ps-sld__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ps-accent) 12%, transparent);
+}
+.ps-sld.ps-look--stat .ps-sld__icon .ps-icon {
+  width: 22px;
+  height: 22px;
+}
+.ps-sld.ps-look--stat .ps-sld__text {
+  color: var(--ps-muted);
+  font-size: 0.9em;
+}
+.ps-sld.ps-look--stat .ps-sld__text strong {
+  display: block;
+  margin-bottom: 2px;
+  color: color-mix(in srgb, var(--ps-accent) 85%, var(--ps-text, #000));
+  font-family: var(--ps-heading-font);
+  font-size: 1.9em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* Banner: a full-width solid bar, centered, icon in a soft disc. */
+.ps-sld.ps-look--banner .ps-sld__box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: var(--ps-radius);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  text-align: center;
+}
+.ps-sld.ps-look--banner .ps-sld__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ps-accent-ink) 18%, transparent);
+  color: inherit;
+}
+.ps-sld.ps-look--banner .ps-sld__icon .ps-icon {
+  width: 16px;
+  height: 16px;
+}
+.ps-sld.ps-look--banner .ps-sld__text strong {
+  color: inherit;
+}
+
+/* Tag: no box; the number sits in a solid price-tag shape before the words. */
+.ps-sld.ps-look--tag .ps-sld__box {
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.ps-sld.ps-look--tag .ps-sld__text strong {
+  display: inline-block;
+  margin: 2px 4px 2px 0;
+  padding: 3px 15px 3px 9px;
+  border-radius: min(var(--ps-radius), 5px) 0 0 min(var(--ps-radius), 5px);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 0.95em;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+}
