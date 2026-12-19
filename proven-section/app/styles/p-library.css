@@ -56,3 +56,139 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+/* Library filter bar (2026-12-19, user picked design V2 "Segmented bar").
+   Top row: search + type + page + sort (Polaris). Below it ONE segmented bar: a soft grey track with
+   All, the 5 goals (Familiar names, coloured icons), a divider, Trending and Saved. The picked item lifts
+   out in white. Icon colour comes from app.library._index.tsx via --pv-gc. */
+.pv-gbar {
+  position: relative;
+  min-width: 0;
+  contain: inline-size; /* the track can be wider than the card: don't let it size the page */
+  border-radius: 12px;
+  background: #f1f1f1;
+}
+.pv-gbar__track {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px;
+  cursor: grab;
+  user-select: none;
+}
+.pv-gbar__track.is-dragging,
+.pv-gbar__track.is-dragging .pv-gbar__item {
+  cursor: grabbing;
+}
+.pv-gbar__track::-webkit-scrollbar {
+  display: none;
+}
+/* soft fades at the edges that can scroll */
+.pv-gbar.has-start .pv-gbar__track {
+  mask-image: linear-gradient(to right, transparent 0, #000 48px);
+}
+.pv-gbar.has-end .pv-gbar__track {
+  mask-image: linear-gradient(to left, transparent 0, #000 48px);
+}
+.pv-gbar.has-start.has-end .pv-gbar__track {
+  mask-image: linear-gradient(to right, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
+}
+.pv-gbar__item {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #4a4a4a;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.pv-gbar__icon {
+  flex-shrink: 0;
+  color: var(--pv-gc);
+}
+.pv-gbar__count {
+  color: #8a8a8a;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.pv-gbar__item:hover {
+  background: rgba(255, 255, 255, 0.6);
+  color: #303030;
+}
+.pv-gbar__item.is-on {
+  background: #fff;
+  color: #303030;
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+.pv-gbar__item.is-on .pv-gbar__count {
+  color: #616161;
+}
+.pv-gbar__item:focus-visible,
+.pv-gbar__arrow:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: 1px;
+}
+.pv-gbar__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border: 1px solid #e3e3e3;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+}
+.pv-gbar__arrow.is-prev {
+  left: 4px;
+}
+.pv-gbar__arrow.is-next {
+  right: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv-gbar__item {
+    transition: none;
+  }
+}
+
+/* Search highlights on section cards (BUG-001): the typed words, and an excerpt when they match hidden text */
+.pv-hl {
+  background: #fff1a8;
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.pv-card__match {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #616161;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pv-card__matchlabel {
+  font-weight: 650;
+  color: #4a4a4a;
+}

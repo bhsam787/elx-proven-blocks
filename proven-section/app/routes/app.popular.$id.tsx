@@ -1,16 +1,28 @@
-import { Fragment, useState, type ReactNode } from "react";
+/* Popular section page: the old-main layout, restored 2026-12-19 at the user's request, with today's CTAs (one "Add to my store"). */
+import { useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
-import { Form, redirect, useLoaderData, useNavigation } from "react-router";
+import {
+  Form,
+  Link,
+  redirect,
+  useLoaderData,
+  useNavigation,
+} from "react-router";
 import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { sectionPreview, showcaseContext } from "../services/preview.server";
 import { createWidget, publishWidgets } from "../services/widgets.server";
-import { findSection, isPopular } from "../sections/catalog";
+import { findSection, goalLabel, isPopular } from "../sections/catalog";
+import { pagesText } from "../sections/pages";
 import { pct, proofFor } from "../sections/proof";
 import { researchFor } from "../sections/research";
-import { ResearchPanel } from "../sections/popular-ui";
-import { LevelChip, TierChip } from "../sections/ui";
+import {
+  ClassicLevelChip as LevelChip,
+  ClassicResearchPanel as ResearchPanel,
+  ClassicTierChip as TierChip,
+} from "../sections/ui-classic";
 import { DevicePreview } from "../components/DevicePreview";
+import { Icon } from "../components/Icon";
 import { ElxBotTip } from "../components/PageHero";
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
@@ -69,7 +81,7 @@ function CreateButton({ label, fill }: { label: string; fill?: boolean }) {
     <Form method="post">
       <s-button
         variant="primary"
-        icon="wand"
+        icon={fill ? undefined : "wand"}
         inlineSize={fill ? "fill" : undefined}
         loading={creating || undefined}
         onClick={(event) =>
@@ -82,60 +94,37 @@ function CreateButton({ label, fill }: { label: string; fill?: boolean }) {
   );
 }
 
-/** A labelled row in a card: label on top, value below. */
-function Fact({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <s-stack gap="small-300">
-      <s-text color="subdued">{label}</s-text>
-      <s-text>{children}</s-text>
-    </s-stack>
-  );
-}
-
 export default function PopularSection() {
-  const { section, research, preview, widgets, related } =
+  const { section, research, preview, related } =
     useLoaderData<typeof loader>();
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const backed = research.level === "research";
-  const isCount = /^\d[\d,.]*\+?$/.test(research.popularity.stat);
 
   return (
     <s-page heading={section.name} inlineSize="large">
       <s-link slot="breadcrumb-actions" href="/app/popular">
         Popular sections
       </s-link>
-      <s-query-container>
-        <s-grid
-          gridTemplateColumns="@container (inline-size <= 960px) 1fr, 1.55fr 1fr"
-          gap="base"
-          alignItems="start"
-        >
-          <s-stack gap="base">
-            <s-section accessibilityLabel="About this section">
-              <s-stack gap="base">
-                <s-stack direction="inline" gap="small-200" alignItems="center">
+      <div className="pv-classic">
+        <div className="pv-stack">
+          <div className="pv-detail">
+            <div className="pv-stack" style={{ padding: 0, gap: 20 }}>
+              <section className="pv-panel pv-intro">
+                <div className="pv-chips">
                   <LevelChip level={research.level} />
-                  <s-badge>{section.page}</s-badge>
-                  <s-badge>{section.goal}</s-badge>
+                  <span className="pv-chip pv-chip--hot">
+                    <Icon name="fire" /> {research.popularity.stat} adds
+                  </span>
+                  <span className="pv-chip">{pagesText(section)}</span>
+                  <span className="pv-chip">{goalLabel(section.goal)}</span>
                   <TierChip tier={section.tier} />
-                </s-stack>
-                <s-heading>{research.hook}</s-heading>
-                <s-paragraph>{section.pitch}</s-paragraph>
-                <s-stack direction="inline" gap="small-200">
-                  <CreateButton
-                    label={
-                      widgets.length
-                        ? "Create another one"
-                        : "Customize & add to my store"
-                    }
-                  />
-                  {widgets[0] && (
-                    <s-button href={`/app/widgets/${widgets[0].id}`}>
-                      Edit “{widgets[0].name}”
-                    </s-button>
-                  )}
-                </s-stack>
-                <div className="pv-ptip">
+                </div>
+                <h2 className="pv-intro__title">{research.hook}</h2>
+                <p className="pv-intro__pitch">{section.pitch}</p>
+                <div className="pv-hero__actions">
+                  <CreateButton label="Add to my store" />
+                </div>
+                <div className="pv-intro__bot">
                   <ElxBotTip
                     pose={
                       backed
@@ -145,7 +134,6 @@ export default function PopularSection() {
                           : "think"
                     }
                     size={60}
-                    tone="white"
                   >
                     {backed ? (
                       <>
@@ -170,35 +158,35 @@ export default function PopularSection() {
                     )}
                   </ElxBotTip>
                 </div>
-              </s-stack>
-            </s-section>
+              </section>
 
-            <s-section heading="Preview">
-              <s-stack gap="base">
-                <s-stack
-                  direction="inline"
-                  gap="base"
-                  alignItems="center"
-                  justifyContent="space-between"
-                >
-                  <s-button-group accessibilityLabel="Preview size">
-                    {(["desktop", "mobile"] as const).map((item) => (
-                      <s-press-button
-                        key={item}
-                        slot="secondary-actions"
-                        icon={item}
-                        pressed={device === item || undefined}
-                        onClick={() => setDevice(item)}
-                      >
-                        {item === "desktop" ? "Desktop" : "Mobile"}
-                      </s-press-button>
-                    ))}
-                  </s-button-group>
-                  <s-text color="subdued">
-                    Demo store: click around. Every setting can be changed in
-                    the editor
-                  </s-text>
-                </s-stack>
+              <section className="pv-stage" aria-label="Preview">
+                <div className="pv-stage__bar">
+                  <div
+                    className="pv-seg"
+                    role="group"
+                    aria-label="Preview size"
+                  >
+                    <button
+                      type="button"
+                      className={device === "desktop" ? "is-on" : ""}
+                      onClick={() => setDevice("desktop")}
+                    >
+                      <Icon name="desktop" size={15} /> Desktop
+                    </button>
+                    <button
+                      type="button"
+                      className={device === "mobile" ? "is-on" : ""}
+                      onClick={() => setDevice("mobile")}
+                    >
+                      <Icon name="phone" size={15} /> Mobile
+                    </button>
+                  </div>
+                  <span className="pv-stage__hint">
+                    <i /> Demo store: click around. Every setting can be changed
+                    in the editor
+                  </span>
+                </div>
                 {preview && (
                   <DevicePreview
                     html={preview}
@@ -206,128 +194,91 @@ export default function PopularSection() {
                     title={section.name}
                   />
                 )}
-              </s-stack>
-            </s-section>
+              </section>
 
-            <s-section heading="Why merchants add it">
-              <s-stack gap="base">
-                <Fact label="The idea">
-                  <s-text type="strong">{section.principle}.</s-text>{" "}
-                  {section.why}
-                </Fact>
-                <s-divider />
-                <Fact label="Where it goes">{section.placement}</Fact>
-              </s-stack>
-            </s-section>
+              <section className="pv-panel">
+                <h2 className="pv-panel__title">Why merchants add it</h2>
+                <div className="pv-ppop">
+                  <b>{research.popularity.stat}</b>
+                  <span>{research.popularity.label}</span>
+                </div>
+                <div className="pv-facts">
+                  <div className="pv-fact">
+                    <span className="pv-fact__label">The idea</span>
+                    <span className="pv-fact__value">
+                      <strong>{section.principle}.</strong> {section.why}
+                    </span>
+                  </div>
+                  <div className="pv-fact">
+                    <span className="pv-fact__label">Where it goes</span>
+                    <span className="pv-fact__value">{section.placement}</span>
+                  </div>
+                </div>
+              </section>
 
-            <s-section heading="Make it work">
-              <s-stack gap="base">
-                <s-text color="subdued">
+              <section className="pv-panel">
+                <h2 className="pv-panel__title">Make it work</h2>
+                <p className="pv-panel__sub">
                   What the research says to get right. The defaults already
                   follow it.
-                </s-text>
-                <s-stack gap="small">
+                </p>
+                <ul className="pv-ptips">
                   {research.tips.map((tip) => (
-                    <s-grid
-                      key={tip}
-                      gridTemplateColumns="auto minmax(0, 1fr)"
-                      gap="small-200"
-                      alignItems="start"
-                    >
-                      <s-icon type="check" tone="success" size="small" />
-                      <s-text>{tip}</s-text>
-                    </s-grid>
+                    <li key={tip}>
+                      <Icon name="check" size={14} /> {tip}
+                    </li>
                   ))}
-                </s-stack>
-              </s-stack>
-            </s-section>
-          </s-stack>
+                </ul>
+              </section>
+            </div>
 
-          <s-stack gap="base">
-            <ResearchPanel research={research} />
-
-            <s-section heading="Popularity">
-              <s-stack gap="small-200">
-                <s-grid
-                  gridTemplateColumns="auto 1fr"
-                  gap="small-200"
-                  alignItems="start"
-                >
-                  <s-icon type="chart-popular" color="subdued" />
-                  <s-text>
-                    <s-text type="strong">{research.popularity.stat}</s-text>{" "}
-                    {research.popularity.label}
-                  </s-text>
-                </s-grid>
-                <s-text color="subdued">
-                  {isCount ? "Install counts" : "This"} show how popular the
-                  idea is with merchants, not that it lifts sales. The evidence
-                  is under “What the research says”.
-                </s-text>
-              </s-stack>
-            </s-section>
-
-            {related && (
-              <s-section heading="Want it proven?">
-                <s-stack gap="base">
-                  <s-text color="subdued">{related.line}</s-text>
-                  <s-clickable
-                    href={`/app/library/${related.id}`}
-                    border="base"
-                    borderRadius="base"
-                    padding="base"
+            <aside className="pv-detail__side">
+              <ResearchPanel research={research} />
+              {related && (
+                <section className="pv-panel pv-prelated">
+                  <h2 className="pv-panel__title">Want it proven?</h2>
+                  <p className="pv-panel__sub">{related.line}</p>
+                  <Link
+                    to={`/app/library/${related.id}`}
+                    className="pv-test"
+                    style={{ textDecoration: "none", color: "inherit" }}
                   >
-                    <s-grid
-                      gridTemplateColumns="minmax(0, 1fr) auto"
-                      gap="base"
-                      alignItems="center"
-                    >
-                      <s-stack gap="small-300">
-                        <s-text type="strong">{related.name}</s-text>
-                        <s-stack
-                          direction="inline"
-                          gap="small-300"
-                          alignItems="center"
-                        >
-                          <s-icon type="reward" color="subdued" size="small" />
-                          <s-text color="subdued">
-                            Won {related.wins} A/B tests
-                          </s-text>
-                        </s-stack>
-                      </s-stack>
-                      {related.lift != null && related.lift > 0 && (
-                        <s-badge tone="success">{pct(related.lift)}</s-badge>
-                      )}
-                    </s-grid>
-                  </s-clickable>
-                </s-stack>
-              </s-section>
-            )}
-
-            <s-section heading="Live in three steps">
-              <s-stack gap="base">
-                <s-ordered-list>
-                  <s-list-item>
-                    Click Customize: we set it up with research-minded defaults
-                  </s-list-item>
+                    <div>
+                      <div className="pv-test__title">{related.name}</div>
+                      <div className="pv-test__meta">
+                        <Icon name="trophy" size={12} /> Won {related.wins} A/B
+                        tests
+                      </div>
+                    </div>
+                    {related.lift != null && related.lift > 0 && (
+                      <span className="pv-test__lift">{pct(related.lift)}</span>
+                    )}
+                  </Link>
+                </section>
+              )}
+              <section className="pv-panel">
+                <h2 className="pv-panel__title">Live in three steps</h2>
+                <ol className="pv-steps">
+                  <li>
+                    Click Add to my store: we fill it in with research-minded
+                    defaults
+                  </li>
                   {section.setup.slice(0, 1).map((step) => (
-                    <Fragment key={step}>
-                      <s-list-item>
-                        {step} in the editor, with a live preview
-                      </s-list-item>
-                    </Fragment>
+                    <li key={step}>
+                      {step} in the editor, with a live preview
+                    </li>
                   ))}
-                  <s-list-item>
+                  <li>
                     Click Add to theme: we copy its ID, you paste it into the
                     ELX Proven Section block and save
-                  </s-list-item>
-                </s-ordered-list>
-                <CreateButton label="Customize & add to my store" fill />
-              </s-stack>
-            </s-section>
-          </s-stack>
-        </s-grid>
-      </s-query-container>
+                  </li>
+                </ol>
+                <CreateButton label="Add to my store" fill />
+              </section>
+            </aside>
+          </div>
+        </div>
+      </div>
     </s-page>
   );
 }

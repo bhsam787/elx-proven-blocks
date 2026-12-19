@@ -11,6 +11,7 @@ import { ensureShop } from "../models/shop.server";
 import appStyles from "../styles/app.css?url";
 import elxBotStyles from "../components/elx-bot.css?url";
 import libraryStyles from "../styles/p-library.css?url";
+import sectionClassicStyles from "../styles/p-section-classic.css?url";
 import popularStyles from "../styles/p-popular.css?url";
 import manageStyles from "../styles/p-manage.css?url";
 import analyticsStyles from "../styles/p-analytics.css?url";
@@ -23,7 +24,7 @@ export const links: LinksFunction = () => [
   // ELX, the helper bot: on the home hero and, later, beside previews.
   { rel: "stylesheet", href: elxBotStyles },
   // Polaris restructure: one file per page group, loaded after app.css so they win.
-  ...[libraryStyles, popularStyles, manageStyles, analyticsStyles, editorStyles, cartStyles, cartGalleryStyles].map((href) => ({ rel: "stylesheet", href })),
+  ...[libraryStyles, sectionClassicStyles, popularStyles, manageStyles, analyticsStyles, editorStyles, cartStyles, cartGalleryStyles].map((href) => ({ rel: "stylesheet", href })),
 ];
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {

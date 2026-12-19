@@ -5,7 +5,7 @@ import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { previewError, sectionPreview, showcaseContext, storeContext, thumbStage } from "../services/preview.server";
 import { libraryEntries, pct, SUMMARY } from "../sections/proof";
-import { GOALS } from "../sections/catalog";
+import { GOALS, goalLabel } from "../sections/catalog";
 import { SectionCard } from "../sections/ui";
 import { ReviewCard, SupportHub } from "../components/HomeSupport";
 import { Icon } from "../components/Icon";
@@ -339,11 +339,11 @@ export default function Home() {
                 border="base"
                 borderRadius="base"
                 padding="base"
-                accessibilityLabel={`${goal}: ${count} sections`}
+                accessibilityLabel={`${goalLabel(goal)}: ${count} sections`}
               >
                 <s-stack gap="small-200">
                   <s-icon type={GOAL_ICON[goal] ?? "target"} />
-                  <s-heading>{goal}</s-heading>
+                  <s-heading>{goalLabel(goal)}</s-heading>
                   <s-text color="subdued">
                     {count} {count === 1 ? "section" : "sections"} · {wins} winning tests
                   </s-text>
