@@ -107,3 +107,8 @@
 #faq {
   scroll-margin-top: 16px;
 }
+
+/* Help page: scroll targets for #faq / #contact (s-section has no box of its own) */
+.pv-help-anchor {
+  scroll-margin-top: 16px;
+}

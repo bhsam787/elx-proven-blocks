@@ -15,6 +15,7 @@ import sectionClassicStyles from "../styles/p-section-classic.css?url";
 import popularStyles from "../styles/p-popular.css?url";
 import manageStyles from "../styles/p-manage.css?url";
 import analyticsStyles from "../styles/p-analytics.css?url";
+import analyticsClassicStyles from "../styles/p-analytics-classic.css?url";
 import editorStyles from "../styles/p-editor.css?url";
 import cartStyles from "../styles/p-cart.css?url";
 import cartGalleryStyles from "../styles/p-cart-gallery.css?url";
@@ -26,7 +27,7 @@ export const links: LinksFunction = () => [
   // ELX, the helper bot: on the home hero and, later, beside previews.
   { rel: "stylesheet", href: elxBotStyles },
   // Polaris restructure: one file per page group, loaded after app.css so they win.
-  ...[libraryStyles, sectionClassicStyles, popularStyles, manageStyles, analyticsStyles, editorStyles, cartStyles, cartGalleryStyles, cartChopiStyles, bundleStyles].map((href) => ({ rel: "stylesheet", href })),
+  ...[libraryStyles, sectionClassicStyles, popularStyles, manageStyles, analyticsStyles, analyticsClassicStyles, editorStyles, cartStyles, cartGalleryStyles, cartChopiStyles, bundleStyles].map((href) => ({ rel: "stylesheet", href })),
 ];
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
