@@ -58,7 +58,8 @@
       "type": "text",
       "id": "score",
       "label": "Average rating (out of 5)",
-      "default": "4.8"
+      "default": "4.8",
+      "info": "Enter your shop's real average rating from your review platform (4.8 is only an example)."
     },
     {
       "type": "text",
@@ -84,7 +85,8 @@
       "type": "text",
       "id": "source",
       "label": "Review platform (blank: hidden)",
-      "default": "Trustpilot"
+      "default": "",
+      "info": "The platform your reviews come from, e.g. Trustpilot or Google. Blank: the line reads “Reviews”."
     },
     {
       "type": "image_picker",

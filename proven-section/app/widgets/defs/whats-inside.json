@@ -50,12 +50,12 @@
     },
     {
       "type": "header",
-      "content": "Layout"
+      "content": "Arrangement"
     },
     {
       "type": "select",
       "id": "layout",
-      "label": "Layout",
+      "label": "Arrangement",
       "options": [
         {
           "value": "grid",
@@ -392,14 +392,17 @@
       "id": "sample_label",
       "label": "Link text",
       "default": "",
-      "info": "e.g. \"See a sample report\". Blank: hidden."
+      "info": "e.g. \"See a sample report\". Blank: hidden.",
+      "show_if": {
+        "sample_url": "$set"
+      }
     },
     {
       "type": "url",
       "id": "sample_url",
       "label": "Sample file",
       "default": "",
-      "info": "An image opens enlarged on the page; a PDF opens in a new tab. In Shopify: Content → Files → copy link."
+      "info": "An image opens enlarged on the page; a PDF opens in a new tab.."
     },
     {
       "type": "paragraph",

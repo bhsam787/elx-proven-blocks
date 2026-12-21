@@ -122,6 +122,20 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin } = await authenticate.admin(request);
   const params = new URL(request.url).searchParams;
   const kind = KINDS[kindOf(params.get("kind"))];
+  // A file still processing after upload: its status (the picker asks every few seconds).
+  const id = params.get("id");
+  if (id) {
+    if (!/^gid:\/\/shopify\/(Video|MediaImage|GenericFile)\/\d+$/.test(id)) return { error: "Unknown file." };
+    try {
+      const status = await admin.graphql(STATUS, { variables: { id } });
+      const current = ((await status.json()) as { data?: { node?: FileNode | null } }).data?.node;
+      if (current?.fileStatus === "FAILED") return { error: "Shopify couldn't process this file." };
+      if (current?.fileStatus === "READY" && urlOf(current)) return { file: itemOf({ ...current, id }) };
+      return { pending: id };
+    } catch {
+      return { pending: id };
+    }
+  }
   // Search words match the file name; quotes and wildcards are stripped from what the merchant typed.
   const words = (params.get("q") ?? "").replace(/[^\p{L}\p{N}._ -]/gu, " ").trim().split(/\s+/).filter(Boolean);
   const query = [kind.query, ...words.map((word) => `filename:*${word}*`)].join(" AND ");
@@ -200,7 +214,9 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
     // 4. Files are processed in the background: wait for the CDN url (videos take longer).
     let ready: FileNode | null = node.fileStatus === "READY" && urlOf(node) ? node : null;
-    const attempts = kindName === "video" ? 90 : 15;
+    // At most ~40 s in this request (the tunnel and some proxies cut requests near 100 s):
+    // a video still processing is returned as `pending`, and the picker asks again with GET ?id=.
+    const attempts = kindName === "video" ? 20 : 15;
     for (let attempt = 0; !ready && attempt < attempts; attempt++) {
       await new Promise((resolve) => setTimeout(resolve, kindName === "video" ? 2000 : 800));
       const status = await admin.graphql(STATUS, { variables: { id: node.id } });
@@ -209,7 +225,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       if (current?.fileStatus === "FAILED") return { error: `Shopify couldn't process this ${kindName}.` };
       if (current?.fileStatus === "READY" && urlOf(current)) ready = { ...current, id: node.id };
     }
-    if (!ready) return { error: "The upload is still processing in Shopify Files. Pick it from the list in a minute." };
+    if (!ready) return kindName === "video" ? { pending: node.id } : { error: "The upload is still processing in Shopify Files. Pick it from the list in a minute." };
     return { file: itemOf(ready) };
   } catch (error) {
     const detail = error as { body?: { errors?: unknown }; message?: string };

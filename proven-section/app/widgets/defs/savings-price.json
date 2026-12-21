@@ -71,7 +71,10 @@
       "id": "note",
       "label": "Note",
       "default": "Lowest price in the last 30 days",
-      "info": "Only use this if it's true: in the EU, sale prices must reference the lowest price of the last 30 days."
+      "info": "Only use this if it's true: in the EU, sale prices must reference the lowest price of the last 30 days.",
+      "show_if": {
+        "show_note": true
+      }
     },
     {
       "type": "header",

@@ -1265,7 +1265,10 @@
       "id": "amount",
       "label": "Amount for {amount}",
       "default": 50,
-      "info": "Write {amount} in any message to show this amount in your store's currency, e.g. \"Free shipping over {amount}\"."
+      "info": "Write {amount} in any message to show this amount in your store's currency, e.g. \"Free shipping over {amount}\".",
+      "show_if": {
+        "$text": "{amount}"
+      }
     },
     {
       "type": "select",

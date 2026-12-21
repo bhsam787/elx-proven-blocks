@@ -148,7 +148,7 @@
       "id": "download_url",
       "label": "File link (PDF)",
       "default": "",
-      "info": "Upload in Shopify: Content → Files, then paste the link. Blank: no download link."
+      "info": "Pick a file from Shopify Files or paste a link. Blank: no download link."
     },
     {
       "type": "header",

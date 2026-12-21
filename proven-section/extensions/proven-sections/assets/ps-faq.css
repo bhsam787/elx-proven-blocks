@@ -51,6 +51,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px 16px;
+  /* Never wider than the section: a long topic row scrolls inside instead. */
+  min-width: 0;
 }
 .ps-faq--center .ps-faq__tools {
   justify-content: center;
@@ -58,6 +60,7 @@
 .ps-faq__topics {
   display: flex;
   gap: 8px;
+  min-width: 0;
   max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;

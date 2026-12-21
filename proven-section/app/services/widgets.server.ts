@@ -211,15 +211,18 @@ const SET = `#graphql
 const installationIds = new Map<string, string>();
 /** The store's time zone (e.g. "Europe/Berlin"), published as `tz` so sections use store time, not the shopper's clock. */
 const shopTimezones = new Map<string, string>();
+const readAt = new Map<string, number>();
 async function installationId(admin: AdminApiContext, shopId: string) {
+  // Re-read every hour so a changed store time zone reaches the storefront without a restart.
   const cached = installationIds.get(shopId);
-  if (cached) return cached;
+  if (cached && Date.now() - (readAt.get(shopId) ?? 0) < 60 * 60 * 1000) return cached;
   const response = await admin.graphql(INSTALLATION);
   const { data } = await response.json();
   const id = data?.currentAppInstallation?.id;
   if (!id) throw new Error("No app installation id");
   if (data?.shop?.ianaTimezone) shopTimezones.set(shopId, data.shop.ianaTimezone as string);
   installationIds.set(shopId, id);
+  readAt.set(shopId, Date.now());
   return id as string;
 }
 

@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { CustomIconTiles, FilePicker, type FileKind } from "./CustomIcon";
 import { Icon, hasIcon } from "../components/Icon";
 import type { SettingDef, Settings } from "./registry";
+import { fieldApplies } from "./showIf";
 
 /* ---------- Polaris fields, wired for React 18 ----------
  * React 18 writes props on custom elements as attributes, and Polaris maps the
@@ -374,7 +375,7 @@ const HALF = new Set(["color", "range", "number", "select", "checkbox"]);
 export function FieldGrid({ defs, values, onChange }: { defs: SettingDef[]; values: Settings; onChange: (id: string, value: unknown) => void }) {
   return (
     <div className="pve-fields">
-      {defs.map((setting, index) => (
+      {defs.filter((setting) => fieldApplies(setting, values)).map((setting, index) => (
         <div key={setting.id ?? `p-${index}`} className={`pve-cell${HALF.has(setting.type) ? " is-half" : ""}`}>
           <Field setting={setting} value={setting.id ? values[setting.id] : undefined} onChange={(value) => setting.id && onChange(setting.id, value)} />
         </div>
@@ -844,6 +845,7 @@ function MediaField({
 }) {
   const url = typeof value === "string" ? value : "";
   const [picking, setPicking] = useState(false);
+  const [draft, setDraft] = useState("");
   const [linking, setLinking] = useState(false);
   const closePicker = useCallback(() => setPicking(false), []);
   const name = url ? decodeURIComponent(url.split("?")[0].split("/").pop() ?? "") : "";
@@ -883,13 +885,26 @@ function MediaField({
         )}
       </div>
       {linking && !url && (
-        <PolarisField
-          label={`${noun === "video" ? "Video" : "Image"} link`}
-          value=""
-          placeholder="https://…"
-          details="A file hosted elsewhere. Shopify Files is faster and safer."
-          onValue={(next) => next.trim() && onChange(next.trim())}
-        />
+        // Typed into a draft first: saving on every keystroke stored the first letter as the url.
+        <div className="pve-mpick__link">
+          <PolarisField
+            label={`${noun === "video" ? "Video" : "Image"} link`}
+            value={draft}
+            placeholder="https://…"
+            details="A file hosted elsewhere. Shopify Files is faster and safer."
+            onValue={setDraft}
+          />
+          <s-button
+            disabled={!/^(https?:)?\/\/\S+\.\S+/.test(draft.trim()) || undefined}
+            onClick={() => {
+              onChange(draft.trim());
+              setDraft("");
+              setLinking(false);
+            }}
+          >
+            Use link
+          </s-button>
+        </div>
       )}
       {info && <s-text color="subdued">{info}</s-text>}
       {picking && <FilePicker kind={kind} current={url || null} onClose={closePicker} onPick={(next) => onChange(next)} />}

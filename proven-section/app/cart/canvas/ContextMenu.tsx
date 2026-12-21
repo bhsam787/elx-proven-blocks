@@ -2,6 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SearchField } from "./fields";
 import { searchElements } from "./elements";
 
+/** useLayoutEffect in the browser, useEffect on the server (no SSR warning). */
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export type MenuEntry =
   | {
       label: string;
@@ -37,7 +40,7 @@ export function ContextMenu({
   const [position, setPosition] = useState({ left: x, top: y });
 
   // Keep the menu on screen near the pointer.
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const rect = menu.current?.getBoundingClientRect();
     if (!rect) return;
     setPosition({

@@ -3,7 +3,7 @@
   "settings": [
     {
       "type": "header",
-      "content": "Layout"
+      "content": "Arrangement"
     },
     {
       "type": "select",
@@ -32,7 +32,7 @@
     {
       "type": "select",
       "id": "layout",
-      "label": "Layout",
+      "label": "Arrangement",
       "options": [
         {
           "value": "card",
@@ -138,7 +138,10 @@
       "id": "compact_text",
       "label": "Text",
       "default": "Recommended by {name}",
-      "info": "{name} is replaced with the expert's name in bold. The credential follows on a second line."
+      "info": "{name} is replaced with the expert's name in bold. The credential follows on a second line.",
+      "show_if": {
+        "layout": "compact"
+      }
     },
     {
       "type": "paragraph",
