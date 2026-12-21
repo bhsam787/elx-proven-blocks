@@ -2,13 +2,13 @@
  * Small shared pieces of the bundle editor: catalog context, product lists,
  * deal field, proof notes, sortable list.
  */
-import { createContext, useContext, useId, type ReactNode } from "react";
+import { createContext, useContext, useId, useState, type ReactNode } from "react";
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import type { Deal } from "../../packages/bundle-core/src/types";
 import { PolarisField, PolarisSelect } from "../widgets/SettingsForm";
-import { pickProducts, trimNumber, type CatalogProduct } from "./lib";
+import { pickCollections, pickProducts, trimNumber, type CatalogProduct } from "./lib";
 
 /* ---------- Catalog: every product the editor knows (names, photos, prices) ---------- */
 
@@ -44,11 +44,14 @@ export function ProductList({
   max,
   details,
   empty = "No products yet.",
+  fromCollections = false,
 }: {
   label: string;
   ids: string[];
   onChange: (ids: string[]) => void;
   max?: number;
+  /** Also offer "From a collection": adds a collection's products (a one-time copy). */
+  fromCollections?: boolean;
   details?: string;
   empty?: string;
 }) {
@@ -63,13 +66,44 @@ export function ProductList({
       shopify.toast.show("The product picker couldn't open. Try again.", { isError: true });
     }
   };
+  const [loading, setLoading] = useState(false);
+  const pickCollection = async () => {
+    try {
+      const picked = await pickCollections([]);
+      if (!picked?.length) return;
+      setLoading(true);
+      const response = await fetch("/app/api/collection-products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ collectionIds: picked.map((collection) => collection.id) }),
+      });
+      const result = (await response.json()) as { products: CatalogProduct[]; error?: string };
+      if (result.error) return shopify.toast.show(result.error, { isError: true });
+      const fresh = result.products.filter((product) => !ids.includes(product.id));
+      if (!fresh.length) return shopify.toast.show("No new products in that collection.");
+      catalog.add(fresh);
+      onChange([...ids, ...fresh.map((product) => product.id)].slice(0, max ?? 250));
+      shopify.toast.show(`${fresh.length} ${fresh.length === 1 ? "product" : "products"} added`);
+    } catch {
+      shopify.toast.show("The collection couldn't be read. Try again.", { isError: true });
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <s-stack gap="small-200">
       <s-stack direction="inline" gap="small-200" alignItems="center" justifyContent="space-between">
         <s-text type="strong">{label}</s-text>
-        <s-button icon="product" onClick={() => void pick()}>
-          {ids.length ? "Change" : max === 1 ? "Pick a product" : "Pick products"}
-        </s-button>
+        <s-stack direction="inline" gap="small-200">
+          {fromCollections && (
+            <s-button icon="collection" loading={loading || undefined} onClick={() => void pickCollection()}>
+              From a collection
+            </s-button>
+          )}
+          <s-button icon="product" onClick={() => void pick()}>
+            {ids.length ? "Change" : max === 1 ? "Pick a product" : "Pick products"}
+          </s-button>
+        </s-stack>
       </s-stack>
       {ids.length ? (
         <ul className="pvc-picks">
@@ -115,29 +149,32 @@ export function DealField({ label, deal, onChange, percentMax = 100, details }: 
   details?: string;
 }) {
   const shown = deal.type === "percent" ? trimNumber(deal.value) : deal.type === "none" ? "" : trimNumber(deal.value / 100);
+  // The hint sits under the whole row, so the select and the number field line up.
   return (
-    <div className="pvb-deal">
-      <PolarisSelect
-        label={label}
-        value={deal.type}
-        options={DEAL_TYPES}
-        details={details}
-        onValue={(type) => onChange({ type: type as Deal["type"], value: type === "none" ? 0 : type === deal.type ? deal.value : type === "percent" ? 10 : 500 })}
-      />
-      {deal.type !== "none" && (
-        <PolarisField
-          kind="number"
-          label={deal.type === "percent" ? "Percent" : deal.type === "amount" ? "Amount off" : "Bundle price"}
-          value={shown}
-          min={0}
-          max={deal.type === "percent" ? percentMax : undefined}
-          step={deal.type === "percent" ? 0.5 : 0.01}
-          onValue={(raw) => {
-            const number = Math.max(0, Number(raw) || 0);
-            onChange({ type: deal.type, value: deal.type === "percent" ? Math.min(percentMax, number) : Math.round(number * 100) });
-          }}
+    <div className="pvb-dealwrap">
+      <div className="pvb-deal">
+        <PolarisSelect
+          label={label}
+          value={deal.type}
+          options={DEAL_TYPES}
+          onValue={(type) => onChange({ type: type as Deal["type"], value: type === "none" ? 0 : type === deal.type ? deal.value : type === "percent" ? 10 : 500 })}
         />
-      )}
+        {deal.type !== "none" && (
+          <PolarisField
+            kind="number"
+            label={deal.type === "percent" ? "Percent" : deal.type === "amount" ? "Amount off" : "Bundle price"}
+            value={shown}
+            min={0}
+            max={deal.type === "percent" ? percentMax : undefined}
+            step={deal.type === "percent" ? 0.5 : 0.01}
+            onValue={(raw) => {
+              const number = Math.max(0, Number(raw) || 0);
+              onChange({ type: deal.type, value: deal.type === "percent" ? Math.min(percentMax, number) : Math.round(number * 100) });
+            }}
+          />
+        )}
+      </div>
+      {details && <s-text color="subdued">{details}</s-text>}
     </div>
   );
 }

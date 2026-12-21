@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { bakeBundle } from "../bundles/style";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import prisma from "../db.server";
 import type { Bundle, BundleKind, EvalDiscount, EvalLine } from "../../packages/bundle-core/src/types";
@@ -340,10 +341,10 @@ const COLLECTION_PRODUCTS = `#graphql
 `;
 const FIND_DISCOUNT = `#graphql
   query ElxBundleDiscount {
-    automaticDiscountNodes(first: 100) {
+    discountNodes(first: 50, query: "method:automatic") {
       nodes {
         id
-        automaticDiscount {
+        discount {
           __typename
           ... on DiscountAutomaticApp {
             title
@@ -437,18 +438,21 @@ interface DiscountNode {
 
 async function findDiscount(admin: AdminApiContext): Promise<DiscountNode | null> {
   const data = await gql<{
-    automaticDiscountNodes: {
-      nodes: { id: string; automaticDiscount: { __typename: string; title?: string; status?: string; appDiscountType?: { appKey: string } } }[];
+    discountNodes: {
+      nodes: { id: string; discount: { __typename: string; title?: string; status?: string; appDiscountType?: { appKey: string } } }[];
     };
   }>(admin, FIND_DISCOUNT);
   const apiKey = process.env.SHOPIFY_API_KEY ?? "";
   // Ours: an app discount with our title made by this app (a second dev app on the store has its own).
-  const mine = (data.automaticDiscountNodes?.nodes ?? []).filter(
-    (node) =>
-      node.automaticDiscount?.__typename === "DiscountAutomaticApp" &&
-      node.automaticDiscount.title === DISCOUNT_TITLE &&
-      (!apiKey || node.automaticDiscount.appDiscountType?.appKey === apiKey),
-  );
+  // (automaticDiscountNodes leaves app discounts out, so search discountNodes.)
+  const mine = (data.discountNodes?.nodes ?? [])
+    .map((node) => ({ id: node.id.replace("DiscountNode", "DiscountAutomaticNode"), automaticDiscount: node.discount }))
+    .filter(
+      (node) =>
+        node.automaticDiscount?.__typename === "DiscountAutomaticApp" &&
+        node.automaticDiscount.title === DISCOUNT_TITLE &&
+        (!apiKey || node.automaticDiscount.appDiscountType?.appKey === apiKey),
+    );
   // Prefer an active one if a merchant ever duplicated it.
   const pick = mine.find((n) => n.automaticDiscount.status === "ACTIVE") ?? mine[0];
   return pick ? { id: pick.id, status: pick.automaticDiscount.status ?? "" } : null;
@@ -482,7 +486,8 @@ export async function syncBundles(admin: AdminApiContext, shopDomain: string): P
       ORDER BY "publishedAt" DESC NULLS LAST`;
     const now = Date.now();
     const bundles = rows
-      .map((row) => ({ code: row.code, bundle: cleanBundle(row.published) }))
+      // Per-part styles become CSS in front of the custom CSS (the storefront only knows CSS).
+      .map((row) => ({ code: row.code, bundle: bakeBundle(cleanBundle(row.published)) }))
       // Ended bundles stay "active" in the list but leave the store.
       .filter(({ bundle }) => !bundle.rules.endsAt || Date.parse(bundle.rules.endsAt) > now);
 
@@ -664,5 +669,8 @@ export function simulateCart(bundle: Bundle, code: string, lines: EvalLine[]): E
   const fn = compileFunction(code, cleanBundle(bundle));
   delete fn.from;
   delete fn.to;
-  return evaluate({ v: 1, b: [fn] }, lines, new Date(), 1);
+  // The checkout Function sees numeric ids (the tail of the gid), like the compiled config.
+  const tail = (id: string) => String(id).split("/").pop() ?? "";
+  const plain = lines.map((line) => ({ ...line, productId: tail(line.productId), variantId: tail(line.variantId) }));
+  return evaluate({ v: 1, b: [fn] }, plain, new Date(), 1);
 }

@@ -148,7 +148,11 @@ export function effective(b: CompiledBundle, variant: string, locale?: Payload["
     }
   }
   if (locale) {
-    if (locale.copy) view.copy = { ...view.copy, ...stripBlank(locale.copy) };
+    if (locale.copy) {
+      const { button, unit, ...copy } = stripBlank(locale.copy) as BundleCopy;
+      view.copy = { ...view.copy, ...copy };
+      if (button || unit) view.design = { ...view.design, ...(button ? { buttonLabel: button } : {}), ...(unit ? { unitLabel: unit } : {}) };
+    }
     const tiers = locale.tiers;
     if (tiers) {
       const tr = (list?: Tier[]) => list?.map((tier) => (tiers[tier.id] ? { ...tier, ...stripBlank(tiers[tier.id]) } : tier));

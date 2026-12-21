@@ -128,12 +128,20 @@ export interface BundleRules {
   onlyViaWidget: boolean;
   /** Combines with other order / product / shipping discounts (Shopify combinesWith). */
   combinesWith: { order: boolean; product: boolean; shipping: boolean };
+  /** The discount's name in the cart and at checkout; blank = the widget heading. */
+  discountName?: string;
   /** ISO dates; empty = always. */
   startsAt?: string;
   endsAt?: string;
 }
 
 /** The look of the widget. Blank = theme-like default. */
+/** Per-part styles: values are plain strings, numbers or booleans (see app/widgets/design.ts). */
+export interface BundleStyle {
+  root?: Record<string, unknown>;
+  parts?: Record<string, Record<string, unknown>>;
+}
+
 export interface BundleDesign {
   layout: "cards" | "list" | "grid" | "compact";
   accent?: string;
@@ -158,6 +166,12 @@ export interface BundleDesign {
   /** Scoped to [data-elx-bundle="CODE"]. */
   customCss?: string;
   /**
+   * The Design tab's per-part styles (like a section's `__design`): `root` = the
+   * whole bundle, `parts` keyed by `.elx-bd__x` class, `m` = phone overrides.
+   * Compiled to CSS by the app (before the custom CSS) and never sent as is.
+   */
+  style?: BundleStyle;
+  /**
    * Added by the storefront work (optional, default off): on tiers bigger than
    * the chosen one, show the small step up ("+$8 for 3") instead of their
    * saving (evidence A14 +12.9%, A9).
@@ -173,6 +187,9 @@ export interface BundleCopy {
   progress?: string;
   /** Shown once the deal is reached (box / bxgy). */
   done?: string;
+  /** Translations only: the button label and unit word in that language (design.buttonLabel / unitLabel). */
+  button?: string;
+  unit?: string;
 }
 
 /** A/B test of offers (holdout = shoppers who don't see the bundle). */

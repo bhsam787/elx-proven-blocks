@@ -829,7 +829,7 @@ function Field({ setting, value, onChange }: { setting: SettingDef; value: unkno
  * "Select image" (Shopify Files picker with upload), Change / Remove, and
  * "Use a link" for a file hosted elsewhere. The value is the file's url.
  */
-function MediaField({
+export function MediaField({
   label,
   info,
   kind,

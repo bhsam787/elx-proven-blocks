@@ -39,6 +39,7 @@ export const TEXT = {
   loading: "Loading products…",
   theme_button: "Your theme's Add to cart button",
   step_up: "+{total} for {n}",
+  at_least: "pick at least {n}",
 };
 
 export type TextKey = keyof typeof TEXT;

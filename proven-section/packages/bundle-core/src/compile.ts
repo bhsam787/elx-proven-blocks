@@ -11,6 +11,7 @@ import type {
   Bundle,
   BundleCopy,
   BundleDesign,
+  BundleStyle,
   BundleItem,
   BundleKind,
   BundleTest,
@@ -83,8 +84,25 @@ function setDeal(bundle: Pick<Bundle, "deal" | "tiers">): Deal | undefined {
 
 /** The checkout message ("Buy more, save more"); falls back to "Bundle discount". */
 export function bundleMessage(bundle: Bundle): string {
-  const text = (bundle.copy?.heading || "").replace(/\{[a-z]+\}/g, "").replace(/\s+/g, " ").trim();
-  return (text || "Bundle discount").slice(0, 120);
+  // The merchant's own name for the discount, else a plain name for the offer (never the widget's
+  // heading: "How many do you need?" reads wrong next to a saving at checkout).
+  const own = (bundle.rules.discountName || "").replace(/\s+/g, " ").trim();
+  if (own) return own.slice(0, 120);
+  switch (bundle.kind) {
+    case "bxgy": {
+      const rule = bundle.bxgy;
+      if (!rule) return "Bundle discount";
+      const deal = rule.get.deal;
+      const get = deal.type === "percent" ? (deal.value >= 100 ? "free" : `${Number(deal.value.toFixed(2))}% off`) : "discounted";
+      return `Buy ${rule.buy.qty}, get ${rule.get.qty} ${get}`;
+    }
+    case "box":
+      return "Box discount";
+    case "set":
+      return "Set discount";
+    default:
+      return "Bundle discount";
+  }
 }
 
 export function compileFunction(code: string, bundle: Bundle, resolved?: string[]): FnBundle {
@@ -381,13 +399,42 @@ function cleanDesign(v: unknown): BundleDesign {
   const css = typeof o.customCss === "string" ? o.customCss.slice(0, 20000) : "";
   // A stray "</style>" would end the storefront style tag.
   if (css.trim()) d.customCss = css.replace(/<\/?style/gi, "");
+  const style = cleanStyle(o.style);
+  if (style) d.style = style;
   return d;
+}
+
+const STYLE_PART = /^\.elx-bd__[a-z0-9-]+$/;
+const STYLE_KEY = /^[a-zA-Z]{1,20}$/;
+/** One part's style: short plain values only, phone overrides under `m`. */
+function cleanStyleValues(v: unknown, phone = true): Record<string, unknown> | undefined {
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(obj(v)).slice(0, 60)) {
+    if (!STYLE_KEY.test(key)) continue;
+    if (key === "m" && phone) {
+      const m = cleanStyleValues(value, false);
+      if (m) out.m = m;
+    } else if (typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value))) out[key] = value;
+    else if (typeof value === "string" && value.length <= 80 && value.trim()) out[key] = value;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+function cleanStyle(v: unknown): BundleStyle | undefined {
+  const o = obj(v);
+  const root = cleanStyleValues(o.root);
+  const parts: Record<string, Record<string, unknown>> = {};
+  for (const [selector, value] of Object.entries(obj(o.parts)).slice(0, 80)) {
+    const style = STYLE_PART.test(selector) ? cleanStyleValues(value) : undefined;
+    if (style) parts[selector] = style;
+  }
+  if (!root && !Object.keys(parts).length) return undefined;
+  return { ...(root ? { root } : {}), ...(Object.keys(parts).length ? { parts } : {}) };
 }
 
 function cleanCopy(v: unknown): BundleCopy {
   const o = obj(v);
   const c: BundleCopy = {};
-  for (const key of ["heading", "subheading", "progress", "done"] as const) {
+  for (const key of ["heading", "subheading", "progress", "done", "button", "unit"] as const) {
     const s = opt(o[key], 240);
     if (s) c[key] = s;
   }
@@ -496,6 +543,8 @@ export function cleanBundle(input: unknown): Bundle {
   if (bundle.target.mode === "collections" && resolved.length) bundle.target.resolvedProductIds = resolved;
   const startsAt = cleanDate(rules.startsAt);
   const endsAt = cleanDate(rules.endsAt);
+  const discountName = opt(rules.discountName, 60);
+  if (discountName) bundle.rules.discountName = discountName;
   if (startsAt) bundle.rules.startsAt = startsAt;
   if (endsAt && (!startsAt || Date.parse(endsAt) > Date.parse(startsAt))) bundle.rules.endsAt = endsAt;
 
@@ -542,5 +591,32 @@ export function checkBundle(bundle: Bundle): string[] {
   }
   if (bundle.kind === "bxgy" && !bundle.bxgy?.buy.productIds.length && t.mode === "products" && !t.productIds.length)
     errors.push("Pick the products to buy.");
+  if (bundle.kind === "bxgy" && bundle.bxgy && (bundle.bxgy.get.deal.type === "none" || bundle.bxgy.get.deal.value <= 0))
+    errors.push("Choose what they get (a % off, an amount off or free).");
+  // Two packs or box sizes with the same quantity: the shopper can't tell them apart and only one is priced.
+  const sameQty = (list: Tier[] | undefined, what: string) => {
+    const seen = new Set<number>();
+    for (const tier of list ?? []) {
+      if (seen.has(tier.qty)) return errors.push(`Two ${what} have the same quantity (${tier.qty}).`);
+      seen.add(tier.qty);
+    }
+  };
+  if (bundle.kind === "tiers") {
+    sameQty(bundle.tiers, "tiers");
+    if ((bundle.tiers ?? []).length && !(bundle.tiers ?? []).some((tier) => tier.deal.type !== "none" || tier.gift || tier.freeShipping))
+      errors.push("Give at least one tier a discount, a gift or free shipping.");
+  }
+  if (bundle.kind === "box" && bundle.box) {
+    sameQty(bundle.box.tiers, "box sizes");
+    for (const step of bundle.box.steps)
+      if (step.max > 0 && step.min > step.max) errors.push(`“${step.title || "A step"}”: “at least” is more than “at most”.`);
+    // Every step capped: the biggest box must still be reachable.
+    if (bundle.box.steps.length && bundle.box.steps.every((step) => step.max > 0)) {
+      const most = bundle.box.steps.reduce((sum, step) => sum + step.max, 0);
+      const smallest = Math.min(...bundle.box.tiers.map((tier) => tier.qty));
+      if (bundle.box.tiers.length && most < smallest) errors.push(`The steps allow at most ${most} items, less than the smallest box (${smallest}).`);
+    }
+  }
+  if (bundle.rules.startsAt && bundle.rules.endsAt && bundle.rules.endsAt < bundle.rules.startsAt) errors.push("The end date is before the start date.");
   return errors;
 }
