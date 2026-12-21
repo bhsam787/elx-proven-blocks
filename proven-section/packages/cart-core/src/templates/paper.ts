@@ -52,7 +52,7 @@ export const paper = design({
   }),
   empty: emptyState({
     title: "Your cart is empty",
-    text: "Free shipping from 150 €. Free returns for 30 days.",
+    text: "Free shipping from {goal}. Free returns for 30 days.",
     button: "Shop new arrivals",
     variant: "outline",
     extra: [block("button", "empty-continue", { label: "Continue shopping", action: "close", variant: "text" })],

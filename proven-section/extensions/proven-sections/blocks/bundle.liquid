@@ -1,0 +1,55 @@
+{%- liquid
+  assign d = app.metafields.proven.bundles.value
+  assign code = block.settings.bundle_id | strip
+  if code == blank and product
+    assign k = product.id | append: ''
+    assign code = d.byProduct[k].first | default: d.all.first
+  endif
+  assign b = d.bundles[code]
+  assign iso = request.locale.iso_code
+  assign lc = b.l[iso]
+  if lc == blank
+    assign iso = iso | split: '-' | first
+    assign lc = b.l[iso]
+  endif
+  assign h = 0
+  if b.kind == 'tiers'
+    assign h = b.tiers.size | times: 74 | plus: 110
+  elsif b.kind == 'set'
+    assign h = b.items.size | times: 78 | plus: 150
+  endif
+  assign hs = ''
+  for x in b.handles
+    assign hs = hs | append: x[0] | append: ':' | append: x[1] | append: ','
+  endfor
+  for x in b.items
+    if x.handle
+      assign hs = hs | append: x.productId | append: ':' | append: x.handle | append: ','
+    endif
+  endfor
+  for x in b.addons
+    if x.handle
+      assign hs = hs | append: x.productId | append: ':' | append: x.handle | append: ','
+    endif
+  endfor
+  assign hs = hs | split: ',' | uniq
+  assign ks = 'add,add_set,add_box,total,items,item,each,free_ship,gift,this_item,addons,added,view_cart,error,sold_out,unit,choose,pick,ready,in_cart,free,off,save_pct,buy,get,your_free,in_box,add_one,more,less,remove,step_up' | split: ','
+-%}
+{%- if b != blank -%}
+<div class="elx-bd" data-elx-bundle="{{ code | escape }}" style="min-height:{{ h }}px"><script type="application/json">{"b":{{ b | json }},"l":{{ lc | json }},"p":{% if product %}{% render 'elx-bd-p', p: product, s: product.selected_or_first_available_variant %}{% else %}null{% endif %},"ps":{
+{%- assign sep = '' -%}
+{%- for e in hs limit: 20 -%}
+{%- assign pair = e | split: ':' -%}
+{%- assign x = all_products[pair[1]] -%}
+{%- if x.id -%}{{ sep }}"{{ pair[0] }}":{% render 'elx-bd-p', p: x, s: x.selected_or_first_available_variant %}{%- assign sep = ',' -%}{%- endif -%}
+{%- endfor -%}
+},"mf":{{ shop.money_format | json }},"cur":{{ cart.currency.iso_code | json }},"dm":{{ request.design_mode | json }},"root":{{ routes.root_url | json }},"tx":{
+{%- for k in ks -%}"{{ k }}":{%- assign tk = 'elx_bundle' | append: '.' | append: k -%}{{ tk | t | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+}}</script></div>
+<script src="{{ 'elx-bundle.js' | asset_url }}" defer></script>
+{%- elsif request.design_mode -%}
+<p style="margin:12px 0;padding:12px 14px;border:1px dashed #b5b5b5;border-radius:10px;font:13px/1.45 system-ui,sans-serif;color:#555">{% if code != blank %}No active bundle with the ID “{{ code | escape }}”.{% else %}No active bundle for this product.{% endif %} Create one in ELX → Bundles.</p>
+{%- endif -%}
+{% schema %}
+{"name":"ELX Bundle","target":"section","settings":[{"type":"text","id":"bundle_id","label":"Bundle ID (optional)","info":"Leave blank to show the bundle set up for this product in the ELX - Proven Section app (Bundles). Or paste a bundle ID to show that one."}]}
+{% endschema %}

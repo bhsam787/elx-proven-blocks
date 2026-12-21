@@ -1,0 +1,46 @@
+query CartInput {
+  cart {
+    lines {
+      id
+      quantity
+      cost {
+        amountPerQuantity {
+          amount
+        }
+      }
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          product {
+            id
+          }
+        }
+      }
+      b: attribute(key: "_elx_b") {
+        value
+      }
+      v: attribute(key: "_elx_v") {
+        value
+      }
+      g: attribute(key: "_elx_g") {
+        value
+      }
+      gift: attribute(key: "_elx_gift") {
+        value
+      }
+    }
+  }
+  presentmentCurrencyRate
+  shop {
+    localTime {
+      date
+    }
+  }
+  discount {
+    discountClasses
+    metafield(namespace: "$app:bundles", key: "config") {
+      jsonValue
+    }
+  }
+}

@@ -66,6 +66,57 @@ export async function saveCanvasBlock(shopDomain: string, id: string, input: unk
   return { ok: true, block };
 }
 
+/** Every canvas block of the draft, in drawer order (body, footer, empty cart). */
+export function allCanvases(design: CartDesign): CanvasBlock[] {
+  return ZONES.flatMap((zone) => (design[zone] ?? []).filter((block: Block): block is CanvasBlock => block.type === "canvas"));
+}
+
+export interface CanvasSaveItem {
+  block: unknown;
+  /** New canvas (not in the draft yet): goes into the body after this block id, or first when null. */
+  after?: string | null;
+  isNew?: boolean;
+}
+
+/**
+ * Saves several canvas blocks at once (the whole-drawer canvas editor).
+ * Existing ones are replaced in place; new ones are inserted into the body.
+ */
+export async function saveCanvasBlocks(
+  shopDomain: string,
+  id: string,
+  items: CanvasSaveItem[],
+): Promise<{ ok: true; blocks: CanvasBlock[] } | { ok: false; error: string }> {
+  const drawer = await loadDrawer(shopDomain, id);
+  if (!drawer) return { ok: false, error: "This cart drawer no longer exists." };
+  let draft: CartDesign = { ...drawer.draft };
+  const saved: CanvasBlock[] = [];
+  for (const item of items) {
+    let block: CanvasBlock;
+    try {
+      block = cleanCanvasBlock(item.block);
+    } catch {
+      return { ok: false, error: "A canvas couldn't be read. Reload and try again." };
+    }
+    if (JSON.stringify(block).length > 100_000)
+      return { ok: false, error: `“${block.name || "Canvas"}” is too large. Remove some layers or images.` };
+    const found = findCanvas(draft, block.id);
+    if (found) {
+      draft = { ...draft, [found.zone]: draft[found.zone].map((candidate) => (candidate.id === block.id ? block : candidate)) };
+    } else if (item.isNew) {
+      const body = [...draft.body];
+      const at = item.after ? body.findIndex((candidate) => candidate.id === item.after) + 1 : 0;
+      body.splice(Math.max(0, at), 0, block);
+      draft = { ...draft, body };
+    } else {
+      return { ok: false, error: `“${block.name || "Canvas"}” was removed from the drawer in another tab.` };
+    }
+    saved.push(block);
+  }
+  await writeDraft(id, draft);
+  return { ok: true, blocks: saved };
+}
+
 /** Saves the drawer's custom CSS into the draft. */
 export async function saveDrawerCss(shopDomain: string, id: string, css: unknown): Promise<{ ok: boolean; error?: string }> {
   if (typeof css !== "string" || css.length > CART_CSS_MAX)

@@ -609,6 +609,8 @@ export interface CartDesign {
   footerBox?: BoxStyle;
   /** The merchant's own CSS, scoped to the drawer (shadow root). */
   customCss?: string;
+  /** Values that differ on phones (see phone.ts). */
+  phone?: import("./phone").PhoneOverrides;
   /** { "de": { "<key>": "text" } }. */
   translations?: Record<string, Record<string, string>>;
   meta?: { template?: string };

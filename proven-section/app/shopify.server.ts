@@ -9,7 +9,9 @@ import prisma from "./db.server";
 import { syncShop } from "./models/shop.server";
 import { publishWidgets } from "./services/widgets.server";
 import { republishLiveDrawer } from "./services/cart.server";
+import { resyncBundlesAfterAuth } from "./services/bundles.server";
 import { ensurePixel } from "./services/pixel.server";
+import { scopedSessionStorage } from "./services/app-instance.server";
 
 const shopify = shopifyApp({
   apiKey: process.env.SHOPIFY_API_KEY,
@@ -18,7 +20,8 @@ const shopify = shopifyApp({
   scopes: process.env.SCOPES?.split(","),
   appUrl: process.env.SHOPIFY_APP_URL || "",
   authPathPrefix: "/auth",
-  sessionStorage: new PrismaSessionStorage(prisma),
+  // A second dev app on the same DB keeps its own sessions (see app-instance.server.ts).
+  sessionStorage: scopedSessionStorage(new PrismaSessionStorage(prisma)),
   distribution: AppDistribution.AppStore,
   future: {
     expiringOfflineAccessTokens: true,
@@ -36,6 +39,8 @@ const shopify = shopifyApp({
         if (shop?._count.widgets) await publishWidgets(admin, shop.id);
         // The live ELX cart drawer too (proven.cart + its translations).
         if (shop) await republishLiveDrawer(admin, shop.id).catch((error) => console.error(`Republishing the cart drawer failed for ${session.shop}`, error));
+        // Live ELX bundles: proven.bundles + the "ELX Bundles" discount (only if the shop has live bundles).
+        if (shop) await resyncBundlesAfterAuth(admin, session.shop, shop.id).catch((error) => console.error(`Re-syncing bundles failed for ${session.shop}`, error));
         // Analytics: point the web pixel at this app URL (never throws).
         if (shop) await ensurePixel(admin, session.shop, shop.id);
       } catch (error) {

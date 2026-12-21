@@ -203,6 +203,7 @@ export function Segmented({
   options,
   onValue,
   fill = false,
+  toolbar = false,
 }: {
   label: string;
   value: string | undefined;
@@ -215,7 +216,28 @@ export function Segmented({
   /** A second press on the chosen option gives `undefined` only when the caller allows it (it decides). */
   onValue: (value: string) => void;
   fill?: boolean;
+  /** Compact track look for preview toolbars (selected option = raised white chip). */
+  toolbar?: boolean;
 }) {
+  if (toolbar)
+    return (
+      <div className="pv-tseg" role="group" aria-label={label}>
+        {options.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            className="pv-tseg__opt"
+            aria-pressed={value === option.value}
+            title={option.title}
+            aria-label={option.title}
+            onClick={() => onValue(option.value)}
+          >
+            {option.icon && <s-icon type={option.icon as never} />}
+            {option.label}
+          </button>
+        ))}
+      </div>
+    );
   return (
     <div className={`pve-seg${fill ? " is-fill" : ""}`} role="group" aria-label={label}>
       {options.map((option) => (

@@ -1,0 +1,444 @@
+/* ELX Bundles admin (/app/bundles, /app/bundles/:id). Polaris values only; previews and frames. */
+
+/* ---------- Live preview host ---------- */
+.pvb-preview {
+  position: relative;
+  min-width: 0;
+}
+.pvb-preview__host {
+  min-height: 60px;
+}
+.pvb-preview__empty {
+  margin: 0;
+  padding: 24px 12px;
+  color: #616161;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- Gallery card stage: the widget on a white product-page card ---------- */
+.pvb-stage {
+  height: 380px;
+  padding: 46px 18px 0 !important;
+}
+.pvb-gallery .chm-looks__grid--gallery {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+/* The widget lays out at ~360px (a phone's buy box), then shrinks to the card. */
+.pvb-card > .pvb-preview {
+  zoom: 0.84;
+}
+.pvb-card {
+  width: 100%;
+  max-width: 360px;
+  max-height: 100%;
+  overflow: hidden;
+  padding: 14px 14px 18px;
+  border: 1px solid #e3e3e3;
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  background: #fff;
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.35);
+  text-align: left;
+  pointer-events: none;
+}
+
+/* ---------- Ways to start ---------- */
+.pvb-starts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.pvb-start {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #fff;
+}
+.pvb-start--recommended {
+  border-color: #303030;
+  background: #f7f7f7;
+}
+.pvb-start__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #f1f1f1;
+}
+.pvb-start__level {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e3f1df;
+  color: #0c5132;
+  font-size: 11px;
+  font-weight: 600;
+}
+.pvb-start__title {
+  color: #303030;
+  font-size: 14px;
+  font-weight: 650;
+}
+.pvb-start__text {
+  flex: 1;
+  margin: 0;
+  color: #616161;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.pvb-start__action {
+  padding-top: 6px;
+}
+
+/* ---------- Template preview dialog ---------- */
+.pvb-tpl {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
+  gap: 20px;
+}
+.pvb-tpl__stage {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.pvb-tpl__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pvb-tpl__frame {
+  display: flex;
+  justify-content: center;
+  max-height: 64vh;
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #f7f7f7;
+}
+.pvb-tpl__frame > .pvb-preview {
+  width: 100%;
+  max-width: 520px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #fff;
+}
+.pvb-tpl__frame.is-phone > .pvb-preview {
+  max-width: 375px;
+}
+.pvb-proof {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 18px;
+  color: #303030;
+  font-size: 13px;
+  line-height: 1.45;
+}
+@container (max-width: 720px) {
+  .pvb-tpl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .pvb-tpl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Editor ---------- */
+.pvb-name {
+  width: 260px;
+  max-width: 50vw;
+}
+.pvb-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  background: #f7f7f7;
+  color: #303030;
+  font: 600 12px/20px ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pvb-code:hover {
+  background: #f1f1f1;
+}
+.pvb-code:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: 1px;
+}
+.pvb-pick {
+  min-width: 160px;
+  max-width: 220px;
+  margin-left: auto;
+}
+.pvb-grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+.pvb-fields {
+  display: grid;
+  gap: 12px;
+}
+.pvb-deal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+.pvb-color {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px;
+  align-items: end;
+}
+
+/* Proof notes next to controls. */
+.pvb-proofnote {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f1f8f5;
+  color: #0c5132;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.pvb-proofnote.is-caution {
+  background: #fff8db;
+  color: #4f4700;
+}
+
+/* Sortable lists (tiers, items, steps). */
+.pvb-list {
+  display: grid;
+  gap: 8px;
+}
+.pvb-sortable {
+  position: relative;
+}
+.pvb-sortable.is-dragging {
+  z-index: 2;
+  opacity: 0.85;
+}
+.pvb-handle {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+.pvb-handle:hover {
+  background: #f1f1f1;
+}
+.pvb-handle:focus-visible {
+  outline: 2px solid #005bd3;
+}
+.pvb-tier {
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  background: #fff;
+}
+.pvb-tier.is-open {
+  border-color: #cccccc;
+}
+.pvb-tier__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+}
+.pvb-tier__toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pvb-tier__toggle:hover {
+  background: #f7f7f7;
+}
+.pvb-tier__qty {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 28px;
+  border-radius: 6px;
+  background: #f1f1f1;
+  color: #303030;
+  font-size: 13px;
+  font-weight: 650;
+}
+.pvb-tier__name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.pvb-tier__body {
+  display: grid;
+  gap: 12px;
+  padding: 4px 12px 14px 38px;
+}
+.pvb-item {
+  display: grid;
+  grid-template-columns: 24px 36px minmax(0, 1fr) 76px auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  background: #fff;
+}
+.pvb-item img,
+.pvb-item .pvc-picks__ph {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* Layout picker. */
+.pvb-layouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+}
+.pvb-layout {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 10px 8px;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.pvb-layout svg {
+  width: 80px;
+  height: 48px;
+  margin-bottom: 4px;
+}
+.pvb-layout[aria-checked="true"] {
+  border-color: #303030;
+  box-shadow: 0 0 0 1px #303030;
+}
+.pvb-layout:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: 1px;
+}
+.pvb-layout__name {
+  color: #303030;
+  font-size: 13px;
+  font-weight: 600;
+}
+.pvb-layout__text {
+  color: #616161;
+  font-size: 12px;
+}
+
+/* A/B table fields. */
+.pvb-vname {
+  width: 150px;
+}
+.pvb-share {
+  width: 80px;
+}
+
+/* Preview stage: a buy box on desktop, a phone on phones. */
+.pvb-stagewrap {
+  display: flex;
+  justify-content: center;
+}
+.pvb-buybox {
+  width: 100%;
+  max-width: 560px;
+  padding: 20px;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #fff;
+}
+.pvb-phone .pcg-phone__screen > .pvb-preview {
+  padding: 12px;
+  background: #fff;
+}
+
+/* Funnel. */
+.pvb-funnel {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.pvb-funnel__step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f7f7f7;
+}
+.pvb-funnel__bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgba(44, 138, 232, 0.16);
+}
+.pvb-funnel__label,
+.pvb-funnel__value {
+  position: relative;
+  color: #303030;
+  font-size: 13px;
+}
+
+/* Cart simulator. */
+.pvb-simline {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 80px auto auto;
+  align-items: end;
+  gap: 8px;
+}
+.pvb-simrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pvb-simrow.is-total {
+  padding-top: 8px;
+  border-top: 1px solid #e3e3e3;
+}
+.pvb-strike {
+  color: #616161;
+  text-decoration: line-through;
+}
+@media (max-width: 760px) {
+  .pvb-simline,
+  .pvb-item {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

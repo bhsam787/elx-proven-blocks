@@ -78,6 +78,8 @@ const PREVIEW_HOST_CSS = `
 .elx--fragment .elx-panel{height:auto}
 .elx--fragment .elx-body{flex:none;overflow:visible;padding-bottom:var(--elx-pad)}
 .elx--fragment .elx-body.is-empty{min-height:0}
+.elx-b.is-revealed{position:relative;opacity:.75}
+.elx-b.is-revealed::before{content:"Hidden for this cart · shown so you can edit it";display:block;margin:0 0 4px;padding:2px 8px;border-radius:6px;background:#eaf4ff;color:#005bd3;font:600 11px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;width:max-content;max-width:100%}
 .elx--fragment .elx-footer{max-height:none;overflow:visible;border-top:0}
 `;
 
@@ -273,6 +275,12 @@ export function mountPreview(host: HTMLElement, design: CartDesign, options: Pre
     },
     select(blockId, part) {
       selected = { blockId, part };
+      // The edited block always shows, even when its rules (device, cart value, hidden) hide it for this cart.
+      const reveal = blockId ?? undefined;
+      if (ctx.reveal !== reveal) {
+        ctx.reveal = reveal;
+        controller.render();
+      }
       markSelected();
     },
     setView(next) {

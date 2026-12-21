@@ -58,7 +58,7 @@ export const night = design({
     ],
   }),
   footerBox: { padding: 16, background: "#121418" },
-  empty: emptyState({ title: "Cart's empty", text: "Free shipping from 150 €. 2-year warranty on all gear.", button: "Shop new drops" }),
+  empty: emptyState({ title: "Cart's empty", text: "Free shipping from {goal}. 2-year warranty on all gear.", button: "Shop new drops" }),
   customCss: `
 .elx-rw__fill{box-shadow:0 0 12px rgba(94,242,199,.55)}
 .elx-checkout{box-shadow:0 0 0 1px rgba(94,242,199,.6),0 8px 28px rgba(94,242,199,.35)}

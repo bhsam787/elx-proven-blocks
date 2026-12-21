@@ -1,0 +1,668 @@
+import { randomBytes } from "node:crypto";
+import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
+import prisma from "../db.server";
+import type { Bundle, BundleKind, EvalDiscount, EvalLine } from "../../packages/bundle-core/src/types";
+import {
+  checkBundle,
+  cleanBundle,
+  compileAll,
+  referencedProductIds,
+  compileFunction,
+  compileFunctionConfig,
+  type CompileEntry,
+} from "../../packages/bundle-core/src/compile";
+import { evaluate } from "../../packages/bundle-core/src/evaluate";
+
+/**
+ * ELX Bundles storage, publishing and the discount sync.
+ *
+ * Rows live in "Bundle" / "BundleDailyStat", read and written with SQL (like
+ * cart.server.ts): a running dev server keeps the Prisma client it started
+ * with, which doesn't know these tables.
+ *
+ * Publishing (syncBundles) writes, from every active / scheduled bundle:
+ *  - app-data metafield proven.bundles (CompiledBundles) for the storefront block;
+ *  - ONE automatic app discount "ELX Bundles" per shop, run by the
+ *    `elx-bundle-discount` Function, with its config in the discount's
+ *    metafield $app:bundles / config (FnConfig). Shopify passes metafields
+ *    over 10 kB to no Function, so the lowest-priority bundles are left out of
+ *    the discount (with a warning) when the config would be larger.
+ *  The discount is deactivated when no bundle is live.
+ */
+
+const NAMESPACE = "proven";
+const KEY = "bundles";
+const FN_NAMESPACE = "$app:bundles";
+const FN_KEY = "config";
+const FUNCTION_HANDLE = "elx-bundle-discount";
+export const DISCOUNT_TITLE = "ELX Bundles";
+/** Shopify's limit for one JSON metafield value. */
+const STORE_MAX_BYTES = 128 * 1024;
+const STORE_WARN_BYTES = 100 * 1024;
+/** Larger metafield values aren't passed to Functions. */
+const FN_MAX_BYTES = 10_000;
+const KINDS: BundleKind[] = ["tiers", "set", "bxgy", "box"];
+
+type Status = "draft" | "active" | "paused" | "scheduled";
+type Result = { ok: true } | { ok: false; error: string };
+type Counters = { views: number; selects: number; adds: number; orders: number; revenue: number; units: number };
+
+export interface BundleRow {
+  id: string;
+  code: string;
+  name: string;
+  kind: BundleKind;
+  status: Status;
+  updatedAt: string;
+  publishedAt: string | null;
+  /** The draft differs from what's live. */
+  changed: boolean;
+  stats7d: { views: number; adds: number; orders: number; revenue: number };
+}
+
+interface RawRow {
+  id: string;
+  code: string;
+  name: string;
+  kind: string;
+  status: string;
+  draft: unknown;
+  published: unknown;
+  publishedAt: Date | null;
+  template: string | null;
+  updatedAt: Date;
+}
+
+/** "scheduled" turns "active" once the start date has passed (no job needed). */
+function effectiveStatus(row: Pick<RawRow, "status" | "published">): Status {
+  const status = asStatus(row.status);
+  if (status !== "scheduled" || !row.published) return status;
+  const startsAt = (row.published as { rules?: { startsAt?: string } }).rules?.startsAt;
+  return startsAt && Date.parse(startsAt) > Date.now() ? "scheduled" : "active";
+}
+
+const iso = (d: Date | null) => (d ? new Date(d).toISOString() : null);
+const asStatus = (s: string): Status => (s === "active" || s === "paused" || s === "scheduled" ? s : "draft");
+const asKind = (k: string): BundleKind => (KINDS.includes(k as BundleKind) ? (k as BundleKind) : "tiers");
+const newId = () => `bn${randomBytes(11).toString("hex")}`;
+const cleanName = (name: unknown) => String(name ?? "").replace(/\s+/g, " ").trim().slice(0, 80);
+
+/** Stable JSON (sorted keys), to compare draft and published. */
+function stable(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(stable).join(",")}]`;
+  if (value && typeof value === "object") {
+    const o = value as Record<string, unknown>;
+    return `{${Object.keys(o)
+      .filter((k) => o[k] !== undefined)
+      .sort()
+      .map((k) => `${JSON.stringify(k)}:${stable(o[k])}`)
+      .join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
+async function shopIdOf(shopDomain: string): Promise<string | null> {
+  const rows = await prisma.$queryRaw<{ id: string }[]>`SELECT "id" FROM "Shop" WHERE "shop" = ${shopDomain} LIMIT 1`;
+  return rows[0]?.id ?? null;
+}
+
+// ---------------------------------------------------------------------------
+// CRUD
+// ---------------------------------------------------------------------------
+
+const ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+
+async function uniqueCode(shopId: string): Promise<string> {
+  const rows = await prisma.$queryRaw<{ code: string }[]>`SELECT "code" FROM "Bundle" WHERE "shopId" = ${shopId}`;
+  const taken = new Set(rows.map((r) => r.code));
+  for (let attempt = 0; attempt < 200; attempt++) {
+    const bytes = randomBytes(attempt < 100 ? 4 : 6);
+    let tail = "";
+    for (const b of bytes) tail += ALPHABET[b % ALPHABET.length];
+    const code = `BND-${tail}`;
+    if (!taken.has(code)) return code;
+  }
+  throw new Error("Couldn't make a bundle code");
+}
+
+async function uniqueName(shopId: string, wanted: string, exceptId?: string) {
+  const rows = await prisma.$queryRaw<{ name: string; id: string }[]>`SELECT "name", "id" FROM "Bundle" WHERE "shopId" = ${shopId}`;
+  const taken = new Set(rows.filter((r) => r.id !== exceptId).map((r) => r.name));
+  if (!taken.has(wanted)) return wanted;
+  for (let n = 2; n < 500; n++) if (!taken.has(`${wanted} ${n}`)) return `${wanted} ${n}`;
+  return `${wanted} ${Date.now()}`;
+}
+
+async function readRow(shopId: string, id: string): Promise<RawRow | null> {
+  const rows = await prisma.$queryRaw<RawRow[]>`
+    SELECT "id", "code", "name", "kind", "status", "draft", "published", "publishedAt", "template", "updatedAt"
+    FROM "Bundle" WHERE "shopId" = ${shopId} AND "id" = ${id} LIMIT 1`;
+  return rows[0] ?? null;
+}
+
+const emptyCounters = (): Counters => ({ views: 0, selects: 0, adds: 0, orders: 0, revenue: 0, units: 0 });
+
+export async function listBundles(shopId: string): Promise<BundleRow[]> {
+  const rows = await prisma.$queryRaw<RawRow[]>`
+    SELECT "id", "code", "name", "kind", "status", "draft", "published", "publishedAt", "template", "updatedAt"
+    FROM "Bundle" WHERE "shopId" = ${shopId} ORDER BY "updatedAt" DESC`;
+  const stats = await prisma.$queryRaw<{ bundleId: string; views: bigint; adds: bigint; orders: bigint; revenue: bigint }[]>`
+    SELECT s."bundleId", SUM(s."views") AS "views", SUM(s."adds") AS "adds", SUM(s."orders") AS "orders", SUM(s."revenue") AS "revenue"
+    FROM "BundleDailyStat" s JOIN "Bundle" b ON b."id" = s."bundleId"
+    WHERE b."shopId" = ${shopId} AND s."day" >= (CURRENT_DATE - INTERVAL '6 days')
+    GROUP BY s."bundleId"`;
+  const byId = new Map(stats.map((s) => [s.bundleId, s]));
+  return rows.map((row) => {
+    const s = byId.get(row.id);
+    return {
+      id: row.id,
+      code: row.code,
+      name: row.name,
+      kind: asKind(row.kind),
+      status: effectiveStatus(row),
+      updatedAt: new Date(row.updatedAt).toISOString(),
+      publishedAt: iso(row.publishedAt),
+      changed: !row.published || stable(row.draft) !== stable(row.published),
+      stats7d: {
+        views: Number(s?.views ?? 0),
+        adds: Number(s?.adds ?? 0),
+        orders: Number(s?.orders ?? 0),
+        revenue: Number(s?.revenue ?? 0),
+      },
+    };
+  });
+}
+
+export async function getBundle(
+  shopId: string,
+  id: string,
+): Promise<{
+  id: string;
+  code: string;
+  name: string;
+  kind: BundleKind;
+  status: Status;
+  draft: Bundle;
+  published: Bundle | null;
+  updatedAt: string;
+} | null> {
+  const row = await readRow(shopId, id);
+  if (!row) return null;
+  return {
+    id: row.id,
+    code: row.code,
+    name: row.name,
+    kind: asKind(row.kind),
+    status: effectiveStatus(row),
+    draft: cleanBundle(row.draft),
+    published: row.published ? cleanBundle(row.published) : null,
+    updatedAt: new Date(row.updatedAt).toISOString(),
+  };
+}
+
+export async function createBundle(shopId: string, input: { bundle: Bundle; name?: string }): Promise<{ id: string; code: string }> {
+  const bundle = cleanBundle(input.bundle);
+  const name = await uniqueName(shopId, cleanName(input.name) || bundle.name);
+  bundle.name = name;
+  const id = newId();
+  // A code clash (two creates at once) retries with a new code.
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const code = await uniqueCode(shopId);
+    try {
+      await prisma.$executeRaw`
+        INSERT INTO "Bundle" ("id", "shopId", "code", "name", "kind", "status", "draft", "template", "updatedAt")
+        VALUES (${id}, ${shopId}, ${code}, ${name}, ${bundle.kind}, 'draft', ${JSON.stringify(bundle)}::jsonb, ${bundle.template ?? null}, NOW())`;
+      return { id, code };
+    } catch (error) {
+      if (attempt === 2) throw error;
+    }
+  }
+  throw new Error("Couldn't create the bundle");
+}
+
+export async function saveBundleDraft(shopId: string, id: string, bundle: unknown): Promise<Result> {
+  const row = await readRow(shopId, id);
+  if (!row) return { ok: false, error: "This bundle no longer exists." };
+  let clean: Bundle;
+  try {
+    clean = cleanBundle(bundle);
+  } catch (error) {
+    console.error("cleanBundle failed", error);
+    return { ok: false, error: "This bundle couldn't be read. Reload the page and try again." };
+  }
+  if (clean.kind !== row.kind) return { ok: false, error: "A bundle's type can't change. Make a new bundle instead." };
+  clean.name = cleanName(clean.name) || row.name;
+  const name = clean.name === row.name ? row.name : await uniqueName(shopId, clean.name, id);
+  clean.name = name;
+  const json = JSON.stringify(clean);
+  if (Buffer.byteLength(json) > STORE_MAX_BYTES) return { ok: false, error: "This bundle is too large to save. Shorten texts or custom CSS." };
+  await prisma.$executeRaw`
+    UPDATE "Bundle" SET "draft" = ${json}::jsonb, "name" = ${name}, "updatedAt" = NOW()
+    WHERE "shopId" = ${shopId} AND "id" = ${id}`;
+  return { ok: true };
+}
+
+export async function duplicateBundle(shopId: string, id: string): Promise<{ id: string; code: string }> {
+  const source = await getBundle(shopId, id);
+  if (!source) throw new Error("This bundle no longer exists.");
+  // A copy never inherits a running test or its results.
+  const bundle: Bundle = { ...source.draft };
+  delete bundle.test;
+  return createBundle(shopId, { bundle, name: `${source.name} copy`.slice(0, 80) });
+}
+
+// ---------------------------------------------------------------------------
+// Publishing
+// ---------------------------------------------------------------------------
+
+export async function publishBundle(admin: AdminApiContext, shopDomain: string, id: string): Promise<Result> {
+  const shopId = await shopIdOf(shopDomain);
+  if (!shopId) return { ok: false, error: "Shop not found." };
+  const row = await readRow(shopId, id);
+  if (!row) return { ok: false, error: "This bundle no longer exists." };
+  const bundle = cleanBundle(row.draft);
+  const problems = checkBundle(bundle);
+  if (problems.length) return { ok: false, error: problems.join(" ") };
+  const fnBytes = JSON.stringify(compileFunction(row.code, bundle)).length;
+  if (fnBytes > FN_MAX_BYTES)
+    return { ok: false, error: "This bundle has too many products for the checkout discount. Use fewer products or a collection." };
+  const startsAt = bundle.rules.startsAt ? Date.parse(bundle.rules.startsAt) : 0;
+  const status: Status = startsAt > Date.now() ? "scheduled" : "active";
+  const json = JSON.stringify(bundle);
+  await prisma.$executeRaw`
+    UPDATE "Bundle" SET "published" = ${json}::jsonb, "draft" = ${json}::jsonb, "publishedAt" = NOW(), "status" = ${status}, "updatedAt" = NOW()
+    WHERE "shopId" = ${shopId} AND "id" = ${id}`;
+  const sync = await syncBundles(admin, shopDomain);
+  if (!sync.ok) return { ok: false, error: `Saved as live, but your store couldn't be updated: ${sync.error}` };
+  return { ok: true };
+}
+
+export async function setBundleStatus(
+  admin: AdminApiContext,
+  shopDomain: string,
+  id: string,
+  status: "active" | "paused",
+): Promise<Result> {
+  const shopId = await shopIdOf(shopDomain);
+  if (!shopId) return { ok: false, error: "Shop not found." };
+  const row = await readRow(shopId, id);
+  if (!row) return { ok: false, error: "This bundle no longer exists." };
+  if (status === "active" && !row.published) return publishBundle(admin, shopDomain, id);
+  let next: Status = status;
+  if (status === "active") {
+    const published = cleanBundle(row.published);
+    const startsAt = published.rules.startsAt ? Date.parse(published.rules.startsAt) : 0;
+    if (startsAt > Date.now()) next = "scheduled";
+  }
+  await prisma.$executeRaw`UPDATE "Bundle" SET "status" = ${next}, "updatedAt" = NOW() WHERE "shopId" = ${shopId} AND "id" = ${id}`;
+  const sync = await syncBundles(admin, shopDomain);
+  return sync.ok ? { ok: true } : { ok: false, error: sync.error };
+}
+
+export async function deleteBundle(admin: AdminApiContext, shopDomain: string, id: string): Promise<Result> {
+  const shopId = await shopIdOf(shopDomain);
+  if (!shopId) return { ok: false, error: "Shop not found." };
+  const row = await readRow(shopId, id);
+  if (!row) return { ok: false, error: "This bundle no longer exists." };
+  await prisma.$executeRaw`DELETE FROM "Bundle" WHERE "shopId" = ${shopId} AND "id" = ${id}`;
+  if (row.status === "active" || row.status === "scheduled") {
+    const sync = await syncBundles(admin, shopDomain);
+    if (!sync.ok) return { ok: false, error: `Deleted, but your store couldn't be updated: ${sync.error}` };
+  }
+  return { ok: true };
+}
+
+// ---------------------------------------------------------------------------
+// Sync: storefront metafield + the one automatic discount
+// ---------------------------------------------------------------------------
+
+const INSTALLATION = `#graphql
+  query BundleInstallation {
+    currentAppInstallation { id accessScopes { handle } }
+  }
+`;
+const SET_METAFIELDS = `#graphql
+  mutation BundleMetafields($metafields: [MetafieldsSetInput!]!) {
+    metafieldsSet(metafields: $metafields) { userErrors { field message } }
+  }
+`;
+const DELETE_METAFIELDS = `#graphql
+  mutation BundleMetafieldsDelete($metafields: [MetafieldIdentifierInput!]!) {
+    metafieldsDelete(metafields: $metafields) { userErrors { field message } }
+  }
+`;
+const COLLECTION_PRODUCTS = `#graphql
+  query BundleCollections($ids: [ID!]!) {
+    nodes(ids: $ids) {
+      ... on Collection { id products(first: 250) { nodes { id } } }
+    }
+  }
+`;
+const FIND_DISCOUNT = `#graphql
+  query ElxBundleDiscount {
+    automaticDiscountNodes(first: 100) {
+      nodes {
+        id
+        automaticDiscount {
+          __typename
+          ... on DiscountAutomaticApp {
+            title
+            status
+            appDiscountType { appKey functionId }
+          }
+        }
+      }
+    }
+  }
+`;
+const CREATE_DISCOUNT = `#graphql
+  mutation ElxBundleDiscountCreate($discount: DiscountAutomaticAppInput!) {
+    discountAutomaticAppCreate(automaticAppDiscount: $discount) {
+      automaticAppDiscount { discountId }
+      userErrors { field message }
+    }
+  }
+`;
+const UPDATE_DISCOUNT = `#graphql
+  mutation ElxBundleDiscountUpdate($id: ID!, $discount: DiscountAutomaticAppInput!) {
+    discountAutomaticAppUpdate(id: $id, automaticAppDiscount: $discount) {
+      automaticAppDiscount { discountId }
+      userErrors { field message }
+    }
+  }
+`;
+const ACTIVATE = `#graphql
+  mutation ElxBundleDiscountActivate($id: ID!) {
+    discountAutomaticActivate(id: $id) { userErrors { field message } }
+  }
+`;
+const DEACTIVATE = `#graphql
+  mutation ElxBundleDiscountDeactivate($id: ID!) {
+    discountAutomaticDeactivate(id: $id) { userErrors { field message } }
+  }
+`;
+
+type GqlErrors = { field?: string[] | null; message: string }[];
+
+async function gql<T = Record<string, unknown>>(admin: AdminApiContext, query: string, variables?: Record<string, unknown>): Promise<T> {
+  const response = await admin.graphql(query, variables ? { variables } : undefined);
+  const body = (await response.json()) as { data?: T; errors?: { message: string }[] };
+  if (body.errors?.length) throw new Error(body.errors.map((e) => e.message).join("; "));
+  return body.data as T;
+}
+
+function userErrors(errors: GqlErrors | undefined) {
+  if (errors?.length) throw new Error(errors.map((e) => e.message).join("; "));
+}
+
+const gid = (type: string, id: string) => `gid://shopify/${type}/${id}`;
+const tail = (value: string) => value.slice(value.lastIndexOf("/") + 1);
+
+/** collection id -> product ids (one query; first 250 products each). */
+const PRODUCT_HANDLES = `#graphql
+  query ElxBundleHandles($ids: [ID!]!) {
+    nodes(ids: $ids) { ... on Product { id handle } }
+  }`;
+
+/** product id -> handle, 250 at a time. */
+async function productHandles(admin: AdminApiContext, productIds: string[]): Promise<Record<string, string>> {
+  const out: Record<string, string> = {};
+  const ids = [...new Set(productIds)].slice(0, 1000);
+  for (let index = 0; index < ids.length; index += 250) {
+    const data = await gql<{ nodes: ({ id?: string; handle?: string } | null)[] }>(admin, PRODUCT_HANDLES, {
+      ids: ids.slice(index, index + 250).map((id) => gid("Product", id)),
+    });
+    for (const node of data.nodes ?? []) if (node?.id && node.handle) out[tail(node.id)] = node.handle;
+  }
+  return out;
+}
+
+async function resolveCollections(admin: AdminApiContext, collectionIds: string[]): Promise<Map<string, string[]>> {
+  const out = new Map<string, string[]>();
+  const ids = [...new Set(collectionIds)].slice(0, 100);
+  if (!ids.length) return out;
+  const data = await gql<{ nodes: ({ id: string; products: { nodes: { id: string }[] } } | null)[] }>(admin, COLLECTION_PRODUCTS, {
+    ids: ids.map((id) => gid("Collection", id)),
+  });
+  for (const node of data.nodes ?? []) {
+    if (node?.id) out.set(tail(node.id), (node.products?.nodes ?? []).map((p) => tail(p.id)));
+  }
+  return out;
+}
+
+interface DiscountNode {
+  id: string;
+  status: string;
+}
+
+async function findDiscount(admin: AdminApiContext): Promise<DiscountNode | null> {
+  const data = await gql<{
+    automaticDiscountNodes: {
+      nodes: { id: string; automaticDiscount: { __typename: string; title?: string; status?: string; appDiscountType?: { appKey: string } } }[];
+    };
+  }>(admin, FIND_DISCOUNT);
+  const apiKey = process.env.SHOPIFY_API_KEY ?? "";
+  // Ours: an app discount with our title made by this app (a second dev app on the store has its own).
+  const mine = (data.automaticDiscountNodes?.nodes ?? []).filter(
+    (node) =>
+      node.automaticDiscount?.__typename === "DiscountAutomaticApp" &&
+      node.automaticDiscount.title === DISCOUNT_TITLE &&
+      (!apiKey || node.automaticDiscount.appDiscountType?.appKey === apiKey),
+  );
+  // Prefer an active one if a merchant ever duplicated it.
+  const pick = mine.find((n) => n.automaticDiscount.status === "ACTIVE") ?? mine[0];
+  return pick ? { id: pick.id, status: pick.automaticDiscount.status ?? "" } : null;
+}
+
+async function setMetafields(admin: AdminApiContext, metafields: Record<string, unknown>[]) {
+  const data = await gql<{ metafieldsSet: { userErrors: GqlErrors } }>(admin, SET_METAFIELDS, { metafields });
+  userErrors(data.metafieldsSet?.userErrors);
+}
+
+export interface SyncResult {
+  ok: boolean;
+  error?: string;
+  /** Size or limit notes (still synced). */
+  warnings: string[];
+  live: number;
+}
+
+/**
+ * Compiles every active / scheduled bundle into the storefront metafield and
+ * the discount config, and makes the "ELX Bundles" discount match.
+ */
+export async function syncBundles(admin: AdminApiContext, shopDomain: string): Promise<SyncResult & ({ ok: true } | { ok: false; error: string })> {
+  const warnings: string[] = [];
+  try {
+    const shopId = await shopIdOf(shopDomain);
+    if (!shopId) return { ok: false, error: "Shop not found.", warnings, live: 0 };
+    const rows = await prisma.$queryRaw<{ code: string; published: unknown }[]>`
+      SELECT "code", "published" FROM "Bundle"
+      WHERE "shopId" = ${shopId} AND "status" IN ('active', 'scheduled') AND "published" IS NOT NULL
+      ORDER BY "publishedAt" DESC NULLS LAST`;
+    const now = Date.now();
+    const bundles = rows
+      .map((row) => ({ code: row.code, bundle: cleanBundle(row.published) }))
+      // Ended bundles stay "active" in the list but leave the store.
+      .filter(({ bundle }) => !bundle.rules.endsAt || Date.parse(bundle.rules.endsAt) > now);
+
+    const collections = await resolveCollections(
+      admin,
+      bundles.flatMap(({ bundle }) => (bundle.target.mode === "collections" ? bundle.target.collectionIds : [])),
+    );
+    const handles = await productHandles(admin, bundles.flatMap(({ bundle }) => referencedProductIds(bundle)));
+    const entries: CompileEntry[] = bundles.map(({ code, bundle }) => {
+      if (bundle.target.mode !== "collections") return { code, bundle, handles };
+      const resolved = [...new Set(bundle.target.collectionIds.flatMap((id) => collections.get(id) ?? []))];
+      return { code, bundle, resolved, handles };
+    });
+
+    // (a) storefront
+    const install = await gql<{ currentAppInstallation: { id: string } }>(admin, INSTALLATION);
+    const ownerId = install.currentAppInstallation.id;
+    if (entries.length) {
+      const store = JSON.stringify(compileAll(entries));
+      const bytes = Buffer.byteLength(store);
+      if (bytes > STORE_MAX_BYTES)
+        return { ok: false, error: `Your live bundles add up to ${Math.ceil(bytes / 1024)} KB, over Shopify's 128 KB limit. Pause some bundles or shorten custom CSS.`, warnings, live: 0 };
+      if (bytes > STORE_WARN_BYTES) warnings.push(`Live bundles use ${Math.ceil(bytes / 1024)} KB of Shopify's 128 KB.`);
+      await setMetafields(admin, [{ ownerId, namespace: NAMESPACE, key: KEY, type: "json", value: store }]);
+    } else {
+      const data = await gql<{ metafieldsDelete: { userErrors: GqlErrors } }>(admin, DELETE_METAFIELDS, {
+        metafields: [{ ownerId, namespace: NAMESPACE, key: KEY }],
+      });
+      userErrors(data.metafieldsDelete?.userErrors);
+    }
+
+    // (b) discount: newest bundles first; drop the oldest past 10 kB.
+    const fnEntries = [...entries];
+    let config = compileFunctionConfig(fnEntries);
+    while (fnEntries.length && JSON.stringify(config).length > FN_MAX_BYTES) {
+      const dropped = fnEntries.pop()!;
+      warnings.push(`${dropped.bundle.name} (${dropped.code}) is left out of the checkout discount: the live bundles' settings are over Shopify's 10 kB limit for discounts.`);
+      config = compileFunctionConfig(fnEntries);
+    }
+    await syncDiscount(admin, fnEntries, JSON.stringify(config));
+    return { ok: true, warnings, live: entries.length };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(`syncBundles failed for ${shopDomain}`, message);
+    return { ok: false, error: friendly(message), warnings, live: 0 };
+  }
+}
+
+function friendly(message: string) {
+  if (/access denied|write_discounts|scope/i.test(message))
+    return "The app needs permission to create discounts. Open the app again and approve the new permission.";
+  if (/function/i.test(message) && /not found|exist/i.test(message))
+    return "The bundle discount isn't installed on your store yet. Deploy the app (or restart the dev server) and try again.";
+  return message;
+}
+
+async function syncDiscount(admin: AdminApiContext, entries: CompileEntry[], config: string) {
+  const existing = await findDiscount(admin);
+  if (!entries.length) {
+    if (existing && existing.status === "ACTIVE") {
+      const data = await gql<{ discountAutomaticDeactivate: { userErrors: GqlErrors } }>(admin, DEACTIVATE, { id: existing.id });
+      userErrors(data.discountAutomaticDeactivate?.userErrors);
+    }
+    return;
+  }
+  const rules = entries.map((e) => e.bundle.rules.combinesWith);
+  const freeShipping = entries.some(({ bundle }) =>
+    [...(bundle.tiers ?? []), ...(bundle.box?.tiers ?? []), ...(bundle.test?.variants ?? []).flatMap((v) => v.patch.tiers ?? [])].some((t) => t.freeShipping),
+  );
+  const input = {
+    title: DISCOUNT_TITLE,
+    discountClasses: freeShipping ? ["PRODUCT", "SHIPPING"] : ["PRODUCT"],
+    combinesWith: {
+      orderDiscounts: rules.some((r) => r.order),
+      productDiscounts: rules.some((r) => r.product),
+      shippingDiscounts: rules.some((r) => r.shipping),
+    },
+  };
+  let id = existing?.id;
+  if (!id) {
+    const data = await gql<{ discountAutomaticAppCreate: { automaticAppDiscount: { discountId: string } | null; userErrors: GqlErrors } }>(
+      admin,
+      CREATE_DISCOUNT,
+      { discount: { ...input, functionHandle: FUNCTION_HANDLE, startsAt: new Date().toISOString(), metafields: [{ namespace: FN_NAMESPACE, key: FN_KEY, type: "json", value: config }] } },
+    );
+    userErrors(data.discountAutomaticAppCreate?.userErrors);
+    id = data.discountAutomaticAppCreate?.automaticAppDiscount?.discountId;
+    if (!id) throw new Error("Shopify didn't return the new discount.");
+    return;
+  }
+  const data = await gql<{ discountAutomaticAppUpdate: { userErrors: GqlErrors } }>(admin, UPDATE_DISCOUNT, { id, discount: input });
+  userErrors(data.discountAutomaticAppUpdate?.userErrors);
+  await setMetafields(admin, [{ ownerId: id, namespace: FN_NAMESPACE, key: FN_KEY, type: "json", value: config }]);
+  if (existing && existing.status !== "ACTIVE") {
+    const act = await gql<{ discountAutomaticActivate: { userErrors: GqlErrors } }>(admin, ACTIVATE, { id });
+    userErrors(act.discountAutomaticActivate?.userErrors);
+  }
+}
+
+/** Is the scope granted, and does the "ELX Bundles" discount exist and run? */
+export async function bundleSetupStatus(
+  admin: AdminApiContext,
+  shopDomain: string,
+): Promise<{ scope: boolean; discount: "active" | "inactive" | "missing" | "error"; message?: string }> {
+  void shopDomain;
+  let scope = false;
+  try {
+    const install = await gql<{ currentAppInstallation: { accessScopes: { handle: string }[] } }>(admin, INSTALLATION);
+    scope = (install.currentAppInstallation?.accessScopes ?? []).some((s) => s.handle === "write_discounts");
+  } catch (error) {
+    return { scope: false, discount: "error", message: error instanceof Error ? error.message : String(error) };
+  }
+  if (!scope) return { scope, discount: "missing", message: "Approve the new “discounts” permission so bundle prices apply at checkout." };
+  try {
+    const existing = await findDiscount(admin);
+    if (!existing) return { scope, discount: "missing" };
+    return { scope, discount: existing.status === "ACTIVE" ? "active" : "inactive" };
+  } catch (error) {
+    return { scope, discount: "error", message: error instanceof Error ? error.message : String(error) };
+  }
+}
+
+/** After auth (a reinstall wipes app metafields and the app's discounts): put live bundles back. */
+export async function resyncBundlesAfterAuth(admin: AdminApiContext, shopDomain: string, shopId: string) {
+  const rows = await prisma.$queryRaw<{ n: bigint }[]>`
+    SELECT COUNT(*) AS "n" FROM "Bundle" WHERE "shopId" = ${shopId} AND "status" IN ('active', 'scheduled')`;
+  if (!Number(rows[0]?.n ?? 0)) return;
+  const result = await syncBundles(admin, shopDomain);
+  if (!result.ok) console.error(`Re-syncing bundles failed for ${shopDomain}: ${result.error}`);
+}
+
+// ---------------------------------------------------------------------------
+// Stats
+// ---------------------------------------------------------------------------
+
+type DailyRow = { day: string; variant: string } & Counters;
+
+export async function bundleStats(
+  shopId: string,
+  opts: { bundleIds?: string[]; days: number },
+): Promise<Record<string, { daily: DailyRow[]; totals: Counters }>> {
+  const days = Math.max(1, Math.min(365, Math.round(opts.days || 30)));
+  const rows = await prisma.$queryRaw<
+    { bundleId: string; day: Date; variant: string; views: number; selects: number; adds: number; orders: number; revenue: number; units: number }[]
+  >`
+    SELECT s."bundleId", s."day", s."variant", s."views", s."selects", s."adds", s."orders", s."revenue", s."units"
+    FROM "BundleDailyStat" s JOIN "Bundle" b ON b."id" = s."bundleId"
+    WHERE b."shopId" = ${shopId} AND s."day" >= (CURRENT_DATE - ${days - 1}::int)
+    ORDER BY s."day" ASC, s."variant" ASC`;
+  const wanted = opts.bundleIds?.length ? new Set(opts.bundleIds) : null;
+  const out: Record<string, { daily: DailyRow[]; totals: Counters }> = {};
+  if (wanted) for (const id of wanted) out[id] = { daily: [], totals: emptyCounters() };
+  for (const row of rows) {
+    if (wanted && !wanted.has(row.bundleId)) continue;
+    const entry = (out[row.bundleId] ??= { daily: [], totals: emptyCounters() });
+    const counters: Counters = {
+      views: Number(row.views),
+      selects: Number(row.selects),
+      adds: Number(row.adds),
+      orders: Number(row.orders),
+      revenue: Number(row.revenue),
+      units: Number(row.units),
+    };
+    entry.daily.push({ day: new Date(row.day).toISOString().slice(0, 10), variant: row.variant, ...counters });
+    for (const key of Object.keys(counters) as (keyof Counters)[]) entry.totals[key] += counters[key];
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Admin cart simulator
+// ---------------------------------------------------------------------------
+
+/**
+ * What a cart gets from this one bundle (dates ignored, so drafts and
+ * scheduled bundles can be tried). Amounts in the shop currency.
+ */
+export function simulateCart(bundle: Bundle, code: string, lines: EvalLine[]): EvalDiscount[] {
+  const fn = compileFunction(code, cleanBundle(bundle));
+  delete fn.from;
+  delete fn.to;
+  return evaluate({ v: 1, b: [fn] }, lines, new Date(), 1);
+}

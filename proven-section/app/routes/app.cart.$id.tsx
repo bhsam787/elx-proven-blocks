@@ -15,15 +15,17 @@ import {
   unpublishDrawer,
 } from "../services/cart.server";
 import type { Block, CartDesign } from "../../packages/cart-core/src/types";
+import { applyPhoneBlock, applyPhoneView, forDevice, mergeOver, phoneCount, resetPhone } from "../../packages/cart-core/src/phone";
 import { blockName, changedSincePublish, locateBlock, stableJson, updateBlock } from "../cart/design";
 import { useHistory } from "../cart/useHistory";
 import { describeChange } from "../cart/guide";
 import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } from "../components/ElxGuide";
 import { BlockList } from "../cart/BlockList";
 import { BlockContent, BlockDesign, HeaderContent, HeaderDesign } from "../cart/BlockForm";
-import { DesignTab, SettingsTab } from "../cart/DesignTab";
+import { DesignTab, DeviceSwitch, SettingsTab } from "../cart/DesignTab";
 import { TranslationsTab } from "../cart/TranslationsTab";
 import { CartPreview, type PreviewDevice } from "../cart/Preview";
+import { PhoneMock, screenColor } from "../components/cart-gallery";
 import { FilesContext, HighlightContext } from "../cart/fields";
 import { fileScopes } from "../cart/files.server";
 import { PolarisField, PolarisSwitch, Segmented } from "../widgets/SettingsForm";
@@ -130,7 +132,6 @@ export default function CartEditor() {
   const [liveDesign, setLiveDesign] = useState<CartDesign | null>(data.drawer.isLive && !data.drawer.changedSincePublish ? data.design : null);
   const [tab, setTab] = useState<Tab>("blocks");
   const [device, setDevice] = useState<PreviewDevice>("desktop");
-  const [source, setSource] = useState<"demo" | "store">(data.store.products.length ? "store" : "demo");
   const [empty, setEmpty] = useState(false);
   const [selecting, setSelecting] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -150,7 +151,8 @@ export default function CartEditor() {
   const dirty = design !== savedDesign && stableJson(design) !== stableJson(savedDesign);
   const busy = fetcher.state !== "idle";
   const pendingIntent = busy ? (fetcher.json as { intent?: Intent } | undefined)?.intent : undefined;
-  const products = source === "store" && data.store.products.length ? data.store.products : null;
+  // Always the merchant's own products (the demo cart only when the store has none).
+  const products = data.store.products.length ? data.store.products : null;
   const currency = data.store.currency || "USD";
   const changedSinceLive = isLive && liveDesign !== null ? stableJson(liveDesign) !== stableJson(design) : isLive;
 
@@ -197,6 +199,8 @@ export default function CartEditor() {
   // Where ELX sits: beside the changed block in the preview (it follows layout moves).
   useEffect(() => {
     const locate = () => {
+      // In a popup ELX has its own strip above the preview (it never covers the drawer there).
+      if (popup) return;
       const wrap = guideWrap.current;
       const root = wrap?.querySelector(".pvc-frame__host")?.shadowRoot;
       if (!wrap || !root) return;
@@ -222,7 +226,7 @@ export default function CartEditor() {
       timers.forEach(clearTimeout);
       clearInterval(tick);
     };
-  }, [guideTarget, guideLine, device, empty, source]);
+  }, [guideTarget, guideLine, device, empty, popup]);
 
   const showCanvas = useCallback((blockId: string) => showMaxModal("cart-canvas", `/app/cart-canvas/${data.drawer.id}/${blockId}`), [data.drawer.id]);
   const showCss = useCallback(() => showMaxModal("cart-css", `/app/cart-css/${data.drawer.id}`), [data.drawer.id]);
@@ -263,6 +267,8 @@ export default function CartEditor() {
       shopify.toast.show("This drawer is close to Shopify's 128 KB limit. Remove some blocks, translations or custom CSS.", { isError: true });
   }, [fetcher.data, fetcher.state, showCanvas, showCss]);
 
+  /** The drawer's first canvas section: "Edit canvas" opens the canvas editor there (it shows all of them). */
+  const firstCanvas = [...design.body, ...design.footer, ...(design.empty ?? [])].find((block) => block.type === "canvas")?.id;
   const openCanvas = (blockId: string) => {
     popupModal.current?.hideOverlay();
     if (dirty) {
@@ -427,7 +433,19 @@ export default function CartEditor() {
 
   const previewLocale = tab === "translations" && trLocale ? trLocale : undefined;
   const highlight = hovered;
-  const preview = (fit: "pane" | "card", extra: { selected?: string | null; device?: PreviewDevice } = {}) => (
+  const preview = (fit: "pane" | "card", extra: { selected?: string | null; device?: PreviewDevice } = {}) => {
+    const shown = extra.device ?? (fit === "card" ? "phone" : device);
+    const frame = previewFrame(fit, extra);
+    // Phones get the same phone mock as the template gallery (status bar, island, bezel).
+    return fit === "pane" && shown === "phone" ? (
+      <PhoneMock className="pcg-phone--editor" screen={screenColor(design)}>
+        {frame}
+      </PhoneMock>
+    ) : (
+      frame
+    );
+  };
+  const previewFrame = (fit: "pane" | "card", extra: { selected?: string | null; device?: PreviewDevice } = {}) => (
     <CartPreview
       design={design}
       products={products}
@@ -559,6 +577,14 @@ export default function CartEditor() {
                     { value: "settings", icon: "settings", label: "Settings" },
                   ]}
                 />
+                <span className="pve-tools__fill" />
+                <s-button
+                  icon="layout-block"
+                  variant={firstCanvas ? "primary" : undefined}
+                  onClick={() => openCanvas(firstCanvas ?? "new")}
+                >
+                  {firstCanvas ? "Edit canvas" : "Edit with canvas"}
+                </s-button>
               </div>
 
               {tab === "blocks" && (
@@ -584,7 +610,7 @@ export default function CartEditor() {
                   }
                 />
               )}
-              {tab === "design" && <DesignTab design={design} change={change} />}
+              {tab === "design" && <DesignTab design={design} change={change} device={device} onDevice={setDevice} />}
               {tab === "translations" && (
                 <TranslationsTab design={design} languages={data.languages} locale={trLocale} onLocale={setTrLocale} onTranslate={translate} />
               )}
@@ -633,6 +659,7 @@ export default function CartEditor() {
             <section className="pve-preview" aria-label="Live preview">
               <div className="pve-preview__bar">
                 <Segmented
+                  toolbar
                   label="Preview size"
                   value={device}
                   onValue={(next) => setDevice(next as PreviewDevice)}
@@ -642,21 +669,13 @@ export default function CartEditor() {
                   ]}
                 />
                 <Segmented
+                  toolbar
                   label="Preview mode"
                   value={selecting ? "select" : "preview"}
                   onValue={(next) => setSelecting(next === "select")}
                   options={[
                     { value: "preview", icon: "view", title: "Preview: use it like a shopper", label: <span className="pve-lbl">Preview</span> },
                     { value: "select", icon: "cursor", title: "Select: click a part of the drawer to edit it", label: <span className="pve-lbl">Select</span> },
-                  ]}
-                />
-                <Segmented
-                  label="Sample cart"
-                  value={source}
-                  onValue={(next) => setSource(next as "demo" | "store")}
-                  options={[
-                    { value: "store", label: "My store", title: data.store.products.length ? "Your products" : "No products found: shows the demo store" },
-                    { value: "demo", label: "Demo store" },
                   ]}
                 />
                 <PolarisSwitch label="Empty cart" checked={empty} onValue={setEmpty} />
@@ -689,18 +708,47 @@ export default function CartEditor() {
           // React 18 can't listen to custom events on custom elements; the close button and Esc reset it via afterhide below.
         >
           {popup && (
-            <Workspace preview={preview("pane", { selected: popup.id, device: "phone" })}>
+            <Workspace
+              preview={
+                <div className="pv-eguide-wrap pvc-popguide">
+                  {/* ELX in a strip above the preview: never over the drawer (the block is outlined below). */}
+                  <ElxGuide line={guideLine} spot={null} idle="Change a setting: the part you're editing has the blue dashed outline." />
+                  {preview("pane", { selected: popup.id, device: popup.kind === "design" ? device : "phone" })}
+                </div>
+              }
+            >
+              {popup.kind === "design" && (popup.id === "header" || popupBlock) && (
+                <DeviceSwitch
+                  device={device}
+                  onDevice={setDevice}
+                  count={popup.id === "header" ? phoneCount(design.phone?.header) : phoneCount(design.phone?.blocks?.[popup.id])}
+                  onReset={() => change(resetPhone(design, popup.id === "header" ? "header" : popup.id))}
+                />
+              )}
               {popup.id === "header" ? (
                 popup.kind === "customize" ? (
                   <HeaderContent header={design.header} onChange={(next) => change({ ...design, header: next }, "header-content")} />
                 ) : (
-                  <HeaderDesign header={design.header} onChange={(next) => change({ ...design, header: next }, "header-design")} />
+                  <HeaderDesign
+                    header={forDevice(design, device).header}
+                    onChange={(next) =>
+                      change(
+                        device === "phone" ? applyPhoneView(design, { ...forDevice(design, "phone"), header: next }) : { ...design, header: next },
+                        `${device}:header-design`,
+                      )
+                    }
+                  />
                 )
               ) : popupBlock ? (
                 popup.kind === "customize" ? (
                   <BlockContent block={popupBlock} currency={currency} onChange={setPopupBlock} />
                 ) : (
-                  <BlockDesign block={popupBlock} onChange={setPopupBlock} />
+                  <BlockDesign
+                    block={device === "phone" ? mergeOver(popupBlock, design.phone?.blocks?.[popupBlock.id]) : popupBlock}
+                    onChange={(next) =>
+                      device === "phone" ? change(applyPhoneBlock(design, popupBlock, next), `phone:design:${popup.id}`) : setPopupBlock(next)
+                    }
+                  />
                 )
               ) : (
                 <s-paragraph>This block was removed.</s-paragraph>

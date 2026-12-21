@@ -38,27 +38,28 @@ enum Plan {
 
 /// One row per installed shop. Every app-owned row hangs off this.
 model Shop {
-  id             String            @id @default(cuid())
-  shop           String            @unique /// myshopify domain
-  plan           Plan              @default(FREE)
-  isDevStore     Boolean           @default(false)
-  installedAt    DateTime          @default(now())
-  uninstalledAt  DateTime?
-  updatedAt      DateTime          @updatedAt
+  id              String            @id @default(cuid())
+  shop            String            @unique /// myshopify domain
+  plan            Plan              @default(FREE)
+  isDevStore      Boolean           @default(false)
+  installedAt     DateTime          @default(now())
+  uninstalledAt   DateTime?
+  updatedAt       DateTime          @updatedAt
   /// The app's web pixel (analytics): "active" | "missing" | "error".
-  pixelStatus    String            @default("missing")
+  pixelStatus     String            @default("missing")
   /// The endpoint the pixel was last configured with (the app URL).
-  pixelEndpoint  String?
-  pixelError     String?
-  pixelCheckedAt DateTime?
-  saved          SavedSection[]
-  activity       SectionEvent[]
-  widgets        Widget[]
-  widgetStats    WidgetDailyStat[]
-  shopStats      ShopDailyStat[]
-  orders         AttributedOrder[]
+  pixelEndpoint   String?
+  pixelError      String?
+  pixelCheckedAt  DateTime?
+  saved           SavedSection[]
+  activity        SectionEvent[]
+  widgets         Widget[]
+  widgetStats     WidgetDailyStat[]
+  shopStats       ShopDailyStat[]
+  orders          AttributedOrder[]
   supportRequests SupportRequest[]
-  cartDrawers    CartDrawer[]
+  cartDrawers     CartDrawer[]
+  bundles         Bundle[]
 }
 
 /// A configured section the merchant made in the app. The theme block shows
@@ -137,23 +138,23 @@ model WidgetDailyStat {
 
 /// Every order the pixel saw that day (to show the share ELX sections touched).
 model ShopDailyStat {
-  id          String   @id @default(cuid())
-  shopId      String
-  shop        Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
-  day         DateTime @db.Date
-  sessions    Int?
+  id           String   @id @default(cuid())
+  shopId       String
+  shop         Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  day          DateTime @db.Date
+  sessions     Int?
   /// Unique store visitors that day (one per browser per day, from the pixel).
-  visitors     Int     @default(0)
+  visitors     Int      @default(0)
   /// Of those, visitors who saw at least one ELX section that day.
-  seenVisitors Int     @default(0)
-  orders      Int      @default(0)
-  revenue     Decimal  @default(0) @db.Decimal(12, 2)
+  seenVisitors Int      @default(0)
+  orders       Int      @default(0)
+  revenue      Decimal  @default(0) @db.Decimal(12, 2)
   /// Unique orders where the shopper saw at least one ELX section (a shopper
   /// who saw three sections counts once here, once per widget in WidgetDailyStat).
-  seenOrders  Int      @default(0)
-  seenRevenue Decimal  @default(0) @db.Decimal(12, 2)
+  seenOrders   Int      @default(0)
+  seenRevenue  Decimal  @default(0) @db.Decimal(12, 2)
   /// The shop currency the revenue is in.
-  currency    String?
+  currency     String?
 
   @@unique([shopId, day])
 }
@@ -219,4 +220,51 @@ model CartDrawerVersion {
   createdAt DateTime   @default(now())
 
   @@index([drawerId, createdAt])
+}
+
+/// ELX Bundles: one offer (quantity breaks, set, buy X get Y, build-a-box).
+/// `draft` / `published` are bundle-core `Bundle` JSON. Active bundles are
+/// compiled into the app-data metafield proven.bundles (storefront) and the
+/// "ELX Bundles" automatic discount's config (Function). Read and written with
+/// raw SQL in bundles.server.ts (works with a stale Prisma client).
+model Bundle {
+  id          String            @id @default(cuid())
+  shopId      String
+  shop        Shop              @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  /// "BND-4K2P": the `_elx_b` line attribute and the storefront block's ID.
+  code        String
+  name        String
+  /// tiers | set | bxgy | box
+  kind        String
+  /// draft | active | paused | scheduled
+  status      String            @default("draft")
+  draft       Json
+  published   Json?
+  publishedAt DateTime?
+  template    String?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  stats       BundleDailyStat[]
+
+  @@unique([shopId, code])
+  @@index([shopId, updatedAt])
+}
+
+/// Daily counters per bundle and test variant ("main", a variant id, or
+/// "holdout"), from the web pixel. Revenue in the shop currency's minor units.
+model BundleDailyStat {
+  id       String   @id @default(cuid())
+  bundleId String
+  bundle   Bundle   @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  day      DateTime @db.Date
+  variant  String   @default("main")
+  views    Int      @default(0)
+  selects  Int      @default(0)
+  adds     Int      @default(0)
+  orders   Int      @default(0)
+  revenue  Int      @default(0)
+  units    Int      @default(0)
+
+  @@unique([bundleId, day, variant])
+  @@index([day])
 }

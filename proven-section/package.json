@@ -2,11 +2,11 @@
   "name": "proven-section",
   "private": true,
   "scripts": {
-    "build": "npm run build:cart && react-router build",
-    "dev": "npm run build:cart && shopify app dev",
+    "build": "npm run build:cart && npm run build:bundle && react-router build",
+    "dev": "npm run build:cart && npm run build:bundle && shopify app dev",
     "config:link": "shopify app config link",
     "generate": "shopify app generate",
-    "deploy": "npm run build:cart && shopify app deploy",
+    "deploy": "npm run build:cart && npm run build:bundle && shopify app deploy",
     "config:use": "shopify app config use",
     "env": "shopify app env",
     "start": "react-router-serve ./build/server/index.js",
@@ -18,7 +18,8 @@
     "vite": "vite",
     "typecheck": "react-router typegen && tsc --noEmit",
     "qa:blocks": "node scripts/qa/render-blocks.mjs",
-    "build:cart": "node scripts/build-cart.mjs"
+    "build:cart": "node scripts/build-cart.mjs",
+    "build:bundle": "node scripts/build-bundle.mjs"
   },
   "type": "module",
   "engines": {

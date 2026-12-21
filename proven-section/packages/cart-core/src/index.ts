@@ -5,3 +5,4 @@ export * from "./blocks";
 export * from "./compile";
 export * from "./translations";
 export * from "./customCss";
+export * from "./phone";

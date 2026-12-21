@@ -11,6 +11,7 @@ import type { Block, CartDesign, ProductRef } from "./types";
 import { CART_SCHEMA } from "./types";
 import { cleanCanvasBlock } from "./canvas";
 import { CART_CSS_MAX, cleanCartCss } from "./customCss";
+import { cleanPhone } from "./phone";
 
 /** App-data metafield values are capped at 128 KB; keep some room. */
 export const CART_METAFIELD_LIMIT = 120_000;
@@ -67,9 +68,12 @@ function compileBlock(block: Block): Block {
   return copy;
 }
 
-const visible = (blocks: Block[]) => blocks.filter((block) => !block.hidden).map(compileBlock);
-
 export function compileCart(design: CartDesign): CompiledCart {
+  // A hidden rewards block still feeds the canvas tokens {goal} / {remaining}
+  // (renderer and behavior skip hidden blocks), so it ships when there's a canvas.
+  const hasCanvas = [...design.body, ...design.footer, ...design.empty].some((block) => block.type === "canvas" && !block.hidden);
+  const visible = (blocks: Block[]) =>
+    blocks.filter((block) => !block.hidden || (hasCanvas && block.type === "rewards")).map(compileBlock);
   const body = visible(design.body);
   const footer = visible(design.footer);
   const empty = visible(design.empty);
@@ -88,7 +92,7 @@ export function compileCart(design: CartDesign): CompiledCart {
       ),
       express: all.some((block) => block.type === "express"),
       gift: all.some(
-        (block) => block.type === "rewards" && block.autoAdd && block.goals.some((goal) => goal.reward === "gift" && goal.gift),
+        (block) => block.type === "rewards" && !block.hidden && block.autoAdd && block.goals.some((goal) => goal.reward === "gift" && goal.gift),
       ),
     },
   };
@@ -97,6 +101,8 @@ export function compileCart(design: CartDesign): CompiledCart {
   if (custom?.type === "payments" && custom.custom.length)
     compiled.f.pay = custom.custom.filter((type) => /^[a-z0-9_-]{2,40}$/i.test(type)).slice(0, 20);
   if (design.footerBox) compiled.footerBox = design.footerBox;
+  const phone = cleanPhone(design);
+  if (phone) compiled.phone = phone;
   const css = cleanCartCss(design.customCss);
   if (css) compiled.customCss = css;
   return compiled;

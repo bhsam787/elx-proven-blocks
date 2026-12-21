@@ -2,6 +2,7 @@ import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import prisma from "../db.server";
 import { ensurePixelSoon } from "../services/pixel.server";
 import { forgetShop } from "../services/analytics-ingest.server";
+import { ownSessionsWhere } from "../services/app-instance.server";
 
 const SHOP_SYNC_QUERY = `#graphql
   query ShopSync {
@@ -43,7 +44,7 @@ export async function ensureShop(shop: string, admin: AdminApiContext) {
 /** Called from `app/uninstalled`: sessions go now, data on `shop/redact`. */
 export async function markShopUninstalled(shop: string) {
   await prisma.$transaction([
-    prisma.session.deleteMany({ where: { shop } }),
+    prisma.session.deleteMany({ where: ownSessionsWhere(shop) }),
     prisma.shop.updateMany({
       where: { shop },
       data: { uninstalledAt: new Date(), plan: "FREE" },
@@ -55,7 +56,7 @@ export async function markShopUninstalled(shop: string) {
 /** Called from `shop/redact`: removes everything we store for the shop. */
 export async function deleteShopData(shop: string) {
   await prisma.$transaction([
-    prisma.session.deleteMany({ where: { shop } }),
+    prisma.session.deleteMany({ where: ownSessionsWhere(shop) }),
     prisma.shop.deleteMany({ where: { shop } }),
   ]);
   forgetShop(shop);

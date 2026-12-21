@@ -74,7 +74,7 @@ export const confetti = design({
     ],
   }),
   footerBox: { padding: 18, radius: 24, shadow: "medium", background: "#ffffff" },
-  empty: emptyState({ title: "Nothing in here yet!", text: "Treats, toys and chews your buddy will love. Free gift from 150 €.", button: "Find a treat", titleStyle: { size: 22, weight: 800 } }),
+  empty: emptyState({ title: "Nothing in here yet!", text: "Treats, toys and chews your buddy will love. Free shipping from {goal}.", button: "Find a treat", titleStyle: { size: 22, weight: 800 } }),
   customCss: `
 .elx-line{padding:10px;margin-bottom:10px;border-radius:20px;background:#fff}
 .elx-rw__ms.is-done{background:#ffd23f;border-color:#ffd23f;color:#2d2540;animation:elx-pop .5s cubic-bezier(.3,1.6,.5,1)}
