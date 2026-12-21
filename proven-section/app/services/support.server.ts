@@ -85,6 +85,23 @@ async function store(input: SupportInput, id: string) {
   }
 }
 
+/** The shop's last few requests, newest first (for "Your messages" on the Help page). */
+export async function recentSupport(shopId: string, limit = 5) {
+  try {
+    const rows = await prisma.$queryRaw<{ id: string; topic: string; widgetCode: string | null; createdAt: Date }[]>`
+      SELECT "id", "topic", "widgetCode", "createdAt" FROM "SupportRequest"
+      WHERE "shopId" = ${shopId} ORDER BY "createdAt" DESC LIMIT ${limit}`;
+    return rows.map((r) => ({
+      ref: r.id.slice(-6).toUpperCase(),
+      topic: r.topic,
+      widgetCode: r.widgetCode,
+      createdAt: new Date(r.createdAt).toISOString(),
+    }));
+  } catch {
+    return []; // Table missing: show nothing.
+  }
+}
+
 async function mark(id: string, status: "sent" | "failed", error: string | null) {
   try {
     await prisma.$executeRaw`UPDATE "SupportRequest" SET "status" = ${status}, "error" = ${error} WHERE "id" = ${id}`;
@@ -142,5 +159,6 @@ export async function submitSupport(input: SupportInput) {
       await mark(id, "failed", String((error as Error).message ?? error).slice(0, 500));
     }
   }
+  if (!mailer) console.warn(`Support request #${ref} from ${input.shop} saved, not emailed (SUPPORT_EMAIL / SMTP_HOST not set)`);
   return { ok: stored || emailed, emailed, ref };
 }

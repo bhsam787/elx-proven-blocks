@@ -384,6 +384,8 @@ https://{shop}/admin/themes/current/editor?template=…&addAppBlockId={apiKey}/p
   - Video uploads: the server waits ≤ ~40 s, then returns `pending`; the picker polls `GET /app/api/files?id=` every 3 s (tunnel cuts requests near 100 s).
   - Store time zone re-read hourly; `useLayoutEffect` SSR warnings fixed (ElxGuide, cart ContextMenu).
 
+- 2026-12-21: **Help page made functional (user):** "Write to us" and `/app/help#faq|#contact` links now scroll (hash links don't scroll by themselves in the embedded admin); setup steps match the current UI ("Add to my store", Placement tab Add buttons, "Section ID"); FAQ is grouped (Setting up, Customizing, Results and A/B tests, Cart drawer and bundles), has a search field (results open, "no match → Write to us"), and covers placement, layouts/design, uploads, analytics, A/B tests, cart drawer embed and bundle discounts; the contact card lists the shop's last 5 messages (`recentSupport`). Without `SUPPORT_EMAIL` + `SMTP_*` in `.env` requests are only stored (the server logs a warning per request); 4 were already stored unread on 2026-12-21. Not checked in the real admin (browser not logged in).
+
 ## Open issues / next steps
 
 1. ~~Neon DB was unreachable~~ The DB is reachable again (checked 2026-12-02: migrations up to date, 23 widgets). `shopify app dev` still needs a restart by the user: the dev preview is currently held by another team member's session, and starting it takes the preview over from them.
