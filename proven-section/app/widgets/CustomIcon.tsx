@@ -82,6 +82,8 @@ export function FilePicker({
   const [picked, setPicked] = useState<string | null>(current);
   const [uploading, setUploading] = useState(0);
   const [dragging, setDragging] = useState(false);
+  // Upload access was refused or can't be asked for: say so in the picker, with a way forward.
+  const [noAccess, setNoAccess] = useState(false);
 
   // Open on mount; tell the parent when Shopify's modal closes (×, Esc, Cancel, Done).
   useEffect(() => {
@@ -128,18 +130,26 @@ export function FilePicker({
     body.append("kind", kind);
     const result = (await fetch("/app/api/files", { method: "POST", body })
       .then((response) => response.json())
-      .catch(() => ({ error: "The upload failed. Try again." }))) as { file?: FileItem; error?: string };
+      .catch(() => ({ error: "The upload failed. Try again." }))) as { file?: FileItem; error?: string; pending?: string };
+    // Videos can take minutes in Shopify: ask for the status every 3 s (up to ~4 min).
+    for (let attempt = 0; result.pending && attempt < 80; attempt++) {
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+      const next = (await fetch(`/app/api/files?id=${encodeURIComponent(result.pending)}`)
+        .then((response) => response.json())
+        .catch(() => ({ pending: result.pending }))) as typeof result;
+      Object.assign(result, { pending: undefined }, next);
+    }
+    if (result.pending) result.error = "The video is still processing in Shopify Files. Pick it from the list in a minute.";
     if (result.error === "needs-access" && !retried) {
       // First upload: the merchant approves access to their store's files once.
       const answer = await shopify.scopes.request(["write_files"]).catch(() => null);
       if (answer?.result === "granted-all") return uploadOne(file, true);
-      shopify.toast.show("Uploading needs access to your store's files.", { isError: true });
+      setNoAccess(true);
       return null;
     }
     if (!result.file) {
-      shopify.toast.show(result.error === "needs-access" ? "Uploading needs access to your store's files." : (result.error ?? "The upload failed."), {
-        isError: true,
-      });
+      if (result.error === "needs-access") setNoAccess(true);
+      else shopify.toast.show(result.error ?? "The upload failed.", { isError: true });
       return null;
     }
     return result.file;
@@ -191,6 +201,17 @@ export function FilePicker({
           </s-button>
         </div>
 
+        {noAccess && (
+          <s-banner tone="warning" heading="This app can't upload to your files yet">
+            <s-paragraph>
+              Uploading needs your OK to let the app add files to your store, and it wasn&apos;t given. You can still upload the file in Shopify
+              (Content → Files) and pick it here, or use a link.
+            </s-paragraph>
+            <s-button slot="secondary-actions" href="shopify://admin/content/files" target="_blank">
+              Open Files in Shopify
+            </s-button>
+          </s-banner>
+        )}
         <div
           className={`pve-fp__drop${dragging ? " is-drag" : ""}`}
           onDragOver={(event) => {

@@ -12,13 +12,22 @@ const IGNORED: Record<string, Record<string, string[]>> = {
   "announcement-bar": {
     "ticker": ["mode","show_arrows"],
   },
+  "atc-cheer": {
+    "bubble": ["position"],
+    "stamp": ["position"],
+  },
   "before-after": {
     "legend": ["label_position"],
+    "panel": ["aspect"],
   },
   "benefit-checklist": {
     "numbered": ["icon_style","layout"],
     "panel": ["layout"],
     "tiles": ["layout"],
+  },
+  "bento-gallery": {
+    "film": ["header_align","pattern","row_height"],
+    "masonry": ["pattern","row_height"],
   },
   "bestseller-badge": {
     "ribbon": ["layout"],
@@ -28,7 +37,7 @@ const IGNORED: Record<string, Record<string, string[]>> = {
   "blog-posts": {
     "cover": ["card_style","columns"],
     "list": ["card_style","columns","layout","ratio"],
-    "numbered": ["layout"],
+    "numbered": ["card_style","layout","ratio"],
   },
   "cart-timer": {
     "stack": ["layout"],
@@ -68,11 +77,20 @@ const IGNORED: Record<string, Record<string, string[]>> = {
     "certificate": ["show_border"],
     "strip": ["layout","show_border"],
   },
+  "hero-slideshow": {
+    "caption": ["position_1"],
+    "overlap": ["position_1"],
+    "split": ["content_box"],
+  },
   "how-it-works": {
     "arrows": ["layout"],
     "zigzag": ["layout"],
   },
+  "ingredients": {
+    "index": ["layout"],
+  },
   "limited-edition": {
+    "bar": ["layout"],
     "tab": ["layout"],
   },
   "popularity-badge": {
@@ -87,9 +105,15 @@ const IGNORED: Record<string, Record<string, string[]>> = {
   "product-spotlight": {
     "centered": ["align"],
     "compact": ["align"],
+    "overlay": ["card_style","image_ratio","option_style"],
   },
   "product-tabs": {
     "bento": ["columns"],
+  },
+  "promo-banner": {
+    "headline": ["image_side"],
+    "poster": ["image_side"],
+    "ticket": ["image_side"],
   },
   "purchase-counter": {
     "banner": ["layout"],
@@ -140,17 +164,30 @@ const IGNORED: Record<string, Record<string, string[]>> = {
     "strip": ["layout","show_border"],
     "tag": ["layout"],
   },
+  "store-rating": {
+    "capsule": ["side"],
+    "scorecard": ["side"],
+    "split": ["side"],
+  },
   "subscribe-save": {
     "spotlight": ["show_border"],
   },
   "text-marquee": {
-    "capsule": ["borders","fade_edges","full_width"],
+    "capsule": ["borders","fade_edges","full_width","row2_style"],
     "chips": ["full_width","row2_style"],
     "classic": ["row2_style"],
     "ribbon": ["borders","row2_style"],
   },
   "video-spotlight": {
     "cinema": ["layout"],
+    "overlay": ["layout"],
+    "reel": ["aspect"],
+  },
+  "whats-inside": {
+    "zigzag": ["layout"],
+  },
+  "why-loved": {
+    "bento": ["ratio"],
   },
 };
 

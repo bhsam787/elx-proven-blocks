@@ -137,10 +137,15 @@
 
     // Edge fades on a tab row that scrolls sideways, so shoppers see there are more tabs.
     const strip = el.querySelector(".ps-scn__tabs");
+    // Right-to-left: the row starts at the right and scrollLeft runs 0 → -max, so the sides swap.
     const fade = () => {
       const max = strip.scrollWidth - strip.clientWidth;
-      strip.classList.toggle("is-fade-l", strip.scrollLeft > 2);
-      strip.classList.toggle("is-fade-r", max > 2 && strip.scrollLeft < max - 2);
+      const x = Math.abs(strip.scrollLeft);
+      const rtl = getComputedStyle(strip).direction === "rtl";
+      const moreBefore = x > 2;
+      const moreAfter = max > 2 && x < max - 2;
+      strip.classList.toggle("is-fade-l", rtl ? moreAfter : moreBefore);
+      strip.classList.toggle("is-fade-r", rtl ? moreBefore : moreAfter);
     };
     strip.addEventListener("scroll", fade, { passive: true });
     if (window.ResizeObserver) new ResizeObserver(fade).observe(strip);

@@ -56,7 +56,11 @@
   transform-origin: left;
   animation: ps-addp-timer var(--ps-addp-t, 8s) linear forwards;
 }
-.ps-addp__dialog:is(:hover, :focus-within) .ps-addp__timer {
+/* Paused while hovered or while a keyboard user is on one of its controls.
+   Not on :focus-within: the dialog focuses itself on open, so that would
+   pause it for good. */
+.ps-addp__dialog:hover .ps-addp__timer,
+.ps-addp__dialog:has(:focus-visible) .ps-addp__timer {
   animation-play-state: paused;
 }
 @keyframes ps-addp-timer {

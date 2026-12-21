@@ -16,7 +16,7 @@
     `ps-bn--m-${s.phone_layout === "row" ? "row" : "grid"}`, `ps-bn--a-${s.header_align === "center" ? "center" : "left"}`);
   if (s.hover_zoom !== false) el.classList.add("ps-bn--zoom");
   if (n < 1) {
-    if (ctx.design || PS.preview) el.innerHTML = `<p class="ps-bn__empty">Add 3 to 12 photos in the ELX - Proven Section app.</p>`;
+    if (ctx.design || PS.preview) el.innerHTML = `<p class="ps-bn__empty">Add 3 to 12 photos in the ${PS.preview ? "Content tab" : "ELX - Proven Section app"}.</p>`;
     return;
   }
   // Rows of tile letters (a = tile 1), 4 columns, for 3..8 tiles. "big-right" mirrors "big-left".

@@ -790,3 +790,5 @@
 /* "Place on photo" for hotspot items (PlaceButton in SettingsForm.tsx) */
 .pve-place { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: 12px; }
 .pve-placing { position: absolute; z-index: 5; top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 8px 8px 8px 14px; border-radius: 999px; background: #303030; color: #fff; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.2); white-space: nowrap; }
+.pve-mpick__link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; }
+.pve-mpick__link > s-button { margin-top: 22px; }

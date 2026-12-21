@@ -18,7 +18,7 @@
     el.classList.add("ps-reel", `ps-reel--${row ? "row" : "grid"}`, `ps-reel--${s.shape === "portrait" ? "portrait" : "vertical"}`);
     el.style.setProperty("--ps-reel-cols", Math.min(6, Math.max(2, Number(s.columns) || 4)));
     if (!reels.length) {
-      if (ctx.design || PS.preview) el.innerHTML = `<p${k("empty")}>Add videos in the ELX - Proven Section app.</p>`;
+      if (ctx.design || PS.preview) el.innerHTML = `<p${k("empty")}>Add videos in the ${PS.preview ? "Content tab" : "ELX - Proven Section app"}.</p>`;
       return;
     }
     const ico = (d, f) => `<svg viewBox="0 0 24 24" aria-hidden="true"${f ? k("fill") : ""}><path d="${d}"/></svg>`;

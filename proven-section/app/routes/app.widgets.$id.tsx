@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ShouldRevalidateFunction, ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
-import { Link, useFetcher, useLoaderData, useRevalidator, useSearchParams } from "react-router";
+import { Link, useFetcher, useLoaderData, useNavigate, useRevalidator, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { shopWithWidgets } from "../services/shop-data.server";
@@ -18,7 +18,7 @@ import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } fr
 import { lineFor, lineForSetting } from "../components/guideLine";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import { scopeCss } from "../css/scope";
-import { DESIGN_KEY, designCss, itemNoun, partKind, partLabel, type Design, type StyleKey } from "../widgets/design";
+import { DESIGN_KEY, designCss, itemNoun, partKind, partLabel, uniqueLabels, type Design, type StyleKey } from "../widgets/design";
 import { cleanPlacement, PAGE_TYPES, effectivePlacement, PLACE_KEY, placementOf, type Placement } from "../widgets/placement";
 import { PlacementPanel } from "../widgets/PlacementPanel";
 import { DesignPanel, type DesignPart } from "../widgets/DesignPanel";
@@ -499,9 +499,13 @@ export default function WidgetEditor() {
           shopify.toast.show(`${placing.label} placed`);
           setPlacing(null);
         };
+        // Esc also cancels while focus is inside the preview frame.
+        const onFrameKey = (event: KeyboardEvent) => event.key === "Escape" && setPlacing(null);
         doc.addEventListener("click", onClick, true);
+        doc.addEventListener("keydown", onFrameKey);
         cleanups.push(() => {
           doc.removeEventListener("click", onClick, true);
+          doc.removeEventListener("keydown", onFrameKey);
           style.remove();
         });
       });
@@ -527,10 +531,10 @@ export default function WidgetEditor() {
       const name = partClassOf(element);
       if (name) found.set(name, (found.get(name) ?? 0) + 1);
     });
-    const next = [...found].map(([name, count]) => {
+    const next = uniqueLabels([...found].map(([name, count]) => {
       const selector = `.${name}`;
       return { selector, label: partLabel(selector, itemNoun(defs as { type: string; content?: string }[])), kind: partKind(selector), count };
-    });
+    }));
     setParts((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
   };
   // New preview pages load at their own pace: keep them all prepared.
@@ -575,12 +579,17 @@ export default function WidgetEditor() {
     if (save.state !== "idle" || !save.data) return;
     if (save.data.ok) {
       if (save.data.intent === "save") setSaved(snapshot);
-      if (pendingCss.current) {
+      if (pendingAb.current) {
+        pendingAb.current = false;
+        shopify.toast.show("Saved");
+        navigate(abTestsUrl);
+      } else if (pendingCss.current) {
         pendingCss.current = false;
         showCss();
       } else shopify.toast.show("Saved. Your store is up to date.");
     } else {
       pendingCss.current = false;
+      pendingAb.current = false;
       shopify.toast.show(save.data.error, { isError: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -625,6 +634,16 @@ export default function WidgetEditor() {
 
   /** Chopi's way: the CSS studio is its own page in an App Bridge max modal. */
   const pendingCss = useRef(false);
+  // "Set up A/B test" saves unsaved changes first (the test runs on the saved section), then opens the page.
+  const navigate = useNavigate();
+  const pendingAb = useRef(false);
+  const abTestsUrl = `/app/ab-tests?example=0&focus=${widget.id}`;
+  const openAbTests = () => {
+    if (dirty) {
+      pendingAb.current = true;
+      doSave();
+    } else navigate(abTestsUrl);
+  };
   const showCss = () => {
     const modal = document.getElementById("css-studio") as (HTMLElement & { src?: string; show?: () => Promise<void> }) | null;
     if (!modal) return;
@@ -1000,7 +1019,7 @@ export default function WidgetEditor() {
                   Show my real menu
                 </s-button>
               )}
-              <s-button variant="secondary" icon="split" href={`/app/ab-tests?example=0&focus=${widget.id}`}>
+              <s-button variant="secondary" icon="split" onClick={openAbTests} accessibilityLabel={dirty ? "Set up A/B test (saves your changes first)" : undefined}>
                 Set up A/B test
               </s-button>
               <s-button

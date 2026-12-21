@@ -50,12 +50,12 @@
     },
     {
       "type": "header",
-      "content": "Layout"
+      "content": "Arrangement"
     },
     {
       "type": "select",
       "id": "layout",
-      "label": "Layout",
+      "label": "Arrangement",
       "options": [
         {
           "value": "rows",
@@ -124,7 +124,7 @@
       "type": "image_picker",
       "id": "image_1",
       "label": "Image (optional)",
-      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile.."
     },
     {
       "type": "select",
@@ -232,7 +232,7 @@
       "type": "image_picker",
       "id": "image_2",
       "label": "Image (optional)",
-      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile.."
     },
     {
       "type": "select",
@@ -339,7 +339,7 @@
       "type": "image_picker",
       "id": "image_3",
       "label": "Image (optional)",
-      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile.."
     },
     {
       "type": "select",
@@ -446,7 +446,7 @@
       "type": "image_picker",
       "id": "image_4",
       "label": "Image (optional)",
-      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile.."
     },
     {
       "type": "select",
@@ -553,7 +553,7 @@
       "type": "image_picker",
       "id": "image_5",
       "label": "Image (optional)",
-      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile.."
     },
     {
       "type": "select",
@@ -658,7 +658,7 @@
       "type": "image_picker",
       "id": "image_6",
       "label": "Image (optional)",
-      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile.."
     },
     {
       "type": "select",
@@ -763,7 +763,7 @@
       "type": "image_picker",
       "id": "image_7",
       "label": "Image (optional)",
-      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile.."
     },
     {
       "type": "select",
@@ -868,7 +868,7 @@
       "type": "image_picker",
       "id": "image_8",
       "label": "Image (optional)",
-      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile.."
     },
     {
       "type": "select",
@@ -973,7 +973,7 @@
       "type": "image_picker",
       "id": "image_9",
       "label": "Image (optional)",
-      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile.."
     },
     {
       "type": "select",
@@ -1078,7 +1078,7 @@
       "type": "image_picker",
       "id": "image_10",
       "label": "Image (optional)",
-      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile.."
     },
     {
       "type": "select",
@@ -1183,7 +1183,7 @@
       "type": "image_picker",
       "id": "image_11",
       "label": "Image (optional)",
-      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile.."
     },
     {
       "type": "select",
@@ -1288,7 +1288,7 @@
       "type": "image_picker",
       "id": "image_12",
       "label": "Image (optional)",
-      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile. In Shopify: Content → Files → copy link."
+      "info": "A close-up or lifestyle photo works best. Blank: the icon below in a soft tile.."
     },
     {
       "type": "select",

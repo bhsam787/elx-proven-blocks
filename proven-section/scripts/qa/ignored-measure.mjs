@@ -88,6 +88,40 @@ for (const [type, ids] of Object.entries(same)) {
   }
 }
 
+// Checked by hand in the real editor (QA 2026-12-20), mostly in animated layouts the
+// screenshot check skips as unstable. Merged into the measured list.
+const MANUAL = {
+  "atc-cheer": { stamp: ["position"], bubble: ["position"] },
+  "before-after": { panel: ["aspect"] },
+  "benefit-checklist": { numbered: ["layout"], panel: ["layout"] },
+  "bento-gallery": { film: ["pattern", "row_height", "header_align"], masonry: ["pattern", "row_height"] },
+  "bestseller-badge": { ribbon: ["layout"] },
+  "blog-posts": { list: ["ratio", "card_style"], numbered: ["ratio", "card_style"], cover: ["card_style"] },
+  "delivery-promise": { ticket: ["layout"] },
+  faq: { chat: ["item_style"], tiles: ["item_style"] },
+  "feature-callouts": { diagram: ["layout"], overlay: ["layout"], row: ["layout"] },
+  "hero-slideshow": { split: ["content_box"], overlap: ["position_1"], caption: ["position_1"] },
+  "how-it-works": { zigzag: ["layout"], arrows: ["layout"] },
+  ingredients: { index: ["layout"] },
+  "limited-edition": { bar: ["layout"] },
+  "product-spotlight": { overlay: ["option_style", "image_ratio", "card_style"] },
+  "promo-banner": { ticket: ["image_side"], poster: ["image_side"], headline: ["image_side"] },
+  "purchase-counter": { stat: ["layout"] },
+  "sale-tiles": { tickets: ["layout"], ladder: ["layout"] },
+  "split-hero": { versus: ["text_position"], arch: ["text_position"] },
+  "stats-counter": { spotlight: ["layout", "dividers"], milestones: ["layout", "dividers"], ledger: ["align", "layout"] },
+  "store-rating": { scorecard: ["side"], split: ["side"], capsule: ["side"] },
+  "text-marquee": { ribbon: ["row2_style"], chips: ["row2_style"], capsule: ["row2_style"] },
+  "video-spotlight": { overlay: ["layout"], cinema: ["layout"], reel: ["aspect"] },
+  "whats-inside": { zigzag: ["layout"] },
+  "why-loved": { bento: ["ratio"] },
+};
+for (const [type, looks] of Object.entries(MANUAL))
+  for (const [look, ids] of Object.entries(looks)) {
+    const list = ((ignored[type] ??= {})[look] ??= []);
+    for (const id of ids) if (!list.includes(id)) list.push(id);
+  }
+
 const body = Object.entries(ignored)
   .sort(([a], [b]) => a.localeCompare(b))
   .map(

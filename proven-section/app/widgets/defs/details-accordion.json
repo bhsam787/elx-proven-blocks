@@ -378,7 +378,7 @@
       "type": "richtext",
       "id": "content_3",
       "label": "Content",
-      "default": "<p>Free shipping on orders over €50, delivered in 2–4 business days. Free returns within 30 days.</p>"
+      "default": "<p>Shipping options, costs and delivery times are shown at checkout before you pay. Not quite right? Our returns policy explains how to send it back.</p>"
     },
     {
       "type": "header",

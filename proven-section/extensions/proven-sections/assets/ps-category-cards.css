@@ -21,6 +21,10 @@
 .ps-cats__heading {
   font-size: clamp(1.4em, 1.1em + 1.2vw, 1.9em);
 }
+/* A picked Text colour beats the theme's own h2 colour. */
+.ps-cats[style*="--ps-text"] .ps-cats__heading {
+  color: var(--ps-text);
+}
 .ps-cats__list {
   display: grid;
   grid-template-columns: repeat(var(--ps-cols, 4), minmax(0, 1fr));

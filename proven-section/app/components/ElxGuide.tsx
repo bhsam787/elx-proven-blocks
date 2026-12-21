@@ -1,6 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ElxBot, setElxBotPref, useElxBotPrefs, type ElxBotPose } from "./ElxBot";
 
+/** useLayoutEffect in the browser, useEffect on the server (no SSR warning). */
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 /** A value in the guide's bubble, e.g. "28 px" or a color. */
 export interface GuideValue {
   text: string;
@@ -71,7 +74,7 @@ export function ElxGuide({
   // The bubble never pokes out of the preview: it slides back in.
   const bubble = useRef<HTMLDivElement>(null);
   const [nudge, setNudge] = useState(0);
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const element = bubble.current;
     const area = element?.closest(".pv-eguide-wrap")?.parentElement ?? element?.closest(".pv-eguide-wrap");
     if (!element || !area) return;

@@ -32,7 +32,7 @@
     {
       "type": "select",
       "id": "layout",
-      "label": "Layout",
+      "label": "Arrangement",
       "options": [
         {
           "value": "badges",
@@ -51,7 +51,17 @@
       "id": "line",
       "label": "Value line",
       "default": "Natural materials, made in Europe to last for years",
-      "info": "One short sentence about why this product is good. Subtitle line shows it; Badges shows it only if you turn on the switch below."
+      "info": "One short sentence about why this product is good. Subtitle line shows it; Badges shows it only if you turn on the switch below.",
+      "show_if": {
+        "$any": [
+          {
+            "show_line": true
+          },
+          {
+            "layout": "subtitle"
+          }
+        ]
+      }
     },
     {
       "type": "checkbox",
@@ -1205,7 +1215,17 @@
       "id": "line_metafield",
       "label": "Value line metafield",
       "default": "custom.quality_line",
-      "info": "namespace.key of a single line text metafield. Replaces the value line on that product."
+      "info": "namespace.key of a single line text metafield. Replaces the value line on that product.",
+      "show_if": {
+        "$any": [
+          {
+            "show_line": true
+          },
+          {
+            "layout": "subtitle"
+          }
+        ]
+      }
     },
     {
       "type": "text",
@@ -1273,7 +1293,17 @@
         }
       ],
       "default": "muted",
-      "info": "Used when the value line shows (turn on \"Show the value line\", or Layout: subtitle)."
+      "info": "Used when the value line shows (turn on \"Show the value line\", or Arrangement: subtitle).",
+      "show_if": {
+        "$any": [
+          {
+            "show_line": true
+          },
+          {
+            "layout": "subtitle"
+          }
+        ]
+      }
     },
     {
       "type": "select",

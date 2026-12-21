@@ -32,7 +32,7 @@
     {
       "type": "select",
       "id": "layout",
-      "label": "Layout",
+      "label": "Arrangement",
       "options": [
         {
           "value": "split",
@@ -67,7 +67,7 @@
       "type": "text",
       "id": "new_text",
       "label": "What's new in the sale",
-      "default": "+121 new styles just added",
+      "default": "New styles just added",
       "info": "Tell shoppers how many products were just added to the sale. This line won in testing: it gives returning shoppers a reason to look again. Blank: hidden."
     },
     {

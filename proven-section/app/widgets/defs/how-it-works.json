@@ -65,12 +65,12 @@
     },
     {
       "type": "header",
-      "content": "Layout"
+      "content": "Arrangement"
     },
     {
       "type": "select",
       "id": "layout",
-      "label": "Layout",
+      "label": "Arrangement",
       "options": [
         {
           "value": "row",
@@ -147,7 +147,7 @@
     {
       "type": "select",
       "id": "media_position",
-      "label": "Position",
+      "label": "Image position",
       "options": [
         {
           "value": "left",
@@ -159,7 +159,7 @@
         }
       ],
       "default": "right",
-      "info": "Used once an image or video is added above. The steps then sit in one column next to it."
+      "info": "Applies once an image or video is added above. The steps then sit in one column next to it."
     },
     {
       "type": "header",

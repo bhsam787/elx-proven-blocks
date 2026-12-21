@@ -19,7 +19,7 @@
   el.classList.add("ps-ba", `ps-ba--${vert ? "v" : "h"}`, `ps-ba--${layout}`, `ps-ba--ar-${s.aspect || "portrait"}`, `ps-ba--k-${s.handle_style || "knob"}`,
     `ps-ba--l-${s.label_position === "bottom" ? "bottom" : "top"}`, `ps-ba--t-${hasText ? tp : "hidden"}`);
   if (!n) {
-    if (ctx.design || PS.preview) el.innerHTML = `<p class="ps-ba__empty">Add a before and an after photo in the ELX - Proven Section app.</p>`;
+    if (ctx.design || PS.preview) el.innerHTML = `<p class="ps-ba__empty">Add a before and an after photo in the ${PS.preview ? "Content tab" : "ELX - Proven Section app"}.</p>`;
     return;
   }
   const rm = PS.reducedMotion();

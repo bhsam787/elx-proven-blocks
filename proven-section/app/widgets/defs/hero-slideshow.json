@@ -248,7 +248,7 @@
       "type": "video",
       "id": "video_1",
       "label": "Background video (optional)",
-      "info": "An MP4 link (Content → Files). Plays muted on a loop instead of the photo, never for shoppers who turned off animations. The photo is its poster."
+      "info": "MP4 from Shopify Files works best. Plays muted on a loop instead of the photo, never for shoppers who turned off animations. The photo is its poster."
     },
     {
       "type": "text",

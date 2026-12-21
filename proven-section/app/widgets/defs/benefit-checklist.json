@@ -38,7 +38,7 @@
     {
       "type": "select",
       "id": "layout",
-      "label": "Layout",
+      "label": "Arrangement",
       "options": [
         {
           "value": "list",
@@ -66,7 +66,10 @@
       "id": "amount",
       "label": "Amount for {amount}",
       "default": 50,
-      "info": "Write {amount} in any benefit to show this amount in your store's currency."
+      "info": "Write {amount} in any benefit to show this amount in your store's currency.",
+      "show_if": {
+        "$text": "{amount}"
+      }
     },
     {
       "type": "header",

@@ -79,7 +79,8 @@
 
     if (!onCartPage) {
       // Product page
-      if (!ctx.product || !tagged(ctx.product.tags)) return;
+      // Editor preview: ignore the tag filter so every other option stays visible.
+      if (!ctx.product || (!PS.preview && !tagged(ctx.product.tags))) return;
       const draw = (id) => {
         const variant = PS.variant(ctx, id);
         if (!variant || variant.available === false || !(variant.price > 0) || saving(variant.price) >= 2 * variant.price) {
