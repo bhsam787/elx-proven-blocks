@@ -686,8 +686,10 @@
   box-sizing: border-box;
 }
 .pve-dtile__stage {
-  height: 84px;
+  /* Keep in step with TILE_HEIGHT in DesignPicker.tsx (this minus the padding). */
+  height: 112px;
   padding: 4px 6px;
+  align-items: start;
   overflow: hidden;
   border-bottom: 1px solid #e3e3e3;
 }

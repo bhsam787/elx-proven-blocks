@@ -32,6 +32,9 @@ function currentDesign(designs: SectionTemplate[], settings: Settings) {
   )?.id;
 }
 
+/** Inner height of a small tile's stage (.pve-dtile__stage: 112px minus 2 × 4px padding). The preview must not be taller than its box, or it is centred out of view. */
+const TILE_HEIGHT = 104;
+
 function Preview({ html, loaded, name, height }: { html?: string | null; loaded: boolean; name: string; height: number }) {
   if (html) return <ThumbFrame html={html} title={`${name} preview`} width={390} height={height} />;
   if (loaded) return <s-text color="subdued">Preview unavailable</s-text>;
@@ -112,7 +115,7 @@ export function DesignPicker({
                 onClick={() => apply(design)}
               >
                 <span className="pve-dtile__stage">
-                  <Preview html={thumbs?.[design.id]} loaded={!!thumbs} name={design.name} height={300} />
+                  <Preview html={thumbs?.[design.id]} loaded={!!thumbs} name={design.name} height={TILE_HEIGHT} />
                 </span>
                 <span className="pve-dtile__name">
                   {isCurrent && <s-icon type="check-circle" size="small" />}
