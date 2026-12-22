@@ -456,7 +456,7 @@
   border-radius: calc(var(--ps-radius) * 0.6);
 }
 .ps-empty.ps-look--list .ps-empty__links--chips .ps-empty__link::after {
-  content: "→";
+  content: var(--ps-empty-arrow, "→");
   color: var(--ps-accent);
 }
 

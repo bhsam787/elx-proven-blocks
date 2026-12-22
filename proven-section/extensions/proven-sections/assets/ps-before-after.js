@@ -8,7 +8,7 @@
   const pairs = [];
   for (let i = 1; i <= 12; i++) {
     const g = (k) => String(s[`${k}_${i}`] ?? "").trim();
-    if (g("before_image") && g("after_image")) pairs.push({ b: g("before_image"), a: g("after_image"), bl: g("before_label"), al: g("after_label"), c: g("caption") });
+    if (g("before_image") && g("after_image")) pairs.push({ b: g("before_image"), a: g("after_image"), bl: g("before_label"), al: g("after_label"), c: g("caption"), m: g("marker") });
   }
   PS.tokens(el, s);
   const vert = s.orientation === "vertical";
@@ -35,7 +35,7 @@
   )}${label(p.al, "after")}<div class="ps-ba__handle" role="slider" tabindex="0" aria-orientation="${vert ? "vertical" : "horizontal"}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${start}" aria-label="${esc(
     `${p.bl || "Before"} / ${p.al || "After"}${n > 1 ? ` (${i + 1}/${n})` : ""}`,
   )}"><span class="ps-ba__line"></span><span class="ps-ba__knob"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${arrows}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>${
-    p.c ? `<figcaption class="ps-ba__caption">${esc(p.c)}</figcaption>` : ""
+    p.c ? `<figcaption class="ps-ba__caption"${p.m ? ` data-m="${esc(p.m)}"` : ""}>${esc(p.c)}</figcaption>` : ""
   }</figure>`;
   const text = hasText
     ? `<div class="ps-ba__intro">${s.heading ? `<h2 class="ps-ba__heading ps-heading">${esc(s.heading)}</h2>` : ""}${s.text ? `<p class="ps-ba__text">${esc(s.text)}</p>` : ""}${

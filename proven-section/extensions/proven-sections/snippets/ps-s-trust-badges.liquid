@@ -7,7 +7,7 @@
 >
   <div class="ps-trust__box ps-surface{% if s.show_border %} ps-surface--bordered{% endif %}">
     {%- if s.heading != blank -%}
-      <p class="ps-trust__heading">{% render 'ps-icon', name: 'lock' %}<span>{{ s.heading }}</span></p>
+      {%- assign ic = s.heading_icon | default: 'lock' -%}<p class="ps-trust__heading">{% if ic != 'none' %}{% render 'ps-icon', name: ic %}{% endif %}<span>{{ s.heading }}</span></p>
     {%- endif -%}
     {%- if s.show_payment and shop.enabled_payment_types.size > 0 -%}
       <ul class="ps-trust__pay" aria-label="{{ s.payment_label | escape }}">
@@ -20,8 +20,9 @@
       {%- for i in (1..12) -%}
         {%- capture text_key -%}point_{{ i }}{%- endcapture -%}
         {%- capture icon_key -%}point_icon_{{ i }}{%- endcapture -%}
+        {%- capture l -%}point_link_{{ i }}{%- endcapture -%}
         {%- if s[text_key] != blank -%}
-          <li class="ps-trust__point">{% render 'ps-icon', name: s[icon_key] %}<span>{{ s[text_key] }}</span></li>
+          <li class="ps-trust__point">{% render 'ps-icon', name: s[icon_key] %}<span>{% if s[l] != blank %}<a class="ps-trust__a" href="{{ s[l] }}">{{ s[text_key] }}</a>{% else %}{{ s[text_key] }}{% endif %}</span></li>
         {%- endif -%}
       {%- endfor -%}
     {%- endcapture -%}

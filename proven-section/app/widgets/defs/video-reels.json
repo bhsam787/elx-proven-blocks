@@ -121,6 +121,12 @@
       "info": "Videos only start loading on hover or when opened, so the page stays fast. Off for shoppers who ask for less motion."
     },
     {
+      "type": "checkbox",
+      "id": "show_play",
+      "label": "Show the play icon on each video",
+      "default": true
+    },
+    {
       "type": "header",
       "content": "Player"
     },
@@ -146,6 +152,20 @@
       "id": "added_label",
       "label": "After adding",
       "default": "Added to cart"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Sold out",
+      "default": "Sold out",
+      "info": "On the button, and after sold-out options in the menu."
+    },
+    {
+      "type": "text",
+      "id": "count_label",
+      "label": "Video counter",
+      "default": "{n} / {total}",
+      "info": "In the player. {n}: this video, {total}: how many."
     },
     {
       "type": "paragraph",

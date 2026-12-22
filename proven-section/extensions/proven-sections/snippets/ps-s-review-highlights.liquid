@@ -1,5 +1,13 @@
 {%- capture ps_star -%}<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.6l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>{%- endcapture -%}
 {%- capture ps_stars -%}{{ ps_star }}{{ ps_star }}{{ ps_star }}{{ ps_star }}{{ ps_star }}{%- endcapture -%}
+{%- liquid
+assign q = s.quote_marks | default: '“”'
+if q == 'none'
+assign q = ''
+endif
+assign qo = q | slice: 0
+assign qc = q | slice: 1
+-%}
 <div
   class="ps ps-reviews ps-reviews--{{ s.look | default: 'classic' }}"
   id="ps-{{ block.id }}"
@@ -23,7 +31,7 @@
           </span>
           <span class="ps-reviews__count ps-muted">
             {{ s.rating_text }}
-            {%- if s.source_label != blank %} · <strong>{{ s.source_label }}</strong>{% endif -%}
+            {%- if s.source_label != blank %} {{ s.source_sep | default: '·' }} <strong>{{ s.source_label }}</strong>{% endif -%}
           </span>
         </span>
       </div>
@@ -38,12 +46,12 @@
         {%- capture a_key -%}avatar_{{ i }}{%- endcapture -%}
         {%- if s[q_key] != blank -%}
           {%- assign stars = s[r_key] -%}
-          <li class="ps-reviews__card ps-surface{% if s.show_border %} ps-surface--bordered{% endif %}">
+          <li class="ps-reviews__card ps-surface{% if s.show_border %} ps-surface--bordered{% endif %}" data-q="{{ qo }}">
             <span class="ps-stars" style="--ps-fill: {{ stars | times: 20 }}%;" role="img" aria-label="{{ stars }} out of 5 stars">
               <span class="ps-stars__base">{{ ps_stars }}</span>
               <span class="ps-stars__fill">{{ ps_stars }}</span>
             </span>
-            <blockquote class="ps-reviews__quote">“{{ s[q_key] }}”</blockquote>
+            <blockquote class="ps-reviews__quote">{{ qo }}{{ s[q_key] }}{{ qc }}</blockquote>
             <div class="ps-reviews__author">
               {%- if s[a_key] != blank -%}
                 <img class="ps-reviews__avatar ps-reviews__avatar--img" src="{{ s[a_key] }}" width="68" height="68" alt="" loading="lazy">
@@ -55,7 +63,7 @@
                 {%- if s[m_key] != blank -%}<span class="ps-muted">{{ s[m_key] }}</span>{%- endif -%}
               </span>
               {%- if s.show_verified -%}
-                <span class="ps-reviews__verified">{% render 'ps-icon', name: 'badge-check' %}{{ s.verified_label }}</span>
+                {%- assign ic = s.verified_icon | default: 'badge-check' -%}<span class="ps-reviews__verified">{% if ic != 'none' %}{% render 'ps-icon', name: ic %}{% endif %}{{ s.verified_label }}</span>
               {%- endif -%}
             </div>
           </li>
@@ -63,7 +71,7 @@
       {%- endfor -%}
     </ul>
     {%- if s.link_label != blank and s.link_url != blank -%}
-      <a class="ps-reviews__link" href="{{ s.link_url }}">{{ s.link_label }} {% render 'ps-icon', name: 'arrow-right' %}</a>
+      <a class="ps-reviews__link" href="{{ s.link_url }}">{{ s.link_label }} {% assign ic = s.link_icon | default: 'arrow-right' %}{% if ic != 'none' %}{% render 'ps-icon', name: ic %}{% endif %}</a>
     {%- endif -%}
   </div>
 </div>

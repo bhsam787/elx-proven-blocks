@@ -65,6 +65,38 @@
       "info": "A support slider and a 1-to-5 drops scale both won our tests."
     },
     {
+      "type": "select",
+      "id": "cell_icon",
+      "label": "Drop icon",
+      "options": [
+        {
+          "value": "drop",
+          "label": "Drop"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        }
+      ],
+      "default": "drop",
+      "info": "The 5 shapes of the Drops style.",
+      "show_if": {
+        "style": "drops"
+      }
+    },
+    {
       "type": "checkbox",
       "id": "show_ends",
       "label": "Show the low and high end labels (segments and slider)",

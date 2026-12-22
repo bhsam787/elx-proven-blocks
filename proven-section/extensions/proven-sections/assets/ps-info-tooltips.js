@@ -35,6 +35,8 @@
       ruler: '<rect x="2.8" y="8" width="18.4" height="8" rx="1.5"/><path d="M6.5 8v3M10 8v4.2M13.5 8v3M17 8v4.2"/>',
       x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
       info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/>',
+      plus: '<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>',
+      question: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6M12 16.8v.2"/>',
     };
     const icon = (name, cls = "ps-icon") =>
       PS.iconImg(name, cls) || `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${
@@ -42,7 +44,7 @@
       }</svg>`;
 
     const items = Array.from({ length: 12 }, (_, i) => i + 1)
-      .map((i) => ({ icon: s[`icon_${i}`], label: s[`label_${i}`] || "", text: s[`text_${i}`] || "" }))
+      .map((i) => ({ icon: s[`icon_${i}`], label: s[`label_${i}`] || "", text: s[`text_${i}`] || "", link: s[`link_${i}`] || "" }))
       .filter((m) => m.label);
     if (!items.length) return;
 
@@ -56,13 +58,15 @@
             ? `<button type="button" class="ps-tip__term" aria-expanded="false" aria-controls="${base}-tip-${i}" data-i="${i}">`
             : `<span class="ps-tip__term">`
         }${s.show_icons !== false ? icon(m.icon) : ""}<span class="ps-tip__label">${esc(m.label)}</span>${
-          m.text ? icon("info", "ps-tip__i") : ""
+          m.text && s.info_icon !== "none" ? icon(s.info_icon || "info", "ps-tip__i") : ""
         }${m.text ? "</button>" : "</span>"}</li>`,
       )
       .join("")}</ul>${items
       .map((m, i) =>
         m.text
-          ? `<div class="ps-tip__pop" id="${base}-tip-${i}" hidden><p><b>${esc(m.label)}:</b> ${esc(m.text)}</p><button type="button" class="ps-tip__x" aria-label="Close">${icon("x", "ps-tip__xi")}</button></div>`
+          ? `<div class="ps-tip__pop" id="${base}-tip-${i}" hidden><p>${s.pop_term === false ? "" : `<b>${esc(m.label)}:</b> `}${esc(m.text)}${
+              m.link && s.link_label ? ` <a class="ps-tip__link" href="${esc(m.link)}">${esc(s.link_label)}</a>` : ""
+            }</p><button type="button" class="ps-tip__x" aria-label="Close">${icon("x", "ps-tip__xi")}</button></div>`
           : "",
       )
       .join("")}`;

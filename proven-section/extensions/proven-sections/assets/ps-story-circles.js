@@ -14,6 +14,7 @@
   el.classList.add("ps-cir", `ps-cir--${s.size || "medium"}`, `ps-cir--r-${ring}`, `ps-cir--a-${s.align === "left" ? "left" : "center"}`, `ps-cir--fit-${s.image_fit === "contain" ? "contain" : "cover"}`);
   if (s.ring_color_1) el.style.setProperty("--ps-cir-c1", s.ring_color_1);
   if (s.ring_color_2) el.style.setProperty("--ps-cir-c2", s.ring_color_2);
+  if (s.tile_arrow != null) el.style.setProperty("--ps-cir-arrow", JSON.stringify(String(s.tile_arrow)));
   if (!items.length) {
     if (ctx.design || PS.preview) el.innerHTML = `<p class="ps-cir__empty">Add circles with a photo and a label in the ELX - Proven Section app.</p>`;
     return;

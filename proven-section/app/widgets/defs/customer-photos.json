@@ -96,6 +96,31 @@
       "info": "Only use it if these are real buyers. Blank: hidden."
     },
     {
+      "type": "select",
+      "id": "quote_marks",
+      "label": "Quote marks",
+      "options": [
+        {
+          "value": "curly",
+          "label": "“ ”"
+        },
+        {
+          "value": "angle",
+          "label": "« »"
+        },
+        {
+          "value": "low",
+          "label": "„ “"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "curly",
+      "info": "Around what customers said."
+    },
+    {
       "type": "text",
       "id": "shop_label",
       "label": "\"Shop this\" link text",

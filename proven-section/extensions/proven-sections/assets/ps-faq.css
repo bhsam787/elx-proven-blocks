@@ -440,11 +440,18 @@
   flex-wrap: wrap;
   overflow: visible;
 }
-@container (max-width: 600px) {
-  .ps-faq__topics--tabs {
-    padding-right: 28px;
-    mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
-  }
+/* Edge fades when the topic row scrolls (set in JS). */
+.ps-faq__topics.is-fade-r {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+}
+.ps-faq__topics.is-fade-l {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px);
+  mask-image: linear-gradient(90deg, transparent, #000 40px);
+}
+.ps-faq__topics.is-fade-l.is-fade-r {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
 }
 
 /* Design styles (look) */
@@ -695,7 +702,7 @@
   padding: 18px;
 }
 .ps-js.ps-faq.ps-look--tiles .ps-faq__toggle::before {
-  content: "?";
+  content: var(--ps-faq-q, "?");
   display: grid;
   place-items: center;
   width: 40px;
@@ -738,4 +745,15 @@
   .ps-js.ps-faq.ps-look--chat .ps-faq__toggle {
     transition: none;
   }
+}
+/* Numbering setting (01 default / 1 / none) and a per-question "Number" text. */
+.ps-js.ps-faq.ps-look--numbered.ps-faq--n-plain .ps-faq__toggle::before {
+  content: counter(ps-faq-n);
+}
+.ps-js.ps-faq.ps-look--numbered .ps-faq__toggle[data-n]::before,
+.ps-js.ps-faq.ps-look--tiles .ps-faq__toggle[data-n]::before {
+  content: attr(data-n);
+}
+.ps-js.ps-faq.ps-look--numbered.ps-faq--n-none .ps-faq__toggle:not([data-n])::before {
+  display: none;
 }

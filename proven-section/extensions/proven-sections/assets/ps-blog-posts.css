@@ -168,7 +168,7 @@
   letter-spacing: 0.02em;
 }
 .ps-blog__meta span:not(:last-child)::after {
-  content: "·";
+  content: var(--ps-blog-sep, "·");
   margin: 0 8px;
 }
 .ps-blog__title {
@@ -557,6 +557,8 @@
   line-height: 0.9;
   -webkit-text-stroke: 1.5px var(--ps-accent);
 }
+.ps-blog.ps-blog.ps-look--numbered.ps-num--1 .ps-blog__card::before { content: counter(ps-blog-n); }
+.ps-blog.ps-blog.ps-look--numbered.ps-num--none .ps-blog__card::before { content: none; }
 .ps-blog.ps-blog.ps-look--numbered .ps-blog__item .ps-blog__media {
   order: 2;
   aspect-ratio: 16 / 9;

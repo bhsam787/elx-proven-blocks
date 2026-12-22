@@ -64,8 +64,95 @@
     {
       "type": "checkbox",
       "id": "show_icon",
-      "label": "Show truck icon",
+      "label": "Show icon",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "default": "truck",
+      "show_if": {
+        "show_icon": true
+      }
     },
     {
       "type": "header",

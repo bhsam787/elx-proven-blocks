@@ -30,7 +30,8 @@
       award: '<circle cx="12" cy="9" r="5.5"/><path d="m8.6 13.4-1.6 7.1 5-2.6 5 2.6-1.6-7.1"/>',
       fire: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.4 3.5-8.3.4 2 1.4 3 2.4 3.6C11.3 7 12.6 4.6 15 3c-.3 2.9.9 4.9 2.2 6.6 1 1.4 1.8 3 1.8 5.1 0 3.7-3.1 6.3-7 6.3Z"/>',
     };
-    const icon = (!last && PS.iconImg(s.icon)) || `<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[last ? "clock" : s.icon] || ICONS.sparkle}</svg>`;
+    const ico = last ? s.last_icon || "clock" : s.icon;
+    const icon = PS.iconImg(ico) || `<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[ico] || ICONS.sparkle}</svg>`;
     const label = text(last ? s.last_label : s.label);
     const line = text(last ? s.last_line : s.line);
     el.innerHTML = `<div class="ps-ltd__box">

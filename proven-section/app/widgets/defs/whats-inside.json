@@ -69,6 +69,68 @@
       "default": "grid"
     },
     {
+      "type": "select",
+      "id": "numbering",
+      "label": "Numbering",
+      "options": [
+        {
+          "value": "lead",
+          "label": "01, 02, 03"
+        },
+        {
+          "value": "plain",
+          "label": "1, 2, 3"
+        },
+        {
+          "value": "none",
+          "label": "No numbers"
+        }
+      ],
+      "default": "lead",
+      "info": "The numbers beside each item in the Packing list and Feature rows layouts.",
+      "show_if": {
+        "look": [
+          "packing",
+          "zigzag"
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "id": "qty_format",
+      "label": "Quantity",
+      "default": "{qty}×",
+      "info": "{qty}: the quantity you enter per item, e.g. “{qty} pcs”."
+    },
+    {
+      "type": "select",
+      "id": "item_icon",
+      "label": "Icon for items without a picture",
+      "options": [
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        }
+      ],
+      "default": "box"
+    },
+    {
       "type": "header",
       "content": "Item 1"
     },
@@ -78,6 +140,18 @@
       "label": "Name",
       "default": "Merino hoodie",
       "info": "Blank: this item is hidden."
+    },
+    {
+      "type": "text",
+      "id": "marker_1",
+      "label": "Number",
+      "info": "Replaces this item's automatic number (Packing list, Feature rows), e.g. “A”. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "packing",
+          "zigzag"
+        ]
+      }
     },
     {
       "type": "text",
@@ -110,6 +184,18 @@
     },
     {
       "type": "text",
+      "id": "marker_2",
+      "label": "Number",
+      "info": "Replaces this item's automatic number (Packing list, Feature rows), e.g. “A”. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "packing",
+          "zigzag"
+        ]
+      }
+    },
+    {
+      "type": "text",
       "id": "qty_2",
       "label": "Quantity (optional)",
       "default": ""
@@ -134,6 +220,18 @@
       "id": "name_3",
       "label": "Name",
       "default": "Care card"
+    },
+    {
+      "type": "text",
+      "id": "marker_3",
+      "label": "Number",
+      "info": "Replaces this item's automatic number (Packing list, Feature rows), e.g. “A”. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "packing",
+          "zigzag"
+        ]
+      }
     },
     {
       "type": "text",
@@ -164,6 +262,18 @@
     },
     {
       "type": "text",
+      "id": "marker_4",
+      "label": "Number",
+      "info": "Replaces this item's automatic number (Packing list, Feature rows), e.g. “A”. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "packing",
+          "zigzag"
+        ]
+      }
+    },
+    {
+      "type": "text",
       "id": "qty_4",
       "label": "Quantity (optional)",
       "default": ""
@@ -188,6 +298,18 @@
       "id": "name_5",
       "label": "Name",
       "default": ""
+    },
+    {
+      "type": "text",
+      "id": "marker_5",
+      "label": "Number",
+      "info": "Replaces this item's automatic number (Packing list, Feature rows), e.g. “A”. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "packing",
+          "zigzag"
+        ]
+      }
     },
     {
       "type": "text",
@@ -218,6 +340,18 @@
     },
     {
       "type": "text",
+      "id": "marker_6",
+      "label": "Number",
+      "info": "Replaces this item's automatic number (Packing list, Feature rows), e.g. “A”. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "packing",
+          "zigzag"
+        ]
+      }
+    },
+    {
+      "type": "text",
       "id": "qty_6",
       "label": "Quantity (optional)",
       "default": ""
@@ -242,6 +376,18 @@
       "id": "name_7",
       "label": "Name",
       "default": ""
+    },
+    {
+      "type": "text",
+      "id": "marker_7",
+      "label": "Number",
+      "info": "Replaces this item's automatic number (Packing list, Feature rows), e.g. “A”. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "packing",
+          "zigzag"
+        ]
+      }
     },
     {
       "type": "text",
@@ -272,6 +418,18 @@
     },
     {
       "type": "text",
+      "id": "marker_8",
+      "label": "Number",
+      "info": "Replaces this item's automatic number (Packing list, Feature rows), e.g. “A”. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "packing",
+          "zigzag"
+        ]
+      }
+    },
+    {
+      "type": "text",
       "id": "qty_8",
       "label": "Quantity (optional)",
       "default": ""
@@ -295,6 +453,18 @@
       "type": "text",
       "id": "name_9",
       "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "marker_9",
+      "label": "Number",
+      "info": "Replaces this item's automatic number (Packing list, Feature rows), e.g. “A”. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "packing",
+          "zigzag"
+        ]
+      }
     },
     {
       "type": "text",
@@ -322,6 +492,18 @@
     },
     {
       "type": "text",
+      "id": "marker_10",
+      "label": "Number",
+      "info": "Replaces this item's automatic number (Packing list, Feature rows), e.g. “A”. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "packing",
+          "zigzag"
+        ]
+      }
+    },
+    {
+      "type": "text",
       "id": "qty_10",
       "label": "Quantity (optional)"
     },
@@ -346,6 +528,18 @@
     },
     {
       "type": "text",
+      "id": "marker_11",
+      "label": "Number",
+      "info": "Replaces this item's automatic number (Packing list, Feature rows), e.g. “A”. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "packing",
+          "zigzag"
+        ]
+      }
+    },
+    {
+      "type": "text",
       "id": "qty_11",
       "label": "Quantity (optional)"
     },
@@ -367,6 +561,18 @@
       "type": "text",
       "id": "name_12",
       "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "marker_12",
+      "label": "Number",
+      "info": "Replaces this item's automatic number (Packing list, Feature rows), e.g. “A”. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "packing",
+          "zigzag"
+        ]
+      }
     },
     {
       "type": "text",

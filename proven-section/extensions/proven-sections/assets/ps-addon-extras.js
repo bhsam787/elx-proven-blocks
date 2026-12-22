@@ -116,7 +116,7 @@ async function render(el, data, PS) {
   const paint = () => {
     const n = self.picked().length;
     const total = q(".ps-addon__total");
-    if (total) total.innerHTML = n ? `<span>${esc(s.total_label || "Extras")} (${n})</span><b>+${money(sum())}</b>` : "";
+    if (total) total.innerHTML = n ? `<span>${(s.total_label || "Extras").includes("{count}") ? PS.fill(s.total_label, { count: n }) : `${esc(s.total_label || "Extras")} (${n})`}</span><b>${PS.fill(s.total_amount || "+{amount}", { amount: PS.money(sum(), ctx) })}</b>` : "";
     if (btn && !btn.dataset.busy) {
       btn.disabled = !n;
       btn.innerHTML = `<span>${PS.fill(s.button_label || "Add selected ({count})", { count: n })}</span>${n ? `<b>${money(sum())}</b>` : ""}`;

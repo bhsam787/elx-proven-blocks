@@ -113,8 +113,8 @@ const MANUAL = {
   "store-rating": { scorecard: ["side"], split: ["side"], capsule: ["side"] },
   "text-marquee": { ribbon: ["row2_style"], chips: ["row2_style"], capsule: ["row2_style"] },
   "video-spotlight": { overlay: ["layout"], cinema: ["layout"], reel: ["aspect"] },
-  "whats-inside": { zigzag: ["layout"] },
-  "why-loved": { bento: ["ratio"] },
+  "whats-inside": { zigzag: ["layout"], unboxing: ["show_border"] },
+  "why-loved": { bento: ["ratio"], split: ["layout", "ratio"], swipe: ["ratio"] },
 };
 for (const [type, looks] of Object.entries(MANUAL))
   for (const [look, ids] of Object.entries(looks)) {

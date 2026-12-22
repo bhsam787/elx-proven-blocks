@@ -61,6 +61,50 @@
       "default": "pill"
     },
     {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "tag"
+    },
+    {
       "type": "checkbox",
       "id": "show_note",
       "label": "Show note below",
@@ -72,6 +116,49 @@
       "label": "Note",
       "default": "Lowest price in the last 30 days",
       "info": "Only use this if it's true: in the EU, sale prices must reference the lowest price of the last 30 days.",
+      "show_if": {
+        "show_note": true
+      }
+    },
+    {
+      "type": "select",
+      "id": "note_icon",
+      "label": "Note icon",
+      "options": [
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "check-circle",
       "show_if": {
         "show_note": true
       }

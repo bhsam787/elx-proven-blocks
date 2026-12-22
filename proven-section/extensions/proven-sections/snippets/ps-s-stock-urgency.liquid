@@ -35,13 +35,13 @@ endcapture
     <p class="ps-stock__line" role="status">
       {%- if s.show_dot -%}<span class="ps-stock__dot" aria-hidden="true"></span>{%- endif -%}
       <span class="ps-stock__low" data-template="{{ s.message | escape }}">{%- assign ps_tok = '{count}' -%}{{ s.message | replace: ps_tok, count_html }}</span>
-      <span class="ps-stock__generic">{% render 'ps-icon', name: 'fire' %}<span>{{ s.generic_message }}</span></span>
+      {%- assign ic = s.generic_icon | default: 'fire' -%}<span class="ps-stock__generic">{% if ic != 'none' %}{% render 'ps-icon', name: ic %}{% endif %}<span>{{ s.generic_message }}</span></span>
     </p>
     {%- if s.show_bar -%}
       <div class="ps-stock__bar" aria-hidden="true"><span style="width: {{ fill }}%"></span></div>
     {%- endif -%}
     {%- if s.show_reserve_note and s.reserve_note != blank -%}
-      <p class="ps-stock__note ps-muted">{% render 'ps-icon', name: 'clock' %}<span>{{ s.reserve_note }}</span></p>
+      {%- assign ic = s.note_icon | default: 'clock' -%}<p class="ps-stock__note ps-muted">{% if ic != 'none' %}{% render 'ps-icon', name: ic %}{% endif %}<span>{{ s.reserve_note }}</span></p>
     {%- endif -%}
   </div>
   <script type="application/json" data-ps-stock-data>

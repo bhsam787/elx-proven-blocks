@@ -31,6 +31,30 @@
     },
     {
       "type": "select",
+      "id": "numbering",
+      "label": "Numbering",
+      "options": [
+        {
+          "value": "01",
+          "label": "01, 02, 03"
+        },
+        {
+          "value": "1",
+          "label": "1, 2, 3"
+        },
+        {
+          "value": "hash",
+          "label": "#1, #2, #3"
+        }
+      ],
+      "default": "01",
+      "info": "The rank in front of each product.",
+      "show_if": {
+        "look": "ranked"
+      }
+    },
+    {
+      "type": "select",
       "id": "content",
       "label": "Show",
       "options": [

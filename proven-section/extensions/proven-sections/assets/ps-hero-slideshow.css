@@ -535,3 +535,9 @@
   .ps-hs.ps-look--caption .ps-hs__dots { margin: 0; }
   .ps-hs.ps-look--caption .ps-hs__btn { flex: 1 1 auto; }
 }
+/* Optional phone-only headline / text. */
+.ps-hs .ps-pm { display: none; }
+@media (max-width: 749px) {
+  .ps-hs .ps-pd { display: none; }
+  .ps-hs .ps-pm { display: inline; }
+}

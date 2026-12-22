@@ -60,6 +60,26 @@
       "info": "One per line, 3 to 5 short lines. Blank: no list."
     },
     {
+      "type": "select",
+      "id": "highlight_marker",
+      "label": "Highlight marker",
+      "options": [
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "dot",
+          "label": "Dot"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "check"
+    },
+    {
       "type": "checkbox",
       "id": "show_description",
       "label": "Show the start of the product description",
@@ -143,6 +163,13 @@
       "id": "added_label",
       "label": "After adding",
       "default": "Added to your cart"
+    },
+    {
+      "type": "text",
+      "id": "added_mark",
+      "label": "Mark on the button after adding",
+      "default": "✓",
+      "info": "Shown before the Added text on the button. Clear it for none."
     },
     {
       "type": "text",

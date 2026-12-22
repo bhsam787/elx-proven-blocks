@@ -112,6 +112,12 @@
       "info": "Blank: no dot."
     },
     {
+      "type": "text",
+      "id": "marker_1",
+      "label": "Dot label",
+      "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
+    },
+    {
       "type": "range",
       "id": "x_1",
       "label": "Position across",
@@ -139,6 +145,12 @@
       "type": "product",
       "id": "product_2",
       "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "marker_2",
+      "label": "Dot label",
+      "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
     },
     {
       "type": "range",
@@ -170,6 +182,12 @@
       "label": "Product"
     },
     {
+      "type": "text",
+      "id": "marker_3",
+      "label": "Dot label",
+      "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
+    },
+    {
       "type": "range",
       "id": "x_3",
       "label": "Position across",
@@ -197,6 +215,12 @@
       "type": "product",
       "id": "product_4",
       "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "marker_4",
+      "label": "Dot label",
+      "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
     },
     {
       "type": "range",
@@ -228,6 +252,12 @@
       "label": "Product"
     },
     {
+      "type": "text",
+      "id": "marker_5",
+      "label": "Dot label",
+      "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
+    },
+    {
       "type": "range",
       "id": "x_5",
       "label": "Position across",
@@ -255,6 +285,12 @@
       "type": "product",
       "id": "product_6",
       "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "marker_6",
+      "label": "Dot label",
+      "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
     },
     {
       "type": "range",
@@ -286,6 +322,12 @@
       "label": "Product"
     },
     {
+      "type": "text",
+      "id": "marker_7",
+      "label": "Dot label",
+      "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
+    },
+    {
       "type": "range",
       "id": "x_7",
       "label": "Position across",
@@ -313,6 +355,12 @@
       "type": "product",
       "id": "product_8",
       "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "marker_8",
+      "label": "Dot label",
+      "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
     },
     {
       "type": "range",
@@ -344,6 +392,12 @@
       "label": "Product"
     },
     {
+      "type": "text",
+      "id": "marker_9",
+      "label": "Dot label",
+      "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
+    },
+    {
       "type": "range",
       "id": "x_9",
       "label": "Position across",
@@ -371,6 +425,12 @@
       "type": "product",
       "id": "product_10",
       "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "marker_10",
+      "label": "Dot label",
+      "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
     },
     {
       "type": "range",
@@ -402,6 +462,12 @@
       "label": "Product"
     },
     {
+      "type": "text",
+      "id": "marker_11",
+      "label": "Dot label",
+      "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
+    },
+    {
       "type": "range",
       "id": "x_11",
       "label": "Position across",
@@ -429,6 +495,12 @@
       "type": "product",
       "id": "product_12",
       "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "marker_12",
+      "label": "Dot label",
+      "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
     },
     {
       "type": "range",
@@ -464,7 +536,8 @@
       "type": "text",
       "id": "add_all_label",
       "label": "Add all button",
-      "default": "Add all to cart"
+      "default": "Add all to cart",
+      "info": "{total}: the price of all products. Without it the total is added after a dot."
     },
     {
       "type": "text",

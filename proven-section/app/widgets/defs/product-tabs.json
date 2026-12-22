@@ -174,9 +174,29 @@
     },
     {
       "type": "text",
+      "id": "add_symbol",
+      "label": "Sign before the button text",
+      "default": "+",
+      "info": "Blank: none.",
+      "show_if": {
+        "show_add": true
+      }
+    },
+    {
+      "type": "text",
       "id": "added_label",
       "label": "Added text",
       "default": "Added"
+    },
+    {
+      "type": "text",
+      "id": "added_symbol",
+      "label": "Sign before the added text",
+      "default": "✓",
+      "info": "Blank: none.",
+      "show_if": {
+        "show_add": true
+      }
     },
     {
       "type": "text",

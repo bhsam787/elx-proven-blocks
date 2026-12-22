@@ -481,3 +481,7 @@
     transform: none;
   }
 }
+/* The big quote mark follows "Quote marks" (none: no mark). */
+.ps-reviews--spotlight .ps-reviews__card[data-q]:first-child::before {
+  content: attr(data-q);
+}

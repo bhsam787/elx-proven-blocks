@@ -322,3 +322,7 @@
   width: min(520px, 100%);
   margin-inline: auto;
 }
+/* Capsule: "Arrow after the button text" switched off. */
+.ps-sticky--noarr .ps-sticky__btn::after {
+  content: none;
+}

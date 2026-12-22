@@ -184,10 +184,13 @@ const IGNORED: Record<string, Record<string, string[]>> = {
     "reel": ["aspect"],
   },
   "whats-inside": {
+    "unboxing": ["show_border"],
     "zigzag": ["layout"],
   },
   "why-loved": {
     "bento": ["ratio"],
+    "split": ["layout","ratio"],
+    "swipe": ["ratio"],
   },
 };
 

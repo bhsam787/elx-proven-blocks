@@ -128,7 +128,7 @@
           <span class="ps-icon-badge">${PS.iconImg(s.icon) || svg(icon)}</span>
           <p class="ps-optg__text">${
             note
-              ? `<strong class="ps-optg__value">${PS.esc(current)}</strong><span class="ps-optg__sep" aria-hidden="true"> · </span>${PS.esc(note)}`
+              ? `<strong class="ps-optg__value">${PS.esc(current)}</strong><span class="ps-optg__sep" aria-hidden="true"> ${PS.esc(s.separator ?? "·")} </span>${PS.esc(note)}`
               : `<span class="ps-muted">${PS.esc(s.empty_text || "")}</span>`
           }</p>
         </div>

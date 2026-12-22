@@ -223,6 +223,16 @@
     },
     {
       "type": "text",
+      "id": "marker_1",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown on the photo in the Film strip layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "film"
+      }
+    },
+    {
+      "type": "text",
       "id": "alt_1",
       "label": "Photo description (for screen readers)",
       "default": "",
@@ -254,6 +264,16 @@
       "id": "label_2",
       "label": "Tag (optional)",
       "default": ""
+    },
+    {
+      "type": "text",
+      "id": "marker_2",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown on the photo in the Film strip layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "film"
+      }
     },
     {
       "type": "text",
@@ -290,6 +310,16 @@
     },
     {
       "type": "text",
+      "id": "marker_3",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown on the photo in the Film strip layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "film"
+      }
+    },
+    {
+      "type": "text",
       "id": "alt_3",
       "label": "Photo description (for screen readers)",
       "default": ""
@@ -320,6 +350,16 @@
       "id": "label_4",
       "label": "Tag (optional)",
       "default": "Gift idea"
+    },
+    {
+      "type": "text",
+      "id": "marker_4",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown on the photo in the Film strip layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "film"
+      }
     },
     {
       "type": "text",
@@ -356,6 +396,16 @@
     },
     {
       "type": "text",
+      "id": "marker_5",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown on the photo in the Film strip layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "film"
+      }
+    },
+    {
+      "type": "text",
       "id": "alt_5",
       "label": "Photo description (for screen readers)",
       "default": ""
@@ -386,6 +436,16 @@
       "id": "label_6",
       "label": "Tag (optional)",
       "default": ""
+    },
+    {
+      "type": "text",
+      "id": "marker_6",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown on the photo in the Film strip layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "film"
+      }
     },
     {
       "type": "text",
@@ -422,6 +482,16 @@
     },
     {
       "type": "text",
+      "id": "marker_7",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown on the photo in the Film strip layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "film"
+      }
+    },
+    {
+      "type": "text",
       "id": "alt_7",
       "label": "Photo description (for screen readers)",
       "default": ""
@@ -455,6 +525,16 @@
     },
     {
       "type": "text",
+      "id": "marker_8",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown on the photo in the Film strip layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "film"
+      }
+    },
+    {
+      "type": "text",
       "id": "alt_8",
       "label": "Photo description (for screen readers)",
       "default": ""
@@ -482,6 +562,16 @@
       "type": "text",
       "id": "label_9",
       "label": "Tag (optional)"
+    },
+    {
+      "type": "text",
+      "id": "marker_9",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown on the photo in the Film strip layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "film"
+      }
     },
     {
       "type": "text",
@@ -514,6 +604,16 @@
     },
     {
       "type": "text",
+      "id": "marker_10",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown on the photo in the Film strip layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "film"
+      }
+    },
+    {
+      "type": "text",
       "id": "alt_10",
       "label": "Photo description (for screen readers)"
     },
@@ -543,6 +643,16 @@
     },
     {
       "type": "text",
+      "id": "marker_11",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown on the photo in the Film strip layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "film"
+      }
+    },
+    {
+      "type": "text",
       "id": "alt_11",
       "label": "Photo description (for screen readers)"
     },
@@ -569,6 +679,16 @@
       "type": "text",
       "id": "label_12",
       "label": "Tag (optional)"
+    },
+    {
+      "type": "text",
+      "id": "marker_12",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown on the photo in the Film strip layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "film"
+      }
     },
     {
       "type": "text",

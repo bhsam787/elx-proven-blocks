@@ -56,6 +56,43 @@
       "default": "Tested and certified"
     },
     {
+      "type": "select",
+      "id": "seal_icon",
+      "label": "Symbol in the drawn seals",
+      "options": [
+        {
+          "value": "check",
+          "label": "Tick"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "check",
+      "info": "Seals without their own image are drawn with this symbol."
+    },
+    {
       "type": "checkbox",
       "id": "popovers",
       "label": "Explain each seal on tap (“What does this mean?”)",

@@ -318,3 +318,14 @@
   background: var(--ps-accent);
   color: var(--ps-accent-ink);
 }
+/* Numbering setting (List layout) */
+.ps-rv.ps-look--list.ps-rv--n-plain .ps-rv__item::before {
+  content: counter(ps-rv-n);
+}
+.ps-rv.ps-look--list.ps-rv--n-none .ps-rv__item {
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-areas: "m t a" "m p a";
+}
+.ps-rv.ps-look--list.ps-rv--n-none .ps-rv__item::before {
+  content: none;
+}

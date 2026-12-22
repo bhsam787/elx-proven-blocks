@@ -36,6 +36,30 @@
       "default": "Added to your cart"
     },
     {
+      "type": "select",
+      "id": "icon",
+      "label": "Headline icon",
+      "options": [
+        {
+          "value": "check",
+          "label": "Tick"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "check"
+    },
+    {
       "type": "text",
       "id": "cheer",
       "label": "Cheering line",

@@ -31,7 +31,10 @@
       const [r, g, b] = m.slice(1).map((x) => parseInt(x, 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
       return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.4;
     };
-    const ARROW = '<svg class="ps-off__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg>';
+    if (s.watermark != null) el.style.setProperty("--ps-off-wm", JSON.stringify(String(s.watermark)));
+    const AP = { arrow: "M4.5 12h15M13.5 6l6 6-6 6", cart: "M3 4h2.2l2.2 11h10.2l2-7.6H6.3M9 19h.01M17 19h.01", tag: "M3.5 12.5V4.5h8l8.5 8.5-8 8z M8 8.5h.01" };
+    const ai = s.arrow_icon || "arrow";
+    const ARROW = ai === "none" ? "" : PS.iconImg(ai, "ps-off__arrow") || `<svg class="ps-off__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${AP[ai] || AP.arrow}"/></svg>`;
     el.innerHTML = `<div class="ps-off__box">
       ${text(s.heading) ? `<h2 class="ps-off__heading ps-heading">${esc(s.heading)}</h2>` : ""}
       ${text(s.subheading) ? `<p class="ps-off__sub ps-muted">${esc(s.subheading)}</p>` : ""}

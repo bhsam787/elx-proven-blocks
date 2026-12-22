@@ -77,6 +77,39 @@
     },
     {
       "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "check",
+          "label": "Tick"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "check",
+      "info": "The small icon in front of the message. The tick draws itself with the Tick mark animation."
+    },
+    {
+      "type": "select",
       "id": "position",
       "label": "Position",
       "options": [

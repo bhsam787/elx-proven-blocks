@@ -64,10 +64,12 @@
     const left = Math.max(0, nextCutoff.getTime() - now.getTime());
     const hours = Math.floor(left / 36e5);
     const minutes = Math.floor((left % 36e5) / 6e4);
-    const countdown = hours >= 24 ? `${Math.floor(hours / 24)}d ${hours % 24}h` : `${hours}h ${minutes}m`;
+    const fill = (t, map) => t.replace(/\{(\w+)\}/g, (m, k) => (k in map ? map[k] : m));
+    const d = root.dataset;
+    const countdown = escape(hours >= 24 ? fill(d.fd || "{d}d {h}h", { d: Math.floor(hours / 24), h: hours % 24 }) : fill(d.fh || "{h}h {m}m", { h: hours, m: minutes }));
     // Each date stays on one line (phones wrapped "Mon, Dec" / "7").
     const day = (date) => `<span class="ps-delivery__date">${escape(fmt.format(date))}</span>`;
-    const range = min === max ? day(first) : `${day(first)} – ${day(last)}`;
+    const range = min === max ? day(first) : escape(d.fr || "{first} – {last}").split("{first}").join(day(first)).split("{last}").join(day(last));
 
     const text = root.querySelector("[data-ps-delivery-text]");
     const template = text?.dataset.template || "";

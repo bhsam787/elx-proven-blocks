@@ -103,6 +103,38 @@
       "default": "Added"
     },
     {
+      "type": "text",
+      "id": "add_symbol",
+      "label": "Symbol on the add button",
+      "default": "+",
+      "info": "A short sign before the button text. Blank: +",
+      "show_if": {
+        "show_add": true
+      }
+    },
+    {
+      "type": "text",
+      "id": "added_symbol",
+      "label": "Symbol once added",
+      "info": "Replaces the + after adding, in the Outfit board and Editorial side layouts. Blank: ✓",
+      "show_if": {
+        "show_add": true,
+        "look": [
+          "board",
+          "editorial"
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "id": "join_symbol",
+      "label": "Sign between products",
+      "info": "Shown between the products in the Bundle row layout. Blank: +",
+      "show_if": {
+        "look": "bundle"
+      }
+    },
+    {
       "type": "header",
       "content": "Style"
     },

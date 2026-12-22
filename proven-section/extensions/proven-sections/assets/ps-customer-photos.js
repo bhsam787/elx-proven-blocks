@@ -32,7 +32,7 @@
       });
     }
     PS.tokens(el, s);
-    el.classList.add("ps-ugc", `ps-ugc--${s.layout === "grid" ? "grid" : "strip"}`, `ps-ugc--cap-${s.captions || "below"}`);
+    el.classList.add("ps-ugc", `ps-ugc--${s.layout === "grid" ? "grid" : "strip"}`, `ps-ugc--cap-${s.captions || "below"}`, `ps-qm--${s.quote_marks || "curly"}`);
     if (!photos.length) {
       if (ctx.design || PS.preview) el.innerHTML = `<p class="ps-ugc__empty">Add your customers' photos ${PS.preview ? "in the Content tab" : "(in the ELX - Proven Section app)"} to show them here.</p>`;
       return;

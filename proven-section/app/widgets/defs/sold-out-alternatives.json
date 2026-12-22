@@ -47,6 +47,35 @@
       "info": "Blank: hidden."
     },
     {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "return",
+          "label": "Swap"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "return",
+      "info": "Beside the heading."
+    },
+    {
       "type": "checkbox",
       "id": "show_options",
       "label": "First show this product's other sizes and colours that are in stock",

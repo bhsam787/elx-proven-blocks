@@ -8,11 +8,12 @@
     const { s, ctx } = data;
     const instant = ctx.design || PS.preview;
     PS.tokens(el, s);
-    el.classList.add("ps-jump");
+    const num = { 1: " ps-jump-n1", none: " ps-jump-n0" }[s.numbering] || "";
+    el.className += ` ps-jump${num}`;
     const max = Math.max(2, Number(s.max_links) || 5);
     const navLabel = PS.esc(s.nav_label || "On this page");
     const topLabel = PS.esc(s.top_label || "Back to top");
-    const UP = '<svg class="ps-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    const UP = `<svg class="ps-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${s.top_icon === "chevron" ? "m6 15 6-6 6 6" : "M12 19V5M5 12l7-7 7 7"}"/></svg>`;
     const visible = (node) =>
       node.getClientRects().length > 0 && (!node.checkVisibility || node.checkVisibility({ checkVisibilityCSS: true }));
     const after = (node) => !!(el.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING);
@@ -101,7 +102,7 @@
     // In place (as in the winning test) and the sticky copy.
     const inline = s.inline !== false;
     if (inline) el.innerHTML = `<nav class="ps-jump__nav" aria-label="${navLabel}">${chips()}</nav>`;
-    const layer = PS.portal(el, `ps-jump-layer ps-look--${s.look || "classic"}`);
+    const layer = PS.portal(el, `ps-jump-layer ps-look--${s.look || "classic"}${num}`);
     const bottom = s.mobile_position === "bottom";
     layer.innerHTML = `<nav class="ps-jump__bar${bottom ? " ps-jump__bar--bottom" : ""}" aria-label="${navLabel}" inert>${chips()}</nav>${
       s.back_to_top ? `<button type="button" class="ps-jump__top${bottom ? " ps-jump__top--raised" : ""}" aria-label="${topLabel}" tabindex="-1">${UP}</button>` : ""

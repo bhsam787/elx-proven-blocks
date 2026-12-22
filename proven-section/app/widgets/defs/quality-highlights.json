@@ -76,6 +76,16 @@
       "default": "Product quality"
     },
     {
+      "type": "text",
+      "id": "separator",
+      "label": "Sign between badges in the subtitle",
+      "default": "·",
+      "info": "Used when the subtitle line is built from your badges. Blank: ·",
+      "show_if": {
+        "layout": "subtitle"
+      }
+    },
+    {
       "type": "header",
       "content": "Badge 1"
     },

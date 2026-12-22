@@ -44,6 +44,30 @@
       "info": "Blank: hidden."
     },
     {
+      "type": "select",
+      "id": "icon",
+      "label": "Link icon",
+      "options": [
+        {
+          "value": "ruler",
+          "label": "Ruler"
+        },
+        {
+          "value": "search",
+          "label": "Magnifier"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "ruler"
+    },
+    {
       "type": "text",
       "id": "result_link",
       "label": "Link after the finder",
@@ -192,6 +216,37 @@
         }
       ],
       "default": "cm"
+    },
+    {
+      "type": "text",
+      "id": "unit_cm",
+      "label": "Centimetres written as",
+      "default": "cm"
+    },
+    {
+      "type": "text",
+      "id": "unit_in",
+      "label": "Inches written as",
+      "default": "in"
+    },
+    {
+      "type": "text",
+      "id": "unit_kg",
+      "label": "Kilograms written as",
+      "default": "kg",
+      "show_if": {
+        "show_finder": true
+      }
+    },
+    {
+      "type": "text",
+      "id": "unit_lb",
+      "label": "Pounds written as",
+      "default": "lb",
+      "show_if": {
+        "show_finder": true
+      },
+      "info": "Unit names on the switch and next to the finder's fields. The numbers stay the same."
     },
     {
       "type": "text",

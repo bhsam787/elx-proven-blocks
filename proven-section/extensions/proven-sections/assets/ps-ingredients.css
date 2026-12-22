@@ -574,6 +574,9 @@
 .ps-js.ps-ing.ps-look--index .ps-ing__item:last-child {
   border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 }
+.ps-js.ps-ing.ps-look--index .ps-ing__item[data-n]::before {
+  content: attr(data-n);
+}
 .ps-js.ps-ing.ps-look--index .ps-ing__item::before {
   content: counter(ps-ing-n, decimal-leading-zero);
   padding-top: 23px;

@@ -69,6 +69,29 @@
       "default": "On this page"
     },
     {
+      "type": "select",
+      "id": "numbering",
+      "label": "Numbers (Index layout)",
+      "options": [
+        {
+          "value": "01",
+          "label": "01, 02, 03"
+        },
+        {
+          "value": "1",
+          "label": "1, 2, 3"
+        },
+        {
+          "value": "none",
+          "label": "No numbers"
+        }
+      ],
+      "default": "01",
+      "show_if": {
+        "look": "index"
+      }
+    },
+    {
       "type": "header",
       "content": "Behaviour"
     },
@@ -113,6 +136,25 @@
       "id": "top_label",
       "label": "Back-to-top button (for screen readers)",
       "default": "Back to top"
+    },
+    {
+      "type": "select",
+      "id": "top_icon",
+      "label": "Back to top icon",
+      "options": [
+        {
+          "value": "arrow",
+          "label": "Arrow"
+        },
+        {
+          "value": "chevron",
+          "label": "Chevron"
+        }
+      ],
+      "default": "arrow",
+      "show_if": {
+        "back_to_top": true
+      }
     },
     {
       "type": "paragraph",

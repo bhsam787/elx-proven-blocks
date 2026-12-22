@@ -313,6 +313,9 @@
   font-weight: 700;
   letter-spacing: 0.08em;
 }
+.ps-ba.ps-look--zigzag .ps-ba__caption[data-m]::before {
+  content: attr(data-m);
+}
 .ps-ba.ps-look--zigzag .ps-ba__pair:not(:has(.ps-ba__caption)) { max-width: var(--ps-ba-max); margin-inline: auto; }
 @container (min-width: 640px) {
   .ps-ba.ps-look--zigzag .ps-ba__pair:has(.ps-ba__caption) { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 5cqi, 64px); }

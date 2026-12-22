@@ -7,7 +7,7 @@
     const { s, ctx } = data;
     PS.tokens(el, s);
     const quiz = s.mode === "quiz";
-    el.classList.add("ps-fnd", `ps-fnd--${quiz ? "quiz" : "tiles"}`);
+    el.classList.add("ps-fnd", `ps-fnd--${quiz ? "quiz" : "tiles"}`, `ps-num--${s.numbering || "a"}`);
     const base = (ctx.routes.root || "/").replace(/\/?$/, "/");
     const KEY = "elx_ps_fnd";
     let touched = false;
@@ -95,7 +95,7 @@
       el.innerHTML = frame(
         `${head()}<div class="ps-fnd__quiz"><div class="ps-fnd__progress" aria-hidden="true">${questions
           .map((_, n) => `<span class="${n <= i ? "is-on" : ""}"></span>`)
-          .join("")}</div><p class="ps-fnd__step ps-muted">${i + 1} / ${questions.length}</p><fieldset class="ps-fnd__q"><legend class="ps-fnd__question ps-heading">${PS.esc(
+          .join("")}</div><p class="ps-fnd__step ps-muted">${PS.fill(s.step_format || "{step} / {total}", { step: i + 1, total: questions.length })}</p><fieldset class="ps-fnd__q"><legend class="ps-fnd__question ps-heading">${PS.esc(
           q,
         )}</legend><div class="ps-fnd__answers">${options
           .map((a, n) => `<button type="button" class="ps-fnd__answer" data-answer="${n}"><span>${PS.esc(a)}</span>${arrow}</button>`)
@@ -189,7 +189,11 @@
     });
 
     const saved = !ctx.design && !PS.preview && results.find((r) => r.n === store() && r.title);
-    if (saved) result(saved);
+    // "Show: Result": the result for everyone's first answer.
+    if (PS.previewState === "result") {
+      answers = questions.map((q) => (+s[`q${q.n}_to_1`] || 1) - 1);
+      result(winner());
+    } else if (saved) result(saved);
     else step();
   },
 ]);

@@ -9,7 +9,7 @@
     const steps = [];
     for (let i = 1; i <= 12; i++) {
       const title = String(s[`title_${i}`] || "").trim();
-      if (title) steps.push({ title, text: String(s[`text_${i}`] || "").trim(), icon: s[`icon_${i}`], img: s[`image_${i}`] || "" });
+      if (title) steps.push({ title, text: String(s[`text_${i}`] || "").trim(), icon: s[`icon_${i}`], img: s[`image_${i}`] || "", num: String(s[`marker_${i}`] || "").trim(), link: String(s[`link_${i}`] || "").trim() });
     }
     if (!steps.length) return;
     PS.tokens(el, s);
@@ -57,9 +57,11 @@
     const mark = (m, i) => {
       if (marker === "image" && m.img) return `<span class="ps-how__marker is-photo"><img src="${esc(m.img)}" alt="" width="96" height="96" loading="lazy"></span>`;
       if (marker === "icon") return `<span class="ps-how__marker is-icon">${PS.iconImg(m.icon) || svg(P[m.icon] || P.check)}</span>`;
-      return `<span class="ps-how__marker">${i + 1}</span>`;
+      return `<span class="ps-how__marker">${esc(num(m, i))}</span>`;
     };
-    const label = (i) => (s.step_label ? `<span class="ps-how__label">${PS.fill(s.step_label, { n: i + 1 })}</span>` : "");
+    // A step's own number, else 1, 2, 3 (or 01, 02 with the "01" style).
+    const num = (m, i) => m.num || (s.numbering === "01" && i < 9 ? "0" : "") + (i + 1);
+    const label = (m, i) => (s.step_label ? `<span class="ps-how__label">${PS.fill(s.step_label, { n: num(m, i) })}</span>` : "");
     const head =
       s.eyebrow || s.heading || s.subheading
         ? `<div class="ps-how__head">${s.eyebrow ? `<p class="ps-how__eyebrow">${esc(s.eyebrow)}</p>` : ""}${
@@ -68,9 +70,7 @@
         : "";
     const btn =
       s.button_label && s.button_link
-        ? `<div class="ps-how__foot"><a class="ps-how__btn" href="${esc(s.button_link)}">${esc(s.button_label)}${svg(
-            '<path d="M4.5 12h15M13.5 6l6 6-6 6"/>',
-          )}</a>${s.button_note ? `<p class="ps-how__note">${esc(s.button_note)}</p>` : ""}</div>`
+        ? `<div class="ps-how__foot"><a class="ps-how__btn" href="${esc(s.button_link)}">${esc(s.button_label)}${s.button_arrow === false ? "" : svg('<path d="M4.5 12h15M13.5 6l6 6-6 6"/>')}</a>${s.button_note ? `<p class="ps-how__note">${esc(s.button_note)}</p>` : ""}</div>`
         : "";
 
     // Steps per row when across: all of them up to 6, else even rows of up to 6.
@@ -80,9 +80,9 @@
       media ? `<div class="ps-how__media">${media}</div>` : ""
     }<ol class="ps-how__list" style="--ps-n:${cols};--ps-c4:${Math.ceil(n / Math.ceil(n / 4))}">${steps
       .map(
-        (m, i) => `<li class="ps-how__step${n > cols && (i + 1) % cols === 0 ? " is-end" : ""}" style="--ps-i:${i}">${
+        (m, i) => `<li class="ps-how__step${n > cols && (i + 1) % cols === 0 ? " is-end" : ""}" style="--ps-i:${i}"${m.num || ["1", "01"].includes(s.numbering) ? ` data-n="${esc(num(m, i))}"` : ""}>${
           m.img && marker !== "image" ? `<img class="ps-how__photo" src="${esc(m.img)}" alt="" width="600" height="450" loading="lazy">` : ""
-        }<div class="ps-how__track">${mark(m, i)}</div><div class="ps-how__copy">${label(i)}<h3 class="ps-how__title ps-heading">${esc(m.title)}</h3>${
+        }<div class="ps-how__track">${mark(m, i)}</div><div class="ps-how__copy">${label(m, i)}<h3 class="ps-how__title ps-heading">${m.link ? `<a href="${esc(m.link)}">${esc(m.title)}</a>` : esc(m.title)}</h3>${
           m.text ? `<p class="ps-how__text">${esc(m.text)}</p>` : ""
         }</div></li>`,
       )

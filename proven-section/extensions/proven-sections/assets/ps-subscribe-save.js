@@ -14,8 +14,19 @@
     if (!product) return;
     const svg = (path, cls = "ps-icon") =>
       `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
-    const CHECK = '<path d="m5 12.5 4.2 4.2L19 7"/>';
-    const REPEAT = '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/>';
+    const IC = {
+      check: "m5 12.5 4.2 4.2L19 7",
+      star: "M12 4.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1L12 16.3l-4.6 2.4.9-5.1-3.8-3.6 5.2-.8z",
+      heart: "M12 19s-6.5-4-6.5-8.6A3.7 3.7 0 0 1 12 8.2a3.7 3.7 0 0 1 6.5 2.2C18.5 15 12 19 12 19Z",
+      bolt: "M13 4 6 13h5l-1 7 7-9h-5z",
+      return: "M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5",
+      truck: "M3 6.5h11v9H3zM14 9.5h3.6l3.4 3.6v2.4h-7M7 19.3a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM17.5 19.3a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Z",
+      clock: "M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17ZM12 7.5V12l3 2",
+      gift: "M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1",
+    };
+    const ico = (v, d) => (v === "none" ? "" : PS.iconImg(v) || svg(`<path d="${IC[v] || IC[d]}"/>`));
+    const CHECK = ico(s.benefit_icon, "check");
+    const REPEAT = ico(s.hint_icon, "return");
 
     // Selling plans: the store's product JSON (the preview makes a sample plan).
     let full = null;
@@ -40,7 +51,7 @@
     if (!plans.length) {
       const callout = s.no_plan === "callout" && s.callout_heading;
       if (callout) {
-        el.innerHTML = `<div class="ps-sub__callout ps-surface${s.show_border !== false ? " ps-surface--bordered" : ""}"><span class="ps-icon-badge">${svg(REPEAT)}</span><div>
+        el.innerHTML = `<div class="ps-sub__callout ps-surface${s.show_border !== false ? " ps-surface--bordered" : ""}">${REPEAT && `<span class="ps-icon-badge">${REPEAT}</span>`}<div>
           <p class="ps-sub__callout-title">${PS.esc(s.callout_heading)}</p>${s.callout_text ? `<p class="ps-sub__callout-text ps-muted">${PS.esc(s.callout_text)}</p>` : ""}
           ${s.callout_link && s.callout_link_label ? `<a class="ps-sub__callout-link" href="${PS.esc(s.callout_link)}">${PS.esc(s.callout_link_label)}</a>` : ""}</div></div>`;
       } else if (ctx.design) {
@@ -122,7 +133,7 @@
           : `<p class="ps-sub__freq-one ps-muted">${PS.esc(plans[0].name)}</p>`;
       const details =
         mode === "sub"
-          ? `<span class="ps-sub__more">${benefits.length ? `<ul class="ps-sub__benefits">${benefits.map((b) => `<li>${svg(CHECK)}<span>${PS.esc(b)}</span></li>`).join("")}</ul>` : ""}${freq}</span>`
+          ? `<span class="ps-sub__more">${benefits.length ? `<ul class="ps-sub__benefits">${benefits.map((b) => `<li>${CHECK}<span>${PS.esc(b)}</span></li>`).join("")}</ul>` : ""}${freq}</span>`
           : "";
       const sub = card(
         "sub",
@@ -136,7 +147,7 @@
         : card("once", PS.esc(s.once_title || "One-time purchase"), s.once_best, `<strong>${PS.esc(PS.money(price))}</strong>`);
       el.innerHTML = `<div class="ps-sub__box">${s.heading ? `<p class="ps-sub__heading ps-heading">${PS.esc(s.heading)}</p>` : ""}
         <div class="ps-sub__cards" role="radiogroup"${s.heading ? ` aria-label="${PS.esc(s.heading)}"` : ""}>${s.order === "once_first" ? once + sub : sub + once}</div>
-        ${mode === "once" && saved && s.once_hint ? `<p class="ps-sub__hint">${svg(REPEAT)}<span>${PS.fill(s.once_hint, { amount: PS.money(saved), saving })}</span></p>` : ""}</div>`;
+        ${mode === "once" && saved && s.once_hint ? `<p class="ps-sub__hint">${REPEAT}<span>${PS.fill(s.once_hint, { amount: PS.money(saved), saving })}</span></p>` : ""}</div>`;
     }
 
     el.addEventListener("change", (event) => {

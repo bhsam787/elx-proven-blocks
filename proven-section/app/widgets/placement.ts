@@ -177,6 +177,13 @@ export function describePlacement(place: Placement): string {
   const parts: string[] = [];
   if (place.pages?.length)
     parts.push(place.pages.map((page) => PAGE_TYPES.find((item) => item.value === page)?.short ?? page).join(", "));
+  const items = describeItems(place);
+  if (items) parts.push(`only ${items}`);
+  return parts.join(" · ");
+}
+
+/** The item rules in words: "Winter collection or tagged merino" ("" without item rules). */
+export function describeItems(place: Placement): string {
   const items: string[] = [];
   const collections = place.collections ?? [];
   if (collections.length === 1) items.push(`${collections[0].title} collection`);
@@ -186,8 +193,7 @@ export function describePlacement(place: Placement): string {
   else if (products.length) items.push(count(products.length, "product"));
   const tags = place.productTags ?? [];
   if (tags.length) items.push(`tagged ${tags.slice(0, 2).join(", ")}${tags.length > 2 ? ` +${tags.length - 2}` : ""}`);
-  if (items.length) parts.push(`only ${items.join(" or ")}`);
-  return parts.join(" · ");
+  return items.join(" or ");
 }
 
 const CATALOG_PAGE: Record<PageKind, string> = {

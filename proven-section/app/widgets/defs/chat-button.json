@@ -158,6 +158,15 @@
       "default": "Away"
     },
     {
+      "type": "text",
+      "id": "status_separator",
+      "label": "Between status and reply time",
+      "default": "·",
+      "show_if": {
+        "hours_enabled": true
+      }
+    },
+    {
       "type": "textarea",
       "id": "offline_text",
       "label": "Away message",
@@ -173,6 +182,31 @@
       "label": "Text next to the icon",
       "default": "Chat with us",
       "info": "Blank: a round icon button. The button is announced as \"Chat on WhatsApp\" to screen readers."
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "chat",
+          "label": "Speech bubble"
+        },
+        {
+          "value": "phone",
+          "label": "Phone"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        }
+      ],
+      "default": "chat",
+      "info": "On the button and the card's chat button."
     },
     {
       "type": "text",

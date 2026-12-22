@@ -349,3 +349,6 @@
 .ps-js.ps-duo.ps-look--strip .ps-duo__lines {
   flex-basis: 100%;
 }
+.ps-duo__badge {
+  white-space: nowrap;
+}

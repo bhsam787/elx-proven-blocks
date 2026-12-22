@@ -52,7 +52,7 @@
     const steps = (
       Array.isArray(meta)
         ? meta.map((m) => (typeof m === "string" ? { title: m } : m))
-        : Array.from({ length: 12 }, (_, i) => i + 1).map((i) => ({ icon: s[`icon_${i}`], title: s[`title_${i}`], text: s[`text_${i}`] }))
+        : Array.from({ length: 12 }, (_, i) => i + 1).map((i) => ({ icon: s[`icon_${i}`], title: s[`title_${i}`], text: s[`text_${i}`], marker: s[`marker_${i}`] }))
     )
       .filter((m) => m && m.title)
       .slice(0, 12);
@@ -65,14 +65,14 @@
     const numbers = s.show_numbers !== false && mode === "steps";
     const body = `${s.intro ? `<p class="ps-care__intro">${esc(s.intro)}</p>` : ""}<ol class="ps-care__list" role="list">${steps
       .map(
-        (m, i) => `<li class="ps-care__step"><span class="ps-care__icon">${icon(m.icon)}${
-          numbers ? `<b class="ps-care__num" aria-hidden="true">${i + 1}</b>` : ""
+        (m, i) => `<li class="ps-care__step"${numbers && m.marker ? ` data-m="${esc(m.marker)}"` : ""}><span class="ps-care__icon">${icon(m.icon)}${
+          numbers ? `<b class="ps-care__num" aria-hidden="true">${esc(m.marker || i + 1)}</b>` : ""
         }</span><span class="ps-care__copy"><b class="ps-care__title">${numbers ? `<span class="ps-visually-hidden">${i + 1}. </span>` : ""}${esc(
           m.title,
         )}</b>${m.text ? `<span class="ps-care__text">${esc(m.text)}</span>` : ""}</span></li>`,
       )
       .join("")}</ol>`;
-    const title = `<span class="ps-care__badge">${icon(mode === "dosage" ? "clock" : "sparkle")}</span><span class="ps-care__heading ps-heading">${esc(
+    const title = `${s.title_icon === "none" ? "" : `<span class="ps-care__badge">${icon(!s.title_icon || s.title_icon === "auto" ? (mode === "dosage" ? "clock" : "sparkle") : s.title_icon)}</span>`}<span class="ps-care__heading ps-heading">${esc(
       s.title || "",
     )}</span>`;
     const box = `ps-care__box ps-surface${s.show_border ? " ps-surface--bordered" : ""}`;
@@ -81,7 +81,7 @@
       el.innerHTML = `<div class="${box}"><h3 class="ps-care__summary">${title}</h3><div class="ps-care__body">${body}</div></div>`;
       return;
     }
-    el.innerHTML = `<details class="${box}"${display === "open" ? " open" : ""}><summary class="ps-care__summary">${title}<svg class="ps-care__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ps-care__body">${body}</div></details>`;
+    el.innerHTML = `<details class="${box}"${display === "open" || PS.previewState === "open" ? " open" : ""}><summary class="ps-care__summary">${title}<svg class="ps-care__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="ps-care__body">${body}</div></details>`;
     const details = el.querySelector("details");
     let used = false;
     details.addEventListener("toggle", () => {

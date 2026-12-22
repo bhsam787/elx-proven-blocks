@@ -97,6 +97,73 @@
       "default": "Next situation"
     },
     {
+      "type": "text",
+      "id": "count_label",
+      "label": "Slide counter",
+      "default": "{n} / {total}",
+      "info": "Between the arrows. {n}: this situation, {total}: how many.",
+      "show_if": {
+        "layout": "slider"
+      }
+    },
+    {
+      "type": "select",
+      "id": "point_icon",
+      "label": "Point icon",
+      "options": [
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "check",
+      "info": "In front of each line of text."
+    },
+    {
+      "type": "select",
+      "id": "badge_icon",
+      "label": "Badge icon",
+      "options": [
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "check"
+    },
+    {
       "type": "header",
       "content": "Situation 1"
     },

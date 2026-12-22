@@ -44,9 +44,9 @@
     {
       "type": "text",
       "id": "rating",
-      "label": "Average rating (e.g. 4.8)",
-      "default": "4.8",
-      "info": "Enter your real average rating (the 4.8 is only an example). Leave empty to hide the rating summary."
+      "label": "Average rating",
+      "default": "",
+      "info": "Your real average rating from your review app, e.g. 4.8. Blank: the rating summary is left out."
     },
     {
       "type": "text",
@@ -62,6 +62,16 @@
       "default": ""
     },
     {
+      "type": "text",
+      "id": "source_sep",
+      "label": "Sign before the source",
+      "default": "·",
+      "info": "Shown between the rating text and the source. Blank: ·",
+      "show_if": {
+        "source_label": "$set"
+      }
+    },
+    {
       "type": "checkbox",
       "id": "show_verified",
       "label": "Show “Verified buyer” badge",
@@ -74,6 +84,45 @@
       "default": "Verified buyer"
     },
     {
+      "type": "select",
+      "id": "verified_icon",
+      "label": "Verified icon",
+      "options": [
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "badge-check",
+      "show_if": {
+        "show_verified": true
+      }
+    },
+    {
       "type": "text",
       "id": "link_label",
       "label": "Link text (blank: hidden)",
@@ -84,6 +133,57 @@
       "id": "link_url",
       "label": "Link",
       "info": "Your reviews page. The link is hidden until you add one."
+    },
+    {
+      "type": "select",
+      "id": "link_icon",
+      "label": "Link icon",
+      "options": [
+        {
+          "value": "arrow-right",
+          "label": "Arrow"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "arrow-right",
+      "show_if": {
+        "link_label": "$set"
+      }
+    },
+    {
+      "type": "select",
+      "id": "quote_marks",
+      "label": "Quote marks",
+      "options": [
+        {
+          "value": "“”",
+          "label": "“Curly”"
+        },
+        {
+          "value": "„“",
+          "label": "„German“"
+        },
+        {
+          "value": "«»",
+          "label": "«Guillemets»"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "“”"
     },
     {
       "type": "header",

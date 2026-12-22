@@ -1,3 +1,7 @@
+{%- liquid
+  assign ti = s.title_icon | default: 'badge-check'
+  assign li = s.link_icon | default: 'arrow-right'
+-%}
 <div
   class="ps ps-guarantee ps-guarantee--{{ s.layout }} ps-guarantee--{{ s.look | default: 'classic' }}"
   id="ps-{{ block.id }}"
@@ -11,15 +15,15 @@
         <defs><path id="ps-ring-{{ block.id }}" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
         <circle cx="50" cy="50" r="47" class="ps-guarantee__outer"/>
         <circle cx="50" cy="50" r="29" class="ps-guarantee__inner"/>
-        <text class="ps-guarantee__ringtext"><textPath href="#ps-ring-{{ block.id }}" startOffset="0" textLength="234" lengthAdjust="spacing">{{ s.ring_text | upcase | escape | truncate: 30, '' }} ★</textPath></text>
+        <text class="ps-guarantee__ringtext"><textPath href="#ps-ring-{{ block.id }}" startOffset="0" textLength="234" lengthAdjust="spacing">{{ s.ring_text | upcase | escape | truncate: 30, '' }} {{ s.ring_symbol | default: '★' | escape }}</textPath></text>
       </svg>
-      <span class="ps-guarantee__days"><strong>{{ s.days }}</strong><small>days</small></span>
+      <span class="ps-guarantee__days"><strong>{{ s.days }}</strong><small>{{ s.days_label | default: 'days' }}</small></span>
     </span>
     <div class="ps-guarantee__copy">
-      <p class="ps-guarantee__title ps-heading">{% render 'ps-icon', name: 'badge-check' %}{{ s.title }}</p>
+      <p class="ps-guarantee__title ps-heading">{% if ti != 'none' %}{% render 'ps-icon', name: ti %}{% endif %}{{ s.title }}</p>
       {%- if s.text != blank and s.layout != 'compact' -%}<p class="ps-guarantee__text ps-muted">{{ s.text }}</p>{%- endif -%}
       {%- if s.link_label != blank and s.link_url != blank -%}
-        <a class="ps-guarantee__link" href="{{ s.link_url }}">{{ s.link_label }} {% render 'ps-icon', name: 'arrow-right' %}</a>
+        <a class="ps-guarantee__link" href="{{ s.link_url }}">{{ s.link_label }} {% if li != 'none' %}{% render 'ps-icon', name: li %}{% endif %}</a>
       {%- endif -%}
     </div>
   </div>

@@ -501,3 +501,32 @@ summary.ps-why__head::-webkit-details-marker {
   justify-content: center;
   text-align: center;
 }
+/* Split: numbering style and per-reason numbers ("Number (optional)"). */
+.ps-why.ps-why--split.ps-why--n-plain .ps-why__item::before {
+  content: counter(ps-why);
+}
+.ps-why.ps-why--split.ps-why--n-none .ps-why__item::before {
+  content: none;
+}
+.ps-why.ps-why--split .ps-why__item[data-n]::before {
+  content: attr(data-n);
+}
+/* Optional link per reason: the whole reason is clickable. */
+.ps-why__item:has(.ps-why__a) {
+  position: relative;
+}
+.ps-why__a {
+  color: inherit;
+  text-decoration: none;
+}
+.ps-why__a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.ps-why__a:hover,
+.ps-why__a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

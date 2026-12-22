@@ -29,11 +29,11 @@ assign message = s.message | replace: '{amount}', amount_html | replace: '{perce
 {{ block.shopify_attributes }}
 >
 <p class="ps-save__badge" data-template="{{ s.message | escape }}">
-{%- render 'ps-icon', name: 'tag' -%}
+{%- assign ic = s.icon | default: 'tag' -%}{%- if ic != 'none' -%}{%- render 'ps-icon', name: ic -%}{%- endif -%}
 <span class="ps-save__text">{{ message }}</span>
 </p>
 {%- if s.show_note and s.note != blank -%}
-<p class="ps-save__note ps-muted">{% render 'ps-icon', name: 'check-circle' %}<span>{{ s.note }}</span></p>
+{%- assign ic = s.note_icon | default: 'check-circle' -%}<p class="ps-save__note ps-muted">{% if ic != 'none' %}{% render 'ps-icon', name: ic %}{% endif %}<span>{{ s.note }}</span></p>
 {%- endif -%}
   <script type="application/json" data-ps-save-data>
 {

@@ -58,6 +58,9 @@
   margin-right: 6px;
   color: var(--ps-muted);
 }
+.ps-best--classic.ps-best--subtle .ps-best__text[data-sep]::before {
+  content: attr(data-sep);
+}
 
 /* Design styles (look): ribbon, seal, tag. Classic is the default above.
    They replace the Style (layout) look, so its box/text rules are reset. */

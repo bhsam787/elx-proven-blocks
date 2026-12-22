@@ -22,7 +22,10 @@
     const slider = s.layout === "slider";
     const svg = (path, cls = "ps-icon") =>
       `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
-    const CHECK = '<path d="m5 12.5 4.2 4.2L19 7"/>';
+    const IC = { check: "m5 12.5 4.2 4.2L19 7", star: "M12 4.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1L12 16.3l-4.6 2.4.9-5.1-3.8-3.6 5.2-.8z", heart: "M12 19s-6.5-4-6.5-8.6A3.7 3.7 0 0 1 12 8.2a3.7 3.7 0 0 1 6.5 2.2C18.5 15 12 19 12 19Z", bolt: "M13 4 6 13h5l-1 7 7-9h-5z" };
+    const ico = (v) => (v === "none" ? "" : PS.iconImg(v) || svg(`<path d="${IC[v] || IC.check}"/>`));
+    const PT = ico(s.point_icon);
+    const BG = ico(s.badge_icon);
     const id = (n) => `${el.id}-t${n}`;
     const low = (v) => String(v ?? "").trim().toLowerCase();
     let index = 0;
@@ -68,7 +71,7 @@
     const panel = (it, n) => {
       const media = it.image
         ? `<div class="ps-scn__media"><img class="ps-scn__img" src="${PS.esc(it.image)}" alt="${PS.esc(it.title || it.label)}" width="800" height="800" loading="lazy">${
-            it.badge ? `<span class="ps-scn__badge">${svg(CHECK)}${PS.esc(it.badge)}</span>` : ""
+            it.badge ? `<span class="ps-scn__badge">${BG}${PS.esc(it.badge)}</span>` : ""
           }</div>`
         : "";
       const pick = it.option && variantFor(it.option) && s.option_button
@@ -78,8 +81,8 @@
         ${media}
         <div class="ps-scn__copy">
           ${it.title ? `<p class="ps-scn__title ps-heading">${PS.esc(it.title)}</p>` : ""}
-          ${!media && it.badge ? `<span class="ps-scn__badge ps-scn__badge--inline">${svg(CHECK)}${PS.esc(it.badge)}</span>` : ""}
-          ${it.text.length ? `<ul class="ps-scn__points">${it.text.map((t) => `<li>${svg(CHECK)}<span>${PS.esc(t)}</span></li>`).join("")}</ul>` : ""}
+          ${!media && it.badge ? `<span class="ps-scn__badge ps-scn__badge--inline">${BG}${PS.esc(it.badge)}</span>` : ""}
+          ${it.text.length ? `<ul class="ps-scn__points">${it.text.map((t) => `<li>${PT}<span>${PS.esc(t)}</span></li>`).join("")}</ul>` : ""}
           ${pick}
         </div>
       </div>`;
@@ -107,7 +110,7 @@
         tab.tabIndex = i === index ? 0 : -1;
       });
       panels.forEach((p, i) => (p.hidden = i !== index));
-      if (count) count.textContent = `${index + 1} / ${items.length}`;
+      if (count) count.innerHTML = PS.fill(s.count_label || "{n} / {total}", { n: index + 1, total: items.length });
       if (focus) tabs[index].focus();
       // Keep the active tab visible in a scrolling tab row (never scrolls the page).
       const tab = tabs[index];

@@ -25,7 +25,16 @@
       no: '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>',
       check: '<path d="m5 12.5 4.2 4.2L19 7"/>',
       plug: '<path d="M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4"/>',
+      phone: '<rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"/><path d="M10.5 18h3"/>',
+      desktop: '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/>',
+      bolt: '<path d="M13 2.8 4.8 13.5H11l-1 7.7 8.2-10.7H12z"/>',
+      "check-circle": '<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.6"/>',
+      arrow: '<path d="M4.5 12h15M13.5 6l6 6-6 6"/>',
+      star: '<path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
     };
+    const ic = (name, fallback) => PS.iconImg(name || fallback) || (I[name || fallback] ? svg(I[name || fallback]) : "");
+    const headIcon = ic(s.icon, "plug");
+    const whyIcon = ic(s.why_icon, "check");
     const norm = (v) => String(v).toLowerCase().replace(/[^a-z0-9]+/g, "");
     const index = models.map((m) => [m, norm(m)]);
     const find = (query) => {
@@ -38,7 +47,7 @@
     let used = false;
 
     el.innerHTML = `<div class="ps-chk__box ps-surface${s.show_border !== false ? " ps-surface--bordered" : ""}">
-      <div class="ps-chk__head"><span class="ps-icon-badge">${svg(I.plug)}</span><div>
+      <div class="ps-chk__head">${headIcon ? `<span class="ps-icon-badge">${headIcon}</span>` : ""}<div>
         <label class="ps-chk__label ps-heading" for="${fieldId}">${PS.esc(s.heading || "Does it fit your device?")}</label>
         ${s.subheading ? `<p class="ps-chk__sub ps-muted">${PS.fill(s.subheading, { count: models.length })}</p>` : ""}
       </div></div>
@@ -47,7 +56,7 @@
         <button type="button" class="ps-chk__btn">${PS.esc(s.button_label || "Check")}</button>
       </div>
       <div class="ps-chk__result" aria-live="polite"></div>
-      ${why.length ? `<div class="ps-chk__why">${s.why_heading ? `<p class="ps-chk__why-title">${PS.esc(s.why_heading)}</p>` : ""}<ul>${why.map((w) => `<li>${svg(I.check)}<span>${PS.esc(w)}</span></li>`).join("")}</ul></div>` : ""}
+      ${why.length ? `<div class="ps-chk__why">${s.why_heading ? `<p class="ps-chk__why-title">${PS.esc(s.why_heading)}</p>` : ""}<ul>${why.map((w) => `<li>${whyIcon}<span>${PS.esc(w)}</span></li>`).join("")}</ul></div>` : ""}
       ${s.show_list !== false ? `<details class="ps-chk__list"><summary>${PS.fill(s.list_label || "All compatible models ({count})", { count: models.length })}${svg('<path d="m6 9 6 6 6-6"/>', "ps-icon ps-chk__chev")}</summary><ul>${models.map((m) => `<li>${PS.esc(m)}</li>`).join("")}</ul></details>` : ""}
     </div>`;
 

@@ -58,6 +58,37 @@
       "default": "row"
     },
     {
+      "type": "text",
+      "id": "watermark",
+      "label": "Background symbol",
+      "default": "%",
+      "info": "The big faded symbol on each tile. Clear it for none."
+    },
+    {
+      "type": "select",
+      "id": "arrow_icon",
+      "label": "Tile icon",
+      "options": [
+        {
+          "value": "arrow",
+          "label": "Arrow"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "arrow"
+    },
+    {
       "type": "checkbox",
       "id": "show_counts",
       "label": "Show number of products",

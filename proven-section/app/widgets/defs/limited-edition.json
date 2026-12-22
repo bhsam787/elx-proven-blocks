@@ -72,6 +72,34 @@
     },
     {
       "type": "select",
+      "id": "last_icon",
+      "label": "Last chance icon",
+      "options": [
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        }
+      ],
+      "default": "clock"
+    },
+    {
+      "type": "select",
       "id": "layout",
       "label": "Style",
       "options": [

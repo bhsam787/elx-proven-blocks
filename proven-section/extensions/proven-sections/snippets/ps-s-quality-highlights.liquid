@@ -36,7 +36,8 @@ if line == blank
 assign line = s.line
 endif
 if s.layout == 'subtitle' and line == blank
-assign line = items | join: ' · '
+assign sep = s.separator | default: '·' | prepend: ' ' | append: ' '
+assign line = items | join: sep
 endif
 assign show_line = s.show_line
 if s.layout == 'subtitle'

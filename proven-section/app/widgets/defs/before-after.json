@@ -248,6 +248,16 @@
       "default": "Hung in the bathroom during a hot shower. Nothing else."
     },
     {
+      "type": "text",
+      "id": "marker_1",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown above the caption in the Zigzag layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "zigzag"
+      }
+    },
+    {
       "type": "header",
       "content": "Pair 2"
     },
@@ -278,6 +288,16 @@
       "id": "caption_2",
       "label": "Caption (optional)",
       "default": "Five minutes with a wooden sweater comb brings the surface back."
+    },
+    {
+      "type": "text",
+      "id": "marker_2",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown above the caption in the Zigzag layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "zigzag"
+      }
     },
     {
       "type": "header",
@@ -312,6 +332,16 @@
       "default": ""
     },
     {
+      "type": "text",
+      "id": "marker_3",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown above the caption in the Zigzag layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "zigzag"
+      }
+    },
+    {
       "type": "header",
       "content": "Pair 4"
     },
@@ -344,6 +374,16 @@
       "default": ""
     },
     {
+      "type": "text",
+      "id": "marker_4",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown above the caption in the Zigzag layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "zigzag"
+      }
+    },
+    {
       "type": "header",
       "content": "Pair 5"
     },
@@ -371,6 +411,16 @@
       "type": "text",
       "id": "caption_5",
       "label": "Caption (optional)"
+    },
+    {
+      "type": "text",
+      "id": "marker_5",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown above the caption in the Zigzag layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "zigzag"
+      }
     },
     {
       "type": "header",
@@ -402,6 +452,16 @@
       "label": "Caption (optional)"
     },
     {
+      "type": "text",
+      "id": "marker_6",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown above the caption in the Zigzag layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "zigzag"
+      }
+    },
+    {
       "type": "header",
       "content": "Pair 7"
     },
@@ -429,6 +489,16 @@
       "type": "text",
       "id": "caption_7",
       "label": "Caption (optional)"
+    },
+    {
+      "type": "text",
+      "id": "marker_7",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown above the caption in the Zigzag layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "zigzag"
+      }
     },
     {
       "type": "header",
@@ -460,6 +530,16 @@
       "label": "Caption (optional)"
     },
     {
+      "type": "text",
+      "id": "marker_8",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown above the caption in the Zigzag layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "zigzag"
+      }
+    },
+    {
       "type": "header",
       "content": "Pair 9"
     },
@@ -487,6 +567,16 @@
       "type": "text",
       "id": "caption_9",
       "label": "Caption (optional)"
+    },
+    {
+      "type": "text",
+      "id": "marker_9",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown above the caption in the Zigzag layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "zigzag"
+      }
     },
     {
       "type": "header",
@@ -518,6 +608,16 @@
       "label": "Caption (optional)"
     },
     {
+      "type": "text",
+      "id": "marker_10",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown above the caption in the Zigzag layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "zigzag"
+      }
+    },
+    {
       "type": "header",
       "content": "Pair 11"
     },
@@ -547,6 +647,16 @@
       "label": "Caption (optional)"
     },
     {
+      "type": "text",
+      "id": "marker_11",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown above the caption in the Zigzag layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "zigzag"
+      }
+    },
+    {
       "type": "header",
       "content": "Pair 12"
     },
@@ -574,6 +684,16 @@
       "type": "text",
       "id": "caption_12",
       "label": "Caption (optional)"
+    },
+    {
+      "type": "text",
+      "id": "marker_12",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Shown above the caption in the Zigzag layout. Blank: 01, 02, 03… automatically.",
+      "show_if": {
+        "look": "zigzag"
+      }
     },
     {
       "type": "header",

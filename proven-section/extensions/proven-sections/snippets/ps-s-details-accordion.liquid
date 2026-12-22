@@ -1,5 +1,5 @@
 <div
-  class="ps ps-acc ps-acc--{{ s.look | default: 'classic' }}{% if s.show_border %} ps-acc--boxed{% endif %}"
+  class="ps ps-acc ps-acc--{{ s.look | default: 'classic' }} ps-acc--n-{{ s.numbering }}{% if s.show_border %} ps-acc--boxed{% endif %}"
   id="ps-{{ block.id }}"
   data-ps-widget="{{ ps_code }}"
   data-ps-acc{% if s.single_open %} data-single{% endif %}
@@ -12,7 +12,7 @@
     {%- if s.use_description and product.description != blank -%}
       <details class="ps-acc__row"{% if s.first_open %} open{% endif %}>
         <summary class="ps-acc__summary">
-          {%- if s.show_icons -%}{% render 'ps-icon', name: 'box' %}{%- endif -%}
+          {%- assign ic = s.description_icon | default: 'box' -%}{%- if s.show_icons and ic != 'none' -%}{% render 'ps-icon', name: ic %}{%- endif -%}
           <span class="ps-acc__title">{{ s.description_title }}</span>
           <span class="ps-acc__chev" aria-hidden="true"></span>
         </summary>
@@ -24,9 +24,10 @@
       {%- capture t_key -%}title_{{ i }}{%- endcapture -%}
       {%- capture c_key -%}content_{{ i }}{%- endcapture -%}
       {%- capture i_key -%}icon_{{ i }}{%- endcapture -%}
+      {%- capture mk -%}marker_{{ i }}{%- endcapture -%}
       {%- if s[t_key] != blank -%}
         <details class="ps-acc__row"{% if ps_first and s.first_open %} open{% endif %}>
-          <summary class="ps-acc__summary">
+          <summary class="ps-acc__summary"{% if s[mk] != blank %} data-n="{{ s[mk] | escape }}"{% endif %}>
             {%- if s.show_icons -%}{% render 'ps-icon', name: s[i_key] %}{%- endif -%}
             <span class="ps-acc__title">{{ s[t_key] }}</span>
             <span class="ps-acc__chev" aria-hidden="true"></span>

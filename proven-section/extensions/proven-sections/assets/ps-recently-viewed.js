@@ -6,7 +6,7 @@
   (el, data, PS) => {
     const { s, ctx } = data;
     PS.tokens(el, s);
-    el.classList.add("ps-rv", `ps-rv--${s.layout === "grid" ? "grid" : "row"}`);
+    el.classList.add("ps-rv", `ps-rv--${s.layout === "grid" ? "grid" : "row"}`, `ps-rv--n-${s.numbering || "lead"}`);
     const KEY = "elx_ps_rv";
     const base = (ctx.routes.root || "/").replace(/\/?$/, "/");
     const current = ctx.product?.handle;

@@ -40,9 +40,23 @@
     },
     {
       "type": "text",
+      "id": "days_label",
+      "label": "Word under the number",
+      "default": "days",
+      "info": "Blank: days"
+    },
+    {
+      "type": "text",
       "id": "ring_text",
       "label": "Seal ring text",
       "default": "Money-back guarantee"
+    },
+    {
+      "type": "text",
+      "id": "ring_symbol",
+      "label": "Symbol after the ring text",
+      "default": "★",
+      "info": "Blank: ★"
     },
     {
       "type": "text",
@@ -50,6 +64,94 @@
       "label": "Title",
       "default": "30-day money-back guarantee",
       "info": "Use the same number of days as the seal."
+    },
+    {
+      "type": "select",
+      "id": "title_icon",
+      "label": "Title icon",
+      "options": [
+        {
+          "value": "badge-check",
+          "label": "Badge-Check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "badge-check"
     },
     {
       "type": "textarea",
@@ -68,6 +170,101 @@
       "id": "link_url",
       "label": "Link",
       "default": "/policies/refund-policy"
+    },
+    {
+      "type": "select",
+      "id": "link_icon",
+      "label": "Link icon",
+      "options": [
+        {
+          "value": "arrow-right",
+          "label": "Arrow"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "arrow-right",
+      "show_if": {
+        "link_label": "$set"
+      }
     },
     {
       "type": "select",

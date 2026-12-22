@@ -10,10 +10,22 @@
       "id": "look",
       "label": "Design style",
       "options": [
-        { "value": "classic", "label": "Classic" },
-        { "value": "card", "label": "Alert card" },
-        { "value": "pill", "label": "Floating pill" },
-        { "value": "split", "label": "Split banner" }
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "card",
+          "label": "Alert card"
+        },
+        {
+          "value": "pill",
+          "label": "Floating pill"
+        },
+        {
+          "value": "split",
+          "label": "Split banner"
+        }
       ],
       "default": "classic"
     },
@@ -36,6 +48,34 @@
       "id": "fallback_offer",
       "label": "{offer} for codes not in the list",
       "default": "your discount applies"
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "tag",
+          "label": "Price tag"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "check",
+          "label": "Tick"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "tag"
     },
     {
       "type": "checkbox",
