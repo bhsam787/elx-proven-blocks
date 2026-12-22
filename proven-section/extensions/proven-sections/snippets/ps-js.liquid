@@ -15,15 +15,7 @@ endif
 ]{%- endif -%} }
 {%- if customer -%},"customer":{"first_name":{{ customer.first_name | json }} }{%- endif -%}
 {%- if collection -%},"collection":{"handle":{{ collection.handle | json }},"title":{{ collection.title | json }} }{%- endif -%}
-{%- if product -%},"product":{"id":{{ product.id | json }},"handle":{{ product.handle | json }},"title":{{ product.title | json }},"url":{{ product.url | json }},"vendor":{{ product.vendor | json }},"type":{{ product.type | json }},"tags":{{ product.tags | json }},"price":{{ product.price | json }},"compare_at_price":{{ product.compare_at_price | json }},"available":{{ product.available | json }},"image":{{ img | json }},"variant":{{ v.id | json }},"options":{{ product.options | json }},"mf":{
-{%- for f in product.metafields.proven -%}
-{%- if f.first != blank -%}
-{%- if n -%},{%- endif -%}
-{%- assign n = true -%}
-{{ f.first | json }}:{{ f.last.value | default: f.last | json }}
-{%- endif -%}
-{%- endfor -%}
-},"pickup":[
+{%- if product -%},"product":{"id":{{ product.id | json }},"handle":{{ product.handle | json }},"title":{{ product.title | json }},"url":{{ product.url | json }},"vendor":{{ product.vendor | json }},"type":{{ product.type | json }},"tags":{{ product.tags | json }},"price":{{ product.price | json }},"compare_at_price":{{ product.compare_at_price | json }},"available":{{ product.available | json }},"image":{{ img | json }},"variant":{{ v.id | json }},"options":{{ product.options | json }},"pickup":[
 {%- for a in v.store_availabilities limit: 3 -%}
 {%- unless forloop.first -%},{%- endunless -%}
 {"location":{{ a.location.name | json }},"available":{{ a.available | json }},"pick_up_enabled":{{ a.pick_up_enabled | json }},"pick_up_time":{{ a.pick_up_time | json }} }

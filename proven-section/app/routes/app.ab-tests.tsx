@@ -1,19 +1,17 @@
 import { useEffect } from "react";
 import { timeAgo } from "../utils/time";
 import type { ActionFunctionArgs, HeadersFunction, LoaderFunctionArgs } from "react-router";
-import { isRouteErrorResponse, Link, useFetcher, useLoaderData, useRouteError, useSearchParams } from "react-router";
+import { isRouteErrorResponse, useFetcher, useLoaderData, useRouteError, useSearchParams } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { publishWidgets } from "../services/widgets.server";
 import {
   getAnalyticsSummary,
-  sampleAnalyticsSummary,
   setWidgetTest,
   type AnalyticsSummary,
   type WidgetStats,
 } from "../services/analytics.server";
-import { findSection } from "../sections/catalog";
 import { Icon } from "../components/Icon";
 import { Pager } from "../components/PagerClassic";
 import {
@@ -36,17 +34,6 @@ const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
   const shop = await shopWithWidgets(session.shop);
-  const infos = shop.widgets.map((widget) => {
-    const section = findSection(widget.type);
-    return {
-      id: widget.id,
-      code: widget.code,
-      name: widget.name,
-      type: widget.type,
-      sectionName: section?.name ?? widget.type,
-      icon: section?.icon ?? "layers",
-    };
-  });
   let summary: AnalyticsSummary | null = null;
   let failed = false;
   try {
@@ -55,9 +42,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     console.error(`A/B tests failed for ${session.shop}`, error);
     failed = true;
   }
-  // Example results on request (clearly labelled), to show what a test looks like.
-  // Example results are on by default (for now); ?example=0 shows the real tests.
-  const example = new URL(request.url).searchParams.get("example") !== "0";
   // Last change per section: created, edited/saved, or a test switched on or off.
   const changedAt = new Map(
     shop.widgets.map((widget) => {
@@ -65,12 +49,10 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       return [widget.id, new Date(Math.max(...times.map((t) => t.getTime()))).toISOString()];
     }),
   );
-  const widgets = (example ? sampleAnalyticsSummary("30d", infos) : summary)?.widgets ?? [];
+  const widgets = summary?.widgets ?? [];
   return {
     failed,
-    example,
     widgets: widgets.map((widget) => ({ ...widget, changedAt: changedAt.get(widget.id) ?? null })),
-    count: infos.length,
   };
 };
 
@@ -99,7 +81,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   return { ok: true as const, message: on ? "Test started" : "Test stopped" };
 };
 
-function TestRow({ widget, disabled, focus }: { widget: WidgetStats & { changedAt: string | null }; disabled: boolean; focus: boolean }) {
+function TestRow({ widget, focus }: { widget: WidgetStats & { changedAt: string | null }; focus: boolean }) {
   const fetcher = useFetcher<typeof action>();
   const pending = fetcher.state !== "idle";
   const on = pending ? fetcher.formData?.get("on") === "1" : widget.test.status !== "off";
@@ -185,7 +167,7 @@ function TestRow({ widget, disabled, focus }: { widget: WidgetStats & { changedA
         {!on && (
           <label className="pv-ab-split">
             <span className="pv-an-sr">Shoppers who see it</span>
-            <select name="split" defaultValue={String(widget.test.split || 50)} disabled={disabled || pending}>
+            <select name="split" defaultValue={String(widget.test.split || 50)} disabled={pending}>
               <option value="50">Show to 50%</option>
               <option value="70">Show to 70%</option>
               <option value="90">Show to 90%</option>
@@ -198,8 +180,7 @@ function TestRow({ widget, disabled, focus }: { widget: WidgetStats & { changedA
           aria-checked={on}
           aria-label={`Test ${widget.name}`}
           className={`pv-an-switch${on ? " is-on" : ""}`}
-          disabled={disabled || pending}
-          title={disabled ? "Example data: switch to your real numbers to run a test" : undefined}
+          disabled={pending}
         >
           <i aria-hidden="true" />
         </button>
@@ -212,7 +193,7 @@ function TestRow({ widget, disabled, focus }: { widget: WidgetStats & { changedA
 
 
 export default function AbTests() {
-  const { failed, example, widgets, count } = useLoaderData<typeof loader>();
+  const { failed, widgets } = useLoaderData<typeof loader>();
   const [params] = useSearchParams();
   const focus = params.get("focus");
   useEffect(() => {
@@ -303,12 +284,6 @@ export default function AbTests() {
             Something went wrong on our side. Reload the page in a minute; your data is safe.
           </s-banner>
         )}
-        {example && (
-          <s-banner tone="info" heading="Example data">
-            These are example results to show what a test looks like.{" "}
-            <Link to="/app/ab-tests?example=0">Show my sections</Link>
-          </s-banner>
-        )}
 
         <section className="pv-an-proven" aria-labelledby="pv-ab-list">
           <div className="pv-an-card-head">
@@ -320,17 +295,6 @@ export default function AbTests() {
                 Pick who sees the section during the test (50% gives an answer fastest), then switch it on.
               </p>
             </div>
-            {count > 0 && (
-              <Link
-                to={example ? "/app/ab-tests?example=0" : "/app/ab-tests"}
-                className={`pv-an-example${example ? " is-on" : ""}`}
-                role="switch"
-                aria-checked={example}
-                preventScrollReset
-              >
-                <i aria-hidden="true" /> Example data
-              </Link>
-            )}
           </div>
           {widgets.length === 0 ? (
             <div className="pv-an-none">
@@ -341,7 +305,7 @@ export default function AbTests() {
             <>
               <ul className="pv-an-tests">
                 {visible.map((widget) => (
-                  <TestRow key={widget.id} widget={widget} disabled={example} focus={focus === widget.id} />
+                  <TestRow key={widget.id} widget={widget} focus={focus === widget.id} />
                 ))}
               </ul>
               {pages > 1 && (

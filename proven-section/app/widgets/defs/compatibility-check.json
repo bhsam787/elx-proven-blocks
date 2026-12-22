@@ -139,7 +139,7 @@
       "id": "models",
       "label": "Models",
       "default": "PX-2720\nPX-2730\nPX-3760\nPX-4100 Pro\nPX-6020",
-      "info": "One model per line. Different per product? Use the Custom data tab, or a product metafield proven.fits (one model per line), or product tags like “fits:PX-2720”."
+      "info": "One model per line. Different per product? Use the Custom data tab, or product tags like “fits:PX-2720”."
     },
     {
       "type": "checkbox",
@@ -157,7 +157,7 @@
       "type": "text",
       "id": "empty_note",
       "label": "Theme editor note when there are no models",
-      "default": "Add the compatible models (metafield, tags or this widget's list) to show this section."
+      "default": "Add the compatible models (product tags or this widget's list) to show this section."
     },
     {
       "type": "header",

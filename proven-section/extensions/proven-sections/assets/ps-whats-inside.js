@@ -1,37 +1,20 @@
 /* What's in the Box: every included item with picture, quantity and what
    it's for, an optional photo of everything together and a sample preview.
-   Per product, the proven.inside metafield wins: a list, or an object by
-   option value ({ "7 days": [...], "14 days": [...] }) that follows the
-   selected variant. Contract: docs/SECTION_CONTRACT.md */
+   Contract: docs/SECTION_CONTRACT.md */
 (window.PSQ = window.PSQ || []).push([
   "whats-inside",
   (el, data, PS) => {
     const { s, ctx } = data;
     const esc = PS.esc;
-    let meta = ctx.product?.mf?.inside;
-    if (typeof meta === "string") {
-      try {
-        meta = JSON.parse(meta);
-      } catch {
-        meta = null;
-      }
-    }
-    const norm = (m) => ({ name: m.name || m.title || "", qty: m.qty ?? m.quantity ?? "", text: m.text || m.purpose || "", image: m.image || "", mk: m.mk || "" });
-    const own = (id) => {
-      if (Array.isArray(meta)) return meta;
-      if (!meta || typeof meta !== "object") return null;
-      const v = PS.variant(ctx, id);
-      const keys = v ? [v.title, v.option1, v.option2, v.option3] : [];
-      const key = keys.find((k) => k != null && Array.isArray(meta[k]));
-      return key != null ? meta[key] : Object.values(meta).find(Array.isArray) || null;
-    };
-    const fromSettings = Array.from({ length: 12 }, (_, i) => i + 1).map((i) => ({
-      name: s[`name_${i}`] || "",
-      qty: s[`qty_${i}`] || "",
-      text: s[`text_${i}`] || "",
-      image: s[`image_${i}`] || "",
-      mk: s[`marker_${i}`] || "",
-    }));
+    const items = Array.from({ length: 12 }, (_, i) => i + 1)
+      .map((i) => ({
+        name: s[`name_${i}`] || "",
+        qty: s[`qty_${i}`] || "",
+        text: s[`text_${i}`] || "",
+        image: s[`image_${i}`] || "",
+        mk: s[`marker_${i}`] || "",
+      }))
+      .filter((m) => m.name);
 
     PS.tokens(el, s);
     el.classList.add("ps-box", `ps-box--${s.layout === "list" ? "list" : "grid"}`, `ps-box--n-${s.numbering || "lead"}`);
@@ -55,8 +38,7 @@
       PS.track(data, "interact");
     };
 
-    const draw = (id) => {
-      const items = (own(id) || fromSettings).map(norm).filter((m) => m.name).slice(0, 12);
+    const draw = () => {
       if (!items.length) {
         el.innerHTML = "";
         return;
@@ -104,6 +86,5 @@ ${
     };
 
     draw();
-    if (meta && typeof meta === "object" && !Array.isArray(meta)) PS.onVariant((id) => el.isConnected && draw(id));
   },
 ]);

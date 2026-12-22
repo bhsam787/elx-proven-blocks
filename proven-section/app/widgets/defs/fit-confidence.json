@@ -154,7 +154,7 @@
         }
       ],
       "default": "3",
-      "info": "Different per product? Use the Custom data tab, or a product metafield custom.fit_score (1–5)."
+      "info": "Different per product? Use the Custom data tab."
     },
     {
       "type": "text",
@@ -203,7 +203,7 @@
       "step": 1,
       "unit": "%",
       "default": 92,
-      "info": "Use your real review or survey data. Different per product? Use the Custom data tab, or a product metafield custom.fit_percent."
+      "info": "Use your real review or survey data. Different per product? Use the Custom data tab."
     },
     {
       "type": "text",

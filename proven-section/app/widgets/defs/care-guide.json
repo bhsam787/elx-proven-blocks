@@ -212,7 +212,7 @@
     },
     {
       "type": "paragraph",
-      "content": "Different content on some products? Use the Custom data tab. Already keep care steps in Shopify? A product metafield proven.care (JSON list) like [{\"icon\": \"drop\", \"title\": \"…\", \"text\": \"…\"}] replaces the steps above on that product."
+      "content": "Different content on some products? Use the Custom data tab."
     },
     {
       "type": "header",

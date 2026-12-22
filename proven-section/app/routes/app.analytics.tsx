@@ -14,7 +14,6 @@ import { shopWithWidgets } from "../services/shop-data.server";
 import {
   getAnalyticsSummary,
   isRange,
-  sampleAnalyticsSummary,
   type AnalyticsSummary,
   type Range,
   type WidgetStats,
@@ -85,17 +84,14 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     failed = true;
   }
   const hasData = !!summary?.hasData;
-  // Labelled example data is on by default (for now); ?example=0 shows the real numbers.
-  const example = params.get("example") !== "0";
   return {
     range,
     view,
     hasData,
     failed,
-    example,
     widgetCount: infos.length,
     pixel: summary?.pixel ?? "active",
-    summary: example ? sampleAnalyticsSummary(range, infos) : summary,
+    summary,
   };
 };
 
@@ -156,7 +152,7 @@ function botLines(
 /* ---------- Page ---------- */
 
 export default function Analytics() {
-  const { range, view, failed, example, summary, pixel, widgetCount } =
+  const { range, view, failed, summary, pixel, widgetCount } =
     useLoaderData<typeof loader>();
   const navigation = useNavigation();
   const [params] = useSearchParams();
@@ -191,15 +187,6 @@ export default function Analytics() {
             <h2 className="pv-an-bar__title">How your ELX sections perform</h2>
           </div>
           <div className="pv-an-bar__tools">
-            <Link
-              to={href({ example: example ? "0" : "1" })}
-              className={`pv-an-example${example ? " is-on" : ""}`}
-              role="switch"
-              aria-checked={example}
-              preventScrollReset
-            >
-              <i aria-hidden="true" /> Example data
-            </Link>
             <nav className="pv-an-range" aria-label="Period">
               {RANGES.map((item) => (
                 <Link
@@ -227,14 +214,7 @@ export default function Analytics() {
             data is safe.
           </s-banner>
         )}
-        {example && (
-          <s-banner tone="info" heading="Example data">
-            You&apos;re looking at example data. Real numbers appear as soon as
-            shoppers see your sections. Switch &quot;Example data&quot; off to
-            see your own.
-          </s-banner>
-        )}
-        {!example && pixel !== "active" && !failed && (
+        {pixel !== "active" && !failed && (
           <s-banner
             tone="warning"
             heading={
@@ -249,14 +229,13 @@ export default function Analytics() {
           </s-banner>
         )}
 
-        {summary && (!failed || example) ? (
+        {summary && !failed ? (
           view === "tests" ? (
-            <TestsDashboard summary={summary} days={days} example={example} />
+            <TestsDashboard summary={summary} days={days} />
           ) : (
             <Dashboard
               summary={summary}
               days={days}
-              example={example}
               widgetCount={widgetCount}
             />
           )
@@ -345,12 +324,10 @@ function EmptyState() {
 function Dashboard({
   summary,
   days,
-  example,
   widgetCount,
 }: {
   summary: AnalyticsSummary;
   days: number;
-  example: boolean;
   widgetCount: number;
 }) {
   const { totals, previous, currency, store, previousStore } = summary;
@@ -389,7 +366,7 @@ function Dashboard({
           <div className="pv-an-hero__copy">
             <span className="pv-hero2__hello">
               <i aria-hidden="true" />
-              {example ? "Example · " : ""}Last {days} days
+              Last {days} days
             </span>
             <h2 id="pv-an-hero-title" className="pv-an-hero__title">
               {totals.orders > 0 ? (
@@ -482,7 +459,6 @@ function Dashboard({
         compare={compare}
         previous={prevCompare}
         currency={currency}
-        example={example}
       />
 
       <s-section>
@@ -667,11 +643,9 @@ function testInsights(rows: TestRowData[], untested: WidgetStats[]): Insight[] {
 function TestsDashboard({
   summary,
   days,
-  example,
 }: {
   summary: AnalyticsSummary;
   days: number;
-  example: boolean;
 }) {
   const { currency, totals } = summary;
   const rows: TestRowData[] = summary.widgets
@@ -717,7 +691,7 @@ function TestsDashboard({
           <div className="pv-an-hero__copy">
             <span className="pv-hero2__hello">
               <i aria-hidden="true" />
-              {example ? "Example · " : ""}A/B tests on your store
+              A/B tests on your store
             </span>
             <h2 id="pv-an-tests-title" className="pv-an-hero__title">
               {winners.length > 0 ? (
@@ -1153,12 +1127,10 @@ function SeenVsNot({
   compare,
   previous,
   currency,
-  example,
 }: {
   compare: StoreCompare;
   previous: StoreCompare;
   currency: string;
-  example: boolean;
 }) {
   return (
     <section className="pv-an-vs" aria-labelledby="pv-an-vs-title">
@@ -1207,9 +1179,8 @@ function SeenVsNot({
         </div>
       ) : (
         <p className="pv-an-none pv-an-none--soft">
-          {example
-            ? "Not enough visitors yet."
-            : "Counting visitors started with this update. This comparison fills in after a day or two of shoppers."}
+          Counting visitors started with this update. This comparison fills in
+          after a day or two of shoppers.
         </p>
       )}
       <p className="pv-an-fine">
@@ -1249,9 +1220,8 @@ function SectionTable({
 }) {
   const [sort, setSort] = useState<SortKey>("revenue");
   const [tablePage, setTablePage] = useState(1);
-  // Keep "Example data" off on the detail page when it's off here.
-  const [params] = useSearchParams();
-  const detailQuery = params.get("example") === "0" ? "?example=0" : "";
+  // This page shows real numbers, so the detail page opens on them too.
+  const detailQuery = "?example=0";
   useEffect(() => {
     const onSort = (event: Event) => {
       const key = (event as CustomEvent).detail as SortKey;

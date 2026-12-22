@@ -12,18 +12,9 @@
     {%- liquid
       assign ps_tok = '{amount}'
       assign ps_amt = s.amount | default: 50 | times: 100 | money
-      assign n = 12
-      assign m = false
-      if s.source == 'mf'
-        assign mf = product.metafields.proven.benefits.value | newline_to_br | split: '<br />'
-        if mf.size > 0
-          assign n = mf.size
-          assign m = true
-        endif
-      endif
     -%}
     <ul class="ps-benefits__list">
-      {%- for i in (1..n) -%}
+      {%- for i in (1..12) -%}
         {%- capture title_key -%}title_{{ i }}{%- endcapture -%}
         {%- capture text_key -%}text_{{ i }}{%- endcapture -%}
         {%- capture icon_key -%}icon_{{ i }}{%- endcapture -%}
@@ -31,11 +22,6 @@
         {%- liquid
           assign title = s[title_key]
           assign txt = s[text_key]
-          if m
-            assign l = mf[forloop.index0] | split: '|'
-            assign title = l.first | strip
-            assign txt = mf[forloop.index0] | remove_first: l.first | remove_first: '|' | strip
-          endif
         -%}
         {%- if title != blank -%}
           <li class="ps-benefits__item"{% if s[mk] != blank %} data-n="{{ s[mk] | escape }}"{% endif %}>

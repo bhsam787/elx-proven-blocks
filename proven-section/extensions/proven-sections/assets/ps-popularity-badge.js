@@ -1,6 +1,6 @@
 /* Popularity badge: one bold, static claim ("Loved by 10,000+ customers").
-   A product's own claim wins: metafield proven.popularity or a tag
-   "popularity:Top pick in Shoes". Static by design: no live counters. */
+   A product's own claim wins: a tag "popularity:Top pick in Shoes".
+   Static by design: no live counters. */
 (window.PSQ = window.PSQ || []).push([
   "popularity-badge",
   (el, data, PS) => {
@@ -15,7 +15,7 @@
     };
     const product = ctx.product;
     const tag = (product?.tags || []).find((t) => /^popularity:/i.test(t));
-    const own = String(product?.mf?.popularity || (tag ? tag.slice(11) : "")).trim();
+    const own = tag ? tag.slice(11).trim() : "";
     // "Only on products with their own claim": still visible in previews.
     const claim = own || (s.only_own && product && !PS.preview && !ctx.design ? "" : s.claim);
     if (!String(claim || "").trim()) {

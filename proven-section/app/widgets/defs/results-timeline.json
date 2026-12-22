@@ -462,7 +462,7 @@
     },
     {
       "type": "paragraph",
-      "content": "Different content on some products? Use the Custom data tab. Already keep a timeline in Shopify? A product metafield proven.timeline (JSON list) like [{\"label\": \"Day 1\", \"title\": \"…\", \"text\": \"…\"}] replaces the milestones above on that product."
+      "content": "Different content on some products? Use the Custom data tab."
     },
     {
       "type": "header",

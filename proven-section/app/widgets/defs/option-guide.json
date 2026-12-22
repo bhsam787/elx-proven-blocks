@@ -41,7 +41,7 @@
       "id": "notes",
       "label": "“Best for” notes",
       "default": "Best if you want to try it first\nBest for building a daily habit\nBest value if you use it every day\nMost saving: never run out",
-      "info": "One line per option. Write “Value: note” to tie a note to an option (e.g. “Medium: Best for side sleepers”), or just the note to follow your options in order. Different per product? Use the Custom data tab, or a product metafield proven.options."
+      "info": "One line per option. Write “Value: note” to tie a note to an option (e.g. “Medium: Best for side sleepers”), or just the note to follow your options in order. Different per product? Use the Custom data tab."
     },
     {
       "type": "text",

@@ -1,7 +1,7 @@
 /* Compatibility Checker: "Does it fit my …?" The shopper types a model and
    gets a clear yes (with the matching model) or no (with a link to find the
-   right product). Models: product metafield proven.fits, tags "fits:…", else
-   the widget's list. Contract: docs/SECTION_CONTRACT.md */
+   right product). Models: product tags "fits:…", else the widget's list.
+   Contract: docs/SECTION_CONTRACT.md */
 (window.PSQ = window.PSQ || []).push([
   "compatibility-check",
   (el, data, PS) => {
@@ -9,9 +9,8 @@
     PS.tokens(el, s);
     el.classList.add("ps-chk");
     const split = (v) => (Array.isArray(v) ? v : String(v ?? "").split(/\n|;|,(?!\d)/)).map((m) => String(m).trim()).filter(Boolean);
-    const own = ctx.product?.mf?.fits;
     const tags = (ctx.product?.tags || []).filter((t) => /^fits:/i.test(t)).map((t) => t.slice(5).trim());
-    const models = [...new Set(own ? split(own) : tags.length ? tags : split(s.models))];
+    const models = [...new Set(tags.length ? tags : split(s.models))];
     if (!models.length) {
       if (ctx.design) el.innerHTML = `<p class="ps-chk__empty ps-muted">${PS.esc(s.empty_note || "Add the compatible models to show this section.")}</p>`;
       return;

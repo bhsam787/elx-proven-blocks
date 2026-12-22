@@ -192,7 +192,7 @@ export const POPULAR: SectionDef[] = [
     name: "Specifications Table",
     tagline: "Every detail, easy to scan",
     pitch:
-      "Dimensions, materials, power, compatibility: grouped rows with clear headings that shoppers can scan in seconds, filled from your product metafields or typed in once.",
+      "Dimensions, materials, power, compatibility: grouped rows with clear headings that shoppers can scan in seconds, typed in once.",
     goal: "Remove doubt",
     page: "Product page",
     template: "product",
@@ -200,7 +200,7 @@ export const POPULAR: SectionDef[] = [
     principle: "Scannability",
     why: "Half of all spec sheets are hard to scan. Grouped rows and consistent units let shoppers check the one detail they came for.",
     placement: "Product page below the description, or next to the photos.",
-    setup: ["Add groups and rows", "Or map rows to product metafields", "Choose units and zebra rows"],
+    setup: ["Add groups and rows", "Choose units and zebra rows"],
     tier: "FREE",
     icon: "grid",
     collection: "popular",

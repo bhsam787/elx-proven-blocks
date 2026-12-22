@@ -1,30 +1,16 @@
 /* Expert Pick: a named expert (face, credential, quote) as a card, or one
-   "Recommended by" line for under the buy button. Per product, the
-   proven.expert metafield ({ name, credential, quote, image }) wins over the
-   widget's settings. Contract: docs/SECTION_CONTRACT.md */
+   "Recommended by" line for under the buy button. Contract: docs/SECTION_CONTRACT.md */
 (window.PSQ = window.PSQ || []).push([
   "expert-pick",
   (el, data, PS) => {
     const { s, ctx } = data;
-    let meta = ctx.product?.mf?.expert;
-    if (typeof meta === "string") {
-      try {
-        meta = JSON.parse(meta);
-      } catch {
-        meta = null;
-      }
-    }
-    if (!meta || typeof meta !== "object") meta = {};
-    // A product's own expert replaces the widget's expert as a whole.
-    const own = !!meta.name;
-    const pick = (key, alt) => (own ? meta[key] : s[alt || key]) || "";
-    const name = pick("name");
-    const cred = own ? meta.credential || meta.role || "" : s.credential || "";
-    const quote = pick("quote");
-    const image = pick("image", "portrait");
+    const name = s.name || "";
+    const cred = s.credential || "";
+    const quote = s.quote || "";
+    const image = s.portrait || "";
     if (!name && !quote) return;
     // The sample expert never goes live: shoppers only see a real person.
-    const sample = !own && name === "Dr. Lena Weber";
+    const sample = name === "Dr. Lena Weber";
     if (sample && !PS.preview && !ctx.design) return;
 
     PS.tokens(el, s);

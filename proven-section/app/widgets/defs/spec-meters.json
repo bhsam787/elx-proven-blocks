@@ -542,7 +542,7 @@
     },
     {
       "type": "paragraph",
-      "content": "Different content on some products? Use the Custom data tab. Already keep specs in Shopify? A product metafield proven.specs (JSON list) like [{\"label\": \"Support\", \"value\": 4, \"low\": \"Light\", \"high\": \"Strong\"}], and proven.facts (list or text). They replace the meters and facts above on that product."
+      "content": "Different content on some products? Use the Custom data tab."
     },
     {
       "type": "header",

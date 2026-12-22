@@ -1,7 +1,6 @@
 /* Care & Use Guide: 3 to 12 numbered steps with icons ("Rinse warm · No
    dishwasher · Dry fully"), or a row of how-to-use facts. Starts as a closed
-   dropdown by default (what won). Per product, the proven.care metafield
-   ([{ icon, title, text }]) wins. Contract: docs/SECTION_CONTRACT.md */
+   dropdown by default (what won). Contract: docs/SECTION_CONTRACT.md */
 (window.PSQ = window.PSQ || []).push([
   "care-guide",
   (el, data, PS) => {
@@ -41,20 +40,9 @@
         P[name] || P["check-circle"]
       }</svg>`;
 
-    let meta = ctx.product?.mf?.care;
-    if (typeof meta === "string") {
-      try {
-        meta = JSON.parse(meta);
-      } catch {
-        meta = null;
-      }
-    }
-    const steps = (
-      Array.isArray(meta)
-        ? meta.map((m) => (typeof m === "string" ? { title: m } : m))
-        : Array.from({ length: 12 }, (_, i) => i + 1).map((i) => ({ icon: s[`icon_${i}`], title: s[`title_${i}`], text: s[`text_${i}`], marker: s[`marker_${i}`] }))
-    )
-      .filter((m) => m && m.title)
+    const steps = Array.from({ length: 12 }, (_, i) => i + 1)
+      .map((i) => ({ icon: s[`icon_${i}`], title: s[`title_${i}`], text: s[`text_${i}`], marker: s[`marker_${i}`] }))
+      .filter((m) => m.title)
       .slice(0, 12);
     if (!steps.length) return;
 
