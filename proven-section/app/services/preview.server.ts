@@ -118,6 +118,8 @@ function contextFrom(data: StoreData): Context {
     shopName: data.shop.name,
     currency: data.shop.currencyCode,
   });
+  // The page's own description: the product's, never the sample one (merino, €50).
+  (base as { description?: string }).description = main ? (main.descriptionHtml ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240) : "";
   if (main) {
     const price = cents(main.priceRangeV2.minVariantPrice.amount) ?? 0;
     const compare = cents(main.compareAtPriceRange?.maxVariantCompareAtPrice?.amount);
@@ -193,6 +195,11 @@ export interface PageProduct {
   variants: { id: string; title: string; price: number; compareAt?: number | null; available: boolean }[];
 }
 
+/** The context with this collection as the page's collection (collection page previews). */
+export function withPageCollection(context: Context, title: string): Context {
+  return { ...context, pageCollection: { handle: title.toLowerCase().replace(/[^a-z0-9]+/g, "-"), title } } as Context;
+}
+
 /**
  * The store page with another product on it (ELX Bundles: the product the merchant previews).
  * Variant ids are the real ones, so the theme form and the bundle widget agree.
@@ -256,7 +263,7 @@ export function showcaseContext(): Context {
   return sampleContext();
 }
 
-export type Stage = "product" | "cart" | "section" | "header" | "bare" | "mini";
+export type Stage = "product" | "cart" | "section" | "header" | "popup" | "bare" | "mini";
 
 /** Cards show the section alone, with no product page around it (user, 2026-12-03). */
 export function thumbStage(): Stage {

@@ -35,11 +35,15 @@ export interface GuideSpot {
   side: "right" | "left" | "up";
   /** The bubble opens to this side of ELX (away from the section). */
   bubble: "left" | "right";
+  /** ELX is under the section: the bubble opens downwards, off the section. */
+  under?: boolean;
 }
 
 const GUIDE_BOT = { size: 64, width: 64, height: 76 };
 const SHOW_MS = 3800;
 const FLIGHT_MS = 900;
+/** The section is briefly gone while a new preview loads: ELX waits this long before leaving its spot. */
+const LOST_MS = 2600;
 
 function Value({ value }: { value: GuideValue }) {
   return (
@@ -58,7 +62,7 @@ function Value({ value }: { value: GuideValue }) {
  */
 export function ElxGuide({
   line,
-  spot = null,
+  spot: found = null,
   idle = "Change any setting and I'll show you what it does.",
 }: {
   line: GuideLine | null;
@@ -69,6 +73,18 @@ export function ElxGuide({
   const [visible, setVisible] = useState<GuideLine | null>(null);
   const [greet, setGreet] = useState(true);
   const [flying, setFlying] = useState(false);
+  // Where ELX is: undefined until the section was looked for, null = the corner (no section to find).
+  const [spot, setSpot] = useState<GuideSpot | null | undefined>(found ?? undefined);
+  useEffect(() => {
+    if (found) {
+      setSpot(found);
+      return;
+    }
+    const id = window.setTimeout(() => setSpot(null), LOST_MS);
+    return () => window.clearTimeout(id);
+  }, [found]);
+  const flight = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(flight.current), []);
   const timer = useRef<number | undefined>(undefined);
   const last = useRef<GuideSpot | null>(null);
   // The bubble never pokes out of the preview: it slides back in.
@@ -76,24 +92,26 @@ export function ElxGuide({
   const [nudge, setNudge] = useState(0);
   useIsoLayoutEffect(() => {
     const element = bubble.current;
-    const area = element?.closest(".pv-eguide-wrap")?.parentElement ?? element?.closest(".pv-eguide-wrap");
-    if (!element || !area) return;
+    const wrap = element?.closest(".pv-eguide-wrap");
+    if (!element || !wrap || !spot) {
+      setNudge(0);
+      return;
+    }
+    // Measured for the spot ELX is flying to, not for where it is right now.
     const measure = () => {
-      element.style.translate = "0px 0px";
-      const box = element.getBoundingClientRect();
-      const bounds = area.getBoundingClientRect();
+      const base = wrap.getBoundingClientRect();
+      const bounds = (wrap.parentElement ?? wrap).getBoundingClientRect();
       const gap = 8;
-      let shift = 0;
-      if (box.left < bounds.left + gap) shift = bounds.left + gap - box.left;
-      else if (box.right > bounds.right - gap) shift = bounds.right - gap - box.right;
-      element.style.translate = `${Math.round(shift)}px 0px`;
-      setNudge(Math.round(shift));
+      const width = element.offsetWidth;
+      const left = base.left + (spot.bubble === "left" ? spot.x + GUIDE_BOT.width - 6 - width : spot.x + 6);
+      const over = left + width - (bounds.right - gap);
+      setNudge(Math.round(left < bounds.left + gap ? bounds.left + gap - left : over > 0 ? -over : 0));
     };
     measure();
-    // After the flight (the bot moves with a transition).
-    const id = window.setTimeout(measure, 950);
-    return () => window.clearTimeout(id);
-  }, [visible, greet, spot?.x, spot?.y, spot?.bubble]);
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [visible, greet, spot]);
 
   useEffect(() => {
     if (!line) return;
@@ -113,15 +131,16 @@ export function ElxGuide({
   // Thrusters on while it travels to a new spot (small nudges don't count).
   useEffect(() => {
     const before = last.current;
-    last.current = spot;
+    last.current = spot ?? null;
     if (!spot || !before) return;
     if (Math.hypot(spot.x - before.x, spot.y - before.y) < 24) return;
     setFlying(true);
-    const id = window.setTimeout(() => setFlying(false), FLIGHT_MS);
-    return () => window.clearTimeout(id);
+    // Not cleared by the next small nudge, or ELX would stay in flight with its bubble hidden.
+    window.clearTimeout(flight.current);
+    flight.current = window.setTimeout(() => setFlying(false), FLIGHT_MS);
   }, [spot?.x, spot?.y]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!shown) return null;
+  if (!shown || spot === undefined) return null;
   // ELX points with its right arm: from the right of a section it waves instead.
   const said = visible?.pose ?? "point";
   const pose: ElxBotPose = flying
@@ -140,7 +159,9 @@ export function ElxGuide({
 
   return (
     <div
-      className={`pv-eguide${spot ? " is-placed" : ""}${flying ? " is-flying" : ""} is-bubble-${bubbleSide}${spot && spot.y < 110 ? " is-bubble-below" : ""}`}
+      // Corner and spot are two places, not a flight: it fades in at the new one.
+      key={spot ? "placed" : "corner"}
+      className={`pv-eguide${spot ? " is-placed" : ""}${flying ? " is-flying" : ""} is-bubble-${bubbleSide}${spot && (spot.under || spot.y < 110) ? " is-bubble-below" : ""}`}
       style={placed}
       data-side={spot?.side}
       aria-live="polite"
@@ -210,5 +231,5 @@ export function spotBeside(
   // Full-width section: under it near its left edge (or over it if there's no room below).
   const below = section.bottom + gap;
   const y = below + h <= height - 4 ? below : clampY(section.top - gap - h);
-  return { x: Math.max(4, Math.min(width - w - 4, section.left + 12)), y, side: "up", bubble: "right" };
+  return { x: Math.max(4, Math.min(width - w - 4, section.left + 12)), y, side: "up", bubble: "right", under: y === below };
 }

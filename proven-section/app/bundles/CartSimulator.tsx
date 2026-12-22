@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Bundle, EvalDiscount, EvalLine } from "../../packages/bundle-core/src/types";
 import { ATTR_BUNDLE, ATTR_GROUP } from "../../packages/bundle-core/src/types";
+import { percentOff } from "../../packages/bundle-core/src/deal";
 import { PolarisField, PolarisSelect, Segmented } from "../widgets/SettingsForm";
 import { useCatalog } from "./fields";
 import { newId, referencedIds, type CatalogProduct } from "./lib";
@@ -143,7 +144,7 @@ export function CartSimulator({ bundle, code, live, result, running, onRun }: {
       for (const target of discount.targets) {
         const one = lines.find((other) => other.id === target.lineId);
         if (!one) continue;
-        const amount = "percent" in discount.value ? (priceOf(one) * target.quantity * discount.value.percent) / 100 : (discount.value.amount * target.quantity) / units;
+        const amount = "percent" in discount.value ? percentOff(discount.value.percent, [priceOf(one) * target.quantity]) : (discount.value.amount * target.quantity) / units;
         off.set(one.id, (off.get(one.id) ?? 0) + amount);
       }
     }

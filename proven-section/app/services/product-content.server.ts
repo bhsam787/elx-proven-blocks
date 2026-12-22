@@ -1,0 +1,421 @@
+/**
+ * Custom data (editor tab): different section content on some product or collection
+ * pages. Rows live in "ProductContent" (raw SQL, works with a stale Prisma
+ * client). Publishing resolves each row to product ids, picks the winning row per
+ * product and section, and writes the merged settings into the product's app-owned
+ * (or collection's) metafield `$app:proven.sections` = { CODE: { s, l? } }. The theme block reads it
+ * (blocks/proven-section.liquid) and falls back to the section's own settings.
+ */
+import { createHash, randomUUID } from "node:crypto";
+import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
+import type { Widget } from "@prisma/client";
+import prisma from "../db.server";
+import { usableTranslations, type Settings } from "../widgets/registry";
+import {
+  byPriority,
+  cleanTarget,
+  contentIds,
+  targetMatches,
+  type ContentRow,
+  type ContentRule,
+  type ContentTarget,
+  type ProductFacts,
+  type SectionCopy,
+  rowAllowed,
+  rowCopy,
+} from "../widgets/productContent";
+
+const NAMESPACE = "$app:proven";
+const KEY = "sections";
+/** Most products one row may cover (rules are resolved with the Admin API). */
+export const MAX_PRODUCTS = 5000;
+
+type Raw = { id: string; widgetId: string; position: number; name: string | null; target: unknown; content: unknown; translations: unknown; updatedAt: Date };
+const toRow = (raw: Raw): ContentRow => ({
+  id: raw.id,
+  widgetId: raw.widgetId,
+  position: raw.position,
+  name: raw.name,
+  target: cleanTarget(raw.target) ?? { kind: "products", productIds: [] },
+  content: (raw.content ?? {}) as Settings,
+  translations: (raw.translations ?? {}) as Record<string, Settings>,
+  updatedAt: raw.updatedAt.toISOString(),
+});
+
+/* ---------------------------------------------------------------- rows */
+
+export async function listContent(shopId: string, widgetId: string, type?: string): Promise<ContentRow[]> {
+  const rows = await prisma.$queryRaw<Raw[]>`
+    SELECT "id", "widgetId", "position", "name", "target", "content", "translations", "updatedAt"
+    FROM "ProductContent" WHERE "shopId" = ${shopId} AND "widgetId" = ${widgetId} ORDER BY "position", "createdAt"`;
+  return byPriority(rows.map(toRow)).filter((row) => !type || rowAllowed(type, row.target));
+}
+
+export async function getContent(shopId: string, id: string): Promise<ContentRow | null> {
+  const rows = await prisma.$queryRaw<Raw[]>`
+    SELECT "id", "widgetId", "position", "name", "target", "content", "translations", "updatedAt"
+    FROM "ProductContent" WHERE "shopId" = ${shopId} AND "id" = ${id}`;
+  return rows[0] ? toRow(rows[0]) : null;
+}
+
+/** Keeps only the section's content keys. */
+function cleanContent(type: string, input: unknown): Settings {
+  const allowed = new Set(contentIds(type));
+  const out: Settings = {};
+  for (const [key, value] of Object.entries((input ?? {}) as Settings)) if (allowed.has(key)) out[key] = value;
+  return out;
+}
+/** A row without changes shows the section's own content: it is never published. */
+const hasChanges = (row: ContentRow) => Object.keys(row.content).length > 0;
+
+export async function createContent(
+  shopId: string,
+  widget: { id: string; type: string },
+  input: { target: unknown; content?: unknown; name?: string | null },
+): Promise<string> {
+  const target = cleanTarget(input.target);
+  if (!target) throw new Error("Pick products, collections or a rule first.");
+  const id = `pc${randomUUID().replace(/-/g, "").slice(0, 22)}`;
+  const content = cleanContent(widget.type, input.content);
+  await prisma.$executeRaw`
+    INSERT INTO "ProductContent" ("id", "shopId", "widgetId", "position", "name", "target", "content", "updatedAt")
+    VALUES (${id}, ${shopId}, ${widget.id},
+      (SELECT COALESCE(MAX("position"), -1) + 1 FROM "ProductContent" WHERE "widgetId" = ${widget.id}),
+      ${input.name?.trim() || null}, ${JSON.stringify(target)}::jsonb, ${JSON.stringify(content)}::jsonb, NOW())`;
+  return id;
+}
+
+export async function updateContent(
+  shopId: string,
+  type: string,
+  id: string,
+  input: { name?: string | null; target?: unknown; content?: unknown; translations?: unknown },
+) {
+  const row = await getContent(shopId, id);
+  if (!row) return false;
+  const target = input.target !== undefined ? (cleanTarget(input.target) ?? row.target) : row.target;
+  const content = input.content !== undefined ? cleanContent(type, input.content) : row.content;
+  // Only texts this row changes: a field that follows the section again uses the section's translation.
+  const translations = usableTranslations(type, content, input.translations !== undefined ? input.translations : row.translations);
+  const name = input.name !== undefined ? input.name?.trim().slice(0, 80) || null : row.name;
+  await prisma.$executeRaw`
+    UPDATE "ProductContent" SET "name" = ${name}, "target" = ${JSON.stringify(target)}::jsonb,
+      "content" = ${JSON.stringify(content)}::jsonb, "translations" = ${JSON.stringify(translations)}::jsonb, "updatedAt" = NOW()
+    WHERE "shopId" = ${shopId} AND "id" = ${id}`;
+  return true;
+}
+
+export async function deleteContent(shopId: string, id: string) {
+  await prisma.$executeRaw`DELETE FROM "ProductContent" WHERE "shopId" = ${shopId} AND "id" = ${id}`;
+}
+
+export async function duplicateContent(shopId: string, id: string, type: string) {
+  const row = await getContent(shopId, id);
+  if (!row) return null;
+  const copy = await createContent(shopId, { id: row.widgetId, type }, { target: row.target, content: row.content, name: row.name ? `${row.name} (copy)` : null });
+  if (Object.keys(row.translations).length) await updateContent(shopId, type, copy, { translations: row.translations });
+  return copy;
+}
+
+/** New order of the rule rows (top rule wins). */
+export async function reorderContent(shopId: string, widgetId: string, ids: string[]) {
+  await prisma.$transaction(
+    ids.map(
+      (id, index) => prisma.$executeRaw`
+        UPDATE "ProductContent" SET "position" = ${index} WHERE "shopId" = ${shopId} AND "widgetId" = ${widgetId} AND "id" = ${id}`,
+    ),
+  );
+}
+
+/** How many rows each section has (My sections badge, editor tab count). */
+export async function contentCounts(shopId: string): Promise<Record<string, number>> {
+  const rows = await prisma.$queryRaw<{ widgetId: string; n: bigint }[]>`
+    SELECT "widgetId", COUNT(*) AS n FROM "ProductContent" WHERE "shopId" = ${shopId} GROUP BY "widgetId"`;
+  return Object.fromEntries(rows.map((row) => [row.widgetId, Number(row.n)]));
+}
+
+/* ------------------------------------------------------- rule → products */
+
+const tail = (id: string) => String(id).split("/").pop() ?? "";
+const quote = (value: string) => `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+const SEARCH_FIELD: Record<Exclude<ContentRule["field"], "collection">, string> = { type: "product_type", vendor: "vendor", tag: "tag" };
+
+const SEARCH = `#graphql
+  query ContentProducts($query: String!, $after: String) {
+    products(first: 250, after: $after, query: $query) { nodes { id productType vendor tags } pageInfo { hasNextPage endCursor } }
+  }`;
+const IN_COLLECTION = `#graphql
+  query ContentCollection($id: ID!, $after: String) {
+    collection(id: $id) { products(first: 250, after: $after) { nodes { id } pageInfo { hasNextPage endCursor } } }
+  }`;
+
+type Page<T> = { nodes: T[]; pageInfo: { hasNextPage: boolean; endCursor: string | null } };
+
+/** Product ids one rule matches (search is loose, so type/vendor/tag are re-checked exactly). */
+async function ruleProducts(admin: AdminApiContext, rule: ContentRule, cap = MAX_PRODUCTS): Promise<{ ids: string[]; capped: boolean }> {
+  const ids: string[] = [];
+  let after: string | null = null;
+  for (let page = 0; page < Math.ceil(cap / 250) + 1; page++) {
+    if (rule.field === "collection") {
+      const response: Response = await admin.graphql(IN_COLLECTION, { variables: { id: `gid://shopify/Collection/${tail(rule.value)}`, after } });
+      const { data }: { data?: { collection?: { products: Page<{ id: string }> } } } = await response.json();
+      const products = data?.collection?.products;
+      if (!products) break;
+      ids.push(...products.nodes.map((node) => tail(node.id)));
+      if (!products.pageInfo.hasNextPage) break;
+      after = products.pageInfo.endCursor;
+    } else {
+      const response: Response = await admin.graphql(SEARCH, { variables: { query: `${SEARCH_FIELD[rule.field]}:${quote(rule.value)}`, after } });
+      const { data }: { data?: { products?: Page<{ id: string; productType: string; vendor: string; tags: string[] }> } } = await response.json();
+      const products = data?.products;
+      if (!products) break;
+      for (const node of products.nodes) {
+        const facts: ProductFacts = { id: tail(node.id), type: node.productType ?? "", vendor: node.vendor ?? "", tags: node.tags ?? [], collections: [] };
+        if (targetMatches({ kind: "rule", match: "any", rules: [rule] }, facts)) ids.push(facts.id);
+      }
+      if (!products.pageInfo.hasNextPage) break;
+      after = products.pageInfo.endCursor;
+    }
+    if (ids.length >= cap) return { ids: ids.slice(0, cap), capped: true };
+  }
+  return { ids, capped: false };
+}
+
+/** The ids a row covers: product ids, or collection ids for collection rows. */
+export async function resolveTarget(admin: AdminApiContext, target: ContentTarget): Promise<{ ids: string[]; capped: boolean }> {
+  if (target.kind === "products") return { ids: target.productIds, capped: false };
+  if (target.kind === "collections") return { ids: target.collectionIds, capped: false };
+  if (!target.rules.length) return { ids: [], capped: false };
+  const sets = await Promise.all(target.rules.map((rule) => ruleProducts(admin, rule)));
+  let ids: Set<string>;
+  if (target.match === "all") {
+    ids = new Set(sets[0].ids);
+    for (const set of sets.slice(1)) {
+      const keep = new Set(set.ids);
+      ids = new Set([...ids].filter((id) => keep.has(id)));
+    }
+  } else ids = new Set(sets.flatMap((set) => set.ids));
+  const list = [...ids];
+  return { ids: list.slice(0, MAX_PRODUCTS), capped: list.length > MAX_PRODUCTS || sets.some((set) => set.capped) };
+}
+
+/** Values merchants can pick in a rule: product types, vendors, tags. */
+const VALUES = `#graphql
+  query ContentValues { productTypes(first: 250) { nodes } productVendors(first: 250) { nodes } productTags(first: 250) { nodes } }`;
+export async function ruleValues(admin: AdminApiContext): Promise<{ type: string[]; vendor: string[]; tag: string[] }> {
+  try {
+    const response = await admin.graphql(VALUES);
+    const { data } = await response.json();
+    const list = (value: { nodes?: string[] } | undefined) => (value?.nodes ?? []).filter(Boolean).sort((a, b) => a.localeCompare(b));
+    return { type: list(data?.productTypes), vendor: list(data?.productVendors), tag: list(data?.productTags) };
+  } catch (error) {
+    console.error("Product rule values failed", error);
+    return { type: [], vendor: [], tag: [] };
+  }
+}
+
+/* ------------------------------------------------------------ publishing */
+
+type Compiled = Record<string, SectionCopy>;
+
+const SET = `#graphql
+  mutation ContentSet($metafields: [MetafieldsSetInput!]!) { metafieldsSet(metafields: $metafields) { userErrors { field message } } }`;
+const DELETE = `#graphql
+  mutation ContentDelete($metafields: [MetafieldIdentifierInput!]!) { metafieldsDelete(metafields: $metafields) { userErrors { field message } } }`;
+
+const chunks = <T,>(list: T[], size: number) => Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, i * size + size));
+async function inParallel<T>(items: T[], limit: number, run: (item: T) => Promise<void>) {
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(limit, items.length) }, async () => {
+      while (next < items.length) await run(items[next++]);
+    }),
+  );
+}
+const hashOf = (value: string) => createHash("sha1").update(value).digest("hex");
+
+/**
+ * Products and collections share the publish log: a collection's key is "c" + its id.
+ */
+const collectionKey = (id: string) => `c${id}`;
+const ownerGid = (key: string) => (key.startsWith("c") ? `gid://shopify/Collection/${key.slice(1)}` : `gid://shopify/Product/${key}`);
+const GONE = /not found|does not exist|invalid owner|owner.*(invalid|exist)/i;
+
+async function writeOwners(admin: AdminApiContext, shopId: string, values: Map<string, string>, remove: string[]) {
+  const errors: string[] = [];
+  await inParallel(chunks([...values.entries()], 25), 3, async (given) => {
+    const set = async (items: [string, string][]) => {
+      const response = await admin.graphql(SET, {
+        variables: { metafields: items.map(([id, value]) => ({ ownerId: ownerGid(id), namespace: NAMESPACE, key: KEY, type: "json", value })) },
+      });
+      const result = await response.json();
+      return (result.data?.metafieldsSet?.userErrors ?? []) as { field?: string[] | null; message: string }[];
+    };
+    let batch = given;
+    let userErrors = await set(batch);
+    // One deleted product or collection fails the whole batch: leave it out and write the rest.
+    const gone = new Set(userErrors.filter((error) => GONE.test(error.message)).map((error) => Number(error.field?.[1])));
+    if (gone.size && gone.size === userErrors.length && ![...gone].some(Number.isNaN)) {
+      batch = batch.filter((_, index) => !gone.has(index));
+      userErrors = batch.length ? await set(batch) : [];
+    }
+    if (userErrors.length) {
+      errors.push(...userErrors.map((error) => error.message));
+      return;
+    }
+    for (const [id, value] of batch)
+      await prisma.$executeRaw`
+        INSERT INTO "ProductContentPublish" ("shopId", "productId", "hash", "updatedAt") VALUES (${shopId}, ${id}, ${hashOf(value)}, NOW())
+        ON CONFLICT ("shopId", "productId") DO UPDATE SET "hash" = EXCLUDED."hash", "updatedAt" = NOW()`;
+  });
+  await inParallel(chunks(remove, 50), 2, async (batch) => {
+    const response = await admin.graphql(DELETE, {
+      variables: { metafields: batch.map((id) => ({ ownerId: ownerGid(id), namespace: NAMESPACE, key: KEY })) },
+    });
+    const result = await response.json();
+    const userErrors = (result.data?.metafieldsDelete?.userErrors ?? []) as { message: string }[];
+    // A deleted product has nothing left to clean up.
+    if (userErrors.length && !userErrors.every((error) => GONE.test(error.message))) {
+      errors.push(...userErrors.map((error) => error.message));
+      return;
+    }
+    await prisma.$executeRaw`DELETE FROM "ProductContentPublish" WHERE "shopId" = ${shopId} AND "productId" = ANY(${batch})`;
+  });
+  if (errors.length) throw new Error([...new Set(errors)].join("; "));
+}
+
+async function allRows(shopId: string) {
+  const rows = await prisma.$queryRaw<(Raw & { type: string })[]>`
+    SELECT c."id", c."widgetId", c."position", c."name", c."target", c."content", c."translations", c."updatedAt", w."type"
+    FROM "ProductContent" c JOIN "Widget" w ON w."id" = c."widgetId" WHERE c."shopId" = ${shopId}`;
+  // Rows that make no sense for their section type never reach the store.
+  return rows.filter((row) => rowAllowed(row.type, toRow(row).target)).map(toRow);
+}
+
+export interface PublishReport {
+  products: number;
+  written: number;
+  removed: number;
+  capped: boolean;
+}
+
+/**
+ * Writes every product's metafield from all rows of the shop. Called after every
+ * section publish (publishWidgets) and after Product content changes.
+ */
+export async function publishProductContent(
+  admin: AdminApiContext,
+  shopId: string,
+  base: { compiled: Compiled; widgets: Pick<Widget, "id" | "code">[] },
+): Promise<PublishReport> {
+  const [rows, published] = await Promise.all([
+    allRows(shopId),
+    prisma.$queryRaw<{ productId: string; hash: string }[]>`SELECT "productId", "hash" FROM "ProductContentPublish" WHERE "shopId" = ${shopId}`,
+  ]);
+  if (!rows.length && !published.length) return { products: 0, written: 0, removed: 0, capped: false };
+  const codeOf = new Map(base.widgets.map((widget) => [widget.id, widget.code]));
+  // product id (or "c" + collection id) → { CODE: winning row }
+  const winners = new Map<string, Map<string, ContentRow>>();
+  let capped = false;
+  const byWidget = new Map<string, ContentRow[]>();
+  // A row with no changes yet would only repeat the section's own content.
+  for (const row of rows.filter(hasChanges)) byWidget.set(row.widgetId, [...(byWidget.get(row.widgetId) ?? []), row]);
+  for (const [widgetId, list] of byWidget) {
+    const code = codeOf.get(widgetId);
+    if (!code || !base.compiled[code]) continue;
+    // Lowest priority first, so higher rows overwrite.
+    for (const row of byPriority(list).reverse()) {
+      const resolved = await resolveTarget(admin, row.target);
+      capped ||= resolved.capped;
+      for (const found of resolved.ids) {
+        const id = row.target.kind === "collections" ? collectionKey(found) : found;
+        const map = winners.get(id) ?? new Map<string, ContentRow>();
+        map.set(code, row);
+        winners.set(id, map);
+      }
+    }
+  }
+  const values = new Map<string, string>();
+  for (const [id, map] of winners) {
+    const value: Record<string, unknown> = {};
+    for (const code of [...map.keys()].sort()) value[code] = rowCopy(base.compiled[code], map.get(code)!);
+    values.set(id, JSON.stringify(value));
+  }
+  const old = new Map(published.map((row) => [row.productId, row.hash]));
+  const changed = new Map([...values].filter(([id, value]) => old.get(id) !== hashOf(value)));
+  const remove = [...old.keys()].filter((id) => !values.has(id));
+  await writeOwners(admin, shopId, changed, remove);
+  return { products: values.size, written: changed.size, removed: remove.length, capped };
+}
+
+/** Re-runs publishing from the database (Product content tab saves). */
+export async function republishProductContent(admin: AdminApiContext, shopId: string): Promise<PublishReport> {
+  const { compileWidgets } = await import("./widgets.server");
+  const widgets = await prisma.widget.findMany({ where: { shopId } });
+  return publishProductContent(admin, shopId, { compiled: compileWidgets(widgets).widgets, widgets });
+}
+
+/* -------------------------------------------------- one product at a time */
+
+const FACTS = `#graphql
+  query ContentFacts($id: ID!) {
+    product(id: $id) { id title productType vendor tags collections(first: 250) { nodes { id title } } }
+  }`;
+export async function productFacts(admin: AdminApiContext, id: string): Promise<(ProductFacts & { title: string; collectionTitles: Record<string, string> }) | null> {
+  const response = await admin.graphql(FACTS, { variables: { id: `gid://shopify/Product/${tail(id)}` } });
+  const { data } = await response.json();
+  const product = data?.product;
+  if (!product) return null;
+  const collections = (product.collections?.nodes ?? []) as { id: string; title: string }[];
+  return {
+    id: tail(product.id),
+    title: product.title,
+    type: product.productType ?? "",
+    vendor: product.vendor ?? "",
+    tags: product.tags ?? [],
+    collections: collections.map((collection) => tail(collection.id)),
+    collectionTitles: Object.fromEntries(collections.map((collection) => [tail(collection.id), collection.title])),
+  };
+}
+
+/** "Check a product": which row a product gets, and why. */
+export async function checkProduct(admin: AdminApiContext, shopId: string, widgetId: string, productId: string) {
+  const [facts, rows] = await Promise.all([productFacts(admin, productId), listContent(shopId, widgetId)]);
+  if (!facts) return null;
+  const matching = rows.filter((row) => targetMatches(row.target, facts));
+  // Rows without changes are never published (see publishProductContent), so they can't win.
+  const filled = matching.filter(hasChanges);
+  return {
+    productId: facts.id,
+    title: facts.title,
+    winner: filled[0]?.id ?? null,
+    alsoMatches: filled.slice(1).map((row) => row.id),
+    empty: matching.filter((row) => !filled.includes(row)).map((row) => row.id),
+  };
+}
+
+/** Webhook (products/create, products/update): re-checks that one product against every rule. */
+export async function refreshProduct(admin: AdminApiContext, shopId: string, productId: string) {
+  const rows = await allRows(shopId);
+  const [old] = await prisma.$queryRaw<{ hash: string }[]>`
+    SELECT "hash" FROM "ProductContentPublish" WHERE "shopId" = ${shopId} AND "productId" = ${tail(productId)}`;
+  if (!rows.some((row) => row.target.kind === "rule") && !old) return;
+  const facts = await productFacts(admin, productId);
+  if (!facts) return;
+  const { compileWidgets } = await import("./widgets.server");
+  const widgets = await prisma.widget.findMany({ where: { shopId } });
+  const compiled = compileWidgets(widgets).widgets;
+  const value: Record<string, unknown> = {};
+  for (const widget of [...widgets].sort((a, b) => a.code.localeCompare(b.code))) {
+    if (!compiled[widget.code]) continue;
+    const winner = byPriority(rows.filter((row) => row.widgetId === widget.id && hasChanges(row))).find((row) => targetMatches(row.target, facts));
+    if (winner) value[widget.code] = rowCopy(compiled[widget.code], winner);
+  }
+  if (!Object.keys(value).length) {
+    if (old) await writeOwners(admin, shopId, new Map(), [facts.id]);
+    return;
+  }
+  const json = JSON.stringify(value);
+  if (old?.hash === hashOf(json)) return;
+  await writeOwners(admin, shopId, new Map([[facts.id, json]]), []);
+}

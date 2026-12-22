@@ -40,6 +40,8 @@ export const TEXT = {
   theme_button: "Your theme's Add to cart button",
   step_up: "+{total} for {n}",
   at_least: "pick at least {n}",
+  regular: "Regular price",
+  move_block: "Only you see this: in the theme editor, drag this block right above the Add to cart button. Until then it shows its own button.",
 };
 
 export type TextKey = keyof typeof TEXT;

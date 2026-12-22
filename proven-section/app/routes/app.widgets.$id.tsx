@@ -5,15 +5,19 @@ import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { sectionPreview, stageFor, storeContext, type Stage } from "../services/preview.server";
+import { otherLocales } from "../services/locales.server";
+import { listContent } from "../services/product-content.server";
 import { themeReadError } from "../services/theme-style.server";
 import { customCssOf, getWidget, publishWidgets, updateWidget } from "../services/widgets.server";
 import { addToThemeUrl, addToThemeUrlFor, findSection } from "../sections/catalog";
 import { pct, proofFor } from "../sections/proof";
+import { fitPageTypes } from "../sections/pages";
+import { ownPage as ownPageOf } from "../sections/spots.js";
 import { researchFor } from "../sections/research";
 import { LevelChip } from "../sections/ui";
 import { cleanSettings, defaultSettings, translatableIds, WIDGET_DEFS, type Settings } from "../widgets/registry";
-import { FieldGrid, PolarisField, PolarisSelect, Segmented, SettingsForm, styleDefs } from "../widgets/SettingsForm";
-import { DevicePreview } from "../components/DevicePreview";
+import { FieldGrid, PolarisField, PolarisSelect, Segmented, SettingsForm, styleDefs, TranslationField } from "../widgets/SettingsForm";
+import { clipToPhone, DevicePreview, sectionBox } from "../components/DevicePreview";
 import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } from "../components/ElxGuide";
 import { lineFor, lineForSetting } from "../components/guideLine";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
@@ -21,6 +25,8 @@ import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss, itemNoun, partKind, partLabel, uniqueLabels, type Design, type StyleKey } from "../widgets/design";
 import { cleanPlacement, describeItems, PAGE_TYPES, effectivePlacement, PLACE_KEY, placementOf, type Placement } from "../widgets/placement";
 import { PlacementPanel } from "../widgets/PlacementPanel";
+import { ProductContentPanel } from "../widgets/ProductContentPanel";
+import { contentDefs, contentScopes, fieldName, moveTranslations, restoreTranslations, type FieldMoves } from "../widgets/productContent";
 import { DesignPanel, type DesignPart } from "../widgets/DesignPanel";
 import { DesignPicker } from "../widgets/DesignPicker";
 import { applyTemplate, designsFor } from "../widgets/templates";
@@ -54,13 +60,6 @@ const THEME_TEMPLATES = [
   { page: "page", label: "Content pages", template: "page" },
 ];
 
-/** The page type a section's own preview stage shows. */
-const STAGE_PAGE: Record<string, string> = { product: "product", cart: "cart", section: "index", header: "index" };
-
-const LOCALES_QUERY = `#graphql
-  query Locales { shopLocales { locale name primary published } }
-`;
-
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
   const shop = await shopWithWidgets(session.shop);
@@ -72,16 +71,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   // Previews use the merchant's own store: their products, photos, collections and name
   // (the demo store only when the store has no products with photos yet).
   const context = await storeContext(admin, session.shop, { freshTheme: true });
-  let locales: { locale: string; name: string }[] = [];
-  try {
-    const response = await admin.graphql(LOCALES_QUERY);
-    const { data } = await response.json();
-    locales = (data?.shopLocales ?? [])
-      .filter((item: { primary: boolean }) => !item.primary)
-      .map((item: { locale: string; name: string }) => ({ locale: item.locale, name: item.name }));
-  } catch {
-    // No locales scope yet (needs the app's updated access): no translations tab.
-  }
+  const [locales, contentRows] = await Promise.all([otherLocales(admin), listContent(shop.id, widget.id, widget.type).catch(() => [])]);
   return {
     widget: {
       id: widget.id,
@@ -100,6 +90,8 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     defs: WIDGET_DEFS[widget.type]?.settings ?? [],
     translatable: translatableIds(widget.type),
     locales,
+    /** Custom data rows: their texts are translated in the row. */
+    contentRows: contentRows.length,
     /** The preview shows the theme's own header menu (else collections, until navigation access is granted). */
     menuFromTheme: Boolean((context as { theme?: { menu?: string[] } }).theme?.menu?.length),
     hasTheme: Boolean((context as { theme?: unknown }).theme),
@@ -126,10 +118,6 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
             ),
           })),
     storeUrl: `https://${session.shop}${section?.template === "cart" ? "/cart" : section?.template === "product" ? "/collections/all" : "/"}`,
-    // Tags used on the merchant's other sections (quick picks in the Placement tab).
-    knownTags: [...new Set(shop.widgets.flatMap((item) => placementOf(item.settings as Settings).tags ?? []))].sort((a, b) =>
-      a.localeCompare(b),
-    ),
     otherOfType: shop.widgets.filter((item) => item.type === widget.type && item.id !== widget.id).length,
   };
 };
@@ -196,10 +184,21 @@ export default function WidgetEditor() {
       return next;
     });
   };
+  // Moving or removing a list item takes its translations along; undo and redo bring them back.
+  const listMoves = useRef(new WeakMap<Settings, { ids: string[]; before: Record<string, Settings>; after: Record<string, Settings> }>());
+  const moveItems = (patch: Settings, moves: FieldMoves) => {
+    const next = { ...settings, ...patch };
+    const after = moveTranslations(translations, moves);
+    listMoves.current.set(next, { ids: Object.keys(moves), before: translations, after });
+    setSettings(() => next);
+    setTranslations(after);
+  };
   const undo = () => {
     const h = history.current;
     const previous = h.past.pop();
     if (!previous) return;
+    const moved = listMoves.current.get(settings);
+    if (moved) setTranslations((current) => restoreTranslations(current, moved.before, moved.ids));
     setSettingsState((current) => {
       h.future.push(current);
       h.lastKey = null;
@@ -211,6 +210,8 @@ export default function WidgetEditor() {
     const h = history.current;
     const next = h.future.pop();
     if (!next) return;
+    const moved = listMoves.current.get(next);
+    if (moved) setTranslations((current) => restoreTranslations(current, moved.after, moved.ids));
     setSettingsState((current) => {
       h.past.push(current);
       h.lastKey = null;
@@ -219,8 +220,9 @@ export default function WidgetEditor() {
     setGuideLine(lineFor("Redone", "History", "point"));
   };
   const [translations, setTranslations] = useState<Record<string, Settings>>(widget.translations);
-  const [tab, setTab] = useState<"content" | "design" | "translate" | "place">(() =>
-    params.get("tab") === "place" ? "place" : "content",
+  const [customRows, setCustomRows] = useState(data.contentRows);
+  const [tab, setTab] = useState<"content" | "design" | "translate" | "place" | "products">(() =>
+    params.get("tab") === "place" ? "place" : params.get("tab") === "products" ? "products" : "content",
   );
   // Edited in the CSS studio (its own page in a max modal), saved there.
   const customCss = widget.customCss;
@@ -256,12 +258,21 @@ export default function WidgetEditor() {
   const snapshot = JSON.stringify({ name, settings, translations });
 
   // Page picker: the section's own page first, then the other pages it may show on.
-  const ownPage = STAGE_PAGE[data.stage] ?? "";
+  const ownPage = ownPageOf(widget.type, data.stage);
   const shownPages = effectivePlacement(placementOf(settings), widget.type).pages;
+  // Custom data: only sections whose content depends on the product or collection, while they show on those pages.
+  const scopes = contentScopes(widget.type, shownPages);
+  const customData = scopes.product || scopes.collection;
+  // The tab goes away when those pages are switched off: fall back to Content.
+  useEffect(() => {
+    if (tab === "products" && !customData) setTab("content");
+  }, [tab, customData]);
+  const fitPages = section ? fitPageTypes({ id: widget.type, page: section.page }) : PAGE_TYPES.map((item) => item.value as string);
   const pageName = (page: string) => PAGE_TYPES.find((item) => item.value === page)?.label ?? page;
   const previewPages = [
     { value: "own", label: ownPage ? pageName(ownPage) : "Its usual page" },
-    ...PAGE_TYPES.filter((item) => item.value !== ownPage && (!shownPages?.length || shownPages.includes(item.value))).flatMap(
+    // Pages picked in Placement, else the pages the section fits (sections/pages.ts).
+    ...PAGE_TYPES.filter((item) => item.value !== ownPage && (shownPages?.length ? (shownPages as string[]) : fitPages).includes(item.value)).flatMap(
       // "Blogs and articles" covers two different pages: preview each.
       (item) =>
         item.value === "blog"
@@ -355,21 +366,20 @@ export default function WidgetEditor() {
     if (!wrap) return;
     const frame = wrap.querySelector<HTMLIFrameElement>(".pv-devices__layer.is-on iframe[data-active]");
     const doc = frame?.contentDocument;
-    const target = doc?.querySelector<HTMLElement>("[data-ps-widget]") ?? doc?.querySelector<HTMLElement>(".ps");
-    const box = target?.getBoundingClientRect();
-    if (!frame || !box || box.width < 2 || box.height < 2) {
+    const box = sectionBox(doc);
+    if (!frame || !box) {
       setSpot(null);
       return;
     }
     const outer = frame.getBoundingClientRect();
     const scale = outer.width / (frame.offsetWidth || outer.width);
     const base = wrap.getBoundingClientRect();
-    const rect = {
+    const rect = clipToPhone({
       left: outer.left - base.left + box.left * scale,
       top: outer.top - base.top + box.top * scale,
       right: outer.left - base.left + box.right * scale,
       bottom: outer.top - base.top + box.bottom * scale,
-    };
+    }, frame, base);
     const next = spotBeside(rect, base.width, base.height);
     setSpot((current) =>
       current && Math.abs(current.x - next.x) < 2 && Math.abs(current.y - next.y) < 2 && current.side === next.side ? current : next,
@@ -604,7 +614,7 @@ export default function WidgetEditor() {
   useEffect(() => {
     if (save.state !== "idle" || !save.data) return;
     if (save.data.ok) {
-      if (save.data.intent === "save") setSaved(snapshot);
+      if (save.data.intent === "save") setSaved(sent.current);
       if (pendingAb.current) {
         pendingAb.current = false;
         shopify.toast.show("Saved");
@@ -612,10 +622,15 @@ export default function WidgetEditor() {
       } else if (pendingCss.current) {
         pendingCss.current = false;
         showCss();
+      } else if (pendingOpen.current) {
+        const then = pendingOpen.current;
+        pendingOpen.current = null;
+        then();
       } else shopify.toast.show("Saved. Your store is up to date.");
     } else {
       pendingCss.current = false;
       pendingAb.current = false;
+      pendingOpen.current = null;
       shopify.toast.show(save.data.error, { isError: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -634,11 +649,25 @@ export default function WidgetEditor() {
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
-  const doSave = () =>
+  // What the running save sent: edits made while it runs stay unsaved.
+  const sent = useRef(snapshot);
+  const doSave = () => {
+    sent.current = snapshot;
     save.submit(JSON.stringify({ intent: "save", name, settings, translations }), {
       method: "post",
       encType: "application/json",
     });
+  };
+  /** Back to the last saved version (⌘Z still brings the settings back). */
+  const discard = () => {
+    const last = JSON.parse(saved) as { name: string; settings: Settings; translations: Record<string, Settings> };
+    setName(last.name);
+    setTranslations(last.translations);
+    if (JSON.stringify(settings) !== JSON.stringify(last.settings)) setSettings(() => last.settings);
+    setPlacing(null);
+    setGuideLine(lineFor("Back to your saved version", "History", "think"));
+    shopify.toast.show("Changes discarded");
+  };
 
   // Warm up the CSS studio's code (code editor included) so it opens fast.
   useEffect(() => {
@@ -660,6 +689,14 @@ export default function WidgetEditor() {
 
   /** Chopi's way: the CSS studio is its own page in an App Bridge max modal. */
   const pendingCss = useRef(false);
+  // Product content rows build on the saved section: save first, then open the row.
+  const pendingOpen = useRef<(() => void) | null>(null);
+  const saveThen = (then: () => void) => {
+    if (dirty) {
+      pendingOpen.current = then;
+      doSave();
+    } else then();
+  };
   // "Set up A/B test" saves unsaved changes first (the test runs on the saved section), then opens the page.
   const navigate = useNavigate();
   const pendingAb = useRef(false);
@@ -792,6 +829,11 @@ export default function WidgetEditor() {
           </div>
           <s-stack direction="inline" gap="small-200" alignItems="center" justifyContent="end">
             {dirty && <s-badge tone="warning">Unsaved changes</s-badge>}
+            {dirty && (
+              <s-button variant="secondary" disabled={saving || undefined} commandFor="discard-changes" command="--show">
+                Discard
+              </s-button>
+            )}
             <s-button variant="tertiary" icon="external" href={storeUrl} target="_blank" accessibilityLabel="View store: opens your store in a new tab">
               View store
             </s-button>
@@ -811,6 +853,7 @@ export default function WidgetEditor() {
                 onValue={(next) => setTab(next as typeof tab)}
                 options={[
                   { value: "content", icon: "text-block", label: "Content" },
+                  ...(customData ? [{ value: "products", icon: "metafields", label: "Custom data", title: `Different content for some ${scopes.product && scopes.collection ? "products or collections" : scopes.product ? "products" : "collections"}` }] : []),
                   { value: "design", icon: "paint-brush-flat", label: "Design" },
                   { value: "translate", icon: "language", label: "Translations" },
                   { value: "place", icon: "location", label: "Placement" },
@@ -851,11 +894,12 @@ export default function WidgetEditor() {
                 device={device}
                 onDevice={setDevice}
               />
+            ) : tab === "products" && customData ? (
+              <ProductContentPanel widgetId={widget.id} type={widget.type} defs={contentDefs(widget.type)} scopes={scopes} locales={locales} onCount={setCustomRows} beforeOpen={saveThen} />
             ) : tab === "place" ? (
               <PlacementPanel
                 place={placementOf(settings)}
                 savedPlace={placementOf((JSON.parse(saved) as { settings: Settings }).settings)}
-                knownTags={data.knownTags}
                 type={widget.type}
                 madeFor={section?.page}
                 code={widget.code}
@@ -902,8 +946,8 @@ export default function WidgetEditor() {
                     setPlacing(request);
                     if (stage === "bare") setStage(data.stage);
                   }}
-                  onChangeMany={(patch, label) => {
-                    setSettings((current) => ({ ...current, ...patch }));
+                  onChangeMany={(patch, label, moves) => {
+                    moveItems(patch, moves);
                     setGuideLine(lineFor(label, "Content", "point"));
                   }}
                   onChange={(id, value) => {
@@ -919,6 +963,14 @@ export default function WidgetEditor() {
             ) : (
               <s-section heading="Translations">
                 <s-stack gap="base">
+                  {customData && customRows > 0 && (
+                    <s-banner tone="info">
+                      <s-paragraph>These are the section&apos;s own texts. Texts you changed in Custom data are translated there: open a row and choose Translations.</s-paragraph>
+                      <s-button slot="secondary-actions" onClick={() => setTab("products")}>
+                        Go to Custom data
+                      </s-button>
+                    </s-banner>
+                  )}
                   <PolarisSelect
                     label="Language"
                     value={locale}
@@ -927,21 +979,19 @@ export default function WidgetEditor() {
                     onValue={setLocale}
                   />
                   {translatableDefs.map((def) => (
-                    <s-stack key={def.id} gap="small-100">
-                      <PolarisField
-                        kind="textarea"
-                        label={def.label ?? def.id!}
-                        rows={def.type === "text" ? 1 : 3}
-                        value={String(translations[locale]?.[def.id!] ?? "")}
-                        details={`Original: ${String(settings[def.id!]).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}`}
-                        onValue={(next) =>
-                          setTranslations((current) => ({
-                            ...current,
-                            [locale]: { ...(current[locale] ?? {}), [def.id!]: next },
-                          }))
-                        }
-                      />
-                    </s-stack>
+                    <TranslationField
+                      key={`${locale}-${def.id}`}
+                      setting={def}
+                      label={fieldName(defs, def.id!)}
+                      original={settings[def.id!]}
+                      value={translations[locale]?.[def.id!]}
+                      onValue={(next) =>
+                        setTranslations((current) => ({
+                          ...current,
+                          [locale]: { ...(current[locale] ?? {}), [def.id!]: next },
+                        }))
+                      }
+                    />
                   ))}
                 </s-stack>
               </s-section>
@@ -1116,6 +1166,15 @@ export default function WidgetEditor() {
           </section>
         </div>
       </div>
+      <s-modal id="discard-changes" heading="Discard all unsaved changes?">
+        <s-paragraph>The section goes back to the version you last saved. Your store is not affected.</s-paragraph>
+        <s-button slot="primary-action" variant="primary" tone="critical" commandFor="discard-changes" command="--hide" onClick={discard}>
+          Discard changes
+        </s-button>
+        <s-button slot="secondary-actions" commandFor="discard-changes" command="--hide">
+          Keep editing
+        </s-button>
+      </s-modal>
       <ui-modal id="css-studio" variant="max">
         <ui-title-bar title="Custom CSS"></ui-title-bar>
       </ui-modal>

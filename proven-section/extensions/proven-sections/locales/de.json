@@ -1,0 +1,49 @@
+{
+  "general": {
+    "app_name": "ELX - Proven Section"
+  },
+  "cart_embed": {
+    "title": "ELX Cart Drawer",
+    "notice_on": "Der ELX Warenkorb ersetzt den Warenkorb des Themes in deinem Shop. Im Theme-Editor bleibt der Theme-Warenkorb, damit du ihn bearbeiten kannst.",
+    "notice_off": "Noch kein Warenkorb veröffentlicht. Veröffentliche einen in der App (Cart drawer) oder schalte diese Einbettung aus.",
+    "hide": "Ausblenden"
+  },
+  "elx_bundle": {
+    "add": "In den Warenkorb",
+    "add_set": "{n} Artikel in den Warenkorb",
+    "add_box": "Box in den Warenkorb",
+    "total": "Gesamt",
+    "items": "{n} Artikel",
+    "item": "1 Artikel",
+    "each": "pro Stück",
+    "free_ship": "Kostenloser Versand",
+    "gift": "+ gratis {title}",
+    "this_item": "Dieser Artikel",
+    "addons": "Zur Bestellung hinzufügen",
+    "added": "Zum Warenkorb hinzugefügt",
+    "view_cart": "Warenkorb ansehen",
+    "error": "Konnte nicht hinzugefügt werden. Bitte versuche es erneut.",
+    "sold_out": "Ausverkauft",
+    "unit": "Artikel {n}",
+    "choose": "Für jeden Artikel wählen",
+    "pick": "Noch {left} auswählen",
+    "ready": "Deine Box ist fertig",
+    "in_cart": "{n} schon in deinem Warenkorb",
+    "free": "Gratis",
+    "off": "{n} % Rabatt",
+    "save_pct": "{n} % sparen",
+    "buy": "Kaufe {n}",
+    "get": "Erhalte {n}",
+    "your_free": "Dein Gratisartikel",
+    "empty_box": "Deine Box ist leer",
+    "loading": "Produkte werden geladen …",
+    "in_box": "In deiner Box",
+    "add_one": "Hinzufügen",
+    "more": "Einen mehr hinzufügen",
+    "less": "Einen entfernen",
+    "remove": "Entfernen",
+    "step_up": "+{total} für {n}",
+    "at_least": "mindestens {n} wählen",
+    "regular": "Normaler Preis"
+  }
+}

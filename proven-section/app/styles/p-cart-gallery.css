@@ -101,6 +101,10 @@
   -webkit-font-smoothing: antialiased;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
+  /* One column that never grows past the window (long content would push the details off screen). */
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  max-width: 100%;
   height: 100vh;
   background: #fff;
   color: #303030;
@@ -142,7 +146,7 @@
 }
 .pcg-modal__body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
   min-height: 0;
 }
 .pcg-show {
@@ -334,8 +338,10 @@
 
 /* Details column */
 .pcg-modal__details {
+  min-width: 0;
   min-height: 0;
   overflow: auto;
+  overflow-wrap: anywhere;
   border-left: 1px solid #e3e3e3;
   background: #fff;
 }

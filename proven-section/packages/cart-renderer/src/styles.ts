@@ -153,6 +153,7 @@ const BASE_CSS = `
 .elx-line__title{display:block;font-weight:500;text-decoration:none;overflow-wrap:anywhere}
 .elx-line__title:hover{text-decoration:underline}
 .elx-line__variant,.elx-line__prop,.elx-line__unit{margin-top:2px;color:var(--elx-muted);font-size:calc(var(--elx-size) - 1px)}
+.elx-giftgone{margin:0 0 8px;padding:8px 10px;border:1px solid var(--elx-border);border-radius:8px;color:var(--elx-text)}
 .elx-line__disc{display:flex;align-items:center;gap:4px;margin-top:2px;color:var(--elx-success);font-size:12px}
 .elx-line__price{flex:none;display:flex;flex-direction:column;align-items:flex-end;text-align:right}
 .elx-line__controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}

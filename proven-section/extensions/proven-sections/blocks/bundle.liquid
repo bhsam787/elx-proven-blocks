@@ -33,7 +33,7 @@
     endif
   endfor
   assign hs = hs | split: ',' | uniq
-  assign ks = 'add,add_set,add_box,total,items,item,each,free_ship,gift,this_item,addons,added,view_cart,error,sold_out,unit,choose,pick,ready,in_cart,free,off,save_pct,buy,get,your_free,in_box,add_one,more,less,remove,step_up,at_least' | split: ','
+  assign ks = 'add,add_set,add_box,total,items,item,each,free_ship,gift,this_item,addons,added,view_cart,error,sold_out,unit,choose,pick,ready,in_cart,free,off,save_pct,buy,get,your_free,in_box,add_one,more,less,remove,step_up,at_least,regular,empty_box,loading' | split: ','
 -%}
 {%- if b != blank -%}
 <div class="elx-bd" data-elx-bundle="{{ code | escape }}" style="min-height:{{ h }}px"><script type="application/json">{"b":{{ b | json }},"l":{{ lc | json }},"p":{% if product %}{% render 'elx-bd-p', p: product, s: product.selected_or_first_available_variant %}{% else %}null{% endif %},"ps":{

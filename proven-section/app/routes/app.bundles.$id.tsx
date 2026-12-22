@@ -3,16 +3,16 @@ import type { ActionFunctionArgs, LoaderFunctionArgs, ShouldRevalidateFunction }
 import { useFetcher, useLoaderData, useRevalidator, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
 import { shopIdOf, shopLanguages } from "../services/cart.server";
-import { bundleStats, getBundle, publishBundle, saveBundleDraft, setBundleStatus, simulateCart } from "../services/bundles.server";
+import { bundleStats, collectionProducts, getBundle, liveReach, publishBundle, saveBundleDraft, setBundleStatus, simulateCart } from "../services/bundles.server";
 import type { Bundle, EvalLine } from "../../packages/bundle-core/src/types";
-import { checkBundle } from "../../packages/bundle-core/src/compile";
+import { bundleReach, checkBundle, sharedProducts } from "../../packages/bundle-core/src/compile";
 import { stableJson } from "../cart/design";
 import { useHistory } from "../cart/useHistory";
 import { PhoneMock } from "../components/cart-gallery";
 import { PolarisField, Segmented } from "../widgets/SettingsForm";
 import { BundlePreview } from "../bundles/BundlePreview";
 import { CatalogContext, type Catalog } from "../bundles/fields";
-import { KIND_INFO, PATCH_KEYS, formatMoney, pickProducts, referencedIds, withVariant, type CatalogProduct } from "../bundles/lib";
+import { KIND_INFO, PATCH_KEYS, formatMoney, pickProducts, provenHeadline, referencedIds, withVariant, type CatalogProduct } from "../bundles/lib";
 import { blockDeepLink } from "../bundles/links";
 import { previewPool, productsByIds } from "../bundles/products.server";
 import { OfferTab } from "../bundles/OfferTab";
@@ -22,6 +22,7 @@ import { TranslationsTab } from "../bundles/TranslationsTab";
 import { TestTab, testOf } from "../bundles/TestTab";
 import { AnalyticsTab } from "../bundles/AnalyticsTab";
 import { CartSimulator, type SimResult } from "../bundles/CartSimulator";
+import { clipToPhone } from "../components/DevicePreview";
 import { StorePagePreview } from "../bundles/StorePagePreview";
 import { bundleLine } from "../bundles/guide";
 import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } from "../components/ElxGuide";
@@ -43,10 +44,15 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   if (!row) throw new Response("Not found", { status: 404 });
   const ids = [...new Set([...referencedIds(row.draft), ...(row.published ? referencedIds(row.published) : [])])];
   const collectionIds = row.draft.target.collectionIds;
-  const [pool, refs, languages, collections] = await Promise.all([
+  const [pool, refs, languages, others, inCollections, collections] = await Promise.all([
     previewPool(admin, session.shop),
     productsByIds(admin, ids),
     shopLanguages(admin),
+    // The other live bundles, to say when they share products with this one.
+    liveReach(admin, shopId)
+      .then((live) => live.filter((other) => other.id !== row.id))
+      .catch(() => []),
+    collectionProducts(admin, collectionIds).catch(() => ({}) as Record<string, string[]>),
     collectionIds.length
       ? admin
           .graphql(COLLECTIONS, { variables: { ids: collectionIds.map((id) => `gid://shopify/Collection/${id}`) } })
@@ -64,6 +70,8 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     pool,
     refs,
     languages,
+    others,
+    inCollections,
     collections,
     blockUrl: blockDeepLink(session.shop, process.env.SHOPIFY_API_KEY || ""),
   };
@@ -394,7 +402,7 @@ export default function BundleEditor() {
       if (box && box.width > 2 && box.height > 2) {
         const outer = frame.getBoundingClientRect();
         const scale = outer.width / (frame.offsetWidth || outer.width);
-        rect = { left: outer.left - base.left + box.left * scale, top: outer.top - base.top + box.top * scale, right: outer.left - base.left + box.right * scale, bottom: outer.top - base.top + box.bottom * scale };
+        rect = clipToPhone({ left: outer.left - base.left + box.left * scale, top: outer.top - base.top + box.top * scale, right: outer.left - base.left + box.right * scale, bottom: outer.top - base.top + box.bottom * scale }, frame, base);
       }
     } else {
       const box = wrap.querySelector<HTMLElement>(".pvb-buybox, .pvb-phone")?.getBoundingClientRect();
@@ -595,14 +603,25 @@ export default function BundleEditor() {
     window.setTimeout(() => simModal.current?.showOverlay(), 0);
   };
 
+  // Other live bundles on the same products: a product page shows only one of them.
+  const overlaps = useMemo(() => {
+    const mine = bundleReach(bundle, bundle.target.mode === "collections" ? bundle.target.collectionIds.flatMap((id) => data.inCollections[id] ?? []) : undefined);
+    return data.others.flatMap((other) => {
+      const shared = sharedProducts(mine, other);
+      if (!shared.length) return [];
+      const names = shared === "all" ? [] : shared.map((id) => byId[id]?.title).filter(Boolean);
+      const what = shared === "all" ? "All products are" : names.length === 1 && shared.length === 1 ? `${names[0]} is` : names.length ? `${names[0]} and ${shared.length - 1} more are` : `${shared.length} products are`;
+      return [{ id: other.id, name: other.name, what }];
+    });
+  }, [bundle, byId, data.others, data.inCollections]);
+
   const statusInfo = STATUS[status] ?? STATUS.draft;
   // The proven template it started from: its best result as a chip (like a section's "Won N tests").
   const proven = useMemo(() => {
     const template = bundle.template ? bundleTemplate(bundle.template) : undefined;
-    const line = template?.group === "proven" ? template.proven?.[0] : undefined;
-    if (!line) return null;
-    const lift = line.match(/^[+−-]?\d+(?:\.\d+)?%/)?.[0];
-    return { line, short: lift ? `Proven layout · ${lift}` : "Proven layout" };
+    const headline = template?.group === "proven" ? provenHeadline(template) : null;
+    if (!headline) return null;
+    return { line: template!.proven!.join("\n"), short: `Proven layout · ${headline}` };
   }, [bundle.template]);
 
   return (
@@ -714,6 +733,22 @@ export default function BundleEditor() {
                 </s-banner>
               )}
 
+              {overlaps.length > 0 && (tab === "offer" || tab === "rules") && (
+                <s-banner tone="warning" heading="Another active bundle has the same products">
+                  <s-stack gap="small-200">
+                    {overlaps.map((other) => (
+                      <s-text key={other.id}>
+                        {other.what} also in <s-link href={`/app/bundles/${other.id}`}>{other.name}</s-link>.
+                      </s-text>
+                    ))}
+                    <s-text>
+                      A product page shows one bundle: the last one published. At checkout both discounts can count, and shoppers get the better one, even if its offer
+                      wasn&apos;t on the page. Pause the other bundle, or turn on “Only through the bundle” (Rules) in both. To choose per page, paste a bundle ID in the ELX
+                      Bundle block.
+                    </s-text>
+                  </s-stack>
+                </s-banner>
+              )}
               {tab === "offer" && <OfferTab bundle={view} change={change} onRules={() => setTab("rules")} />}
               {tab === "design" && (
                 <DesignTab
@@ -885,7 +920,7 @@ export default function BundleEditor() {
                       : data.pool.isSample
                         ? "Sample products: your store has none yet."
                         : stage === "page"
-                          ? "Your store's look and this product. Click it like a shopper: the cart here is a preview cart. Best placement: right under the buy button."
+                          ? "Your store's look and this product. Click it like a shopper: the cart here is a preview cart. Best placement: right above the Add to cart button."
                           : "Click it like a shopper. Add to cart is simulated."}
                 </s-text>
               </div>

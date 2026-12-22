@@ -367,11 +367,17 @@ export function DesignTab({
                 { value: "theme", label: "The theme's own Add to cart button" },
                 { value: "own", label: "The bundle's own button" },
               ]}
-              details="With the theme's button, the pack's quantity is set for it."
+              details="With the theme's button, the pack's quantity is set for it. When the block isn't right next to that button, the bundle shows its own so shoppers never have to scroll back up."
               onValue={(value) =>
                 set({ addButton: value as BundleDesign["addButton"] }, "button")
               }
             />
+          )}
+          {!tiers && (
+            <s-text color="subdued">
+              This bundle always has its own button: the theme&apos;s Add to cart button only adds the one product of the page. Keep the number in the label (“Add 3 items to
+              cart”) so the two are easy to tell apart.
+            </s-text>
           )}
           {ownButton && (
             <PolarisField

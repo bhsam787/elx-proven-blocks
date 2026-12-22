@@ -612,7 +612,7 @@
     },
     {
       "type": "paragraph",
-      "content": "Per product: add a product metafield proven.inside (JSON list) like [{\"name\": \"…\", \"qty\": 2, \"text\": \"…\", \"image\": \"https://…\"}]. For contents that change with the variant, use an object by option value: {\"7 days\": [...], \"14 days\": [...]}."
+      "content": "Different content on some products? Use the Custom data tab. Already keep box contents in Shopify? A product metafield proven.inside (JSON list) like [{\"name\": \"…\", \"qty\": 2, \"text\": \"…\", \"image\": \"https://…\"}]. For contents that change with the variant, use an object by option value: {\"7 days\": [...], \"14 days\": [...]}."
     },
     {
       "type": "header",

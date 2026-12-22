@@ -1822,6 +1822,8 @@
    animates the height, so the page never jumps. */
 .pv-devices {
   display: grid;
+  /* Never wider than its box: the page inside scales to it. */
+  grid-template-columns: minmax(0, 1fr);
   overflow: clip;
   overflow-clip-margin: 28px;
   transition: height 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -1983,7 +1985,15 @@
 }
 /* While flying the bubble waits; the thrusters do the talking. */
 .pv-eguide.is-flying .pv-eguide__bubble {
-  opacity: 0;
+  visibility: hidden;
+}
+.pv-eguide {
+  animation: pv-eguide-in 0.3s ease both;
+}
+@keyframes pv-eguide-in {
+  from {
+    opacity: 0;
+  }
 }
 .pv-eguide.is-placed .pv-eguide__bot::after {
   content: "";

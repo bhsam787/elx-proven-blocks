@@ -15,7 +15,9 @@ import { register } from "@shopify/web-pixels-extension";
  *
  * ELX Bundles: the bundle block publishes
  * `Shopify.analytics.publish("elx_bundle", { code, variant, type: "view" | "select" | "add", value?, units? })`.
- * Views count once per visitor, bundle and day. Orders are credited from
+ * Views, selections and adds each count once per visitor, bundle and day, and a
+ * selection or an add also counts as a view, so the funnel never passes 100%.
+ * Orders are credited from
  * the checkout's line item properties (`_elx_b`, `_elx_v`); when a checkout
  * doesn't expose them, from the bundles this visitor added in the last 7 days
  * (their added value and units: an estimate).
@@ -58,13 +60,15 @@ register(({ analytics, browser, settings, init }) => {
             v: state.v || "",
             sv: state.sv || "",
             bv: state.bv || {},
+            bs: state.bs || {},
+            bd: state.bd || {},
             ba: state.ba || {},
           };
         } catch (_) {
-          return { s: {}, h: {}, i: {}, v: "", sv: "", bv: {}, ba: {} };
+          return { s: {}, h: {}, i: {}, v: "", sv: "", bv: {}, bs: {}, bd: {}, ba: {} };
         }
       },
-      () => ({ s: {}, h: {}, i: {}, v: "", sv: "", bv: {}, ba: {} }),
+      () => ({ s: {}, h: {}, i: {}, v: "", sv: "", bv: {}, bs: {}, bd: {}, ba: {} }),
     );
   const prune = (map) => {
     const out = {};
@@ -88,6 +92,8 @@ register(({ analytics, browser, settings, init }) => {
           v: state.v,
           sv: state.sv,
           bv: todayOnly(state.bv),
+          bs: todayOnly(state.bs),
+          bd: todayOnly(state.bd),
           ba: prune(state.ba),
         }),
       )
@@ -160,7 +166,7 @@ register(({ analytics, browser, settings, init }) => {
     enqueue(item, action === "add_to_cart");
   });
 
-  // ELX Bundles: view (once per visitor, bundle and day), select, add.
+  // ELX Bundles: view, select, add (each once per visitor, bundle and day).
   analytics.subscribe("elx_bundle", (event) => {
     const d = event && event.customData;
     if (!d) return;
@@ -176,26 +182,31 @@ register(({ analytics, browser, settings, init }) => {
       value: intOf(d.value, 1e9),
       units: intOf(d.units, 1000),
     };
-    if (type === "select") {
-      enqueue(item);
-      return;
-    }
     chain = chain.then(load).then((state) => {
-      if (type === "view") {
-        if (state.bv[code] === item.day) return undefined;
+      // Whoever picked or added something has seen the bundle, even when its view never fired
+      // (added within a second, or the widget is taller than the screen).
+      if (state.bv[code] !== item.day) {
         state.bv[code] = item.day;
+        enqueue({ ...item, action: "bundle_view", value: 0, units: 0 });
+      } else if (type === "view") return undefined;
+      if (type === "select" && state.bs[code] !== item.day) {
+        state.bs[code] = item.day;
         enqueue(item);
-        return save(state);
       }
-      // add: remember it for the order (fallback when line properties aren't visible).
-      const prev = state.ba[code];
-      state.ba[code] = {
-        t: Date.now(),
-        v: item.variant,
-        val: (prev && prev.val ? prev.val : 0) + item.value,
-        u: (prev && prev.u ? prev.u : 0) + item.units,
-      };
-      enqueue(item, true);
+      if (type === "add") {
+        // Every add is remembered for the order (fallback when line properties aren't visible).
+        const prev = state.ba[code];
+        state.ba[code] = {
+          t: Date.now(),
+          v: item.variant,
+          val: (prev && prev.val ? prev.val : 0) + item.value,
+          u: (prev && prev.u ? prev.u : 0) + item.units,
+        };
+        if (state.bd[code] !== item.day) {
+          state.bd[code] = item.day;
+          enqueue(item, true);
+        }
+      }
       return save(state);
     });
   });

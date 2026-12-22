@@ -4,6 +4,7 @@
  * add-to-cart, the theme drawer) and loads the full drawer (elx-cart-app.js)
  * when the page is idle, or on the first click.
  */
+import { chargedGifts } from "../../bundle-core/src/gifts";
 import type { CartAppHandle, CartApp, EmbedData } from "./cart-app";
 import { closeThemeDrawers, guardThemeLocks, hideThemeDrawers, interceptForms, triggerSelector, watchCartRequests, type CartEvent } from "./takeover";
 
@@ -102,6 +103,40 @@ function start() {
     const warm = () => idle(() => load().catch(() => undefined));
     if (document.readyState === "complete") warm();
     else window.addEventListener("load", warm, { once: true });
+  } else if (!editor && onCartPage) {
+    // The theme's cart page: a bundle gift whose offer isn't complete any more is taken out, not charged.
+    const base = root.endsWith("/") ? root : `${root}/`;
+    let checking = false;
+    const check = async (items: typeof config.cart.items) => {
+      if (checking || !chargedGifts(items ?? []).length) return;
+      checking = true;
+      try {
+        let left = items;
+        for (let round = 0; round < 6; round++) {
+          const [gift] = chargedGifts(left);
+          if (!gift) break;
+          const response = await window.__elxCartFetch!(`${base}cart/change.js`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ id: gift.line.key, quantity: gift.keep }),
+          });
+          if (!response.ok) return;
+          left = (await response.json()).items;
+        }
+        if (!chargedGifts(left).length) location.reload();
+      } catch {
+        // Offline: the next cart change checks again.
+      } finally {
+        checking = false;
+      }
+    };
+    watchCartRequests(() => {
+      void window.__elxCartFetch!(`${base}cart.js`, { headers: { Accept: "application/json" } })
+        .then((response) => response.json())
+        .then((cart) => check(cart.items))
+        .catch(() => undefined);
+    });
+    void check(config.cart?.items);
   } else if (editor && config.notice) editorNotice(config.notice, () => void open());
 
   window.ElxCart = {

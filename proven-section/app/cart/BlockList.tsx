@@ -31,6 +31,7 @@ import {
   blockSummary,
   canMoveTo,
   duplicateInPlace,
+  emptyReason,
   insertBlock,
   locateBlock,
   moveBlock,
@@ -137,7 +138,9 @@ function Row({
   const { design, change } = list;
   const name = blockName(block);
   const meta = BLOCK_META[block.type];
-  const summary = blockSummary(block);
+  const empty = block.hidden ? null : emptyReason(block);
+  // Bold marks (**) are for the drawer, not for this one-line summary.
+  const summary = (empty ? `${empty} to show it on your store` : blockSummary(block))?.replace(/\*\*/g, "");
   return (
     // Hover only outlines the block in the preview; every action is a real button.
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
@@ -160,6 +163,7 @@ function Row({
               Hidden
             </s-badge>
           )}
+          {empty && <s-badge tone="warning">Not live</s-badge>}
           {block.visibility?.device && block.visibility.device !== "all" && <s-badge>{block.visibility.device === "mobile" ? "Phones" : "Desktop"}</s-badge>}
         </span>
         {summary && <span className="pvc-row__sum">{summary}</span>}

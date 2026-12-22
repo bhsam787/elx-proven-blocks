@@ -17,6 +17,7 @@ import {
 import type { Block, CartDesign } from "../../packages/cart-core/src/types";
 import { applyPhoneBlock, applyPhoneView, forDevice, mergeOver, phoneCount, resetPhone } from "../../packages/cart-core/src/phone";
 import { blockName, changedSincePublish, locateBlock, stableJson, updateBlock } from "../cart/design";
+import { foreignTexts, hasGoal, withGoalToken } from "../../packages/cart-core/src/moneyCheck";
 import { useHistory } from "../cart/useHistory";
 import { describeChange } from "../cart/guide";
 import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } from "../components/ElxGuide";
@@ -268,6 +269,7 @@ export default function CartEditor() {
   }, [fetcher.data, fetcher.state, showCanvas, showCss]);
 
   /** The drawer's first canvas section: "Edit canvas" opens the canvas editor there (it shows all of them). */
+  const foreign = useMemo(() => foreignTexts(design, currency), [design, currency]);
   const firstCanvas = [...design.body, ...design.footer, ...(design.empty ?? [])].find((block) => block.type === "canvas")?.id;
   const openCanvas = (blockId: string) => {
     popupModal.current?.hideOverlay();
@@ -587,6 +589,26 @@ export default function CartEditor() {
                 </s-button>
               </div>
 
+              {foreign.length > 0 && (
+                <s-banner tone="warning" heading={`Prices in another currency (your store sells in ${currency})`}>
+                  <s-stack gap="small-200">
+                    <s-text>
+                      {foreign
+                        .slice(0, 4)
+                        .map((text) => `${text.label}${text.locale ? ` (${text.locale})` : ""}: “${text.amounts.join(", ")}”`)
+                        .join(" · ")}
+                      {foreign.length > 4 ? ` · and ${foreign.length - 4} more` : ""}
+                    </s-text>
+                    {hasGoal(design) ? (
+                      <div>
+                        <s-button onClick={() => change(withGoalToken(design, currency))}>Use my free-shipping goal instead</s-button>
+                      </div>
+                    ) : (
+                      <s-text>Change them in the block&apos;s text.</s-text>
+                    )}
+                  </s-stack>
+                </s-banner>
+              )}
               {tab === "blocks" && (
                 <BlockList
                   design={design}

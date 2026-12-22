@@ -19,6 +19,8 @@ export interface RenderState {
   popover?: string | null;
   /** Reservation end (ms since epoch). */
   reserveEnd?: number;
+  /** Bundle gift just taken out because its offer isn't complete any more (its title). */
+  giftGone?: string;
   /** Clock for countdowns (ms). */
   now?: number;
 }

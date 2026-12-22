@@ -22,7 +22,13 @@
   padding: 46px 18px 0 !important;
 }
 .pvb-gallery .chm-looks__grid--gallery {
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+/* A card never grows past its column (the live widget inside would push the last one off screen). */
+.pvb-gallery .chm-look,
+.pvb-gallery .chm-look__stage {
+  min-width: 0;
+  max-width: 100%;
 }
 /* The widget lays out at ~360px (a phone's buy box), then shrinks to the card. */
 .pvb-card > .pvb-preview {
@@ -164,6 +170,7 @@
 /* "On a page": the store page around the bundle (DevicePreview), like the section editor. */
 .pvb-page {
   position: relative;
+  min-width: 0;
   min-height: 420px;
 }
 .pvb-page__load {

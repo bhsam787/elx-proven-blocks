@@ -40,6 +40,10 @@ export const UI_TEXT_DEFAULTS = {
   viewCart: "View cart",
   checkout: "Checkout",
   keepShopping: "Continue shopping",
+  itemNumber: "Item {n}",
+  percentOff: "{n}% off",
+  bundleGift: "Free with your bundle",
+  giftGone: "{title} was removed: it's only free with the full offer.",
 } as const;
 export type UiTextKey = keyof typeof UI_TEXT_DEFAULTS;
 
@@ -51,6 +55,8 @@ export const UI_TEXT_PACKS: Record<string, Partial<Record<UiTextKey, string>>> =
     adding: "Wird hinzugefügt…", soldOut: "Ausverkauft", updated: "Warenkorb aktualisiert",
     error: "Etwas ist schiefgelaufen. Bitte versuche es erneut.", previous: "Zurück", next: "Weiter",
     applied: "Eingelöst", removeCode: "Code entfernen", each: "pro Stück", loading: "Lädt…", limit: "Nur {count} verfügbar", addedToCart: "Zum Warenkorb hinzugefügt", viewCart: "Warenkorb ansehen", checkout: "Zur Kasse", keepShopping: "Weiter einkaufen",
+    itemNumber: "Artikel {n}", percentOff: "{n} % Rabatt", bundleGift: "Gratis zu deinem Bundle",
+    giftGone: "{title} wurde entfernt: nur mit dem vollständigen Angebot gratis.",
   },
   fr: {
     close: "Fermer le panier", cart: "Panier", remove: "Supprimer", increase: "Augmenter la quantité",
@@ -58,6 +64,8 @@ export const UI_TEXT_PACKS: Record<string, Partial<Record<UiTextKey, string>>> =
     adding: "Ajout…", soldOut: "Épuisé", updated: "Panier mis à jour",
     error: "Une erreur est survenue. Veuillez réessayer.", previous: "Précédent", next: "Suivant",
     applied: "Appliqué", removeCode: "Retirer le code", each: "l'unité", loading: "Chargement…", limit: "Seulement {count} disponible(s)", addedToCart: "Ajouté au panier", viewCart: "Voir le panier", checkout: "Paiement", keepShopping: "Continuer mes achats",
+    itemNumber: "Article {n}", percentOff: "-{n} %", bundleGift: "Offert avec votre lot",
+    giftGone: "{title} a été retiré : offert uniquement avec l’offre complète.",
   },
   es: {
     close: "Cerrar carrito", cart: "Carrito", remove: "Eliminar", increase: "Aumentar cantidad",
@@ -65,6 +73,8 @@ export const UI_TEXT_PACKS: Record<string, Partial<Record<UiTextKey, string>>> =
     adding: "Añadiendo…", soldOut: "Agotado", updated: "Carrito actualizado",
     error: "Algo salió mal. Inténtalo de nuevo.", previous: "Anterior", next: "Siguiente",
     applied: "Aplicado", removeCode: "Quitar código", each: "c/u", loading: "Cargando…", limit: "Solo {count} disponibles", addedToCart: "Añadido al carrito", viewCart: "Ver carrito", checkout: "Pagar", keepShopping: "Seguir comprando",
+    itemNumber: "Artículo {n}", percentOff: "{n} % de descuento", bundleGift: "Gratis con tu pack",
+    giftGone: "Se ha quitado {title}: solo es gratis con la oferta completa.",
   },
   it: {
     close: "Chiudi carrello", cart: "Carrello", remove: "Rimuovi", increase: "Aumenta quantità",
@@ -72,6 +82,8 @@ export const UI_TEXT_PACKS: Record<string, Partial<Record<UiTextKey, string>>> =
     adding: "Aggiunta…", soldOut: "Esaurito", updated: "Carrello aggiornato",
     error: "Qualcosa è andato storto. Riprova.", previous: "Precedente", next: "Successivo",
     applied: "Applicato", removeCode: "Rimuovi codice", each: "cad.", loading: "Caricamento…", limit: "Solo {count} disponibili", addedToCart: "Aggiunto al carrello", viewCart: "Vedi carrello", checkout: "Cassa", keepShopping: "Continua lo shopping",
+    itemNumber: "Articolo {n}", percentOff: "-{n}%", bundleGift: "Gratis con il tuo bundle",
+    giftGone: "{title} è stato rimosso: è gratis solo con l’offerta completa.",
   },
   nl: {
     close: "Winkelwagen sluiten", cart: "Winkelwagen", remove: "Verwijderen", increase: "Aantal verhogen",
@@ -79,6 +91,8 @@ export const UI_TEXT_PACKS: Record<string, Partial<Record<UiTextKey, string>>> =
     adding: "Toevoegen…", soldOut: "Uitverkocht", updated: "Winkelwagen bijgewerkt",
     error: "Er ging iets mis. Probeer het opnieuw.", previous: "Vorige", next: "Volgende",
     applied: "Toegepast", removeCode: "Code verwijderen", each: "per stuk", loading: "Laden…", limit: "Slechts {count} beschikbaar", addedToCart: "Toegevoegd aan winkelwagen", viewCart: "Bekijk winkelwagen", checkout: "Afrekenen", keepShopping: "Verder winkelen",
+    itemNumber: "Artikel {n}", percentOff: "{n}% korting", bundleGift: "Gratis bij je bundel",
+    giftGone: "{title} is verwijderd: alleen gratis bij de volledige aanbieding.",
   },
 };
 

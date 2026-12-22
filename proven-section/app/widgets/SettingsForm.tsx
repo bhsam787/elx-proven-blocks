@@ -398,7 +398,7 @@ function ListGroup({
   group: Group & { list: NonNullable<Group["list"]> };
   values: Settings;
   onChange: (id: string, value: unknown) => void;
-  onChangeMany: (patch: Settings, label: string) => void;
+  onChangeMany: (patch: Settings, label: string, moves: Record<string, string | null>) => void;
 }) {
   const { noun, items } = group.list;
   const used = items.reduce((last, item, index) => (hasContent(item, values) ? index + 1 : last), 0);
@@ -416,14 +416,17 @@ function ListGroup({
     const [moved] = order.splice(from, 1);
     order.splice(to, 0, moved);
     const patch: Settings = {};
+    const moves: Record<string, string | null> = {};
     order.forEach((source, target) => {
       if (source === target) return;
       items[target].settings.forEach((setting, index) => {
         const other = items[source].settings[index];
-        if (setting.id && other?.id) patch[setting.id] = values[other.id];
+        if (!setting.id || !other?.id) return;
+        patch[setting.id] = values[other.id];
+        moves[setting.id] = other.id;
       });
     });
-    onChangeMany(patch, `${noun} moved`);
+    onChangeMany(patch, `${noun} moved`, moves);
     setOpen((current) => (current === null ? null : order.indexOf(current)));
   };
   const [drag, setDrag] = useState<number | null>(null);
@@ -431,14 +434,16 @@ function ListGroup({
   /** Removes an item: the ones after it move up, the last slot is emptied. */
   const remove = (at: number) => {
     const patch: Settings = {};
+    const moves: Record<string, string | null> = {};
     for (let i = at; i < items.length; i++) {
       items[i].settings.forEach((setting, index) => {
         if (!setting.id) return;
         const next = items[i + 1]?.settings[index];
         patch[setting.id] = next?.id ? values[next.id] : emptyValue(setting);
+        moves[setting.id] = next?.id ?? null;
       });
     }
-    onChangeMany(patch, `${noun} removed`);
+    onChangeMany(patch, `${noun} removed`, moves);
     setExtra((current) => Math.max(0, current - (at >= used ? 1 : 0)));
     setOpen(null);
   };
@@ -534,7 +539,9 @@ function ListGroup({
           items={items}
           used={used}
           onApply={(patch, count, label) => {
-            onChangeMany(patch, label);
+            // New text: translations of the text it replaces no longer fit.
+            const changed = Object.keys(patch).filter((id) => patch[id] !== values[id]);
+            onChangeMany(patch, label, Object.fromEntries(changed.map((id) => [id, null])));
             setExtra(0);
             setOpen(null);
             setPasting(false);
@@ -673,8 +680,8 @@ export function SettingsForm({
   defs: SettingDef[];
   values: Settings;
   onChange: (id: string, value: unknown) => void;
-  /** Several fields at once (moving or removing a list item). */
-  onChangeMany?: (patch: Settings, label: string) => void;
+  /** Several fields at once (moving or removing a list item). `moves`: field id -> the field its value came from (null = emptied), so translations can follow. */
+  onChangeMany?: (patch: Settings, label: string, moves: Record<string, string | null>) => void;
   /** The "Style" group lives in the Design tab. */
   hideStyle?: boolean;
   /** Settings not shown right now (e.g. Layout when the chosen design sets its own). */
@@ -750,6 +757,8 @@ const plain = (html: unknown) =>
     .replace(/<\/p>\s*<p>/g, "\n\n")
     .replace(/<br\s*\/?>/g, "\n")
     .replace(/<[^>]+>/g, "")
+    .replace(/&lt;/g, "<")
+    .replace(/&amp;/g, "&")
     .trim();
 const toHtml = (text: string) =>
   text
@@ -758,6 +767,33 @@ const toHtml = (text: string) =>
     .filter(Boolean)
     .map((part) => `<p>${part.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "<br>")}</p>`)
     .join("");
+
+/** One text to translate, with the main-language text under it. Blank = the main-language text. */
+export function TranslationField({
+  setting,
+  label,
+  original,
+  value,
+  onValue,
+}: {
+  setting: SettingDef;
+  label: string;
+  original: unknown;
+  value: unknown;
+  onValue: (value: string) => void;
+}) {
+  const rich = setting.type === "richtext" || setting.type === "inline_richtext";
+  return (
+    <PolarisField
+      kind="textarea"
+      label={label}
+      rows={setting.type === "text" ? 1 : 3}
+      value={rich ? plain(value) : String(value ?? "")}
+      details={`Original: ${plain(original).replace(/\s+/g, " ")}`}
+      onValue={(next) => onValue(rich ? toHtml(next) : next)}
+    />
+  );
+}
 
 /** A native range slider with a Polaris-style label row (Polaris has no slider). */
 export function RangeField({

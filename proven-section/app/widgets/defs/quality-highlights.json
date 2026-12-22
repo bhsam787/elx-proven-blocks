@@ -1212,7 +1212,7 @@
     },
     {
       "type": "paragraph",
-      "content": "Show different highlights on each product with product metafields (Settings > Custom data > Products). Products without them show the texts above."
+      "content": "Different content on some products? Use the Custom data tab. The switch below is for stores that already keep these texts in their own Shopify product metafields."
     },
     {
       "type": "checkbox",

@@ -8,6 +8,7 @@
  */
 import type { Cart, CartDesign, CartLine, RewardsBlock } from "../../cart-core/src/types";
 import { numericId } from "../../cart-core/src/compile";
+import { chargedGifts } from "../../bundle-core/src/gifts";
 import { forDevice } from "../../cart-core/src/phone";
 import { attachCanvas } from "./canvas";
 import type { RenderContext } from "./context";
@@ -268,6 +269,7 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
   const errorText = (error: unknown) => (error instanceof CartError && error.message ? error.message : ctx.ui("error"));
 
   async function changeLine(key: string, quantity: number) {
+    delete state.giftGone;
     const before = cart;
     const line = cart.items.find((item) => item.key === key);
     if (!line) return;
@@ -346,9 +348,19 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
   async function syncRewards() {
     if (syncing) return;
     const block = rewardsBlock();
-    if (!block) return;
+    if (!block && (preview || !chargedGifts(cart.items).length)) return;
     syncing = true;
     try {
+      // A bundle's free gift whose offer is no longer complete: never charge for it.
+      for (let round = 0; !preview && round < 6; round++) {
+        const [gift] = chargedGifts(cart.items);
+        if (!gift) break;
+        cart = await run(() => ops.change(gift.line.key, gift.keep));
+        if (!gift.keep) state.giftGone = gift.line.product_title;
+        options.onCart?.(cart);
+        if (state.giftGone) announce(ctx.ui("giftGone").replace("{title}", state.giftGone));
+      }
+      if (!block) return;
       const ids = new Set(block.goals.map((goal) => goal.id));
       for (let round = 0; round < 6; round++) {
         const tiers = giftTiers(block, cart, ctx);

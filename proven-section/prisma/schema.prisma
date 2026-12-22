@@ -38,55 +38,58 @@ enum Plan {
 
 /// One row per installed shop. Every app-owned row hangs off this.
 model Shop {
-  id              String            @id @default(cuid())
-  shop            String            @unique /// myshopify domain
-  plan            Plan              @default(FREE)
-  isDevStore      Boolean           @default(false)
-  installedAt     DateTime          @default(now())
-  uninstalledAt   DateTime?
-  updatedAt       DateTime          @updatedAt
+  id                      String                  @id @default(cuid())
+  shop                    String                  @unique /// myshopify domain
+  plan                    Plan                    @default(FREE)
+  isDevStore              Boolean                 @default(false)
+  installedAt             DateTime                @default(now())
+  uninstalledAt           DateTime?
+  updatedAt               DateTime                @updatedAt
   /// The app's web pixel (analytics): "active" | "missing" | "error".
-  pixelStatus     String            @default("missing")
+  pixelStatus             String                  @default("missing")
   /// The endpoint the pixel was last configured with (the app URL).
-  pixelEndpoint   String?
-  pixelError      String?
-  pixelCheckedAt  DateTime?
-  saved           SavedSection[]
-  activity        SectionEvent[]
-  widgets         Widget[]
-  widgetStats     WidgetDailyStat[]
-  shopStats       ShopDailyStat[]
-  orders          AttributedOrder[]
-  supportRequests SupportRequest[]
-  cartDrawers     CartDrawer[]
-  bundles         Bundle[]
+  pixelEndpoint           String?
+  pixelError              String?
+  pixelCheckedAt          DateTime?
+  saved                   SavedSection[]
+  activity                SectionEvent[]
+  widgets                 Widget[]
+  widgetStats             WidgetDailyStat[]
+  shopStats               ShopDailyStat[]
+  orders                  AttributedOrder[]
+  supportRequests         SupportRequest[]
+  cartDrawers             CartDrawer[]
+  bundles                 Bundle[]
+  productContents         ProductContent[]
+  productContentPublished ProductContentPublish[]
 }
 
 /// A configured section the merchant made in the app. The theme block shows
 /// it by `code` (blank block setting: the shop's default widget of its type).
 /// Saving rewrites the storefront metafield with every widget.
 model Widget {
-  id            String    @id @default(cuid())
-  shopId        String
-  shop          Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  id              String           @id @default(cuid())
+  shopId          String
+  shop            Shop             @relation(fields: [shopId], references: [id], onDelete: Cascade)
   /// What merchants paste into the theme block, e.g. "DLV-4K2P".
-  code          String
+  code            String
   /// The theme block handle (section type), e.g. "delivery-promise".
-  type          String
-  name          String
-  settings      Json
+  type            String
+  name            String
+  settings        Json
   /// Per-language overrides: { "de": { "message": "…" } }.
-  translations  Json      @default("{}")
+  translations    Json             @default("{}")
   /// The merchant's own CSS for this widget (scoped to it on the storefront).
-  customCss     String    @default("")
+  customCss       String           @default("")
   /// Shown by blocks that have no widget ID set.
-  isDefault     Boolean   @default(false)
+  isDefault       Boolean          @default(false)
   /// On-store A/B holdout test: when on, `testSplit`% of visitors see it.
-  testMode      Boolean   @default(false)
-  testSplit     Int       @default(50)
-  testStartedAt DateTime?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  testMode        Boolean          @default(false)
+  testSplit       Int              @default(50)
+  testStartedAt   DateTime?
+  createdAt       DateTime         @default(now())
+  productContents ProductContent[]
+  updatedAt       DateTime         @updatedAt
 
   @@unique([shopId, code])
   @@index([shopId, type])
@@ -267,4 +270,43 @@ model BundleDailyStat {
 
   @@unique([bundleId, day, variant])
   @@index([day])
+}
+
+/// Per-product content for a section (editor "Product content" tab): which products
+/// get different content (picked products or a rule) and the changed content keys.
+/// Published into each product's app metafield `$app:proven.sections`. Raw SQL in
+/// app/services/product-content.server.ts.
+model ProductContent {
+  id           String   @id @default(cuid())
+  shopId       String
+  shop         Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  widgetId     String
+  widget       Widget   @relation(fields: [widgetId], references: [id], onDelete: Cascade)
+  /// Order among rules (top rule wins). Picked products always beat rules.
+  position     Int      @default(0)
+  /// Merchant's own name for the row; blank = named from its target.
+  name         String?
+  /// { kind: "products", productIds, labels } | { kind: "rule", match: "any"|"all", rules: [{ field, value, label }] }
+  target       Json
+  /// Only the content keys that differ from the section.
+  content      Json     @default("{}")
+  /// Per-language overrides of `content`: { "de": { "title_1": "…" } }.
+  translations Json     @default("{}")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([shopId, widgetId])
+}
+
+/// What was last written to each product's metafield (hash), so publishing only
+/// writes changed products and deletes the ones nothing applies to any more.
+model ProductContentPublish {
+  shopId    String
+  shop      Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  /// Numeric product id.
+  productId String
+  hash      String
+  updatedAt DateTime @default(now())
+
+  @@id([shopId, productId])
 }
