@@ -541,10 +541,6 @@
       "info": "Short facts shown as chips, e.g. \"1,240 pieces\", \"38 × 22 cm\"."
     },
     {
-      "type": "paragraph",
-      "content": "Per product: add a product metafield proven.specs (JSON list) like [{\"label\": \"Support\", \"value\": 4, \"low\": \"Light\", \"high\": \"Strong\"}], and proven.facts (list or text). They replace the meters and facts above on that product."
-    },
-    {
       "type": "header",
       "content": "Style"
     },

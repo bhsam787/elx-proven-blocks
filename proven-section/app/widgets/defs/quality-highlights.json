@@ -1208,60 +1208,6 @@
     },
     {
       "type": "header",
-      "content": "Per-product text"
-    },
-    {
-      "type": "paragraph",
-      "content": "Show different highlights on each product with product metafields (Settings > Custom data > Products). Products without them show the texts above."
-    },
-    {
-      "type": "checkbox",
-      "id": "use_metafields",
-      "label": "Use product metafields",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "line_metafield",
-      "label": "Value line metafield",
-      "default": "custom.quality_line",
-      "info": "namespace.key of a single line text metafield. Replaces the value line on that product.",
-      "show_if": {
-        "$any": [
-          {
-            "show_line": true
-          },
-          {
-            "layout": "subtitle"
-          }
-        ]
-      }
-    },
-    {
-      "type": "text",
-      "id": "badges_metafield",
-      "label": "Badges metafield",
-      "default": "custom.quality_badges",
-      "info": "namespace.key of a list of single line text, or a multi-line text with one badge per line. Up to 6 badges; they use the icons above in order."
-    },
-    {
-      "type": "select",
-      "id": "fallback",
-      "label": "Products without metafields",
-      "options": [
-        {
-          "value": "settings",
-          "label": "Show the texts above"
-        },
-        {
-          "value": "hide",
-          "label": "Hide the section"
-        }
-      ],
-      "default": "settings"
-    },
-    {
-      "type": "header",
       "content": "Style"
     },
     {

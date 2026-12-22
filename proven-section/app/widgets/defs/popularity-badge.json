@@ -38,7 +38,7 @@
       "id": "claim",
       "label": "Claim",
       "default": "A customer favourite",
-      "info": "Use your real number. A product's own claim wins: metafield proven.popularity or a tag like “popularity:Top pick in Shoes”."
+      "info": "Use your real number. A product's own claim wins: a product tag like “popularity:Top pick in Shoes”."
     },
     {
       "type": "text",
@@ -58,7 +58,7 @@
       "id": "only_own",
       "label": "Only on products with their own claim",
       "default": false,
-      "info": "Hide the badge on products without a proven.popularity metafield or popularity: tag."
+      "info": "Hide the badge on products without a popularity: tag."
     },
     {
       "type": "select",

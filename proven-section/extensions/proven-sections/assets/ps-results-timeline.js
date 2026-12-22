@@ -1,23 +1,12 @@
 /* Results Timeline: 3 to 5 milestones ("Day 1 · Feel the difference" …),
-   across on wide columns, top to bottom on narrow ones. Per product, the
-   proven.timeline metafield ([{ label, title, text }]) wins over the
-   widget's settings. Contract: docs/SECTION_CONTRACT.md */
+   across on wide columns, top to bottom on narrow ones. Contract: docs/SECTION_CONTRACT.md */
 (window.PSQ = window.PSQ || []).push([
   "results-timeline",
   (el, data, PS) => {
     const { s, ctx } = data;
-    let meta = ctx.product?.mf?.timeline;
-    if (typeof meta === "string") {
-      try {
-        meta = JSON.parse(meta);
-      } catch {
-        meta = null;
-      }
-    }
-    let steps = Array.isArray(meta)
-      ? meta.map((m) => ({ label: m.label || m.when || "", title: m.title || "", text: m.text || "" }))
-      : Array.from({ length: 12 }, (_, i) => i + 1).map((i) => ({ label: s[`label_${i}`] || "", title: s[`title_${i}`] || "", text: s[`text_${i}`] || "", mark: s[`marker_${i}`] || "" }));
-    steps = steps.filter((m) => m.label || m.title).slice(0, 12);
+    const steps = Array.from({ length: 12 }, (_, i) => i + 1)
+      .map((i) => ({ label: s[`label_${i}`] || "", title: s[`title_${i}`] || "", text: s[`text_${i}`] || "", mark: s[`marker_${i}`] || "" }))
+      .filter((m) => m.label || m.title);
     if (!steps.length) return;
 
     PS.tokens(el, s);

@@ -205,10 +205,6 @@
       }
     },
     {
-      "type": "paragraph",
-      "content": "Per product: add a product metafield proven.expert (JSON) like {\"name\": \"…\", \"credential\": \"…\", \"quote\": \"…\", \"image\": \"https://…\"}. It replaces the expert above on that product."
-    },
-    {
       "type": "header",
       "content": "Style"
     },

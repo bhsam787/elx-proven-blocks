@@ -1,8 +1,5 @@
 {%- liquid
 assign position = s.position | plus: 0
-if product.metafields.custom.fit_score != blank
-assign position = product.metafields.custom.fit_score.value | default: product.metafields.custom.fit_score | plus: 0 | round
-endif
 if position < 1
 assign position = 1
 endif
@@ -10,9 +7,6 @@ if position > 5
 assign position = 5
 endif
 assign percent = s.percent
-if product.metafields.custom.fit_percent != blank
-assign percent = product.metafields.custom.fit_percent.value | default: product.metafields.custom.fit_percent
-endif
 assign left = position | minus: 1 | times: 20 | plus: 10
 assign ic = s.icon | default: 'ruler'
 assign ri = s.returns_icon | default: 'return'

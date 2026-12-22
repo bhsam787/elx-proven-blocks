@@ -347,12 +347,6 @@ function sampleVariants(context) {
   });
 }
 
-const SAMPLE_PRODUCT_MF = {
-  benefits: { value: "Soft on bare skin | Fine merino that doesn't itch\nStays fresh | Wear it again before you wash it\nEasy care | Machine wash on a wool cycle" },
-  faq: { value: "Does merino itch? | Not this one: fine merino feels soft on bare skin.\nHow do I wash it? | Machine wash cold on a wool cycle and dry it flat." },
-  specs: { value: "Material | 100% merino wool\nFit | Regular\nCare | Machine wash cold" },
-};
-
 /** Sample store data; `overrides` swaps in the merchant's own product. */
 export function sampleContext(overrides = {}) {
   const store = DEMO_STORE;
@@ -388,8 +382,6 @@ export function sampleContext(overrides = {}) {
       inventory_quantity: 7,
     },
     variants: [],
-    // Sample product metafields (namespace proven) for the "Product metafield" content source.
-    ...(overrides.product ? {} : { metafields: { proven: SAMPLE_PRODUCT_MF } }),
     ...overrides.product,
   };
   const collections = store.collections.map(

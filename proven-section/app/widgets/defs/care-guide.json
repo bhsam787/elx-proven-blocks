@@ -211,10 +211,6 @@
       "info": "Numbered steps style only."
     },
     {
-      "type": "paragraph",
-      "content": "Per product: add a product metafield proven.care (JSON list) like [{\"icon\": \"drop\", \"title\": \"…\", \"text\": \"…\"}]. It replaces the steps above on that product."
-    },
-    {
       "type": "header",
       "content": "Step 1"
     },

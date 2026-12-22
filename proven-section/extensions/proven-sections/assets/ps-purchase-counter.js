@@ -1,6 +1,6 @@
 /* Recent purchases counter: "1,000+ bought in the last 30 days".
-   Honest by design: the number is the merchant's own (metafield proven.sold /
-   proven.preorders, tag "sold:1200" / "preorders:250", or one fixed number),
+   Honest by design: the number is the merchant's own (a product tag
+   "sold:1200" / "preorders:250", or one fixed number),
    rounded DOWN to a threshold and hidden below the minimum. Never live or
    simulated (a ticking counter lost its test). */
 (window.PSQ = window.PSQ || []).push([
@@ -24,17 +24,11 @@
       const tag = (product?.tags || []).find((t) => t.toLowerCase().startsWith(`${prefix}:`));
       return tag ? toNumber(tag.slice(prefix.length + 1)) : 0;
     };
-    let count = 0;
-    if (product) {
-      count = pre
-        ? toNumber(product.mf?.preorders) || fromTag("preorders") || toNumber(product.mf?.sold) || fromTag("sold")
-        : toNumber(product.mf?.sold) || fromTag("sold");
-    }
-    count = count || toNumber(s.count);
+    let count = (pre && fromTag("preorders")) || fromTag("sold") || toNumber(s.count);
     // Admin preview: a sample number so the design is visible.
     if (!count && PS.preview) count = 1284;
     if (!count && ctx.design) {
-      el.innerHTML = '<p class="ps-sld__note">Recent purchases counter: this product has no number yet. Add the metafield proven.sold or a tag like "sold:1200".</p>';
+      el.innerHTML = '<p class="ps-sld__note">Recent purchases counter: this product has no number yet. Add a product tag like "sold:1200" or a fixed number.</p>';
       return;
     }
     const steps = String(s.thresholds || "")

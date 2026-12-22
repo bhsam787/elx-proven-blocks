@@ -37,23 +37,6 @@
     },
     {
       "type": "select",
-      "id": "source",
-      "label": "Content source",
-      "options": [
-        {
-          "value": "settings",
-          "label": "These settings"
-        },
-        {
-          "value": "mf",
-          "label": "Product metafield when the product has one"
-        }
-      ],
-      "default": "settings",
-      "info": "To use it: Shopify admin → Settings → Custom data → Products → Add definition, namespace and key proven.benefits, type Multi-line text. On each product write one benefit per line as \"Title | text\" (a line without | is a title only). Products without a value show the benefits below."
-    },
-    {
-      "type": "select",
       "id": "layout",
       "label": "Arrangement",
       "options": [

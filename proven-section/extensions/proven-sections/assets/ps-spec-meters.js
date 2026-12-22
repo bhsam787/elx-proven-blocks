@@ -1,39 +1,23 @@
 /* Spec Meters: 1 to 4 labelled 5-step scales ("Support ●●●●○ Strong") and
-   key-fact chips. Per product, the proven.specs metafield (a list
-   [{ label, value, low, high, word }] or { "Support": 4 }) and proven.facts
-   win, so one widget serves the whole catalogue. Contract: docs/SECTION_CONTRACT.md */
+   key-fact chips, all from the section's settings. Contract: docs/SECTION_CONTRACT.md */
 (window.PSQ = window.PSQ || []).push([
   "spec-meters",
   (el, data, PS) => {
-    const { s, ctx } = data;
+    const { s } = data;
     const esc = PS.esc;
-    const read = (key) => {
-      let v = ctx.product?.mf?.[key];
-      if (typeof v === "string" && /^\s*[[{]/.test(v)) {
-        try {
-          v = JSON.parse(v);
-        } catch {}
-      }
-      return v;
-    };
-    const specs = read("specs");
-    let meters;
-    if (Array.isArray(specs)) meters = specs;
-    else if (specs && typeof specs === "object") meters = Object.entries(specs).map(([label, value]) => ({ label, value }));
-    else
-      meters = Array.from({ length: 12 }, (_, i) => i + 1).map((i) => ({
-        label: s[`label_${i}`],
-        value: s[`value_${i}`],
-        low: s[`low_${i}`],
-        high: s[`high_${i}`],
-        word: s[`word_${i}`],
-      }));
+    let meters = Array.from({ length: 12 }, (_, i) => i + 1).map((i) => ({
+      label: s[`label_${i}`],
+      value: s[`value_${i}`],
+      low: s[`low_${i}`],
+      high: s[`high_${i}`],
+      word: s[`word_${i}`],
+    }));
     meters = meters
       .map((m) => ({ ...m, value: Math.min(5, Math.max(1, Math.round(Number(m.value) || 0))) }))
       .filter((m) => m.label && Number(m.value))
       .slice(0, 12);
-    let facts = read("facts") ?? s.facts ?? "";
-    facts = (Array.isArray(facts) ? facts : String(facts).split(/\n|\s·\s|\|/))
+    const facts = String(s.facts ?? "")
+      .split(/\n|\s·\s|\|/)
       .map((f) => String(f).trim())
       .filter(Boolean)
       .slice(0, 6);
