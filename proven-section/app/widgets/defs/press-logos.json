@@ -354,7 +354,7 @@
       "type": "text",
       "id": "badge_text",
       "label": "Badge text",
-      "default": "As seen on TV",
+      "default": "In the press",
       "info": "Used by the Single badge style."
     },
     {

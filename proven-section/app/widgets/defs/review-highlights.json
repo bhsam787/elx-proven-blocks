@@ -46,7 +46,7 @@
       "id": "rating",
       "label": "Average rating (e.g. 4.8)",
       "default": "4.8",
-      "info": "Your average, e.g. 4.8. Leave empty to hide the rating summary."
+      "info": "Enter your real average rating (the 4.8 is only an example). Leave empty to hide the rating summary."
     },
     {
       "type": "text",

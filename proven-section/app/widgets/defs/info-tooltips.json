@@ -3,7 +3,7 @@
   "settings": [
     {
       "type": "header",
-      "content": "Layout"
+      "content": "Arrangement"
     },
     {
       "type": "select",
@@ -38,7 +38,7 @@
     {
       "type": "select",
       "id": "layout",
-      "label": "Layout",
+      "label": "Arrangement",
       "options": [
         {
           "value": "row",

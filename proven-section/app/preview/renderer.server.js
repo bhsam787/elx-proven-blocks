@@ -435,8 +435,21 @@ export function sampleContext(overrides = {}) {
   };
 }
 
+/**
+ * Media-only sections: a merchant's preview (store data) shows the sample
+ * photos too while ALL their media slots are blank (right after "Add to my
+ * store"), so every option shows its effect. Once they add one photo or
+ * video, only theirs show. Previews only: never saved, never on the storefront.
+ */
+const MEDIA_ONLY = new Set(["bento-gallery", "before-after", "video-reels", "customer-photos"]);
+const MEDIA_KEY = /^(image|poster|video|before_image|after_image)_\d+$/;
+
 function withSampleMedia(handle, settings, context) {
-  if (!context.isSample || !SAMPLE_MEDIA[handle]) return settings;
+  if (!SAMPLE_MEDIA[handle]) return settings;
+  if (!context.isSample) {
+    const empty = MEDIA_ONLY.has(handle) && !Object.entries(settings).some(([key, value]) => MEDIA_KEY.test(key) && String(value ?? "").trim());
+    if (!empty) return settings;
+  }
   const filled = { ...settings };
   for (const [key, file] of Object.entries(SAMPLE_MEDIA[handle])) {
     if (filled[key]) continue;

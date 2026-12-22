@@ -95,7 +95,10 @@
       "id": "button_label",
       "label": "Button text (own button)",
       "default": "Add selected ({count})",
-      "info": "{count}: number of ticked extras. The total price is shown on the button."
+      "info": "{count}: number of ticked extras. The total price is shown on the button.",
+      "show_if": {
+        "mode": "button"
+      }
     },
     {
       "type": "text",
@@ -119,7 +122,10 @@
       "type": "checkbox",
       "id": "go_to_cart",
       "label": "Go to the cart after adding (own button)",
-      "default": false
+      "default": false,
+      "show_if": {
+        "mode": "button"
+      }
     },
     {
       "type": "header",
@@ -164,12 +170,12 @@
     },
     {
       "type": "header",
-      "content": "Layout"
+      "content": "Arrangement"
     },
     {
       "type": "select",
       "id": "layout",
-      "label": "Layout",
+      "label": "Arrangement",
       "options": [
         {
           "value": "list",

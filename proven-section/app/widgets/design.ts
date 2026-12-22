@@ -210,6 +210,26 @@ export function partLabel(selector: string, noun?: string | null): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+/**
+ * Two parts can map to the same name ("Benefit card" for both __item and __box):
+ * the later ones get their own word in brackets, then a number if still equal.
+ */
+export function uniqueLabels<T extends { selector: string; label: string }>(parts: T[]): T[] {
+  const seen = new Map<string, number>();
+  const counts = new Map<string, number>();
+  parts.forEach((part) => counts.set(part.label, (counts.get(part.label) ?? 0) + 1));
+  return parts.map((part) => {
+    if ((counts.get(part.label) ?? 0) < 2) return part;
+    const index = seen.get(part.label) ?? 0;
+    seen.set(part.label, index + 1);
+    if (index === 0) return part;
+    const word = partSuffix(part.selector).replace(/-/g, " ");
+    let label = `${part.label} (${word})`;
+    if (parts.some((other) => other !== part && other.label === label)) label = `${part.label} ${index + 1}`;
+    return { ...part, label };
+  });
+}
+
 /** Which control groups a part shows. */
 export function groupsFor(kind: PartKind): ("text" | "box" | "size" | "hover" | "show")[] {
   switch (kind) {

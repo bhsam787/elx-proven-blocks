@@ -19,7 +19,15 @@ export interface SettingDef {
   unit?: string;
   limit?: number;
   placeholder?: string;
+  /**
+   * Editor only: show this field only when it applies. Each key is another setting id;
+   * the value is what it must be (true/false, one value, or a list of values). The
+   * special key "$text" shows it when any text setting contains that string
+   * (e.g. "{amount}"); "$any": [rule, …] passes when one rule does; the value "$set" means "not blank". All keys must match.
+   */
+  show_if?: Record<string, unknown>;
 }
+
 
 export interface WidgetDef {
   name: string;

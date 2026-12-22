@@ -8,6 +8,7 @@
  *
  *   node scripts/qa/ignored-measure.mjs <out-dir>
  */
+import process from "node:process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -67,6 +68,8 @@ await Promise.all([worker(), worker(), worker(), worker()]);
 await browser.close();
 
 const ignored = {};
+const NEVER_HIDE = /^(margin_top|margin_bottom|x_\d+|y_\d+|close_hour|open_hour|lightbox|fallback|hint|intent|show_other|auto_points|limit|collapse_after|select_size)$/;
+const HIDE_ONLY = /^(layout|columns|align|alignment|style|item_style|card_style|text_position|label_position|label_width|row2_style|full_width|dividers|borders|zebra|show_border|show_arrows|show_ends|fade_edges|mode|marker|ratio|size|theme_bar|icon_style)$/;
 const dead = [];
 for (const [type, ids] of Object.entries(same)) {
   for (const [id, looks] of Object.entries(ids)) {
@@ -75,9 +78,49 @@ for (const [type, ids] of Object.entries(same)) {
       dead.push(`${type}.${id}`);
       continue;
     }
+    // Never hidden: outside spacing (the crop can't see margins), positions and
+    // behaviour that a still screenshot can't show (hours, clicks, fallbacks, limits).
+    // Only structural options are hidden. Colours, radius, icons, images and data
+    // options often need another setting or content first (a background, "Step
+    // marker: Icon", an image, a quiz click), which this check doesn't try.
+    if (NEVER_HIDE.test(id) || !HIDE_ONLY.test(id)) continue;
     for (const look of looks) ((ignored[type] ??= {})[look] ??= []).push(id);
   }
 }
+
+// Checked by hand in the real editor (QA 2026-12-20), mostly in animated layouts the
+// screenshot check skips as unstable. Merged into the measured list.
+const MANUAL = {
+  "atc-cheer": { stamp: ["position"], bubble: ["position"] },
+  "before-after": { panel: ["aspect"] },
+  "benefit-checklist": { numbered: ["layout"], panel: ["layout"] },
+  "bento-gallery": { film: ["pattern", "row_height", "header_align"], masonry: ["pattern", "row_height"] },
+  "bestseller-badge": { ribbon: ["layout"] },
+  "blog-posts": { list: ["ratio", "card_style"], numbered: ["ratio", "card_style"], cover: ["card_style"] },
+  "delivery-promise": { ticket: ["layout"] },
+  faq: { chat: ["item_style"], tiles: ["item_style"] },
+  "feature-callouts": { diagram: ["layout"], overlay: ["layout"], row: ["layout"] },
+  "hero-slideshow": { split: ["content_box"], overlap: ["position_1"], caption: ["position_1"] },
+  "how-it-works": { zigzag: ["layout"], arrows: ["layout"] },
+  ingredients: { index: ["layout"] },
+  "limited-edition": { bar: ["layout"] },
+  "product-spotlight": { overlay: ["option_style", "image_ratio", "card_style"] },
+  "promo-banner": { ticket: ["image_side"], poster: ["image_side"], headline: ["image_side"] },
+  "purchase-counter": { stat: ["layout"] },
+  "sale-tiles": { tickets: ["layout"], ladder: ["layout"] },
+  "split-hero": { versus: ["text_position"], arch: ["text_position"] },
+  "stats-counter": { spotlight: ["layout", "dividers"], milestones: ["layout", "dividers"], ledger: ["align", "layout"] },
+  "store-rating": { scorecard: ["side"], split: ["side"], capsule: ["side"] },
+  "text-marquee": { ribbon: ["row2_style"], chips: ["row2_style"], capsule: ["row2_style"] },
+  "video-spotlight": { overlay: ["layout"], cinema: ["layout"], reel: ["aspect"] },
+  "whats-inside": { zigzag: ["layout"] },
+  "why-loved": { bento: ["ratio"] },
+};
+for (const [type, looks] of Object.entries(MANUAL))
+  for (const [look, ids] of Object.entries(looks)) {
+    const list = ((ignored[type] ??= {})[look] ??= []);
+    for (const id of ids) if (!list.includes(id)) list.push(id);
+  }
 
 const body = Object.entries(ignored)
   .sort(([a], [b]) => a.localeCompare(b))
