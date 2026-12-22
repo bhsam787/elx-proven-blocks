@@ -7,7 +7,7 @@ name = "ELX - Proven Section"
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "read_products,read_themes,read_locales,write_pixels,read_customer_events"
+scopes = "read_products,read_themes,read_locales,write_pixels,read_customer_events,write_discounts,write_products"
 # Asked for in the editor ("Show my real menu"), so the header menu in previews matches the store.
 optional_scopes = ["read_online_store_navigation", "write_files"]
 
@@ -16,6 +16,11 @@ redirect_urls = [ "https://example.com/api/auth" ]
 
 [webhooks]
 api_version = "2027-01"
+
+  # Product content: re-checks one product's rules (collection, type, vendor, tag) when it changes.
+  [[webhooks.subscriptions]]
+  topics = [ "products/create", "products/update" ]
+  uri = "/webhooks/products"
 
 [build]
 include_config_on_deploy = true
