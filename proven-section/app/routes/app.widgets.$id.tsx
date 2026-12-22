@@ -663,7 +663,7 @@ export default function WidgetEditor() {
   // "Set up A/B test" saves unsaved changes first (the test runs on the saved section), then opens the page.
   const navigate = useNavigate();
   const pendingAb = useRef(false);
-  const abTestsUrl = `/app/ab-tests?example=0&focus=${widget.id}`;
+  const abTestsUrl = `/app/ab-tests?focus=${widget.id}`;
   const openAbTests = () => {
     if (dirty) {
       pendingAb.current = true;
