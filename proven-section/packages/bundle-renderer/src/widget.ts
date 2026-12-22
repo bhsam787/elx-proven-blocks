@@ -7,8 +7,11 @@
  */
 import { ATTR_BUNDLE, ATTR_GIFT, ATTR_GROUP, ATTR_VARIANT, type BoxStep, type BundleItem, type Tier } from "../../bundle-core/src/types";
 import { esc, luminance, morph, sized } from "./dom";
-import { defaultVariant, fill, itemVariants, money, price, type MoneyCtx, type Price, type Product, type Variant, type View } from "./model";
-import type { Texts } from "./text";
+import { defaultVariant, fill, itemVariants, money, percentText, price, type MoneyCtx, type Price, type Product, type Variant, type View } from "./model";
+import { TEXT, type Texts } from "./text";
+
+/** Copy the merchant never changed from our English default counts as empty, so the shop's own language is used. */
+const untouched = (copy: string | undefined, fallback: string) => (copy === fallback ? undefined : copy);
 
 export interface CartItem {
   /** Variant id (a number on the storefront; preview sample ids may be strings). */
@@ -159,7 +162,9 @@ export class BundleWidget {
     this.render();
     try {
       const result = await this.env.add(items, total);
-      this.s.note = result.ok ? { kind: "ok", text: result.message || this.env.tx.added, link: result.link } : { kind: "err", text: result.message || this.env.tx.error };
+      // Buy X get Y: the merchant's "deal reached" words confirm the add (the offer is complete once added).
+      const done = this.view.kind === "bxgy" && this.view.copy.done ? fill(this.view.copy.done, { buy: this.view.bxgy?.buy.qty || 1, get: this.view.bxgy?.get.qty || 1 }) : "";
+      this.s.note = result.ok ? { kind: "ok", text: result.message || done || this.env.tx.added, link: result.link } : { kind: "err", text: result.message || this.env.tx.error };
       if (result.ok) {
         this.env.track?.("add", { value: total.total, units: total.units, tier: this.s.tier || undefined });
         if (this.view.kind === "box") this.s.picks = {};
@@ -355,6 +360,12 @@ export class BundleWidget {
     }
     return out;
   }
+  /** "2/3", "at least 2", "up to 3" for a step's tab or title. */
+  private stepCount(step: BoxStep, n: number) {
+    if (step.max) return `${n}/${step.max}`;
+    if (step.min && n < step.min) return fill(this.env.tx.at_least, { n: step.min });
+    return String(n);
+  }
   /** The box tier reached with `count` picks (highest tier whose qty ≤ count). */
   private boxTier(count: number): Tier | undefined {
     return [...this.tiers()].sort(byQty).filter((t) => t.qty <= count).pop();
@@ -422,7 +433,7 @@ export class BundleWidget {
     return this.addonItems().reduce((sum, x) => sum + x.variant.price * Math.max(1, x.item.qty || 1), 0);
   }
 
-  /** Set rows: the page product first when the set doesn't list it, then the items. */
+  /** Set rows: the page product first (added when the set doesn't list it), then the other items. */
   private setRows() {
     const items = this.view.items || [];
     const rows: { item: BundleItem; product?: Product; variant?: Variant; on: boolean; required: boolean; page: boolean; extra: boolean }[] = [];
@@ -442,7 +453,8 @@ export class BundleWidget {
       const variant = this.variantOf(product, this.s.setVar[item.id]) || (product === this.product ? this.baseVariant() : defaultVariant(product, item));
       rows.push({ item, product, variant, on: !item.optional || this.s.setOn[item.id] !== false, required: !item.optional, page: product === this.product, extra: false });
     }
-    return rows;
+    // Each product's own page starts with that product ("This item").
+    return rows.sort((a, b) => Number(b.page) - Number(a.page));
   }
   private setPrice() {
     const rows = this.setRows().filter((r) => r.on && r.variant);
@@ -467,7 +479,7 @@ export class BundleWidget {
     const b = price(getUnits, bx.get.deal, this.env.money, this.view.design.showCompareAt);
     const subtotal = a.subtotal + b.subtotal;
     const total = a.total + b.total;
-    return { subtotal, total, compare: a.compare + b.compare, saved: subtotal - total, percent: subtotal ? Math.round(((subtotal - total) / subtotal) * 100) : 0, units: a.units + b.units, buyUnits, getUnits, getP, buy };
+    return { subtotal, total, compare: a.compare + b.compare, saved: subtotal - total, percent: subtotal ? Math.floor(((subtotal - total) / subtotal) * 100 + 1e-6) : 0, units: a.units + b.units, buyUnits, getUnits, getP, buy };
   }
   private boxPrice() {
     const units = this.boxUnits().flatMap((u) => Array.from({ length: u.count }, () => u.variant));
@@ -557,6 +569,9 @@ export class BundleWidget {
     this.el.querySelectorAll(`[data-part="${CSS.escape(part)}"]`).forEach((x) => x.classList.add("is-hl"));
   }
 
+  private pct(value: number) {
+    return percentText(value, this.env.money.format);
+  }
   private m(cents: number) {
     return esc(money(cents, this.env.money.format));
   }
@@ -602,19 +617,19 @@ export class BundleWidget {
   }
 
   private priceHtml(p: { total: number; compare: number }, extra = "") {
-    const was = this.view.design.showCompareAt !== false && p.compare > p.total ? `<s class="elx-bd__was"><span class="elx-bd__sr">Regular price </span>${this.m(p.compare)}</s>` : "";
+    const was = this.view.design.showCompareAt !== false && p.compare > p.total ? `<s class="elx-bd__was"><span class="elx-bd__sr">${this.t("regular")} </span>${this.m(p.compare)}</s>` : "";
     return `<span class="elx-bd__price"><span class="elx-bd__now">${this.m(p.total)}</span>${was}${extra}</span>`;
   }
 
   private savingText(p: { saved: number; percent: number }) {
     if (p.saved <= 0) return "";
-    return this.view.design.savingAs === "percent" ? this.t("save_pct", { n: p.percent }) : `${MINUS}${this.m(p.saved)}`;
+    return this.view.design.savingAs === "percent" ? this.t("save_pct", { n: this.pct(p.percent) }) : `${MINUS}${this.m(p.saved)}`;
   }
 
   private totalHtml(p: { total: number; compare: number; units: number }, unitPrice?: number) {
     if (!this.view.design.showTotal) return "";
-    const unit = unitPrice !== undefined && this.view.design.showUnitPrice && p.units > 1 ? ` · ${this.m(unitPrice)} ${esc(this.view.design.unitLabel || this.env.tx.each)}` : "";
-    const was = this.view.design.showCompareAt !== false && p.compare > p.total ? `<s class="elx-bd__was"><span class="elx-bd__sr">Regular price </span>${this.m(p.compare)}</s>` : "";
+    const unit = unitPrice !== undefined && this.view.design.showUnitPrice && p.units > 1 ? ` · ${this.m(unitPrice)} ${esc(untouched(this.view.design.unitLabel, TEXT.each) || this.env.tx.each)}` : "";
+    const was = this.view.design.showCompareAt !== false && p.compare > p.total ? `<s class="elx-bd__was"><span class="elx-bd__sr">${this.t("regular")} </span>${this.m(p.compare)}</s>` : "";
     return `<div class="elx-bd__total" data-part="total" data-k="total"><span class="elx-bd__tl">${this.t("total")} <span class="elx-bd__muted">· ${
       p.units === 1 ? this.t("item") : this.t("items", { n: p.units })
     }${unit}</span></span><span class="elx-bd__tv">${was}<strong>${this.m(p.total)}</strong></span></div>`;
@@ -677,14 +692,14 @@ export class BundleWidget {
     const chosen = this.tier() || tiers[0];
     const chosenPrice = this.tierPrice(chosen);
     const layout = view.design.layout || "cards";
-    const unitLabel = view.design.unitLabel || this.env.tx.each;
+    const unitLabel = untouched(view.design.unitLabel, TEXT.each) || this.env.tx.each;
     const imgSize = layout === "cards" ? 56 : layout === "grid" ? 72 : 40;
     const cards = tiers
       .map((tier) => {
         const p = this.tierPrice(tier);
         const on = tier.id === chosen.id;
         const unit = p.total / Math.max(1, tier.qty);
-        const vars = { qty: tier.qty, saved: money(p.saved, this.env.money.format), percent: p.percent, unit: money(unit, this.env.money.format), total: money(p.total, this.env.money.format) };
+        const vars = { qty: tier.qty, saved: money(p.saved, this.env.money.format), percent: this.pct(p.percent), unit: money(unit, this.env.money.format), total: money(p.total, this.env.money.format) };
         const title = fill(tier.title, vars) || String(tier.qty);
         const sub = fill(tier.subtitle, vars);
         const unitLine = view.design.showUnitPrice && tier.qty > 1 && !/\{unit\}/.test(tier.subtitle || "") ? `${this.m(unit)} ${esc(unitLabel)}` : "";
@@ -693,11 +708,12 @@ export class BundleWidget {
           gift ? `<span class="elx-bd__chip is-gift">${this.t("gift", { title: gift.title })}</span>` : "",
           tier.freeShipping ? `<span class="elx-bd__chip">${this.t("free_ship")}</span>` : "",
         ].join("");
-        // Lower tiers lose their saving once a bigger one is chosen (don't invite a downgrade);
-        // bigger tiers can show the small step up instead.
+        // Savings as a percent show on every pack (the winning ladder did). Savings as money leave the smaller
+        // packs once a bigger one is chosen (don't invite a downgrade); bigger packs can show the step up instead.
+        const always = view.design.savingAs === "percent";
         let extra = "";
         if (tier.qty > chosen.qty && view.design.showUpgrade) extra = `<span class="elx-bd__up">${this.t("step_up", { total: money(p.total - chosenPrice.total, this.env.money.format), n: tier.qty })}</span>`;
-        else if (tier.qty >= chosen.qty && p.saved > 0) extra = `<span class="elx-bd__save">${this.savingText(p)}</span>`;
+        else if ((always || tier.qty >= chosen.qty) && p.saved > 0) extra = `<span class="elx-bd__save">${this.savingText(p)}</span>`;
         const image = tier.image?.url || (tier.qty === 1 || on ? this.baseVariant()?.image || this.product?.image : this.product?.image);
         return `<label class="elx-bd__opt${on ? " is-on" : ""}${tier.badge ? " has-badge" : ""}" data-part="${esc(tier.id)}" data-k="t-${esc(tier.id)}"><input class="elx-bd__in" type="radio" name="elx-tier-${esc(view.code)}-${this.uidSuffix()}" value="${esc(
           tier.id,
@@ -742,7 +758,7 @@ export class BundleWidget {
     return {
       qty,
       saved: money(p.saved, this.env.money.format),
-      percent: p.percent,
+      percent: this.pct(p.percent),
       total: money(p.total, this.env.money.format),
       unit: money(p.total / Math.max(1, qty), this.env.money.format),
     };
@@ -784,7 +800,7 @@ export class BundleWidget {
     const total = this.view.design.showTotal
       ? `<div class="elx-bd__total" data-part="total" data-k="total"><span class="elx-bd__tl">${this.t("total")}${
           save ? ` <span class="elx-bd__save">${save}</span>` : ""
-        }</span><span class="elx-bd__tv">${sum.compare > sum.total && this.view.design.showCompareAt !== false ? `<s class="elx-bd__was"><span class="elx-bd__sr">Regular price </span>${this.m(sum.compare)}</s>` : ""}<strong>${this.m(
+        }</span><span class="elx-bd__tv">${sum.compare > sum.total && this.view.design.showCompareAt !== false ? `<s class="elx-bd__was"><span class="elx-bd__sr">${this.t("regular")} </span>${this.m(sum.compare)}</s>` : ""}<strong>${this.m(
           sum.total,
         )}</strong></span></div>`
       : "";
@@ -806,7 +822,7 @@ export class BundleWidget {
     const bq = Math.max(1, bx.buy.qty || 1);
     const gq = Math.max(1, bx.get.qty || 1);
     const free = this.isFree();
-    const getWord = free ? this.env.tx.free : bx.get.deal.type === "percent" ? fill(this.env.tx.off, { n: bx.get.deal.value }) : `${MINUS}${money(p.getUnits.length ? price(p.getUnits, undefined, this.env.money).subtotal - price(p.getUnits, bx.get.deal, this.env.money).total : 0, this.env.money.format)}`;
+    const getWord = free ? this.env.tx.free : bx.get.deal.type === "percent" ? fill(this.env.tx.off, { n: this.pct(bx.get.deal.value) }) : `${MINUS}${money(p.getUnits.length ? price(p.getUnits, undefined, this.env.money).subtotal - price(p.getUnits, bx.get.deal, this.env.money).total : 0, this.env.money.format)}`;
     const vars = { buy: bq, get: gq, ...this.varsFor(p, p.units) };
     const buyImg = this.variantOf(p.buy, this.s.units[0])?.image || p.buy.image;
     const getImg = this.variantOf(p.getP, this.s.getVar[0])?.image || p.getP.image;
@@ -844,13 +860,13 @@ export class BundleWidget {
     const total = this.view.design.showTotal
       ? `<div class="elx-bd__total" data-part="total" data-k="total"><span class="elx-bd__tl">${this.t("total")} <span class="elx-bd__muted">· ${this.t("items", { n: p.units })}</span>${
           save ? ` <span class="elx-bd__save">${save}</span>` : ""
-        }</span><span class="elx-bd__tv">${sum.compare > sum.total ? `<s class="elx-bd__was"><span class="elx-bd__sr">Regular price </span>${this.m(sum.compare)}</s>` : ""}<strong>${this.m(sum.total)}</strong></span></div>`
+        }</span><span class="elx-bd__tv">${sum.compare > sum.total && this.view.design.showCompareAt !== false ? `<s class="elx-bd__was"><span class="elx-bd__sr">${this.t("regular")} </span>${this.m(sum.compare)}</s>` : ""}<strong>${this.m(sum.total)}</strong></span></div>`
       : "";
     const soldOut = [...p.buyUnits, ...p.getUnits].some((v) => !v.available);
     const label = soldOut ? this.env.tx.sold_out : fill(this.view.design.buttonLabel || this.env.tx.add_set, { n: p.units, qty: p.units, total: money(sum.total, this.env.money.format) });
     const done = need === 0 && this.view.copy.done ? `<p class="elx-bd__done" data-k="done">${esc(fill(this.view.copy.done, vars))}</p>` : "";
     return [
-      `<div class="elx-bd__w" data-kind="bxgy" data-k="w">${offer}${inCart}${done}${picker}${this.addonsHtml()}${total}${this.buttonHtml(esc(label), sum.total, soldOut, this.view.design.addButton === "theme" && !this.env.theme)}</div>`,
+      `<div class="elx-bd__w" data-kind="bxgy" data-k="w">${offer}${inCart}${done}${picker}${this.addonsHtml()}${total}${this.buttonHtml(esc(label), sum.total, soldOut, true)}</div>`,
       vars,
     ];
   }
@@ -879,16 +895,16 @@ export class BundleWidget {
             const on = st.id === current.id;
             return `<button type="button" role="tab" class="elx-bd__tab${on ? " is-on" : ""}" aria-selected="${on}" data-act="step" data-key="${esc(st.id)}" data-f="tab-${esc(st.id)}" data-part="${esc(
               st.id,
-            )}"><span class="elx-bd__tnum">${i + 1}</span>${esc(st.title)}${n ? ` <span class="elx-bd__muted">(${n}${st.max ? `/${st.max}` : ""})</span>` : ""}</button>`;
+            )}"><span class="elx-bd__tnum">${i + 1}</span>${esc(st.title)}${n || st.min || st.max ? ` <span class="elx-bd__muted">(${this.stepCount(st, n)})</span>` : ""}</button>`;
           })
           .join("")}</div>`
-      : current.title
-        ? `<p class="elx-bd__label" data-part="${esc(current.id)}" data-k="steptitle">${esc(current.title)}</p>`
+      : current.title || current.min || current.max
+        ? `<p class="elx-bd__label" data-part="${esc(current.id)}" data-k="steptitle">${esc(current.title)}${current.min || current.max ? ` <span class="elx-bd__muted">(${this.stepCount(current, this.boxCount(current.id))})</span>` : ""}</p>`
         : "";
     const ladder = tiers.length
       ? `<ol class="elx-bd__ladder" data-part="tiers" data-k="ladder">${tiers
           .map((t) => {
-            const deal = t.deal.type === "percent" && t.deal.value > 0 ? this.t("off", { n: t.deal.value }) : esc(fill(t.subtitle, {}));
+            const deal = [t.deal.type === "percent" && t.deal.value > 0 ? this.t("off", { n: this.pct(t.deal.value) }) : esc(fill(t.subtitle, {})), t.freeShipping ? this.t("free_ship") : ""].filter(Boolean).join(" · ");
             return `<li class="${reached?.id === t.id ? "is-on" : count >= t.qty ? "is-past" : ""}" data-part="${esc(t.id)}"><strong>${esc(fill(t.title, { qty: t.qty }))}</strong>${deal ? `<span>${deal}</span>` : ""}</li>`;
           })
           .join("")}</ol>`
@@ -920,8 +936,8 @@ export class BundleWidget {
     const max = this.boxMax() || Math.max(minQty, count, 1);
     const target = next?.qty || max;
     // Not ready: the button itself says how many to pick (evidence B4). Ready: the done copy, plus the next step up.
-    const nextDeal = next && next.deal.type === "percent" && next.deal.value > 0 ? ` (${fill(this.env.tx.off, { n: next.deal.value })})` : "";
-    const progressText = !count ? this.env.tx.empty_box : !ready ? "" : `${fill(this.view.copy.done || this.env.tx.ready, vars)}${next ? ` · ${fill(this.view.copy.progress || this.env.tx.pick, vars)}${nextDeal}` : ""}`;
+    const nextDeal = next && next.deal.type === "percent" && next.deal.value > 0 ? ` (${fill(this.env.tx.off, { n: this.pct(next.deal.value) })})` : "";
+    const progressText = !count ? this.env.tx.empty_box : !ready ? "" : `${fill(untouched(this.view.copy.done, TEXT.ready) || this.env.tx.ready, vars)}${next ? ` · ${fill(untouched(this.view.copy.progress, TEXT.pick) || this.env.tx.pick, vars)}${nextDeal}` : ""}`;
     const contents = this.boxUnits()
       .map(
         (u) =>
@@ -932,12 +948,18 @@ export class BundleWidget {
       .join("");
     const save = this.savingText(p);
     const sum = this.summary();
-    const label = ready ? fill(this.view.design.buttonLabel || this.env.tx.add_box, { n: count, qty: count, total: money(sum.total, this.env.money.format) }) : fill(this.view.copy.progress || this.env.tx.pick, { ...vars, left: minQty - count > 0 ? minQty - count : left || 1 });
+    // Not ready because a step is short: name that step ("Pick 1 more · Tees"), so the shopper knows where.
+    const short = stepsShort[0];
+    const label = ready
+      ? fill(this.view.design.buttonLabel || this.env.tx.add_box, { n: count, qty: count, total: money(sum.total, this.env.money.format) })
+      : count >= minQty && short
+        ? `${fill(untouched(this.view.copy.progress, TEXT.pick) || this.env.tx.pick, { ...vars, left: short.min - this.boxCount(short.id) })}${short.title && multi ? ` · ${short.title}` : ""}`
+        : fill(untouched(this.view.copy.progress, TEXT.pick) || this.env.tx.pick, { ...vars, left: minQty - count > 0 ? minQty - count : left || 1 });
     const summary = `<div class="elx-bd__sum${ready ? " is-ready" : ""}" data-part="total" data-k="sum"><div class="elx-bd__prog"><span class="elx-bd__bar" style="--p:${Math.min(100, Math.round((count / Math.max(1, target)) * 100))}%"><span></span></span><span class="elx-bd__ptext" aria-live="polite">${esc(
       progressText,
     )}</span></div>${contents ? `<ul class="elx-bd__contents" aria-label="${this.t("in_box")}">${contents}</ul>` : ""}<div class="elx-bd__total" data-k="total"><span class="elx-bd__tl">${this.t("total")} <span class="elx-bd__muted">· ${
       count === 1 ? this.t("item") : this.t("items", { n: count })
-    }</span>${save ? ` <span class="elx-bd__save">${save}</span>` : ""}</span><span class="elx-bd__tv">${sum.compare > sum.total ? `<s class="elx-bd__was"><span class="elx-bd__sr">Regular price </span>${this.m(sum.compare)}</s>` : ""}<strong>${this.m(
+    }</span>${save ? ` <span class="elx-bd__save">${save}</span>` : ""}</span><span class="elx-bd__tv">${sum.compare > sum.total && this.view.design.showCompareAt !== false ? `<s class="elx-bd__was"><span class="elx-bd__sr">${this.t("regular")} </span>${this.m(sum.compare)}</s>` : ""}<strong>${this.m(
       sum.total,
     )}</strong></span></div>${this.buttonHtml(esc(label), sum.total, !ready, true).replace('class="elx-bd__btn', `class="elx-bd__btn${ready ? " is-ready" : ""}`)}</div>`;
     return [`<div class="elx-bd__w" data-kind="box" data-k="w">${ladder}${tabs}${grid}${this.addonsHtml()}${summary}</div>`, vars];

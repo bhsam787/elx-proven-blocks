@@ -185,7 +185,8 @@ sample. `?focus=<widgetId>` highlights one section (links from Analytics).
   `code` "BND-XXXX", `variant` the test variant id ("main" without a test, "holdout" for held-out views),
   `type` "view" | "select" | "add", `value` the added bundle's price in minor units, `units` its item count.
 - The pixel sends them as events with `action` `bundle_view` / `bundle_select` / `bundle_add` (plus `variant`, `value`, `units`).
-  Views count once per visitor, bundle and day (localStorage `bv`); adds are remembered for 7 days (`ba`).
+  Views, selects and adds each count once per visitor, bundle and day (localStorage `bv`, `bs`, `bd`), and a select or add
+  also counts as a view, so no step is over 100% of the one before it. Added value and units are remembered for 7 days (`ba`).
 - Orders: on `checkout_completed` the pixel reads each line item's `properties` (`_elx_b`, `_elx_v`, `_elx_gift`)
   and sends `order.bundles = [{ code, variant, revenue, units }]` (revenue = the lines' final price, minor units;
   gift lines add no units). Line item properties are only exposed on checkouts upgraded to Checkout

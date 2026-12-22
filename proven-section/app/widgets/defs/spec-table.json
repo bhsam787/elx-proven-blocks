@@ -156,6 +156,10 @@
     },
     {
       "type": "paragraph",
+      "content": "Different content on some products? Use the Custom data tab."
+    },
+    {
+      "type": "paragraph",
       "content": "Replace the example rows with your product's real details, and use the same units everywhere (all cm or all inches)."
     },
     {

@@ -329,14 +329,15 @@ function declarations(style: PartStyle): string[] {
   return out;
 }
 
-function rootDeclarations(style: PartStyle): string[] {
+const SECTION_VARS: [StyleKey, string][] = [
+  ["accent", "--ps-accent"],
+  ["text", "--ps-text"],
+  ["muted", "--ps-muted"],
+  ["line", "--ps-line"],
+];
+
+function rootDeclarations(style: PartStyle, vars: [StyleKey, string][] = SECTION_VARS): string[] {
   const out = declarations({ ...style, hide: false });
-  const vars: [StyleKey, string][] = [
-    ["accent", "--ps-accent"],
-    ["text", "--ps-text"],
-    ["muted", "--ps-muted"],
-    ["line", "--ps-line"],
-  ];
   for (const [key, name] of vars) {
     const value = color(style[key]);
     if (value) out.push(`${name}:${value} !important`);
@@ -365,20 +366,34 @@ const SAFE_PART = /^\.ps-[a-z0-9-]+__[a-z0-9-]+$/;
  * section itself). Part selectors are doubled so they win over the section's
  * own rules without !important.
  */
-export function designCss(design: unknown): string {
+export function designCss(
+  design: unknown,
+  {
+    part = SAFE_PART,
+    vars = SECTION_VARS,
+    repeat = 2,
+  }: {
+    /** Which part selectors are allowed (default: the sections' `.ps-x__y` classes). */
+    part?: RegExp;
+    /** Whole-section colours → the custom properties they set. */
+    vars?: [StyleKey, string][];
+    /** How often a part selector is repeated (raises its specificity over the base CSS). */
+    repeat?: number;
+  } = {},
+): string {
   if (!design || typeof design !== "object") return "";
   const { root = {}, parts = {} } = design as Design;
   const rules: string[] = [];
-  const rootDecl = rootDeclarations(root);
+  const rootDecl = rootDeclarations(root, vars);
   if (rootDecl.length) rules.push(`:root{${rootDecl.join(";")}}`);
   const phone: string[] = [];
-  const rootPhone = root.m ? rootDeclarations({ ...onlyMobile(root.m), ...(root.m.maxw !== undefined ? { place: root.m.place ?? root.place } : {}) }) : [];
+  const rootPhone = root.m ? rootDeclarations({ ...onlyMobile(root.m), ...(root.m.maxw !== undefined ? { place: root.m.place ?? root.place } : {}) }, vars) : [];
   if (rootPhone.length) phone.push(`:root{${rootPhone.join(";")}}`);
   if (root.hideMobile) rules.push(`@media (max-width: 749px){:root{display:none !important}}`);
   if (root.hideDesktop) rules.push(`@media (min-width: 750px){:root{display:none !important}}`);
   for (const [selector, style] of Object.entries(parts)) {
-    if (!SAFE_PART.test(selector) || !style) continue;
-    const doubled = `${selector}${selector}`;
+    if (!part.test(selector) || !style) continue;
+    const doubled = selector.repeat(Math.max(1, repeat));
     const decl = declarations(style);
     if (decl.length) rules.push(`${doubled}{${decl.join(";")}}`);
     const declPhone = style.m ? declarations(onlyMobile(style.m)) : [];

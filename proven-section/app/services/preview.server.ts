@@ -118,6 +118,8 @@ function contextFrom(data: StoreData): Context {
     shopName: data.shop.name,
     currency: data.shop.currencyCode,
   });
+  // The page's own description: the product's, never the sample one (merino, €50).
+  (base as { description?: string }).description = main ? (main.descriptionHtml ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 240) : "";
   if (main) {
     const price = cents(main.priceRangeV2.minVariantPrice.amount) ?? 0;
     const compare = cents(main.compareAtPriceRange?.maxVariantCompareAtPrice?.amount);
@@ -183,12 +185,85 @@ function contextFrom(data: StoreData): Context {
   return base;
 }
 
+/** A product as the bundle editor knows it (app/bundles/lib.ts CatalogProduct). */
+export interface PageProduct {
+  id: string;
+  title: string;
+  image?: string | null;
+  price: number;
+  compareAt?: number | null;
+  variants: { id: string; title: string; price: number; compareAt?: number | null; available: boolean }[];
+}
+
+/** The context with this collection as the page's collection (collection page previews). */
+export function withPageCollection(context: Context, title: string): Context {
+  return { ...context, pageCollection: { handle: title.toLowerCase().replace(/[^a-z0-9]+/g, "-"), title } } as Context;
+}
+
+/**
+ * The store page with another product on it (ELX Bundles: the product the merchant previews).
+ * Variant ids are the real ones, so the theme form and the bundle widget agree.
+ */
+export function withPageProduct(context: Context, product: PageProduct, others: PageProduct[] = []): Context {
+  const next = structuredClone(context) as Omit<Context, "option"> & { option?: unknown };
+  const target = next.product as Record<string, unknown>;
+  const images = product.image ? Array.from({ length: 4 }, () => image(product.image!, product.title)) : (target.images as unknown[]);
+  const variants = (product.variants.length ? product.variants : [{ id: `${product.id}01`, title: "Default Title", price: product.price, compareAt: product.compareAt, available: true }]).map((variant) => ({
+    id: /^\d+$/.test(variant.id) ? Number(variant.id) : variant.id,
+    title: variant.title,
+    price: variant.price,
+    compare_at_price: variant.compareAt ?? null,
+    available: variant.available,
+    option1: variant.title,
+    option2: null,
+    option3: null,
+  }));
+  const selected = Math.max(0, variants.findIndex((variant) => variant.available));
+  Object.assign(target, {
+    id: product.id,
+    title: product.title,
+    vendor: "",
+    price: variants[selected].price,
+    compare_at_price: product.compareAt && product.compareAt > product.price ? product.compareAt : null,
+    featured_image: images[0],
+    images,
+    media: images,
+    variants,
+    selected_or_first_available_variant: variants[selected],
+  });
+  // The store's main product description would be wrong here (and the sample one talks about €50).
+  (next as { description?: string }).description = "";
+  // One "Default Title" variant: no option picker, like a theme.
+  next.option = variants.length === 1 && variants[0].title === "Default Title" ? null : ["Option", variants.map((variant) => variant.title), selected];
+  // The demo cart adds only products it knows.
+  (next as { extraProducts?: unknown[] }).extraProducts = others.map((other) => ({
+    id: /^\d+$/.test(other.id) ? Number(other.id) : other.id,
+    handle: other.id,
+    title: other.title,
+    vendor: "",
+    type: "",
+    featured_image: other.image ?? "",
+    images: other.image ? [other.image] : [],
+    options: ["Title"],
+    available: true,
+    variants: (other.variants.length ? other.variants : [{ id: `${other.id}01`, title: "Default Title", price: other.price, compareAt: other.compareAt, available: true }]).map((variant) => ({
+      id: /^\d+$/.test(variant.id) ? Number(variant.id) : variant.id,
+      title: variant.title,
+      option1: variant.title,
+      price: variant.price,
+      compare_at_price: variant.compareAt ?? null,
+      available: variant.available,
+    })),
+  }));
+  return next as unknown as Context;
+}
+
 /** The one demo store (photos in public/samples): marketing previews. */
 export function showcaseContext(): Context {
   return sampleContext();
 }
 
-export type Stage = "product" | "cart" | "section" | "header" | "bare" | "mini";
+export type Stage = "product" | "cart" | "section" | "header" | "popup" | "bare" | "mini";
 
 /** Cards show the section alone, with no product page around it (user, 2026-12-03). */
 export function thumbStage(): Stage {

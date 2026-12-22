@@ -281,11 +281,15 @@ function TemplatePreview() {
     <div className="pcg-modal">
       <header className="pcg-modal__bar">
         <div className="pcg-modal__nav">
-          <s-button icon="chevron-left" variant="tertiary" accessibilityLabel="Previous template" onClick={() => go(-1)} />
+          <s-button icon="chevron-left" variant="tertiary" accessibilityLabel="Previous template" onClick={() => go(-1)}>
+            Previous
+          </s-button>
           <s-text color="subdued">
             {index + 1} of {count}
           </s-text>
-          <s-button icon="chevron-right" variant="tertiary" accessibilityLabel="Next template" onClick={() => go(1)} />
+          <s-button icon="chevron-right" variant="tertiary" accessibilityLabel="Next template" onClick={() => go(1)}>
+            Next
+          </s-button>
           {proof ? <s-badge tone="success">{proof}</s-badge> : <s-badge>{item.group === "proven" ? "Proven layout" : "Style template"}</s-badge>}
         </div>
         <div className="pcg-modal__controls">

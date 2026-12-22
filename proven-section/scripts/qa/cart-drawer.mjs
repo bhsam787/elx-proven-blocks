@@ -147,7 +147,7 @@ async function run(themeId, viewport, product) {
     await inDrawer(page, "root.querySelector('[data-elx-action=close]').click()");
     await sleep(800);
     check("close button closes", !(await inDrawer(page, "return root.querySelector('.elx').classList.contains('is-open')")));
-    const icon = page.locator('header [aria-label="Cart" i]:visible, #cart-icon-bubble, a[href$="/cart"]:visible, [href="/cart"]:visible, cart-icon a, .header__icon--cart').first();
+    const icon = page.locator('#cart-icon-bubble:visible').or(page.locator('header button[aria-label*="cart" i]:visible, header a[href$="/cart"]:visible, cart-icon a:visible, .header__icon--cart:visible')).first();
     if (await icon.count()) {
       await icon.click({ timeout: 5000 }).catch((e) => r.errors.push(`icon click: ${e.message.slice(0, 80)}`));
       check("cart icon opens ELX drawer", await waitOpen(page, 5000));

@@ -611,6 +611,10 @@
       "info": "An image opens enlarged on the page; a PDF opens in a new tab.."
     },
     {
+      "type": "paragraph",
+      "content": "Different content on some products? Use the Custom data tab."
+    },
+    {
       "type": "header",
       "content": "Style"
     },

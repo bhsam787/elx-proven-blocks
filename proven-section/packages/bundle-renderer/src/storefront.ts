@@ -13,6 +13,19 @@ import { addToCart, cartUnits, linkThemeForm, loadProducts, nearButton, productF
 import { BundleWidget, designVars } from "./widget";
 import type { CompiledBundle } from "../../bundle-core/src/types";
 
+/**
+ * The JSON the block printed. Shopify wraps every snippet an app block renders in
+ * `<!-- BEGIN app snippet: … -->` / `<!-- END app snippet -->` comments, also inside this JSON:
+ * they are taken out first. (Merchant text can't contain "<": Liquid's `json` filter escapes it.)
+ */
+export function readPayload(text: string | null | undefined): Payload | null {
+  try {
+    return JSON.parse((text || "null").replace(/<!--\s*(?:BEGIN|END) app[^>]*-->/g, ""));
+  } catch {
+    return null;
+  }
+}
+
 /** The visitor's test variant for a bundle: "main", a variant id or "holdout". Sticky (localStorage + cookie). */
 function assign(b: CompiledBundle): string {
   const t = b.t;
@@ -56,13 +69,15 @@ function publish(data: Record<string, unknown>) {
   }
 }
 
-/** "view": ≥ 50% on screen for 1 continuous second, once per page. */
+/** "view": half of it (or, when it's taller than the screen, half a screen of it) visible for 1 continuous second, once per page. */
 function watchView(el: HTMLElement, send: () => void) {
   if (!("IntersectionObserver" in window)) return;
   let timer = 0;
   const io = new IntersectionObserver(
     ([entry]) => {
-      const seen = entry.isIntersecting && (entry.intersectionRatio >= 0.5 || entry.boundingClientRect.height === 0);
+      const screen = entry.rootBounds?.height || window.innerHeight;
+      const seen =
+        entry.isIntersecting && (entry.intersectionRatio >= 0.5 || entry.boundingClientRect.height === 0 || entry.intersectionRect.height >= screen / 2);
       if (seen && !timer)
         timer = window.setTimeout(() => {
           io.disconnect();
@@ -73,7 +88,7 @@ function watchView(el: HTMLElement, send: () => void) {
         timer = 0;
       }
     },
-    { threshold: [0, 0.5, 1] },
+    { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 1] },
   );
   io.observe(el);
 }
@@ -99,12 +114,7 @@ const styled = new Set<string>();
 function mount(el: HTMLElement) {
   if (el.hasAttribute("data-elx-on")) return;
   el.setAttribute("data-elx-on", "");
-  let data: Payload | null = null;
-  try {
-    data = JSON.parse(el.querySelector('script[type="application/json"]')?.textContent || "null");
-  } catch {
-    data = null;
-  }
+  const data = readPayload(el.querySelector('script[type="application/json"]')?.textContent);
   const b = data?.b;
   const done = () => el.style.removeProperty("min-height");
   if (!data || !b?.code || !isLive(b)) {
@@ -158,12 +168,14 @@ function mount(el: HTMLElement) {
   el.appendChild(host);
 
   const form = view.kind === "tiers" && view.design.addButton === "theme" ? productForm() : null;
+  // Too far from the theme's button: the widget shows its own (it still follows the page's variant).
+  const near = nearButton(el, form);
   let widget: BundleWidget | null = null;
   const theme = form
     ? linkThemeForm(form, {
         variant: (id) => widget?.setBase(id),
-        qty: (n) => widget?.setQty(n),
-        submit: () => Boolean(widget?.needsOwnAdd()),
+        qty: (n) => near && widget?.setQty(n),
+        submit: () => near && Boolean(widget?.needsOwnAdd()),
         add: () => void widget?.add(),
       })
     : null;
@@ -173,8 +185,8 @@ function mount(el: HTMLElement) {
     money: { format: data.mf || "${{amount}}", rate },
     tx: texts(data.tx),
     variant,
-    preselect: view.design.addButton !== "theme" || !form || nearButton(el, form) || editor,
-    theme,
+    preselect: true,
+    theme: near ? theme : null,
     add: (items) => addToCart(items),
     load: (ids) => loadProducts(handlesOf(b), ids),
     inCart: (c, ids) => cartUnits(c, ids),
@@ -184,6 +196,13 @@ function mount(el: HTMLElement) {
   if (!host.childElementCount) {
     el.hidden = true;
     return;
+  }
+  // Theme editor only: say how to get the theme's own button back.
+  if (editor && form && !near) {
+    const tip = document.createElement("p");
+    tip.className = "elx-bd__sub";
+    tip.textContent = texts(data.tx).move_block;
+    el.appendChild(tip);
   }
   watchView(el, () => track("view"));
 }

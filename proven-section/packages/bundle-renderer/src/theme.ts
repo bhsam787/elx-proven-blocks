@@ -40,13 +40,19 @@ const fieldsOf = (form: HTMLFormElement, name: string) => {
 export const formVariant = (form: HTMLFormElement | null) =>
   String(form ? fieldsOf(form, "id")[0]?.value || "" : "") || new URLSearchParams(location.search).get("variant") || "";
 
-/** Is the widget next to the buy button (so a preselected quantity is visible)? */
+/**
+ * Is the widget next to the buy button, so that button can add the chosen pack?
+ * Above it: within a phone screen. Below it: only directly under it, because shoppers
+ * would have to scroll back up to buy (themes put new blocks under the description).
+ */
 export function nearButton(el: Element, form: HTMLFormElement | null): boolean {
-  const button = form?.querySelector('[type="submit"], [name="add"]') || (form?.id && document.querySelector(`[type="submit"][form="${CSS.escape(form.id)}"]`));
+  const id = form?.getAttribute("id");
+  const button = form?.querySelector('[type="submit"], [name="add"]') || (id && document.querySelector(`[type="submit"][form="${CSS.escape(id)}"], button[form="${CSS.escape(id)}"]`));
   if (!button) return false;
   const a = el.getBoundingClientRect();
   const b = (button as Element).getBoundingClientRect();
-  return Math.abs(a.top - b.top) < 600 && Math.abs(a.left - b.left) < 700;
+  if (Math.abs(a.left - b.left) >= 700) return false;
+  return a.top <= b.top ? b.top - a.bottom < 500 : a.top - b.bottom < 120;
 }
 
 /** Theme form link: writes the tier quantity + hidden properties; follows the theme's variant and quantity. */

@@ -15,6 +15,13 @@ endif
 if ps_code != blank
 assign ps_widget = app.metafields.proven.widgets.value.widgets[ps_code]
 assign s = ps_widget.l[request.locale.iso_code] | default: ps_widget.s
+assign ps_h = product | default: collection
+if s and ps_h
+assign ps_o = ps_h.metafields['$app:proven'].sections.value[ps_code]
+if ps_o
+assign s = ps_o.l[request.locale.iso_code] | default: ps_o.s
+endif
+endif
 endif
 assign t = ps_widget.type
 assign ps_r = ps_widget.r

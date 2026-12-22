@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Liquid } from "liquidjs";
+import { homeSpot, isDocked, ownPage, productSpot } from "../sections/spots.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 // Built server code lives elsewhere: look for the extension from the cwd too.
@@ -588,6 +589,8 @@ a{color:inherit}
 .plp h1{margin:0;font-size:26px;letter-spacing:-.02em}
 .plp__count{margin:-10px 0 0;color:#6a6672;font-size:13.5px}
 .plp__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:18px}
+@media (max-width:749px){.plp__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}}
+@media (min-width:750px){.plp__grid--row{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .plp__card{display:grid;gap:4px;text-decoration:none;font-size:14px}
 .plp__card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#f4f3f5}
 .plp__card s{color:#8b8792}
@@ -652,7 +655,25 @@ a{color:inherit}
 .demo-toast.is-on{opacity:1;transform:translate(-50%,0)}
 .ps-highlight{position:relative;outline:1.5px dashed rgba(252,76,2,.45);outline-offset:6px;border-radius:10px}
 .ps-highlight--flush{outline-offset:-2px;border-radius:0}
-.section-page{max-width:1120px;margin:0 auto}
+.plp--below{margin-top:44px;gap:28px}@media (max-width:749px){.plp--below{margin-top:28px;gap:18px}}
+.pdp__slot{min-width:0}
+.pdp__form[hidden]{display:none}
+.pdp__part{display:grid;gap:6px;padding-bottom:22px;border-bottom:1px solid #eeedf0}
+.pdp__part p{margin:0;color:#6a6672}
+/* Pop-ups: open over the page. */
+.demo-popup{position:relative;min-height:640px}
+.demo-popup__layer{position:absolute;inset:0;z-index:25;display:grid}
+.demo-popup__layer .ps{min-height:100%;border-radius:0}
+.demo-popup__layer :where(.ps-addp,.ps-exit){place-items:start center;padding-top:70px}
+@media (max-width:700px){.demo-popup{height:780px;overflow:hidden}}
+/* Bars and buttons that stay at the bottom of the screen. */
+.demo-dock{position:sticky;bottom:0;z-index:20}
+.demo-dock.ps-highlight{outline-offset:-2px;border-radius:0}
+.demo-dock--float{height:0;outline:0!important;pointer-events:none}
+.demo-dock--float>.ps.ps{position:absolute;right:16px;bottom:16px;left:16px}
+.demo-dock--float .ps-chat__stage{min-height:0;padding:0;border:0;background:none;box-shadow:none}
+.demo-dock--float .ps-chat__stage:before,.demo-dock--float .ps-chat__stage:after{display:none}
+.demo-dock--float .ps-chat__dock{pointer-events:auto}
 .mini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
 .mini__img{width:150px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
 .mini .pdp__info{gap:8px}
@@ -669,7 +690,9 @@ function demoVariants(context) {
   return context.product.variants?.length ? context.product.variants : sampleVariants(context);
 }
 
-function productStage(context, blockHtml, highlight) {
+/** @param spot where the block sits (app/sections/spots.js productSpot) */
+function productStage(context, blockHtml, highlight, spot = "atc", id = "") {
+  const at = (name) => (blockHtml && spot === name ? `<div class="pdp__slot${highlight ? " ps-highlight" : ""}">${blockHtml}</div>` : "");
   const p = context.product;
   const money = (cents) => moneyIn(context, cents);
   const [optionName = "Size", values = ["S", "M", "L", "XL"], selected = 1] = context.option ?? [];
@@ -685,30 +708,50 @@ function productStage(context, blockHtml, highlight) {
     .join("")}</div></div>
   <div class="pdp__info">
     <div class="pdp__vendor">${esc(p.vendor ?? "")}</div>
+    ${at("badge")}
     <h1 class="pdp__title">${esc(p.title)}</h1>
     <div class="pdp__stars"><b>★★★★★</b> 4.8 · 1,284 reviews</div>
+    ${at("title")}
     <div class="pdp__price" data-demo-price>${money(current?.price ?? p.price)}${p.compare_at_price > p.price ? ` <s>${money(p.compare_at_price)}</s>` : ""}</div>
-    <form class="pdp__form" action="/cart/add" method="post" data-demo-form>
-      <input type="hidden" name="id" value="${current?.id ?? 11}">
-      <fieldset class="pdp__opts" data-variant-picker>
+    ${at("price")}
+      ${context.option === null ? "" : `<fieldset class="pdp__opts" data-variant-picker>
         <legend class="pdp__label">${esc(optionName)}: <span data-demo-option>${esc(values[selected] ?? "")}</span></legend>
         <div class="pdp__pills">${values
           .map((value, index) => {
             const variant = variants[index];
             const out = variant && variant.available === false;
-            return `<label class="pdp__pill${out ? " is-out" : ""}"><input type="radio" name="${esc(optionName)}" value="${esc(value)}" data-variant="${variant?.id ?? ""}"${index === selected ? " checked" : ""}><span>${esc(value)}</span></label>`;
+            return `<label class="pdp__pill${out ? " is-out" : ""}"><input type="radio" form="demo-product-form" name="${esc(optionName)}" value="${esc(value)}" data-variant="${variant?.id ?? ""}"${index === selected ? " checked" : ""}><span>${esc(value)}</span></label>`;
           })
           .join("")}</div>
-      </fieldset>
+      </fieldset>`}
+    ${at("options")}
+    ${at("buy")}
+    <form class="pdp__form"${spot === "buy" && blockHtml ? " hidden" : ""} id="demo-product-form" action="/cart/add" method="post" data-demo-form>
+      <input type="hidden" name="id" value="${current?.id ?? 11}">
       <div class="pdp__buy">
         <div class="pdp__qty"><button type="button" data-demo-qty="-1" aria-label="Fewer">−</button><input name="quantity" type="number" min="1" value="1" aria-label="Quantity"><button type="button" data-demo-qty="1" aria-label="More">+</button></div>
         <button type="submit" name="add" class="pdp__atc" data-demo-atc>Add to cart</button>
       </div>
     </form>
-    ${blockHtml ? `<div class="${highlight ? "ps-highlight" : ""}">${blockHtml}</div>` : ""}
+    ${at("atc")}
     <p class="pdp__desc">${esc(context.description ?? "Thoughtfully made and built to last. Free shipping on orders over €50 and free 30-day returns.")}</p>
+    ${at("desc")}
   </div>
-</div>`;
+</div>${spot === "below" && blockHtml ? belowProduct(context, pageBlock(blockHtml, highlight), id) : `<div class="plp plp--below"><h2 class="home__h2">You may also like</h2>${productGrid(context, 4)}</div>`}`;
+}
+
+/** Under the main product: the block, then "You may also like" (recently viewed goes after it). */
+function belowProduct(context, block, id) {
+  const more = `<h2 class="home__h2">You may also like</h2>${productGrid(context, 4)}`;
+  // The jump links need parts of the page to jump to.
+  const parts = [
+    ["Details", "The fabric, the fit and everything that goes into this product."],
+    ["Care", "How to wash and store it so it lasts."],
+    ["Shipping & returns", "Delivery times, costs and how to send something back."],
+    ["Reviews", "What customers say after wearing it."],
+  ];
+  const content = id === "jump-nav" ? parts.map(([title, text]) => `<div class="pdp__part"><h2 class="home__h2">${esc(title)}</h2><p>${esc(text)}</p></div>`).join("") : "";
+  return `<div class="plp plp--below">${id === "recently-viewed" ? more + block : block + content + more}</div>`;
 }
 
 /** The buy box alone (title, price, button) with the block: library cards. */
@@ -748,7 +791,7 @@ function productGrid(context, count) {
     if (card.quickAdd === "bulk") return `<span class="plp__qty"><i>−</i><em>0</em><i>+</i></span>`;
     return `<span class="plp__quick">${index % 2 ? "Choose options" : "Add to cart"}</span>`;
   };
-  return `<div class="plp__grid">${items
+  return `<div class="plp__grid${count === 4 ? " plp__grid--row" : ""}">${items
     .map(
       (item, index) =>
         `<a class="plp__card${cls}" href="#"><img src="${imageSrc(item.featured_image)}" alt="" width="400" height="400"><span class="plp__info">${card?.vendor ? `<small>${esc(context.shop?.name ?? "")}</small>` : ""}<b>${esc(item.title)}</b>${card?.rating ? `<small class="plp__stars">★★★★★</small>` : ""}<span>${money(item.price)}${item.compare_at_price > item.price ? ` <s>${money(item.compare_at_price)}</s>` : ""}</span>${quick(item, index)}</span></a>`,
@@ -787,10 +830,16 @@ function storePhotos(context) {
 }
 
 /** The home page: hero banner, the section, best sellers. */
-function homeStage(context, blockHtml, highlight) {
+function homeStage(context, blockHtml, highlight, id = "") {
+  const spot = homeSpot(id);
+  const block = pageBlock(blockHtml, highlight);
   const hero = context.isSample ? photo(["demo/slide-1.jpg"], "home-hero") : (storePhotos(context)[0] ?? "");
   const [eyebrow, title, cta] = context.isSample ? ["New season", "Merino for every day", "Shop new in"] : ["New in", `Welcome to ${context.shop?.name ?? "our store"}`, "Shop now"];
-  return `<div class="plp"><div class="home__hero" style="background-image:url('${hero}')"><div><small>${esc(eyebrow)}</small><h1>${esc(title)}</h1><a href="#" class="pdp__atc">${esc(cta)}</a></div></div>${pageBlock(blockHtml, highlight)}<h2 class="home__h2">Best sellers</h2>${productGrid(context, 4)}</div>`;
+  const banner = `<div class="home__hero" style="background-image:linear-gradient(90deg,rgba(0,0,0,.38),transparent 70%),url('${hero}')"><div><small>${esc(eyebrow)}</small><h1>${esc(title)}</h1><a href="#" class="pdp__atc">${esc(cta)}</a></div></div>`;
+  // The product tabs are the best sellers themselves.
+  const products = id === "product-tabs" ? "" : `<h2 class="home__h2">Best sellers</h2>${productGrid(context, 4)}`;
+  const parts = { hero: [block, products], top: [block, banner, products], low: [banner, products, block], under: [banner, block, products] }[spot];
+  return `<div class="plp plp--home">${parts.join("")}</div>`;
 }
 
 /** Search results: the query, the section, matching products. */
@@ -829,12 +878,14 @@ function blogStage(context, blockHtml, highlight) {
 }
 
 /** An article: title, byline, text, the section in the flow of the text. */
-function articleStage(context, blockHtml, highlight) {
+function articleStage(context, blockHtml, highlight, id = "") {
+  // A summary opens the article; everything else sits in the flow of the text.
+  const first = id === "article-summary";
   const [post] = posts(context);
   const text = context.isSample
     ? ["Merino is naturally soft, breathable and resists odour, so it needs less washing than you might think. A good airing between wears is often enough.", "When it is time to wash, use a cold, gentle cycle with a wool detergent, then dry it flat in the shade.", "Store your knits folded rather than hung, and they keep their shape season after season."]
     : ["Finding the right fit starts with a few simple measurements. Take them in the morning, over light clothing, with a soft tape.", "Compare them with the size chart on each product page. Between two sizes? Pick the larger one for a relaxed fit.", "Still not sure? Our team is happy to help, and exchanges are easy."];
-  return `<article class="article"><small>${context.isSample ? "Journal" : "Blog"} · 4 min read</small><h1>${esc(post.title)}</h1>${post.image ? `<img src="${post.image}" alt="" width="900" height="500">` : ""}<p>${esc(text[0])}</p><p>${esc(text[1])}</p>${pageBlock(blockHtml, highlight)}<p>${esc(text[2])}</p></article>`;
+  return `<article class="article"><small>${context.isSample ? "Journal" : "Blog"} · 4 min read</small><h1>${esc(post.title)}</h1>${post.image ? `<img src="${post.image}" alt="" width="900" height="500">` : ""}${first ? pageBlock(blockHtml, highlight) : ""}<p>${esc(text[0])}</p><p>${esc(text[1])}</p>${first ? "" : pageBlock(blockHtml, highlight)}<p>${esc(text[2])}</p></article>`;
 }
 
 /** A content page (About us, FAQ…): title and text with the section. */
@@ -897,9 +948,9 @@ function themeStyleCss(theme) {
   // 50px side padding from 750px, 15px below), so their left edges line up as on the store.
   const pageWidth = width ?? 1200;
   rules.push(`.stage:not(.stage--bare){padding-left:0;padding-right:0;overflow-x:clip}`);
-  rules.push(`.demo-head__in,.demo-foot__in,.section-page,.plp,.pdp,.cart{max-width:${pageWidth}px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding-left:50px;padding-right:50px}`);
+  rules.push(`.demo-head__in,.demo-foot__in,.plp,.pdp,.cart{max-width:${pageWidth}px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding-left:50px;padding-right:50px}`);
   rules.push(`.article{box-sizing:border-box;max-width:826px;padding-left:50px;padding-right:50px}`);
-  rules.push(`@media (max-width:749px){.demo-head__in,.demo-foot__in,.section-page,.plp,.pdp,.cart,.article{padding-left:15px;padding-right:15px}}`);
+  rules.push(`@media (max-width:749px){.demo-head__in,.demo-foot__in,.plp,.pdp,.cart,.article{padding-left:15px;padding-right:15px}}`);
   // Cart: full page width, summary and checkout on the right (Dawn's cart footer).
   rules.push(`.cart__total,.cart>.pdp__atc{justify-self:end;box-sizing:border-box;width:min(100%,360px)}`);
   // Home: the image banner runs edge to edge, right under the header.
@@ -920,7 +971,8 @@ function themeStyleCss(theme) {
 /** Builders of the demo pages the editor's page picker adds. */
 const PAGE_BUILDERS = { collection: collectionStage, home: homeStage, search: searchStage, blog: blogStage, article: articleStage, page: contentPageStage };
 
-function cartStage(context, blockHtml, highlight) {
+function cartStage(context, blockHtml, highlight, id = "") {
+  if (id === "empty-cart") return `<div class="cart cart--empty"><div class="cart__head"><h1>Your cart is empty</h1></div>${pageBlock(blockHtml, highlight)}</div>`;
   const money = (cents) => moneyIn(context, cents);
   return `<div class="cart"><div class="cart__head"><h1>Your cart</h1><a href="/collections/all">Continue shopping</a></div><div data-demo-lines>${cartLines(context)}</div><div class="${highlight ? "ps-highlight" : ""}">${blockHtml}</div><div class="cart__total"><span>Subtotal</span><span data-demo-subtotal>${money(context.cart.total_price)}</span></div><a href="/checkout" class="pdp__atc" data-demo-checkout>Check out</a></div>`;
 }
@@ -973,40 +1025,51 @@ const CART_DRAWER = `<div class="demo-drawer cart-drawer" id="CartDrawer" hidden
 /**
  * A complete HTML document showing the block, for an iframe's srcdoc.
  * stage: "product" (beside a product), "cart", "section" (a page section),
- * "header" (above the page header) or "bare" (the block alone).
+ * "header" (above the page header), "popup" (open over the product page) or
+ * "bare" (the block alone). Where it sits on the page: app/sections/spots.js.
  */
 /**
  * @param {string} handle
- * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, page?: string, highlight?: boolean, assetBase?: string, css?: string, interactive?: boolean, thumb?: boolean, state?: string }} [options]
+ * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, page?: string, highlight?: boolean, assetBase?: string, css?: string, interactive?: boolean, thumb?: boolean, state?: string, raw?: { html: string, asset: string } | null }} [options]
  *   css: the widget's custom CSS, already scoped to data-ps-widget="PREVIEW".
  */
-export async function previewDocument(handle, { settings = {}, context: given = sampleContext(), stage: givenStage = "product", page = "", highlight = false, assetBase = "/", css = "", interactive = false, thumb = false, state = "" } = {}) {
+export async function previewDocument(handle, { settings = {}, context: given = sampleContext(), stage: givenStage = "product", page = "", highlight = false, assetBase = "/", css = "", interactive = false, thumb = false, state = "", raw = null } = {}) {
   // `page`: preview on another page type (editor's page picker). Like the
   // storefront, pages other than product pages have no product.
   let context = given;
   let stage = givenStage;
   if (page && PAGE_STAGES[page]) {
     stage = PAGE_STAGES[page];
-    const collection = page === "collection" ? (given.collections?.[0] ?? { handle: "all", title: "All products" }) : undefined;
+    const collection = page === "collection" ? (given.pageCollection ?? given.collections?.[0] ?? { handle: "all", title: "All products" }) : undefined;
     context = {
       ...given,
-      ...(page === "product" ? {} : { product: undefined, noProduct: true }),
+      // The spotlight brings its own product: its sample falls back to the page's.
+      ...(page === "product" || handle === "product-spotlight" ? {} : { product: undefined, noProduct: true }),
       ...(collection ? { collection } : {}),
       request: { ...given.request, page_type: page },
     };
   }
-  const { html, schema } = await renderBlockHtml(handle, { settings, context, css });
-  const { css: assetCss, js } = blockAssets(schema);
+  // `raw`: ready-made block HTML plus one extension asset (ELX Bundles: the storefront widget on the store's page).
+  // A page section's own demo: the page it belongs on, with the page around it.
+  if (stage === "section") stage = PAGE_STAGES[ownPage(handle, "section")];
+  const { html, schema } = raw ? { html: raw.html, schema: null } : await renderBlockHtml(handle, { settings, context, css });
+  const { css: assetCss, js } = raw ? { css: "", js: readAsset(raw.asset) } : blockAssets(schema);
   const head = PAGE_HEAD(context);
   const foot = PAGE_FOOT(context);
+  // Pop-ups open over the page and docked bars stick to its bottom: neither takes a spot in it.
+  const popup = givenStage === "popup";
+  if (stage === "popup") stage = "product";
+  const docked = !raw && !popup && stage !== "bare" && isDocked(handle);
+  const block = popup || docked ? "" : html;
   let body;
-  if (stage === "product") body = `${head}<main class="stage">${productStage(context, html, highlight)}</main>${foot}`;
+  if (stage === "product") body = `${head}<main class="stage">${productStage(context, block, highlight, raw ? "atc" : productSpot(handle, givenStage), handle)}</main>${foot}`;
   else if (stage === "mini") body = `<div class="stage stage--bare">${miniStage(context, html)}</div>`;
-  else if (PAGE_BUILDERS[stage]) body = `${head}<main class="stage">${PAGE_BUILDERS[stage](context, html, highlight)}</main>${foot}`;
-  else if (stage === "cart") body = `${head}<main class="stage">${cartStage(context, html, highlight)}</main>${foot}`;
+  else if (PAGE_BUILDERS[stage]) body = `${head}<main class="stage">${PAGE_BUILDERS[stage](context, block, highlight, handle)}</main>${foot}`;
+  else if (stage === "cart") body = `${head}<main class="stage">${cartStage(context, block, highlight, handle)}</main>${foot}`;
   else if (stage === "header") body = `<div class="${highlight ? "ps-highlight ps-highlight--flush" : ""}">${html}</div>${head}<main class="stage">${productStage(context, "", false)}</main>${foot}`;
-  else if (stage === "section") body = `${head}<main class="stage"><div class="section-page${highlight ? " ps-highlight" : ""}">${html}</div></main>${foot}`;
   else body = `<div class="stage stage--bare">${html}</div>`;
+  if (popup) body = `<div class="demo-popup">${body}<div class="demo-popup__layer">${html}</div></div>`;
+  if (docked) body += `<div class="demo-dock${handle === "chat-button" ? " demo-dock--float" : ""}${highlight ? " ps-highlight" : ""}">${html}</div>`;
   if (interactive) body += CART_DRAWER;
   // Blocks that load data in the browser (product recommendations, the cart)
   // read it from here in previews instead of the store's endpoints.
@@ -1080,7 +1143,8 @@ function demoData(context) {
   return {
     currency: context.shop.currency ?? "EUR",
     locale: CURRENCY_LOCALE[context.shop.currency ?? "EUR"] ?? "en-US",
-    products: [main, ...recs],
+    // `extraProducts`: more products the cart must know (ELX Bundles: set items, gifts, box picks).
+    products: [main, ...recs, ...(context.extraProducts ?? []).filter((extra) => String(extra.id) !== String(main.id))],
     // Starts like the sample cart: the hoodie and a beanie.
     cart: [
       { id: selected.id, quantity: 1 },

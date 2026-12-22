@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { PolarisField, Press } from "./SettingsForm";
 import type { PageKind } from "../sections/catalog";
+import { fitPageTypes } from "../sections/pages";
 import { AddToThemeLink } from "../components/WidgetId";
 import {
   describePlacement,
@@ -9,14 +10,10 @@ import {
   REQUIRED_PAGES,
   suggestedPages,
   hasItemRules,
-  hasRules,
   PAGE_TYPES,
   type PageType,
   type Placement,
-  type PlaceRef,
 } from "./placement";
-
-type Picked = { id: string; handle: string; title: string };
 
 /** Comma or Enter adds what was typed; duplicates (any case) are skipped. */
 export function TagInput({
@@ -108,44 +105,15 @@ export function TagInput({
   );
 }
 
-function RefList({
-  label,
-  values,
-  onChange,
-}: {
-  label: string;
-  values: PlaceRef[];
-  onChange: (values: PlaceRef[]) => void;
-}) {
-  if (!values.length) return null;
-  return (
-    <ul className="pvp-chips" aria-label={label}>
-      {values.map((item) => (
-        <li key={item.handle}>
-          <span>{item.title}</span>
-          <s-button
-            variant="tertiary"
-            icon="x"
-            accessibilityLabel={`Remove ${item.title}`}
-            onClick={() => onChange(values.filter((other) => other.handle !== item.handle))}
-          />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-const toRefs = (picked: Picked[] | undefined) =>
-  (picked ?? []).map((item) => ({ id: item.id, handle: item.handle, title: item.title }));
-
 /**
- * The editor's Placement tab: the section's own tags (My sections) and its
- * "Show on" rules (where the storefront block renders it).
+ * The editor's Placement tab: which page types the section shows on, and one-click
+ * links that add it to the theme. Tags are edited in My sections; different content
+ * per product or collection lives in the "Custom data" tab. Product / collection / tag rules can
+ * no longer be created here (user, 2026-12-22): saved ones keep working and can be removed.
  */
 export function PlacementPanel({
   place,
   onChange,
-  knownTags,
   type,
   madeFor,
   savedPlace,
@@ -159,7 +127,6 @@ export function PlacementPanel({
   themeLinks: { page: string; label: string; url: string }[];
   place: Placement;
   onChange: (next: Placement, label: string) => void;
-  knownTags: string[];
   type: string;
   madeFor?: PageKind;
 }) {
@@ -172,161 +139,88 @@ export function PlacementPanel({
   const leftSuggested = suggested.length > 0 && pages.length > 0 && !suggested.some((page) => pages.includes(page));
   const pageLabel = (page: PageType) => PAGE_TYPES.find((item) => item.value === page)?.label.toLowerCase() ?? page;
   const set = (patch: Partial<Placement>, label: string) => onChange({ ...place, ...patch }, label);
-
-  const pickCollections = async () => {
-    const picked = (await shopify.resourcePicker({
-      type: "collection",
-      multiple: true,
-      action: "select",
-      selectionIds: (place.collections ?? []).filter((item) => item.id).map((item) => ({ id: item.id })),
-    })) as unknown as Picked[] | undefined;
-    if (picked) set({ collections: toRefs(picked) }, "Collections");
-  };
-  const pickProducts = async () => {
-    const picked = (await shopify.resourcePicker({
-      type: "product",
-      multiple: true,
-      action: "select",
-      filter: { variants: false },
-      selectionIds: (place.products ?? []).filter((item) => item.id).map((item) => ({ id: item.id })),
-    })) as unknown as Picked[] | undefined;
-    if (picked) set({ products: toRefs(picked) }, "Products");
-  };
+  const saved = describePlacement(effectivePlacement(savedPlace, type));
+  // Locked to one page type: nothing to choose.
+  const choices = required ? PAGE_TYPES.filter((page) => required.includes(page.value)) : PAGE_TYPES;
+  // The pages this section makes sense on come first; the rest stay out of the way unless in use.
+  const fits = new Set<string>(madeFor ? fitPageTypes({ id: type, page: madeFor }) : PAGE_TYPES.map((page) => page.value));
+  const [more, setMore] = useState(false);
+  const isMain = (page: string) => Boolean(required) || fits.has(page) || pages.includes(page as PageType);
+  const hiddenCount = choices.filter((page) => !isMain(page.value)).length;
 
   return (
     <s-stack gap="base">
-      <s-section heading="Tags">
-        <s-stack gap="base">
-          <s-paragraph color="subdued">
-            Your own labels, like “PDP”, “Black Friday” or “Winter”. Use them to filter and group your sections in My
-            sections. Shoppers never see them.
-          </s-paragraph>
-          <TagInput
-            label="Add a tag"
-            placeholder="e.g. PDP"
-            values={place.tags ?? []}
-            suggestions={knownTags}
-            onChange={(tags) => set({ tags }, "Tags")}
-          />
-        </s-stack>
-      </s-section>
-
-      <s-section heading="Show on">
-        {hasRules(place) && (
-          <s-button
-            slot="secondary-actions"
-            variant="tertiary"
-            icon="reset"
-            onClick={() => set({ pages: undefined, collections: undefined, products: undefined, productTags: undefined }, "Show on reset")}
-          >
-            Show everywhere
+      <s-section heading="Which pages it shows on">
+        {!required && pages.length > 0 && (
+          <s-button slot="secondary-actions" variant="tertiary" icon="reset" onClick={() => set({ pages: undefined }, "Every page")}>
+            Show on every page
           </s-button>
         )}
         <s-stack gap="base">
-          {describePlacement(effectivePlacement(savedPlace, type)) !== describePlacement(shown) && (
+          {saved !== describePlacement(shown) && (
             <s-banner tone="warning">
               <s-text type="strong">Not saved yet. </s-text>
-              Your store still uses the saved rules: {describePlacement(effectivePlacement(savedPlace, type))}. Click Save
-              to apply the change.
+              Your store still uses: {saved}. Click Save to apply the change.
             </s-banner>
           )}
-          <s-banner tone={hasRules(shown) ? "info" : undefined}>
-            <s-text type="strong">Shows on: </s-text>
-            {describePlacement(shown)}
-            {hasRules(shown) && (
-              <>
-                {" "}
-                <s-text color="subdued">(in the theme editor, a hidden section shows a short note instead)</s-text>
-              </>
-            )}
-          </s-banner>
-
-          <s-stack gap="small-200">
-            <s-text type="strong">Page types</s-text>
-            {required && (
-              <s-banner tone="info">
-                <s-text type="strong">Only on {required.map(pageLabel).join(" and ")}. </s-text>
-                {lockReason(type)}
-              </s-banner>
-            )}
+          {required && (
+            <s-banner tone="info">
+              <s-text type="strong">Only on {required.map(pageLabel).join(" and ")}. </s-text>
+              {lockReason(type)}
+            </s-banner>
+          )}
+          {choices.length > 1 && (
             <div className="pve-presets" role="group" aria-label="Page types">
-              {PAGE_TYPES.map((page) => {
-                const on = required ? shownPages.includes(page.value) : pages.includes(page.value);
-                // Locked: other page types can't be picked; with one page type, it can't be turned off.
-                const fixed = required && (!required.includes(page.value) || required.length === 1);
+              {choices.filter((page) => more || isMain(page.value)).map((page) => {
+                const current = required ? shownPages : pages;
+                const on = current.includes(page.value);
                 return (
                   <Press
                     key={page.value}
                     pressed={on}
-                    disabled={fixed || undefined}
-                    onPress={() =>
-                      set(
-                        {
-                          pages: on
-                            ? (required ? shownPages : pages).filter((item) => item !== page.value)
-                            : [...(required ? shownPages : pages), page.value as PageType],
-                        },
-                        page.label,
-                      )
-                    }
+                    onPress={() => set({ pages: on ? current.filter((item) => item !== page.value) : [...current, page.value] }, page.label)}
                   >
                     {page.label}
                   </Press>
                 );
               })}
+              {hiddenCount > 0 && !more && (
+                <s-button variant="tertiary" onClick={() => setMore(true)}>
+                  Other pages
+                </s-button>
+              )}
             </div>
-            {!required && <s-text color="subdued">None picked: every page where you add the block.</s-text>}
-            {leftSuggested && (
-              <s-banner tone="warning">
-                This section was made for {suggested.map(pageLabel).join(" and ")}, and that&apos;s where it won its A/B
-                tests. It works elsewhere too, but results may differ.
-              </s-banner>
-            )}
-          </s-stack>
-
-          <s-divider />
-
-          <s-stack gap="small-200">
-            <s-text type="strong">Only for these products</s-text>
+          )}
+          {!required && (
             <s-text color="subdued">
-              A product matches if it is in one of the collections, is one of the products, or has one of the product
-              tags. Collection pages match their own collection. Pages without a product (cart, home) then hide the
-              section.
+              {pages.length
+                ? "On any other page the section stays hidden, even if you added it there."
+                : "Nothing picked: it shows on every page you add it to."}
             </s-text>
-          </s-stack>
-
-          <s-stack gap="small-200">
-            <s-stack direction="inline" gap="small-200" alignItems="center" justifyContent="space-between">
-              <s-text>Collections</s-text>
-              <s-button icon="collection" onClick={() => void pickCollections()}>
-                {place.collections?.length ? "Change" : "Pick collections"}
-              </s-button>
-            </s-stack>
-            <RefList label="Collections" values={place.collections ?? []} onChange={(collections) => set({ collections }, "Collections")} />
-          </s-stack>
-
-          <s-stack gap="small-200">
-            <s-stack direction="inline" gap="small-200" alignItems="center" justifyContent="space-between">
-              <s-text>Products</s-text>
-              <s-button icon="product" onClick={() => void pickProducts()}>
-                {place.products?.length ? "Change" : "Pick products"}
-              </s-button>
-            </s-stack>
-            <RefList label="Products" values={place.products ?? []} onChange={(products) => set({ products }, "Products")} />
-          </s-stack>
-
-          <TagInput
-            label="Product tags"
-            placeholder="e.g. merino"
-            details="Products with any of these tags (not case-sensitive)."
-            values={place.productTags ?? []}
-            onChange={(productTags) => set({ productTags }, "Product tags")}
-          />
-
-          {hasItemRules(place) && shownPages.length > 0 && !shownPages.some((page) => page === "product" || page === "collection") && (
+          )}
+          {leftSuggested && (
             <s-banner tone="warning">
-              The picked page types have no product, so with product rules this section shows nowhere. Add Product pages or
-              Collection pages.
+              This section was made for {suggested.map(pageLabel).join(" and ")}, and that&apos;s where it won its A/B
+              tests. It works elsewhere too, but results may differ.
+            </s-banner>
+          )}
+          {hasItemRules(place) && (
+            <s-banner tone="info" heading="Also limited to some products">
+              <s-stack gap="small-200">
+                <s-paragraph>
+                  An earlier setting shows this section only for:{" "}
+                  {[...(place.collections ?? []), ...(place.products ?? [])]
+                    .map((item) => item.title)
+                    .concat((place.productTags ?? []).map((tag) => `tag “${tag}”`))
+                    .join(", ")}
+                  . Pages without a product (cart, home) hide it.
+                </s-paragraph>
+                <s-stack direction="inline">
+                  <s-button onClick={() => set({ collections: undefined, products: undefined, productTags: undefined }, "Product limit removed")}>
+                    Remove this limit
+                  </s-button>
+                </s-stack>
+              </s-stack>
             </s-banner>
           )}
         </s-stack>
@@ -338,11 +232,10 @@ export function PlacementPanel({
             <s-paragraph color="subdued">
               One click per page: your theme editor opens on that page with the ELX block added. Paste the ID {code} into
               it and save. Save your changes here first.
-              {hasItemRules(place) && " Collection, product and tag rules hide it on pages without a product (cart, home…)."}
             </s-paragraph>
             <ul className="pvp-pages">
               {themeLinks
-                .filter((link) => link.page === "all" || !shownPages.length || shownPages.includes(link.page as PageType))
+                .filter((link) => link.page === "all" || (shownPages.length ? shownPages.includes(link.page as PageType) : more || fits.has(link.page)))
                 .map((link) => (
                   <li key={link.label}>
                     <s-text>{link.label}</s-text>

@@ -1,10 +1,14 @@
 import { randomBytes } from "node:crypto";
+import { bakeBundle } from "../bundles/style";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import prisma from "../db.server";
 import type { Bundle, BundleKind, EvalDiscount, EvalLine } from "../../packages/bundle-core/src/types";
 import {
+  bundleReach,
   checkBundle,
   cleanBundle,
+  sharedProducts,
+  type BundleReach,
   compileAll,
   referencedProductIds,
   compileFunction,
@@ -36,6 +40,8 @@ const FN_NAMESPACE = "$app:bundles";
 const FN_KEY = "config";
 const FUNCTION_HANDLE = "elx-bundle-discount";
 export const DISCOUNT_TITLE = "ELX Bundles";
+/** Automatic discount titles are unique per store: used when another app already has one called "ELX Bundles". */
+export const DISCOUNT_TITLE_ALT = "ELX Bundles (ELX Proven Section)";
 /** Shopify's limit for one JSON metafield value. */
 const STORE_MAX_BYTES = 128 * 1024;
 const STORE_WARN_BYTES = 100 * 1024;
@@ -312,6 +318,60 @@ export async function deleteBundle(admin: AdminApiContext, shopDomain: string, i
   return { ok: true };
 }
 
+/** Makes this live bundle the one its product pages show (they show the last published one). */
+export async function showBundleFirst(admin: AdminApiContext, shopDomain: string, id: string): Promise<Result> {
+  const shopId = await shopIdOf(shopDomain);
+  if (!shopId) return { ok: false, error: "Shop not found." };
+  const changed = await prisma.$executeRaw`
+    UPDATE "Bundle" SET "publishedAt" = NOW()
+    WHERE "shopId" = ${shopId} AND "id" = ${id} AND "status" IN ('active', 'scheduled') AND "published" IS NOT NULL`;
+  if (!changed) return { ok: false, error: "Publish this bundle first." };
+  const sync = await syncBundles(admin, shopDomain);
+  return sync.ok ? { ok: true } : { ok: false, error: sync.error };
+}
+
+export interface LiveReach extends BundleReach {
+  id: string;
+  code: string;
+  name: string;
+}
+
+/** Every live bundle's reach (collections resolved), in the order product pages use: first = shown. */
+export async function liveReach(admin: AdminApiContext, shopId: string): Promise<LiveReach[]> {
+  const rows = await prisma.$queryRaw<{ id: string; code: string; name: string; published: unknown }[]>`
+    SELECT "id", "code", "name", "published" FROM "Bundle"
+    WHERE "shopId" = ${shopId} AND "status" IN ('active', 'scheduled') AND "published" IS NOT NULL
+    ORDER BY "publishedAt" DESC NULLS LAST`;
+  const now = Date.now();
+  const live = rows
+    .map((row) => ({ ...row, bundle: cleanBundle(row.published) }))
+    .filter(({ bundle }) => !bundle.rules.endsAt || Date.parse(bundle.rules.endsAt) > now);
+  if (live.length < 1) return [];
+  const collections = await resolveCollections(admin, live.flatMap(({ bundle }) => (bundle.target.mode === "collections" ? bundle.target.collectionIds : [])));
+  return live.map(({ id, code, name, bundle }) => ({
+    id,
+    code,
+    name,
+    ...bundleReach(bundle, bundle.target.mode === "collections" ? bundle.target.collectionIds.flatMap((cid) => collections.get(cid) ?? []) : undefined),
+  }));
+}
+
+/** Products of these collections (for a draft that isn't live yet). */
+export async function collectionProducts(admin: AdminApiContext, collectionIds: string[]): Promise<Record<string, string[]>> {
+  return Object.fromEntries(await resolveCollections(admin, collectionIds));
+}
+
+/** bundle id -> the live bundles that share products with it. `shown`: the other one is on those pages instead. */
+export function overlapsOf(live: LiveReach[]): Record<string, { id: string; name: string; shown: boolean }[]> {
+  const out: Record<string, { id: string; name: string; shown: boolean }[]> = {};
+  live.forEach((a, i) =>
+    live.forEach((b, j) => {
+      if (i !== j && sharedProducts(a, b).length) (out[a.id] ??= []).push({ id: b.id, name: b.name, shown: j < i });
+    }),
+  );
+  return out;
+}
+
 // ---------------------------------------------------------------------------
 // Sync: storefront metafield + the one automatic discount
 // ---------------------------------------------------------------------------
@@ -340,10 +400,10 @@ const COLLECTION_PRODUCTS = `#graphql
 `;
 const FIND_DISCOUNT = `#graphql
   query ElxBundleDiscount {
-    automaticDiscountNodes(first: 100) {
+    discountNodes(first: 50, query: "method:automatic") {
       nodes {
         id
-        automaticDiscount {
+        discount {
           __typename
           ... on DiscountAutomaticApp {
             title
@@ -432,26 +492,30 @@ async function resolveCollections(admin: AdminApiContext, collectionIds: string[
 
 interface DiscountNode {
   id: string;
+  title: string;
   status: string;
 }
 
 async function findDiscount(admin: AdminApiContext): Promise<DiscountNode | null> {
   const data = await gql<{
-    automaticDiscountNodes: {
-      nodes: { id: string; automaticDiscount: { __typename: string; title?: string; status?: string; appDiscountType?: { appKey: string } } }[];
+    discountNodes: {
+      nodes: { id: string; discount: { __typename: string; title?: string; status?: string; appDiscountType?: { appKey: string } } }[];
     };
   }>(admin, FIND_DISCOUNT);
   const apiKey = process.env.SHOPIFY_API_KEY ?? "";
   // Ours: an app discount with our title made by this app (a second dev app on the store has its own).
-  const mine = (data.automaticDiscountNodes?.nodes ?? []).filter(
-    (node) =>
-      node.automaticDiscount?.__typename === "DiscountAutomaticApp" &&
-      node.automaticDiscount.title === DISCOUNT_TITLE &&
-      (!apiKey || node.automaticDiscount.appDiscountType?.appKey === apiKey),
-  );
+  // (automaticDiscountNodes leaves app discounts out, so search discountNodes.)
+  const mine = (data.discountNodes?.nodes ?? [])
+    .map((node) => ({ id: node.id.replace("DiscountNode", "DiscountAutomaticNode"), automaticDiscount: node.discount }))
+    .filter(
+      (node) =>
+        node.automaticDiscount?.__typename === "DiscountAutomaticApp" &&
+        [DISCOUNT_TITLE, DISCOUNT_TITLE_ALT].includes(node.automaticDiscount.title ?? "") &&
+        (!apiKey || node.automaticDiscount.appDiscountType?.appKey === apiKey),
+    );
   // Prefer an active one if a merchant ever duplicated it.
   const pick = mine.find((n) => n.automaticDiscount.status === "ACTIVE") ?? mine[0];
-  return pick ? { id: pick.id, status: pick.automaticDiscount.status ?? "" } : null;
+  return pick ? { id: pick.id, title: pick.automaticDiscount.title ?? DISCOUNT_TITLE, status: pick.automaticDiscount.status ?? "" } : null;
 }
 
 async function setMetafields(admin: AdminApiContext, metafields: Record<string, unknown>[]) {
@@ -482,7 +546,8 @@ export async function syncBundles(admin: AdminApiContext, shopDomain: string): P
       ORDER BY "publishedAt" DESC NULLS LAST`;
     const now = Date.now();
     const bundles = rows
-      .map((row) => ({ code: row.code, bundle: cleanBundle(row.published) }))
+      // Per-part styles become CSS in front of the custom CSS (the storefront only knows CSS).
+      .map((row) => ({ code: row.code, bundle: bakeBundle(cleanBundle(row.published)) }))
       // Ended bundles stay "active" in the list but leave the store.
       .filter(({ bundle }) => !bundle.rules.endsAt || Date.parse(bundle.rules.endsAt) > now);
 
@@ -531,6 +596,9 @@ export async function syncBundles(admin: AdminApiContext, shopDomain: string): P
   }
 }
 
+/** "Title must be unique": another app on this store has a discount with our title. */
+export const titleTaken = (errors: GqlErrors | undefined) => Boolean(errors?.some((error) => /title/i.test(error.message) && /unique|taken|already/i.test(error.message)));
+
 function friendly(message: string) {
   if (/access denied|write_discounts|scope/i.test(message))
     return "The app needs permission to create discounts. Open the app again and approve the new permission.";
@@ -553,7 +621,7 @@ async function syncDiscount(admin: AdminApiContext, entries: CompileEntry[], con
     [...(bundle.tiers ?? []), ...(bundle.box?.tiers ?? []), ...(bundle.test?.variants ?? []).flatMap((v) => v.patch.tiers ?? [])].some((t) => t.freeShipping),
   );
   const input = {
-    title: DISCOUNT_TITLE,
+    title: existing?.title ?? DISCOUNT_TITLE,
     discountClasses: freeShipping ? ["PRODUCT", "SHIPPING"] : ["PRODUCT"],
     combinesWith: {
       orderDiscounts: rules.some((r) => r.order),
@@ -563,11 +631,12 @@ async function syncDiscount(admin: AdminApiContext, entries: CompileEntry[], con
   };
   let id = existing?.id;
   if (!id) {
-    const data = await gql<{ discountAutomaticAppCreate: { automaticAppDiscount: { discountId: string } | null; userErrors: GqlErrors } }>(
-      admin,
-      CREATE_DISCOUNT,
-      { discount: { ...input, functionHandle: FUNCTION_HANDLE, startsAt: new Date().toISOString(), metafields: [{ namespace: FN_NAMESPACE, key: FN_KEY, type: "json", value: config }] } },
-    );
+    const create = (title: string) =>
+      gql<{ discountAutomaticAppCreate: { automaticAppDiscount: { discountId: string } | null; userErrors: GqlErrors } }>(admin, CREATE_DISCOUNT, {
+        discount: { ...input, title, functionHandle: FUNCTION_HANDLE, startsAt: new Date().toISOString(), metafields: [{ namespace: FN_NAMESPACE, key: FN_KEY, type: "json", value: config }] },
+      });
+    let data = await create(DISCOUNT_TITLE);
+    if (titleTaken(data.discountAutomaticAppCreate?.userErrors)) data = await create(DISCOUNT_TITLE_ALT);
     userErrors(data.discountAutomaticAppCreate?.userErrors);
     id = data.discountAutomaticAppCreate?.automaticAppDiscount?.discountId;
     if (!id) throw new Error("Shopify didn't return the new discount.");
@@ -664,5 +733,8 @@ export function simulateCart(bundle: Bundle, code: string, lines: EvalLine[]): E
   const fn = compileFunction(code, cleanBundle(bundle));
   delete fn.from;
   delete fn.to;
-  return evaluate({ v: 1, b: [fn] }, lines, new Date(), 1);
+  // The checkout Function sees numeric ids (the tail of the gid), like the compiled config.
+  const tail = (id: string) => String(id).split("/").pop() ?? "";
+  const plain = lines.map((line) => ({ ...line, productId: tail(line.productId), variantId: tail(line.variantId) }));
+  return evaluate({ v: 1, b: [fn] }, plain, new Date(), 1);
 }

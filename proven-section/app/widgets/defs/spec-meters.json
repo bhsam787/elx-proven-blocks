@@ -541,6 +541,10 @@
       "info": "Short facts shown as chips, e.g. \"1,240 pieces\", \"38 × 22 cm\"."
     },
     {
+      "type": "paragraph",
+      "content": "Different content on some products? Use the Custom data tab."
+    },
+    {
       "type": "header",
       "content": "Style"
     },

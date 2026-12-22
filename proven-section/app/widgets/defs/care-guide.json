@@ -211,6 +211,10 @@
       "info": "Numbered steps style only."
     },
     {
+      "type": "paragraph",
+      "content": "Different content on some products? Use the Custom data tab."
+    },
+    {
       "type": "header",
       "content": "Step 1"
     },

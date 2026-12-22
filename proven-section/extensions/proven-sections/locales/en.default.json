@@ -35,11 +35,15 @@
     "buy": "Buy {n}",
     "get": "Get {n}",
     "your_free": "Your free item",
+    "empty_box": "Your box is empty",
+    "loading": "Loading products…",
     "in_box": "In your box",
     "add_one": "Add",
     "more": "Add one more",
     "less": "Remove one",
     "remove": "Remove",
-    "step_up": "+{total} for {n}"
+    "step_up": "+{total} for {n}",
+    "at_least": "pick at least {n}",
+    "regular": "Regular price"
   }
 }
