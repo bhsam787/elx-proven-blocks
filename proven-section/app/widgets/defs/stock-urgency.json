@@ -69,6 +69,49 @@
     },
     {
       "type": "select",
+      "id": "generic_icon",
+      "label": "Icon for the general line",
+      "options": [
+        {
+          "value": "fire",
+          "label": "Fire"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "fire",
+      "show_if": {
+        "fallback": "generic"
+      }
+    },
+    {
+      "type": "select",
       "id": "layout",
       "label": "Arrangement",
       "options": [
@@ -106,6 +149,45 @@
       "id": "reserve_note",
       "label": "Cart reminder",
       "default": "Items in your cart aren't reserved"
+    },
+    {
+      "type": "select",
+      "id": "note_icon",
+      "label": "Note icon",
+      "options": [
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "clock",
+      "show_if": {
+        "show_reserve_note": true
+      }
     },
     {
       "type": "header",

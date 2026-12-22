@@ -97,11 +97,9 @@ export function DesignPicker({
       <s-button slot="secondary-actions" variant="tertiary" icon="maximize" commandFor={modalId} command="--show">
         Browse layouts
       </s-button>
-      <s-stack gap="base">
-        <s-paragraph color="subdued">
-          Different layouts for this section. Pick one, then edit the text and colors below as you like.
-        </s-paragraph>
-        <div className="pve-dtiles" role="group" aria-label={`Layouts for ${sectionName}`}>
+      {/* A compact strip of small thumbnails, so the settings start on the first screen (re-QA 21 Dec). */}
+      <s-stack gap="small-200">
+        <div className="pve-dtiles" role="group" aria-label={`Layouts for ${sectionName}. Pick one, then edit the text and colors below.`}>
           {designs.map((design) => {
             const isCurrent = current === design.id;
             return (
@@ -114,7 +112,7 @@ export function DesignPicker({
                 onClick={() => apply(design)}
               >
                 <span className="pve-dtile__stage">
-                  <Preview html={thumbs?.[design.id]} loaded={!!thumbs} name={design.name} height={148} />
+                  <Preview html={thumbs?.[design.id]} loaded={!!thumbs} name={design.name} height={300} />
                 </span>
                 <span className="pve-dtile__name">
                   {isCurrent && <s-icon type="check-circle" size="small" />}

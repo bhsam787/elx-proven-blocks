@@ -141,11 +141,11 @@ const NAMES: Record<string, string> = {
   num: "Number",
   lbl: "Label",
   ptitle: "Product title",
-  cp: "Code",
+  cp: "Copy label",
   qty: "Quantity",
   pop: "Popup",
   toc: "Contents list",
-  q: "Question",
+  q: "Question box",
   n: "Number",
   i: "Icon",
   xi: "Icon",
@@ -184,7 +184,7 @@ export function partKind(selector: string): PartKind {
 const ITEM_PART: Record<string, string> = {
   item: "card", card: "card", tile: "card", step: "card", box: "card",
   title: "title", name: "title", ptitle: "title",
-  text: "text", desc: "text", description: "text", copy: "text",
+  text: "text", desc: "text", description: "text", copy: "text block",
   icon: "icon", ico: "icon", i: "icon", xi: "icon",
   img: "photo", image: "photo", photo: "photo", media: "photo", thumb: "photo",
   num: "number", n: "number",
@@ -202,7 +202,8 @@ export function itemNoun(settings: { type: string; content?: string }[] = []): s
 export function partLabel(selector: string, noun?: string | null): string {
   const suffix = partSuffix(selector);
   if (suffix === "heading") return "Section heading";
-  if (noun && ITEM_PART[suffix]) return `${noun} ${ITEM_PART[suffix]}`;
+  // "Photo" + "photo" is just "Photo" (not "Photo photo").
+  if (noun && ITEM_PART[suffix]) return noun.toLowerCase() === ITEM_PART[suffix] ? noun : `${noun} ${ITEM_PART[suffix]}`;
   if (suffix === "item") return "Item card";
   if (suffix === "copy") return "Text block";
   if (NAMES[suffix]) return NAMES[suffix];
@@ -210,22 +211,41 @@ export function partLabel(selector: string, noun?: string | null): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+/** A second part with the same name gets a role word for its class (no class names in brackets). */
+const ALT_ROLE: Record<string, string> = {
+  item: "row", box: "box", card: "panel", tile: "tile", step: "step box",
+  text: "description", desc: "description", name: "name", copy: "text block",
+  img: "image", image: "image", media: "media frame", photo: "picture", thumb: "thumbnail",
+  question: "question", code: "code", xi: "small icon", i: "small icon", ico: "small icon",
+};
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
 /**
  * Two parts can map to the same name ("Benefit card" for both __item and __box):
- * the later ones get their own word in brackets, then a number if still equal.
+ * the later ones get a role word ("Benefit row"), then a number if still equal.
+ * `noun` is the section's item word (itemNoun), if any.
  */
-export function uniqueLabels<T extends { selector: string; label: string }>(parts: T[]): T[] {
+export function uniqueLabels<T extends { selector: string; label: string }>(parts: T[], noun?: string | null): T[] {
   const seen = new Map<string, number>();
   const counts = new Map<string, number>();
   parts.forEach((part) => counts.set(part.label, (counts.get(part.label) ?? 0) + 1));
+  const taken = new Set(parts.map((part) => part.label));
   return parts.map((part) => {
     if ((counts.get(part.label) ?? 0) < 2) return part;
     const index = seen.get(part.label) ?? 0;
     seen.set(part.label, index + 1);
     if (index === 0) return part;
-    const word = partSuffix(part.selector).replace(/-/g, " ");
-    let label = `${part.label} (${word})`;
-    if (parts.some((other) => other !== part && other.label === label)) label = `${part.label} ${index + 1}`;
+    const suffix = partSuffix(part.selector);
+    const role = ALT_ROLE[suffix];
+    let label = "";
+    if (role) {
+      const owner = noun && part.label.startsWith(noun) ? noun : "";
+      const ownerWord = owner.toLowerCase();
+      // "Step" + "step box" is "Step box"; "Tile" + "tile" is "Tile".
+      label = owner ? (role === ownerWord || role.startsWith(`${ownerWord} `) ? capital(role) : `${owner} ${role}`) : capital(role);
+    }
+    if (!label || taken.has(label)) label = `${part.label} ${index + 1}`;
+    taken.add(label);
     return { ...part, label };
   });
 }

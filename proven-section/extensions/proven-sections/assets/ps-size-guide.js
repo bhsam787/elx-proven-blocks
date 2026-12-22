@@ -13,6 +13,10 @@
     const svg = (path, cls = "ps-icon") =>
       `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
     const RULER = '<rect x="2.8" y="8" width="18.4" height="8" rx="1.5"/><path d="M6.5 8v3M10 8v4.5M13.5 8v3M17 8v4.5"/>';
+    const ICONS = { ruler: RULER, search: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>', sparkle: '<path d="M12 3c.7 4.6 2.6 6.6 7 7.3v.1c-4.4.7-6.3 2.7-7 7.3h-.1c-.7-4.6-2.6-6.6-7-7.3v-.1c4.4-.7 6.4-2.7 7-7.3Z"/>' };
+    const iconName = s.icon || "ruler";
+    const icon = PS.iconImg(iconName) || (ICONS[iconName] ? svg(ICONS[iconName]) : "");
+    const U = { cm: s.unit_cm || "cm", in: s.unit_in || "in", kg: s.unit_kg || "kg", lb: s.unit_lb || "lb" };
     const low = (v) => String(v ?? "").trim().toLowerCase();
     const rows = (text) =>
       String(text || "")
@@ -53,7 +57,7 @@
     function drawLink() {
       const size = saved();
       el.innerHTML = `<button type="button" class="ps-size__link" aria-haspopup="dialog">
-        <span class="ps-size__icon">${svg(RULER)}</span>
+        ${icon ? `<span class="ps-size__icon">${icon}</span>` : ""}
         <span class="ps-size__text">${
           size
             ? `<strong>${PS.fill(s.result_link || "Your size: {size}", { size })}</strong> <span class="ps-size__sub">${PS.esc(s.details_label || "Details")}</span>`
@@ -70,7 +74,7 @@
       const [head, ...body] = chart;
       const mine = low(saved());
       return `<div class="ps-size__units" role="group" aria-label="${PS.esc(s.units_label || "Units")}">${["cm", "in"]
-        .map((u) => `<button type="button" data-unit="${u}" aria-pressed="${u === unit}">${u}</button>`)
+        .map((u) => `<button type="button" data-unit="${u}" aria-pressed="${u === unit}">${PS.esc(U[u])}</button>`)
         .join("")}</div>
         <div class="ps-size__scroll" tabindex="0"><table class="ps-size__table"><thead><tr>${head.map((h) => `<th scope="col">${PS.esc(h)}</th>`).join("")}</tr></thead>
         <tbody>${body
@@ -81,10 +85,10 @@
 
     function finderHtml() {
       const f = (id, label, suffix) =>
-        `<label class="ps-size__field"><span>${PS.esc(label)}</span><span class="ps-size__input"><input name="${id}" type="number" inputmode="decimal" min="0" step="any" required><em>${suffix}</em></span></label>`;
+        `<label class="ps-size__field"><span>${PS.esc(label)}</span><span class="ps-size__input"><input name="${id}" type="number" inputmode="decimal" min="0" step="any" required><em>${PS.esc(suffix)}</em></span></label>`;
       const fits = [s.fit_snug || "Snug", s.fit_regular || "Regular", s.fit_loose || "Loose"];
       return `<form class="ps-size__finder" novalidate>
-        <div class="ps-size__fields">${f("h", s.height_label || "Height", unit === "cm" ? "cm" : "in")}${f("w", s.weight_label || "Weight", unit === "cm" ? "kg" : "lb")}</div>
+        <div class="ps-size__fields">${f("h", s.height_label || "Height", unit === "cm" ? U.cm : U.in)}${f("w", s.weight_label || "Weight", unit === "cm" ? U.kg : U.lb)}</div>
         <fieldset class="ps-size__fit"><legend>${PS.esc(s.fit_label || "How do you like it to fit?")}</legend>
           <div>${fits.map((label, i) => `<label><input type="radio" name="fit" value="${i - 1}"${i === 1 ? " checked" : ""}><span>${PS.esc(label)}</span></label>`).join("")}</div>
         </fieldset>
@@ -153,6 +157,12 @@
     function open() {
       if (!layer) {
         layer = PS.portal(el, `ps-size__layer ps-look--${s.look || "classic"}`);
+        // Editor preview "Show:": the preview page grows with its content, so a fixed layer would
+        // span the whole page. Keep it to one phone/laptop screen around the section instead.
+        if (PS.previewState) {
+          const top = Math.max(0, (el.closest(".ps-highlight") || el).getBoundingClientRect().top + scrollY - 160);
+          Object.assign(layer.style, { position: "absolute", top: `${top}px`, bottom: "auto", height: `${innerWidth < 750 ? 700 : 780}px` });
+        }
         layer.classList.add("ps-size");
         const title = `${el.id}-title`;
         layer.innerHTML = `<div class="ps-size__backdrop" data-close></div>
@@ -230,5 +240,7 @@
 
     drawLink();
     el.addEventListener("click", (event) => event.target.closest(".ps-size__link") && open());
+    // "Show: Drawer open": the drawer over the page, as shoppers see it after a tap.
+    if (PS.previewState === "open") open();
   },
 ]);

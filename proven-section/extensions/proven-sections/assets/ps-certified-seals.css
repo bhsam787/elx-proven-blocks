@@ -349,3 +349,17 @@
     border-right: 1px solid color-mix(in srgb, currentColor 35%, transparent);
   }
 }
+
+/* Another symbol in the drawn seal (seal_icon). */
+.ps-sea__art .ps-sea__sym.ps-sea__sym.ps-sea__sym :is(path, circle) {
+  fill: none;
+  stroke: var(--ps-accent-ink);
+  stroke-width: 2;
+  stroke-dasharray: none;
+  opacity: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ps-sea--row.ps-look--ribbon .ps-sea__art .ps-sea__sym.ps-sea__sym :is(path, circle) {
+  stroke: var(--ps-accent);
+}

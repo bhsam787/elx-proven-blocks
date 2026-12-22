@@ -202,6 +202,7 @@ a.ps-bn__tile:focus-visible .ps-bn__media { outline: 3px solid var(--ps-accent);
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
 }
+.ps-bn.ps-look--film .ps-bn__media[data-m]::after { content: attr(data-m); }
 .ps-bn.ps-look--film .ps-bn__caption { font-size: 0.95em; }
 @container (min-width: 760px) {
   .ps-bn.ps-look--film .ps-bn__wrap:has(> .ps-bn__head) { grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.2fr); align-items: center; }

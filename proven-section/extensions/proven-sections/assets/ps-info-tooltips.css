@@ -122,6 +122,13 @@ button.ps-tip__term[aria-expanded="true"] .ps-tip__i {
 .ps-tip__pop b {
   font-weight: 700;
 }
+.ps-tip__link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}
 .ps-tip__x {
   display: grid;
   flex: none;

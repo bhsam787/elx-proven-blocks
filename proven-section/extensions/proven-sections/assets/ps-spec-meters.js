@@ -46,8 +46,16 @@
     const words = String(s.levels || "")
       .split(",")
       .map((w) => w.trim());
+    const IC = {
+      drop: "M12 3c3.4 4.2 5.8 7.5 5.8 10.6a5.8 5.8 0 0 1-11.6 0C6.2 10.5 8.6 7.2 12 3Z",
+      star: "M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z",
+      heart: "M12 20.5S3.5 15.4 3.5 9.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.4c0 6-8.5 11.1-8.5 11.1Z",
+      bolt: "M13.5 2 5 13.5h6L10 22l9-12h-6z",
+      leaf: "M20 4C9 4 4 9.5 4 16c0 1.4.3 2.7.8 4 2-5 5.6-8 10.2-9.5C11 12.6 8 15.6 6.6 20 15 20 20 14 20 4Z",
+    };
     const DROP =
-      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c3.4 4.2 5.8 7.5 5.8 10.6a5.8 5.8 0 0 1-11.6 0C6.2 10.5 8.6 7.2 12 3Z"/></svg>';
+      PS.iconImg(s.cell_icon) ||
+      `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${IC[s.cell_icon] || IC.drop}"/></svg>`;
 
     const scale = (v) => {
       if (style === "slider")

@@ -88,7 +88,7 @@
       const msg = PS.esc(s.message || "{amount}").replace("{amount}", `<strong class="ps-csv__amount">${PS.esc(PS.money(total, ctx))}</strong>`);
       const list =
         s.show_breakdown && rows.length > 1
-          ? `<ul class="ps-csv__rows">${rows.map(([label, cents]) => `<li class="ps-csv__row"><span class="ps-csv__label">${PS.esc(label)}</span><span class="ps-csv__value">−${PS.esc(PS.money(cents, ctx))}</span></li>`).join("")}</ul>`
+          ? `<ul class="ps-csv__rows">${rows.map(([label, cents]) => `<li class="ps-csv__row"><span class="ps-csv__label">${PS.esc(label)}</span><span class="ps-csv__value">${PS.fill(s.row_format || "−{amount}", { amount: PS.money(cents, ctx) })}</span></li>`).join("")}</ul>`
           : "";
       el.innerHTML = `<div class="ps-csv__box ps-surface${s.show_border ? " ps-surface--bordered" : ""}">${icon}<div class="ps-csv__copy"><p class="ps-csv__msg" aria-live="polite">${msg}</p>${s.subtext ? `<p class="ps-csv__sub">${PS.esc(s.subtext)}</p>` : ""}${list}</div></div>`;
     };

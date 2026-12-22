@@ -35,11 +35,12 @@
     if (list.hidden) return;
     const best = Math.min(...priced.map((v) => v.each));
     const unit = escape(list.dataset.unit || "");
+    const format = escape(list.dataset.f || "{price} / {unit}");
     const label = list.dataset.best ? `<span class="ps-ppu__best">${escape(list.dataset.best)}</span>` : "";
     list.innerHTML = priced
       .map(
         (v) =>
-          `<li${v.id === String(currentId) ? ' class="is-current" aria-current="true"' : ""}><span>${escape(v.title)}</span>${v.each === best ? label : ""}<span class="ps-ppu__each">${escape(v.money)} / ${unit}</span></li>`,
+          `<li${v.id === String(currentId) ? ' class="is-current" aria-current="true"' : ""}><span>${escape(v.title)}</span>${v.each === best ? label : ""}<span class="ps-ppu__each">${format.replace("{price}", escape(v.money)).replace("{unit}", unit)}</span></li>`,
       )
       .join("");
   }

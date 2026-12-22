@@ -29,6 +29,7 @@
     const cap = s.caption_position || "overlay";
     const route = ctx.routes?.products || "/products";
     const ADD = s.add_label || "Add to cart";
+    const SO = s.sold_out_label || "Sold out";
 
     const cache = {};
     const sample = (PS.preview && PS_PREVIEW_DATA.recommendations) || [];
@@ -58,7 +59,7 @@
         (r, i) =>
           `<li${k("item")}><button type="button"${k("card")} data-i="${i}" aria-haspopup="dialog" aria-label="${esc(`${r.cap || s.heading || "Video"} (${i + 1}/${reels.length})`)}"><span${k("media")}>${
             r.poster ? `<img${k("poster")} src="${esc(r.poster)}" alt="" width="540" height="960" loading="lazy">` : `<span${k("poster ~poster--blank")}></span>`
-          }<span${k("play")}>${ico("M8 5.5v13l10.5-6.5z", 1)}</span>${cap === "overlay" && r.cap ? `<span${k("caption")}>${esc(r.cap)}</span>` : ""}</span>${
+          }${s.show_play !== false ? `<span${k("play")}>${ico("M8 5.5v13l10.5-6.5z", 1)}</span>` : ""}${cap === "overlay" && r.cap ? `<span${k("caption")}>${esc(r.cap)}</span>` : ""}</span>${
             cap === "below" && r.cap ? `<span${k("caption ~caption--below")}>${esc(r.cap)}</span>` : ""
           }${s.show_product !== false && hasProduct(r) ? `<span${k("prod")} data-p="${i}"></span>` : ""}</button></li>`,
       )
@@ -120,10 +121,10 @@
       const first = vs.find((v) => v.available) || vs[0] || {};
       const sel = vs.length > 1
         ? `<select${k("select")} aria-label="Option">${vs
-            .map((v) => `<option value="${v.id}"${v === first ? " selected" : ""}${v.available ? "" : " disabled"}>${esc(v.title)}${v.available ? "" : " (sold out)"}</option>`)
+            .map((v) => `<option value="${v.id}"${v === first ? " selected" : ""}${v.available ? "" : " disabled"}>${esc(v.title)}${v.available ? "" : ` (${esc(SO.toLowerCase())})`}</option>`)
             .join("")}</select>`
         : "";
-      panel.innerHTML = `${pcap(r)}<div${k("product")}>${info({ ...p, price: first.price ?? p.price }, 56, p.url || `${route}/${r.handle}`)}<div${k("actions")}>${sel}<button type="button"${k("buy")}${first.available ? "" : " disabled"}>${esc(first.available ? ADD : "Sold out")}</button></div><p class="ps-visually-hidden" aria-live="polite"></p></div>`;
+      panel.innerHTML = `${pcap(r)}<div${k("product")}>${info({ ...p, price: first.price ?? p.price }, 56, p.url || `${route}/${r.handle}`)}<div${k("actions")}>${sel}<button type="button"${k("buy")}${first.available ? "" : " disabled"}>${esc(first.available ? ADD : SO)}</button></div><p class="ps-visually-hidden" aria-live="polite"></p></div>`;
       const select = panel.querySelector("select");
       const b = q("buy", panel);
       const price = q("price", panel);
@@ -153,7 +154,7 @@
         if (!still) v.play().catch(() => {});
         v.onclick = () => (v.paused ? v.play().catch(() => {}) : v.pause());
       }
-      q("count", box).textContent = `${at + 1} / ${reels.length}`;
+      q("count", box).innerHTML = PS.fill(s.count_label || "{n} / {total}", { n: at + 1, total: reels.length });
       panel.innerHTML = pcap(r);
       if (hasProduct(r)) product(r, at).then((p) => p && reels[at] === r && shop(p, r));
     };

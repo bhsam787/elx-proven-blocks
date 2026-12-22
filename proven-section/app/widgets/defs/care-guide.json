@@ -36,6 +36,127 @@
       "default": "Easy care, made to last"
     },
     {
+      "type": "select",
+      "id": "title_icon",
+      "label": "Title icon",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatic"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "drop",
+          "label": "Water drop"
+        },
+        {
+          "value": "sun",
+          "label": "Sun / morning"
+        },
+        {
+          "value": "moon",
+          "label": "Moon / evening"
+        },
+        {
+          "value": "hand",
+          "label": "Hand wash"
+        },
+        {
+          "value": "wind",
+          "label": "Air dry"
+        },
+        {
+          "value": "spoon",
+          "label": "Scoop / spoon"
+        },
+        {
+          "value": "thermo",
+          "label": "Temperature"
+        },
+        {
+          "value": "no",
+          "label": "Don't (crossed circle)"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "users",
+          "label": "People"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "ruler",
+          "label": "Ruler / fit"
+        },
+        {
+          "value": "info",
+          "label": "Info"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "auto",
+      "info": "Automatic: a sparkle for steps, a clock for dosage."
+    },
+    {
       "type": "text",
       "id": "intro",
       "label": "Intro line (optional)",
@@ -223,6 +344,17 @@
       "default": "Rinse with warm water right after use."
     },
     {
+      "type": "text",
+      "id": "marker_1",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "A short number or letter, e.g. A or 1a. Blank: numbered automatically.",
+      "show_if": {
+        "show_numbers": true,
+        "mode": "steps"
+      }
+    },
+    {
       "type": "header",
       "content": "Step 2"
     },
@@ -349,6 +481,17 @@
       "id": "text_2",
       "label": "Text (optional)",
       "default": "Hand wash only to protect the coating."
+    },
+    {
+      "type": "text",
+      "id": "marker_2",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "A short number or letter, e.g. A or 1a. Blank: numbered automatically.",
+      "show_if": {
+        "show_numbers": true,
+        "mode": "steps"
+      }
     },
     {
       "type": "header",
@@ -479,6 +622,17 @@
       "default": "Dry with a soft cloth before you store it."
     },
     {
+      "type": "text",
+      "id": "marker_3",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "A short number or letter, e.g. A or 1a. Blank: numbered automatically.",
+      "show_if": {
+        "show_numbers": true,
+        "mode": "steps"
+      }
+    },
+    {
       "type": "header",
       "content": "Step 4"
     },
@@ -605,6 +759,17 @@
       "id": "text_4",
       "label": "Text (optional)",
       "default": ""
+    },
+    {
+      "type": "text",
+      "id": "marker_4",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "A short number or letter, e.g. A or 1a. Blank: numbered automatically.",
+      "show_if": {
+        "show_numbers": true,
+        "mode": "steps"
+      }
     },
     {
       "type": "header",
@@ -735,6 +900,17 @@
       "default": ""
     },
     {
+      "type": "text",
+      "id": "marker_5",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "A short number or letter, e.g. A or 1a. Blank: numbered automatically.",
+      "show_if": {
+        "show_numbers": true,
+        "mode": "steps"
+      }
+    },
+    {
       "type": "header",
       "content": "Step 6"
     },
@@ -859,6 +1035,17 @@
       "type": "textarea",
       "id": "text_6",
       "label": "Text (optional)"
+    },
+    {
+      "type": "text",
+      "id": "marker_6",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "A short number or letter, e.g. A or 1a. Blank: numbered automatically.",
+      "show_if": {
+        "show_numbers": true,
+        "mode": "steps"
+      }
     },
     {
       "type": "header",
@@ -987,6 +1174,17 @@
       "label": "Text (optional)"
     },
     {
+      "type": "text",
+      "id": "marker_7",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "A short number or letter, e.g. A or 1a. Blank: numbered automatically.",
+      "show_if": {
+        "show_numbers": true,
+        "mode": "steps"
+      }
+    },
+    {
       "type": "header",
       "content": "Step 8"
     },
@@ -1111,6 +1309,17 @@
       "type": "textarea",
       "id": "text_8",
       "label": "Text (optional)"
+    },
+    {
+      "type": "text",
+      "id": "marker_8",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "A short number or letter, e.g. A or 1a. Blank: numbered automatically.",
+      "show_if": {
+        "show_numbers": true,
+        "mode": "steps"
+      }
     },
     {
       "type": "header",
@@ -1239,6 +1448,17 @@
       "label": "Text (optional)"
     },
     {
+      "type": "text",
+      "id": "marker_9",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "A short number or letter, e.g. A or 1a. Blank: numbered automatically.",
+      "show_if": {
+        "show_numbers": true,
+        "mode": "steps"
+      }
+    },
+    {
       "type": "header",
       "content": "Step 10"
     },
@@ -1363,6 +1583,17 @@
       "type": "textarea",
       "id": "text_10",
       "label": "Text (optional)"
+    },
+    {
+      "type": "text",
+      "id": "marker_10",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "A short number or letter, e.g. A or 1a. Blank: numbered automatically.",
+      "show_if": {
+        "show_numbers": true,
+        "mode": "steps"
+      }
     },
     {
       "type": "header",
@@ -1491,6 +1722,17 @@
       "label": "Text (optional)"
     },
     {
+      "type": "text",
+      "id": "marker_11",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "A short number or letter, e.g. A or 1a. Blank: numbered automatically.",
+      "show_if": {
+        "show_numbers": true,
+        "mode": "steps"
+      }
+    },
+    {
       "type": "header",
       "content": "Step 12"
     },
@@ -1615,6 +1857,17 @@
       "type": "textarea",
       "id": "text_12",
       "label": "Text (optional)"
+    },
+    {
+      "type": "text",
+      "id": "marker_12",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "A short number or letter, e.g. A or 1a. Blank: numbered automatically.",
+      "show_if": {
+        "show_numbers": true,
+        "mode": "steps"
+      }
     },
     {
       "type": "header",

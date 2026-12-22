@@ -566,3 +566,16 @@
   min-width: 150px;
   min-height: 44px;
 }
+/* Highlight marker setting */
+.ps-spot--hi-dot .ps-spot__highlight::before {
+  width: 0.42em;
+  height: 0.42em;
+  margin: 0.5em 0.3em 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ps-accent);
+  transform: none;
+}
+.ps-spot--hi-none .ps-spot__highlight::before {
+  content: none;
+}

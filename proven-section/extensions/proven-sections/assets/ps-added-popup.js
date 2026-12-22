@@ -22,9 +22,13 @@
       x: '<path d="M6 6l12 12M18 6L6 18"/>',
       minus: '<path d="M6 12h12"/>',
       plus: '<path d="M12 6v12M6 12h12"/>',
+      heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/>',
+      cart: '<path d="M3 4h2.2l2.2 11h10.2l2-7.6H6.3"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
     };
     const svg = (name, cls = "ps-icon") =>
       `<svg class="${cls}" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
+    const tick = s.icon || "check";
+    const tickHtml = PS.iconImg(tick, "ps-addp__check") || (ICON[tick] && !["x", "minus", "plus"].includes(tick) ? svg(tick, "ps-addp__check") : "");
     const img = (src, w) => (src ? `${src}${String(src).includes("?") ? "&" : "?"}width=${w}` : "");
     const id = el.id || `ps-addp-${data.code}`;
     const device = s.devices || "both";
@@ -116,7 +120,7 @@
       layer.innerHTML = `<div class="ps-addp__backdrop" data-close></div>
 <div class="ps-addp__dialog ps-surface" role="dialog" aria-modal="true" aria-labelledby="${id}-t" tabindex="-1">${timer}
 <button type="button" class="ps-addp__close" data-close aria-label="${PS.esc(s.close_label || "Close")}">${svg("x")}</button>
-<p class="ps-addp__title ps-heading" id="${id}-t"><span class="ps-addp__tick">${svg("check", "ps-addp__check")}</span>${PS.esc(s.heading || "Added to your cart")}</p>
+<p class="ps-addp__title ps-heading" id="${id}-t">${tickHtml ? `<span class="ps-addp__tick">${tickHtml}</span>` : ""}${PS.esc(s.heading || "Added to your cart")}</p>
 ${cheer ? `<p class="ps-addp__cheer">${cheer}</p>` : ""}
 ${itemHtml(item)}<div data-sub>${subtotalHtml(cart)}</div>
 <div class="ps-addp__actions"><a class="ps-addp__btn ps-addp__btn--primary" href="${PS.esc(primary)}">${PS.esc(primaryLabel || "Check out")}</a>${second}</div>
@@ -233,6 +237,12 @@ ${itemHtml(item)}<div data-sub>${subtotalHtml(cart)}</div>
       opener = document.activeElement;
       if (!layer) {
         layer = PS.portal(el, `ps-addp ps-look--${s.look || "classic"}`);
+        // Editor preview "Show:": the preview page grows with its content, so a fixed layer would
+        // span the whole page. Keep it to one phone/laptop screen around the section instead.
+        if (PS.previewState) {
+          const top = Math.max(0, (el.closest(".ps-highlight") || el).getBoundingClientRect().top + scrollY - 160);
+          Object.assign(layer.style, { position: "absolute", top: `${top}px`, bottom: "auto", height: `${innerWidth < 750 ? 700 : 780}px` });
+        }
         layer.addEventListener("click", (event) => {
           const target = event.target.closest("[data-close], [data-step], [data-add], a");
           if (!target) return;
@@ -251,6 +261,12 @@ ${itemHtml(item)}<div data-sub>${subtotalHtml(cart)}</div>
       addons(item);
     }
 
+    // "Show: After add to cart": the real popup over the page, as shoppers see it.
+    if (PS.previewState === "added") {
+      const p = ctx.product || {};
+      open({ product_id: p.id, product_title: p.title, variant_title: PS.variant(ctx)?.title, image: p.image, price: p.price, quantity: 1 });
+      return;
+    }
     // Previews: the popup sits in place, open, with the sample product.
     if (PS.preview) {
       const product = ctx.product || {};

@@ -358,16 +358,18 @@ function SectionControls({ style, set, hide }: { style: PartStyle; set: Set; hid
       </Group>
       <Group title="Typography" icon="text-font">
         <SelectControl label="Font" value={style.font} options={FONTS} onChange={(v) => set("font", v, "Section font")} />
-        <ChoiceControl
-          label="Align"
-          k="align" value={style.align}
-          options={[
-            { value: "left", icon: "text-align-left", title: "Left" },
-            { value: "center", icon: "text-align-center", title: "Center" },
-            { value: "right", icon: "text-align-right", title: "Right" },
-          ]}
-          onChange={(v) => set("align", v, "Section align")}
-        />
+        {!hide.has("align") && (
+          <ChoiceControl
+            label="Align"
+            k="align" value={style.align}
+            options={[
+              { value: "left", icon: "text-align-left", title: "Left" },
+              { value: "center", icon: "text-align-center", title: "Center" },
+              { value: "right", icon: "text-align-right", title: "Right" },
+            ]}
+            onChange={(v) => set("align", v, "Section align")}
+          />
+        )}
       </Group>
       <Group title="Spacing & size" icon="measurement-size">
         {!hide.has("mt") && <SliderControl label="Space above" k="mt" value={style.mt} min={0} max={120} start={0} onChange={(v) => set("mt", v, "Space above")} />}
@@ -388,8 +390,8 @@ function SectionControls({ style, set, hide }: { style: PartStyle; set: Set; hid
       </Group>
       <Group title="Border & shadow" icon="layout-block">
         {!hide.has("radius") && <SliderControl label="Corner radius" k="radius" value={style.radius} min={0} max={48} start={0} onChange={(v) => set("radius", v, "Corner radius")} />}
-        <SliderControl label="Border width" k="bw" value={style.bw} min={0} max={8} start={0} onChange={(v) => set("bw", v, "Border")} />
-        <ColorControl label="Border color" value={style.bc} onChange={(v) => set("bc", v, "Border color")} />
+        {!hide.has("bw") && <SliderControl label="Border width" k="bw" value={style.bw} min={0} max={8} start={0} onChange={(v) => set("bw", v, "Border")} />}
+        {!hide.has("bc") && <ColorControl label="Border color" value={style.bc} onChange={(v) => set("bc", v, "Border color")} />}
         <ChoiceControl
           label="Shadow"
           k="shadow" value={style.shadow}
@@ -399,8 +401,8 @@ function SectionControls({ style, set, hide }: { style: PartStyle; set: Set; hid
       </Group>
       <Group title="Visibility & motion" icon="view">
         <div className="pvz-wide pvz-switches">
-          <SwitchControl label="Hide on phones" value={style.hideMobile} onChange={(v) => set("hideMobile", v, "Hidden on phones")} />
-          <SwitchControl label="Hide on desktop" value={style.hideDesktop} onChange={(v) => set("hideDesktop", v, "Hidden on desktop")} />
+          {!hide.has("hideMobile") && <SwitchControl label="Hide on phones" value={style.hideMobile} onChange={(v) => set("hideMobile", v, "Hidden on phones")} />}
+          {!hide.has("hideDesktop") && <SwitchControl label="Hide on desktop" value={style.hideDesktop} onChange={(v) => set("hideDesktop", v, "Hidden on desktop")} />}
         </div>
         <SelectControl label="Entrance animation" value={style.anim} options={ANIMATIONS.filter((item) => item.value)} onChange={(v) => set("anim", v, "Entrance animation")} />
       </Group>

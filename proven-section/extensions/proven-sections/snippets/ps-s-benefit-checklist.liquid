@@ -1,5 +1,5 @@
 <div
-  class="ps ps-benefits ps-benefits--{{ s.layout }} ps-benefits--icon-{{ s.icon_style }} ps-benefits--{{ s.look | default: 'classic' }}"
+  class="ps ps-benefits ps-benefits--{{ s.layout }} ps-benefits--icon-{{ s.icon_style }} ps-benefits--{{ s.look | default: 'classic' }} ps-benefits--n-{{ s.numbering }}"
   id="ps-{{ block.id }}"
   data-ps-widget="{{ ps_code }}"
   style="--ps-accent: {{ s.accent_color }};{% if s.text_color != blank %} --ps-text: {{ s.text_color }};{% endif %}{% if s.background_color != blank %} --ps-bg: {{ s.background_color }};{% endif %} --ps-radius: {{ s.corner_radius }}px; margin-top: {{ s.margin_top }}px; margin-bottom: {{ s.margin_bottom }}px;"
@@ -9,15 +9,36 @@
     {%- if s.heading != blank -%}
       <h3 class="ps-benefits__heading ps-heading">{{ s.heading }}</h3>
     {%- endif -%}
-    {%- assign ps_tok = '{amount}' -%}{%- assign ps_amt = s.amount | default: 50 | times: 100 | money -%}
+    {%- liquid
+      assign ps_tok = '{amount}'
+      assign ps_amt = s.amount | default: 50 | times: 100 | money
+      assign n = 12
+      assign m = false
+      if s.source == 'mf'
+        assign mf = product.metafields.proven.benefits.value | newline_to_br | split: '<br />'
+        if mf.size > 0
+          assign n = mf.size
+          assign m = true
+        endif
+      endif
+    -%}
     <ul class="ps-benefits__list">
-      {%- for i in (1..12) -%}
+      {%- for i in (1..n) -%}
         {%- capture title_key -%}title_{{ i }}{%- endcapture -%}
         {%- capture text_key -%}text_{{ i }}{%- endcapture -%}
         {%- capture icon_key -%}icon_{{ i }}{%- endcapture -%}
-        {%- assign title = s[title_key] -%}
+        {%- capture mk -%}marker_{{ i }}{%- endcapture -%}
+        {%- liquid
+          assign title = s[title_key]
+          assign txt = s[text_key]
+          if m
+            assign l = mf[forloop.index0] | split: '|'
+            assign title = l.first | strip
+            assign txt = mf[forloop.index0] | remove_first: l.first | remove_first: '|' | strip
+          endif
+        -%}
         {%- if title != blank -%}
-          <li class="ps-benefits__item">
+          <li class="ps-benefits__item"{% if s[mk] != blank %} data-n="{{ s[mk] | escape }}"{% endif %}>
             {%- if s.icon_style == 'badge' -%}
               <span class="ps-icon-badge">{% render 'ps-icon', name: s[icon_key] %}</span>
             {%- else -%}
@@ -25,8 +46,8 @@
             {%- endif -%}
             <span class="ps-benefits__copy">
               <strong class="ps-benefits__title">{{ title | replace: ps_tok, ps_amt }}</strong>
-              {%- if s.show_text and s[text_key] != blank -%}
-                <span class="ps-benefits__text ps-muted">{{ s[text_key] | replace: ps_tok, ps_amt }}</span>
+              {%- if s.show_text and txt != blank -%}
+                <span class="ps-benefits__text ps-muted">{{ txt | replace: ps_tok, ps_amt }}</span>
               {%- endif -%}
             </span>
           </li>

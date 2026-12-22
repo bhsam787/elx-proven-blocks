@@ -548,3 +548,15 @@
     transition: none !important;
   }
 }
+/* Optional phone-only headline / text (two spans, one shown per screen size). */
+.ps-promo .ps-pm {
+  display: none;
+}
+@media (max-width: 749px) {
+  .ps-promo .ps-pd {
+    display: none;
+  }
+  .ps-promo .ps-pm {
+    display: inline;
+  }
+}

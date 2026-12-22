@@ -52,6 +52,46 @@
     },
     {
       "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "tag"
+    },
+    {
+      "type": "select",
       "id": "layout",
       "label": "Arrangement",
       "options": [
@@ -117,6 +157,16 @@
       "id": "best_label",
       "label": "Cheapest option label",
       "default": "Best value"
+    },
+    {
+      "type": "text",
+      "id": "size_format",
+      "label": "Price per size",
+      "default": "{price} / {unit}",
+      "info": "{price} = that size's price per unit, {unit} = your unit word.",
+      "show_if": {
+        "show_sizes": true
+      }
     },
     {
       "type": "header",

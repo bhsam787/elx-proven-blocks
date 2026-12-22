@@ -71,7 +71,7 @@
     const money = (cents) => PS.esc(PS.money(cents, ctx));
     const sized = (url) => (url ? `${url}${url.includes("?") ? "&" : "?"}width=120` : "");
     const box = (inner) => `<div class="ps-duo__box ps-surface${s.show_border ? " ps-surface--bordered" : ""}">${inner}</div>`;
-    const badge = '<span class="ps-duo__badge" aria-hidden="true">2×</span>';
+    const badge = `<span class="ps-duo__badge" aria-hidden="true">${PS.esc(s.badge_text || "2×")}</span>`;
     const track = (action = "interact") => live && PS.track(data, action);
     // Editor preview "Show:": "added" (button after adding 2), "cart" (the cart page nudge).
     const state = PS.previewState;

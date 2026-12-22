@@ -108,6 +108,34 @@
       "info": "One per line. Only promise what your subscription really offers."
     },
     {
+      "type": "select",
+      "id": "benefit_icon",
+      "label": "Benefit icon",
+      "options": [
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "check"
+    },
+    {
       "type": "text",
       "id": "frequency_label",
       "label": "Frequency label",
@@ -153,6 +181,35 @@
       "label": "Hint under one-time",
       "default": "Subscribe instead and save {amount} on every delivery",
       "info": "Shown while one-time is selected. {amount} is the saving per delivery. Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "hint_icon",
+      "label": "Subscription icon",
+      "options": [
+        {
+          "value": "return",
+          "label": "Repeat"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "return",
+      "info": "Beside the hint above and in the note for products without a plan."
     },
     {
       "type": "header",

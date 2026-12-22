@@ -59,6 +59,14 @@ async function render(el, data, PS) {
   const head = (text, cls) => (text ? `<p class="ps-empty__${cls} ps-heading">${esc(text)}</p>` : "");
 
   let drawn = false;
+  const ICONS = {
+    bag: '<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+    cart: '<path d="M3 4h2.2l2.2 11h10.2l2-7.6H6.3"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+    heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/>',
+    gift: '<rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5S10.8 4 8.3 4a2.2 2.2 0 0 0 0 4.5H12M12 8.5S13.2 4 15.7 4a2.2 2.2 0 0 1 0 4.5H12"/>',
+    sparkle: '<path d="M12 3c.7 4.6 2.6 6.6 7 7.3v.1c-4.4.7-6.3 2.7-7 7.3h-.1c-.7-4.6-2.6-6.6-7-7.3v-.1c4.4-.7 6.4-2.7 7-7.3Z"/>',
+  };
+  if (s.link_arrow) el.style.setProperty("--ps-empty-arrow", JSON.stringify(s.link_arrow));
   async function draw() {
     if (drawn) return;
     drawn = true;
@@ -66,7 +74,7 @@ async function render(el, data, PS) {
     el.innerHTML = `<div class="ps-empty__box ps-empty--${s.align === "left" ? "left" : "center"}${s.show_border ? " ps-empty--bordered" : ""}">
   <div class="ps-empty__intro">${
       s.show_icon !== false
-        ? `<span class="ps-empty__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>`
+        ? `<span class="ps-empty__icon" aria-hidden="true">${PS.iconImg(s.icon) || `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${ICONS[s.icon] || ICONS.bag}</svg>`}</span>`
         : ""
     }${head(s.heading, "heading")}${s.text ? `<p class="ps-empty__text ps-muted">${esc(s.text)}</p>` : ""}${
       s.button_label ? `<a class="ps-empty__btn" href="${esc(s.button_url || `${root}collections/all`)}">${esc(s.button_label)}</a>` : ""
@@ -116,7 +124,7 @@ async function render(el, data, PS) {
       await PS.addToCart({ id: Number(btn.dataset.add), quantity: 1 });
       PS.track(data, "add_to_cart");
       btn.classList.add("is-added");
-      btn.innerHTML = `<span aria-hidden="true">✓</span> <span class="ps-empty__add-text">${esc(s.added_label || "Added")}</span>`;
+      btn.innerHTML = `${(s.added_mark ?? "✓") ? `<span aria-hidden="true">${esc(s.added_mark ?? "✓")}</span> ` : ""}<span class="ps-empty__add-text">${esc(s.added_label || "Added")}</span>`;
       status().textContent = s.added_label || "Added";
       // The cart page lists the new line after a reload.
       if (!always && ctx.page === "cart") setTimeout(() => location.reload(), 700);

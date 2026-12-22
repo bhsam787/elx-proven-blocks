@@ -58,14 +58,34 @@
       "type": "text",
       "id": "score",
       "label": "Average rating (out of 5)",
-      "default": "4.8",
-      "info": "Enter your shop's real average rating from your review platform (4.8 is only an example)."
+      "default": "",
+      "info": "Your shop's real average rating from your review platform, e.g. 4.8. Blank: the score and stars are left out."
     },
     {
       "type": "text",
       "id": "rating_label",
       "label": "Rating word",
       "default": "Excellent"
+    },
+    {
+      "type": "select",
+      "id": "star_icon",
+      "label": "Rating shape",
+      "options": [
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "circle",
+          "label": "Circle"
+        }
+      ],
+      "default": "star"
     },
     {
       "type": "text",
@@ -114,10 +134,57 @@
     },
     {
       "type": "checkbox",
+      "id": "link_arrow",
+      "label": "Arrow after the link",
+      "default": true
+    },
+    {
+      "type": "checkbox",
       "id": "show_quotes",
       "label": "Show the reviews below the badge",
       "default": true,
       "info": "Badge and strip only. The floating tab always shows them in its panel."
+    },
+    {
+      "type": "select",
+      "id": "quote_marks",
+      "label": "Quote marks (Capsule layout)",
+      "options": [
+        {
+          "value": "curly",
+          "label": "“ Curly ”"
+        },
+        {
+          "value": "low",
+          "label": "„ Low “"
+        },
+        {
+          "value": "angle",
+          "label": "« Angle »"
+        },
+        {
+          "value": "straight",
+          "label": "\" Straight \""
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "curly",
+      "show_if": {
+        "look": "capsule"
+      }
+    },
+    {
+      "type": "text",
+      "id": "name_prefix",
+      "label": "Before the name (Capsule layout)",
+      "default": "—",
+      "info": "Blank: nothing.",
+      "show_if": {
+        "look": "capsule"
+      }
     },
     {
       "type": "header",
@@ -136,6 +203,16 @@
       "default": "Sophie M."
     },
     {
+      "type": "range",
+      "id": "stars_1",
+      "label": "Stars on this review",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "info": "0: no stars."
+    },
+    {
       "type": "header",
       "content": "Review 2"
     },
@@ -150,6 +227,16 @@
       "id": "name_2",
       "label": "Name",
       "default": "Daniel K."
+    },
+    {
+      "type": "range",
+      "id": "stars_2",
+      "label": "Stars on this review",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "info": "0: no stars."
     },
     {
       "type": "header",
@@ -168,6 +255,16 @@
       "default": "Laura P."
     },
     {
+      "type": "range",
+      "id": "stars_3",
+      "label": "Stars on this review",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "info": "0: no stars."
+    },
+    {
       "type": "header",
       "content": "Review 4"
     },
@@ -180,6 +277,16 @@
       "type": "text",
       "id": "name_4",
       "label": "Name"
+    },
+    {
+      "type": "range",
+      "id": "stars_4",
+      "label": "Stars on this review",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "info": "0: no stars."
     },
     {
       "type": "header",
@@ -196,6 +303,16 @@
       "label": "Name"
     },
     {
+      "type": "range",
+      "id": "stars_5",
+      "label": "Stars on this review",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "info": "0: no stars."
+    },
+    {
       "type": "header",
       "content": "Review 6"
     },
@@ -208,6 +325,16 @@
       "type": "text",
       "id": "name_6",
       "label": "Name"
+    },
+    {
+      "type": "range",
+      "id": "stars_6",
+      "label": "Stars on this review",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "info": "0: no stars."
     },
     {
       "type": "header",
@@ -224,6 +351,16 @@
       "label": "Name"
     },
     {
+      "type": "range",
+      "id": "stars_7",
+      "label": "Stars on this review",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "info": "0: no stars."
+    },
+    {
       "type": "header",
       "content": "Review 8"
     },
@@ -236,6 +373,16 @@
       "type": "text",
       "id": "name_8",
       "label": "Name"
+    },
+    {
+      "type": "range",
+      "id": "stars_8",
+      "label": "Stars on this review",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "info": "0: no stars."
     },
     {
       "type": "header",
@@ -252,6 +399,16 @@
       "label": "Name"
     },
     {
+      "type": "range",
+      "id": "stars_9",
+      "label": "Stars on this review",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "info": "0: no stars."
+    },
+    {
       "type": "header",
       "content": "Review 10"
     },
@@ -264,6 +421,16 @@
       "type": "text",
       "id": "name_10",
       "label": "Name"
+    },
+    {
+      "type": "range",
+      "id": "stars_10",
+      "label": "Stars on this review",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "info": "0: no stars."
     },
     {
       "type": "header",
@@ -280,6 +447,16 @@
       "label": "Name"
     },
     {
+      "type": "range",
+      "id": "stars_11",
+      "label": "Stars on this review",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "info": "0: no stars."
+    },
+    {
       "type": "header",
       "content": "Review 12"
     },
@@ -292,6 +469,16 @@
       "type": "text",
       "id": "name_12",
       "label": "Name"
+    },
+    {
+      "type": "range",
+      "id": "stars_12",
+      "label": "Stars on this review",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "info": "0: no stars."
     },
     {
       "type": "header",
@@ -317,7 +504,10 @@
       "type": "checkbox",
       "id": "hide_mobile",
       "label": "Hide on phones",
-      "default": false
+      "default": false,
+      "show_if": {
+        "mode": "floating"
+      }
     },
     {
       "type": "text",

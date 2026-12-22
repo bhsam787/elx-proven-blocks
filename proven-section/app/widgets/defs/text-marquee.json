@@ -1121,11 +1121,15 @@
         },
         {
           "value": "icon",
-          "label": "Sparkle icon"
+          "label": "Icon"
         },
         {
           "value": "dash",
           "label": "Long dash"
+        },
+        {
+          "value": "text",
+          "label": "Your own text"
         },
         {
           "value": "none",
@@ -1134,6 +1138,71 @@
       ],
       "default": "dot",
       "info": "Not shown in the Pill chips design or when the shopper prefers reduced motion."
+    },
+    {
+      "type": "text",
+      "id": "separator_text",
+      "label": "Separator text",
+      "default": "/",
+      "info": "A short symbol or word between the lines, e.g. “✦” or “|”.",
+      "show_if": {
+        "separator": "text"
+      }
+    },
+    {
+      "type": "select",
+      "id": "separator_icon",
+      "label": "Separator icon",
+      "options": [
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        }
+      ],
+      "default": "sparkle",
+      "show_if": {
+        "separator": "icon"
+      }
     },
     {
       "type": "select",

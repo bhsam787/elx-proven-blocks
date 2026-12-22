@@ -326,3 +326,21 @@
     justify-content: flex-start;
   }
 }
+/* Optional link per point: the whole point is clickable. */
+.ps-trust__point:has(.ps-trust__a) {
+  position: relative;
+}
+.ps-trust__a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+}
+.ps-trust__a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.ps-trust__a:hover {
+  text-decoration-color: currentColor;
+}

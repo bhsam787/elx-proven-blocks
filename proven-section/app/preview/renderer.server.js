@@ -347,6 +347,12 @@ function sampleVariants(context) {
   });
 }
 
+const SAMPLE_PRODUCT_MF = {
+  benefits: { value: "Soft on bare skin | Fine merino that doesn't itch\nStays fresh | Wear it again before you wash it\nEasy care | Machine wash on a wool cycle" },
+  faq: { value: "Does merino itch? | Not this one: fine merino feels soft on bare skin.\nHow do I wash it? | Machine wash cold on a wool cycle and dry it flat." },
+  specs: { value: "Material | 100% merino wool\nFit | Regular\nCare | Machine wash cold" },
+};
+
 /** Sample store data; `overrides` swaps in the merchant's own product. */
 export function sampleContext(overrides = {}) {
   const store = DEMO_STORE;
@@ -382,6 +388,8 @@ export function sampleContext(overrides = {}) {
       inventory_quantity: 7,
     },
     variants: [],
+    // Sample product metafields (namespace proven) for the "Product metafield" content source.
+    ...(overrides.product ? {} : { metafields: { proven: SAMPLE_PRODUCT_MF } }),
     ...overrides.product,
   };
   const collections = store.collections.map(
@@ -460,6 +468,23 @@ function withSampleMedia(handle, settings, context) {
   return filled;
 }
 
+/**
+ * Example values the sample store (library, section pages, thumbnails) shows for
+ * fields that start blank because only the merchant knows the real value
+ * (e.g. their average rating). Never used for a merchant's own section.
+ */
+const SAMPLE_TEXT = {
+  "review-highlights": { rating: "4.8" },
+  "store-rating": { score: "4.8" },
+};
+function withSampleText(handle, settings, context) {
+  const sample = SAMPLE_TEXT[handle];
+  if (!sample || !context.isSample) return settings;
+  const filled = { ...settings };
+  for (const [key, value] of Object.entries(sample)) if (!String(filled[key] ?? "").trim()) filled[key] = value;
+  return filled;
+}
+
 /** The block's markup with the given settings (as saved in the app). */
 async function renderBlockHtml(handle, { settings = {}, context = sampleContext(), css = "" } = {}) {
   const { schema, defs } = readBlock(handle);
@@ -474,7 +499,7 @@ async function renderBlockHtml(handle, { settings = {}, context = sampleContext(
             widgets: {
               [code]: {
                 type: handle,
-                s: withSampleMedia(handle, { ...defaultSettings(defs), ...settings }, context),
+                s: withSampleText(handle, withSampleMedia(handle, { ...defaultSettings(defs), ...settings }, context), context),
                 css,
               },
             },

@@ -8,6 +8,7 @@ import { boundary } from "@shopify/shopify-app-react-router/server";
 import { AppProvider } from "@shopify/shopify-app-react-router/react";
 import { authenticate } from "../shopify.server";
 import { ensureShop } from "../models/shop.server";
+import { refreshPublishedOnce } from "../services/widgets.server";
 import appStyles from "../styles/app.css?url";
 import elxBotStyles from "../components/elx-bot.css?url";
 import libraryStyles from "../styles/p-library.css?url";
@@ -33,6 +34,7 @@ export const links: LinksFunction = () => [
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session, admin } = await authenticate.admin(request);
   await ensureShop(session.shop, admin);
+  refreshPublishedOnce(admin, session.shop);
   return { apiKey: process.env.SHOPIFY_API_KEY || "" };
 };
 

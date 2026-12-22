@@ -15,7 +15,8 @@
     const max = Number(s.excerpt_length) || 120;
     const layout = ["row", "featured"].includes(s.layout) ? s.layout : "grid";
     PS.tokens(el, s);
-    el.classList.add("ps-blog", `ps-blog--${layout}`, `ps-blog--${s.ratio || "landscape"}`, `ps-blog--${s.card_style === "card" ? "card" : "plain"}`);
+    el.classList.add("ps-blog", `ps-blog--${layout}`, `ps-blog--${s.ratio || "landscape"}`, `ps-blog--${s.card_style === "card" ? "card" : "plain"}`, `ps-num--${s.numbering || "01"}`);
+    if (s.meta_separator) el.style.setProperty("--ps-blog-sep", JSON.stringify(s.meta_separator));
     el.style.setProperty("--ps-blog-cols", Math.min(4, Math.max(2, Number(s.columns) || 3)));
 
     const clip = (t) => {
@@ -93,7 +94,7 @@
     const chev = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
     const ARROW = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
     const card = (p, i) => {
-      const meta = [s.show_date !== false && p.date, s.show_author && p.author, s.show_read_time !== false && p.mins && `${p.mins} min read`].filter(Boolean);
+      const meta = [s.show_date !== false && p.date, s.show_author && p.author, s.show_read_time !== false && p.mins && (s.read_time_label || "{minutes} min read").replace("{minutes}", p.mins)].filter(Boolean);
       const url = esc(p.url || "#");
       // A post without a photo gets a blank frame when others have one (rows line up).
       const img = anyImg

@@ -37,6 +37,16 @@
       "info": "Read out as the name of the slideshow. Not shown on the page."
     },
     {
+      "type": "text",
+      "id": "counter_text",
+      "label": "Slide counter",
+      "default": "{n} / {total}",
+      "info": "{n} = this slide, {total} = number of slides.",
+      "show_if": {
+        "look": "caption"
+      }
+    },
+    {
       "type": "select",
       "id": "height",
       "label": "Height on desktop",
@@ -269,10 +279,24 @@
       "default": "Merino for every kind of morning"
     },
     {
+      "type": "text",
+      "id": "heading_mobile_1",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "A shorter headline for small screens. Blank: the same headline on phones."
+    },
+    {
       "type": "textarea",
       "id": "text_1",
       "label": "Text",
       "default": "Soft, breathable layers that keep you warm on the coast and cool in the office."
+    },
+    {
+      "type": "textarea",
+      "id": "text_mobile_1",
+      "label": "Text on phones (optional)",
+      "default": "",
+      "info": "Blank: the same text on phones."
     },
     {
       "type": "text",
@@ -417,10 +441,24 @@
       "default": "Build a wardrobe that lasts"
     },
     {
+      "type": "text",
+      "id": "heading_mobile_2",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "A shorter headline for small screens. Blank: the same headline on phones."
+    },
+    {
       "type": "textarea",
       "id": "text_2",
       "label": "Text",
       "default": "Timeless knits in oat, forest and charcoal. Made to mix, made to keep."
+    },
+    {
+      "type": "textarea",
+      "id": "text_mobile_2",
+      "label": "Text on phones (optional)",
+      "default": "",
+      "info": "Blank: the same text on phones."
     },
     {
       "type": "text",
@@ -564,10 +602,24 @@
       "default": "Everything for a slow Saturday"
     },
     {
+      "type": "text",
+      "id": "heading_mobile_3",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "A shorter headline for small screens. Blank: the same headline on phones."
+    },
+    {
       "type": "textarea",
       "id": "text_3",
       "label": "Text",
       "default": "Hoodie, joggers, beanie and socks: one cosy set, ready to wear."
+    },
+    {
+      "type": "textarea",
+      "id": "text_mobile_3",
+      "label": "Text on phones (optional)",
+      "default": "",
+      "info": "Blank: the same text on phones."
     },
     {
       "type": "text",
@@ -711,10 +763,24 @@
       "default": ""
     },
     {
+      "type": "text",
+      "id": "heading_mobile_4",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "A shorter headline for small screens. Blank: the same headline on phones."
+    },
+    {
       "type": "textarea",
       "id": "text_4",
       "label": "Text",
       "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "text_mobile_4",
+      "label": "Text on phones (optional)",
+      "default": "",
+      "info": "Blank: the same text on phones."
     },
     {
       "type": "text",
@@ -858,10 +924,24 @@
       "default": ""
     },
     {
+      "type": "text",
+      "id": "heading_mobile_5",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "A shorter headline for small screens. Blank: the same headline on phones."
+    },
+    {
       "type": "textarea",
       "id": "text_5",
       "label": "Text",
       "default": ""
+    },
+    {
+      "type": "textarea",
+      "id": "text_mobile_5",
+      "label": "Text on phones (optional)",
+      "default": "",
+      "info": "Blank: the same text on phones."
     },
     {
       "type": "text",
@@ -1002,9 +1082,23 @@
       "label": "Headline"
     },
     {
+      "type": "text",
+      "id": "heading_mobile_6",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "A shorter headline for small screens. Blank: the same headline on phones."
+    },
+    {
       "type": "textarea",
       "id": "text_6",
       "label": "Text"
+    },
+    {
+      "type": "textarea",
+      "id": "text_mobile_6",
+      "label": "Text on phones (optional)",
+      "default": "",
+      "info": "Blank: the same text on phones."
     },
     {
       "type": "text",
@@ -1141,9 +1235,23 @@
       "label": "Headline"
     },
     {
+      "type": "text",
+      "id": "heading_mobile_7",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "A shorter headline for small screens. Blank: the same headline on phones."
+    },
+    {
       "type": "textarea",
       "id": "text_7",
       "label": "Text"
+    },
+    {
+      "type": "textarea",
+      "id": "text_mobile_7",
+      "label": "Text on phones (optional)",
+      "default": "",
+      "info": "Blank: the same text on phones."
     },
     {
       "type": "text",
@@ -1280,9 +1388,23 @@
       "label": "Headline"
     },
     {
+      "type": "text",
+      "id": "heading_mobile_8",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "A shorter headline for small screens. Blank: the same headline on phones."
+    },
+    {
       "type": "textarea",
       "id": "text_8",
       "label": "Text"
+    },
+    {
+      "type": "textarea",
+      "id": "text_mobile_8",
+      "label": "Text on phones (optional)",
+      "default": "",
+      "info": "Blank: the same text on phones."
     },
     {
       "type": "text",
@@ -1419,9 +1541,23 @@
       "label": "Headline"
     },
     {
+      "type": "text",
+      "id": "heading_mobile_9",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "A shorter headline for small screens. Blank: the same headline on phones."
+    },
+    {
       "type": "textarea",
       "id": "text_9",
       "label": "Text"
+    },
+    {
+      "type": "textarea",
+      "id": "text_mobile_9",
+      "label": "Text on phones (optional)",
+      "default": "",
+      "info": "Blank: the same text on phones."
     },
     {
       "type": "text",
@@ -1558,9 +1694,23 @@
       "label": "Headline"
     },
     {
+      "type": "text",
+      "id": "heading_mobile_10",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "A shorter headline for small screens. Blank: the same headline on phones."
+    },
+    {
       "type": "textarea",
       "id": "text_10",
       "label": "Text"
+    },
+    {
+      "type": "textarea",
+      "id": "text_mobile_10",
+      "label": "Text on phones (optional)",
+      "default": "",
+      "info": "Blank: the same text on phones."
     },
     {
       "type": "text",
@@ -1697,9 +1847,23 @@
       "label": "Headline"
     },
     {
+      "type": "text",
+      "id": "heading_mobile_11",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "A shorter headline for small screens. Blank: the same headline on phones."
+    },
+    {
       "type": "textarea",
       "id": "text_11",
       "label": "Text"
+    },
+    {
+      "type": "textarea",
+      "id": "text_mobile_11",
+      "label": "Text on phones (optional)",
+      "default": "",
+      "info": "Blank: the same text on phones."
     },
     {
       "type": "text",
@@ -1836,9 +2000,23 @@
       "label": "Headline"
     },
     {
+      "type": "text",
+      "id": "heading_mobile_12",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "A shorter headline for small screens. Blank: the same headline on phones."
+    },
+    {
       "type": "textarea",
       "id": "text_12",
       "label": "Text"
+    },
+    {
+      "type": "textarea",
+      "id": "text_mobile_12",
+      "label": "Text on phones (optional)",
+      "default": "",
+      "info": "Blank: the same text on phones."
     },
     {
       "type": "text",

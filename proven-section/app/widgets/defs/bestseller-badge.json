@@ -107,6 +107,17 @@
       "default": "pill"
     },
     {
+      "type": "text",
+      "id": "separator",
+      "label": "Separator",
+      "default": "·",
+      "info": "Shown between the label and the text in the Subtle style. Blank: ·",
+      "show_if": {
+        "layout": "subtle",
+        "look": "classic"
+      }
+    },
+    {
       "type": "header",
       "content": "Style"
     },

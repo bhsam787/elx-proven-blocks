@@ -73,7 +73,7 @@
   --ps-off-bg: color-mix(in srgb, var(--ps-accent) 82%, #000);
 }
 .ps-off__tile::before {
-  content: "%";
+  content: var(--ps-off-wm, "%");
   position: absolute;
   top: -0.18em;
   right: 0.06em;

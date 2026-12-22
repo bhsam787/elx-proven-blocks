@@ -110,6 +110,15 @@
       "default": "popup"
     },
     {
+      "type": "text",
+      "id": "back_label",
+      "label": "Back button text",
+      "default": "Back",
+      "show_if": {
+        "detail_mode": "flip"
+      }
+    },
+    {
       "type": "select",
       "id": "media_style",
       "label": "Image style",
@@ -235,6 +244,15 @@
       "info": "Shown when this ingredient has no image."
     },
     {
+      "type": "text",
+      "id": "marker_1",
+      "label": "Number (optional)",
+      "info": "Index layout. Blank: 01, 02, 03…",
+      "show_if": {
+        "look": "index"
+      }
+    },
+    {
       "type": "header",
       "content": "Ingredient 2"
     },
@@ -323,6 +341,15 @@
       ],
       "default": "recycle",
       "info": "Shown when this ingredient has no image."
+    },
+    {
+      "type": "text",
+      "id": "marker_2",
+      "label": "Number (optional)",
+      "info": "Index layout. Blank: 01, 02, 03…",
+      "show_if": {
+        "look": "index"
+      }
     },
     {
       "type": "header",
@@ -415,6 +442,15 @@
       "info": "Shown when this ingredient has no image."
     },
     {
+      "type": "text",
+      "id": "marker_3",
+      "label": "Number (optional)",
+      "info": "Index layout. Blank: 01, 02, 03…",
+      "show_if": {
+        "look": "index"
+      }
+    },
+    {
       "type": "header",
       "content": "Ingredient 4"
     },
@@ -503,6 +539,15 @@
       ],
       "default": "recycle",
       "info": "Shown when this ingredient has no image."
+    },
+    {
+      "type": "text",
+      "id": "marker_4",
+      "label": "Number (optional)",
+      "info": "Index layout. Blank: 01, 02, 03…",
+      "show_if": {
+        "look": "index"
+      }
     },
     {
       "type": "header",
@@ -595,6 +640,15 @@
       "info": "Shown when this ingredient has no image."
     },
     {
+      "type": "text",
+      "id": "marker_5",
+      "label": "Number (optional)",
+      "info": "Index layout. Blank: 01, 02, 03…",
+      "show_if": {
+        "look": "index"
+      }
+    },
+    {
       "type": "header",
       "content": "Ingredient 6"
     },
@@ -683,6 +737,15 @@
       ],
       "default": "leaf",
       "info": "Shown when this ingredient has no image."
+    },
+    {
+      "type": "text",
+      "id": "marker_6",
+      "label": "Number (optional)",
+      "info": "Index layout. Blank: 01, 02, 03…",
+      "show_if": {
+        "look": "index"
+      }
     },
     {
       "type": "header",
@@ -775,6 +838,15 @@
       "info": "Shown when this ingredient has no image."
     },
     {
+      "type": "text",
+      "id": "marker_7",
+      "label": "Number (optional)",
+      "info": "Index layout. Blank: 01, 02, 03…",
+      "show_if": {
+        "look": "index"
+      }
+    },
+    {
       "type": "header",
       "content": "Ingredient 8"
     },
@@ -865,6 +937,15 @@
       "info": "Shown when this ingredient has no image."
     },
     {
+      "type": "text",
+      "id": "marker_8",
+      "label": "Number (optional)",
+      "info": "Index layout. Blank: 01, 02, 03…",
+      "show_if": {
+        "look": "index"
+      }
+    },
+    {
       "type": "header",
       "content": "Ingredient 9"
     },
@@ -949,6 +1030,15 @@
       ],
       "default": "leaf",
       "info": "Shown when this ingredient has no image."
+    },
+    {
+      "type": "text",
+      "id": "marker_9",
+      "label": "Number (optional)",
+      "info": "Index layout. Blank: 01, 02, 03…",
+      "show_if": {
+        "look": "index"
+      }
     },
     {
       "type": "header",
@@ -1037,6 +1127,15 @@
       "info": "Shown when this ingredient has no image."
     },
     {
+      "type": "text",
+      "id": "marker_10",
+      "label": "Number (optional)",
+      "info": "Index layout. Blank: 01, 02, 03…",
+      "show_if": {
+        "look": "index"
+      }
+    },
+    {
       "type": "header",
       "content": "Ingredient 11"
     },
@@ -1121,6 +1220,15 @@
       ],
       "default": "leaf",
       "info": "Shown when this ingredient has no image."
+    },
+    {
+      "type": "text",
+      "id": "marker_11",
+      "label": "Number (optional)",
+      "info": "Index layout. Blank: 01, 02, 03…",
+      "show_if": {
+        "look": "index"
+      }
     },
     {
       "type": "header",
@@ -1209,6 +1317,15 @@
       "info": "Shown when this ingredient has no image."
     },
     {
+      "type": "text",
+      "id": "marker_12",
+      "label": "Number (optional)",
+      "info": "Index layout. Blank: 01, 02, 03…",
+      "show_if": {
+        "look": "index"
+      }
+    },
+    {
       "type": "header",
       "content": "Free from"
     },
@@ -1217,6 +1334,38 @@
       "id": "free_label",
       "label": "Label",
       "default": "Free from"
+    },
+    {
+      "type": "select",
+      "id": "free_icon",
+      "label": "Free from icon",
+      "options": [
+        {
+          "value": "x",
+          "label": "Cross"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "drop",
+          "label": "Drop"
+        }
+      ],
+      "default": "x"
     },
     {
       "type": "text",

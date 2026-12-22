@@ -165,6 +165,16 @@
   letter-spacing: -0.04em;
   line-height: 1;
 }
+/* Numbering setting (01 default / 1 / none) and a per-item "Number" text. */
+.ps-benefits--numbered.ps-benefits--n-plain .ps-benefits__item::before {
+  content: counter(ps-ben);
+}
+.ps-benefits--numbered .ps-benefits__item[data-n]::before {
+  content: attr(data-n);
+}
+.ps-benefits--numbered.ps-benefits--n-none .ps-benefits__item:not([data-n])::before {
+  display: none;
+}
 .ps-benefits--numbered .ps-benefits__item > .ps-icon,
 .ps-benefits--numbered .ps-benefits__item > .ps-icon-badge {
   display: none;

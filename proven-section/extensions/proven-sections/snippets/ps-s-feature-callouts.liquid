@@ -23,11 +23,12 @@
         {%- capture x_key -%}x_{{ i }}{%- endcapture -%}
         {%- capture y_key -%}y_{{ i }}{%- endcapture -%}
         {%- capture d_key -%}text_{{ i }}{%- endcapture -%}
+        {%- capture mk -%}marker_{{ i }}{%- endcapture -%}
         {%- if s[t_key] != blank -%}
           {%- assign n = n | plus: 1 -%}
           <div class="ps-callouts__spot{% if s[x_key] > 55 %} is-flip{% endif %}" style="--x:{{ s[x_key] }}%;--y:{{ s[y_key] }}%" data-ps-spot>
             <button type="button" class="ps-callouts__dot" aria-expanded="false" data-ps-dot>
-              <span class="ps-visually-hidden">{{ s[t_key] }}</span><span aria-hidden="true">{{ n }}</span>
+              <span class="ps-visually-hidden">{{ s[t_key] }}</span><span aria-hidden="true">{{ s[mk] | default: n }}</span>
             </button>
             <div class="ps-callouts__tip" role="tooltip">
               <strong>{{ s[t_key] }}</strong>
@@ -46,10 +47,11 @@
         {%- for i in (1..12) -%}
           {%- capture t_key -%}title_{{ i }}{%- endcapture -%}
           {%- capture d_key -%}text_{{ i }}{%- endcapture -%}
+          {%- capture mk -%}marker_{{ i }}{%- endcapture -%}
           {%- if s[t_key] != blank -%}
             {%- assign n = n | plus: 1 -%}
             <li class="ps-callouts__item" data-ps-item="{{ i }}">
-              <span class="ps-callouts__num" aria-hidden="true">{{ n }}</span>
+              <span class="ps-callouts__num" aria-hidden="true"{% if s[mk] != blank %} data-c{% endif %}>{{ s[mk] | default: n }}</span>
               <span><strong>{{ s[t_key] }}</strong>{%- if s[d_key] != blank -%}<span class="ps-muted">{{ s[d_key] }}</span>{%- endif -%}</span>
             </li>
           {%- endif -%}

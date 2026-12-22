@@ -6,11 +6,19 @@
     const { s, ctx } = data;
     const esc = PS.esc;
     const items = [];
-    for (let i = 1; i <= 12; i++) {
-      const q = String(s[`question_${i}`] || "").trim();
-      const a = String(s[`answer_${i}`] || "").trim();
-      if (q && a) items.push({ q, a, t: String(s[`topic_${i}`] || "").trim() });
-    }
+    // Content source "Product metafield": proven.faq, one "Question | Answer" per line.
+    const mf = s.source === "mf" && String(ctx.product?.mf?.faq || "").trim();
+    if (mf)
+      mf.split(/\r?\n/).forEach((line, i) => {
+        const [q, ...a] = line.split("|");
+        if (q.trim()) items.push({ q: q.trim(), a: a.join("|").trim(), t: "", m: s[`marker_${i + 1}`] });
+      });
+    else
+      for (let i = 1; i <= 12; i++) {
+        const q = String(s[`question_${i}`] || "").trim();
+        const a = String(s[`answer_${i}`] || "").trim();
+        if (q && a) items.push({ q, a, t: String(s[`topic_${i}`] || "").trim(), m: s[`marker_${i}`] });
+      }
     if (!items.length) return;
     PS.tokens(el, s);
     const id = el.id || `ps-faq-${data.block}`;
@@ -51,6 +59,8 @@
     cl(s.align === "center" && s.head_position !== "side", "center");
     cl(s.columns === "2", "two");
     cl(s.image_position === "right", "img-right");
+    cl(s.numbering, `n-${s.numbering}`);
+    if (s.tile_symbol) el.style.setProperty("--ps-faq-q", JSON.stringify(String(s.tile_symbol)));
 
     const head =
       s.eyebrow || s.heading || s.subheading
@@ -84,15 +94,16 @@
     const list = el.querySelector(".ps-faq__list");
     const empty = el.querySelector(".ps-faq__empty");
     const status = empty.nextElementSibling;
+    const copyL = esc(s.copy_label || "Copy link");
     const nodes = items.map((m, i) => {
       const n = i + 1;
       const node = document.createElement("div");
       node.className = "ps-faq__item";
       node.id = `${id}-q${n}`;
-      node.innerHTML = `<h3 class="ps-faq__q"><button type="button" class="ps-faq__toggle" id="${id}-b${n}" aria-expanded="false" aria-controls="${id}-a${n}"><span class="ps-faq__qtext"></span><span class="ps-faq__icon">${icon}</span></button></h3><div class="ps-faq__panel" id="${id}-a${n}" role="region" aria-labelledby="${id}-b${n}"><div class="ps-faq__inner"><div class="ps-faq__a">${rich(
+      node.innerHTML = `<h3 class="ps-faq__q"><button type="button" class="ps-faq__toggle" id="${id}-b${n}"${m.m ? ` data-n="${esc(m.m)}"` : ""} aria-expanded="false" aria-controls="${id}-a${n}"><span class="ps-faq__qtext"></span><span class="ps-faq__icon">${icon}</span></button></h3><div class="ps-faq__panel" id="${id}-a${n}" role="region" aria-labelledby="${id}-b${n}"><div class="ps-faq__inner"><div class="ps-faq__a">${rich(
         m.a,
       )}</div>${
-        s.show_links ? `<button type="button" class="ps-faq__copy" data-n="${n}" aria-label="Copy a link to this answer">${linkIcon}<span>Copy link</span></button>` : ""
+        s.show_links ? `<button type="button" class="ps-faq__copy" data-n="${n}" aria-label="${copyL}">${linkIcon}<span>${copyL}</span></button>` : ""
       }</div></div>`;
       [node.btn, node.qtext] = node.querySelectorAll("button, span");
       node.panel = node.lastChild;
@@ -146,6 +157,23 @@
     if (s.first_open) set(nodes[0], true);
     draw();
 
+    // Edge fades on a topic row that scrolls sideways (RTL: scrollLeft runs 0 → -max, the sides swap).
+    const strip = el.querySelector(".ps-faq__topics");
+    if (strip) {
+      const fade = () => {
+        const max = strip.scrollWidth - strip.clientWidth;
+        const x = Math.abs(strip.scrollLeft);
+        const rtl = getComputedStyle(strip).direction === "rtl";
+        const before = x > 2;
+        const after = max > 2 && x < max - 2;
+        strip.classList.toggle("is-fade-l", rtl ? after : before);
+        strip.classList.toggle("is-fade-r", rtl ? before : after);
+      };
+      strip.addEventListener("scroll", fade, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(fade).observe(strip);
+      fade();
+    }
+
     const input = el.querySelector(".ps-faq__input");
     const reset = (t) => {
       topic = t;
@@ -159,8 +187,8 @@
         const url = `${location.href.split("#")[0]}#${id}-q${copy.dataset.n}`;
         const label = copy.lastChild;
         navigator.clipboard?.writeText(url).catch(() => {});
-        label.textContent = "Link copied";
-        return setTimeout(() => (label.textContent = "Copy link"), 1800);
+        label.textContent = s.copied_label || "Link copied";
+        return setTimeout(() => (label.textContent = s.copy_label || "Copy link"), 1800);
       }
       const btn = event.target.closest(".ps-faq__toggle");
       if (!btn) return;

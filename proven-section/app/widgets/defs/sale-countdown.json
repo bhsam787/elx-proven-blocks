@@ -44,6 +44,54 @@
     },
     {
       "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "clock"
+    },
+    {
+      "type": "select",
       "id": "mode",
       "label": "Countdown to",
       "options": [
@@ -64,6 +112,13 @@
       "label": "Ends at (shopper's local time)",
       "default": "2026-12-31 23:59",
       "info": "Format: YYYY-MM-DD HH:MM"
+    },
+    {
+      "type": "text",
+      "id": "start_at",
+      "label": "Starts at (shopper's local time, optional)",
+      "default": "",
+      "info": "Format: YYYY-MM-DD HH:MM. Before this the section shows nothing on your store. Blank: shown right away."
     },
     {
       "type": "select",
@@ -120,6 +175,26 @@
       "id": "seconds_label",
       "label": "Seconds label",
       "default": "Sec"
+    },
+    {
+      "type": "text",
+      "id": "short_units",
+      "label": "Short units in the message timer",
+      "default": "d h m",
+      "info": "Days, hours and minutes letters, separated by spaces. {timer} uses them while more than a day is left (2d 04h 12m).",
+      "show_if": {
+        "$text": "{timer}"
+      }
+    },
+    {
+      "type": "text",
+      "id": "separator",
+      "label": "Sign between the timer boxes",
+      "default": ":",
+      "info": "Blank: none.",
+      "show_if": {
+        "look": "tiles"
+      }
     },
     {
       "type": "paragraph",

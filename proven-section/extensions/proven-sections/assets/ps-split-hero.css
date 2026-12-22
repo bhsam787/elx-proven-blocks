@@ -206,7 +206,7 @@
   border-radius: calc(var(--ps-radius) * 0.75);
 }
 .ps-hro.ps-look--versus .ps-hro__panel + .ps-hro__panel::before {
-  content: "or";
+  content: var(--ps-hro-or, "or");
   position: absolute;
   top: 50%;
   left: 0;
@@ -406,4 +406,33 @@
     width: calc(50% - 5px);
   }
   .ps-hro--many.ps-look--versus .ps-hro__panel + .ps-hro__panel::before { display: none; }
+}
+/* Numbering (Rows, Arch): style + per-panel numbers ("Number (optional)"). */
+.ps-hro.ps-hro--n-plain.ps-look--rows .ps-hro__copy::before,
+.ps-hro.ps-hro--n-plain.ps-look--arch .ps-hro__panel::before {
+  content: counter(ps-hro);
+}
+.ps-hro.ps-hro--n-none.ps-look--rows .ps-hro__copy::before,
+.ps-hro.ps-hro--n-none.ps-look--arch .ps-hro__panel::before {
+  content: none;
+}
+.ps-hro.ps-look--rows .ps-hro__copy[data-m]::before,
+.ps-hro.ps-look--arch .ps-hro__panel[data-m]::before {
+  content: attr(data-m);
+}
+/* "Word between the panels" left blank. */
+.ps-hro.ps-look--versus.ps-hro--no-or .ps-hro__panel + .ps-hro__panel::before {
+  display: none;
+}
+/* Optional phone-only headline / line. */
+.ps-hro .ps-pm {
+  display: none;
+}
+@media (max-width: 749px) {
+  .ps-hro .ps-pd {
+    display: none;
+  }
+  .ps-hro .ps-pm {
+    display: inline;
+  }
 }

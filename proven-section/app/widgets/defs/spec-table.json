@@ -155,6 +155,23 @@
       "content": "Product data"
     },
     {
+      "type": "select",
+      "id": "source",
+      "label": "Content source",
+      "options": [
+        {
+          "value": "settings",
+          "label": "These settings"
+        },
+        {
+          "value": "mf",
+          "label": "Product metafield when the product has one"
+        }
+      ],
+      "default": "settings",
+      "info": "To use it: Shopify admin → Settings → Custom data → Products → Add definition, namespace and key proven.specs, type Multi-line text. On each product write one spec per line as \"Label | Value\" (a line without | is a label with no value). Products without a value show the rows below."
+    },
+    {
       "type": "paragraph",
       "content": "Rows can read a product metafield in the proven namespace: type its key (e.g. material for proven.material) in the row's Metafield field. When the product has it, its value replaces the row's typed value; empty rows are hidden. For a whole table per product, add a JSON metafield proven.specs: [{\"group\": \"Material\", \"label\": \"Fabric\", \"value\": \"Cotton\", \"unit\": \"\"}]. It replaces the rows below on that product."
     },

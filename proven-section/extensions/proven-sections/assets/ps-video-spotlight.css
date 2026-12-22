@@ -452,3 +452,16 @@ button.ps-video__play:hover {
   background: var(--ps-soft);
   color: var(--ps-accent);
 }
+/* "No icon" bullets (outside the numbered Reel look). */
+.ps-video:not(.ps-video--reel) .ps-video__points .ps-icon-badge:empty,
+.ps-video--n-icon .ps-video__points .ps-icon-badge:empty {
+  display: none;
+}
+/* Reel look with "Bullet markers: Bullet icon". */
+.ps-video--reel.ps-video--n-icon .ps-video__points .ps-icon-badge::before {
+  content: none;
+}
+.ps-video--reel.ps-video--n-icon .ps-video__points .ps-icon {
+  display: block;
+  color: inherit;
+}

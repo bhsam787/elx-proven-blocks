@@ -30,7 +30,7 @@
     const cards = [];
     for (let i = 1; i <= 12; i++) {
       const name = String(s[`name_${i}`] || "").trim();
-      if (name) cards.push({ name, benefit: s[`benefit_${i}`] || "", detail: String(s[`detail_${i}`] || "").trim(), amount: s.show_amount !== false ? s[`amount_${i}`] || "" : "", img: s[`image_${i}`], icon: s[`icon_${i}`] });
+      if (name) cards.push({ name, benefit: s[`benefit_${i}`] || "", detail: String(s[`detail_${i}`] || "").trim(), amount: s.show_amount !== false ? s[`amount_${i}`] || "" : "", img: s[`image_${i}`], icon: s[`icon_${i}`], num: String(s[`marker_${i}`] || "").trim() });
     }
     const facts = [];
     for (let i = 1; i <= 12; i++) {
@@ -76,7 +76,7 @@
       if (has && mode === "flip")
         return `<div${k("card ~flip")}><div${k("face")}>${front}</div><div${k("face ~back")} id="${id}" aria-hidden="true">${top(c, "p")}<p${k("detail")}>${esc(
           c.detail,
-        )}</p><button type="button"${k("flipback")} data-i="${i}" tabindex="-1">${ico("back", "plus")}<span>Back</span></button></div></div>`;
+        )}</p><button type="button"${k("flipback")} data-i="${i}" tabindex="-1">${ico("back", "plus")}<span>${esc(s.back_label ?? "Back")}</span></button></div></div>`;
       return `<div${k(`card${has ? "" : " ~card--plain"}`)}>${front}</div>`;
     };
 
@@ -88,7 +88,7 @@
         : "";
     const chips = free.length
       ? `<div${k("free")}>${s.free_label ? `<span${k("freelabel")}>${esc(s.free_label)}</span>` : ""}<ul${k("chips")} role="list">${free
-          .map((f) => `<li${k("chip")}>${ico("x", "chipicon")}${esc(f)}</li>`)
+          .map((f) => `<li${k("chip")}>${ico(s.free_icon || "x", "chipicon")}${esc(f)}</li>`)
           .join("")}</ul></div>`
       : "";
     const dv = facts.some((f) => f[2]);
@@ -106,7 +106,7 @@
       : "";
 
     el.innerHTML = `<div${k("wrap ps-surface")}>${head}${
-      cards.length ? `<ul${k("list")} role="list">${cards.map((c, i) => `<li${k("item")}>${card(c, i)}</li>`).join("")}</ul>` : ""
+      cards.length ? `<ul${k("list")} role="list">${cards.map((c, i) => `<li${k("item")}${c.num ? ` data-n="${esc(c.num)}"` : ""}>${card(c, i)}</li>`).join("")}</ul>` : ""
     }${chips}${list || table ? `<div${k(`foot${list && table ? " ~foot--two" : ""}`)}>${list}${table}</div>` : ""}</div>`;
 
     const wrap = el.firstElementChild;

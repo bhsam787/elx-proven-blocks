@@ -30,6 +30,30 @@
       "default": "classic"
     },
     {
+      "type": "select",
+      "id": "numbering",
+      "label": "Numbering",
+      "options": [
+        {
+          "value": "01",
+          "label": "01, 02, 03"
+        },
+        {
+          "value": "1",
+          "label": "1, 2, 3"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "01",
+      "info": "The big number in front of each post.",
+      "show_if": {
+        "look": "numbered"
+      }
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",
@@ -173,6 +197,22 @@
       "id": "show_read_time",
       "label": "Reading time",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "read_time_label",
+      "label": "Reading time text",
+      "default": "{minutes} min read",
+      "info": "{minutes} is the reading time.",
+      "show_if": {
+        "show_read_time": true
+      }
+    },
+    {
+      "type": "text",
+      "id": "meta_separator",
+      "label": "Between date, author and reading time",
+      "default": "·"
     },
     {
       "type": "checkbox",

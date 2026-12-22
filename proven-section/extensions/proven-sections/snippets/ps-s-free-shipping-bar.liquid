@@ -11,6 +11,7 @@ assign unlocked = false
 if remaining <= 0
 assign unlocked = true
 endif
+assign ic = s.icon | default: 'truck'
 assign currency = cart.currency.iso_code | default: shop.currency
 assign amount_html = remaining | money | prepend: '<strong data-ps-ship-amount>' | append: '</strong>'
 assign threshold_html = threshold_cents | money | prepend: '<strong>' | append: '</strong>'
@@ -29,7 +30,7 @@ assign threshold_html = threshold_cents | money | prepend: '<strong>' | append: 
 >
   <div class="ps-ship__box ps-surface{% if s.show_border %} ps-surface--bordered{% endif %}">
   <div class="ps-ship__top">
-  {%- if s.show_icon -%}<span class="ps-icon-badge ps-ship__badge">{% render 'ps-icon', name: 'truck' %}</span>{%- endif -%}
+  {%- if s.show_icon -%}<span class="ps-icon-badge ps-ship__badge">{% render 'ps-icon', name: ic %}</span>{%- endif -%}
   <div class="ps-ship__copy" aria-live="polite">
   <p class="ps-ship__msg ps-ship__msg--progress" data-template="{{ s.progress_message | escape }}">{%- assign ps_tok = '{amount}' -%}{{ s.progress_message | escape | replace: ps_tok, amount_html }}</p>
   <p class="ps-ship__msg ps-ship__msg--empty">{%- assign ps_tok = '{threshold}' -%}{{ s.empty_message | escape | replace: ps_tok, threshold_html }}</p>

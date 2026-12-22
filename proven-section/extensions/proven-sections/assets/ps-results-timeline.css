@@ -527,3 +527,8 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
+.ps-tml__dot .ps-icon--img {
+  width: 58%;
+  height: 58%;
+  object-fit: contain;
+}

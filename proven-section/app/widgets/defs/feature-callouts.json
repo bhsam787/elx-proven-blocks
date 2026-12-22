@@ -85,6 +85,12 @@
       "default": "Breathable, temperature-regulating and naturally odour-resistant."
     },
     {
+      "type": "text",
+      "id": "marker_1",
+      "label": "Dot label",
+      "info": "1–2 characters shown on the dot and in the list. Blank: automatic number."
+    },
+    {
       "type": "range",
       "id": "x_1",
       "label": "Dot position from left",
@@ -119,6 +125,12 @@
       "id": "text_2",
       "label": "Text",
       "default": "Double-stitched where it matters, for years of everyday wear."
+    },
+    {
+      "type": "text",
+      "id": "marker_2",
+      "label": "Dot label",
+      "info": "1–2 characters shown on the dot and in the list. Blank: automatic number."
     },
     {
       "type": "range",
@@ -157,6 +169,12 @@
       "default": "A zip pocket that keeps your phone and keys secure."
     },
     {
+      "type": "text",
+      "id": "marker_3",
+      "label": "Dot label",
+      "info": "1–2 characters shown on the dot and in the list. Blank: automatic number."
+    },
+    {
       "type": "range",
       "id": "x_3",
       "label": "Dot position from left",
@@ -193,6 +211,12 @@
       "default": "Stay in place and keep their shape, wash after wash."
     },
     {
+      "type": "text",
+      "id": "marker_4",
+      "label": "Dot label",
+      "info": "1–2 characters shown on the dot and in the list. Blank: automatic number."
+    },
+    {
       "type": "range",
       "id": "x_4",
       "label": "Dot position from left",
@@ -225,6 +249,12 @@
       "type": "text",
       "id": "text_5",
       "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "marker_5",
+      "label": "Dot label",
+      "info": "1–2 characters shown on the dot and in the list. Blank: automatic number."
     },
     {
       "type": "range",
@@ -261,6 +291,12 @@
       "label": "Text"
     },
     {
+      "type": "text",
+      "id": "marker_6",
+      "label": "Dot label",
+      "info": "1–2 characters shown on the dot and in the list. Blank: automatic number."
+    },
+    {
       "type": "range",
       "id": "x_6",
       "label": "Dot position from left",
@@ -293,6 +329,12 @@
       "type": "text",
       "id": "text_7",
       "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "marker_7",
+      "label": "Dot label",
+      "info": "1–2 characters shown on the dot and in the list. Blank: automatic number."
     },
     {
       "type": "range",
@@ -329,6 +371,12 @@
       "label": "Text"
     },
     {
+      "type": "text",
+      "id": "marker_8",
+      "label": "Dot label",
+      "info": "1–2 characters shown on the dot and in the list. Blank: automatic number."
+    },
+    {
       "type": "range",
       "id": "x_8",
       "label": "Dot position from left",
@@ -361,6 +409,12 @@
       "type": "text",
       "id": "text_9",
       "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "marker_9",
+      "label": "Dot label",
+      "info": "1–2 characters shown on the dot and in the list. Blank: automatic number."
     },
     {
       "type": "range",
@@ -397,6 +451,12 @@
       "label": "Text"
     },
     {
+      "type": "text",
+      "id": "marker_10",
+      "label": "Dot label",
+      "info": "1–2 characters shown on the dot and in the list. Blank: automatic number."
+    },
+    {
       "type": "range",
       "id": "x_10",
       "label": "Dot position from left",
@@ -431,6 +491,12 @@
       "label": "Text"
     },
     {
+      "type": "text",
+      "id": "marker_11",
+      "label": "Dot label",
+      "info": "1–2 characters shown on the dot and in the list. Blank: automatic number."
+    },
+    {
       "type": "range",
       "id": "x_11",
       "label": "Dot position from left",
@@ -463,6 +529,12 @@
       "type": "text",
       "id": "text_12",
       "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "marker_12",
+      "label": "Dot label",
+      "info": "1–2 characters shown on the dot and in the list. Blank: automatic number."
     },
     {
       "type": "range",

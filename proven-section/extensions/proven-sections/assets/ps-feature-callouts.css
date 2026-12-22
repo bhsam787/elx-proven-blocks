@@ -452,7 +452,8 @@
 .ps-callouts--row .ps-callouts__num::before {
   content: "0";
 }
-.ps-callouts--row .ps-callouts__item:nth-child(n + 10) .ps-callouts__num::before {
+.ps-callouts--row .ps-callouts__item:nth-child(n + 10) .ps-callouts__num::before,
+.ps-callouts--row .ps-callouts__num[data-c]::before {
   content: none;
 }
 @container (min-width: 750px) {

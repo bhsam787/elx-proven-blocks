@@ -19,12 +19,18 @@
       try {
         list = JSON.parse(list);
       } catch {
-        list = null;
+        list = list.trim();
       }
     }
     let rows = Array.isArray(list)
       ? list.map((r) => ({ g: text(r.group), l: text(r.label || r.name), v: text(r.value), u: text(r.unit) }))
-      : [];
+      : // Content source "Product metafield": proven.specs as multi-line text, one "Label | Value" per line.
+        s.source === "mf" && typeof list === "string"
+        ? list.split(/\r?\n/).map((line) => {
+            const [l, ...v] = line.split("|");
+            return { g: "", l: l.trim(), v: v.join("|").trim() || " ", u: "" };
+          })
+        : [];
     if (!rows.length)
       for (let i = 1; i <= 12; i++) {
         const key = text(s[`metafield_${i}`]).replace(/^proven\./, "");

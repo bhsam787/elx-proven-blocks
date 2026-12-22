@@ -37,6 +37,49 @@
     },
     {
       "type": "select",
+      "id": "heading_icon",
+      "label": "Heading icon",
+      "options": [
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "lock",
+      "show_if": {
+        "heading": "$set"
+      }
+    },
+    {
+      "type": "select",
       "id": "layout",
       "label": "Arrangement",
       "options": [
@@ -184,6 +227,13 @@
       "default": "SSL-encrypted payment"
     },
     {
+      "type": "url",
+      "id": "point_link_1",
+      "label": "Point 1: link (optional)",
+      "default": "",
+      "info": "E.g. your shipping or returns policy page. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Point 2"
     },
@@ -292,6 +342,13 @@
       "id": "point_2",
       "label": "Point 2: text (blank: hidden)",
       "default": "30-day free returns"
+    },
+    {
+      "type": "url",
+      "id": "point_link_2",
+      "label": "Point 2: link (optional)",
+      "default": "",
+      "info": "E.g. your shipping or returns policy page. Blank: plain text."
     },
     {
       "type": "header",
@@ -404,6 +461,13 @@
       "default": "2-year warranty"
     },
     {
+      "type": "url",
+      "id": "point_link_3",
+      "label": "Point 3: link (optional)",
+      "default": "",
+      "info": "E.g. your shipping or returns policy page. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Point 4"
     },
@@ -511,6 +575,13 @@
       "type": "text",
       "id": "point_4",
       "label": "Point 3: text (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "point_link_4",
+      "label": "Point 4: link (optional)",
+      "default": "",
+      "info": "E.g. your shipping or returns policy page. Blank: plain text."
     },
     {
       "type": "header",
@@ -622,6 +693,13 @@
       "label": "Point 3: text (blank: hidden)"
     },
     {
+      "type": "url",
+      "id": "point_link_5",
+      "label": "Point 5: link (optional)",
+      "default": "",
+      "info": "E.g. your shipping or returns policy page. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Point 6"
     },
@@ -729,6 +807,13 @@
       "type": "text",
       "id": "point_6",
       "label": "Point 3: text (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "point_link_6",
+      "label": "Point 6: link (optional)",
+      "default": "",
+      "info": "E.g. your shipping or returns policy page. Blank: plain text."
     },
     {
       "type": "header",
@@ -840,6 +925,13 @@
       "label": "Point 3: text (blank: hidden)"
     },
     {
+      "type": "url",
+      "id": "point_link_7",
+      "label": "Point 7: link (optional)",
+      "default": "",
+      "info": "E.g. your shipping or returns policy page. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Point 8"
     },
@@ -947,6 +1039,13 @@
       "type": "text",
       "id": "point_8",
       "label": "Point 3: text (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "point_link_8",
+      "label": "Point 8: link (optional)",
+      "default": "",
+      "info": "E.g. your shipping or returns policy page. Blank: plain text."
     },
     {
       "type": "header",
@@ -1058,6 +1157,13 @@
       "label": "Point 3: text (blank: hidden)"
     },
     {
+      "type": "url",
+      "id": "point_link_9",
+      "label": "Point 9: link (optional)",
+      "default": "",
+      "info": "E.g. your shipping or returns policy page. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Point 10"
     },
@@ -1165,6 +1271,13 @@
       "type": "text",
       "id": "point_10",
       "label": "Point 3: text (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "point_link_10",
+      "label": "Point 10: link (optional)",
+      "default": "",
+      "info": "E.g. your shipping or returns policy page. Blank: plain text."
     },
     {
       "type": "header",
@@ -1276,6 +1389,13 @@
       "label": "Point 3: text (blank: hidden)"
     },
     {
+      "type": "url",
+      "id": "point_link_11",
+      "label": "Point 11: link (optional)",
+      "default": "",
+      "info": "E.g. your shipping or returns policy page. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Point 12"
     },
@@ -1383,6 +1503,13 @@
       "type": "text",
       "id": "point_12",
       "label": "Point 3: text (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "point_link_12",
+      "label": "Point 12: link (optional)",
+      "default": "",
+      "info": "E.g. your shipping or returns policy page. Blank: plain text."
     },
     {
       "type": "header",

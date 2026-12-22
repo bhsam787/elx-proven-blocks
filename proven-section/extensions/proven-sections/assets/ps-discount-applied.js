@@ -69,11 +69,19 @@
       code,
       offer: listed ? offers[upper] : s.fallback_offer || "your discount applies",
     }).replace(PS.esc(code), `<b class="ps-dsc__code">${PS.esc(code)}</b>`);
+    const ICONS = {
+      tag: '<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+      gift: '<rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5S10.8 4 8.3 4a2.2 2.2 0 0 0 0 4.5H12M12 8.5S13.2 4 15.7 4a2.2 2.2 0 0 1 0 4.5H12"/>',
+      sparkle: '<path d="M12 3c.7 4.6 2.6 6.6 7 7.3v.1c-4.4.7-6.3 2.7-7 7.3h-.1c-.7-4.6-2.6-6.6-7-7.3v-.1c4.4-.7 6.4-2.7 7-7.3Z"/>',
+      check: '<path d="M5 12.5l4.2 4.2L19 7"/>',
+    };
+    const iconName = s.icon || "tag";
+    const icon = PS.iconImg(iconName) || (ICONS[iconName] ? `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[iconName]}</svg>` : "");
     const toast = s.style === "toast";
     const target = toast && !PS.preview ? PS.portal(el, `ps-dsc ps-dsc--toast${s.look ? ` ps-look--${s.look}` : ""}`) : el;
     if (toast) el.classList.add("ps-dsc--toast");
     target.innerHTML = `<div class="ps-dsc__bar${fresh || instant ? " is-new" : ""}" role="status">
-<span class="ps-dsc__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+${icon ? `<span class="ps-dsc__icon" aria-hidden="true">${icon}</span>` : ""}
 <p class="ps-dsc__text">${message}</p>
 <button type="button" class="ps-dsc__x" aria-label="${PS.esc(s.close_label || "Close")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
     const bar = target.querySelector(".ps-dsc__bar");

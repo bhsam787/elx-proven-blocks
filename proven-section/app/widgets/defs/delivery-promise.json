@@ -30,11 +30,129 @@
       "default": "classic"
     },
     {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "truck"
+    },
+    {
       "type": "text",
       "id": "message",
       "label": "Message",
       "default": "Order within {countdown} and get it {date}",
       "info": "{countdown}: time left to order today. {date}: the delivery date range."
+    },
+    {
+      "type": "text",
+      "id": "time_format",
+      "label": "Time left (under a day)",
+      "default": "{h}h {m}m",
+      "info": "How {countdown} reads. {h}: hours, {m}: minutes. Blank: {h}h {m}m",
+      "show_if": {
+        "$text": "{countdown}"
+      }
+    },
+    {
+      "type": "text",
+      "id": "days_format",
+      "label": "Time left (a day or more)",
+      "default": "{d}d {h}h",
+      "info": "{d}: days, {h}: hours. Blank: {d}d {h}h",
+      "show_if": {
+        "$text": "{countdown}"
+      }
+    },
+    {
+      "type": "text",
+      "id": "range_format",
+      "label": "Date range",
+      "default": "{first} – {last}",
+      "info": "How {date} reads when delivery takes a range of days. {first}, {last}: the dates. Blank: {first} – {last}",
+      "show_if": {
+        "$text": "{date}"
+      }
     },
     {
       "type": "text",

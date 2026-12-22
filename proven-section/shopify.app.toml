@@ -1,13 +1,13 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-client_id = "4f4fd84ae69c927d38ad4c5070f85499"
+client_id = "dbd5f2948e062b428ddc135c30349c68"
 application_url = "https://example.com"
 embedded = true
 name = "ELX - Proven Section"
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "read_products,read_themes,read_locales,write_pixels,read_customer_events"
+scopes = "read_products,read_themes,read_locales,write_pixels,read_customer_events,write_discounts"
 # Asked for in the editor ("Show my real menu"), so the header menu in previews matches the store.
 optional_scopes = ["read_online_store_navigation", "write_files"]
 

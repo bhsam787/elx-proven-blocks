@@ -234,6 +234,9 @@
   font-weight: 800;
   letter-spacing: 0.04em;
 }
+.ps-compare--versus .ps-compare__row--head .ps-compare__feature[data-vs]::after {
+  content: attr(data-vs);
+}
 .ps-compare--versus .ps-compare__row--head .ps-compare__col--us strong {
   font-size: 1.2em;
 }

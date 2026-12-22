@@ -685,6 +685,8 @@
   font-size: 0.85em;
   font-weight: 750;
 }
+.ps-fnd.ps-look--panel.ps-num--1 .ps-fnd__answer::before { content: counter(ps-fnd-a); }
+.ps-fnd.ps-look--panel.ps-num--none .ps-fnd__answer::before { content: none; }
 .ps-fnd.ps-look--panel .ps-fnd__answer > span {
   flex: 1;
   min-width: 0;
