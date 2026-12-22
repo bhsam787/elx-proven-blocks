@@ -9,6 +9,10 @@
  * Products are always empty: the merchant picks them after choosing a template
  * (the admin fills sample products in for the gallery previews). No template
  * sets a countdown, a stock count or a "sold out" tier.
+ *
+ * One template per look: when two templates looked alike, the one with the
+ * higher measured lift was kept (proven ones sorted by their best lift).
+ * Mix & match stays next to the Pick-more box (a different offer, user's call).
  */
 import { BUNDLE_SCHEMA, type Bundle, type BundleDesign, type BundleKind, type Tier } from "./types";
 
@@ -65,24 +69,25 @@ export function bundleTemplates(): BundleTemplate[] {
   return [
     /* ---------------------------------------------------------------- proven */
     {
-      id: "pack-cards",
-      name: "Pack cards",
-      tagline: "Every pack on its own card, with the price per item and the saving in money.",
+      id: "step-up",
+      name: "Small step up",
+      tagline: "The middle pack is picked, and each bigger pack shows how little more it costs.",
       kind: "tiers",
       group: "proven",
       proven: [
+        "+12.93% · Showing only the small price step up to the bigger size (fitness equipment)",
         "+11.1% · Pack tiles with the price per item instead of a dropdown (pet health)",
         "Tier cards instead of a dropdown won 8 tests at 5 brands, up to +11.1% revenue per visitor",
-        "Showing the saving as a minus amount beat “Save $X” twice (supplements, two markets)",
+        "+4.20% · Middle option preselected, with what's inside each option (food & drink)",
       ],
-      bestFor: "Supplements, pet care, basics: anything people buy more than one of",
+      bestFor: "Sizes or pack counts where the bigger one is the better deal",
       bundle: {
-        ...base("tiers", "Pack cards", "pack-cards"),
-        copy: { heading: "Choose your pack" },
+        ...base("tiers", "Small step up", "step-up", { showUpgrade: true }),
+        copy: { heading: "How many do you need?" },
         tiers: [
-          tier("t1", 1, 0, "1 pack", { subtitle: "{unit} each" }),
-          tier("t2", 2, 10, "2 packs", { subtitle: "{unit} each", badge: "Most popular", preselect: true }),
-          tier("t3", 3, 15, "3 packs", { subtitle: "{unit} each" }),
+          tier("t1", 1, 0, "Starter", { subtitle: "1 item · {total}" }),
+          tier("t2", 2, 10, "Duo", { subtitle: "2 items · {unit} each", preselect: true }),
+          tier("t3", 4, 20, "Family", { subtitle: "4 items · {unit} each · you save {saved}" }),
         ],
       },
     },
@@ -105,27 +110,6 @@ export function bundleTemplates(): BundleTemplate[] {
           tier("t2", 2, 3, "2 packs", { subtitle: "{unit} per pack" }),
           tier("t3", 3, 6, "3 packs", { subtitle: "{unit} per pack", preselect: true }),
           tier("t4", 4, 7.5, "4 packs", { subtitle: "{unit} per pack" }),
-        ],
-      },
-    },
-    {
-      id: "step-up",
-      name: "Small step up",
-      tagline: "The middle pack is picked, and each bigger pack shows how little more it costs.",
-      kind: "tiers",
-      group: "proven",
-      proven: [
-        "+12.93% · Showing only the small price step up to the bigger size (fitness equipment)",
-        "+4.20% · Middle option preselected, with what's inside each option (food & drink)",
-      ],
-      bestFor: "Sizes or pack counts where the bigger one is the better deal",
-      bundle: {
-        ...base("tiers", "Small step up", "step-up"),
-        copy: { heading: "How many do you need?" },
-        tiers: [
-          tier("t1", 1, 0, "Starter", { subtitle: "1 item · {total}" }),
-          tier("t2", 2, 10, "Duo", { subtitle: "2 items · {unit} each", preselect: true }),
-          tier("t3", 4, 20, "Family", { subtitle: "4 items · {unit} each · you save {saved}" }),
         ],
       },
     },
@@ -186,39 +170,8 @@ export function bundleTemplates(): BundleTemplate[] {
         bxgy: { buy: { productIds: [], qty: 1 }, get: { productIds: [], qty: 1, deal: { type: "percent", value: 20 } }, repeat: true },
       },
     },
-    {
-      id: "gift-pack",
-      name: "Gift with the big pack",
-      tagline: "Pack cards where the largest pack comes with a free gift you choose.",
-      kind: "tiers",
-      group: "proven",
-      proven: ["Free gifts at a goal won 7 tests at 4 brands (median +3.3%)", "+11.1% · Pack tiles with the price per item (pet health)"],
-      bestFor: "Beauty, care, supplements with a sample or accessory to give",
-      bundle: {
-        ...base("tiers", "Gift with the big pack", "gift-pack"),
-        copy: { heading: "Pick your bundle" },
-        tiers: [
-          tier("t1", 1, 0, "1 item", { subtitle: "{unit} each" }),
-          tier("t2", 2, 10, "2 items", { subtitle: "{unit} each · save {saved}", preselect: true }),
-          tier("t3", 3, 15, "3 items + gift", { subtitle: "{unit} each · free gift included", badge: "Best value" }),
-        ],
-      },
-    },
 
     /* ----------------------------------------------------------------- style */
-    {
-      id: "compact-list",
-      name: "Compact list",
-      tagline: "A slim radio list that fits small buy boxes.",
-      kind: "tiers",
-      group: "style",
-      bestFor: "Busy product pages and themes with a narrow buy box",
-      bundle: {
-        ...base("tiers", "Compact list", "compact-list", { layout: "compact", showImages: false, radius: 8 }),
-        copy: { heading: "Buy more, save more" },
-        tiers: [tier("t1", 1, 0, "1 item"), tier("t2", 2, 10, "2 items", { preselect: true }), tier("t3", 3, 15, "3 items")],
-      },
-    },
     {
       id: "grid-tiles",
       name: "Night tiles",
@@ -242,63 +195,20 @@ export function bundleTemplates(): BundleTemplate[] {
       },
     },
     {
-      id: "free-shipping-packs",
-      name: "Free shipping packs",
-      tagline: "Bigger packs ship free, shown as a quiet note on the card.",
-      kind: "tiers",
-      group: "style",
-      bestFor: "Low-priced products under your free-shipping goal",
-      bundle: {
-        ...base("tiers", "Free shipping packs", "free-shipping-packs", { layout: "list", accent: "#29845a" }),
-        copy: { heading: "Choose a pack" },
-        tiers: [
-          tier("t1", 1, 0, "1 item", { subtitle: "{unit} each" }),
-          tier("t2", 2, 5, "2 items", { subtitle: "Free shipping", freeShipping: true, preselect: true }),
-          tier("t3", 3, 10, "3 items", { subtitle: "Free shipping", freeShipping: true }),
-        ],
-      },
-    },
-    {
-      id: "bogo",
-      name: "Buy 2, get 1 free",
-      tagline: "The classic: every third one is free, again and again.",
-      kind: "bxgy",
-      group: "style",
-      bestFor: "Socks, snacks, cosmetics: low-cost items",
-      bundle: {
-        ...base("bxgy", "Buy 2, get 1 free", "bogo", { layout: "cards", savingAs: "percent" }),
-        copy: { heading: "Buy 2, get 1 free", done: "Your free one is in the cart" },
-        bxgy: { buy: { productIds: [], qty: 2 }, get: { productIds: [], qty: 1, deal: { type: "percent", value: 100 } }, repeat: true },
-      },
-    },
-    {
-      id: "fbt",
-      name: "Frequently bought together",
-      tagline: "Ticked boxes the shopper can untick, with one total and one button.",
-      kind: "set",
-      group: "style",
-      bestFor: "Products with obvious companions (refills, cases, care)",
-      bundle: {
-        ...base("set", "Frequently bought together", "fbt", { layout: "list", showUnitPrice: false }),
-        copy: { heading: "Frequently bought together" },
-        items: [],
-        deal: { type: "percent", value: 5 },
-        tiers: [tier("set", 1, 5, "Together")],
-      },
-    },
-    {
+      // Kept apart from the Pick-more box (user, 2026-12-20): any mix from a collection, a price ladder
+      // that keeps going (3 / 6 / 9), no fixed box size to fill.
       id: "mix-match",
-      name: "Mix & match sizes",
-      tagline: "A box with three sizes: the more you pick, the more everything costs less.",
+      name: "Mix & match",
+      tagline: "Pick any mix: the more you pick, the less every item costs.",
       kind: "box",
       group: "style",
-      bestFor: "Collections of similar products (flavours, scents, colours)",
+      bestFor: "Flavours, scents, colours: a collection people mix",
       bundle: {
-        ...base("box", "Mix & match sizes", "mix-match", { layout: "grid", radius: 16, accent: "#8051ff" }),
+        ...base("box", "Mix & match", "mix-match", { layout: "grid", radius: 16, accent: "#8051ff" }),
         copy: { heading: "Mix & match", progress: "Add {left} more to save", done: "Best price unlocked" },
         box: {
           steps: [{ id: "s1", title: "Pick any", productIds: [], min: 0, max: 0 }],
-          tiers: [tier("b3", 3, 5, "3 items"), tier("b6", 6, 10, "6 items"), tier("b9", 9, 15, "9 items", { preselect: true })],
+          tiers: [tier("b3", 3, 5, "3 items"), tier("b6", 6, 10, "6 items"), tier("b9", 9, 15, "9 items")],
         },
       },
     },

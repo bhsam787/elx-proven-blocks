@@ -3,6 +3,7 @@
  * preview compile, proof notes). Server code lives in `app/services/bundles.server.ts`
  * (engine) and `app/bundles/products.server.ts`.
  */
+import { bakeDesign } from "./style";
 import type { Bundle, BundleKind, CompiledBundle, Deal, Tier } from "../../packages/bundle-core/src/types";
 import type { PreviewProduct } from "../../packages/bundle-renderer/src/preview";
 
@@ -168,7 +169,9 @@ export function compileForPreview(bundle: Bundle, code: string, locale?: string)
   const t = locale ? translations?.[locale] : undefined;
   const copy = t?.copy ? { ...rest.copy, ...Object.fromEntries(Object.entries(t.copy).filter(([, value]) => value)) } : rest.copy;
   const local = (list: Tier[] | undefined) => (t?.tiers && list ? list.map((tier) => ({ ...tier, ...clean(t.tiers?.[tier.id]) })) : list);
-  return { ...rest, copy, tiers: local(rest.tiers), box: rest.box ? { ...rest.box, tiers: local(rest.box.tiers) ?? [] } : rest.box, code, l: translations };
+  // Translated button label / unit word live in the design (like the storefront's effective()).
+  const design = { ...bakeDesign(rest.design), ...(t?.copy?.button ? { buttonLabel: t.copy.button } : {}), ...(t?.copy?.unit ? { unitLabel: t.copy.unit } : {}) };
+  return { ...rest, design, copy, tiers: local(rest.tiers), box: rest.box ? { ...rest.box, tiers: local(rest.box.tiers) ?? [] } : rest.box, code, l: translations };
 }
 
 const clean = <T extends object>(value: T | undefined): Partial<T> =>
@@ -205,6 +208,43 @@ export function dealText(deal: Deal | undefined, format: (minor: number) => stri
   if (deal.type === "percent") return deal.value >= 100 ? "Free" : `${trimNumber(deal.value)}% off`;
   if (deal.type === "amount") return `${format(deal.value)} off`;
   return `For ${format(deal.value)}`;
+}
+
+/** The offer in one plain sentence, as a shopper would put it (shown at the top of the Offer tab). */
+export function offerSummary(bundle: Bundle, format: (minor: number) => string): string {
+  const lower = (deal: Deal | undefined) => dealText(deal, format).replace(/^For /, "for ").replace(/^Free$/, "free").replace(/^Full price$/, "full price");
+  const extras = (tier: Tier) => [tier.gift ? "a free gift" : "", tier.freeShipping ? "free shipping" : ""].filter(Boolean);
+  const join = (parts: string[]) => (parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0] ?? "");
+  switch (bundle.kind) {
+    case "tiers": {
+      const tiers = [...(bundle.tiers ?? [])].sort((a, b) => a.qty - b.qty);
+      if (!tiers.length) return "No tiers yet.";
+      return `${tiers
+        .map((tier) => {
+          const what = [tier.deal.type === "none" ? "" : lower(tier.deal), ...extras(tier)].filter(Boolean);
+          return `${tier.qty} ${tier.qty === 1 ? "item" : "items"}: ${what.length ? join(what) : "full price"}`;
+        })
+        .join(" · ")}.`;
+    }
+    case "set": {
+      const required = (bundle.items ?? []).filter((item) => !item.optional).length;
+      const deal = bundle.deal ?? bundle.tiers?.[0]?.deal;
+      if (!required) return "Add the products of the set, then they're bought together in one click.";
+      return `Buy the ${required} products together: ${deal && deal.type !== "none" ? (deal.type === "price" ? `the set ${lower(deal)}` : `${lower(deal)} the set`) : "no discount yet"}.`;
+    }
+    case "bxgy": {
+      const rule = bundle.bxgy;
+      if (!rule) return "";
+      const get = rule.get.deal.type === "percent" && rule.get.deal.value >= 100 ? "free" : lower(rule.get.deal);
+      const what = rule.get.productIds.length ? "from the products you picked" : "of the same product";
+      return `Buy ${rule.buy.qty}, get ${rule.get.qty} more ${what} ${get}${rule.repeat ? ", again for every full group" : ", once per order"}.`;
+    }
+    case "box": {
+      const tiers = [...(bundle.box?.tiers ?? [])].sort((a, b) => a.qty - b.qty);
+      if (!tiers.length) return "No box sizes yet.";
+      return `Pick any mix: ${tiers.map((tier) => `${tier.qty}+ items ${lower(tier.deal)}`).join(" · ")} (every item in the box).`;
+    }
+  }
 }
 
 export const trimNumber = (value: number) => (Number.isInteger(value) ? String(value) : value.toFixed(2).replace(/0+$/, "").replace(/\.$/, ""));

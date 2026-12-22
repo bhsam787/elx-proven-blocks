@@ -673,7 +673,7 @@ function productStage(context, blockHtml, highlight) {
     <div class="pdp__price" data-demo-price>${money(current?.price ?? p.price)}${p.compare_at_price > p.price ? ` <s>${money(p.compare_at_price)}</s>` : ""}</div>
     <form class="pdp__form" action="/cart/add" method="post" data-demo-form>
       <input type="hidden" name="id" value="${current?.id ?? 11}">
-      <fieldset class="pdp__opts" data-variant-picker>
+      ${context.option === null ? "" : `<fieldset class="pdp__opts" data-variant-picker>
         <legend class="pdp__label">${esc(optionName)}: <span data-demo-option>${esc(values[selected] ?? "")}</span></legend>
         <div class="pdp__pills">${values
           .map((value, index) => {
@@ -682,7 +682,7 @@ function productStage(context, blockHtml, highlight) {
             return `<label class="pdp__pill${out ? " is-out" : ""}"><input type="radio" name="${esc(optionName)}" value="${esc(value)}" data-variant="${variant?.id ?? ""}"${index === selected ? " checked" : ""}><span>${esc(value)}</span></label>`;
           })
           .join("")}</div>
-      </fieldset>
+      </fieldset>`}
       <div class="pdp__buy">
         <div class="pdp__qty"><button type="button" data-demo-qty="-1" aria-label="Fewer">−</button><input name="quantity" type="number" min="1" value="1" aria-label="Quantity"><button type="button" data-demo-qty="1" aria-label="More">+</button></div>
         <button type="submit" name="add" class="pdp__atc" data-demo-atc>Add to cart</button>
@@ -960,10 +960,10 @@ const CART_DRAWER = `<div class="demo-drawer cart-drawer" id="CartDrawer" hidden
  */
 /**
  * @param {string} handle
- * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, page?: string, highlight?: boolean, assetBase?: string, css?: string, interactive?: boolean, thumb?: boolean, state?: string }} [options]
+ * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, page?: string, highlight?: boolean, assetBase?: string, css?: string, interactive?: boolean, thumb?: boolean, state?: string, raw?: { html: string, asset: string } | null }} [options]
  *   css: the widget's custom CSS, already scoped to data-ps-widget="PREVIEW".
  */
-export async function previewDocument(handle, { settings = {}, context: given = sampleContext(), stage: givenStage = "product", page = "", highlight = false, assetBase = "/", css = "", interactive = false, thumb = false, state = "" } = {}) {
+export async function previewDocument(handle, { settings = {}, context: given = sampleContext(), stage: givenStage = "product", page = "", highlight = false, assetBase = "/", css = "", interactive = false, thumb = false, state = "", raw = null } = {}) {
   // `page`: preview on another page type (editor's page picker). Like the
   // storefront, pages other than product pages have no product.
   let context = given;
@@ -978,8 +978,9 @@ export async function previewDocument(handle, { settings = {}, context: given = 
       request: { ...given.request, page_type: page },
     };
   }
-  const { html, schema } = await renderBlockHtml(handle, { settings, context, css });
-  const { css: assetCss, js } = blockAssets(schema);
+  // `raw`: ready-made block HTML plus one extension asset (ELX Bundles: the storefront widget on the store's page).
+  const { html, schema } = raw ? { html: raw.html, schema: null } : await renderBlockHtml(handle, { settings, context, css });
+  const { css: assetCss, js } = raw ? { css: "", js: readAsset(raw.asset) } : blockAssets(schema);
   const head = PAGE_HEAD(context);
   const foot = PAGE_FOOT(context);
   let body;
@@ -1063,7 +1064,8 @@ function demoData(context) {
   return {
     currency: context.shop.currency ?? "EUR",
     locale: CURRENCY_LOCALE[context.shop.currency ?? "EUR"] ?? "en-US",
-    products: [main, ...recs],
+    // `extraProducts`: more products the cart must know (ELX Bundles: set items, gifts, box picks).
+    products: [main, ...recs, ...(context.extraProducts ?? []).filter((extra) => String(extra.id) !== String(main.id))],
     // Starts like the sample cart: the hoodie and a beanie.
     cart: [
       { id: selected.id, quantity: 1 },

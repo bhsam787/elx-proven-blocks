@@ -9,10 +9,10 @@ import { checkBundle } from "../../packages/bundle-core/src/compile";
 import { stableJson } from "../cart/design";
 import { useHistory } from "../cart/useHistory";
 import { PhoneMock } from "../components/cart-gallery";
-import { PolarisField, PolarisSelect, Segmented } from "../widgets/SettingsForm";
+import { PolarisField, Segmented } from "../widgets/SettingsForm";
 import { BundlePreview } from "../bundles/BundlePreview";
 import { CatalogContext, type Catalog } from "../bundles/fields";
-import { KIND_INFO, PATCH_KEYS, formatMoney, referencedIds, withVariant, type CatalogProduct } from "../bundles/lib";
+import { KIND_INFO, PATCH_KEYS, formatMoney, pickProducts, referencedIds, withVariant, type CatalogProduct } from "../bundles/lib";
 import { blockDeepLink } from "../bundles/links";
 import { previewPool, productsByIds } from "../bundles/products.server";
 import { OfferTab } from "../bundles/OfferTab";
@@ -22,7 +22,15 @@ import { TranslationsTab } from "../bundles/TranslationsTab";
 import { TestTab, testOf } from "../bundles/TestTab";
 import { AnalyticsTab } from "../bundles/AnalyticsTab";
 import { CartSimulator, type SimResult } from "../bundles/CartSimulator";
+import { StorePagePreview } from "../bundles/StorePagePreview";
+import { bundleLine } from "../bundles/guide";
+import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } from "../components/ElxGuide";
+import { CopyCode } from "../components/WidgetId";
+import { bundleTemplate } from "../../packages/bundle-core/src/templates";
 import type { StatDay } from "../bundles/stats";
+import { bundlePartClass, bundlePartInfo, bundleStyleCss, withoutStyle } from "../bundles/style";
+import type { DesignPart } from "../widgets/DesignPanel";
+import { scopeCss } from "../../packages/bundle-renderer/src/dom";
 
 const COLLECTIONS = `#graphql
   query BundleCollections($ids: [ID!]!) { nodes(ids: $ids) { ... on Collection { id title } } }
@@ -122,6 +130,11 @@ type Tab = "offer" | "design" | "rules" | "translations" | "test" | "analytics";
 const TABS: Tab[] = ["offer", "design", "rules", "translations", "test", "analytics"];
 type Device = "desktop" | "phone";
 
+/** Select mode and the Design tab's outlines, inside the preview (page or shadow root). */
+const DZ_STYLE = `[data-pv-dz-hover]{outline:2px solid #005bd3!important;outline-offset:2px!important}
+[data-pv-dz-sel]{outline:2px dashed #005bd3!important;outline-offset:2px!important}
+[data-pv-dz-picking],[data-pv-dz-picking] *{cursor:crosshair!important}`;
+
 const STATUS: Record<string, { label: string; tone?: "success" | "warning" | "info" }> = {
   active: { label: "Active", tone: "success" },
   paused: { label: "Paused", tone: "warning" },
@@ -138,7 +151,9 @@ export default function BundleEditor() {
   const initialTab = searchParams.get("tab") as Tab | null;
   const [tab, setTab] = useState<Tab>(initialTab && TABS.includes(initialTab) ? initialTab : "offer");
   const [device, setDevice] = useState<Device>("desktop");
-  const [highlightMode, setHighlightMode] = useState(true);
+  // "page": the store's product page around the bundle (like the section editor); "bundle": the bundle alone.
+  const [stage, setStage] = useState<"page" | "bundle">("page");
+  const [guideLine, setGuideLine] = useState<GuideLine | null>(null);
   const [focusPart, setFocusPart] = useState<string | null>(null);
   const [editing, setEditing] = useState("main");
   const [previewProduct, setPreviewProduct] = useState<string>("");
@@ -184,6 +199,7 @@ export default function BundleEditor() {
   const view = editing === "main" ? bundle : withVariant(bundle, editing);
   const change = useCallback(
     (next: Bundle, key?: string) => {
+      setGuideLine((last) => bundleLine(key, last));
       if (editing === "main") return history.set(next, key);
       history.set((base) => {
         const variant = base.test?.variants.find((item) => item.id === editing);
@@ -341,13 +357,15 @@ export default function BundleEditor() {
 
   // ---- Preview ----
   const targetProducts = bundle.target.productIds.map((id) => byId[id]).filter(Boolean) as CatalogProduct[];
-  const previewChoices = [...targetProducts, ...data.pool.products.filter((product) => !bundle.target.productIds.includes(product.id))];
   const shownProduct = previewProduct && byId[previewProduct] ? previewProduct : (targetProducts[0]?.id ?? data.pool.products[0]?.id ?? "");
+  const shownTitle = byId[shownProduct]?.title ?? "";
   const previewLocale = tab === "translations" && trLocale ? trLocale : undefined;
   const test = testOf(bundle);
+  // The Design tab's per-part styles are painted live into the preview (no re-render), so previews get the bundle without them.
+  const plain = useMemo(() => withoutStyle(view), [view]);
   const frame = (
     <BundlePreview
-      bundle={view}
+      bundle={plain}
       code={data.bundle.code}
       catalog={Object.values(byId)}
       productId={shownProduct}
@@ -356,20 +374,236 @@ export default function BundleEditor() {
       currency={currency}
       locale={previewLocale}
       interactive
-      highlight={highlightMode ? focusPart : null}
+      highlight={focusPart}
       label={`${bundle.name} preview`}
     />
   );
 
-  const statusInfo = STATUS[status] ?? STATUS.draft;
-  const copyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(data.bundle.code);
-      shopify.toast.show("Bundle code copied");
-    } catch {
-      shopify.toast.show(data.bundle.code);
+  // ---- ELX beside the bundle (in the store page's iframe, or the bundle alone) ----
+  const paneRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [spot, setSpot] = useState<GuideSpot | null>(null);
+  const locate = useCallback((reveal: boolean) => {
+    const wrap = stageRef.current;
+    if (!wrap) return;
+    const base = wrap.getBoundingClientRect();
+    let rect: { left: number; top: number; right: number; bottom: number } | null = null;
+    const frame = wrap.querySelector<HTMLIFrameElement>(".pv-devices__layer.is-on iframe[data-active]");
+    if (frame) {
+      const box = frame.contentDocument?.querySelector<HTMLElement>(".elx-bd")?.getBoundingClientRect();
+      if (box && box.width > 2 && box.height > 2) {
+        const outer = frame.getBoundingClientRect();
+        const scale = outer.width / (frame.offsetWidth || outer.width);
+        rect = { left: outer.left - base.left + box.left * scale, top: outer.top - base.top + box.top * scale, right: outer.left - base.left + box.right * scale, bottom: outer.top - base.top + box.bottom * scale };
+      }
+    } else {
+      const box = wrap.querySelector<HTMLElement>(".pvb-buybox, .pvb-phone")?.getBoundingClientRect();
+      if (box) rect = { left: box.left - base.left, top: box.top - base.top, right: box.right - base.left, bottom: box.bottom - base.top };
     }
+    if (!rect) return setSpot(null);
+    const next = spotBeside(rect, base.width, base.height);
+    setSpot((current) => (current && Math.abs(current.x - next.x) < 2 && Math.abs(current.y - next.y) < 2 && current.side === next.side ? current : next));
+    const pane = paneRef.current;
+    if (reveal && pane) {
+      const paneBox = pane.getBoundingClientRect();
+      const top = rect.top + base.top - paneBox.top;
+      const bottom = rect.bottom + base.top - paneBox.top;
+      if (top < 12 || bottom > pane.clientHeight - 12)
+        pane.scrollTo({ top: Math.max(0, pane.scrollTop + top - Math.max(40, (pane.clientHeight - (bottom - top)) / 2)), behavior: "smooth" });
+    }
+  }, []);
+  const relocate = useCallback(() => locate(false), [locate]);
+  useEffect(() => {
+    if (!guideLine) return;
+    const timers = [450, 1000].map((ms) => window.setTimeout(() => locate(true), ms));
+    return () => timers.forEach(clearTimeout);
+  }, [guideLine, locate]);
+  // A new device or stage: bring the bundle into view (on phones it sits below the photos).
+  useEffect(() => {
+    const timers = [700, 1600].map((ms) => window.setTimeout(() => locate(true), ms));
+    return () => timers.forEach(clearTimeout);
+  }, [device, stage, locate]);
+  useEffect(() => {
+    const timers = [80, 600].map((ms) => window.setTimeout(() => locate(false), ms));
+    const tick = window.setInterval(() => locate(false), 1500);
+    return () => {
+      timers.forEach(clearTimeout);
+      clearInterval(tick);
+    };
+  }, [device, split, stage, locate]);
+
+  // ---- Design tab: parts from the preview, live styles, Select mode (like the section editor) ----
+  const [parts, setParts] = useState<DesignPart[]>([]);
+  const [part, setPart] = useState<string | null>(null);
+  const [hoverPart, setHoverPart] = useState<string | null>(null);
+  const [picking, setPicking] = useState(false);
+  const scope = `[data-elx-bundle="${data.bundle.code}"]`;
+  const liveCss = useMemo(() => scopeCss(bundleStyleCss(view.design.style), scope), [view.design.style, scope]);
+  const dz = useRef({ css: liveCss, picking, part, hover: hoverPart, tab });
+  dz.current = { css: liveCss, picking, part, hover: hoverPart, tab };
+  /** Every preview root on screen: the store page's documents, or the bundle's shadow root. */
+  const previewRoots = () => {
+    const wrap = stageRef.current;
+    if (!wrap) return [] as (Document | ShadowRoot)[];
+    const roots: (Document | ShadowRoot)[] = [];
+    wrap.querySelectorAll<HTMLIFrameElement>(".pv-devices iframe").forEach((frame) => {
+      if (frame.contentDocument?.querySelector(".elx-bd")) roots.push(frame.contentDocument);
+    });
+    wrap.querySelectorAll<HTMLElement>(".pvb-buybox *, .pvb-phone *").forEach((element) => {
+      if (element.shadowRoot?.querySelector(".elx-bd")) roots.push(element.shadowRoot);
+    });
+    return roots;
   };
+  const pickedFrom = (target: EventTarget | null) => {
+    // Elements come from the iframe's window: no `instanceof Element` here.
+    let node = (target as Node | null)?.nodeType === 1 ? (target as Element) : null;
+    while (node && !node.classList.contains("elx-bd")) {
+      const name = bundlePartClass(node);
+      if (name) return { node, selector: `.${name}` };
+      node = node.parentElement;
+    }
+    return null;
+  };
+  /** Brings one preview root up to date: live design CSS, outlines, pick listeners. */
+  const prepare = (root: Document | ShadowRoot) => {
+    const { css, picking: on, part: selected, hover, tab: shownTab } = dz.current;
+    const marked = root as (Document | ShadowRoot) & { __pvDz?: boolean };
+    // A shadow root is a fragment (nodeType 11); the store page is a document (its <head> gets the styles).
+    const isShadow = root.nodeType === 11;
+    const host: ParentNode & Node = isShadow ? root : (root as Document).head;
+    if (!marked.__pvDz) {
+      marked.__pvDz = true;
+      const doc = isShadow ? root.ownerDocument! : (root as Document);
+      const tools = doc.createElement("style");
+      tools.textContent = DZ_STYLE;
+      host.appendChild(tools);
+      const live = doc.createElement("style");
+      live.setAttribute("data-pv-live-design", "");
+      host.appendChild(live);
+      let hovered: Element | null = null;
+      root.addEventListener("mouseover", (event) => {
+        if (!dz.current.picking) return;
+        hovered?.removeAttribute("data-pv-dz-hover");
+        hovered = pickedFrom(event.target)?.node ?? (event.target as Element | null)?.closest?.(".elx-bd") ?? null;
+        hovered?.setAttribute("data-pv-dz-hover", "");
+      });
+      root.addEventListener(
+        "click",
+        (event) => {
+          if (!dz.current.picking) return;
+          const inBundle = (event.target as Element | null)?.closest?.(".elx-bd");
+          // Select mode: nothing reacts (pack choice, add to cart, page links).
+          if (inBundle || (event.target as Element | null)?.closest?.("a, button, form, label")) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          const picked = pickedFrom(event.target) ?? (inBundle ? { node: inBundle, selector: ":root" } : null);
+          if (!picked) return;
+          hovered?.removeAttribute("data-pv-dz-hover");
+          setPart(picked.selector);
+          setTab("design");
+        },
+        true,
+      );
+    }
+    const live = (root as ParentNode).querySelector<HTMLStyleElement>("style[data-pv-live-design]");
+    if (live && live.textContent !== css) live.textContent = css;
+    // Keep it last (after the widget's own and custom CSS, added as the widget mounts).
+    if (live && live.nextElementSibling && live.parentNode === host) host.appendChild(live);
+    root.querySelectorAll(".elx-bd").forEach((element) => element.toggleAttribute("data-pv-dz-picking", on));
+    const mark = (attr: string, selector: string | null) => {
+      root.querySelectorAll(`[${attr}]`).forEach((element) => {
+        if (!selector || !element.matches(`.elx-bd ${selector}`)) element.removeAttribute(attr);
+      });
+      if (selector) root.querySelectorAll(`.elx-bd ${selector}`).forEach((element) => element.setAttribute(attr, ""));
+    };
+    mark("data-pv-dz-sel", shownTab === "design" && selected && selected !== ":root" ? selected : null);
+    if (!on) mark("data-pv-dz-hover", hover);
+  };
+  /** The bundle's parts, in page order, from the preview on screen. */
+  const readParts = () => {
+    const wrap = stageRef.current;
+    const frame = wrap?.querySelector<HTMLIFrameElement>(".pv-devices__layer.is-on iframe[data-active]");
+    const shadow = [...(wrap?.querySelectorAll<HTMLElement>(".pvb-buybox *, .pvb-phone *") ?? [])].find((element) => element.shadowRoot)?.shadowRoot;
+    const root = (frame?.contentDocument ?? shadow)?.querySelector(".elx-bd");
+    if (!root) return;
+    const found = new Map<string, number>();
+    root.querySelectorAll("*").forEach((element) => {
+      const name = bundlePartClass(element);
+      if (name) found.set(name, (found.get(name) ?? 0) + 1);
+    });
+    const next = [...found].map(([name, count]) => ({ selector: `.${name}`, ...bundlePartInfo(`.${name}`), count }));
+    setParts((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
+  };
+  useEffect(() => {
+    const run = () => {
+      previewRoots().forEach(prepare);
+      readParts();
+    };
+    run();
+    const timers = [120, 450].map((ms) => window.setTimeout(run, ms));
+    const tick = window.setInterval(run, 700);
+    return () => {
+      timers.forEach(clearTimeout);
+      clearInterval(tick);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [liveCss, picking, part, hoverPart, device, stage, tab]);
+
+  // ---- Custom CSS: its own studio page in an App Bridge max modal (like sections and the cart) ----
+  const pendingCss = useRef(false);
+  const showCss = () => {
+    const modal = document.getElementById("bundle-css-studio") as (HTMLElement & { src?: string; show?: () => Promise<void> }) | null;
+    if (!modal) return;
+    modal.src = `/app/bundle-css/${data.bundle.id}?product=${encodeURIComponent(shownProduct)}&v=${Date.now()}`;
+    if (modal.show) void modal.show();
+    else void shopify.modal.show("bundle-css-studio");
+  };
+  // Unsaved changes are saved first (the studio works on the saved draft).
+  const openCss = () => {
+    if (dirty) {
+      pendingCss.current = true;
+      submit("save");
+    } else showCss();
+  };
+  useEffect(() => {
+    if (fetcher.state !== "idle" || !pendingCss.current) return;
+    pendingCss.current = false;
+    if (fetcher.data?.ok) showCss();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fetcher.state, fetcher.data]);
+  useEffect(() => {
+    const modal = document.getElementById("bundle-css-studio") as (HTMLElement & { hide?: () => Promise<void> }) | null;
+    const onDone = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin || event.data?.type !== "elx:bundle-css-done") return;
+      void modal?.hide?.();
+      const css = event.data.css as string | null;
+      if (css === null) return;
+      // The studio saved it into the draft: the editor takes it as saved.
+      const next: Bundle = { ...history.value, design: { ...history.value.design, customCss: css.trim() ? css : undefined } };
+      history.set(next, "design:css");
+      setSaved(next);
+      setGuideLine((last) => bundleLine("design:css", last));
+    };
+    window.addEventListener("message", onDone);
+    return () => window.removeEventListener("message", onDone);
+  }, [history]);
+
+  /** Opens "Check what shoppers pay" (fresh each time). */
+  const openSim = () => {
+    setSimOpen((n) => n + 1);
+    window.setTimeout(() => simModal.current?.showOverlay(), 0);
+  };
+
+  const statusInfo = STATUS[status] ?? STATUS.draft;
+  // The proven template it started from: its best result as a chip (like a section's "Won N tests").
+  const proven = useMemo(() => {
+    const template = bundle.template ? bundleTemplate(bundle.template) : undefined;
+    const line = template?.group === "proven" ? template.proven?.[0] : undefined;
+    if (!line) return null;
+    const lift = line.match(/^[+−-]?\d+(?:\.\d+)?%/)?.[0];
+    return { line, short: lift ? `Proven layout · ${lift}` : "Proven layout" };
+  }, [bundle.template]);
 
   return (
     <s-page heading={bundle.name} inlineSize="large">
@@ -389,30 +623,34 @@ export default function BundleEditor() {
       <CatalogContext.Provider value={catalog}>
         <div className={`pve pvb${dragging ? " is-dragging" : ""}`} style={{ ["--pve-split" as string]: `${split}%`, ["--pve-top" as string]: `${headerHeight + 12}px` }}>
           <header className="pve-head" ref={header}>
-            <s-stack direction="inline" gap="small-200" alignItems="center">
-              <div className="pvb-name">
-                <PolarisField label="Bundle name (only you see it)" hideLabel value={bundle.name} onValue={(name) => history.set({ ...bundle, name }, "name")} />
+            <div className="pve-head__main">
+              <div className="pve-head__name">
+                <PolarisField label="Bundle name (only you see it)" hideLabel value={bundle.name} maxLength={80} onValue={(name) => history.set({ ...bundle, name }, "name")} />
               </div>
-              <s-badge>{KIND_INFO[bundle.kind].short}</s-badge>
-              <s-badge tone={statusInfo.tone}>{live && changedSinceLive ? `${statusInfo.label} · changes not published` : statusInfo.label}</s-badge>
-              <button type="button" className="pvb-code" onClick={() => void copyCode()} title="Copy the bundle code">
-                {data.bundle.code}
-                <s-icon type="clipboard" size="small" />
-              </button>
-              {dirty && <s-badge tone="warning">Unsaved</s-badge>}
-            </s-stack>
+              <s-stack direction="inline" gap="small-200" alignItems="center">
+                <s-badge>{KIND_INFO[bundle.kind].label}</s-badge>
+                {proven && (
+                  <span className="pvb-badgewrap" title={proven.line}>
+                    <s-badge tone="success" icon="reward">
+                      {proven.short}
+                    </s-badge>
+                  </span>
+                )}
+                <s-badge tone={statusInfo.tone}>{live && changedSinceLive ? `${statusInfo.label} · changes not published` : statusInfo.label}</s-badge>
+                <s-stack direction="inline" gap="small-100" alignItems="center">
+                  <s-text color="subdued">ID</s-text>
+                  <CopyCode code={data.bundle.code} />
+                </s-stack>
+              </s-stack>
+            </div>
             <s-stack direction="inline" gap="small-200" alignItems="center" justifyContent="end">
-              <s-button variant="tertiary" icon="undo" onClick={history.undo} disabled={!history.canUndo || undefined} accessibilityLabel="Undo (⌘Z)" />
-              <s-button variant="tertiary" icon="redo" onClick={history.redo} disabled={!history.canRedo || undefined} accessibilityLabel="Redo (⇧⌘Z)" />
-              <s-button
-                icon="cart"
-                onClick={() => {
-                  setSimOpen((n) => n + 1);
-                  window.setTimeout(() => simModal.current?.showOverlay(), 0);
-                }}
-              >
-                Test a cart
-              </s-button>
+              {dirty && <s-badge tone="warning">Unsaved changes</s-badge>}
+              <span className="pvb-undo">
+                <s-button variant="tertiary" icon="undo" onClick={history.undo} disabled={!history.canUndo || undefined} accessibilityLabel="Undo" interestFor="pvb-undo-tip" />
+                <s-tooltip id="pvb-undo-tip">Undo (⌘Z)</s-tooltip>
+                <s-button variant="tertiary" icon="redo" onClick={history.redo} disabled={!history.canRedo || undefined} accessibilityLabel="Redo" interestFor="pvb-redo-tip" />
+                <s-tooltip id="pvb-redo-tip">Redo (⇧⌘Z)</s-tooltip>
+              </span>
               {live ? (
                 <s-button icon="pause-circle" onClick={() => submit("pause")} loading={pendingIntent === "pause" || undefined} disabled={busy || undefined}>
                   Pause
@@ -477,9 +715,35 @@ export default function BundleEditor() {
               )}
 
               {tab === "offer" && <OfferTab bundle={view} change={change} onRules={() => setTab("rules")} />}
-              {tab === "design" && <DesignTab bundle={view} change={change} />}
+              {tab === "design" && (
+                <DesignTab
+                  bundle={view}
+                  change={change}
+                  parts={parts}
+                  part={part}
+                  onPart={setPart}
+                  onHoverPart={setHoverPart}
+                  device={device}
+                  onDevice={setDevice}
+                  onOpenCss={openCss}
+                  thumb={(layout) => (
+                    <BundlePreview
+                      bundle={{ ...view, design: { ...view.design, layout } }}
+                      code={data.bundle.code}
+                      catalog={Object.values(byId)}
+                      productId={shownProduct}
+                      device="desktop"
+                      moneyFormat={data.pool.moneyFormat}
+                      currency={currency}
+                      lazy
+                      label={`${layout} layout`}
+                    />
+                  )}
+                />
+              )}
               {tab === "rules" && (
                 <RulesTab
+                  onCheck={openSim}
                   bundle={bundle}
                   change={(next, key) => history.set(next, key)}
                   collections={collections}
@@ -488,7 +752,12 @@ export default function BundleEditor() {
                 />
               )}
               {tab === "translations" && (
-                <TranslationsTab bundle={bundle} change={(next, key) => history.set(next, key)} languages={data.languages} locale={trLocale} onLocale={setTrLocale} />
+                <TranslationsTab
+                  bundle={bundle}
+                  change={(next, key) => {
+                    setGuideLine((last) => bundleLine(key, last));
+                    history.set(next, key);
+                  }} languages={data.languages} locale={trLocale} onLocale={setTrLocale} />
               )}
               {tab === "test" && (
                 <TestTab
@@ -542,37 +811,72 @@ export default function BundleEditor() {
                   onValue={(next) => setDevice(next as Device)}
                   options={[
                     { value: "desktop", icon: "desktop", title: "Desktop", label: <span className="pve-lbl">Desktop</span> },
-                    { value: "phone", icon: "mobile", title: "Phone", label: <span className="pve-lbl">Phone</span> },
+                    { value: "phone", icon: "mobile", title: "Mobile", label: <span className="pve-lbl">Mobile</span> },
+                  ]}
+                />
+                <Segmented
+                  toolbar
+                  label="Preview stage"
+                  value={stage}
+                  onValue={(next) => setStage(next as "page" | "bundle")}
+                  options={[
+                    { value: "page", title: "Your store's product page around the bundle", label: "On a page" },
+                    { value: "bundle", title: "The bundle alone", label: "Bundle only" },
                   ]}
                 />
                 <Segmented
                   toolbar
                   label="Preview mode"
-                  value={highlightMode ? "highlight" : "preview"}
-                  onValue={(next) => setHighlightMode(next === "highlight")}
+                  value={picking ? "select" : "preview"}
+                  onValue={(next) => setPicking(next === "select")}
                   options={[
                     { value: "preview", icon: "view", title: "Preview: use it like a shopper", label: <span className="pve-lbl">Preview</span> },
-                    { value: "highlight", icon: "target", title: "Highlight the part you're editing", label: <span className="pve-lbl">Highlight</span> },
+                    { value: "select", icon: "cursor", title: "Select: click any part of the bundle to style it", label: <span className="pve-lbl">Select</span> },
                   ]}
                 />
-                {previewChoices.length > 1 && (
-                  <div className="pvb-pick">
-                    <PolarisSelect
-                      label="Preview product"
-                      hideLabel
-                      value={shownProduct}
-                      options={previewChoices.slice(0, 30).map((product) => ({ value: product.id, label: product.title }))}
-                      onValue={setPreviewProduct}
-                    />
-                  </div>
-                )}
+                <span className="pvb-pick">
+                  {/* Shopify's own product picker: any product in the store can be the preview's product page. */}
+                  <s-button
+                    icon="product"
+                    accessibilityLabel={`Preview product: ${shownTitle}. Choose another product`}
+                    onClick={async () => {
+                      const picked = await pickProducts([], false);
+                      const product = picked?.[0];
+                      if (!product) return;
+                      catalog.add([product]);
+                      setPreviewProduct(product.id);
+                    }}
+                  >
+                    {shownTitle.length > 26 ? `${shownTitle.slice(0, 25).trimEnd()}…` : shownTitle || "Choose a product"}
+                  </s-button>
+                </span>
               </div>
-              <div className="pve-preview__view">
-                <div className={`pvb-stagewrap is-${device}`}>
-                  {device === "phone" ? <PhoneMock className="pcg-phone--editor pvb-phone">{frame}</PhoneMock> : <div className="pvb-buybox">{frame}</div>}
+              <div className="pve-preview__view" ref={paneRef}>
+                <div className="pv-eguide-wrap" ref={stageRef}>
+                  {stage === "page" ? (
+                    <StorePagePreview
+                      bundle={plain}
+                      code={data.bundle.code}
+                      catalog={Object.values(byId)}
+                      productId={shownProduct}
+                      device={device}
+                      moneyFormat={data.pool.moneyFormat}
+                      currency={currency}
+                      locale={previewLocale}
+                      highlight={focusPart}
+                      title={`${bundle.name} on your product page`}
+                      onFrame={relocate}
+                    />
+                  ) : (
+                    <div className={`pvb-stagewrap is-${device}`}>
+                      {device === "phone" ? <PhoneMock className="pcg-phone--editor pvb-phone">{frame}</PhoneMock> : <div className="pvb-buybox">{frame}</div>}
+                    </div>
+                  )}
+                  <ElxGuide line={guideLine} spot={spot} idle="Change any setting: I'll tell you what we learned about it in our tests." />
                 </div>
               </div>
               <div className="pve-preview__foot">
+                <GuideRestore />
                 <s-text color="subdued">
                   {editing !== "main"
                     ? `Showing ${test.variants.find((variant) => variant.id === editing)?.name ?? "the variant"}.`
@@ -580,14 +884,16 @@ export default function BundleEditor() {
                       ? `Preview in ${data.languages.find((language) => language.locale === previewLocale)?.name ?? previewLocale}.`
                       : data.pool.isSample
                         ? "Sample products: your store has none yet."
-                        : "Click it like a shopper. Add to cart is simulated."}
+                        : stage === "page"
+                          ? "Your store's look and this product. Click it like a shopper: the cart here is a preview cart. Best placement: right under the buy button."
+                          : "Click it like a shopper. Add to cart is simulated."}
                 </s-text>
               </div>
             </section>
           </div>
         </div>
 
-        <s-modal id="bundle-sim" heading="Test a cart" size="large" ref={simModal}>
+        <s-modal id="bundle-sim" heading="Check what shoppers pay" size="large" ref={simModal}>
           {simOpen > 0 && (
             <CartSimulator
               key={simOpen}
@@ -612,6 +918,9 @@ export default function BundleEditor() {
           </s-button>
         </s-modal>
       </CatalogContext.Provider>
+      <ui-modal id="bundle-css-studio" variant="max">
+        <ui-title-bar title="Custom CSS"></ui-title-bar>
+      </ui-modal>
     </s-page>
   );
 }

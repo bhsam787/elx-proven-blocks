@@ -14,7 +14,13 @@ const COPY_FIELDS: { key: keyof BundleCopy; label: string }[] = [
   { key: "subheading", label: "Subheading" },
   { key: "progress", label: "Progress" },
   { key: "done", label: "When the deal is reached" },
+  { key: "button", label: "Button label" },
+  { key: "unit", label: "Unit word" },
 ];
+
+/** The main-language text of a word ("button" / "unit" live in the design). */
+const sourceOf = (bundle: Bundle, key: keyof BundleCopy) =>
+  key === "button" ? bundle.design.buttonLabel : key === "unit" ? (bundle.kind === "tiers" && bundle.design.showUnitPrice ? bundle.design.unitLabel : undefined) : bundle.copy[key];
 const TIER_FIELDS: { key: "title" | "subtitle" | "badge"; label: string }[] = [
   { key: "title", label: "Title" },
   { key: "subtitle", label: "Subtitle" },
@@ -38,10 +44,11 @@ export function TranslationsTab({ bundle, change, languages, locale, onLocale }:
       </s-section>
     );
   const current = bundle.translations?.[locale] ?? {};
-  const tiers: Tier[] = [...(bundle.tiers ?? []), ...(bundle.box?.tiers ?? [])];
+  // Sets keep their deal in tiers[0] but never show its title, so only tiers and box sizes have words here.
+  const tiers: Tier[] = bundle.kind === "tiers" ? (bundle.tiers ?? []) : bundle.kind === "box" ? (bundle.box?.tiers ?? []) : [];
   const write = (next: NonNullable<Bundle["translations"]>[string], key: string) =>
     change({ ...bundle, translations: { ...(bundle.translations ?? {}), [locale]: next } }, `tr:${locale}:${key}`);
-  const copyKeys = COPY_FIELDS.filter((field) => bundle.copy[field.key] || current.copy?.[field.key]);
+  const copyKeys = COPY_FIELDS.filter((field) => sourceOf(bundle, field.key) || current.copy?.[field.key]);
   const filled = copyKeys.filter((field) => current.copy?.[field.key]).length +
     tiers.reduce((sum, tier) => sum + TIER_FIELDS.filter((field) => tier[field.key] && current.tiers?.[tier.id]?.[field.key]).length, 0);
   const total = copyKeys.length + tiers.reduce((sum, tier) => sum + TIER_FIELDS.filter((field) => tier[field.key]).length, 0);
@@ -67,7 +74,7 @@ export function TranslationsTab({ bundle, change, languages, locale, onLocale }:
               key={field.key}
               label={field.label}
               value={current.copy?.[field.key] ?? ""}
-              placeholder={bundle.copy[field.key] ?? ""}
+              placeholder={sourceOf(bundle, field.key) ?? ""}
               onValue={(value) => write({ ...current, copy: { ...(current.copy ?? {}), [field.key]: value || undefined } }, `copy:${field.key}`)}
             />
           ))}

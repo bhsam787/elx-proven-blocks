@@ -349,13 +349,15 @@ function ShowControls({ style, set }: { style: PartStyle; set: Set }) {
 function SectionControls({ style, set, hide }: { style: PartStyle; set: Set; hide: globalThis.Set<StyleKey> }) {
   return (
     <>
-      <Group title="Colors" icon="color">
-        {!hide.has("accent") && <ColorControl label="Accent (buttons, highlights)" value={style.accent} onChange={(v) => set("accent", v, "Accent color")} />}
-        {!hide.has("text") && <ColorControl label="Text" value={style.text} onChange={(v) => set("text", v, "Text color")} />}
-        <ColorControl label="Secondary text" value={style.muted} onChange={(v) => set("muted", v, "Secondary text")} />
-        <ColorControl label="Lines & borders" value={style.line} onChange={(v) => set("line", v, "Line color")} />
-        {!hide.has("bg") && <ColorControl label="Background" value={style.bg} onChange={(v) => set("bg", v, "Section background")} />}
-      </Group>
+      {(["accent", "text", "muted", "line", "bg"] as StyleKey[]).some((key) => !hide.has(key)) && (
+        <Group title="Colors" icon="color">
+          {!hide.has("accent") && <ColorControl label="Accent (buttons, highlights)" value={style.accent} onChange={(v) => set("accent", v, "Accent color")} />}
+          {!hide.has("text") && <ColorControl label="Text" value={style.text} onChange={(v) => set("text", v, "Text color")} />}
+          {!hide.has("muted") && <ColorControl label="Secondary text" value={style.muted} onChange={(v) => set("muted", v, "Secondary text")} />}
+          {!hide.has("line") && <ColorControl label="Lines & borders" value={style.line} onChange={(v) => set("line", v, "Line color")} />}
+          {!hide.has("bg") && <ColorControl label="Background" value={style.bg} onChange={(v) => set("bg", v, "Section background")} />}
+        </Group>
+      )}
       <Group title="Typography" icon="text-font">
         <SelectControl label="Font" value={style.font} options={FONTS} onChange={(v) => set("font", v, "Section font")} />
         <ChoiceControl
@@ -426,7 +428,13 @@ export function DesignPanel({
   onChange,
   device,
   onDevice,
+  noun = "section",
+  ownStyleTitle = "Section style",
 }: {
+  /** What the panel styles, in plain words ("section", "bundle"). */
+  noun?: string;
+  /** Title of the `sectionFields` group under "Whole …". */
+  ownStyleTitle?: string;
   /** The preview's device: on mobile, size and spacing changes are phone-only. */
   device: "desktop" | "mobile";
   onDevice: (device: "desktop" | "mobile") => void;
@@ -517,7 +525,7 @@ export function DesignPanel({
           <span className="pvz-part__name">
             <s-text type="strong">{part.label}</s-text>
             <s-text color="subdued">
-              {[part.label.toLowerCase() === KIND_NAME[part.kind].toLowerCase() ? "" : KIND_NAME[part.kind], part.count > 1 ? `styles all ${part.count}` : ""]
+              {[part.kind === "section" || part.label.toLowerCase() === KIND_NAME[part.kind].toLowerCase() ? "" : KIND_NAME[part.kind], part.count > 1 ? `styles all ${part.count}` : ""]
                 .filter(Boolean)
                 .join(" · ")}
             </s-text>
@@ -539,7 +547,7 @@ export function DesignPanel({
                     <div className="pvz-group">
                       <s-stack direction="inline" gap="small-200" alignItems="center">
                         <s-icon type="paint-brush-flat" size="small" color="subdued" />
-                        <s-text type="strong">Section style</s-text>
+                        <s-text type="strong">{ownStyleTitle}</s-text>
                       </s-stack>
                       {sectionFields}
                     </div>
@@ -604,13 +612,13 @@ export function DesignPanel({
             <s-paragraph color="subdued">Changes here apply on every screen. Switch to Phones to fine-tune sizes and spacing for small screens.</s-paragraph>
           )}
           <s-paragraph color="subdued">
-            Switch the preview to <s-text type="strong">Select</s-text> and click any part to style it. Blank means the section&apos;s own look; the reset button puts a control back.
+            Switch the preview to <s-text type="strong">Select</s-text> and click any part to style it. Blank means the {noun}&apos;s own look; the reset button puts a control back.
           </s-paragraph>
         </s-stack>
       </s-section>
       <s-section heading="Parts">
         <div className="pvz-parts">
-          {item({ selector: ROOT, label: "Whole section", kind: "section", count: 1 })}
+          {item({ selector: ROOT, label: `Whole ${noun}`, kind: "section", count: 1 })}
           {main.length ? main.map(item) : <s-paragraph color="subdued">The parts show up once the preview has loaded.</s-paragraph>}
           {layout.length > 0 && (
             <>

@@ -67,7 +67,9 @@ test("compileFunction: tiers with a gift and a test variant", () => {
     { n: 3, d: { t: "p", v: 15 }, g: "901", s: true },
   ]);
   assert.deepEqual(fn.tv, { B: { q: [{ n: 2, d: { t: "p", v: 20 } }] } });
-  assert.equal(fn.m, "Buy more, save more");
+  // Checkout name: the offer's plain name (never the widget heading), or the merchant's own.
+  assert.equal(fn.m, "Bundle discount");
+  assert.equal(compileFunction("BND-AAAA", { ...b, rules: { ...b.rules, discountName: "Pack deal" } }).m, "Pack deal");
 });
 
 test("compileFunction: set (tier[0] deal or deal), bxgy fallback, box, all products", () => {

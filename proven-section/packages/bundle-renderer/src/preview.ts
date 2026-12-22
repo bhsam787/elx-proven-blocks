@@ -12,7 +12,7 @@
  */
 import type { CompiledBundle } from "../../bundle-core/src/types";
 import { scopeCss } from "./dom";
-import { effective, money, type Product } from "./model";
+import { effective, type Product } from "./model";
 import { CSS } from "./styles";
 import { texts } from "./text";
 import { BundleWidget, designVars, type Env } from "./widget";
@@ -101,14 +101,11 @@ export function mountBundlePreview(host: HTMLElement, bundle: CompiledBundle, op
     preselect: true,
     theme: null,
     highlight: opts.highlight ?? null,
-    add: (items, summary) =>
+    // Simulated add: the note shows what the shopper would read (the bar under the preview says it's simulated).
+    add: () =>
       new Promise((resolve) => {
         clearTimeout(timer);
-        const units = items.reduce((n, line) => n + line.quantity, 0);
-        timer = window.setTimeout(
-          () => resolve({ ok: true, message: `Preview: ${units} ${units === 1 ? "item" : "items"} · ${money(summary.total, opts.moneyFormat)} would be added to the cart.` }),
-          350,
-        );
+        timer = window.setTimeout(() => resolve({ ok: true }), 350);
       }),
   });
 
