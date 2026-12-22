@@ -35,6 +35,8 @@
     "buy": "Kaufe {n}",
     "get": "Erhalte {n}",
     "your_free": "Dein Gratisartikel",
+    "empty_box": "Deine Box ist leer",
+    "loading": "Produkte werden geladen …",
     "in_box": "In deiner Box",
     "add_one": "Hinzufügen",
     "more": "Einen mehr hinzufügen",

@@ -483,8 +483,8 @@ export default function BundlesHome() {
             </div>
             <div className="chm-hero__stage">
               <p className="chm-hero__say">
-                <strong>Hi, I&apos;m ELX!</strong> Pack cards with the price per item won 8 of our tests. Start there if you&apos;re not
-                sure.
+                <strong>Hi, I&apos;m ELX!</strong> Cards that show the price per item won 8 of our tests. Not sure? Start with
+                “Small step up”.
               </p>
               <div className="chm-hero__spot">
                 <Sparkle className="chm-hero__sparkle--a" />

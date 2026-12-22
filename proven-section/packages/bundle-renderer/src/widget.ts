@@ -8,7 +8,10 @@
 import { ATTR_BUNDLE, ATTR_GIFT, ATTR_GROUP, ATTR_VARIANT, type BoxStep, type BundleItem, type Tier } from "../../bundle-core/src/types";
 import { esc, luminance, morph, sized } from "./dom";
 import { defaultVariant, fill, itemVariants, money, percentText, price, type MoneyCtx, type Price, type Product, type Variant, type View } from "./model";
-import type { Texts } from "./text";
+import { TEXT, type Texts } from "./text";
+
+/** Copy the merchant never changed from our English default counts as empty, so the shop's own language is used. */
+const untouched = (copy: string | undefined, fallback: string) => (copy === fallback ? undefined : copy);
 
 export interface CartItem {
   /** Variant id (a number on the storefront; preview sample ids may be strings). */
@@ -625,7 +628,7 @@ export class BundleWidget {
 
   private totalHtml(p: { total: number; compare: number; units: number }, unitPrice?: number) {
     if (!this.view.design.showTotal) return "";
-    const unit = unitPrice !== undefined && this.view.design.showUnitPrice && p.units > 1 ? ` · ${this.m(unitPrice)} ${esc(this.view.design.unitLabel || this.env.tx.each)}` : "";
+    const unit = unitPrice !== undefined && this.view.design.showUnitPrice && p.units > 1 ? ` · ${this.m(unitPrice)} ${esc(untouched(this.view.design.unitLabel, TEXT.each) || this.env.tx.each)}` : "";
     const was = this.view.design.showCompareAt !== false && p.compare > p.total ? `<s class="elx-bd__was"><span class="elx-bd__sr">${this.t("regular")} </span>${this.m(p.compare)}</s>` : "";
     return `<div class="elx-bd__total" data-part="total" data-k="total"><span class="elx-bd__tl">${this.t("total")} <span class="elx-bd__muted">· ${
       p.units === 1 ? this.t("item") : this.t("items", { n: p.units })
@@ -689,7 +692,7 @@ export class BundleWidget {
     const chosen = this.tier() || tiers[0];
     const chosenPrice = this.tierPrice(chosen);
     const layout = view.design.layout || "cards";
-    const unitLabel = view.design.unitLabel || this.env.tx.each;
+    const unitLabel = untouched(view.design.unitLabel, TEXT.each) || this.env.tx.each;
     const imgSize = layout === "cards" ? 56 : layout === "grid" ? 72 : 40;
     const cards = tiers
       .map((tier) => {
@@ -934,7 +937,7 @@ export class BundleWidget {
     const target = next?.qty || max;
     // Not ready: the button itself says how many to pick (evidence B4). Ready: the done copy, plus the next step up.
     const nextDeal = next && next.deal.type === "percent" && next.deal.value > 0 ? ` (${fill(this.env.tx.off, { n: this.pct(next.deal.value) })})` : "";
-    const progressText = !count ? this.env.tx.empty_box : !ready ? "" : `${fill(this.view.copy.done || this.env.tx.ready, vars)}${next ? ` · ${fill(this.view.copy.progress || this.env.tx.pick, vars)}${nextDeal}` : ""}`;
+    const progressText = !count ? this.env.tx.empty_box : !ready ? "" : `${fill(untouched(this.view.copy.done, TEXT.ready) || this.env.tx.ready, vars)}${next ? ` · ${fill(untouched(this.view.copy.progress, TEXT.pick) || this.env.tx.pick, vars)}${nextDeal}` : ""}`;
     const contents = this.boxUnits()
       .map(
         (u) =>
@@ -950,8 +953,8 @@ export class BundleWidget {
     const label = ready
       ? fill(this.view.design.buttonLabel || this.env.tx.add_box, { n: count, qty: count, total: money(sum.total, this.env.money.format) })
       : count >= minQty && short
-        ? `${fill(this.view.copy.progress || this.env.tx.pick, { ...vars, left: short.min - this.boxCount(short.id) })}${short.title && multi ? ` · ${short.title}` : ""}`
-        : fill(this.view.copy.progress || this.env.tx.pick, { ...vars, left: minQty - count > 0 ? minQty - count : left || 1 });
+        ? `${fill(untouched(this.view.copy.progress, TEXT.pick) || this.env.tx.pick, { ...vars, left: short.min - this.boxCount(short.id) })}${short.title && multi ? ` · ${short.title}` : ""}`
+        : fill(untouched(this.view.copy.progress, TEXT.pick) || this.env.tx.pick, { ...vars, left: minQty - count > 0 ? minQty - count : left || 1 });
     const summary = `<div class="elx-bd__sum${ready ? " is-ready" : ""}" data-part="total" data-k="sum"><div class="elx-bd__prog"><span class="elx-bd__bar" style="--p:${Math.min(100, Math.round((count / Math.max(1, target)) * 100))}%"><span></span></span><span class="elx-bd__ptext" aria-live="polite">${esc(
       progressText,
     )}</span></div>${contents ? `<ul class="elx-bd__contents" aria-label="${this.t("in_box")}">${contents}</ul>` : ""}<div class="elx-bd__total" data-k="total"><span class="elx-bd__tl">${this.t("total")} <span class="elx-bd__muted">· ${
