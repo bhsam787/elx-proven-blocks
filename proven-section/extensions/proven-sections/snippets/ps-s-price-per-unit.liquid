@@ -51,12 +51,12 @@ assign line = template | replace: '{price}', price_html
   {{ block.shopify_attributes }}
 >
   <p class="ps-ppu__line" data-template="{{ template }}" aria-live="polite">
-    {%- render 'ps-icon', name: 'tag' -%}
+    {%- assign ic = s.icon | default: 'tag' -%}{%- if ic != 'none' -%}{%- render 'ps-icon', name: ic -%}{%- endif -%}
     <span class="ps-ppu__text">{{ line }}</span>
   </p>
   {%- if s.note != blank -%}<p class="ps-ppu__note ps-muted">{{ s.note }}</p>{%- endif -%}
   {%- if s.show_sizes -%}
-    <ul class="ps-ppu__sizes" data-ps-ppu-sizes data-unit="{{ s.unit | escape }}" data-best="{{ s.best_label | escape }}" hidden></ul>
+    <ul class="ps-ppu__sizes" data-ps-ppu-sizes data-unit="{{ s.unit | escape }}" data-best="{{ s.best_label | escape }}" data-f="{{ s.size_format | escape }}" hidden></ul>
   {%- endif -%}
   <script type="application/json" data-ps-ppu-data>{"0":0{{ data }}}</script>
 </div>

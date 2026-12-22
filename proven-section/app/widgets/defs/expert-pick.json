@@ -81,10 +81,71 @@
       "info": "One to three sentences in their own words. Say who it's for and what it does."
     },
     {
+      "type": "select",
+      "id": "quote_marks",
+      "label": "Quote marks",
+      "options": [
+        {
+          "value": "curly",
+          "label": "“ Curly ”"
+        },
+        {
+          "value": "low",
+          "label": "„ Low “"
+        },
+        {
+          "value": "angle",
+          "label": "« Angle »"
+        },
+        {
+          "value": "straight",
+          "label": "\" Straight \""
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "curly",
+      "info": "The marks around the quote (and the big mark in some layouts)."
+    },
+    {
       "type": "checkbox",
       "id": "show_badge",
       "label": "Show the check badge on the portrait",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "badge_icon",
+      "label": "Badge icon",
+      "options": [
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        }
+      ],
+      "default": "check",
+      "info": "The small mark on the photo.",
+      "show_if": {
+        "show_badge": true
+      }
     },
     {
       "type": "text",

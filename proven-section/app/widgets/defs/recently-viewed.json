@@ -40,6 +40,30 @@
       "default": "Recently viewed"
     },
     {
+      "type": "select",
+      "id": "numbering",
+      "label": "Numbering",
+      "options": [
+        {
+          "value": "lead",
+          "label": "01, 02, 03"
+        },
+        {
+          "value": "plain",
+          "label": "1, 2, 3"
+        },
+        {
+          "value": "none",
+          "label": "No numbers"
+        }
+      ],
+      "default": "lead",
+      "info": "The numbers in front of each product in the List layout.",
+      "show_if": {
+        "look": "list"
+      }
+    },
+    {
       "type": "range",
       "id": "limit",
       "label": "Products shown",

@@ -498,7 +498,7 @@
   gap: 2px 0;
 }
 .ps-sum.ps-look--memo .ps-sum__toc li:not(:last-child)::after {
-  content: "·";
+  content: var(--ps-sum-sep, "·");
   margin: 0 9px;
   color: var(--ps-muted);
 }
@@ -536,3 +536,9 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* Numbering chosen by the merchant (tiles / memo looks). */
+.ps-sum:is(.ps-look--tiles, .ps-look--memo).ps-num--01 .ps-sum__points li::before { content: counter(ps-sum, decimal-leading-zero); }
+.ps-sum:is(.ps-look--tiles, .ps-look--memo).ps-num--1 .ps-sum__points li::before { content: counter(ps-sum); }
+.ps-sum:is(.ps-look--tiles, .ps-look--memo).ps-num--dot .ps-sum__points li::before { content: counter(ps-sum) "."; }
+.ps-sum:is(.ps-look--tiles, .ps-look--memo).ps-num--none .ps-sum__points li::before { content: none; }

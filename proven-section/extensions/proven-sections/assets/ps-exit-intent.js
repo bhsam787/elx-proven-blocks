@@ -177,7 +177,13 @@ ${body}${s.dismiss_label ? `<button type="button" class="ps-exit__no" data-close
       if (!offer && !list.length) return; // Nothing to show: stay quiet.
       if (!instant) remember();
       opener = document.activeElement;
-      layer = PS.portal(el, `ps-exit ps-look--${s.look || "classic"}`);
+      layer = PS.portal(el, `ps-exit ps-look--${s.look || "classic"} ps-num--${s.numbering || "01"}`);
+      // Editor preview "Show:": the preview page grows with its content, so a fixed layer would
+      // span the whole page. Keep it to one phone/laptop screen around the section instead.
+      if (PS.previewState) {
+        const top = Math.max(0, (el.closest(".ps-highlight") || el).getBoundingClientRect().top + scrollY - 160);
+        Object.assign(layer.style, { position: "absolute", top: `${top}px`, bottom: "auto", height: `${innerWidth < 750 ? 700 : 780}px` });
+      }
       layer.innerHTML = html(list);
       bind(layer);
       document.documentElement.classList.add("ps-exit-lock");
@@ -186,9 +192,11 @@ ${body}${s.dismiss_label ? `<button type="button" class="ps-exit__no" data-close
       layer.querySelector(".ps-exit__dialog").focus({ preventScroll: true });
     }
 
+    // "Show: Popup opened": the real popup over the page, as shoppers see it.
+    if (PS.previewState === "open") return void open();
     // Previews: the popup in place, open.
     if (PS.preview) {
-      el.classList.add("ps-exit", "ps-exit--inline", "is-open");
+      el.classList.add("ps-exit", "ps-exit--inline", "is-open", `ps-num--${s.numbering || "01"}`);
       products().then((list) => {
         el.innerHTML = html(list);
         bind(el);

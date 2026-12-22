@@ -28,10 +28,26 @@
       const a = (Math.PI * i) / 12;
       rosette += `${i ? "L" : "M"}${(32 + r * Math.sin(a)).toFixed(1)} ${(32 - r * Math.cos(a)).toFixed(1)}`;
     }
+    // The symbol in the drawn seal (when no seal image is uploaded): the tick, another icon or your own.
+    const SYM = {
+      star: '<path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+      leaf: '<path d="M5 19c0-8 5-13.5 15-14-.2 9.8-5.6 15-14 15"/><path d="M5 19c3-4 6-6.5 9.5-8.5"/>',
+      shield: '<path d="M12 3 4.5 6v5.6c0 4.6 3.2 8.4 7.5 9.4 4.3-1 7.5-4.8 7.5-9.4V6z"/>',
+      heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/>',
+      award: '<circle cx="12" cy="9" r="5.5"/><path d="m8.6 13.4-1.6 7.1 5-2.6 5 2.6-1.6-7.1"/>',
+    };
+    const symName = s.seal_icon || "check";
+    const sym = PS.isIconUrl(symName)
+      ? `<image href="${esc(symName)}" x="20" y="20" width="24" height="24"/>`
+      : SYM[symName]
+        ? `<svg class="ps-sea__sym" x="20" y="20" width="24" height="24" viewBox="0 0 24 24">${SYM[symName]}</svg>`
+        : symName === "none"
+          ? ""
+          : '<path d="m23.5 32.5 5.8 5.8 11.2-11.6"/>';
     const art = (seal, big) =>
       seal.img
         ? `<img class="ps-sea__img" src="${esc(seal.img)}" alt="${esc(seal.cap)}" width="${big ? 120 : 64}" height="${big ? 120 : 64}" loading="lazy">`
-        : `<svg class="ps-sea__img ps-sea__art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="${rosette}Z"/><circle cx="32" cy="32" r="19.5"/><path d="m23.5 32.5 5.8 5.8 11.2-11.6"/></svg>`;
+        : `<svg class="ps-sea__img ps-sea__art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="${rosette}Z"/><circle cx="32" cy="32" r="19.5"/>${sym}</svg>`;
     const id = el.id || "ps-sea";
     const more = text(s.more_label) || "What does this mean?";
     const popovers = s.popovers !== false;

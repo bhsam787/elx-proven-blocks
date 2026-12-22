@@ -46,7 +46,8 @@ async function setCustomCss(id: string, css: string) {
 }
 
 export async function getWidget(shopId: string, id: string) {
-  return prisma.widget.findFirst({ where: { shopId, id } });
+  const widget = await prisma.widget.findFirst({ where: { shopId, id } });
+  return widget ? (await migrateEuroCopy([widget]))[0] : widget;
 }
 
 /** Example discount-code settings (type, setting id) that a new widget starts blank. */
@@ -234,14 +235,50 @@ async function setAppMetafield(admin: AdminApiContext, ownerId: string, key: str
   if (errors.length) throw new Error(errors.map((e: { message: string }) => e.message).join("; "));
 }
 
+/**
+ * One-time fix for sections made before the {amount} token existed: their old
+ * default copy said "€50" even on USD stores. Swaps it for {amount} (shown in
+ * the store's currency; the amount setting defaults to 50) in settings and
+ * translations, and saves the result. Approved by the user on 2026-12-22.
+ */
+const EURO_TYPES = new Set(["announcement-bar", "benefit-checklist"]);
+const EURO_50 = /€\s?50(?![\d.,])/g;
+function swapEuro<T>(value: T): T {
+  if (typeof value === "string") return value.replace(EURO_50, "{amount}") as T;
+  if (Array.isArray(value)) return value.map(swapEuro) as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, swapEuro(item)])) as T;
+  }
+  return value;
+}
+async function migrateEuroCopy<W extends { id: string; type: string; settings: unknown; translations: unknown }>(widgets: W[]) {
+  return Promise.all(
+    widgets.map(async (widget) => {
+      if (!EURO_TYPES.has(widget.type)) return widget;
+      if (!/€\s?50(?![\d.,])/.test(JSON.stringify([widget.settings, widget.translations]))) return widget;
+      const settings = swapEuro(widget.settings);
+      const translations = swapEuro(widget.translations);
+      await prisma.widget.update({
+        where: { id: widget.id },
+        data: {
+          settings: settings as Prisma.InputJsonValue,
+          ...(translations ? { translations: translations as Prisma.InputJsonValue } : {}),
+        },
+      });
+      return { ...widget, settings, translations };
+    }),
+  );
+}
+
 /** Writes every widget to the storefront (app-data metafield). */
 export async function publishWidgets(admin: AdminApiContext, shopId: string) {
-  const [widgets, cssRows, ownerId] = await Promise.all([
+  const [rawWidgets, cssRows, ownerId] = await Promise.all([
     prisma.widget.findMany({ where: { shopId } }),
     prisma.$queryRaw<{ id: string; customCss: string; testMode: boolean; testSplit: number }[]>`
       SELECT "id", "customCss", "testMode", "testSplit" FROM "Widget" WHERE "shopId" = ${shopId}`,
     installationId(admin, shopId),
   ]);
+  const widgets = await migrateEuroCopy(rawWidgets);
   const cssById = Object.fromEntries(cssRows.map((row) => [row.id, row.customCss ?? ""]));
   const testSplitById = Object.fromEntries(
     cssRows.filter((row) => row.testMode).map((row) => [row.id, row.testSplit || 50]),
@@ -266,4 +303,26 @@ export async function publishWidgets(admin: AdminApiContext, shopId: string) {
 export async function setPendingWidget(admin: AdminApiContext, shopId: string, code: string) {
   const ownerId = await installationId(admin, shopId);
   await setAppMetafield(admin, ownerId, "pending", JSON.stringify({ c: code, at: Math.floor(Date.now() / 1000) }));
+}
+
+/**
+ * New settings reach the storefront only when a shop's sections are published
+ * again (publishing fills every setting's default). After an app update the
+ * first admin load per shop republishes once, in the background, so sections
+ * saved before the update get the new settings' defaults.
+ */
+const refreshedShops = new Set<string>();
+export function refreshPublishedOnce(admin: AdminApiContext, shopDomain: string) {
+  if (refreshedShops.has(shopDomain)) return;
+  refreshedShops.add(shopDomain);
+  void (async () => {
+    const shop = await prisma.shop.findUnique({
+      where: { shop: shopDomain },
+      select: { id: true, _count: { select: { widgets: true } } },
+    });
+    if (shop?._count.widgets) await publishWidgets(admin, shop.id);
+  })().catch((error) => {
+    refreshedShops.delete(shopDomain);
+    console.error(`Refreshing published sections failed for ${shopDomain}`, error);
+  });
 }

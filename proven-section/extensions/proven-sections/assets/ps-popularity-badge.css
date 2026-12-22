@@ -104,7 +104,7 @@
 }
 .ps-pop--pill .ps-pop__sub::before,
 .ps-pop--line .ps-pop__sub::before {
-  content: "·";
+  content: var(--ps-pop-sep, "·");
   display: inline-block;
   width: 16px;
   margin-left: -16px;

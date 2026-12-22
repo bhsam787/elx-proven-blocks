@@ -110,6 +110,27 @@
       "info": "Photo markers use each step's photo; steps without one show their number."
     },
     {
+      "type": "select",
+      "id": "numbering",
+      "label": "Number style",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatic (1, 2, 3; Panels layout 01, 02)"
+        },
+        {
+          "value": "1",
+          "label": "1, 2, 3"
+        },
+        {
+          "value": "01",
+          "label": "01, 02, 03"
+        }
+      ],
+      "default": "auto",
+      "info": "A step's own Number (in its step) wins."
+    },
+    {
       "type": "text",
       "id": "step_label",
       "label": "Label above each title (optional)",
@@ -183,6 +204,12 @@
       "id": "button_note",
       "label": "Small line under the button (optional)",
       "default": ""
+    },
+    {
+      "type": "checkbox",
+      "id": "button_arrow",
+      "label": "Arrow on the button",
+      "default": true
     },
     {
       "type": "paragraph",
@@ -285,6 +312,18 @@
       "info": "With a number or icon marker, the photo shows above the step."
     },
     {
+      "type": "text",
+      "id": "marker_1",
+      "label": "Number (optional)",
+      "info": "Blank: the automatic number. Also used for {n} in the label, e.g. “A” or “Day 1”."
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "Makes the step title a link."
+    },
+    {
       "type": "header",
       "content": "Step 2"
     },
@@ -377,6 +416,18 @@
       "type": "image_picker",
       "id": "image_2",
       "label": "Photo (optional)"
+    },
+    {
+      "type": "text",
+      "id": "marker_2",
+      "label": "Number (optional)",
+      "info": "Blank: the automatic number. Also used for {n} in the label, e.g. “A” or “Day 1”."
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "Makes the step title a link."
     },
     {
       "type": "header",
@@ -473,6 +524,18 @@
       "label": "Photo (optional)"
     },
     {
+      "type": "text",
+      "id": "marker_3",
+      "label": "Number (optional)",
+      "info": "Blank: the automatic number. Also used for {n} in the label, e.g. “A” or “Day 1”."
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "Makes the step title a link."
+    },
+    {
       "type": "header",
       "content": "Step 4"
     },
@@ -565,6 +628,18 @@
       "type": "image_picker",
       "id": "image_4",
       "label": "Photo (optional)"
+    },
+    {
+      "type": "text",
+      "id": "marker_4",
+      "label": "Number (optional)",
+      "info": "Blank: the automatic number. Also used for {n} in the label, e.g. “A” or “Day 1”."
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "Makes the step title a link."
     },
     {
       "type": "header",
@@ -661,6 +736,18 @@
       "label": "Photo (optional)"
     },
     {
+      "type": "text",
+      "id": "marker_5",
+      "label": "Number (optional)",
+      "info": "Blank: the automatic number. Also used for {n} in the label, e.g. “A” or “Day 1”."
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "Makes the step title a link."
+    },
+    {
       "type": "header",
       "content": "Step 6"
     },
@@ -755,6 +842,18 @@
       "label": "Photo (optional)"
     },
     {
+      "type": "text",
+      "id": "marker_6",
+      "label": "Number (optional)",
+      "info": "Blank: the automatic number. Also used for {n} in the label, e.g. “A” or “Day 1”."
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "Makes the step title a link."
+    },
+    {
       "type": "header",
       "content": "Step 7"
     },
@@ -845,6 +944,18 @@
       "type": "image_picker",
       "id": "image_7",
       "label": "Photo (optional)"
+    },
+    {
+      "type": "text",
+      "id": "marker_7",
+      "label": "Number (optional)",
+      "info": "Blank: the automatic number. Also used for {n} in the label, e.g. “A” or “Day 1”."
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "Makes the step title a link."
     },
     {
       "type": "header",
@@ -939,6 +1050,18 @@
       "label": "Photo (optional)"
     },
     {
+      "type": "text",
+      "id": "marker_8",
+      "label": "Number (optional)",
+      "info": "Blank: the automatic number. Also used for {n} in the label, e.g. “A” or “Day 1”."
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "Makes the step title a link."
+    },
+    {
       "type": "header",
       "content": "Step 9"
     },
@@ -1029,6 +1152,18 @@
       "type": "image_picker",
       "id": "image_9",
       "label": "Photo (optional)"
+    },
+    {
+      "type": "text",
+      "id": "marker_9",
+      "label": "Number (optional)",
+      "info": "Blank: the automatic number. Also used for {n} in the label, e.g. “A” or “Day 1”."
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "Makes the step title a link."
     },
     {
       "type": "header",
@@ -1123,6 +1258,18 @@
       "label": "Photo (optional)"
     },
     {
+      "type": "text",
+      "id": "marker_10",
+      "label": "Number (optional)",
+      "info": "Blank: the automatic number. Also used for {n} in the label, e.g. “A” or “Day 1”."
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "Makes the step title a link."
+    },
+    {
       "type": "header",
       "content": "Step 11"
     },
@@ -1215,6 +1362,18 @@
       "label": "Photo (optional)"
     },
     {
+      "type": "text",
+      "id": "marker_11",
+      "label": "Number (optional)",
+      "info": "Blank: the automatic number. Also used for {n} in the label, e.g. “A” or “Day 1”."
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "Makes the step title a link."
+    },
+    {
       "type": "header",
       "content": "Step 12"
     },
@@ -1305,6 +1464,18 @@
       "type": "image_picker",
       "id": "image_12",
       "label": "Photo (optional)"
+    },
+    {
+      "type": "text",
+      "id": "marker_12",
+      "label": "Number (optional)",
+      "info": "Blank: the automatic number. Also used for {n} in the label, e.g. “A” or “Day 1”."
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "Makes the step title a link."
     },
     {
       "type": "header",

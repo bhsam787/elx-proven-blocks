@@ -81,6 +81,16 @@
       "default": "Discount"
     },
     {
+      "type": "text",
+      "id": "row_format",
+      "label": "Amount in the breakdown",
+      "default": "−{amount}",
+      "info": "How each saving is written in the list. {amount} is the saving.",
+      "show_if": {
+        "show_breakdown": true
+      }
+    },
+    {
       "type": "number",
       "id": "min_amount",
       "label": "Show from a saving of (in your store currency)",

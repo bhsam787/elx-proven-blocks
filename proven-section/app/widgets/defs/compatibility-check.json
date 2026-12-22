@@ -36,6 +36,42 @@
       "default": "Does it fit your device?"
     },
     {
+      "type": "select",
+      "id": "icon",
+      "label": "Heading icon",
+      "options": [
+        {
+          "value": "plug",
+          "label": "Plug"
+        },
+        {
+          "value": "phone",
+          "label": "Phone"
+        },
+        {
+          "value": "desktop",
+          "label": "Screen"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "search",
+          "label": "Magnifier"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "plug"
+    },
+    {
       "type": "text",
       "id": "subheading",
       "label": "Line under the heading",
@@ -133,6 +169,34 @@
       "label": "Heading",
       "default": "Why it fits",
       "info": "Three short reasons, shown under the checker. This block of reasons won on its own in testing."
+    },
+    {
+      "type": "select",
+      "id": "why_icon",
+      "label": "Reason icon",
+      "options": [
+        {
+          "value": "check",
+          "label": "Tick"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "arrow",
+          "label": "Arrow"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "check"
     },
     {
       "type": "header",

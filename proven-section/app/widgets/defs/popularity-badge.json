@@ -47,6 +47,13 @@
       "default": "Join them today"
     },
     {
+      "type": "text",
+      "id": "separator",
+      "label": "Between the claim and the second line",
+      "default": "·",
+      "info": "Pill and Line styles. Blank: none."
+    },
+    {
       "type": "checkbox",
       "id": "only_own",
       "label": "Only on products with their own claim",

@@ -23,7 +23,7 @@ import { lineFor, lineForSetting } from "../components/guideLine";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss, itemNoun, partKind, partLabel, uniqueLabels, type Design, type StyleKey } from "../widgets/design";
-import { cleanPlacement, PAGE_TYPES, effectivePlacement, PLACE_KEY, placementOf, type Placement } from "../widgets/placement";
+import { cleanPlacement, describeItems, PAGE_TYPES, effectivePlacement, PLACE_KEY, placementOf, type Placement } from "../widgets/placement";
 import { PlacementPanel } from "../widgets/PlacementPanel";
 import { ProductContentPanel } from "../widgets/ProductContentPanel";
 import { contentDefs, contentScopes, fieldName, moveTranslations, restoreTranslations, type FieldMoves } from "../widgets/productContent";
@@ -31,7 +31,7 @@ import { DesignPanel, type DesignPart } from "../widgets/DesignPanel";
 import { DesignPicker } from "../widgets/DesignPicker";
 import { applyTemplate, designsFor } from "../widgets/templates";
 import { ignoredSettings } from "../widgets/ignoredSettings";
-import { previewStatesFor } from "../widgets/previewStates";
+import { defaultPreviewState, previewStatesFor } from "../widgets/previewStates";
 import type { PlaceRequest } from "../widgets/SettingsForm";
 
 /** A section part's class (BEM element), the only selectors the Design tab styles. */
@@ -233,9 +233,23 @@ export default function WidgetEditor() {
   // Page picker: preview on another page type ("" = the section's own page).
   const [previewPage, setPreviewPage] = useState("");
   // "Show:" a moment the shopper only sees after acting (goal reached, code copied…).
-  const [previewState, setPreviewState] = useState("");
-  const states = previewStatesFor(widget.type);
+  const [previewState, setPreviewState] = useState(() => defaultPreviewState(widget.type));
+  const states = previewStatesFor(widget.type, settings);
+  // A state that no longer fits the settings (e.g. product finder "Result" in Tiles mode) falls back to the first view.
+  useEffect(() => {
+    if (previewState && !states.some((item) => item.value === previewState)) setPreviewState("");
+  }, [previewState, states]);
   const [menuGranted, setMenuGranted] = useState(false);
+  // Preview bar: less-used controls sit in a "More" row (re-QA 21 Dec: seven controls in one row).
+  const [moreOpen, setMoreOpen] = useState(false);
+  // Choices hidden in the closed "More" row that change the preview (shown as a count on the button).
+  const moreCount = (stage === "bare" ? 1 : 0) + (previewPage && stage !== "bare" ? 1 : 0);
+  useEffect(() => {
+    if (localStorage.getItem("elx:editor-more") === "1") setMoreOpen(true);
+  }, []);
+  useEffect(() => {
+    localStorage.setItem("elx:editor-more", moreOpen ? "1" : "0");
+  }, [moreOpen]);
   const [html, setHtml] = useState(preview ?? "");
   const [saved, setSaved] = useState(() =>
     JSON.stringify({ name: widget.name, settings: widget.settings, translations: widget.translations }),
@@ -541,10 +555,11 @@ export default function WidgetEditor() {
       const name = partClassOf(element);
       if (name) found.set(name, (found.get(name) ?? 0) + 1);
     });
+    const noun = itemNoun(defs as { type: string; content?: string }[]);
     const next = uniqueLabels([...found].map(([name, count]) => {
       const selector = `.${name}`;
-      return { selector, label: partLabel(selector, itemNoun(defs as { type: string; content?: string }[])), kind: partKind(selector), count };
-    }));
+      return { selector, label: partLabel(selector, noun), kind: partKind(selector), count };
+    }), noun);
     setParts((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
   };
   // New preview pages load at their own pace: keep them all prepared.
@@ -576,8 +591,19 @@ export default function WidgetEditor() {
       ["margin_top", "mt"],
       ["margin_bottom", "mb"],
     ];
-    return map.filter(([id]) => ids.has(id)).map(([, key]) => key);
-  }, [ownStyle]);
+    const keys = map.filter(([id]) => ids.has(id)).map(([, key]) => key);
+    // The section's own "Show border" (+ "Lines & borders" colour) already draws its border.
+    // (Not when it borders each item: "Show border around each reason" is a different border.)
+    const border = ownStyle.find((def) => def.id === "show_border");
+    if (border && !/\beach\b/i.test(border.label ?? "")) keys.push("bw", "bc");
+    // A whole-section "Alignment" setting (not just the heading's) does what Design's Align does.
+    if (defs.some((def) => def.id === "align" && def.label === "Alignment")) keys.push("align");
+    // Pop-ups and floating tabs sit outside the section, so Design's hide switches can't reach them:
+    // the section's own device option does it.
+    if (defs.some((def) => def.id === "devices")) keys.push("hideMobile", "hideDesktop");
+    if (widget.type === "store-rating" && settings.mode === "floating") keys.push("hideMobile");
+    return keys;
+  }, [ownStyle, defs, widget.type, settings.mode]);
   const changeDesign = (next: Design, label: string, key: string) => {
     setSettings((current) => ({ ...current, [DESIGN_KEY]: next }), `dz:${key}`);
     setGuideLine((last) =>
@@ -1009,16 +1035,6 @@ export default function WidgetEditor() {
               />
               <Segmented
                 toolbar
-                label="Preview context"
-                value={stage === "bare" ? "bare" : "page"}
-                onValue={(next) => setStage(next === "bare" ? "bare" : data.stage)}
-                options={[
-                  { value: "page", label: "On a page" },
-                  { value: "bare", label: "Section only" },
-                ]}
-              />
-              <Segmented
-                toolbar
                 label="Preview mode"
                 value={picking ? "select" : "preview"}
                 onValue={(next) => {
@@ -1030,17 +1046,6 @@ export default function WidgetEditor() {
                   { value: "select", icon: "cursor", title: "Select: click any part of the section to style it", label: <span className="pve-lbl">Select</span> },
                 ]}
               />
-              {stage !== "bare" && data.stage !== "header" && previewPages.length > 1 && (
-                <div className="pve-preview__source">
-                  <PolarisSelect
-                    label="Preview on page"
-                    hideLabel
-                    value={previewPage || "own"}
-                    options={previewPages}
-                    onValue={(next) => setPreviewPage(next === "own" ? "" : next)}
-                  />
-                </div>
-              )}
               {states.length > 0 && (
                 <div className="pve-preview__source">
                   <PolarisSelect
@@ -1052,42 +1057,87 @@ export default function WidgetEditor() {
                   />
                 </div>
               )}
-              {!data.menuFromTheme && !menuGranted && (
-                <s-button
-                  variant="tertiary"
-                  icon="menu"
-                  onClick={async () => {
-                    try {
-                      const answer = await shopify.scopes.request(["read_online_store_navigation"]);
-                      if (answer.result === "granted-all") {
-                        setMenuGranted(true);
-                        refreshPreview();
-                        shopify.toast.show("Done. The preview now uses your store's menu.");
-                      }
-                    } catch {
-                      shopify.toast.show("Couldn't ask for menu access. Try again.", { isError: true });
-                    }
-                  }}
-                >
-                  Show my real menu
-                </s-button>
-              )}
               <s-button variant="secondary" icon="split" onClick={openAbTests} accessibilityLabel={dirty ? "Set up A/B test (saves your changes first)" : undefined}>
                 Set up A/B test
               </s-button>
-              <s-button
-                variant="tertiary"
-                icon="refresh"
-                accessibilityLabel="Refresh from my store: re-reads your products and your live theme's look"
-                interestFor="pve-refresh-tip"
-                onClick={refreshPreview}
-              />
-              <s-tooltip id="pve-refresh-tip">Refresh from my store (products and theme)</s-tooltip>
+              <button
+                type="button"
+                className="pve-more"
+                aria-expanded={moreOpen}
+                aria-controls="pve-more-row"
+                onClick={() => setMoreOpen((open) => !open)}
+              >
+                More
+                {moreCount > 0 && <span className="pve-more__count">{moreCount}</span>}
+                <span className="pve-more__chev" aria-hidden="true">▾</span>
+              </button>
               {render.state !== "idle" && <s-spinner size="base" accessibilityLabel="Updating preview" />}
             </div>
+            {moreOpen && (
+              <div className="pve-preview__bar pve-preview__more" id="pve-more-row">
+                <Segmented
+                  toolbar
+                  label="Preview context"
+                  value={stage === "bare" ? "bare" : "page"}
+                  onValue={(next) => setStage(next === "bare" ? "bare" : data.stage)}
+                  options={[
+                    { value: "page", label: "On a page" },
+                    { value: "bare", label: "Section only" },
+                  ]}
+                />
+                {stage !== "bare" && data.stage !== "header" && previewPages.length > 1 && (
+                  <div className="pve-preview__source">
+                    <PolarisSelect
+                      label="Preview on page"
+                      hideLabel
+                      value={previewPage || "own"}
+                      options={previewPages}
+                      onValue={(next) => setPreviewPage(next === "own" ? "" : next)}
+                    />
+                  </div>
+                )}
+                {!data.menuFromTheme && !menuGranted && (
+                  <s-button
+                    variant="tertiary"
+                    icon="menu"
+                    onClick={async () => {
+                      try {
+                        const answer = await shopify.scopes.request(["read_online_store_navigation"]);
+                        if (answer.result === "granted-all") {
+                          setMenuGranted(true);
+                          refreshPreview();
+                          shopify.toast.show("Done. The preview now uses your store's menu.");
+                        }
+                      } catch {
+                        shopify.toast.show("Couldn't ask for menu access. Try again.", { isError: true });
+                      }
+                    }}
+                  >
+                    Show my real menu
+                  </s-button>
+                )}
+                <s-button
+                  variant="tertiary"
+                  icon="refresh"
+                  accessibilityLabel="Refresh from my store: re-reads your products and your live theme's look"
+                  interestFor="pve-refresh-tip"
+                  onClick={refreshPreview}
+                />
+                <s-tooltip id="pve-refresh-tip">Refresh from my store (products and theme)</s-tooltip>
+              </div>
+            )}
+            {(() => {
+              // The preview ignores product/collection/tag rules (it would often show nothing): say so.
+              const only = describeItems(placementOf(settings));
+              return only ? (
+                <p className="pve-preview__note" role="note">
+                  The preview shows this section on any product. On your store it only shows for: {only}.
+                </p>
+              ) : null;
+            })()}
             {data.themeError && !data.hasTheme && (
               <s-banner tone="warning">
-                The preview couldn&apos;t read your live theme, so it uses a plain look ({data.themeError}). Try ↻ Refresh from my store.
+                The preview couldn&apos;t read your live theme, so it uses a plain look ({data.themeError}). Try More → ↻ Refresh from my store.
               </s-banner>
             )}
             <div className="pve-preview__view" ref={view}>

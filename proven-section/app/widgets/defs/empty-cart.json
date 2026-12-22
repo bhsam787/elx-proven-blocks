@@ -40,6 +40,37 @@
       "default": true
     },
     {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "bag",
+          "label": "Bag"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        }
+      ],
+      "default": "bag",
+      "show_if": {
+        "show_icon": true
+      }
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",
@@ -110,6 +141,16 @@
     },
     {
       "type": "text",
+      "id": "added_mark",
+      "label": "Mark before the added text",
+      "default": "✓",
+      "info": "Blank: no mark.",
+      "show_if": {
+        "show_add": true
+      }
+    },
+    {
+      "type": "text",
       "id": "choose_label",
       "label": "Text for products with options",
       "default": "Choose"
@@ -164,6 +205,16 @@
       ],
       "default": "chips",
       "info": "Photo tiles use each link's image."
+    },
+    {
+      "type": "text",
+      "id": "link_arrow",
+      "label": "Arrow after each link",
+      "default": "→",
+      "show_if": {
+        "look": "list",
+        "link_style": "chips"
+      }
     },
     {
       "type": "header",

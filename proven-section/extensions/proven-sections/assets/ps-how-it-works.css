@@ -157,6 +157,12 @@
   font-size: 1.12em;
   line-height: 1.3;
 }
+.ps-how__title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
 .ps-how__text {
   max-width: 46ch;
   color: var(--ps-muted);
@@ -495,6 +501,11 @@
 }
 .ps-js.ps-how.ps-look--panels .ps-how__step::after {
   content: counter(ps-how-n, decimal-leading-zero);
+}
+.ps-js.ps-how.ps-look--panels .ps-how__step[data-n]::after {
+  content: attr(data-n);
+}
+.ps-js.ps-how.ps-look--panels .ps-how__step::after {
   grid-area: num;
   color: color-mix(in srgb, var(--ps-accent) 14%, transparent);
   font-family: var(--ps-heading-font, inherit);

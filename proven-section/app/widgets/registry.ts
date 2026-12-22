@@ -82,7 +82,7 @@ export function cleanSettings(type: string, input: Settings): Settings {
 }
 
 /** Text fields that hold keys, tags, dates or numbers, not words shoppers read. */
-const TECHNICAL = /(^|_)metafield(_key)?(_\d+)?$|(^|_)tags?(_\d+)?$|_handle$|^end_(at|date)$|^thresholds$|^url_param$|^phone$/;
+const TECHNICAL = /(^|_)metafield(_key)?(_\d+)?$|(^|_)tags?(_\d+)?$|_handle$|^(start|end)_(at|date)$|^thresholds$|^url_param$|^phone$/;
 
 /** Text settings merchants can translate. */
 export function translatableIds(type: string): string[] {

@@ -640,10 +640,14 @@
 
 /* Designs for this section (Content tab): small tiles + a large modal */
 .pve-dtiles {
+  /* One row of small thumbnails; scrolls sideways when the column is narrow. */
   display: grid;
-  /* 3 per row; 2 (then 1) when the settings column is too narrow for 140px tiles. */
-  grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 140px), calc((100% - 24px) / 3)), 1fr));
-  gap: 12px;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(96px, 1fr);
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
 }
 .pve-dtile {
   display: grid;
@@ -682,8 +686,8 @@
   box-sizing: border-box;
 }
 .pve-dtile__stage {
-  height: 160px;
-  padding: 6px 8px;
+  height: 84px;
+  padding: 4px 6px;
   overflow: hidden;
   border-bottom: 1px solid #e3e3e3;
 }
@@ -712,7 +716,7 @@
   align-items: center;
   gap: 4px;
   min-width: 0;
-  padding: 7px 10px 8px;
+  padding: 5px 8px 6px;
   overflow: hidden;
   font-size: 12px;
   font-weight: 600;
@@ -807,7 +811,9 @@
 .pve-icons__item:has(.pve-icons__text) { width: auto; padding: 0 10px; }
 .pve-icons__text { font-size: 12px; white-space: nowrap; }
 /* "Select file" picker for custom icons (CustomIcon.tsx), modelled on Shopify's own */
-.pve-fp { display: grid; gap: 16px; }
+.pve-fp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+/* Grid items (banner, search) must shrink to the modal, or long text runs past its edge. */
+.pve-fp > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .pve-fp__bar { display: flex; gap: 8px; align-items: center; }
 .pve-fp__search { flex: 1; min-width: 0; }
 .pve-fp__drop { display: grid; justify-items: center; gap: 10px; padding: 32px 16px; border: 1px dashed #8a8a8a; border-radius: 12px; text-align: center; transition: background .15s, border-color .15s; }
@@ -878,3 +884,82 @@
 .pvpc__search { padding: 0; }
 .pvpc__filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px 10px; }
 .pvpc__check { display: grid; gap: 8px; margin-top: 12px; padding: 14px; border: 1px solid #e3e3e3; border-radius: 12px; background: #f7f7f7; }
+
+/* Preview bar "More" row (re-QA 21 Dec: too many controls in one row). */
+.pve-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0 10px;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  background: #fff;
+  color: #303030;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.pve-more:hover { background: #f1f1f1; }
+.pve-more:focus-visible { outline: 2px solid #005bd3; outline-offset: 1px; }
+.pve-more[aria-expanded="true"] { background: #ebebeb; }
+.pve-more[aria-expanded="true"] .pve-more__chev { transform: rotate(180deg); }
+.pve-more__chev { font-size: 10px; transition: transform 0.15s ease; }
+.pve-more__count {
+  min-width: 16px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: #303030;
+  color: #fff;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+}
+.pve-preview__more {
+  padding: 8px;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  background: #fff;
+}
+
+/* "Paste a list" in list groups (SettingsForm PasteList) */
+.pve-paste {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+  background: #fff;
+}
+.pve-paste__label {
+  font-weight: 650;
+  font-size: 13px;
+}
+.pve-paste__box {
+  width: 100%;
+  min-height: 110px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid #8a8a8a;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  resize: vertical;
+}
+.pve-paste__box:focus {
+  outline: 2px solid #005bd3;
+  outline-offset: 1px;
+}
+.pve-preview__note {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #eaf4ff;
+  color: #303030;
+  font-size: 12px;
+  line-height: 1.4;
+}

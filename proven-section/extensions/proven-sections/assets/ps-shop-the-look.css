@@ -558,3 +558,6 @@
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
 }
+.ps-lok.ps-look--index .ps-lok__num.is-custom::before {
+  content: none;
+}

@@ -43,6 +43,15 @@
     },
     {
       "type": "checkbox",
+      "id": "button_arrow",
+      "label": "Arrow after the button text",
+      "default": true,
+      "show_if": {
+        "look": "capsule"
+      }
+    },
+    {
+      "type": "checkbox",
       "id": "show_image",
       "label": "Show product image",
       "default": true

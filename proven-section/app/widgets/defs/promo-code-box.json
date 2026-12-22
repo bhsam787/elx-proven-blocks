@@ -52,6 +52,13 @@
       "info": "Format: YYYY-MM-DD HH:MM, e.g. 2026-12-31 23:59. The box disappears when the campaign ends, so shoppers never copy an expired code. Blank: always shown."
     },
     {
+      "type": "text",
+      "id": "start_at",
+      "label": "Show from (shopper's local time, optional)",
+      "default": "",
+      "info": "Format: YYYY-MM-DD HH:MM, e.g. 2026-12-26 09:00. Before this the box shows nothing on your store. Blank: shown right away."
+    },
+    {
       "type": "header",
       "content": "Buttons"
     },
@@ -67,6 +74,18 @@
       "label": "After copying",
       "default": "Copied ✓",
       "info": "Shown for 3 seconds after a tap."
+    },
+    {
+      "type": "select",
+      "id": "copy_icon",
+      "label": "Copy button icon",
+      "options": [
+        { "value": "copy", "label": "Copy" },
+        { "value": "tag", "label": "Tag" },
+        { "value": "check", "label": "Check" },
+        { "value": "none", "label": "No icon" }
+      ],
+      "default": "copy"
     },
     {
       "type": "checkbox",

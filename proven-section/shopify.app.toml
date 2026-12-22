@@ -9,7 +9,7 @@ name = "ELX - Proven Section"
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
 scopes = "read_products,read_themes,read_locales,write_pixels,read_customer_events"
 # Asked for in the editor ("Show my real menu"), so the header menu in previews matches the store.
-optional_scopes = ["read_online_store_navigation"]
+optional_scopes = ["read_online_store_navigation", "write_files"]
 
 [auth]
 redirect_urls = [ "https://example.com/api/auth" ]

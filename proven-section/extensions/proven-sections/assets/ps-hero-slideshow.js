@@ -8,7 +8,7 @@
   for (let i = 1; i <= 12; i++) {
     const g = (k) => String(s[`${k}_${i}`] ?? "").trim();
     if (g("image") || g("video") || g("heading") || g("text"))
-      slides.push({ img: g("image"), mob: g("image_mobile"), vid: g("video"), alt: g("alt"), eye: g("eyebrow"), h: g("heading"), t: g("text"),
+      slides.push({ img: g("image"), mob: g("image_mobile"), vid: g("video"), alt: g("alt"), eye: g("eyebrow"), h: g("heading"), hm: g("heading_mobile"), t: g("text"), tm: g("text_mobile"),
         b1: g("button_label"), u1: g("button_url"), b2: g("button2_label"), u2: g("button2_url"),
         pos: g("position") || "middle-left", f: g("focus") || "center", c: g("text_color") || s.text_color, ov: Math.min(90, Math.max(0, Number(s[`overlay_${i}`]) || 0)) });
   }
@@ -34,6 +34,8 @@
   const PLAY = svg("M8 5.5v13l11-6.5z", 1);
   const id = `${el.id}-hs`;
   const hasVideo = !rm && slides.some((x) => x.vid);
+  // Optional phone-only copy: both spans are printed, CSS shows one per screen size.
+  const ph = (d, m) => (m ? `<span class="ps-pd">${esc(d)}</span><span class="ps-pm">${esc(m)}</span>` : esc(d));
   const btn = (label, url, k) => (label ? `<a class="ps-hs__btn ps-hs__btn--${k}" href="${esc(url || "#")}">${esc(label)}</a>` : "");
   const arrow = (k, d, label) => `<button type="button" class="ps-hs__arrow ps-hs__arrow--${k}" aria-controls="${id}" aria-label="${label}">${svg(d)}</button>`;
 
@@ -49,12 +51,12 @@
     const whole = !x.b1 && x.u1; // no button text: the whole slide is the link
     const link = (inner) => `<a class="ps-hs__whole" href="${esc(x.u1)}">${inner}</a>`;
     const copy = x.eye || x.h || x.t || x.b1 || x.b2
-      ? `<div class="ps-hs__content">${x.eye ? `<p class="ps-hs__eyebrow">${esc(x.eye)}</p>` : ""}${x.h ? `<h2 class="ps-hs__heading ps-heading">${whole ? link(esc(x.h)) : esc(x.h)}</h2>` : ""}${
-          x.t ? `<p class="ps-hs__text">${esc(x.t)}</p>` : ""
+      ? `<div class="ps-hs__content">${x.eye ? `<p class="ps-hs__eyebrow">${esc(x.eye)}</p>` : ""}${x.h ? `<h2 class="ps-hs__heading ps-heading">${whole ? link(ph(x.h, x.hm)) : ph(x.h, x.hm)}</h2>` : ""}${
+          x.t ? `<p class="ps-hs__text">${ph(x.t, x.tm)}</p>` : ""
         }${x.b1 || x.b2 ? `<div class="ps-hs__actions">${btn(x.b1, x.u1, "primary")}${btn(x.b2, x.u2, "secondary")}</div>` : ""}</div>`
       : whole ? link(`<span class="ps-visually-hidden">${esc(x.alt || s.label || "")}</span>`) : "";
     const X = A[h] || "center";
-    return `<div class="ps-hs__slide${x.img || video ? "" : ` ps-hs__slide--plain${light(x.c) ? " ps-hs__slide--deep" : ""}`}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${n}" data-h="${h}" style="--ps-hs-f:${esc(x.f)};--ps-hs-ink:${esc(
+    return `<div class="ps-hs__slide${x.img || video ? "" : ` ps-hs__slide--plain${light(x.c) ? " ps-hs__slide--deep" : ""}`}" role="group" aria-roledescription="slide" aria-label="${esc((s.counter_text || "{n} / {total}").replace("{n}", i + 1).replace("{total}", n))}" data-h="${h}" style="--ps-hs-f:${esc(x.f)};--ps-hs-ink:${esc(
       x.c || "#fff",
     )};--ps-hs-sc:${light(x.c) ? "0,0,0" : "255,255,255"};--ps-hs-o:${x.ov / 100};--ps-hs-x:${X};--ps-hs-ta:${X};--ps-hs-y:${A[y] || "center"}"><div class="ps-hs__media">${media}${video}<span class="ps-hs__shade"></span></div>${copy}</div>`;
   };

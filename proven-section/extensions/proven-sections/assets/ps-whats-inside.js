@@ -16,7 +16,7 @@
         meta = null;
       }
     }
-    const norm = (m) => ({ name: m.name || m.title || "", qty: m.qty ?? m.quantity ?? "", text: m.text || m.purpose || "", image: m.image || "" });
+    const norm = (m) => ({ name: m.name || m.title || "", qty: m.qty ?? m.quantity ?? "", text: m.text || m.purpose || "", image: m.image || "", mk: m.mk || "" });
     const own = (id) => {
       if (Array.isArray(meta)) return meta;
       if (!meta || typeof meta !== "object") return null;
@@ -30,12 +30,21 @@
       qty: s[`qty_${i}`] || "",
       text: s[`text_${i}`] || "",
       image: s[`image_${i}`] || "",
+      mk: s[`marker_${i}`] || "",
     }));
 
     PS.tokens(el, s);
-    el.classList.add("ps-box", `ps-box--${s.layout === "list" ? "list" : "grid"}`);
+    el.classList.add("ps-box", `ps-box--${s.layout === "list" ? "list" : "grid"}`, `ps-box--n-${s.numbering || "lead"}`);
+    const IC = {
+      box: "m12 3 8 4.2v9.6L12 21l-8-4.2V7.2zM4 7.2l8 4.3 8-4.3M12 11.5V21",
+      gift: "M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1",
+      check: "m5 12.5 4.2 4.2L19 7",
+      star: "M12 4.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1L12 16.3l-4.6 2.4.9-5.1-3.8-3.6 5.2-.8z",
+      leaf: "M5 19c0-8 5-13.5 15-14-.2 9.8-5.6 15-14 15M5 19c3-4 6-6.5 9.5-8.5",
+    };
     const BOX =
-      '<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 8 4.2v9.6L12 21l-8-4.2V7.2z"/><path d="m4 7.2 8 4.3 8-4.3M12 11.5V21"/></svg>';
+      PS.iconImg(s.item_icon) ||
+      `<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${IC[s.item_icon] || IC.box}"/></svg>`;
     const EYE =
       '<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.8 12s3.4-6.5 9.2-6.5 9.2 6.5 9.2 6.5-3.4 6.5-9.2 6.5S2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>';
     const isImage = /\.(jpe?g|png|webp|gif|avif)(\?|$)/i.test(s.sample_url || "");
@@ -62,9 +71,9 @@
 ${s.hero_image ? `<img class="ps-box__hero" src="${esc(s.hero_image)}" alt="${esc(s.heading || "")}" width="1200" height="675" loading="lazy">` : ""}
 <ul class="ps-box__items" role="list">${items
         .map(
-          (m) => `<li class="ps-box__item"><span class="ps-box__thumb">${
+          (m) => `<li class="ps-box__item"${m.mk ? ` style="--ps-box-mk:${esc(JSON.stringify(String(m.mk)))}"` : ""}><span class="ps-box__thumb">${
             m.image ? `<img src="${esc(m.image)}" alt="" width="240" height="240" loading="lazy">` : BOX
-          }${String(m.qty).trim() ? `<b class="ps-box__qty">${esc(String(m.qty).trim())}×</b>` : ""}</span><span class="ps-box__copy"><b class="ps-box__name">${esc(
+          }${String(m.qty).trim() ? `<b class="ps-box__qty">${PS.fill(s.qty_format || "{qty}×", { qty: String(m.qty).trim() })}</b>` : ""}</span><span class="ps-box__copy"><b class="ps-box__name">${esc(
             m.name,
           )}</b>${m.text ? `<span class="ps-box__text">${esc(m.text)}</span>` : ""}</span></li>`,
         )

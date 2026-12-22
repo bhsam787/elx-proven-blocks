@@ -65,10 +65,60 @@
     },
     {
       "type": "text",
+      "id": "heading_mobile",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "A shorter headline for small screens. Blank: the same headline on phones."
+    },
+    {
+      "type": "text",
       "id": "new_text",
       "label": "What's new in the sale",
       "default": "New styles just added",
       "info": "Tell shoppers how many products were just added to the sale. This line won in testing: it gives returning shoppers a reason to look again. Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "new_icon",
+      "label": "Icon for the new-in line",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "sparkle",
+      "show_if": {
+        "new_text": "$set"
+      }
     },
     {
       "type": "text",
@@ -76,6 +126,13 @@
       "label": "Supporting text",
       "default": "Fresh markdowns on bestsellers and new-season favourites. While stocks last.",
       "info": "Hidden in the compact strip."
+    },
+    {
+      "type": "text",
+      "id": "text_mobile",
+      "label": "Supporting text on phones (optional)",
+      "default": "",
+      "info": "Blank: the same text on phones."
     },
     {
       "type": "text",
@@ -90,6 +147,45 @@
       "label": "Button link",
       "default": "/collections/all",
       "info": "Usually your sale collection, e.g. /collections/sale"
+    },
+    {
+      "type": "select",
+      "id": "button_icon",
+      "label": "Button icon",
+      "options": [
+        {
+          "value": "arrow-right",
+          "label": "Arrow"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "arrow-right",
+      "show_if": {
+        "button_label": "$set"
+      }
     },
     {
       "type": "header",
@@ -126,6 +222,13 @@
     },
     {
       "type": "text",
+      "id": "start_at",
+      "label": "Sale starts (shopper's local time, optional)",
+      "default": "",
+      "info": "Format: YYYY-MM-DD HH:MM, e.g. 2026-12-26 09:00. Before this the banner shows nothing on your store. Blank: shown right away."
+    },
+    {
+      "type": "text",
       "id": "end_at",
       "label": "Sale ends (shopper's local time)",
       "default": "",
@@ -136,6 +239,47 @@
       "id": "ends_label",
       "label": "Countdown text",
       "default": "Ends in"
+    },
+    {
+      "type": "text",
+      "id": "time_units",
+      "label": "Short time units",
+      "default": "d h m s",
+      "info": "Days, hours, minutes and seconds letters, separated by spaces (2d 4h).",
+      "show_if": {
+        "end_at": "$set"
+      }
+    },
+    {
+      "type": "select",
+      "id": "timer_icon",
+      "label": "Countdown icon",
+      "options": [
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "fire",
+          "label": "Fire"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "clock",
+      "show_if": {
+        "end_at": "$set"
+      }
     },
     {
       "type": "checkbox",
@@ -174,6 +318,13 @@
         }
       ],
       "default": "right"
+    },
+    {
+      "type": "text",
+      "id": "art_text",
+      "label": "Big text without a photo",
+      "default": "",
+      "info": "Shown in the colour panel when there's no image. Blank: your badge word (or %)."
     },
     {
       "type": "header",

@@ -102,6 +102,7 @@
   position: relative;
   display: inline-flex;
   flex: none;
+  width: max-content;
   line-height: 0;
 }
 .ps-rtg__stars-base,
@@ -591,13 +592,13 @@
   min-width: 0;
 }
 .ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__quote blockquote::before {
-  content: "\201C";
+  content: var(--ps-qo, "\201C");
 }
 .ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__quote blockquote::after {
-  content: "\201D";
+  content: var(--ps-qc, "\201D");
 }
 .ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__quote figcaption::before {
-  content: "\2014\00a0";
+  content: var(--ps-np, "\2014\00a0");
 }
 /* Up to 12 reviews: the panel keeps its width, the dots tighten and wrap. */
 .ps-rtg__panel {
@@ -611,4 +612,9 @@
 }
 .ps-rtg__dots:has(> :nth-child(9)) button {
   width: 22px;
+}
+.ps-rtg .ps-rtg__score.ps-rtg__score--missing {
+  font-size: 0.8em;
+  font-weight: 600;
+  opacity: 0.6;
 }

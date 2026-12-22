@@ -30,6 +30,40 @@
       "default": "classic"
     },
     {
+      "type": "select",
+      "id": "numbering",
+      "label": "Numbering",
+      "options": [
+        {
+          "value": "zero",
+          "label": "01, 02, 03"
+        },
+        {
+          "value": "plain",
+          "label": "1, 2, 3"
+        },
+        {
+          "value": "none",
+          "label": "No numbers"
+        }
+      ],
+      "default": "zero",
+      "info": "Numbers before each question in the Numbered layout. A question's own Number replaces it.",
+      "show_if": {
+        "look": "numbered"
+      }
+    },
+    {
+      "type": "text",
+      "id": "tile_symbol",
+      "label": "Symbol on each tile",
+      "default": "?",
+      "info": "Shown before each question in the Tiles layout. A question's own Number replaces it. Blank: ?",
+      "show_if": {
+        "look": "tiles"
+      }
+    },
+    {
       "type": "text",
       "id": "eyebrow",
       "label": "Small line above the heading (optional)",
@@ -163,6 +197,26 @@
       "label": "Show a \"copy link\" button on open answers",
       "default": true,
       "info": "Every question has its own link (#…-q3) that opens it. Handy for emails and chat replies."
+    },
+    {
+      "type": "text",
+      "id": "copy_label",
+      "label": "Copy link button",
+      "default": "Copy link",
+      "info": "Blank: Copy link",
+      "show_if": {
+        "show_links": true
+      }
+    },
+    {
+      "type": "text",
+      "id": "copied_label",
+      "label": "Text after copying",
+      "default": "Link copied",
+      "info": "Blank: Link copied",
+      "show_if": {
+        "show_links": true
+      }
     },
     {
       "type": "header",
@@ -303,6 +357,27 @@
     },
     {
       "type": "header",
+      "content": "Content source"
+    },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Questions come from",
+      "options": [
+        {
+          "value": "settings",
+          "label": "These settings"
+        },
+        {
+          "value": "mf",
+          "label": "Product metafield when the product has one"
+        }
+      ],
+      "default": "settings",
+      "info": "To use it: Shopify admin → Settings → Custom data → Products → Add definition, namespace and key proven.faq, type Multi-line text. On each product write one question per line as \"Question | Answer\" (a line without | is a question with no answer). Products without a value show the questions below."
+    },
+    {
+      "type": "header",
       "content": "Question 1"
     },
     {
@@ -327,6 +402,18 @@
       "info": "Questions with the same topic are grouped together."
     },
     {
+      "type": "text",
+      "id": "marker_1",
+      "label": "Number",
+      "info": "Shown in the Numbered and Tiles layouts. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "numbered",
+          "tiles"
+        ]
+      }
+    },
+    {
       "type": "header",
       "content": "Question 2"
     },
@@ -347,6 +434,18 @@
       "id": "topic_2",
       "label": "Topic",
       "default": "Orders & shipping"
+    },
+    {
+      "type": "text",
+      "id": "marker_2",
+      "label": "Number",
+      "info": "Shown in the Numbered and Tiles layouts. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "numbered",
+          "tiles"
+        ]
+      }
     },
     {
       "type": "header",
@@ -371,6 +470,18 @@
       "default": "Orders & shipping"
     },
     {
+      "type": "text",
+      "id": "marker_3",
+      "label": "Number",
+      "info": "Shown in the Numbered and Tiles layouts. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "numbered",
+          "tiles"
+        ]
+      }
+    },
+    {
       "type": "header",
       "content": "Question 4"
     },
@@ -391,6 +502,18 @@
       "id": "topic_4",
       "label": "Topic",
       "default": "Orders & shipping"
+    },
+    {
+      "type": "text",
+      "id": "marker_4",
+      "label": "Number",
+      "info": "Shown in the Numbered and Tiles layouts. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "numbered",
+          "tiles"
+        ]
+      }
     },
     {
       "type": "header",
@@ -415,6 +538,18 @@
       "default": "Returns & exchanges"
     },
     {
+      "type": "text",
+      "id": "marker_5",
+      "label": "Number",
+      "info": "Shown in the Numbered and Tiles layouts. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "numbered",
+          "tiles"
+        ]
+      }
+    },
+    {
       "type": "header",
       "content": "Question 6"
     },
@@ -435,6 +570,18 @@
       "id": "topic_6",
       "label": "Topic",
       "default": "Returns & exchanges"
+    },
+    {
+      "type": "text",
+      "id": "marker_6",
+      "label": "Number",
+      "info": "Shown in the Numbered and Tiles layouts. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "numbered",
+          "tiles"
+        ]
+      }
     },
     {
       "type": "header",
@@ -459,6 +606,18 @@
       "default": "Sizing & care"
     },
     {
+      "type": "text",
+      "id": "marker_7",
+      "label": "Number",
+      "info": "Shown in the Numbered and Tiles layouts. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "numbered",
+          "tiles"
+        ]
+      }
+    },
+    {
       "type": "header",
       "content": "Question 8"
     },
@@ -479,6 +638,18 @@
       "id": "topic_8",
       "label": "Topic",
       "default": "Sizing & care"
+    },
+    {
+      "type": "text",
+      "id": "marker_8",
+      "label": "Number",
+      "info": "Shown in the Numbered and Tiles layouts. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "numbered",
+          "tiles"
+        ]
+      }
     },
     {
       "type": "header",
@@ -503,6 +674,18 @@
       "default": ""
     },
     {
+      "type": "text",
+      "id": "marker_9",
+      "label": "Number",
+      "info": "Shown in the Numbered and Tiles layouts. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "numbered",
+          "tiles"
+        ]
+      }
+    },
+    {
       "type": "header",
       "content": "Question 10"
     },
@@ -523,6 +706,18 @@
       "id": "topic_10",
       "label": "Topic",
       "default": ""
+    },
+    {
+      "type": "text",
+      "id": "marker_10",
+      "label": "Number",
+      "info": "Shown in the Numbered and Tiles layouts. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "numbered",
+          "tiles"
+        ]
+      }
     },
     {
       "type": "header",
@@ -547,6 +742,18 @@
       "default": ""
     },
     {
+      "type": "text",
+      "id": "marker_11",
+      "label": "Number",
+      "info": "Shown in the Numbered and Tiles layouts. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "numbered",
+          "tiles"
+        ]
+      }
+    },
+    {
       "type": "header",
       "content": "Question 12"
     },
@@ -567,6 +774,18 @@
       "id": "topic_12",
       "label": "Topic",
       "default": ""
+    },
+    {
+      "type": "text",
+      "id": "marker_12",
+      "label": "Number",
+      "info": "Shown in the Numbered and Tiles layouts. Blank: automatic.",
+      "show_if": {
+        "look": [
+          "numbered",
+          "tiles"
+        ]
+      }
     },
     {
       "type": "header",

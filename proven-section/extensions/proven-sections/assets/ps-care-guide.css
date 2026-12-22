@@ -417,6 +417,7 @@ details[open] > summary .ps-care__chev {
   width: 19px;
   height: 19px;
 }
+.ps-care.ps-look--editorial .ps-care__step[data-m]::before { content: attr(data-m); }
 .ps-care.ps-look--editorial .ps-care__num {
   display: none;
 }

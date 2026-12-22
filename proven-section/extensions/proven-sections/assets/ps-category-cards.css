@@ -399,6 +399,17 @@
   font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
+.ps-cats--index.ps-cats--n-plain.ps-cats .ps-cats__card::before {
+  content: counter(ps-cat);
+}
+.ps-cats--index.ps-cats .ps-cats__card[data-n]::before {
+  content: attr(data-n);
+  width: auto;
+  min-width: 2ch;
+}
+.ps-cats--index.ps-cats--n-none.ps-cats .ps-cats__card:not([data-n])::before {
+  display: none;
+}
 .ps-cats--index.ps-cats .ps-cats__media {
   flex: none;
   width: 68px;

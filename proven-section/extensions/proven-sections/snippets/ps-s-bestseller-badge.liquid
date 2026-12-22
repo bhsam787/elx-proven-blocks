@@ -11,7 +11,7 @@
       <strong>{{ s.label }}</strong>
     </span>
     {%- if s.text != blank -%}
-      <span class="ps-best__text">{{ s.text }}</span>
+      <span class="ps-best__text"{% if s.separator != blank %} data-sep="{{ s.separator | escape }}"{% endif %}>{{ s.text }}</span>
     {%- endif -%}
   </div>
 </div>

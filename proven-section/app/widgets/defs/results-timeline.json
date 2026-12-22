@@ -93,6 +93,33 @@
       "default": "number"
     },
     {
+      "type": "select",
+      "id": "marker_icon",
+      "label": "Marker icon",
+      "options": [
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        }
+      ],
+      "default": "check",
+      "show_if": {
+        "marker": "check"
+      }
+    },
+    {
       "type": "header",
       "content": "Milestone 1"
     },
@@ -102,6 +129,12 @@
       "label": "When",
       "default": "Day 1",
       "info": "\"Day 1\", \"Week 2\", \"After 1 month\". Blank: this milestone is hidden."
+    },
+    {
+      "type": "text",
+      "id": "marker_1",
+      "label": "Marker",
+      "info": "Text in the circle, e.g. “D1”. Blank: the step number (or the icon)."
     },
     {
       "type": "text",
@@ -127,6 +160,12 @@
     },
     {
       "type": "text",
+      "id": "marker_2",
+      "label": "Marker",
+      "info": "Text in the circle, e.g. “D1”. Blank: the step number (or the icon)."
+    },
+    {
+      "type": "text",
       "id": "title_2",
       "label": "What changes",
       "default": "More energy"
@@ -146,6 +185,12 @@
       "id": "label_3",
       "label": "When",
       "default": "Week 2"
+    },
+    {
+      "type": "text",
+      "id": "marker_3",
+      "label": "Marker",
+      "info": "Text in the circle, e.g. “D1”. Blank: the step number (or the icon)."
     },
     {
       "type": "text",
@@ -171,6 +216,12 @@
     },
     {
       "type": "text",
+      "id": "marker_4",
+      "label": "Marker",
+      "info": "Text in the circle, e.g. “D1”. Blank: the step number (or the icon)."
+    },
+    {
+      "type": "text",
       "id": "title_4",
       "label": "What changes",
       "default": "A new you"
@@ -190,6 +241,12 @@
       "id": "label_5",
       "label": "When",
       "default": ""
+    },
+    {
+      "type": "text",
+      "id": "marker_5",
+      "label": "Marker",
+      "info": "Text in the circle, e.g. “D1”. Blank: the step number (or the icon)."
     },
     {
       "type": "text",
@@ -214,6 +271,12 @@
     },
     {
       "type": "text",
+      "id": "marker_6",
+      "label": "Marker",
+      "info": "Text in the circle, e.g. “D1”. Blank: the step number (or the icon)."
+    },
+    {
+      "type": "text",
       "id": "title_6",
       "label": "What changes"
     },
@@ -230,6 +293,12 @@
       "type": "text",
       "id": "label_7",
       "label": "When"
+    },
+    {
+      "type": "text",
+      "id": "marker_7",
+      "label": "Marker",
+      "info": "Text in the circle, e.g. “D1”. Blank: the step number (or the icon)."
     },
     {
       "type": "text",
@@ -252,6 +321,12 @@
     },
     {
       "type": "text",
+      "id": "marker_8",
+      "label": "Marker",
+      "info": "Text in the circle, e.g. “D1”. Blank: the step number (or the icon)."
+    },
+    {
+      "type": "text",
       "id": "title_8",
       "label": "What changes"
     },
@@ -268,6 +343,12 @@
       "type": "text",
       "id": "label_9",
       "label": "When"
+    },
+    {
+      "type": "text",
+      "id": "marker_9",
+      "label": "Marker",
+      "info": "Text in the circle, e.g. “D1”. Blank: the step number (or the icon)."
     },
     {
       "type": "text",
@@ -290,6 +371,12 @@
     },
     {
       "type": "text",
+      "id": "marker_10",
+      "label": "Marker",
+      "info": "Text in the circle, e.g. “D1”. Blank: the step number (or the icon)."
+    },
+    {
+      "type": "text",
       "id": "title_10",
       "label": "What changes"
     },
@@ -309,6 +396,12 @@
     },
     {
       "type": "text",
+      "id": "marker_11",
+      "label": "Marker",
+      "info": "Text in the circle, e.g. “D1”. Blank: the step number (or the icon)."
+    },
+    {
+      "type": "text",
       "id": "title_11",
       "label": "What changes"
     },
@@ -325,6 +418,12 @@
       "type": "text",
       "id": "label_12",
       "label": "When"
+    },
+    {
+      "type": "text",
+      "id": "marker_12",
+      "label": "Marker",
+      "info": "Text in the circle, e.g. “D1”. Blank: the step number (or the icon)."
     },
     {
       "type": "text",

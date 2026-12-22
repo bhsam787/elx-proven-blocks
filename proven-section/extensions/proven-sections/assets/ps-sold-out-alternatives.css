@@ -400,3 +400,8 @@
     grid-row: 1 / span 4;
   }
 }
+.ps-alt__icon .ps-icon--img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}

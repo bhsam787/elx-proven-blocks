@@ -95,6 +95,63 @@
       "default": "From {price}"
     },
     {
+      "type": "text",
+      "id": "or_label",
+      "label": "Word between the panels",
+      "default": "or",
+      "info": "Blank: none.",
+      "show_if": {
+        "look": "versus"
+      }
+    },
+    {
+      "type": "select",
+      "id": "numbering",
+      "label": "Numbering",
+      "options": [
+        {
+          "value": "lead",
+          "label": "01, 02, 03"
+        },
+        {
+          "value": "plain",
+          "label": "1, 2, 3"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "lead",
+      "info": "Each panel can also have its own number or word.",
+      "show_if": {
+        "look": [
+          "rows",
+          "arch"
+        ]
+      }
+    },
+    {
+      "type": "select",
+      "id": "button_icon",
+      "label": "Button icon",
+      "options": [
+        {
+          "value": "arrow-right",
+          "label": "Arrow"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "arrow-right"
+    },
+    {
       "type": "header",
       "content": "Panel 1"
     },
@@ -111,9 +168,36 @@
     },
     {
       "type": "text",
+      "id": "heading_mobile_1",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "Blank: the same headline on phones."
+    },
+    {
+      "type": "text",
       "id": "text_1",
       "label": "“Best for” line",
       "default": "Best for everyday use"
+    },
+    {
+      "type": "text",
+      "id": "text_mobile_1",
+      "label": "“Best for” line on phones (optional)",
+      "default": "",
+      "info": "Blank: the same line on phones."
+    },
+    {
+      "type": "text",
+      "id": "marker_1",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": [
+          "rows",
+          "arch"
+        ]
+      }
     },
     {
       "type": "product",
@@ -151,9 +235,36 @@
     },
     {
       "type": "text",
+      "id": "heading_mobile_2",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "Blank: the same headline on phones."
+    },
+    {
+      "type": "text",
       "id": "text_2",
       "label": "“Best for” line",
       "default": "Best for going further"
+    },
+    {
+      "type": "text",
+      "id": "text_mobile_2",
+      "label": "“Best for” line on phones (optional)",
+      "default": "",
+      "info": "Blank: the same line on phones."
+    },
+    {
+      "type": "text",
+      "id": "marker_2",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": [
+          "rows",
+          "arch"
+        ]
+      }
     },
     {
       "type": "product",
@@ -192,9 +303,36 @@
     },
     {
       "type": "text",
+      "id": "heading_mobile_3",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "Blank: the same headline on phones."
+    },
+    {
+      "type": "text",
       "id": "text_3",
       "label": "“Best for” line",
       "default": ""
+    },
+    {
+      "type": "text",
+      "id": "text_mobile_3",
+      "label": "“Best for” line on phones (optional)",
+      "default": "",
+      "info": "Blank: the same line on phones."
+    },
+    {
+      "type": "text",
+      "id": "marker_3",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": [
+          "rows",
+          "arch"
+        ]
+      }
     },
     {
       "type": "product",
@@ -232,8 +370,35 @@
     },
     {
       "type": "text",
+      "id": "heading_mobile_4",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "Blank: the same headline on phones."
+    },
+    {
+      "type": "text",
       "id": "text_4",
       "label": "“Best for” line"
+    },
+    {
+      "type": "text",
+      "id": "text_mobile_4",
+      "label": "“Best for” line on phones (optional)",
+      "default": "",
+      "info": "Blank: the same line on phones."
+    },
+    {
+      "type": "text",
+      "id": "marker_4",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": [
+          "rows",
+          "arch"
+        ]
+      }
     },
     {
       "type": "product",
@@ -269,8 +434,35 @@
     },
     {
       "type": "text",
+      "id": "heading_mobile_5",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "Blank: the same headline on phones."
+    },
+    {
+      "type": "text",
       "id": "text_5",
       "label": "“Best for” line"
+    },
+    {
+      "type": "text",
+      "id": "text_mobile_5",
+      "label": "“Best for” line on phones (optional)",
+      "default": "",
+      "info": "Blank: the same line on phones."
+    },
+    {
+      "type": "text",
+      "id": "marker_5",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": [
+          "rows",
+          "arch"
+        ]
+      }
     },
     {
       "type": "product",
@@ -306,8 +498,35 @@
     },
     {
       "type": "text",
+      "id": "heading_mobile_6",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "Blank: the same headline on phones."
+    },
+    {
+      "type": "text",
       "id": "text_6",
       "label": "“Best for” line"
+    },
+    {
+      "type": "text",
+      "id": "text_mobile_6",
+      "label": "“Best for” line on phones (optional)",
+      "default": "",
+      "info": "Blank: the same line on phones."
+    },
+    {
+      "type": "text",
+      "id": "marker_6",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": [
+          "rows",
+          "arch"
+        ]
+      }
     },
     {
       "type": "product",
@@ -343,8 +562,35 @@
     },
     {
       "type": "text",
+      "id": "heading_mobile_7",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "Blank: the same headline on phones."
+    },
+    {
+      "type": "text",
       "id": "text_7",
       "label": "“Best for” line"
+    },
+    {
+      "type": "text",
+      "id": "text_mobile_7",
+      "label": "“Best for” line on phones (optional)",
+      "default": "",
+      "info": "Blank: the same line on phones."
+    },
+    {
+      "type": "text",
+      "id": "marker_7",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": [
+          "rows",
+          "arch"
+        ]
+      }
     },
     {
       "type": "product",
@@ -380,8 +626,35 @@
     },
     {
       "type": "text",
+      "id": "heading_mobile_8",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "Blank: the same headline on phones."
+    },
+    {
+      "type": "text",
       "id": "text_8",
       "label": "“Best for” line"
+    },
+    {
+      "type": "text",
+      "id": "text_mobile_8",
+      "label": "“Best for” line on phones (optional)",
+      "default": "",
+      "info": "Blank: the same line on phones."
+    },
+    {
+      "type": "text",
+      "id": "marker_8",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": [
+          "rows",
+          "arch"
+        ]
+      }
     },
     {
       "type": "product",
@@ -417,8 +690,35 @@
     },
     {
       "type": "text",
+      "id": "heading_mobile_9",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "Blank: the same headline on phones."
+    },
+    {
+      "type": "text",
       "id": "text_9",
       "label": "“Best for” line"
+    },
+    {
+      "type": "text",
+      "id": "text_mobile_9",
+      "label": "“Best for” line on phones (optional)",
+      "default": "",
+      "info": "Blank: the same line on phones."
+    },
+    {
+      "type": "text",
+      "id": "marker_9",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": [
+          "rows",
+          "arch"
+        ]
+      }
     },
     {
       "type": "product",
@@ -454,8 +754,35 @@
     },
     {
       "type": "text",
+      "id": "heading_mobile_10",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "Blank: the same headline on phones."
+    },
+    {
+      "type": "text",
       "id": "text_10",
       "label": "“Best for” line"
+    },
+    {
+      "type": "text",
+      "id": "text_mobile_10",
+      "label": "“Best for” line on phones (optional)",
+      "default": "",
+      "info": "Blank: the same line on phones."
+    },
+    {
+      "type": "text",
+      "id": "marker_10",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": [
+          "rows",
+          "arch"
+        ]
+      }
     },
     {
       "type": "product",
@@ -491,8 +818,35 @@
     },
     {
       "type": "text",
+      "id": "heading_mobile_11",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "Blank: the same headline on phones."
+    },
+    {
+      "type": "text",
       "id": "text_11",
       "label": "“Best for” line"
+    },
+    {
+      "type": "text",
+      "id": "text_mobile_11",
+      "label": "“Best for” line on phones (optional)",
+      "default": "",
+      "info": "Blank: the same line on phones."
+    },
+    {
+      "type": "text",
+      "id": "marker_11",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": [
+          "rows",
+          "arch"
+        ]
+      }
     },
     {
       "type": "product",
@@ -528,8 +882,35 @@
     },
     {
       "type": "text",
+      "id": "heading_mobile_12",
+      "label": "Headline on phones (optional)",
+      "default": "",
+      "info": "Blank: the same headline on phones."
+    },
+    {
+      "type": "text",
       "id": "text_12",
       "label": "“Best for” line"
+    },
+    {
+      "type": "text",
+      "id": "text_mobile_12",
+      "label": "“Best for” line on phones (optional)",
+      "default": "",
+      "info": "Blank: the same line on phones."
+    },
+    {
+      "type": "text",
+      "id": "marker_12",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": [
+          "rows",
+          "arch"
+        ]
+      }
     },
     {
       "type": "product",

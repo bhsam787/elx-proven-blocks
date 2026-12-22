@@ -69,6 +69,13 @@
       "info": "Match the products of your discount. Blank: every product."
     },
     {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge",
+      "default": "2×",
+      "info": "Short text in the round badge beside the offer, e.g. “2×” or “-20%”. Keep it to 2–4 characters."
+    },
+    {
       "type": "header",
       "content": "Product page"
     },

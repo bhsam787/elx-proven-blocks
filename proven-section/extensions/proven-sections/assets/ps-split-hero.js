@@ -12,7 +12,10 @@
         n,
         image: s[`image_${n}`],
         heading: s[`heading_${n}`],
+        hm: s[`heading_mobile_${n}`],
         text: s[`text_${n}`],
+        tm: s[`text_mobile_${n}`],
+        mk: s[`marker_${n}`],
         product: s[`product_${n}`],
         link: s[`link_${n}`],
         button: s[`button_${n}`],
@@ -26,19 +29,29 @@
       `ps-hro--${s.mobile === "swipe" ? "swipe" : "stack"}`,
     );
     if (panels.length > 3) el.classList.add("ps-hro--many");
-    const arrow =
-      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    if (s.numbering) el.classList.add(`ps-hro--n-${s.numbering}`);
+    // Word between the Versus panels ("or" when never set).
+    const or = String(s.or_label ?? "or").trim();
+    if (or) el.style.setProperty("--ps-hro-or", JSON.stringify(or));
+    else el.classList.add("ps-hro--no-or");
+    // Button icon: arrow (default), cart, an uploaded icon, or none.
+    const bi = s.button_icon || "arrow-right";
+    const arrow = bi === "none" ? "" : PS.iconImg(bi) ||
+      `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${bi === "cart" ? '<path d="M3 4h2.2l2.2 11h10.2l2-7.6H6.3"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>' : '<path d="M5 12h14M13 6l6 6-6 6"/>'}</svg>`;
+    // Optional phone-only copy: both spans are printed, CSS shows one per screen size.
+    const ph = (d, m) => (m ? `<span class="ps-pd">${PS.esc(d)}</span><span class="ps-pm">${PS.esc(m)}</span>` : PS.esc(d));
+    const mk = (panel) => (panel.mk ? ` data-m="${PS.esc(panel.mk)}"` : "");
     const href = (panel) => panel.link || (panel.product ? `${base}products/${panel.product}` : `${base}collections/all`);
 
     el.innerHTML = `<div class="ps-hro__grid" data-count="${panels.length}">${panels
       .map(
         (panel) =>
-          `<a class="ps-hro__panel" href="${PS.esc(href(panel))}" data-n="${panel.n}"><span class="ps-hro__media">${
+          `<a class="ps-hro__panel" href="${PS.esc(href(panel))}" data-n="${panel.n}"${mk(panel)}><span class="ps-hro__media">${
             panel.image
               ? `<img src="${PS.esc(panel.image)}" alt="" width="1200" height="1200"${panel.n > 1 ? ' loading="lazy"' : ""}>`
               : ""
-          }</span><span class="ps-hro__copy"><span class="ps-hro__heading ps-heading">${PS.esc(panel.heading)}</span>${
-            panel.text ? `<span class="ps-hro__text">${PS.esc(panel.text)}</span>` : ""
+          }</span><span class="ps-hro__copy"${mk(panel)}><span class="ps-hro__heading ps-heading">${ph(panel.heading, panel.hm)}</span>${
+            panel.text ? `<span class="ps-hro__text">${ph(panel.text, panel.tm)}</span>` : ""
           }<span class="ps-hro__price" hidden></span>${
             panel.button ? `<span class="ps-hro__button">${PS.esc(panel.button)}${arrow}</span>` : ""
           }</span></a>`,

@@ -82,6 +82,13 @@
       "info": "Blank: the line is hidden for that option."
     },
     {
+      "type": "text",
+      "id": "separator",
+      "label": "Between the value and its note",
+      "default": "·",
+      "info": "E.g. “·”, “:” or “–”. Blank: a space."
+    },
+    {
       "type": "header",
       "content": "Help me choose"
     },

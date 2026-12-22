@@ -29,6 +29,7 @@
 
     const fmt = (st, v) => {
       if (st.num === null) return st.raw;
+      if (s.grouping === "none") return v === st.num ? st.raw : v.toFixed(st.dec);
       try {
         return new Intl.NumberFormat(lang, { minimumFractionDigits: st.dec, maximumFractionDigits: st.dec, useGrouping: !st.year }).format(v);
       } catch {

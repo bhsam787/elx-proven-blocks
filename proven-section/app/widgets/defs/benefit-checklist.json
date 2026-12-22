@@ -37,6 +37,23 @@
     },
     {
       "type": "select",
+      "id": "source",
+      "label": "Content source",
+      "options": [
+        {
+          "value": "settings",
+          "label": "These settings"
+        },
+        {
+          "value": "mf",
+          "label": "Product metafield when the product has one"
+        }
+      ],
+      "default": "settings",
+      "info": "To use it: Shopify admin → Settings → Custom data → Products → Add definition, namespace and key proven.benefits, type Multi-line text. On each product write one benefit per line as \"Title | text\" (a line without | is a title only). Products without a value show the benefits below."
+    },
+    {
+      "type": "select",
       "id": "layout",
       "label": "Arrangement",
       "options": [
@@ -60,6 +77,30 @@
       "id": "show_text",
       "label": "Show descriptions",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "numbering",
+      "label": "Numbering",
+      "options": [
+        {
+          "value": "zero",
+          "label": "01, 02, 03"
+        },
+        {
+          "value": "plain",
+          "label": "1, 2, 3"
+        },
+        {
+          "value": "none",
+          "label": "No numbers"
+        }
+      ],
+      "default": "zero",
+      "info": "Numbers before each benefit in the Numbered list layout. A benefit's own Number replaces it.",
+      "show_if": {
+        "look": "numbered"
+      }
     },
     {
       "type": "number",
@@ -172,6 +213,15 @@
       "default": "On every order over {amount}"
     },
     {
+      "type": "text",
+      "id": "marker_1",
+      "label": "Number",
+      "info": "Shown in the Numbered list layout. Blank: automatic (01, 02…). Any short text works, e.g. ★ or A.",
+      "show_if": {
+        "look": "numbered"
+      }
+    },
+    {
       "type": "header",
       "content": "Benefit 2"
     },
@@ -270,6 +320,15 @@
       "id": "text_2",
       "label": "Description",
       "default": "Not right? Send it back, on us"
+    },
+    {
+      "type": "text",
+      "id": "marker_2",
+      "label": "Number",
+      "info": "Shown in the Numbered list layout. Blank: automatic (01, 02…). Any short text works, e.g. ★ or A.",
+      "show_if": {
+        "look": "numbered"
+      }
     },
     {
       "type": "header",
@@ -372,6 +431,15 @@
       "default": "Built to last, guaranteed"
     },
     {
+      "type": "text",
+      "id": "marker_3",
+      "label": "Number",
+      "info": "Shown in the Numbered list layout. Blank: automatic (01, 02…). Any short text works, e.g. ★ or A.",
+      "show_if": {
+        "look": "numbered"
+      }
+    },
+    {
       "type": "header",
       "content": "Benefit 4"
     },
@@ -472,6 +540,15 @@
       "default": "Certified materials, fair factories"
     },
     {
+      "type": "text",
+      "id": "marker_4",
+      "label": "Number",
+      "info": "Shown in the Numbered list layout. Blank: automatic (01, 02…). Any short text works, e.g. ★ or A.",
+      "show_if": {
+        "look": "numbered"
+      }
+    },
+    {
       "type": "header",
       "content": "Benefit 5"
     },
@@ -568,6 +645,15 @@
       "type": "text",
       "id": "text_5",
       "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "marker_5",
+      "label": "Number",
+      "info": "Shown in the Numbered list layout. Blank: automatic (01, 02…). Any short text works, e.g. ★ or A.",
+      "show_if": {
+        "look": "numbered"
+      }
     },
     {
       "type": "header",
@@ -668,6 +754,15 @@
       "label": "Description"
     },
     {
+      "type": "text",
+      "id": "marker_6",
+      "label": "Number",
+      "info": "Shown in the Numbered list layout. Blank: automatic (01, 02…). Any short text works, e.g. ★ or A.",
+      "show_if": {
+        "look": "numbered"
+      }
+    },
+    {
       "type": "header",
       "content": "Benefit 7"
     },
@@ -764,6 +859,15 @@
       "type": "text",
       "id": "text_7",
       "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "marker_7",
+      "label": "Number",
+      "info": "Shown in the Numbered list layout. Blank: automatic (01, 02…). Any short text works, e.g. ★ or A.",
+      "show_if": {
+        "look": "numbered"
+      }
     },
     {
       "type": "header",
@@ -864,6 +968,15 @@
       "label": "Description"
     },
     {
+      "type": "text",
+      "id": "marker_8",
+      "label": "Number",
+      "info": "Shown in the Numbered list layout. Blank: automatic (01, 02…). Any short text works, e.g. ★ or A.",
+      "show_if": {
+        "look": "numbered"
+      }
+    },
+    {
       "type": "header",
       "content": "Benefit 9"
     },
@@ -960,6 +1073,15 @@
       "type": "text",
       "id": "text_9",
       "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "marker_9",
+      "label": "Number",
+      "info": "Shown in the Numbered list layout. Blank: automatic (01, 02…). Any short text works, e.g. ★ or A.",
+      "show_if": {
+        "look": "numbered"
+      }
     },
     {
       "type": "header",
@@ -1060,6 +1182,15 @@
       "label": "Description"
     },
     {
+      "type": "text",
+      "id": "marker_10",
+      "label": "Number",
+      "info": "Shown in the Numbered list layout. Blank: automatic (01, 02…). Any short text works, e.g. ★ or A.",
+      "show_if": {
+        "look": "numbered"
+      }
+    },
+    {
       "type": "header",
       "content": "Benefit 11"
     },
@@ -1158,6 +1289,15 @@
       "label": "Description"
     },
     {
+      "type": "text",
+      "id": "marker_11",
+      "label": "Number",
+      "info": "Shown in the Numbered list layout. Blank: automatic (01, 02…). Any short text works, e.g. ★ or A.",
+      "show_if": {
+        "look": "numbered"
+      }
+    },
+    {
       "type": "header",
       "content": "Benefit 12"
     },
@@ -1254,6 +1394,15 @@
       "type": "text",
       "id": "text_12",
       "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "marker_12",
+      "label": "Number",
+      "info": "Shown in the Numbered list layout. Blank: automatic (01, 02…). Any short text works, e.g. ★ or A.",
+      "show_if": {
+        "look": "numbered"
+      }
     },
     {
       "type": "header",

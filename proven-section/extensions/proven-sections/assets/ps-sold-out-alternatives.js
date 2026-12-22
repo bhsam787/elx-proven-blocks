@@ -125,8 +125,16 @@
         : "";
       const note =
         ctx.design && !soldOut ? `<p class="ps-alt__note">${PS.esc("Preview: shoppers see this only when the option they picked is sold out.")}</p>` : "";
+      const IC = { return: "M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5", check: "m5 12.5 4.2 4.2L19 7", star: "M12 4.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1L12 16.3l-4.6 2.4.9-5.1-3.8-3.6 5.2-.8z", heart: "M12 19s-6.5-4-6.5-8.6A3.7 3.7 0 0 1 12 8.2a3.7 3.7 0 0 1 6.5 2.2C18.5 15 12 19 12 19Z" };
+      const icon =
+        s.icon === "none"
+          ? ""
+          : `<span class="ps-alt__icon" aria-hidden="true">${
+              PS.iconImg(s.icon) ||
+              `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[s.icon] || IC.return}"/></svg>`
+            }</span>`;
       el.hidden = false;
-      el.innerHTML = `<div class="ps-alt__box ps-surface${s.show_border === false ? "" : " ps-surface--bordered"}">${note}<div class="ps-alt__head"><span class="ps-alt__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></span><div><p class="ps-alt__heading ps-heading">${PS.esc(
+      el.innerHTML = `<div class="ps-alt__box ps-surface${s.show_border === false ? "" : " ps-surface--bordered"}">${note}<div class="ps-alt__head">${icon}<div><p class="ps-alt__heading ps-heading">${PS.esc(
         s.heading,
       )}</p>${s.text ? `<p class="ps-alt__text ps-muted">${PS.esc(s.text)}</p>` : ""}</div></div>${chips}${
         items.length ? `<ul class="ps-alt__list" role="list">${items.join("")}</ul>` : ""

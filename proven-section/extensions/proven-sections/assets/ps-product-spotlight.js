@@ -5,7 +5,7 @@ const W = window;
 async function render(el, data, PS) {
   const { s, ctx } = data;
   PS.tokens(el, s);
-  el.classList.add("ps-spot");
+  el.classList.add("ps-spot", `ps-spot--hi-${s.highlight_marker || "check"}`);
   const esc = PS.esc;
   const money = (c) => esc(PS.money(c, ctx));
   const sample = PS.preview || ctx.design;
@@ -159,7 +159,7 @@ async function render(el, data, PS) {
       status.classList.toggle("is-error", !ok);
       btn.classList.remove("is-busy");
       btn.classList.toggle("is-added", ok);
-      if (ok) btn.innerHTML = `<span>✓ ${esc(s.added_label || "Added to your cart")}</span>`;
+      if (ok) btn.innerHTML = `<span>${esc(`${s.added_mark ?? "✓"} `.trimStart() + (s.added_label || "Added to your cart"))}</span>`;
       setTimeout(() => {
         delete btn.dataset.busy;
         btn.classList.remove("is-added");

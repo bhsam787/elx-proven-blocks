@@ -36,6 +36,101 @@
       "default": "In short"
     },
     {
+      "type": "select",
+      "id": "title_icon",
+      "label": "Title icon",
+      "options": [
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "eye",
+          "label": "Eye"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "sparkle"
+    },
+    {
+      "type": "select",
+      "id": "point_icon",
+      "label": "Point icon",
+      "options": [
+        {
+          "value": "check",
+          "label": "Tick"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "arrow",
+          "label": "Arrow"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "check",
+      "info": "In front of each point (layouts with numbers show the number instead)."
+    },
+    {
+      "type": "select",
+      "id": "numbering",
+      "label": "Numbering",
+      "options": [
+        {
+          "value": "auto",
+          "label": "As the layout shows it"
+        },
+        {
+          "value": "01",
+          "label": "01, 02, 03"
+        },
+        {
+          "value": "1",
+          "label": "1, 2, 3"
+        },
+        {
+          "value": "dot",
+          "label": "1., 2., 3."
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "auto",
+      "show_if": {
+        "look": [
+          "tiles",
+          "memo"
+        ]
+      }
+    },
+    {
       "type": "checkbox",
       "id": "auto_points",
       "label": "Take points from the article when the ones above are blank",
@@ -172,6 +267,29 @@
       "default": "{minutes} min read"
     },
     {
+      "type": "select",
+      "id": "time_icon",
+      "label": "Reading time icon",
+      "options": [
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "eye",
+          "label": "Eye"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "clock",
+      "show_if": {
+        "show_reading_time": true
+      }
+    },
+    {
       "type": "checkbox",
       "id": "show_toc",
       "label": "Show the article's contents (jump links)",
@@ -182,6 +300,16 @@
       "id": "toc_title",
       "label": "Contents title",
       "default": "In this article"
+    },
+    {
+      "type": "text",
+      "id": "toc_separator",
+      "label": "Between contents links",
+      "default": "·",
+      "show_if": {
+        "look": "memo",
+        "show_toc": true
+      }
     },
     {
       "type": "header",

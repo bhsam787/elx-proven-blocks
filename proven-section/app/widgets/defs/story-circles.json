@@ -157,6 +157,16 @@
       "default": "New"
     },
     {
+      "type": "text",
+      "id": "tile_arrow",
+      "label": "Label arrow",
+      "default": "→",
+      "info": "After each label in the Photo tiles layout. Clear it for none.",
+      "show_if": {
+        "look": "tiles"
+      }
+    },
+    {
       "type": "header",
       "content": "Circle 1"
     },

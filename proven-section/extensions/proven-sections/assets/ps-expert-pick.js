@@ -31,8 +31,18 @@
     const compact = s.layout === "compact";
     el.classList.add("ps-expert", `ps-expert--${compact ? "compact" : "card"}`);
 
+    const TICKS = {
+      shield: "M12 3 4.5 6v5.6c0 4.6 3.2 8.4 7.5 9.4 4.3-1 7.5-4.8 7.5-9.4V6z",
+      star: "m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z",
+      award: "M12 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11M8.6 13.4l-1.6 7.1 5-2.6 5 2.6-1.6-7.1",
+      heart: "M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z",
+    };
     const check =
-      '<svg class="ps-expert__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 12.4 3.6 3.6 7.4-7.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      PS.iconImg(s.badge_icon, "ps-expert__tick") ||
+      `<svg class="ps-expert__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${TICKS[s.badge_icon] || "m6.5 12.4 3.6 3.6 7.4-7.6"}" fill="none" stroke="currentColor" stroke-width="${TICKS[s.badge_icon] ? 2 : 2.6}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    // Quote marks: CSS draws curly ones unless the merchant picked others.
+    const Q = { low: "„“", angle: "«»", straight: '""', none: "" }[s.quote_marks];
+    if (Q != null) ["--ps-qo", "--ps-qc"].forEach((v, i) => el.style.setProperty(v, JSON.stringify(Q[i] || "")));
     const initials = name
       .split(/\s+/)
       .filter((part) => /^\p{L}/u.test(part))

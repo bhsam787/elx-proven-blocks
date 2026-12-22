@@ -272,7 +272,7 @@
   text-align: start;
 }
 .ps-cir.ps-look--tiles .ps-cir__label::after {
-  content: "→";
+  content: var(--ps-cir-arrow, "→");
   flex: none;
   color: var(--ps-accent);
   transition: transform 0.2s ease;

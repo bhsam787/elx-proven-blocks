@@ -186,6 +186,17 @@
   font-weight: 700;
   letter-spacing: 0.06em;
 }
+.ps-acc--editorial.ps-acc--n-plain .ps-acc__summary::before {
+  content: counter(ps-acc);
+}
+.ps-acc--editorial .ps-acc__summary[data-n]::before {
+  content: attr(data-n);
+  width: auto;
+  min-width: 1.9em;
+}
+.ps-acc--editorial.ps-acc--n-none .ps-acc__summary:not([data-n])::before {
+  display: none;
+}
 .ps-acc--editorial .ps-acc__summary > .ps-icon {
   display: none;
 }

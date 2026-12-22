@@ -44,6 +44,34 @@
       "info": "Blank: hidden."
     },
     {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "heart"
+    },
+    {
       "type": "text",
       "id": "guest_message",
       "label": "Message for everyone else",
@@ -62,6 +90,13 @@
       "label": "Link",
       "default": "/collections/all",
       "info": "Blank text or link: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_arrow",
+      "label": "After the link",
+      "default": "→",
+      "info": "Blank: nothing."
     },
     {
       "type": "header",

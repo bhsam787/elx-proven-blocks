@@ -50,6 +50,97 @@
       "info": "Used when \"Use the product description\" is on."
     },
     {
+      "type": "select",
+      "id": "description_icon",
+      "label": "Icon for the description row",
+      "options": [
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "box",
+      "show_if": {
+        "use_description": true
+      }
+    },
+    {
       "type": "checkbox",
       "id": "first_open",
       "label": "Open the first row",
@@ -67,6 +158,30 @@
       "label": "Show icons",
       "default": true,
       "info": "The Numbered editorial design shows numbers instead of icons."
+    },
+    {
+      "type": "select",
+      "id": "numbering",
+      "label": "Numbering",
+      "options": [
+        {
+          "value": "zero",
+          "label": "01, 02, 03"
+        },
+        {
+          "value": "plain",
+          "label": "1, 2, 3"
+        },
+        {
+          "value": "none",
+          "label": "No numbers"
+        }
+      ],
+      "default": "zero",
+      "info": "Numbers before each row in the Numbered editorial layout. A row's own Number replaces it.",
+      "show_if": {
+        "look": "editorial"
+      }
     },
     {
       "type": "header",
@@ -165,6 +280,15 @@
       "id": "title_1",
       "label": "Title (blank: hidden)",
       "default": "Details & materials"
+    },
+    {
+      "type": "text",
+      "id": "marker_1",
+      "label": "Number",
+      "info": "Shown in the Numbered editorial layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "editorial"
+      }
     },
     {
       "type": "richtext",
@@ -271,6 +395,15 @@
       "default": "Care"
     },
     {
+      "type": "text",
+      "id": "marker_2",
+      "label": "Number",
+      "info": "Shown in the Numbered editorial layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "editorial"
+      }
+    },
+    {
       "type": "richtext",
       "id": "content_2",
       "label": "Content",
@@ -373,6 +506,15 @@
       "id": "title_3",
       "label": "Title (blank: hidden)",
       "default": "Shipping & returns"
+    },
+    {
+      "type": "text",
+      "id": "marker_3",
+      "label": "Number",
+      "info": "Shown in the Numbered editorial layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "editorial"
+      }
     },
     {
       "type": "richtext",
@@ -479,6 +621,15 @@
       "default": "FAQ"
     },
     {
+      "type": "text",
+      "id": "marker_4",
+      "label": "Number",
+      "info": "Shown in the Numbered editorial layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "editorial"
+      }
+    },
+    {
       "type": "richtext",
       "id": "content_4",
       "label": "Content",
@@ -581,6 +732,15 @@
       "id": "title_5",
       "label": "Title (blank: hidden)",
       "default": ""
+    },
+    {
+      "type": "text",
+      "id": "marker_5",
+      "label": "Number",
+      "info": "Shown in the Numbered editorial layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "editorial"
+      }
     },
     {
       "type": "richtext",
@@ -686,6 +846,15 @@
       "label": "Title (blank: hidden)"
     },
     {
+      "type": "text",
+      "id": "marker_6",
+      "label": "Number",
+      "info": "Shown in the Numbered editorial layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "editorial"
+      }
+    },
+    {
       "type": "richtext",
       "id": "content_6",
       "label": "Content"
@@ -786,6 +955,15 @@
       "type": "text",
       "id": "title_7",
       "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "marker_7",
+      "label": "Number",
+      "info": "Shown in the Numbered editorial layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "editorial"
+      }
     },
     {
       "type": "richtext",
@@ -890,6 +1068,15 @@
       "label": "Title (blank: hidden)"
     },
     {
+      "type": "text",
+      "id": "marker_8",
+      "label": "Number",
+      "info": "Shown in the Numbered editorial layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "editorial"
+      }
+    },
+    {
       "type": "richtext",
       "id": "content_8",
       "label": "Content"
@@ -990,6 +1177,15 @@
       "type": "text",
       "id": "title_9",
       "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "marker_9",
+      "label": "Number",
+      "info": "Shown in the Numbered editorial layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "editorial"
+      }
     },
     {
       "type": "richtext",
@@ -1094,6 +1290,15 @@
       "label": "Title (blank: hidden)"
     },
     {
+      "type": "text",
+      "id": "marker_10",
+      "label": "Number",
+      "info": "Shown in the Numbered editorial layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "editorial"
+      }
+    },
+    {
       "type": "richtext",
       "id": "content_10",
       "label": "Content"
@@ -1196,6 +1401,15 @@
       "label": "Title (blank: hidden)"
     },
     {
+      "type": "text",
+      "id": "marker_11",
+      "label": "Number",
+      "info": "Shown in the Numbered editorial layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "editorial"
+      }
+    },
+    {
       "type": "richtext",
       "id": "content_11",
       "label": "Content"
@@ -1296,6 +1510,15 @@
       "type": "text",
       "id": "title_12",
       "label": "Title (blank: hidden)"
+    },
+    {
+      "type": "text",
+      "id": "marker_12",
+      "label": "Number",
+      "info": "Shown in the Numbered editorial layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "editorial"
+      }
     },
     {
       "type": "richtext",

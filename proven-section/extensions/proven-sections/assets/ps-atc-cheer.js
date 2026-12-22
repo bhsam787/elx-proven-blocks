@@ -11,8 +11,18 @@
     el.classList.add("ps-cheer-mount");
     const name = ctx.customer?.first_name || (ctx.design || PS.preview ? "Anna" : "");
     const anim = s.animation || "check";
+    // The icon in the circle: a built-in one, an uploaded one, or none.
+    const P = {
+      check: '<path d="M5 12.5l4.2 4.2L19 7"/>',
+      heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/>',
+      star: '<path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+      sparkle: '<path d="M12 3c.7 4.6 2.6 6.6 7 7.3v.1c-4.4.7-6.3 2.7-7 7.3h-.1c-.7-4.6-2.6-6.6-7-7.3v-.1c4.4-.7 6.4-2.7 7-7.3Z"/>',
+      cart: '<path d="M3 4h2.2l2.2 11h10.2l2-7.6H6.3"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+    };
+    const iconName = s.icon || "check";
     const check =
-      '<svg class="ps-cheer__check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+      PS.iconImg(iconName, "ps-cheer__check") ||
+      (P[iconName] ? `<svg class="ps-cheer__check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[iconName]}</svg>` : "");
 
     /** The message for an added item (escaped HTML). */
     function text(item) {
@@ -30,7 +40,7 @@
         ? `<span class="ps-cheer__burst" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<i style="--a:${i * 30}deg;--d:${34 + (i % 3) * 12}px"></i>`).join("")}</span>`
         : "";
     const pill = (item) =>
-      `<div class="ps-cheer__pill ps-cheer--${PS.esc(anim)}"><span class="ps-cheer__icon">${check}</span><span class="ps-cheer__text"><b class="ps-cheer__msg">${text(item)}</b>${sub}</span>${confetti()}</div>`;
+      `<div class="ps-cheer__pill ps-cheer--${PS.esc(anim)}">${check ? `<span class="ps-cheer__icon">${check}</span>` : ""}<span class="ps-cheer__text"><b class="ps-cheer__msg">${text(item)}</b>${sub}</span>${confetti()}</div>`;
 
     // One cheer per page, even with two blocks of this type.
     if (!ctx.design && !PS.preview) {
@@ -40,7 +50,12 @@
     // Previews: the message in place, above a stand-in button.
     if (PS.preview) {
       el.classList.add("ps-cheer", "ps-cheer--inline");
-      el.innerHTML = `<div class="ps-cheer__slot" role="status">${pill(null)}</div><div class="ps-cheer__demo" aria-hidden="true">${PS.esc(s.demo_button || "Add to cart")}</div>`;
+      const slotHtml = `<div class="ps-cheer__slot" role="status">${pill(null)}</div>`;
+      const demo = `<div class="ps-cheer__demo" aria-hidden="true">${PS.esc(s.demo_button || "Add to cart")}</div>`;
+      // "Show: After add to cart": the message as it appears on the store (above or below the button, entrance played).
+      const after = PS.previewState === "added";
+      el.innerHTML = after && s.position === "below" ? demo + slotHtml : slotHtml + demo;
+      if (after) requestAnimationFrame(() => el.classList.add("is-shown"));
       return;
     }
 

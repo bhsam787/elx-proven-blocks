@@ -78,10 +78,10 @@
   text-wrap: pretty;
 }
 .ps-expert__quote p::before {
-  content: "\201C";
+  content: var(--ps-qo, "\201C");
 }
 .ps-expert__quote p::after {
-  content: "\201D";
+  content: var(--ps-qc, "\201D");
 }
 .ps-expert__by {
   display: grid;
@@ -243,7 +243,7 @@
   text-align: center;
 }
 .ps-expert.ps-look--spotlight .ps-expert__card::before {
-  content: "\201C";
+  content: var(--ps-qo, "\201C");
   position: absolute;
   top: -0.08em;
   left: 50%;
@@ -306,7 +306,7 @@
   font-weight: 500;
 }
 .ps-expert.ps-look--letter .ps-expert__card .ps-expert__quote::before {
-  content: "\201C";
+  content: var(--ps-qo, "\201C");
   display: block;
   height: 0.5em;
   color: var(--ps-accent);

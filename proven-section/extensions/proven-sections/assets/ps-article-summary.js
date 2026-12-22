@@ -81,9 +81,21 @@
     el.classList.add("ps-sum");
     const svg = (d, cls) =>
       `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
-    const CHECK = svg('<path d="m5 12.5 4.2 4.2L19 7"/>', "ps-sum__check");
-    const CLOCK = svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', "ps-icon");
-    const SPARK = svg('<path d="M12 3c.7 4.6 2.6 6.6 7 7.3v.1c-4.4.7-6.3 2.7-7 7.3h-.1c-.7-4.6-2.6-6.6-7-7.3v-.1c4.4-.7 6.4-2.7 7-7.3Z"/>', "ps-icon");
+    const P = {
+      check: '<path d="m5 12.5 4.2 4.2L19 7"/>',
+      "check-circle": '<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.6"/>',
+      arrow: '<path d="M4.5 12h15M13.5 6l6 6-6 6"/>',
+      star: '<path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+      clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+      eye: '<path d="M2.8 12s3.4-6.5 9.2-6.5 9.2 6.5 9.2 6.5-3.4 6.5-9.2 6.5S2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="2.8"/>',
+      sparkle: '<path d="M12 3c.7 4.6 2.6 6.6 7 7.3v.1c-4.4.7-6.3 2.7-7 7.3h-.1c-.7-4.6-2.6-6.6-7-7.3v-.1c4.4-.7 6.4-2.7 7-7.3Z"/>',
+    };
+    const ic = (name, fallback, cls) => PS.iconImg(name || fallback, cls) || (P[name || fallback] ? svg(P[name || fallback], cls) : "");
+    const CHECK = ic(s.point_icon, "check", "ps-sum__check");
+    const CLOCK = ic(s.time_icon, "clock", "ps-icon");
+    const SPARK = ic(s.title_icon, "sparkle", "ps-icon");
+    if (s.numbering && s.numbering !== "auto") el.classList.add(`ps-num--${s.numbering}`);
+    if (s.toc_separator) el.style.setProperty("--ps-sum-sep", JSON.stringify(s.toc_separator));
 
     el.innerHTML = `<div class="ps-sum__box ps-surface">
 ${

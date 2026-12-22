@@ -346,3 +346,9 @@
   padding: 0;
   overflow: hidden;
 }
+:is(.ps-jump, .ps-jump-layer).ps-look--index.ps-jump-n1 .ps-jump__chip::before {
+  content: counter(ps-jump);
+}
+:is(.ps-jump, .ps-jump-layer).ps-look--index.ps-jump-n0 .ps-jump__chip::before {
+  content: none;
+}

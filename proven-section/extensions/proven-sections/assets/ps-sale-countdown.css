@@ -357,3 +357,7 @@
 .ps-count.ps-count--open.is-ended .ps-count__timer {
   display: none;
 }
+/* Custom sign between the Tiles boxes ("Sign between the timer boxes"). */
+.ps-count--tiles .ps-count__unit[data-sep]:not(:last-child)::after {
+  content: attr(data-sep);
+}

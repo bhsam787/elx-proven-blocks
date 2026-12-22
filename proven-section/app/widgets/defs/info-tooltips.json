@@ -74,6 +74,45 @@
       "default": true
     },
     {
+      "type": "select",
+      "id": "info_icon",
+      "label": "Icon after each term",
+      "options": [
+        {
+          "value": "info",
+          "label": "Info (i)"
+        },
+        {
+          "value": "plus",
+          "label": "Plus"
+        },
+        {
+          "value": "question",
+          "label": "Question"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "info",
+      "info": "Shows that the term opens an answer."
+    },
+    {
+      "type": "checkbox",
+      "id": "pop_term",
+      "label": "Start the pop-up with the term",
+      "default": true,
+      "info": "“Term: answer”. Off: only the answer."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link text in the pop-up",
+      "default": "Learn more",
+      "info": "Shown when a term has a link."
+    },
+    {
       "type": "header",
       "content": "Term 1"
     },
@@ -205,6 +244,12 @@
       "info": "One or two sentences that answer the question behind the term."
     },
     {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "A link at the end of the pop-up. Needs an answer."
+    },
+    {
       "type": "header",
       "content": "Term 2"
     },
@@ -332,6 +377,12 @@
       "id": "text_2",
       "label": "Explanation",
       "default": "Order before 2 pm on a weekday and your parcel leaves our warehouse the same day."
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "A link at the end of the pop-up. Needs an answer."
     },
     {
       "type": "header",
@@ -463,6 +514,12 @@
       "default": "Not happy? Send it back within 30 days for a full refund. Returns are free."
     },
     {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "A link at the end of the pop-up. Needs an answer."
+    },
+    {
       "type": "header",
       "content": "Term 4"
     },
@@ -590,6 +647,12 @@
       "id": "text_4",
       "label": "Explanation",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "A link at the end of the pop-up. Needs an answer."
     },
     {
       "type": "header",
@@ -721,6 +784,12 @@
       "default": ""
     },
     {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "A link at the end of the pop-up. Needs an answer."
+    },
+    {
       "type": "header",
       "content": "Term 6"
     },
@@ -846,6 +915,12 @@
       "type": "textarea",
       "id": "text_6",
       "label": "Explanation"
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "A link at the end of the pop-up. Needs an answer."
     },
     {
       "type": "header",
@@ -975,6 +1050,12 @@
       "label": "Explanation"
     },
     {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "A link at the end of the pop-up. Needs an answer."
+    },
+    {
       "type": "header",
       "content": "Term 8"
     },
@@ -1100,6 +1181,12 @@
       "type": "textarea",
       "id": "text_8",
       "label": "Explanation"
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "A link at the end of the pop-up. Needs an answer."
     },
     {
       "type": "header",
@@ -1229,6 +1316,12 @@
       "label": "Explanation"
     },
     {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "A link at the end of the pop-up. Needs an answer."
+    },
+    {
       "type": "header",
       "content": "Term 10"
     },
@@ -1354,6 +1447,12 @@
       "type": "textarea",
       "id": "text_10",
       "label": "Explanation"
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "A link at the end of the pop-up. Needs an answer."
     },
     {
       "type": "header",
@@ -1483,6 +1582,12 @@
       "label": "Explanation"
     },
     {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "A link at the end of the pop-up. Needs an answer."
+    },
+    {
       "type": "header",
       "content": "Term 12"
     },
@@ -1608,6 +1713,12 @@
       "type": "textarea",
       "id": "text_12",
       "label": "Explanation"
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "A link at the end of the pop-up. Needs an answer."
     },
     {
       "type": "header",

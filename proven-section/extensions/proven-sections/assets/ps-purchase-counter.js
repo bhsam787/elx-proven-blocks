@@ -58,7 +58,7 @@
     el.classList.add("ps-sld", `ps-sld--${s.layout === "line" ? "line" : "pill"}`);
     const icon = PS.iconImg(s.icon) || `<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[s.icon] || ICONS.fire}</svg>`;
     const template = String((pre ? s.preorder_message : s.message) || "{count}");
-    const text = PS.fill(template, { count: "\u0001" }).replace("\u0001", `<strong>${PS.esc(shown)}+</strong>`);
+    const text = PS.fill(template, { count: "\u0001" }).replace("\u0001", `<strong>${PS.esc(shown + (s.count_suffix ?? "+"))}</strong>`);
     el.innerHTML = `<p class="ps-sld__box"><span class="ps-sld__icon">${icon}</span><span class="ps-sld__text">${text}</span></p>`;
 
     // Sold-out variants: hide (a big number next to "sold out" frustrates).

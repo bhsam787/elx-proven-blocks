@@ -3,23 +3,41 @@
   const loaded = (window.__psLoaded = window.__psLoaded || {});
   if (loaded["promo-banner"]) return;
   loaded["promo-banner"] = 1;
-  /** "2026-12-31 23:59" in the shopper's local time. */
-  function deadline(root) {
-    const match = (root.dataset.end || "").trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);
-    if (!match) return null;
-    const [, y, m, d, h = "23", min = "59"] = match;
-    return new Date(Number(y), Number(m) - 1, Number(d), Number(h), Number(min), 0);
+  /** "2026-12-31 23:59" in the shopper's local time (h:min when no time is given). */
+  function when(text, h, min) {
+    const match = (text || "").trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);
+    return match ? new Date(+match[1], match[2] - 1, +match[3], +(match[4] ?? h), +(match[5] ?? min), 0) : null;
+  }
+  const deadline = (root) => when(root.dataset.end, 23, 59);
+
+  /** Optional start date: hidden until then on the store (shown in the theme editor and app preview). */
+  function gate(root) {
+    const start = when(root.dataset.start, 0, 0);
+    if (window.PS_PREVIEW_DATA && window.PS_PREVIEW_STATE === "before") {
+      const note = document.createElement("p");
+      note.className = "ps-promo__text";
+      note.textContent = start ? `(Hidden until ${root.dataset.start.trim()}. Shoppers see nothing before the sale starts.)` : "(Shown right away. Add a start date to hide it until the sale starts.)";
+      root.querySelector(".ps-promo__box")?.replaceChildren(note);
+      root.hidden = false;
+      return false;
+    }
+    const wait = start ? start - Date.now() : 0;
+    if (wait > 0 && !window.PS_PREVIEW_DATA && !window.Shopify?.designMode) {
+      if (wait < 2147483647) setTimeout(() => (root.hidden = false), wait);
+    } else root.hidden = false;
+    return true;
   }
 
   /** "2d 4h", "4h 12m" or "12m 05s": short and calm. */
-  function format(ms) {
+  function format(ms, root) {
+    const [ud = "d", uh = "h", um = "m", us = "s"] = (root.dataset.u || "d h m s").trim().split(/\s+/);
     const s = Math.floor(ms / 1000);
     const d = Math.floor(s / 86400);
     const h = Math.floor((s % 86400) / 3600);
     const m = Math.floor((s % 3600) / 60);
-    if (d) return `${d}d ${h}h`;
-    if (h) return `${h}h ${m}m`;
-    return `${m}m ${String(s % 60).padStart(2, "0")}s`;
+    if (d) return `${d}${ud} ${h}${uh}`;
+    if (h) return `${h}${uh} ${m}${um}`;
+    return `${m}${um} ${String(s % 60).padStart(2, "0")}${us}`;
   }
 
   /** Updates the countdown; false once the sale is over. */
@@ -33,7 +51,7 @@
       return false;
     }
     if (timer) {
-      timer.querySelector("strong").textContent = format(left);
+      timer.querySelector("strong").textContent = format(left, root);
       timer.hidden = false;
     }
     return true;
@@ -104,6 +122,7 @@
     document.querySelectorAll("[data-ps-promo]").forEach((root) => {
       if (root.dataset.psReady) return;
       root.dataset.psReady = "1";
+      if (!gate(root)) return;
       bindCopy(root);
       startTimer(root);
     });

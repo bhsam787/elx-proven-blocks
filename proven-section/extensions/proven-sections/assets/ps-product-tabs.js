@@ -60,7 +60,8 @@
     const added = block.dataset.added || "Added";
     const html = button.innerHTML;
     button.classList.add("is-added");
-    button.textContent = `\u2713 ${added}`;
+    const sign = block.dataset.as ?? "\u2713";
+    button.textContent = sign ? `${sign} ${added}` : added;
     const status = block.querySelector('[role="status"]');
     if (status) status.textContent = `${added}: ${button.dataset.title || ""}`;
     setTimeout(() => {

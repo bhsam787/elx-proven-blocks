@@ -495,3 +495,11 @@ button.ps-ugc__tile:hover .ps-ugc__img {
   .ps-ugc.ps-look--feature .ps-ugc__item:nth-child(4n + 7):last-child { grid-column: span 3; }
   .ps-ugc.ps-look--feature .ps-ugc__item:nth-child(4n + 8):last-child { grid-column: span 2; }
 }
+
+/* Quote marks chosen by the merchant (quote_marks). */
+.ps-ugc.ps-qm--angle .ps-ugc__quote { quotes: "\00AB" "\00BB"; }
+.ps-ugc.ps-qm--low .ps-ugc__quote { quotes: "\201E" "\201C"; }
+.ps-ugc.ps-qm--none .ps-ugc__quote { quotes: none; }
+.ps-ugc.ps-look--quotes.ps-qm--angle .ps-ugc__tile > .ps-ugc__cap::before { content: "\00AB"; }
+.ps-ugc.ps-look--quotes.ps-qm--low .ps-ugc__tile > .ps-ugc__cap::before { content: "\201E"; transform: translateY(-0.5em); }
+.ps-ugc.ps-look--quotes.ps-qm--none .ps-ugc__tile > .ps-ugc__cap::before { content: none; }

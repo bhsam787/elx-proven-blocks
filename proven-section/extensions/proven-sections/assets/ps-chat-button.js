@@ -45,7 +45,15 @@
       return `https://wa.me/${digits}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
     };
     const id = `${el.id || `ps-chat-${data.code}`}-card`;
-    const icon = `<svg class="ps-chat__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 10h6M9 13.2h4"/></svg>`;
+    const ICONS = {
+      chat: '<path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 10h6M9 13.2h4"/>',
+      phone: '<rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"/><path d="M10.5 18h3"/>',
+      users: '<circle cx="9" cy="8.5" r="3.3"/><path d="M3.5 19.5c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="16.8" cy="9.3" r="2.6"/><path d="M15.8 14.6c2.3-.2 4.2 1.2 4.7 4.2"/>',
+      heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/>',
+    };
+    const icon =
+      PS.iconImg(s.icon, "ps-chat__icon") ||
+      `<svg class="ps-chat__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[s.icon] || ICONS.chat}</svg>`;
     const card = s.show_card !== false;
     const reply = online ? s.reply_time || "" : "";
     const status = s.hours_enabled ? (online ? s.online_label || "Online" : s.offline_label || "Away") : "";
@@ -55,7 +63,7 @@
     const cardHtml = card
       ? `<div class="ps-chat__card" id="${id}" role="dialog" aria-labelledby="${id}-name"${preview ? "" : " hidden"}>
 <div class="ps-chat__head"><span class="ps-chat__who">${avatar}${status ? `<i class="ps-chat__dot${online ? "" : " is-away"}" aria-hidden="true"></i>` : ""}</span><span class="ps-chat__meta"><b class="ps-chat__name" id="${id}-name">${esc(s.agent_name || "")}</b>${
-          status || reply ? `<span class="ps-chat__reply">${status ? `<span class="ps-chat__status${online ? "" : " is-away"}">${esc(status)}</span>` : ""}${status && reply ? " · " : ""}${esc(reply)}</span>` : ""
+          status || reply ? `<span class="ps-chat__reply">${status ? `<span class="ps-chat__status${online ? "" : " is-away"}">${esc(status)}</span>` : ""}${status && reply ? ` ${esc(s.status_separator || "·")} ` : ""}${esc(reply)}</span>` : ""
         }</span><button type="button" class="ps-chat__close" data-close aria-label="${esc(s.close_label || "Close")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="ps-chat__body">${s.greeting ? `<p class="ps-chat__bubble">${esc(s.greeting)}</p>` : ""}${!online && s.offline_text ? `<p class="ps-chat__bubble ps-chat__bubble--away">${esc(s.offline_text)}</p>` : ""}</div>
 <a class="ps-chat__start" href="${esc(href())}" target="_blank" rel="noopener">${icon}<span>${esc(s.start_label || "Start chat on WhatsApp")}</span></a></div>`

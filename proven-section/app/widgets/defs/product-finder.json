@@ -807,6 +807,37 @@
       "default": "Back"
     },
     {
+      "type": "text",
+      "id": "step_format",
+      "label": "Step counter",
+      "default": "{step} / {total}",
+      "info": "Shown above each question. {step} is the question number, {total} the number of questions."
+    },
+    {
+      "type": "select",
+      "id": "numbering",
+      "label": "Answer markers",
+      "options": [
+        {
+          "value": "a",
+          "label": "A, B, C"
+        },
+        {
+          "value": "1",
+          "label": "1, 2, 3"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "a",
+      "info": "The letter in front of each answer.",
+      "show_if": {
+        "look": "panel"
+      }
+    },
+    {
       "type": "header",
       "content": "Quiz results"
     },

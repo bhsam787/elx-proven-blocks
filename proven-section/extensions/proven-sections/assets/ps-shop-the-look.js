@@ -77,6 +77,7 @@
         item.compare > item.price ? `<s class="ps-muted">${PS.esc(PS.money(item.compare, ctx))}</s>` : ""
       }</span>`;
 
+    const mark = (spot, i) => PS.esc(s[`marker_${spot.n}`] || i + 1);
     function row(spot, i) {
       const { item } = spot;
       const select =
@@ -85,7 +86,7 @@
               s.choose_label || "Choose size",
             )}</option>${item.variants.map((v) => `<option value="${v.id}">${PS.esc(v.title)}</option>`).join("")}</select>`
           : "";
-      return `<li class="ps-lok__item" data-i="${i}"><span class="ps-lok__num" aria-hidden="true">${i + 1}</span><a class="ps-lok__media" href="${PS.esc(
+      return `<li class="ps-lok__item" data-i="${i}"><span class="ps-lok__num${s[`marker_${spot.n}`] ? " is-custom" : ""}" aria-hidden="true">${mark(spot, i)}</span><a class="ps-lok__media" href="${PS.esc(
         item.url,
       )}" tabindex="-1" aria-hidden="true">${item.image ? `<img src="${PS.esc(item.image)}" alt="" width="120" height="120" loading="lazy">` : ""}</a><span class="ps-lok__info"><a class="ps-lok__title" href="${PS.esc(
         item.url,
@@ -101,7 +102,7 @@
               (spot, i) =>
                 `<button type="button" class="ps-lok__dot" data-i="${i}" style="left:${spot.x}%;top:${spot.y}%" aria-pressed="false" aria-label="${i + 1}: ${PS.esc(
                   spot.item.title,
-                )}, ${PS.esc(PS.money(spot.item.price, ctx))}"><span aria-hidden="true">${i + 1}</span></button>`,
+                )}, ${PS.esc(PS.money(spot.item.price, ctx))}"><span aria-hidden="true">${mark(spot, i)}</span></button>`,
             )
             .join("")}<span class="ps-lok__tip" hidden></span></figure>`
         : "";
@@ -110,7 +111,8 @@
       }</div>`;
       const all =
         s.show_add_all !== false && list.length > 1
-          ? `<button type="button" class="ps-lok__all">${PS.esc(s.add_all_label || "Add all to cart")} · ${PS.esc(
+          ? `<button type="button" class="ps-lok__all">${((l, total) => (l.includes("{total}") ? PS.fill(l, { total }) : `${PS.esc(l)} · ${PS.esc(total)}`))(
+              s.add_all_label || "Add all to cart",
               PS.money(list.reduce((sum, spot) => sum + spot.item.price, 0), ctx),
             )}</button>`
           : "";

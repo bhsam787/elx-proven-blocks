@@ -113,6 +113,69 @@
       "default": "<p>A 30-second look at the details photos can't show: the fabric, the fit and how it moves when you do.</p>"
     },
     {
+      "type": "select",
+      "id": "bullet_icon",
+      "label": "Bullet icon",
+      "options": [
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "play",
+          "label": "Play"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "check"
+    },
+    {
+      "type": "select",
+      "id": "numbering",
+      "label": "Bullet markers",
+      "options": [
+        {
+          "value": "number",
+          "label": "Numbers (1, 2, 3)"
+        },
+        {
+          "value": "icon",
+          "label": "Bullet icon"
+        }
+      ],
+      "default": "number",
+      "show_if": {
+        "look": "reel"
+      }
+    },
+    {
       "type": "header",
       "content": "Bullet 1"
     },
@@ -237,6 +300,37 @@
       "type": "url",
       "id": "button_link",
       "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "button_icon",
+      "label": "Button icon",
+      "options": [
+        {
+          "value": "arrow-right",
+          "label": "Arrow"
+        },
+        {
+          "value": "cart",
+          "label": "Cart"
+        },
+        {
+          "value": "play",
+          "label": "Play"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "arrow-right",
+      "show_if": {
+        "button_label": "$set"
+      }
     },
     {
       "type": "header",

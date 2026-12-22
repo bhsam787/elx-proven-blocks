@@ -10,10 +10,22 @@
       "id": "look",
       "label": "Design style",
       "options": [
-        { "value": "classic", "label": "Classic" },
-        { "value": "pass", "label": "Pick-up pass" },
-        { "value": "bar", "label": "Accent bar" },
-        { "value": "finder", "label": "Store list" }
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "pass",
+          "label": "Pick-up pass"
+        },
+        {
+          "value": "bar",
+          "label": "Accent bar"
+        },
+        {
+          "value": "finder",
+          "label": "Store list"
+        }
       ],
       "default": "classic"
     },
@@ -29,10 +41,77 @@
       "info": "{store}: the nearest store that has it."
     },
     {
+      "type": "select",
+      "id": "icon",
+      "label": "Icon when pick-up is available",
+      "options": [
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "store",
+          "label": "Store"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        }
+      ],
+      "default": "check"
+    },
+    {
+      "type": "select",
+      "id": "off_icon",
+      "label": "Icon when it isn't (and on the cart note)",
+      "options": [
+        {
+          "value": "store",
+          "label": "Store"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        }
+      ],
+      "default": "store"
+    },
+    {
       "type": "checkbox",
       "id": "show_time",
       "label": "Show when it's ready (“Usually ready in 2 hours”)",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "time_text",
+      "label": "Ready time text",
+      "default": "{time}",
+      "info": "{time} is the store's own pick-up time from Shopify, e.g. “Usually ready in 2 hours”.",
+      "show_if": {
+        "show_time": true
+      }
+    },
+    {
+      "type": "checkbox",
+      "id": "time_icon",
+      "label": "Clock icon before the ready time",
+      "default": true,
+      "show_if": {
+        "show_time": true
+      }
     },
     {
       "type": "text",
@@ -63,6 +142,16 @@
       "id": "out_stock",
       "label": "Out of stock text",
       "default": "Out of stock"
+    },
+    {
+      "type": "text",
+      "id": "separator",
+      "label": "Between status and ready time",
+      "default": "·",
+      "info": "In the store list. Blank: a space.",
+      "show_if": {
+        "show_list": true
+      }
     },
     {
       "type": "text",

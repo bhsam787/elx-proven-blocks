@@ -227,7 +227,7 @@
 }
 .ps-ctl.ps-ctl--board .ps-ctl__add.is-added .ps-ctl__plus::after,
 .ps-ctl.ps-ctl--editorial .ps-ctl__add.is-added .ps-ctl__plus::after {
-  content: "\2713";
+  content: var(--ps-ok, "\2713");
   font-size: 15px;
 }
 .ps-ctl--board {
@@ -303,7 +303,7 @@
   text-align: center;
 }
 .ps-ctl.ps-ctl--bundle .ps-ctl__item + .ps-ctl__item::before {
-  content: "+";
+  content: var(--ps-j, "+");
   position: absolute;
   top: calc(var(--ps-m) / 2);
   left: -14px;

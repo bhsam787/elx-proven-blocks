@@ -52,8 +52,9 @@
     const SEP = {
       dot: '<span class="ps-mq__dot"></span>',
       star: svg(P.star, "ps-mq__sepicon", 1),
-      icon: svg(P.sparkle, "ps-mq__sepicon", 1),
+      icon: PS.iconImg(s.separator_icon, "ps-mq__sepicon") || svg(P[s.separator_icon] || P.sparkle, "ps-mq__sepicon", !/^(check|truck|leaf|gift|shield|return|globe)$/.test(s.separator_icon)),
       slash: '<span class="ps-mq__slash">/</span>',
+      text: `<span class="ps-mq__slash">${esc(s.separator_text ?? "/")}</span>`,
       dash: '<span class="ps-mq__dash"></span>',
     }[s.separator];
     const sep = SEP ? `<li class="ps-mq__sep" aria-hidden="true">${SEP}</li>` : "";

@@ -96,6 +96,29 @@
       "info": "Only in the highlighted block. Shows how simple a return is."
     },
     {
+      "type": "select",
+      "id": "numbering",
+      "label": "Step numbers",
+      "options": [
+        {
+          "value": "1",
+          "label": "1, 2, 3"
+        },
+        {
+          "value": "01",
+          "label": "01, 02, 03"
+        },
+        {
+          "value": "none",
+          "label": "No numbers"
+        }
+      ],
+      "default": "1",
+      "show_if": {
+        "show_steps": true
+      }
+    },
+    {
       "type": "header",
       "content": "Step 1"
     },
@@ -223,6 +246,12 @@
       "label": "Link",
       "default": "/policies/refund-policy",
       "info": "Your returns page. Shopify's policy page is /policies/refund-policy."
+    },
+    {
+      "type": "checkbox",
+      "id": "link_arrow",
+      "label": "Arrow after the link",
+      "default": true
     },
     {
       "type": "header",

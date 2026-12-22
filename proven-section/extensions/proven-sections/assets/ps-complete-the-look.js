@@ -43,7 +43,7 @@
     const add = block.dataset.add || "Add";
     const button =
       block.dataset.showAdd === "true" && item.variant_id
-        ? `<button type="button" class="ps-ctl__add" data-variant-id="${escape(item.variant_id)}" aria-label="${escape(add)}: ${escape(item.title)}"><span class="ps-ctl__plus" aria-hidden="true">+</span><span class="ps-ctl__add-text">${escape(add)}</span></button>`
+        ? `<button type="button" class="ps-ctl__add" data-variant-id="${escape(item.variant_id)}" aria-label="${escape(add)}: ${escape(item.title)}"><span class="ps-ctl__plus" aria-hidden="true">${escape(block.dataset.sym || "+")}</span><span class="ps-ctl__add-text">${escape(add)}</span></button>`
         : "";
     const compare = item.compare_at_price > item.price ? `<s class="ps-muted">${escape(money(item.compare_at_price, block))}</s>` : "";
     return `<li class="ps-ctl__item"><a class="ps-ctl__media" href="${escape(item.url)}" tabindex="-1" aria-hidden="true">${item.image ? `<img src="${escape(item.image)}" alt="" loading="lazy" width="160" height="160">` : ""}</a><span class="ps-ctl__info"><a class="ps-ctl__title" href="${escape(item.url)}">${escape(item.title)}</a><span class="ps-ctl__price"><strong>${escape(money(item.price, block))}</strong>${compare}</span></span>${button}</li>`;

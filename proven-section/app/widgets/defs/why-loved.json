@@ -117,6 +117,30 @@
       "info": "On phones the section shows as a closed dropdown with the heading as its title. In one test this beat showing it open, on long product pages."
     },
     {
+      "type": "select",
+      "id": "numbering",
+      "label": "Numbering",
+      "options": [
+        {
+          "value": "lead",
+          "label": "01, 02, 03"
+        },
+        {
+          "value": "plain",
+          "label": "1, 2, 3"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ],
+      "default": "lead",
+      "info": "Each reason can also have its own number or word.",
+      "show_if": {
+        "look": "split"
+      }
+    },
+    {
       "type": "header",
       "content": "Reason 1"
     },
@@ -223,6 +247,23 @@
       "id": "text_1",
       "label": "Text",
       "default": "Soft, comfortable materials you'll want to use every single day."
+    },
+    {
+      "type": "text",
+      "id": "marker_1",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "split"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "default": "",
+      "info": "Makes the whole reason clickable. Blank: no link."
     },
     {
       "type": "header",
@@ -332,6 +373,23 @@
       "default": "Quality materials and careful finishing, built for years of use."
     },
     {
+      "type": "text",
+      "id": "marker_2",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "split"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "default": "",
+      "info": "Makes the whole reason clickable. Blank: no link."
+    },
+    {
       "type": "header",
       "content": "Reason 3"
     },
@@ -437,6 +495,23 @@
       "id": "text_3",
       "label": "Text",
       "default": "Every seam, size and finish has a purpose, so it simply works."
+    },
+    {
+      "type": "text",
+      "id": "marker_3",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "split"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "default": "",
+      "info": "Makes the whole reason clickable. Blank: no link."
     },
     {
       "type": "header",
@@ -546,6 +621,23 @@
       "default": "Responsibly sourced materials and less waste in every step."
     },
     {
+      "type": "text",
+      "id": "marker_4",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "split"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "default": "",
+      "info": "Makes the whole reason clickable. Blank: no link."
+    },
+    {
       "type": "header",
       "content": "Reason 5"
     },
@@ -649,6 +741,23 @@
       "type": "textarea",
       "id": "text_5",
       "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "marker_5",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "split"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "default": "",
+      "info": "Makes the whole reason clickable. Blank: no link."
     },
     {
       "type": "header",
@@ -756,6 +865,23 @@
       "label": "Text"
     },
     {
+      "type": "text",
+      "id": "marker_6",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "split"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "default": "",
+      "info": "Makes the whole reason clickable. Blank: no link."
+    },
+    {
       "type": "header",
       "content": "Reason 7"
     },
@@ -859,6 +985,23 @@
       "type": "textarea",
       "id": "text_7",
       "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "marker_7",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "split"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "default": "",
+      "info": "Makes the whole reason clickable. Blank: no link."
     },
     {
       "type": "header",
@@ -966,6 +1109,23 @@
       "label": "Text"
     },
     {
+      "type": "text",
+      "id": "marker_8",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "split"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "default": "",
+      "info": "Makes the whole reason clickable. Blank: no link."
+    },
+    {
       "type": "header",
       "content": "Reason 9"
     },
@@ -1069,6 +1229,23 @@
       "type": "textarea",
       "id": "text_9",
       "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "marker_9",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "split"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "default": "",
+      "info": "Makes the whole reason clickable. Blank: no link."
     },
     {
       "type": "header",
@@ -1176,6 +1353,23 @@
       "label": "Text"
     },
     {
+      "type": "text",
+      "id": "marker_10",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "split"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "default": "",
+      "info": "Makes the whole reason clickable. Blank: no link."
+    },
+    {
       "type": "header",
       "content": "Reason 11"
     },
@@ -1281,6 +1475,23 @@
       "label": "Text"
     },
     {
+      "type": "text",
+      "id": "marker_11",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "split"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "default": "",
+      "info": "Makes the whole reason clickable. Blank: no link."
+    },
+    {
       "type": "header",
       "content": "Reason 12"
     },
@@ -1384,6 +1595,23 @@
       "type": "textarea",
       "id": "text_12",
       "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "marker_12",
+      "label": "Number (optional)",
+      "default": "",
+      "info": "Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "split"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "default": "",
+      "info": "Makes the whole reason clickable. Blank: no link."
     },
     {
       "type": "header",

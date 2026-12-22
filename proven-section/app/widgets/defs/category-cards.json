@@ -83,6 +83,122 @@
       "default": "products"
     },
     {
+      "type": "select",
+      "id": "arrow_icon",
+      "label": "Card arrow",
+      "options": [
+        {
+          "value": "arrow-right",
+          "label": "Arrow"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "none",
+          "label": "No arrow"
+        }
+      ],
+      "default": "arrow-right"
+    },
+    {
+      "type": "select",
+      "id": "numbering",
+      "label": "Numbering",
+      "options": [
+        {
+          "value": "zero",
+          "label": "01, 02, 03"
+        },
+        {
+          "value": "plain",
+          "label": "1, 2, 3"
+        },
+        {
+          "value": "none",
+          "label": "No numbers"
+        }
+      ],
+      "default": "zero",
+      "info": "Numbers before each row in the Index layout. A collection's own Number replaces it.",
+      "show_if": {
+        "look": "index"
+      }
+    },
+    {
       "type": "header",
       "content": "Collection 1"
     },
@@ -90,6 +206,15 @@
       "type": "collection",
       "id": "collection_1",
       "label": "Collection 1"
+    },
+    {
+      "type": "text",
+      "id": "marker_1",
+      "label": "Number",
+      "info": "Shown in the Index layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "index"
+      }
     },
     {
       "type": "header",
@@ -101,6 +226,15 @@
       "label": "Collection 2"
     },
     {
+      "type": "text",
+      "id": "marker_2",
+      "label": "Number",
+      "info": "Shown in the Index layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "index"
+      }
+    },
+    {
       "type": "header",
       "content": "Collection 3"
     },
@@ -108,6 +242,15 @@
       "type": "collection",
       "id": "collection_3",
       "label": "Collection 3"
+    },
+    {
+      "type": "text",
+      "id": "marker_3",
+      "label": "Number",
+      "info": "Shown in the Index layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "index"
+      }
     },
     {
       "type": "header",
@@ -119,6 +262,15 @@
       "label": "Collection 4"
     },
     {
+      "type": "text",
+      "id": "marker_4",
+      "label": "Number",
+      "info": "Shown in the Index layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "index"
+      }
+    },
+    {
       "type": "header",
       "content": "Collection 5"
     },
@@ -126,6 +278,15 @@
       "type": "collection",
       "id": "collection_5",
       "label": "Collection 5"
+    },
+    {
+      "type": "text",
+      "id": "marker_5",
+      "label": "Number",
+      "info": "Shown in the Index layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "index"
+      }
     },
     {
       "type": "header",
@@ -137,6 +298,15 @@
       "label": "Collection 6"
     },
     {
+      "type": "text",
+      "id": "marker_6",
+      "label": "Number",
+      "info": "Shown in the Index layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "index"
+      }
+    },
+    {
       "type": "header",
       "content": "Collection 7"
     },
@@ -144,6 +314,15 @@
       "type": "collection",
       "id": "collection_7",
       "label": "Collection 6"
+    },
+    {
+      "type": "text",
+      "id": "marker_7",
+      "label": "Number",
+      "info": "Shown in the Index layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "index"
+      }
     },
     {
       "type": "header",
@@ -155,6 +334,15 @@
       "label": "Collection 6"
     },
     {
+      "type": "text",
+      "id": "marker_8",
+      "label": "Number",
+      "info": "Shown in the Index layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "index"
+      }
+    },
+    {
       "type": "header",
       "content": "Collection 9"
     },
@@ -162,6 +350,15 @@
       "type": "collection",
       "id": "collection_9",
       "label": "Collection 6"
+    },
+    {
+      "type": "text",
+      "id": "marker_9",
+      "label": "Number",
+      "info": "Shown in the Index layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "index"
+      }
     },
     {
       "type": "header",
@@ -173,6 +370,15 @@
       "label": "Collection 6"
     },
     {
+      "type": "text",
+      "id": "marker_10",
+      "label": "Number",
+      "info": "Shown in the Index layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "index"
+      }
+    },
+    {
       "type": "header",
       "content": "Collection 11"
     },
@@ -182,6 +388,15 @@
       "label": "Collection 6"
     },
     {
+      "type": "text",
+      "id": "marker_11",
+      "label": "Number",
+      "info": "Shown in the Index layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "index"
+      }
+    },
+    {
       "type": "header",
       "content": "Collection 12"
     },
@@ -189,6 +404,15 @@
       "type": "collection",
       "id": "collection_12",
       "label": "Collection 6"
+    },
+    {
+      "type": "text",
+      "id": "marker_12",
+      "label": "Number",
+      "info": "Shown in the Index layout. Blank: automatic (01, 02…).",
+      "show_if": {
+        "look": "index"
+      }
     },
     {
       "type": "header",

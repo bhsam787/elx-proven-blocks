@@ -50,6 +50,35 @@
       "info": "How you call it in the messages, e.g. “a cosy beanie”. Blank: the gift product's title."
     },
     {
+      "type": "select",
+      "id": "icon",
+      "label": "Gift icon",
+      "options": [
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "default": "gift",
+      "info": "On the add button, and in place of the photo when the gift has none."
+    },
+    {
       "type": "text",
       "id": "gift_options",
       "label": "Gift options shoppers can pick",

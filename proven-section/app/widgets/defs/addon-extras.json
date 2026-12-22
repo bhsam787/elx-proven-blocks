@@ -88,7 +88,10 @@
       "type": "text",
       "id": "together_note",
       "label": "Note under the list (together mode)",
-      "default": "Ticked extras are added with Add to cart."
+      "default": "Ticked extras are added with Add to cart.",
+      "show_if": {
+        "mode": "together"
+      }
     },
     {
       "type": "text",
@@ -104,7 +107,10 @@
       "type": "text",
       "id": "adding_label",
       "label": "While adding",
-      "default": "Adding…"
+      "default": "Adding…",
+      "show_if": {
+        "mode": "button"
+      }
     },
     {
       "type": "text",
@@ -142,7 +148,18 @@
       "type": "text",
       "id": "total_label",
       "label": "Total label",
-      "default": "Extras"
+      "default": "Extras",
+      "info": "Shown as “Extras (2)”. Put {count} in the text to place the number yourself."
+    },
+    {
+      "type": "text",
+      "id": "total_amount",
+      "label": "Total amount",
+      "default": "+{amount}",
+      "info": "{amount} is the extras' total price.",
+      "show_if": {
+        "show_total": true
+      }
     },
     {
       "type": "text",

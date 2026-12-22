@@ -10,7 +10,16 @@
     const text = (value) => String(value ?? "").trim();
     const product = ctx.product;
     const svg = (d) => `<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
-    const STORE = svg('<path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5c0 1.4 1.1 2.5 2.7 2.5s2.6-1.1 2.6-2.5c0 1.4 1.2 2.5 2.7 2.5s2.7-1.1 2.7-2.5c0 1.4 1 2.5 2.6 2.5S20 10.9 20 9.5M5.5 12v8h13v-8M10 20v-4.5h4V20"/>');
+    const P = {
+      store: '<path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5c0 1.4 1.1 2.5 2.7 2.5s2.6-1.1 2.6-2.5c0 1.4 1.2 2.5 2.7 2.5s2.7-1.1 2.7-2.5c0 1.4 1 2.5 2.6 2.5S20 10.9 20 9.5M5.5 12v8h13v-8M10 20v-4.5h4V20"/>',
+      check: '<path d="m5 12.5 4.2 4.2L19 7"/>',
+      clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+      box: '<path d="m12 3 8 4.2v9.6L12 21l-8-4.2V7.2z"/><path d="m4 7.2 8 4.3 8-4.3M12 11.5V21"/>',
+    };
+    const ico = (name, alt) => PS.iconImg(name) || svg(P[name] || P[alt]);
+    const STORE = ico(s.off_icon, "store");
+    const sep = text(s.separator ?? "·");
+    const when = (t) => PS.fill(text(s.time_text) || "{time}", { time: t });
     PS.tokens(el, s);
     el.classList.add("ps-pik");
     const surface = `ps-pik__box ps-surface${s.show_border !== false ? " ps-surface--bordered" : ""}`;
@@ -46,10 +55,10 @@
       const time = first && s.show_time !== false && text(first.pick_up_time);
       const others = s.show_list !== false && enabled.length > 1;
       el.innerHTML = `<div class="${surface}${first ? "" : " is-off"}">
-        <span class="ps-icon-badge">${first ? svg('<path d="m5 12.5 4.2 4.2L19 7"/>') : STORE}</span>
+        <span class="ps-icon-badge">${first ? ico(s.icon, "check") : STORE}</span>
         <div class="ps-pik__copy">
           <p class="ps-pik__main">${main}</p>
-          ${time ? `<p class="ps-pik__time">${svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')}${esc(time)}</p>` : ""}
+          ${time ? `<p class="ps-pik__time">${s.time_icon === false ? "" : svg(P.clock)}${when(time)}</p>` : ""}
           ${
             others
               ? `<button type="button" class="ps-pik__toggle" aria-expanded="${open}" aria-controls="${listId}">${esc(text(s.list_label) || "Check other stores")}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg></button>
@@ -57,7 +66,7 @@
               .map(
                 (store) => `<li class="${store.available ? "is-in" : "is-out"}"><span class="ps-pik__dot" aria-hidden="true"></span><span class="ps-pik__name">${esc(store.location)}</span><span class="ps-pik__status">${esc(
                   store.available ? text(s.in_stock) || "In stock" : text(s.out_stock) || "Out of stock",
-                )}${store.available && store.pick_up_time ? ` · ${esc(store.pick_up_time)}` : ""}</span></li>`,
+                )}${store.available && store.pick_up_time ? ` ${sep ? `${esc(sep)} ` : ""}${when(store.pick_up_time)}` : ""}</span></li>`,
               )
               .join("")}</ul>`
               : ""
