@@ -15,7 +15,8 @@ export function AnalyticsTab({ days, onDays, stats, loading, currency, format, p
   const totals = sum(stats ?? []);
   const series = byDay(stats ?? [], days).map((day) => ({ day: day.day, views: day.views, orders: day.orders, revenue: day.revenue / 100 }));
   const count = (value: number) => Math.round(value).toLocaleString("en-US");
-  const rate = (part: number, whole: number) => (whole ? `${((part / whole) * 100).toFixed(1)}%` : "–");
+  // Days counted before adds were per visitor can pass 100% (one visitor adding twice): no rate then.
+  const rate = (part: number, whole: number) => (whole && part <= whole ? `${((part / whole) * 100).toFixed(1)}%` : "–");
   return (
     <>
       <s-section heading="Performance">
@@ -38,7 +39,7 @@ export function AnalyticsTab({ days, onDays, stats, loading, currency, format, p
               <KpiGrid columns={3}>
                 <Kpi label="Views" hint="Shoppers who saw the bundle" value={totals.views} format={count} days={days} />
                 <Kpi label="Selections" hint="Picked a tier or item" value={totals.selects} format={count} days={days} />
-                <Kpi label="Added to cart" hint={`${rate(totals.adds, totals.views)} of views`} value={totals.adds} format={count} days={days} />
+                <Kpi label="Added to cart" hint={totals.views && totals.adds <= totals.views ? `${rate(totals.adds, totals.views)} of views` : "Visitors who added it"} value={totals.adds} format={count} days={days} />
                 <Kpi label="Orders" hint="With the bundle in them" value={totals.orders} format={count} days={days} />
                 <Kpi label="Bundle revenue" hint="From orders with the bundle" value={totals.revenue} format={(value) => format(value)} days={days} />
                 <Kpi label="Conversion" hint="Orders ÷ views" value={totals.views ? totals.orders / totals.views : 0} format={(value) => `${(value * 100).toFixed(1)}%`} days={days} />
@@ -57,7 +58,7 @@ export function AnalyticsTab({ days, onDays, stats, loading, currency, format, p
             { label: "Ordered", value: totals.orders },
           ].map((step) => (
             <div key={step.label} className="pvb-funnel__step">
-              <span className="pvb-funnel__bar" style={{ width: `${totals.views ? Math.max(2, (step.value / totals.views) * 100) : 2}%` }} />
+              <span className="pvb-funnel__bar" style={{ width: `${totals.views ? Math.min(100, Math.max(2, (step.value / totals.views) * 100)) : 2}%` }} />
               <span className="pvb-funnel__label">{step.label}</span>
               <span className="pvb-funnel__value">
                 {count(step.value)} <s-text color="subdued">{rate(step.value, totals.views)}</s-text>

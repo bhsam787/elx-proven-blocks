@@ -6,7 +6,7 @@
 import type { Bundle, BundleTest } from "../../packages/bundle-core/src/types";
 import { PolarisField } from "../widgets/SettingsForm";
 import { ProofNote } from "./fields";
-import { newId } from "./lib";
+import { newId, PATCH_LABEL } from "./lib";
 import type { Change } from "./OfferTab";
 import { MIN_ORDERS, MIN_VIEWS, byVariant, verdict, ZERO, type StatDay } from "./stats";
 
@@ -69,7 +69,7 @@ export function TestTab({ bundle, change, editing, onEdit, stats, loading, forma
                 <s-table-cell>
                   <s-stack direction="inline" gap="small-200" alignItems="center">
                     <s-text type="strong">Main offer</s-text>
-                    {editing === "main" && <s-badge tone="info">Editing</s-badge>}
+                    {editing === "main" && <s-badge tone="info">Editing main offer</s-badge>}
                   </s-stack>
                 </s-table-cell>
                 <s-table-cell>{split}%</s-table-cell>
@@ -96,7 +96,7 @@ export function TestTab({ bundle, change, editing, onEdit, stats, loading, forma
                             onValue={(name) => setTest({ variants: test.variants.map((other) => (other.id === variant.id ? { ...other, name } : other)) }, `name:${variant.id}`)}
                           />
                         </div>
-                        {editing === variant.id && <s-badge tone="info">Editing</s-badge>}
+                        {editing === variant.id && <s-badge tone="info">Editing {variant.name || "this variant"}</s-badge>}
                       </s-stack>
                     </s-table-cell>
                     <s-table-cell>
@@ -118,7 +118,7 @@ export function TestTab({ bundle, change, editing, onEdit, stats, loading, forma
                       </div>
                     </s-table-cell>
                     <s-table-cell>
-                      <s-text color="subdued">{changes.length ? changes.join(", ") : "Nothing yet: edit it"}</s-text>
+                      <s-text color="subdued">{changes.length ? changes.map((key) => PATCH_LABEL[key as keyof typeof PATCH_LABEL] ?? key).join(", ") : "Nothing yet: edit it"}</s-text>
                     </s-table-cell>
                     <s-table-cell>
                       <s-stack direction="inline" gap="small-100" justifyContent="end">

@@ -1,6 +1,7 @@
 import type { ActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
-import { sectionPreview, showcaseContext, storeContext, type Stage } from "../services/preview.server";
+import { sectionPreview, showcaseContext, storeContext, withPageCollection, withPageProduct, type Stage } from "../services/preview.server";
+import { productsByIds } from "../bundles/products.server";
 import { cleanSettings, WIDGET_DEFS, type Settings } from "../widgets/registry";
 import { scopeCss } from "../css/scope";
 
@@ -20,11 +21,18 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     refresh?: boolean;
     /** A moment the shopper only sees after acting ("Show:" in the preview bar). */
     state?: string;
+    /** Product content: preview this product's page (numeric id). */
+    product?: string;
+    /** Custom data: preview a collection page with this title. */
+    collection?: string;
   };
   const type = String(body.type ?? "");
   if (!WIDGET_DEFS[type]) return Response.json({ html: null }, { status: 400 });
-  const context =
+  let context =
     body.source === "store" ? await storeContext(admin, session.shop, { refresh: body.refresh === true }) : showcaseContext();
+  const picked = body.product ? (await productsByIds(admin, [String(body.product)]))[0] : undefined;
+  if (picked) context = withPageProduct(context, picked);
+  if (typeof body.collection === "string" && body.collection) context = withPageCollection(context, body.collection.slice(0, 120));
   const html = await sectionPreview(type, context, {
     settings: cleanSettings(type, body.settings ?? {}),
     stage: body.stage,

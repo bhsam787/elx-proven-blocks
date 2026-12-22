@@ -3,12 +3,11 @@
  * preview. Pure (no DOM): products, the page payload, the effective bundle
  * (test variant + locale applied) and every displayed price.
  *
- * Every price comes from `applyDeal` (bundle-core/deal.ts), the same helper
- * the discount Function's `evaluate()` uses, so the page shows what checkout
- * charges. Fixed amounts in deals are in the shop currency and converted with
+ * Every price comes from bundle-core/deal.ts, so the page shows what checkout
+ * charges (percent deals are rounded down per cart line, like Shopify does). Fixed amounts in deals are in the shop currency and converted with
  * the presentment rate, like the Function does.
  */
-import { applyDeal } from "../../bundle-core/src/deal";
+import { applyDeal, percentOff, savingPercent } from "../../bundle-core/src/deal";
 import type { Bundle, BundleCopy, BundleItem, CompiledBundle, Deal, Tier } from "../../bundle-core/src/types";
 
 export interface Variant {
@@ -113,12 +112,24 @@ export interface Price {
   units: number;
 }
 
-export function price(units: { price: number; compare?: number | null }[], deal: Deal | undefined, m: MoneyCtx, useCompare = true): Price {
+export function price(units: { id?: string; price: number; compare?: number | null }[], deal: Deal | undefined, m: MoneyCtx, useCompare = true): Price {
   const subtotal = units.reduce((sum, unit) => sum + unit.price, 0);
-  const total = applyDeal(presentDeal(deal, m.rate), subtotal);
+  // Units of the same variant are one cart line.
+  const lines: Record<string, number> = {};
+  units.forEach((unit, i) => {
+    const key = unit.id ?? `#${i}`;
+    lines[key] = (lines[key] || 0) + unit.price;
+  });
+  const total = deal?.type === "percent" ? subtotal - percentOff(deal.value, Object.values(lines)) : applyDeal(presentDeal(deal, m.rate), subtotal);
   const compareAt = useCompare ? units.reduce((sum, unit) => sum + Math.max(unit.price, unit.compare || 0), 0) : subtotal;
   const saved = subtotal - total;
-  return { subtotal, total, compare: Math.max(subtotal, compareAt), saved, percent: subtotal > 0 ? Math.round((saved / subtotal) * 100) : 0, units: units.length };
+  return { subtotal, total, compare: Math.max(subtotal, compareAt), saved, percent: savingPercent(deal, saved, subtotal), units: units.length };
+}
+
+/** "7.5" or "7,5", following the store's money format. */
+export function percentText(value: number, format: string): string {
+  const mark = STYLES[format.match(/\{\{\s*(\w+)\s*\}\}/)?.[1] || ""]?.[2] || ".";
+  return String(value).replace(".", mark);
 }
 
 /* ----------------------------------------------------------------- tokens */

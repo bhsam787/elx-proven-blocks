@@ -26,8 +26,15 @@ const FIT: Record<string, FitPage[]> = {
   "certified-seals": ["product", "home"],
   "quality-highlights": ["product", "home"],
   "why-loved": ["product", "home"],
-  "shop-the-look": ["product", "home"],
-  "popularity-badge": ["product", "collection"],
+  "shop-the-look": ["product", "home", "collection"],
+  "info-tooltips": ["product", "collection"],
+  "expert-pick": ["product", "home"],
+  "added-popup": ["product", "collection"],
+  // Cart sections with a second home
+  "free-gift-progress": ["cart", "product"],
+  "free-shipping-bar": ["cart", "product"],
+  "promo-code-box": ["cart", "product"],
+  "free-returns": ["cart", "product"],
   // Proven, "Any page"
   "comparison-table": ["product", "home"],
   "review-highlights": ["home", "product", "collection"],
@@ -39,20 +46,20 @@ const FIT: Record<string, FitPage[]> = {
   "store-rating": ["home", "product", "cart"],
   "press-logos": ["home", "product"],
   "sale-tiles": ["home", "collection"],
-  "customer-photos": ["home", "product"],
+  "customer-photos": ["home", "product", "collection"],
   "article-summary": ["blog"],
   "recently-viewed": ["home", "product", "collection", "cart", "blog"],
   "product-finder": ["home", "collection"],
   "split-hero": ["home", "collection"],
   // Popular, "Any page"
-  faq: ["product", "home"],
+  faq: ["product", "home", "collection"],
   "hero-slideshow": ["home", "collection"],
   "before-after": ["home", "product"],
   "stats-counter": ["home"],
   "text-marquee": ["home", "product", "collection"],
   "how-it-works": ["home", "product"],
-  "video-reels": ["home", "product"],
-  "blog-posts": ["home", "blog"],
+  "video-reels": ["home", "product", "collection"],
+  "blog-posts": ["home", "blog", "product"],
   "bento-gallery": ["home", "collection"],
   "product-spotlight": ["home", "collection"],
   "story-circles": ["home", "collection"],
@@ -67,6 +74,16 @@ const FROM_CATALOG: Record<string, FitPage[]> = {
 
 export const pagesOf = (entry: { id: string; page: string }): FitPage[] =>
   FIT[entry.id] ?? FROM_CATALOG[entry.page] ?? [];
+
+/** Also at home on content pages (About us, FAQ, landing pages). */
+const CONTENT_PAGE = new Set(["faq", "stats-counter", "how-it-works", "press-logos", "certified-seals", "article-summary", "results-timeline", "hero-slideshow", "split-hero", "before-after", "product-finder", "bento-gallery", "video-spotlight", "why-loved", "review-highlights", "comparison-table"]);
+
+/** The pages a section fits, as Shopify page types (Placement tab, preview page picker). Every page → all. */
+export function fitPageTypes(entry: { id: string; page: string }): string[] {
+  const pages = pagesOf(entry);
+  if (!pages.length || pages.includes("every")) return ["product", "collection", "cart", "index", "search", "blog", "page"];
+  return [...pages.map((page) => (page === "home" ? "index" : page)), ...(CONTENT_PAGE.has(entry.id) ? ["page"] : [])];
+}
 
 /** Old ?page= links used the catalog names ("Product page"); map them to the new ids. */
 export function fitPageParam(value: string | null): FitPage | null {

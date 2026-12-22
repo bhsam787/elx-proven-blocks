@@ -286,7 +286,7 @@
     doc.dispatchEvent(new CustomEvent("variant:change", { bubbles: true, detail: { variant } }));
   }
   doc.addEventListener("change", (event) => {
-    const input = event.target.closest?.("[data-demo-form] input[data-variant]");
+    const input = event.target.closest?.("[data-variant-picker] input[data-variant]");
     if (input) pickVariant(input);
   });
 

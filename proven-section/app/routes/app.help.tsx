@@ -134,7 +134,7 @@ const FAQ: { group: (typeof FAQ_GROUPS)[number]; q: string; a: string }[] = [
   {
     group: "Customizing",
     q: "How do I show a section only on some pages or products?",
-    a: "Open the section and go to the Placement tab. Pick page types, and optionally collections, products or product tags. Save in the app: the rules apply on your store right away. Some sections only work on product or cart pages; those pages are locked for them.",
+    a: "Open the section and go to the Placement tab. Pick the page types and save: it applies on your store right away. To show different content on some products or collections, use the Custom data tab (it appears on sections whose content depends on them, like benefits, specs or a collection banner). Some sections only work on product or cart pages; those pages are locked for them.",
   },
   {
     group: "Customizing",

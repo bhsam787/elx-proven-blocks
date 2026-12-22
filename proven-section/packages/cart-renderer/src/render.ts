@@ -435,6 +435,15 @@ function itemLine(block: ItemsBlock, line: Line, scope: Scope): string {
     .filter((allocation) => allocation.amount > 0)
     .map((allocation) => `<p class="elx-line__disc">${icon("tag", 13)}${esc(allocation.discount_application.title)} (−${ctx.money(allocation.amount)})</p>`)
     .join("");
+  // The same item twice in one bundle offer (e.g. "Buy 1, get 1 20% off") is two lines: number them and say what each gets.
+  const offer = !reward && line.properties?._elx_b;
+  const twins = offer ? (scope.cart.items as Line[]).filter((other) => !isRewardLine(other) && other.variant_id === line.variant_id && other.properties?._elx_b === offer) : [];
+  const cut = line.original_line_price > 0 ? Math.floor((1 - line.final_line_price / line.original_line_price) * 100 + 0.05) : 0;
+  const twin =
+    twins.length > 1
+      ? `<p class="elx-line__prop">${esc(ctx.ui("itemNumber").replace("{n}", String(twins.findIndex((other) => other.key === line.key) + 1)))}${cut > 0 ? ` · ${esc(ctx.ui("percentOff").replace("{n}", String(cut)))}` : ""}</p>`
+      : "";
+  const free = reward && line.properties?._elx_b && line.final_line_price === 0 ? `<p class="elx-line__prop">${esc(ctx.ui("bundleGift"))}</p>` : "";
   const badge = saved > 0 && block.savingsBadge ? `<span class="elx-badge"${part("badge")}${styleAttr(block.badgeBackground && `background:${cssValue(block.badgeBackground)}`, block.badgeText && `color:${cssValue(block.badgeText)}`)}>${fill(block.savingsBadge, { ...scope.vars, amount: ctx.money(saved) })}</span>` : "";
   const unit =
     block.showUnitPrice && line.unit_price && line.unit_price_measurement
@@ -462,13 +471,15 @@ function itemLine(block: ItemsBlock, line: Line, scope: Scope): string {
     line.product_title,
     "elx-line__img",
     "image",
-  )}</a><div class="elx-line__info"><div class="elx-line__top"><div class="elx-line__text">${block.showVendor && line.vendor ? `<p class="elx-line__vendor"${part("vendor")}${styleAttr(textCss(block.vendorStyle))}>${esc(line.vendor)}</p>` : ""}<a class="elx-line__title" href="${url}"${part("title")}${styleAttr(textCss(block.titleStyle))}>${esc(line.product_title)}</a>${variant}${properties}${plan}${discounts}${unit}${badge}${pill}${lowStock}</div>${block.pricePosition === "right" ? price : ""}</div>${subscribe}${controls}${error}</div></li>`;
+  )}</a><div class="elx-line__info"><div class="elx-line__top"><div class="elx-line__text">${block.showVendor && line.vendor ? `<p class="elx-line__vendor"${part("vendor")}${styleAttr(textCss(block.vendorStyle))}>${esc(line.vendor)}</p>` : ""}<a class="elx-line__title" href="${url}"${part("title")}${styleAttr(textCss(block.titleStyle))}>${esc(line.product_title)}</a>${variant}${twin}${free}${properties}${plan}${discounts}${unit}${badge}${pill}${lowStock}</div>${block.pricePosition === "right" ? price : ""}</div>${subscribe}${controls}${error}</div></li>`;
 }
 
 function items(block: ItemsBlock, scope: Scope): string {
   const lines = scope.cart.items as Line[];
   if (!lines.length) return "";
-  return `<ul class="elx-lines" role="list"${part("lines")}>${lines.map((line) => itemLine(block, line, scope)).join("")}</ul>`;
+  const gone = scope.ctx.state.giftGone;
+  const note = gone ? `<p class="elx-line__prop elx-giftgone">${esc(scope.ctx.ui("giftGone").replace("{title}", gone))}</p>` : "";
+  return `${note}<ul class="elx-lines" role="list"${part("lines")}>${lines.map((line) => itemLine(block, line, scope)).join("")}</ul>`;
 }
 
 function addon(block: AddonBlock, scope: Scope): string {

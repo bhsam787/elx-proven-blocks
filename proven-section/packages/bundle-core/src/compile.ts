@@ -194,6 +194,40 @@ function pagesOf(bundle: Bundle, resolved?: string[]): string[] {
   }
 }
 
+/** Where a bundle shows and which products its discount counts, to find bundles that get in each other's way. */
+export interface BundleReach {
+  /** Every product ("All products"). */
+  all: boolean;
+  pages: string[];
+  priced: string[];
+  /** Only items added with the bundle get its price. */
+  viaWidget: boolean;
+}
+
+export function bundleReach(bundle: Bundle, resolved?: string[]): BundleReach {
+  return {
+    all: bundle.target.mode === "all",
+    pages: pagesOf(bundle, resolved),
+    priced: pricedProducts(bundle, resolved),
+    viaWidget: Boolean(bundle.rules.onlyViaWidget),
+  };
+}
+
+/**
+ * Products two bundles share: both want the same product page (it shows one bundle), or both
+ * discounts count for the same product however it's added. "all" = every product; [] = no overlap.
+ */
+export function sharedProducts(a: BundleReach, b: BundleReach): string[] | "all" {
+  if (a.all && b.all) return "all";
+  const both = (x: string[], y: string[]) => {
+    const set = new Set(y);
+    return x.filter((id) => set.has(id));
+  };
+  const shared = both(a.pages, b.pages);
+  if (!a.viaWidget && !b.viaWidget) shared.push(...(a.all ? b.priced : b.all ? a.priced : both(a.priced, b.priced)));
+  return unique(shared);
+}
+
 export interface CompileEntry {
   code: string;
   bundle: Bundle;

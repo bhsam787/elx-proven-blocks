@@ -6,6 +6,7 @@ import {
   cleanSettings,
   defaultSettings,
   translatableIds,
+  usableTranslations,
   WIDGET_DEFS,
   type Settings,
 } from "../widgets/registry";
@@ -164,7 +165,7 @@ export async function duplicateWidget(shopId: string, id: string) {
  * The storefront copy of every widget: settings per widget, plus a full copy
  * per translated language (Liquid can't merge objects).
  */
-function compileWidgets(
+export function compileWidgets(
   widgets: Widget[],
   cssById: Record<string, string> = {},
   /** Widgets in an on-store A/B test: id -> % of visitors who see it (`t`). */
@@ -178,11 +179,8 @@ function compileWidgets(
     const { [DESIGN_KEY]: design, [PLACE_KEY]: place, ...settings } = cleanSettings(widget.type, widget.settings as Settings);
     // "Show on" rules (tags stay in the admin).
     const rule = storefrontRule(effectivePlacement(cleanPlacement(place) ?? {}, widget.type));
-    const translations = (widget.translations ?? {}) as Record<string, Settings>;
     const locales = Object.fromEntries(
-      Object.entries(translations)
-        .filter(([, values]) => values && Object.keys(values).length)
-        .map(([locale, values]) => [locale, { ...settings, ...values }]),
+      Object.entries(usableTranslations(widget.type, settings, widget.translations)).map(([locale, values]) => [locale, { ...settings, ...values }]),
     );
     // Design tab styles first, custom CSS after them (it wins).
     const css = scopeCss([designCss(design), cssById[widget.id] ?? ""].filter(Boolean).join("\n"), widget.code);
@@ -249,7 +247,14 @@ export async function publishWidgets(admin: AdminApiContext, shopId: string) {
     cssRows.filter((row) => row.testMode).map((row) => [row.id, row.testSplit || 50]),
   );
   const tz = shopTimezones.get(shopId);
-  await setAppMetafield(admin, ownerId, KEY, JSON.stringify({ ...compileWidgets(widgets, cssById, testSplitById), ...(tz ? { tz } : {}) }));
+  const compiled = compileWidgets(widgets, cssById, testSplitById);
+  await setAppMetafield(admin, ownerId, KEY, JSON.stringify({ ...compiled, ...(tz ? { tz } : {}) }));
+  // Product content is the section's settings + each product's changes: it follows
+  // every save of the section. Hash checks keep unchanged products untouched.
+  const { publishProductContent } = await import("./product-content.server");
+  await publishProductContent(admin, shopId, { compiled: compiled.widgets, widgets }).catch((error) =>
+    console.error(`Product content publish failed for ${shopId}`, error),
+  );
 }
 
 /**

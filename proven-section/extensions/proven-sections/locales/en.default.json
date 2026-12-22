@@ -41,6 +41,7 @@
     "less": "Remove one",
     "remove": "Remove",
     "step_up": "+{total} for {n}",
-    "at_least": "pick at least {n}"
+    "at_least": "pick at least {n}",
+    "regular": "Regular price"
   }
 }

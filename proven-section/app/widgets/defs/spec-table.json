@@ -156,7 +156,7 @@
     },
     {
       "type": "paragraph",
-      "content": "Rows can read a product metafield in the proven namespace: type its key (e.g. material for proven.material) in the row's Metafield field. When the product has it, its value replaces the row's typed value; empty rows are hidden. For a whole table per product, add a JSON metafield proven.specs: [{\"group\": \"Material\", \"label\": \"Fabric\", \"value\": \"Cotton\", \"unit\": \"\"}]. It replaces the rows below on that product."
+      "content": "Different content on some products? Use the Custom data tab. Rows can also read a product metafield in the proven namespace: type its key (e.g. material for proven.material) in the row's Metafield field. When the product has it, its value replaces the row's typed value; empty rows are hidden. For a whole table per product, add a JSON metafield proven.specs: [{\"group\": \"Material\", \"label\": \"Fabric\", \"value\": \"Cotton\", \"unit\": \"\"}]. It replaces the rows below on that product."
     },
     {
       "type": "paragraph",

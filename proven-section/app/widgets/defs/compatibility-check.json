@@ -103,7 +103,7 @@
       "id": "models",
       "label": "Models",
       "default": "PX-2720\nPX-2730\nPX-3760\nPX-4100 Pro\nPX-6020",
-      "info": "One model per line. Per product: a product metafield proven.fits (one model per line) or product tags like “fits:PX-2720” replace this list."
+      "info": "One model per line. Different per product? Use the Custom data tab, or a product metafield proven.fits (one model per line), or product tags like “fits:PX-2720”."
     },
     {
       "type": "checkbox",

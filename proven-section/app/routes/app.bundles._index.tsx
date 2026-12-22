@@ -9,14 +9,17 @@ import {
   deleteBundle,
   duplicateBundle,
   listBundles,
+  liveReach,
+  overlapsOf,
   setBundleStatus,
+  showBundleFirst,
 } from "../services/bundles.server";
 import { defaultBundle } from "../../packages/bundle-core/src/defaults";
 import { bundleTemplate, bundleTemplates, type BundleTemplate } from "../../packages/bundle-core/src/templates";
 import type { BundleKind } from "../../packages/bundle-core/src/types";
 import { previewPool } from "../bundles/products.server";
 import { BundlePreview } from "../bundles/BundlePreview";
-import { KIND_INFO, KINDS, formatMoney } from "../bundles/lib";
+import { KIND_INFO, KINDS, formatMoney, provenHeadline } from "../bundles/lib";
 import { blockDeepLink } from "../bundles/links";
 import { ElxBot } from "../components/ElxBot";
 import { Ago } from "../cart/Ago";
@@ -25,16 +28,23 @@ import { Segmented } from "../widgets/SettingsForm";
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
   const shopId = await shopIdOf(session.shop);
-  const [bundles, setup, pool] = await Promise.all([
+  const [bundles, setup, pool, overlaps] = await Promise.all([
     listBundles(shopId).catch((error) => {
       console.error(`Bundles list failed for ${session.shop}`, error);
       return null;
     }),
     bundleSetupStatus(admin, session.shop).catch(() => ({ scope: false, discount: "error" as const, message: "Couldn't check the discount." })),
     previewPool(admin, session.shop),
+    liveReach(admin, shopId)
+      .then(overlapsOf)
+      .catch((error) => {
+        console.error(`Bundle overlaps failed for ${session.shop}`, error);
+        return {} as ReturnType<typeof overlapsOf>;
+      }),
   ]);
   return {
     bundles,
+    overlaps,
     setup,
     pool,
     templates: bundleTemplates(),
@@ -66,6 +76,10 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       case "delete": {
         const result = await deleteBundle(admin, session.shop, id);
         return result.ok ? { ok: true as const, message: "Bundle deleted" } : { ok: false as const, error: result.error };
+      }
+      case "front": {
+        const result = await showBundleFirst(admin, session.shop, id);
+        return result.ok ? { ok: true as const, message: "Product pages now show this bundle" } : { ok: false as const, error: result.error };
       }
       case "activate":
       case "pause": {
@@ -174,8 +188,8 @@ function StatusCard({ setup, blockUrl, onGranted }: { setup: Data["setup"]; bloc
               <s-text type="strong">“ELX Bundle” block</s-text>
             </s-stack>
             <s-paragraph color="subdued">
-              Add the block to your product page once, next to the buy button. It shows the right active bundle on every product
-              it applies to.
+              Add the block to your product page once, then drag it right above the Add to cart button (themes put new blocks at the
+              end). It shows the right active bundle on every product it applies to.
             </s-paragraph>
             <div>
               <s-button href={blockUrl} target="_blank" icon="external">
@@ -189,8 +203,9 @@ function StatusCard({ setup, blockUrl, onGranted }: { setup: Data["setup"]; bloc
   );
 }
 
-function BundlesTable({ rows, currency, moneyFormat, onAction, onDelete }: {
+function BundlesTable({ rows, overlaps, currency, moneyFormat, onAction, onDelete }: {
   rows: Row[];
+  overlaps: Data["overlaps"];
   currency: string;
   moneyFormat: string;
   onAction: (intent: string, id: string) => void;
@@ -224,6 +239,8 @@ function BundlesTable({ rows, currency, moneyFormat, onAction, onDelete }: {
             const menuId = `bundle-more-${row.id}`;
             const status = STATUS[row.status] ?? STATUS.draft;
             const live = row.status === "active" || row.status === "scheduled";
+            const others = overlaps[row.id] ?? [];
+            const behind = others.some((other) => other.shown);
             return (
               <s-table-row key={row.id}>
                 <s-table-cell>
@@ -232,7 +249,14 @@ function BundlesTable({ rows, currency, moneyFormat, onAction, onDelete }: {
                       {row.name}
                     </Link>
                     <s-badge>{KIND_INFO[row.kind as BundleKind]?.short ?? row.kind}</s-badge>
+                    {others.length > 0 && <s-badge tone="warning">Overlaps</s-badge>}
                   </s-stack>
+                  {others.length > 0 && (
+                    <s-text color="subdued">
+                      Shares products with {others.map((other) => `“${other.name}”`).join(", ")}.{" "}
+                      {behind ? "Those product pages show the other bundle." : "Those product pages show this one."}
+                    </s-text>
+                  )}
                 </s-table-cell>
                 <s-table-cell>
                   <s-badge tone={status.tone}>{row.changed && live ? `${status.label} · changes not published` : status.label}</s-badge>
@@ -253,6 +277,11 @@ function BundlesTable({ rows, currency, moneyFormat, onAction, onDelete }: {
                     </s-button>
                     <s-button variant="tertiary" icon="menu-horizontal" commandFor={menuId} accessibilityLabel={`More actions for ${row.name}`} />
                     <s-menu id={menuId} accessibilityLabel={`Actions for ${row.name}`}>
+                      {behind && (
+                        <s-button icon="arrow-up" onClick={() => onAction("front", row.id)}>
+                          Show this one on product pages
+                        </s-button>
+                      )}
                       {live ? (
                         <s-button icon="pause-circle" onClick={() => onAction("pause", row.id)}>
                           Pause
@@ -327,14 +356,6 @@ function StartChoices({ pending, onTemplates, onBlank }: { pending: string; onTe
 }
 
 const TINT: Record<BundleKind, string> = { tiers: "#2c8ae8", set: "#29845a", bxgy: "#e08a1e", box: "#8051ff" };
-const headline = (template: BundleTemplate) => {
-  const line = template.proven?.find((text) => /^[+−-]?(About )?[+−-]?\d/.test(text)) ?? template.proven?.[0];
-  if (!line) return null;
-  const [lead] = line.split(" · ");
-  const industry = /\(([^),]+)/.exec(line)?.[1];
-  return lead.length < 14 ? `${lead}${industry ? ` · ${industry.charAt(0).toUpperCase()}${industry.slice(1)}` : ""}` : "Won our A/B tests";
-};
-
 function TemplateCard({ template, data, busy, disabled, onPreview, onUse }: {
   template: BundleTemplate;
   data: Data;
@@ -343,7 +364,7 @@ function TemplateCard({ template, data, busy, disabled, onPreview, onUse }: {
   onPreview: () => void;
   onUse: () => void;
 }) {
-  const proof = template.group === "proven" ? headline(template) : null;
+  const proof = template.group === "proven" ? provenHeadline(template) : null;
   return (
     <div className="chm-look chm-look--live">
       <div className="chm-look__stage">
@@ -484,6 +505,7 @@ export default function BundlesHome() {
         ) : (
           data.bundles.length > 0 && (
             <BundlesTable
+            overlaps={data.overlaps}
               rows={data.bundles}
               currency={data.pool.currency}
               moneyFormat={data.pool.moneyFormat}

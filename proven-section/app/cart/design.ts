@@ -198,6 +198,25 @@ export function blockName(block: Block): string {
 }
 
 /** A short line under a block's name in the list. */
+/** Why a block shows nothing on the store yet (the editor's preview fills it with samples); null = it's ready. */
+export function emptyReason(block: Block): string | null {
+  switch (block.type) {
+    case "addon":
+      return block.product ? null : "Pick a product";
+    case "gift":
+      return block.products.length ? null : "Pick the gifts";
+    case "upsell":
+      if (block.source === "products") return block.products.length ? null : "Pick products";
+      return block.source === "collection" && !block.collection ? "Pick a collection" : null;
+    case "rewards":
+      return block.goals.length ? null : "Add a goal";
+    case "canvas":
+      return block.children.length ? null : "Add something to the canvas";
+    default:
+      return null;
+  }
+}
+
 export function blockSummary(block: Block): string {
   switch (block.type) {
     case "announcement":

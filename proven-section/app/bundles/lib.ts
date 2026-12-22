@@ -195,8 +195,28 @@ export function withVariant(bundle: Bundle, variantId: string | null | undefined
 
 /* ---------- Labels ---------- */
 
+/** A proven template's best result, short ("+7.19% · Supplements"): the same words in the gallery and the editor. */
+export function provenHeadline(template: { proven?: string[] }): string | null {
+  const line = template.proven?.find((text) => /^[+−-]?(About )?[+−-]?\d/.test(text)) ?? template.proven?.[0];
+  if (!line) return null;
+  const [lead] = line.split(" · ");
+  const industry = /\(([^),]+)/.exec(line)?.[1];
+  return lead.length < 14 ? `${lead}${industry ? ` · ${industry.charAt(0).toUpperCase()}${industry.slice(1)}` : ""}` : "Won our A/B tests";
+}
+
+/** What an A/B variant changes, in words. */
+export const PATCH_LABEL: Record<(typeof PATCH_KEYS)[number], string> = {
+  tiers: "Packs and deals",
+  items: "Products",
+  deal: "Deal",
+  bxgy: "Offer",
+  box: "Box",
+  design: "Design",
+  copy: "Words",
+};
+
 export const KIND_INFO: Record<BundleKind, { label: string; short: string; text: string; icon: string }> = {
-  tiers: { label: "Quantity tiers", short: "Tiers", text: "1, 2 or 3 of the same product, each pack cheaper per item.", icon: "product" },
+  tiers: { label: "Quantity tiers", short: "Tiers", text: "Packs of the same product: the bigger the pack, the lower the price per item.", icon: "product" },
   set: { label: "Product set", short: "Set", text: "These products together for one price (complete the set).", icon: "collection" },
   bxgy: { label: "Buy X get Y", short: "Buy X get Y", text: "Buy some, get one free or at a discount (BOGO, 2nd item % off).", icon: "gift-card" },
   box: { label: "Build a box", short: "Box", text: "Shoppers pick N items; the more they pick, the more they save.", icon: "package" },

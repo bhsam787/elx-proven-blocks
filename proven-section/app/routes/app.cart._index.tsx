@@ -307,7 +307,8 @@ export default function CartHome() {
   const shown = gallery.filter((template) => matches(template, filter));
   const featureFilters = (Object.keys(FEATURE_LABELS) as Feature[])
     .map((feature) => ({ key: feature, label: FEATURE_LABELS[feature], count: gallery.filter((template) => matches(template, feature)).length }))
-    .filter((item) => item.count > 0);
+    // A chip that keeps (almost) every template filters nothing.
+    .filter((item) => item.count > 0 && item.count < gallery.length * 0.85);
   const filters: { key: Filter; label: string; count: number }[] = [
     { key: "all" as Filter, label: "All", count: gallery.length },
     { key: "proven" as Filter, label: "🏆 Proven layouts", count: gallery.filter((template) => template.group === "proven").length },

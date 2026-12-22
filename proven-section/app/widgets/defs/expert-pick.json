@@ -145,7 +145,7 @@
     },
     {
       "type": "paragraph",
-      "content": "Per product: add a product metafield proven.expert (JSON) like {\"name\": \"…\", \"credential\": \"…\", \"quote\": \"…\", \"image\": \"https://…\"}. It replaces the expert above on that product."
+      "content": "Different content on some products? Use the Custom data tab. Already keep experts in Shopify? A product metafield proven.expert (JSON) like {\"name\": \"…\", \"credential\": \"…\", \"quote\": \"…\", \"image\": \"https://…\"} replaces the expert above on that product."
     },
     {
       "type": "header",
