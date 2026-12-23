@@ -2614,3 +2614,8 @@
 .pv-an-classic .pv-ab-more:hover {
   text-decoration: underline;
 }
+.pv-an-classic .pv-ab-warn {
+  margin: 4px 0 0;
+  color: #8a6116;
+  font-size: 12.5px;
+}

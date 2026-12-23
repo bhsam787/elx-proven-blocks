@@ -7,7 +7,6 @@ import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { publishWidgets } from "../services/widgets.server";
 import { abPreviews, NO_PREVIEW, type AbPreview } from "../services/ab-preview.server";
-import { AbPreviewLinks } from "../components/AbPreviewLinks";
 import {
   getAnalyticsSummary,
   setWidgetTest,
@@ -21,7 +20,6 @@ import {
   MIN_VISITORS,
   dayLabel,
   num,
-  percent,
   statusOf,
   verdictOf,
 } from "../components/analytics-ui-classic";
@@ -101,14 +99,7 @@ function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { change
   }, [fetcher.state, fetcher.data]);
   const verdict = verdictOf(widget.test);
   const test = widget.test;
-  const scale = Math.max(test.showConversion, test.holdConversion, 0.0001);
   const status = statusOf(test);
-  // Early numbers invite over-reading: show progress instead until there's a verdict.
-  const showBars = status !== "off" && status !== "too_early";
-  const progress =
-    status === "too_early"
-      ? Math.min(1, (Math.min(test.showVisitors, MIN_VISITORS) + Math.min(test.holdVisitors, MIN_VISITORS)) / (2 * MIN_VISITORS))
-      : null;
   return (
     // Mouse shortcut only: keyboard and screen-reader users open the details with the name link.
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
@@ -116,7 +107,7 @@ function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { change
       className={`pv-an-test is-${verdict.tone}${focus ? " is-focus" : ""}${status !== "off" ? " is-link" : ""}`}
       id={`test-${widget.id}`}
       // A running test's whole row opens its details (the name link is the keyboard way in);
-      // the switch, split and "See it live" buttons keep working on their own.
+      // the switch and split keep working on their own.
       onClick={
         status !== "off"
           ? (event) => {
@@ -162,42 +153,15 @@ function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { change
               : "No shopper has seen it in the last 30 days. Add it to your theme before testing."
             : verdict.text}
         </p>
+        {/* Slim row: the numbers, chart and live preview links are on the test's details page. */}
         {status !== "off" && (
           <p className="pv-ab-meta">
-            Showing it to {test.split}% of shoppers, hidden from the rest
+            {test.split}% see it · {num(test.showVisitors)} vs {num(test.holdVisitors)} visitors
+            {test.startedAt ? ` · since ${dayLabel(test.startedAt)}` : ""}
           </p>
         )}
-        {status !== "off" && (
-          <AbPreviewLinks code={widget.code} previewUrl={widget.previewUrl} onTheme={widget.onTheme} addUrl={widget.addUrl} />
-        )}
-        {showBars && (
-          <div className="pv-an-compare" aria-label="Share of visitors who ordered">
-            <span>Saw it</span>
-            <span className="pv-an-compare__bar">
-              <i className="is-show" style={{ width: `${(test.showConversion / scale) * 100}%` }} />
-            </span>
-            <b>{percent(test.showConversion, 1)}</b>
-            <span>Didn&apos;t see it</span>
-            <span className="pv-an-compare__bar">
-              <i style={{ width: `${(test.holdConversion / scale) * 100}%` }} />
-            </span>
-            <b>{percent(test.holdConversion, 1)}</b>
-            <small>
-              {num(test.showVisitors)} vs {num(test.holdVisitors)} visitors
-              {test.startedAt ? ` · since ${dayLabel(test.startedAt)}` : ""}
-            </small>
-          </div>
-        )}
-        {progress !== null && (
-          <div className="pv-an-progress">
-            <span className="pv-an-compare__bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} aria-label="Visitors collected">
-              <i style={{ width: `${progress * 100}%` }} />
-            </span>
-            <small>
-              {num(test.showVisitors)} vs {num(test.holdVisitors)} visitors so far
-              {test.startedAt ? ` · since ${dayLabel(test.startedAt)}` : ""}
-            </small>
-          </div>
+        {status !== "off" && widget.onTheme === false && (
+          <p className="pv-ab-warn">Not on your live theme, so it isn&apos;t collecting anything. Open it to add it.</p>
         )}
       </div>
       <fetcher.Form method="post" className="pv-an-test__toggle pv-ab-toggle">
