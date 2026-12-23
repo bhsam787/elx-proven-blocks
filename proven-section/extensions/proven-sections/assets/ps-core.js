@@ -262,6 +262,32 @@
   };
 
   /*
+   * Offer sections whose saving the app's discount Function applies (second-item
+   * offer): the Function only prices an offer for a cart that has seen it. Cart
+   * attribute _elx_s = "CODE,CODE" (hidden; at most 10). One write per code and
+   * page; never in previews or the theme editor.
+   */
+  let marking = Promise.resolve();
+  const marked = {};
+  PS.markOffer = (code) => {
+    if (!code || marked[code] || PS.preview || window.Shopify?.designMode) return;
+    marked[code] = 1;
+    marking = marking
+      .then(async () => {
+        const url = withSlash(root());
+        const cart = await fetch(`${url}cart.js`, { headers: { Accept: "application/json" } }).then((r) => (r.ok ? r.json() : null));
+        const have = String(cart?.attributes?._elx_s || "").split(",").filter(Boolean);
+        if (!cart || have.includes(code)) return;
+        await fetch(`${url}cart/update.js`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ attributes: { _elx_s: [...have, code].slice(-10).join(",") } }),
+        });
+      })
+      .catch(() => {});
+  };
+
+  /*
    * Analytics (docs/ANALYTICS.md). The block prints, before its markup (never in
    * the theme editor), an inline script that pushes [rootId, code, type, t,
    * variant, script] to window.PSA and, for a holdout visitor of a widget in a

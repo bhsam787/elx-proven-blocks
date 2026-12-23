@@ -357,6 +357,15 @@ export async function publishWidgets(admin: AdminApiContext, shopId: string) {
   await publishProductContent(admin, shopId, { compiled: compiled.widgets, widgets }).catch((error) =>
     console.error(`Product content publish failed for ${shopId}`, error),
   );
+  // Free gift / second-item offers: their saving is the app's own discount
+  // (the "ELX Bundles" automatic discount). Never fails the publish.
+  const { syncSectionOffers } = await import("./bundles.server");
+  const { isOfferType } = await import("./section-offers.server");
+  const sources = [...widgets]
+    .filter((w) => isOfferType(w.type) && compiled.widgets[w.code])
+    .sort((a, b) => +new Date(b.updatedAt) - +new Date(a.updatedAt))
+    .map((w) => ({ code: w.code, type: w.type, s: compiled.widgets[w.code].s }));
+  await syncSectionOffers(admin, shopId, sources);
 }
 
 /**
