@@ -294,7 +294,7 @@
       "type": "richtext",
       "id": "content_1",
       "label": "Content",
-      "default": "<p>Fine merino wool, brushed for a soft hand feel. Breathable, temperature-regulating and naturally odour-resistant.</p>"
+      "default": "<p>Premium materials, chosen for comfort and made to last.</p>"
     },
     {
       "type": "header",
@@ -407,7 +407,7 @@
       "type": "richtext",
       "id": "content_2",
       "label": "Content",
-      "default": "<p>Machine wash cold on a wool cycle. Dry flat. No tumble dryer.</p>"
+      "default": "<p>Follow the care instructions on the label to keep it looking its best.</p>"
     },
     {
       "type": "header",

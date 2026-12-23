@@ -79,6 +79,7 @@
     {
       "type": "select",
       "id": "tile_1_icon",
+      "show_if": {"tile_1_image": ""},
       "label": "Tile 1 icon",
       "options": [
         {
@@ -146,6 +147,7 @@
     {
       "type": "select",
       "id": "tile_2_icon",
+      "show_if": {"tile_2_image": ""},
       "label": "Tile 2 icon",
       "options": [
         {
@@ -213,6 +215,7 @@
     {
       "type": "select",
       "id": "tile_3_icon",
+      "show_if": {"tile_3_image": ""},
       "label": "Tile 3 icon",
       "options": [
         {
@@ -280,6 +283,7 @@
     {
       "type": "select",
       "id": "tile_4_icon",
+      "show_if": {"tile_4_image": ""},
       "label": "Tile 4 icon",
       "options": [
         {
@@ -347,6 +351,7 @@
     {
       "type": "select",
       "id": "tile_5_icon",
+      "show_if": {"tile_5_image": ""},
       "label": "Tile 5 icon",
       "options": [
         {
@@ -414,6 +419,7 @@
     {
       "type": "select",
       "id": "tile_6_icon",
+      "show_if": {"tile_6_image": ""},
       "label": "Tile 6 icon",
       "options": [
         {

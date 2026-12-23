@@ -39,7 +39,7 @@
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "Drag the handle to compare. Merino smooths itself out: hang it up after a hot shower and the creases drop away, no iron needed."
+      "default": "Drag the handle to compare before and after."
     },
     {
       "type": "text",
@@ -231,21 +231,21 @@
       "type": "text",
       "id": "before_label_1",
       "label": "Before label",
-      "default": "Out of the suitcase",
+      "default": "Before",
       "info": "E.g. Before, Day 1, Old formula. Blank: no label."
     },
     {
       "type": "text",
       "id": "after_label_1",
       "label": "After label",
-      "default": "After a steamy night",
+      "default": "After",
       "info": "E.g. After, Day 30, New formula."
     },
     {
       "type": "text",
       "id": "caption_1",
       "label": "Caption (optional)",
-      "default": "Hung in the bathroom during a hot shower. Nothing else."
+      "default": "Same product, before and after."
     },
     {
       "type": "text",
@@ -275,19 +275,19 @@
       "type": "text",
       "id": "before_label_2",
       "label": "Before label",
-      "default": "Pilled"
+      "default": "Before"
     },
     {
       "type": "text",
       "id": "after_label_2",
       "label": "After label",
-      "default": "Combed"
+      "default": "After"
     },
     {
       "type": "text",
       "id": "caption_2",
       "label": "Caption (optional)",
-      "default": "Five minutes with a wooden sweater comb brings the surface back."
+      "default": "A closer look at the difference."
     },
     {
       "type": "text",

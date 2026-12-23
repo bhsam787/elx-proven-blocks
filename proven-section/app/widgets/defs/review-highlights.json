@@ -137,6 +137,7 @@
     {
       "type": "select",
       "id": "link_icon",
+      "show_if": {"link_label": "$set", "link_url": "$set"},
       "label": "Link icon",
       "options": [
         {
@@ -156,10 +157,7 @@
           "label": "No icon"
         }
       ],
-      "default": "arrow-right",
-      "show_if": {
-        "link_label": "$set"
-      }
+      "default": "arrow-right"
     },
     {
       "type": "select",

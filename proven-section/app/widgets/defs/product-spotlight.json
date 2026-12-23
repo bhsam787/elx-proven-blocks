@@ -56,7 +56,7 @@
       "type": "textarea",
       "id": "highlights",
       "label": "Highlights",
-      "default": "Our team's pick for everyday wear\nThoughtfully made to last\nEasy to care for",
+      "default": "A favourite for everyday use\nMade to last\nEasy to care for",
       "info": "One per line, 3 to 5 short lines. Blank: no list."
     },
     {

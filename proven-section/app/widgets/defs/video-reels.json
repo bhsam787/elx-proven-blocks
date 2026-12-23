@@ -191,7 +191,7 @@
       "type": "text",
       "id": "caption_1",
       "label": "Caption",
-      "default": "On in seconds, warm all day"
+      "default": "See it up close"
     },
     {
       "type": "product",
@@ -217,7 +217,7 @@
       "type": "text",
       "id": "caption_2",
       "label": "Caption",
-      "default": "Soft knit with real stretch"
+      "default": "The little details"
     },
     {
       "type": "product",
@@ -242,7 +242,7 @@
       "type": "text",
       "id": "caption_3",
       "label": "Caption",
-      "default": "Made for moving"
+      "default": "In everyday use"
     },
     {
       "type": "product",
@@ -267,7 +267,7 @@
       "type": "text",
       "id": "caption_4",
       "label": "Caption",
-      "default": "Unboxing, wrapped in paper"
+      "default": "Unboxing, wrapped with care"
     },
     {
       "type": "product",

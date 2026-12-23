@@ -12,7 +12,7 @@ import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { sectionPreview, showcaseContext } from "../services/preview.server";
 import { createWidget, publishWidgets } from "../services/widgets.server";
-import { findSection, goalLabel, isPopular } from "../sections/catalog";
+import { findSection, goalLabel, isPopular, isRetired } from "../sections/catalog";
 import { pagesText } from "../sections/pages";
 import {
   isEarlyEvidence,
@@ -34,6 +34,8 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const section = findSection(params.id ?? "");
   if (!section) throw new Response("Not found", { status: 404 });
   if (isPopular(section)) throw redirect(`/app/popular/${section.id}`);
+  // Retired (Bundle picker): Bundles replaces it, so its old page goes there.
+  if (isRetired(section.id)) throw redirect("/app/bundles");
   const { session } = await authenticate.admin(request);
   const shop = await shopWithWidgets(session.shop);
   const context = showcaseContext();
@@ -66,6 +68,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
 export const action = async ({ request, params }: ActionFunctionArgs) => {
   const section = findSection(params.id ?? "");
   if (!section) throw new Response("Not found", { status: 404 });
+  if (isRetired(section.id)) throw redirect("/app/bundles");
   const { admin, session } = await authenticate.admin(request);
   const shop = await shopWithWidgets(session.shop);
   const widget = await createWidget(shop.id, section.id);

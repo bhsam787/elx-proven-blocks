@@ -9,7 +9,7 @@ import { otherLocales } from "../services/locales.server";
 import { listContent } from "../services/product-content.server";
 import { themeReadError } from "../services/theme-style.server";
 import { customCssOf, getWidget, publishWidgets, updateWidget } from "../services/widgets.server";
-import { addToThemeUrl, addToThemeUrlFor, findSection } from "../sections/catalog";
+import { addToThemeUrl, addToThemeUrlFor, findSection, isRetired } from "../sections/catalog";
 import { pct, proofFor } from "../sections/proof";
 import { fitPageTypes } from "../sections/pages";
 import { ownPage as ownPageOf } from "../sections/spots.js";
@@ -35,6 +35,8 @@ import { defaultPreviewState, previewStatesFor } from "../widgets/previewStates"
 import type { PlaceRequest } from "../widgets/SettingsForm";
 
 /** A section part's class (BEM element), the only selectors the Design tab styles. */
+/** Sections that promise money off: the discount itself is the merchant's to create (no Function yet). */
+const NEEDS_DISCOUNT = new Set(["free-gift-progress", "second-item-offer"]);
 const PART_CLASS = /^ps-[a-z0-9-]+__[a-z0-9-]+$/;
 const partClassOf = (element: Element) => [...element.classList].find((name) => PART_CLASS.test(name));
 const DZ_STYLE = `[data-pv-dz-hover]{outline:2px solid #005bd3!important;outline-offset:2px!important}
@@ -880,6 +882,31 @@ export default function WidgetEditor() {
               </s-button>
               {customCss.trim() && <s-badge tone="info">In use</s-badge>}
             </div>
+
+            {isRetired(widget.type) && (
+              <div style={{ marginBlockEnd: 12 }}>
+                <s-banner tone="warning" heading="Use Bundles instead">
+                  <s-paragraph>
+                    This old section&apos;s discount isn&apos;t applied automatically: shoppers pay full price unless you create a matching discount yourself. Bundles applies its discounts at checkout for you.
+                  </s-paragraph>
+                  <s-button slot="secondary-actions" href="/app/bundles">
+                    Go to Bundles
+                  </s-button>
+                </s-banner>
+              </div>
+            )}
+            {NEEDS_DISCOUNT.has(widget.type) && (
+              <div style={{ marginBlockEnd: 12 }}>
+                <s-banner tone="warning" heading="Create the discount in Shopify">
+                  <s-paragraph>
+                    Shoppers pay full price unless you create a matching automatic discount in Shopify → Discounts.
+                  </s-paragraph>
+                  <s-button slot="secondary-actions" href="shopify:admin/discounts" target="_top">
+                    Open Discounts
+                  </s-button>
+                </s-banner>
+              </div>
+            )}
 
             {tab === "design" ? (
               <DesignPanel
