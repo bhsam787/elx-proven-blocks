@@ -1,6 +1,6 @@
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import prisma from "../db.server";
-import { runsPixel } from "./app-instance.server";
+import { isMainApp, runsPixel } from "./app-instance.server";
 
 /**
  * The app's web pixel (extensions/proven-pixel). Shopify only runs it once the
@@ -43,6 +43,15 @@ const PIXEL_UPDATE = `#graphql
     webPixelUpdate(id: $id, webPixel: $webPixel) {
       userErrors { code field message }
       webPixel { id settings }
+    }
+  }
+`;
+
+const PIXEL_DELETE = `#graphql
+  mutation ElxWebPixelDelete($id: ID!) {
+    webPixelDelete(id: $id) {
+      deletedWebPixelId
+      userErrors { code field message }
     }
   }
 `;
@@ -176,7 +185,10 @@ export async function ensurePixel(
  * Runs at most once at a time per shop and never blocks the page.
  */
 export function ensurePixelSoon(admin: AdminApiContext, shopDomain: string, shopId: string) {
-  if (!runsPixel()) return;
+  if (!runsPixel()) {
+    removePixelSoon(admin, shopDomain, shopId);
+    return;
+  }
   if (inFlight.has(shopId)) return;
   const seen = okAt.get(shopId);
   if (seen && Date.now() - seen < RECHECK_MS) return;
@@ -198,4 +210,38 @@ export function ensurePixelSoon(admin: AdminApiContext, shopDomain: string, shop
     .catch(() => "error" as PixelStatus)
     .finally(() => inFlight.delete(shopId));
   inFlight.set(shopId, job);
+}
+
+/** shopIds this process already cleaned up (a dev app with the pixel switched off). */
+const removed = new Set<string>();
+
+/**
+ * A dev app whose pixel was switched off (ELX_PIXEL removed) deletes the pixel it created
+ * earlier, once per server start; otherwise it keeps counting next to the main app's pixel
+ * (every visit twice). Never runs for the main app.
+ */
+function removePixelSoon(admin: AdminApiContext, shopDomain: string, shopId: string) {
+  if (isMainApp || removed.has(shopId)) return;
+  removed.add(shopId);
+  void (async () => {
+    let existing: { id: string } | null = null;
+    try {
+      const response = await admin.graphql(PIXEL_QUERY);
+      const json = await response.json();
+      existing = json?.data?.webPixel ?? null;
+    } catch {
+      existing = null; // "No web pixel was found for this app"
+    }
+    if (!existing) return;
+    const response = await admin.graphql(PIXEL_DELETE, { variables: { id: existing.id } });
+    const json = await response.json();
+    const errors = json?.data?.webPixelDelete?.userErrors ?? [];
+    if (errors.length) throw new Error(errors.map((e: { message: string }) => e.message).join("; "));
+    console.log(`Web pixel removed for ${shopDomain} (this dev app has ELX_PIXEL off)`);
+    // The Shop row is shared with the main app: only clear it if it still points at this app.
+    await prisma.$executeRaw`UPDATE "Shop" SET "pixelStatus" = 'missing', "pixelError" = NULL WHERE "id" = ${shopId} AND "pixelEndpoint" = ${appEndpoint()}`;
+  })().catch((error) => {
+    removed.delete(shopId);
+    console.error(`Removing the web pixel failed for ${shopDomain}: ${errorText(error)}`);
+  });
 }
