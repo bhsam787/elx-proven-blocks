@@ -29,6 +29,15 @@ query CartInput {
       gift: attribute(key: "_elx_gift") {
         value
       }
+      gf: attribute(key: "_gift") {
+        value
+      }
+      s: attribute(key: "_elx_s") {
+        value
+      }
+    }
+    s: attribute(key: "_elx_s") {
+      value
     }
   }
   presentmentCurrencyRate

@@ -2,8 +2,9 @@
    shopper adds the gift with a tap (or it is added automatically, only for a
    real one-option gift product). The gift line carries the hidden property
    _gift; it is removed again when the cart drops below the amount. A gift the
-   shopper removed is never re-added. The price is made 0 by the merchant's
-   own Shopify discount. */
+   shopper removed is never re-added. The app's discount Function takes 100%
+   off one gift unit (line property _elx_s = this section's code) while the
+   rest of the cart reaches the amount. */
 (window.PSQ = window.PSQ || []).push([
   "free-gift-progress",
   (el, data, PS) => {
@@ -142,7 +143,7 @@
       el.querySelector(".ps-gift__add")?.setAttribute("aria-busy", "true");
       try {
         if (!auto && live) PS.track(data, "interact");
-        const c = await PS.addToCart({ id, quantity: 1, properties: { _gift: "free-gift" } });
+        const c = await PS.addToCart({ id, quantity: 1, properties: { _gift: "free-gift", _elx_s: data.code } });
         if (!auto && live) PS.track(data, "add_to_cart");
         flag.set("added");
         if (onCartPage && !PS.preview) return location.reload();

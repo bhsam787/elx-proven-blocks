@@ -293,7 +293,44 @@ export interface FnBundle {
 export interface FnConfig {
   v: number;
   b: FnBundle[];
+  /** Section offers (store sections whose saving the same discount applies), newest widget first. */
+  o?: FnOffer[];
 }
+
+/**
+ * Free gift progress (k "gift"): 100% off ONE unit of a line of product `p`
+ * that carries `_gift` (and `_elx_s` = c, when present) while the cart's other
+ * lines reach `t` (minor units of the shop currency, × presentment rate).
+ */
+export interface FnGiftOffer {
+  k: "gift";
+  c: string;
+  t: number;
+  p: string;
+  m: string;
+}
+
+/**
+ * Second-item offer (k "second"), only in carts whose attribute `_elx_s` lists
+ * c (set by the section when it runs), per cart line with quantity ≥ 2:
+ *  - "s" (percent_second): v % off every second unit (floor(qty / 2) units);
+ *  - "b" (percent_both): v % off every unit;
+ *  - "a" (amount): v minor units (shop currency, × rate) off per pair, at most the pair's price.
+ * `p`: product ids it covers (the section's tag, resolved); absent = every product.
+ */
+export interface FnSecondOffer {
+  k: "second";
+  c: string;
+  ty: "s" | "b" | "a";
+  v: number;
+  p?: string[];
+  m: string;
+}
+
+export type FnOffer = FnGiftOffer | FnSecondOffer;
+
+/** Line property (gift line) and cart attribute (offers seen) with section codes. */
+export const ATTR_SECTION = "_elx_s";
 
 /* ------------------------------------------------------------------ */
 /* Cart line attributes written by the widget (hidden: leading underscore). */

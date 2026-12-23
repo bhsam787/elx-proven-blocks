@@ -7,6 +7,7 @@ import { shopWithWidgets } from "../services/shop-data.server";
 import { sectionPreview, stageFor, storeContext, type Stage } from "../services/preview.server";
 import { otherLocales } from "../services/locales.server";
 import { listContent } from "../services/product-content.server";
+import { bundleSetupStatus } from "../services/bundles.server";
 import { themeReadError } from "../services/theme-style.server";
 import { customCssOf, getWidget, publishWidgets, updateWidget } from "../services/widgets.server";
 import { addToThemeUrl, addToThemeUrlFor, findSection, isRetired } from "../sections/catalog";
@@ -73,7 +74,12 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   // Previews use the merchant's own store: their products, photos, collections and name
   // (the demo store only when the store has no products with photos yet).
   const context = await storeContext(admin, session.shop, { freshTheme: true });
-  const [locales, contentRows] = await Promise.all([otherLocales(admin), listContent(shop.id, widget.id, widget.type).catch(() => [])]);
+  const [locales, contentRows, discountSetup] = await Promise.all([
+    otherLocales(admin),
+    listContent(shop.id, widget.id, widget.type).catch(() => []),
+    // Free gift / second item: the app's own discount applies the saving (needs write_discounts).
+    NEEDS_DISCOUNT.has(widget.type) ? bundleSetupStatus(admin, session.shop).catch(() => null) : Promise.resolve(null),
+  ]);
   return {
     widget: {
       id: widget.id,
@@ -97,6 +103,8 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     /** The preview shows the theme's own header menu (else collections, until navigation access is granted). */
     menuFromTheme: Boolean((context as { theme?: { menu?: string[] } }).theme?.menu?.length),
     hasTheme: Boolean((context as { theme?: unknown }).theme),
+    /** null: not an offer section. */
+    discountReady: discountSetup ? discountSetup.scope && discountSetup.discount !== "error" : null,
     /** Why the live theme couldn't be read (the preview then has a plain look). */
     themeError: themeReadError(session.shop),
     stage: stageFor(widget.type),
@@ -895,15 +903,23 @@ export default function WidgetEditor() {
                 </s-banner>
               </div>
             )}
-            {NEEDS_DISCOUNT.has(widget.type) && (
+            {NEEDS_DISCOUNT.has(widget.type) && data.discountReady === false && (
               <div style={{ marginBlockEnd: 12 }}>
-                <s-banner tone="warning" heading="Create the discount in Shopify">
+                <s-banner tone="warning" heading="Approve the discounts permission">
                   <s-paragraph>
-                    Shoppers pay full price unless you create a matching automatic discount in Shopify → Discounts.
+                    The app applies this section&apos;s discount at checkout itself, but it needs permission to create discounts first. Until then shoppers pay full price. Open the app again and approve the new permission.
                   </s-paragraph>
-                  <s-button slot="secondary-actions" href="shopify:admin/discounts" target="_top">
-                    Open Discounts
-                  </s-button>
+                </s-banner>
+              </div>
+            )}
+            {NEEDS_DISCOUNT.has(widget.type) && data.discountReady !== false && (
+              <div style={{ marginBlockEnd: 12 }}>
+                <s-banner tone="info" heading="The discount is applied at checkout for you">
+                  <s-paragraph>
+                    {widget.type === "free-gift-progress"
+                      ? "Once the rest of the cart reaches the goal, the app takes 100% off one gift added by this section. No discount to create in Shopify."
+                      : "The app takes the offer off at checkout when a shopper buys 2 or more of a product (in carts that showed this section). No discount to create in Shopify."}
+                  </s-paragraph>
                 </s-banner>
               </div>
             )}

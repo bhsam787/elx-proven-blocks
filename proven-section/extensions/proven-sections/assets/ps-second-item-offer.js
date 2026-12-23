@@ -1,7 +1,8 @@
 /* Second-item offer: on the product page "Get 20% off your second one" with
    the live price for two and an "Add 2 to cart" button; in the cart a nudge
    under each product with quantity 1 ("Add 1 more and save €6"). The saving
-   itself is the merchant's automatic discount; this only explains it. */
+   itself is applied by the app's discount Function (ELX Bundles discount,
+   section offers): pairs of one product line in carts that saw this section. */
 (window.PSQ = window.PSQ || []).push([
   "second-item-offer",
   (el, data, PS) => {
@@ -61,6 +62,8 @@
     // Percentages above 100 make no sense (and 100% on both is free): cap them.
     const value = Math.min(Number(s.value) || 0, type === "amount" ? Infinity : type === "percent_both" ? 90 : 100);
     if (value <= 0) return;
+    // The app's discount (ELX Bundles Function) prices this offer only in carts that saw it.
+    if (live) PS.markOffer?.(data.code);
     const off = Math.round(value * 100 * rate);
     const saving = (price) =>
       type === "amount" ? Math.min(2 * price, off) : Math.round(((type === "percent_both" ? 2 : 1) * price * Math.min(value, 100)) / 100);

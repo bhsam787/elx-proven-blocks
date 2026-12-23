@@ -40,7 +40,7 @@
       "type": "product",
       "id": "gift_product",
       "label": "Gift product",
-      "info": "Important: this section only puts the gift in the cart, it does not make it free. Create an automatic discount in Shopify first (Discounts → Create discount → “Buy X get Y” or “Amount off products”: 100% off this product, minimum purchase = the amount above), or shoppers pay full price for the gift at checkout. Without a gift product the section only shows the progress."
+      "info": "The app takes this gift off at checkout automatically: 100% off one gift added by this section, once the rest of the cart reaches the amount above. No discount to create in Shopify. Without a gift product the section only shows the progress."
     },
     {
       "type": "text",

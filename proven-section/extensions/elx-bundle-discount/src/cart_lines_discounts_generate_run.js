@@ -1,17 +1,18 @@
 import { bundleDiscounts, hasClass, minor } from "./shared";
+import { offerCandidates } from "./offers";
 
 const money = (cents) => (Math.max(0, cents) / 100).toFixed(2);
 
 /**
  * Product discounts. The engine gives each unit at most one bundle; a line
  * split between two bundles (rare) gets one fixed-amount candidate for both,
- * so two candidates never target the same line. Plain loops: QuickJS is slow
- * at callbacks.
+ * so two candidates never target the same line. Section offers (free gift,
+ * second item) come after the bundles, on lines no bundle took. Plain loops:
+ * QuickJS is slow at callbacks.
  */
 export function cartLinesDiscountsGenerateRun(input) {
   if (!hasClass(input, "PRODUCT")) return { operations: [] };
   const discounts = bundleDiscounts(input);
-  if (!discounts.length) return { operations: [] };
 
   const price = {};
   const lines = input.cart.lines;
@@ -78,6 +79,13 @@ export function cartLinesDiscountsGenerateRun(input) {
       value: { fixedAmount: { amount: money(e.saving), appliesToEachItem: false } },
     });
   }
+  const taken = {};
+  for (let c = 0; c < candidates.length; c++) {
+    const targets = candidates[c].targets;
+    for (let t = 0; t < targets.length; t++) taken[targets[t].cartLine.id] = true;
+  }
+  const offers = offerCandidates(input, taken);
+  for (let c = 0; c < offers.length; c++) candidates.push(offers[c]);
   if (!candidates.length) return { operations: [] };
   return { operations: [{ productDiscountsAdd: { candidates, selectionStrategy: "ALL" } }] };
 }
