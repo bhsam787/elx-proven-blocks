@@ -1,5 +1,5 @@
 import proofData from "../data/proof.json";
-import { SECTIONS, isPopular, type SectionDef } from "./catalog";
+import { SECTIONS, isPopular, isRetired, type SectionDef } from "./catalog";
 
 export interface ProofExample {
   title: string;
@@ -84,7 +84,7 @@ export interface LibraryEntry extends SectionDef {
 
 /** Every proven section with its proof, trending ones flagged (top 4). Popular sections live on their own page. */
 export function libraryEntries(): LibraryEntry[] {
-  const scored = SECTIONS.filter((section) => !isPopular(section)).map((section) => {
+  const scored = SECTIONS.filter((section) => !isPopular(section) && !isRetired(section.id)).map((section) => {
     const proof = proofFor(section.id);
     const trendScore =
       proof.recentWins * 3 + proof.brands * 1.5 + (proof.medianLift ?? 0) * 100;

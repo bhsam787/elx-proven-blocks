@@ -121,8 +121,8 @@
       "type": "text",
       "id": "note",
       "label": "Small print",
-      "default": "Discount applied automatically at checkout.",
-      "info": "Only promise this when the discount exists in Shopify (Discounts → automatic discount, e.g. buy 2, get the 2nd at the shown price). Blank: hidden."
+      "default": "",
+      "info": "e.g. “Discount applied automatically at checkout.” Only write this once you have created the automatic discount in Shopify (Discounts → Create discount, e.g. buy 2, get the 2nd at the shown price): this section doesn't create it, and without it shoppers pay full price. Blank: hidden."
     },
     {
       "type": "header",

@@ -1091,6 +1091,15 @@ const PROVEN: SectionDef[] = [
 /** Every section type: the proven library first, then the popular ones. */
 export const SECTIONS: SectionDef[] = [...PROVEN, ...POPULAR];
 
+/**
+ * Sections no longer offered for NEW widgets (user, 2026-12-23: Bundles replaces
+ * the old Bundle picker, whose discount was never applied automatically).
+ * Existing widgets of these types keep working in My sections, the editor and
+ * on the storefront; the library, home, pricing and "Add to my store" skip them.
+ */
+export const RETIRED_SECTIONS = new Set(["bundle-picker"]);
+export const isRetired = (id: string) => RETIRED_SECTIONS.has(id);
+
 export function isPopular(section: Pick<SectionDef, "collection">) {
   return section.collection === "popular";
 }

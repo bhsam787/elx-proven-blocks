@@ -165,6 +165,7 @@
     {
       "type": "select",
       "id": "image_position",
+      "show_if": {"layout": "image", "image": "$set"},
       "label": "Image position",
       "options": [
         {
@@ -229,7 +230,7 @@
       "type": "text",
       "id": "label_1",
       "label": "Label",
-      "default": "Natural merino wool"
+      "default": "Made with care"
     },
     {
       "type": "select",

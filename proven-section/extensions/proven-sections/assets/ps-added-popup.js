@@ -291,6 +291,10 @@ ${itemHtml(item)}<div data-sub>${subtotalHtml(cart)}</div>
       return;
     }
 
+    // The ELX cart drawer (app embed) opens on every add to cart itself:
+    // step aside so shoppers never get two layers.
+    const elxCart = () => !!(window.ElxCart || document.getElementById("elx-cart-data"));
+    if (elxCart()) return;
     // "Replace" mode hides the theme's drawer from the click until our popup
     // has taken over (no flash of two cart layers).
     if (s.theme_cart !== "keep") {
@@ -308,7 +312,7 @@ ${itemHtml(item)}<div data-sub>${subtotalHtml(cart)}</div>
       );
     }
     PS.onAddToCart(({ source, item }) => {
-      if (source === "form" || selfAdding || !active()) return;
+      if (source === "form" || selfAdding || !active() || elxCart()) return;
       // Another of our dialogs (e.g. the exit popup) is open: don't stack.
       const modal = [...document.querySelectorAll('.ps-portal:not(.ps-addp) [aria-modal="true"]')];
       if (modal.some((d) => d.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true }) ?? d.offsetParent)) return;

@@ -52,6 +52,7 @@
     {
       "type": "select",
       "id": "row2_style",
+      "show_if": {"rows": "2"},
       "label": "Second row look",
       "options": [
         {
@@ -156,7 +157,7 @@
       "type": "text",
       "id": "text_2",
       "label": "Text",
-      "default": "Soft, breathable merino"
+      "default": "Made with care"
     },
     {
       "type": "select",

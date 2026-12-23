@@ -187,7 +187,7 @@
       "type": "url",
       "id": "link_1",
       "label": "Link",
-      "default": "/collections/new",
+      "default": "/collections/all",
       "info": "A collection, product or page."
     },
     {
@@ -215,7 +215,7 @@
       "type": "url",
       "id": "link_2",
       "label": "Link",
-      "default": "/collections/hoodies"
+      "default": "/collections/all"
     },
     {
       "type": "checkbox",
@@ -242,7 +242,7 @@
       "type": "url",
       "id": "link_3",
       "label": "Link",
-      "default": "/collections/t-shirts"
+      "default": "/collections/all"
     },
     {
       "type": "checkbox",
@@ -269,7 +269,7 @@
       "type": "url",
       "id": "link_4",
       "label": "Link",
-      "default": "/collections/joggers"
+      "default": "/collections/all"
     },
     {
       "type": "checkbox",
@@ -296,7 +296,7 @@
       "type": "url",
       "id": "link_5",
       "label": "Link",
-      "default": "/collections/accessories"
+      "default": "/collections/all"
     },
     {
       "type": "checkbox",
@@ -323,7 +323,7 @@
       "type": "url",
       "id": "link_6",
       "label": "Link",
-      "default": "/collections/sale"
+      "default": "/collections/all"
     },
     {
       "type": "checkbox",
@@ -350,7 +350,7 @@
       "type": "url",
       "id": "link_7",
       "label": "Link",
-      "default": "/collections/beanies"
+      "default": "/collections/all"
     },
     {
       "type": "checkbox",
@@ -377,7 +377,7 @@
       "type": "url",
       "id": "link_8",
       "label": "Link",
-      "default": "/collections/socks"
+      "default": "/collections/all"
     },
     {
       "type": "checkbox",

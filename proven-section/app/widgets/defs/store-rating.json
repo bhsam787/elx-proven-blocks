@@ -135,6 +135,7 @@
     {
       "type": "checkbox",
       "id": "link_arrow",
+      "show_if": {"link_label": "$set", "link_url": "$set"},
       "label": "Arrow after the link",
       "default": true
     },
@@ -487,6 +488,7 @@
     {
       "type": "select",
       "id": "side",
+      "show_if": {"mode": "floating"},
       "label": "Corner",
       "options": [
         {

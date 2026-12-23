@@ -191,7 +191,7 @@
         }
       ],
       "default": "replace",
-      "info": "The winning tests showed the popup instead of the side cart. The popup only opens after an add to cart, never from the cart icon (that version lost)."
+      "info": "The winning tests showed the popup instead of the side cart. The popup only opens after an add to cart, never from the cart icon (that version lost). When the ELX cart drawer (app embed) is on, this popup steps aside and the drawer opens instead."
     },
     {
       "type": "select",

@@ -251,13 +251,78 @@ function swapEuro<T>(value: T): T {
   }
   return value;
 }
-async function migrateEuroCopy<W extends { id: string; type: string; settings: unknown; translations: unknown }>(widgets: W[]) {
+/**
+ * Made-up proof that used to be a default (2026-12-20/22 they became blank or
+ * neutral). A saved section whose value STILL EQUALS the old default gets the
+ * current default instead; anything the merchant typed is left alone. In
+ * translations the copied old text is removed, so the main text shows.
+ */
+const OLD_PROOF_DEFAULTS: Record<string, Record<string, string>> = {
+  "store-rating": { score: "4.8", source: "Trustpilot" },
+  "review-highlights": { rating: "4.8", source_label: "Trustpilot" },
+  "promo-banner": { new_text: "+121 new styles just added" },
+  "press-logos": { badge_text: "As seen on TV" },
+};
+
+/**
+ * Only sections last saved before this fix: running the fix saves the section (newer
+ * updatedAt), so it happens once, and a "4.8" the merchant types later is kept.
+ */
+const OLD_PROOF_CUTOFF = new Date("2026-12-24T00:00:00Z");
+
+function hasOldProof(type: string, settings: unknown, translations: unknown, updatedAt?: Date) {
+  const old = OLD_PROOF_DEFAULTS[type];
+  if (!old) return false;
+  if (updatedAt && new Date(updatedAt) >= OLD_PROOF_CUTOFF) return false;
+  const bags = [settings, ...Object.values((translations ?? {}) as Record<string, unknown>)];
+  return bags.some((bag) => {
+    if (!bag || typeof bag !== "object") return false;
+    return Object.entries(old).some(([key, value]) => (bag as Settings)[key] === value);
+  });
+}
+
+function swapOldProof(type: string, settings: unknown, translations: unknown) {
+  const old = OLD_PROOF_DEFAULTS[type] ?? {};
+  const defaults = defaultSettings(type);
+  const nextSettings = settings && typeof settings === "object" ? { ...(settings as Settings) } : settings;
+  if (nextSettings && typeof nextSettings === "object") {
+    for (const [key, value] of Object.entries(old)) {
+      const bag = nextSettings as Settings;
+      if (bag[key] === value) bag[key] = typeof defaults[key] === "string" ? defaults[key] : "";
+    }
+  }
+  let nextTranslations = translations;
+  if (translations && typeof translations === "object" && !Array.isArray(translations)) {
+    nextTranslations = Object.fromEntries(
+      Object.entries(translations as Record<string, unknown>).map(([locale, bag]) => {
+        if (!bag || typeof bag !== "object") return [locale, bag];
+        const copy = { ...(bag as Settings) };
+        for (const [key, value] of Object.entries(old)) if (copy[key] === value) delete copy[key];
+        return [locale, copy];
+      }),
+    );
+  }
+  return { settings: nextSettings, translations: nextTranslations };
+}
+
+/** Runs the one-time copy fixes (€50 → {amount}, old made-up proof) and saves changed widgets. */
+async function migrateEuroCopy<
+  W extends { id: string; type: string; settings: unknown; translations: unknown; updatedAt?: Date },
+>(widgets: W[]) {
   return Promise.all(
     widgets.map(async (widget) => {
-      if (!EURO_TYPES.has(widget.type)) return widget;
-      if (!/€\s?50(?![\d.,])/.test(JSON.stringify([widget.settings, widget.translations]))) return widget;
-      const settings = swapEuro(widget.settings);
-      const translations = swapEuro(widget.translations);
+      const euro =
+        EURO_TYPES.has(widget.type) &&
+        /€\s?50(?![\d.,])/.test(JSON.stringify([widget.settings, widget.translations]));
+      const proof = hasOldProof(widget.type, widget.settings, widget.translations, widget.updatedAt);
+      if (!euro && !proof) return widget;
+      let settings = widget.settings;
+      let translations = widget.translations;
+      if (euro) {
+        settings = swapEuro(settings);
+        translations = swapEuro(translations);
+      }
+      if (proof) ({ settings, translations } = swapOldProof(widget.type, settings, translations));
       await prisma.widget.update({
         where: { id: widget.id },
         data: {
