@@ -2527,3 +2527,22 @@
     animation: none;
   }
 }
+
+/* A/B tests: "See it live" links (control / variation) on a running test. */
+.pv-an-classic .pv-ab-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pv-an-classic .pv-ab-preview > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #303030;
+}
+.pv-an-classic .pv-ab-preview > small {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: #616161;
+}

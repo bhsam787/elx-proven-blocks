@@ -1,6 +1,6 @@
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import prisma from "../db.server";
-import { isMainApp } from "./app-instance.server";
+import { runsPixel } from "./app-instance.server";
 
 /**
  * The app's web pixel (extensions/proven-pixel). Shopify only runs it once the
@@ -121,8 +121,8 @@ export async function ensurePixel(
   shopDomain: string,
   shopId: string,
 ): Promise<PixelStatus> {
-  // Only the main app runs the pixel (a second dev app's pixel would count every event twice).
-  if (!isMainApp) return "missing";
+  // Only one app runs the pixel (a second dev app's pixel would count every event twice); see runsPixel.
+  if (!runsPixel()) return "missing";
   const endpoint = appEndpoint();
   if (!endpoint) return "missing";
   const settings = JSON.stringify({ endpoint, shop: shopDomain });
@@ -176,7 +176,7 @@ export async function ensurePixel(
  * Runs at most once at a time per shop and never blocks the page.
  */
 export function ensurePixelSoon(admin: AdminApiContext, shopDomain: string, shopId: string) {
-  if (!isMainApp) return;
+  if (!runsPixel()) return;
   if (inFlight.has(shopId)) return;
   const seen = okAt.get(shopId);
   if (seen && Date.now() - seen < RECHECK_MS) return;
