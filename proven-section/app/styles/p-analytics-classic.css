@@ -2546,3 +2546,71 @@
   font-size: 12px;
   color: #616161;
 }
+
+.pv-an-classic .pv-ab-name {
+  color: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pv-an-classic .pv-ab-name:hover,
+.pv-an-classic .pv-ab-name:focus-visible {
+  text-decoration: underline;
+}
+
+/* A/B test details page (app.ab-tests_.$widgetId.tsx). */
+.pv-an-classic .pv-abd__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pv-an-classic .pv-abd__verdict {
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px;
+  border: 1px solid var(--pv-line, #e3e3e3);
+  border-radius: 14px;
+  background: #fff;
+}
+.pv-an-classic .pv-abd__verdict > .pv-an-verdict {
+  justify-self: start;
+}
+.pv-an-classic .pv-abd__verdict > p {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #303030;
+}
+.pv-an-classic .pv-abd__verdict > small {
+  color: #616161;
+  font-size: 12.5px;
+}
+.pv-an-classic .pv-abd__verdict.is-win { border-color: #b4e2c8; background: #f3fbf6; }
+.pv-an-classic .pv-abd__verdict.is-lose { border-color: #f3c7c0; background: #fdf5f4; }
+.pv-an-classic .pv-abd__note {
+  margin: 10px 0 0;
+  color: #616161;
+  font-size: 13px;
+}
+
+/* A/B tests list: a running test's whole row opens its details page. */
+.pv-an-classic .pv-an-test.is-link {
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.pv-an-classic .pv-an-test.is-link:hover {
+  box-shadow: inset 0 0 0 1px #c9c9c9, 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.pv-an-classic .pv-an-test.is-link:hover .pv-ab-name {
+  text-decoration: underline;
+}
+.pv-an-classic .pv-ab-more {
+  color: #303030;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pv-an-classic .pv-ab-more:hover {
+  text-decoration: underline;
+}

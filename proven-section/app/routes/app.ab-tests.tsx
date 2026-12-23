@@ -1,15 +1,13 @@
 import { useEffect } from "react";
 import { timeAgo } from "../utils/time";
 import type { ActionFunctionArgs, HeadersFunction, LoaderFunctionArgs } from "react-router";
-import { isRouteErrorResponse, useFetcher, useLoaderData, useRouteError, useSearchParams } from "react-router";
+import { isRouteErrorResponse, Link, useFetcher, useLoaderData, useNavigate, useRouteError, useSearchParams } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { publishWidgets } from "../services/widgets.server";
-import { addToThemeUrl, findSection } from "../sections/catalog";
-import { placementOf } from "../widgets/placement";
-import { pathForFile, placedSections } from "../services/theme-placement.server";
-import { AddToThemeLink } from "../components/WidgetId";
+import { abPreviews, NO_PREVIEW, type AbPreview } from "../services/ab-preview.server";
+import { AbPreviewLinks } from "../components/AbPreviewLinks";
 import {
   getAnalyticsSummary,
   setWidgetTest,
@@ -55,44 +53,13 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   );
   const widgets = summary?.widgets ?? [];
   // Running tests get "with / without the section" links to a live-theme page where the section is placed.
-  const testing = shop.widgets.filter((row) => row.testMode);
-  const placed = testing.length ? await placedSections(admin) : null;
-  const wantsProduct = testing.some((row) => placed?.get(row.code)?.some((file) => file.startsWith("templates/product")));
-  let anyProduct: string | null = null;
-  if (wantsProduct) {
-    try {
-      const response = await admin.graphql(
-        `#graphql
-        query AbPreviewProduct { products(first: 1, sortKey: UPDATED_AT, reverse: true, query: "status:active") { nodes { handle } } }`,
-      );
-      const json = await response.json();
-      anyProduct = json.data?.products?.nodes?.[0]?.handle ?? null;
-    } catch (error) {
-      console.error(`A/B preview product failed for ${session.shop}`, error);
-    }
-  }
-  const apiKey = process.env.SHOPIFY_API_KEY || "";
-  const live = new Map<string, { previewUrl: string | null; onTheme: boolean | null; addUrl: string | null }>();
-  for (const row of testing) {
-    const section = findSection(row.type);
-    const files = placed?.get(row.code) ?? [];
-    // Its usual template first (e.g. the product page), then any other page it's on.
-    const usual = section ? `templates/${section.template}` : "";
-    const ordered = [...files.filter((file) => file === `${usual}.json` || file.startsWith(`${usual}.`)), ...files];
-    const product = placementOf(row.settings as Record<string, unknown>).products?.[0]?.handle ?? anyProduct;
-    const path = ordered.map((file) => pathForFile(file, product)).find(Boolean) ?? null;
-    live.set(row.id, {
-      previewUrl: path ? `https://${session.shop}${path}` : null,
-      onTheme: placed ? files.length > 0 : null,
-      addUrl: section ? addToThemeUrl(session.shop, apiKey, section) : null,
-    });
-  }
+  const live = await abPreviews(admin, session.shop, shop.widgets.filter((row) => row.testMode));
   return {
     failed,
     widgets: widgets.map((widget) => ({
       ...widget,
       changedAt: changedAt.get(widget.id) ?? null,
-      ...(live.get(widget.id) ?? { previewUrl: null, onTheme: null, addUrl: null }),
+      ...(live.get(widget.id) ?? NO_PREVIEW),
     })),
   };
 };
@@ -122,15 +89,9 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   return { ok: true as const, message: on ? "Test started" : "Test stopped" };
 };
 
-/** Store link that puts this browser tab in one test group (read by the block's inline script). */
-const abLink = (url: string, code: string, group: "show" | "hide") => {
-  const link = new URL(url);
-  link.searchParams.set("elx_ab", `${code}.${group}`);
-  return link.toString();
-};
-
-function TestRow({ widget, focus }: { widget: WidgetStats & { changedAt: string | null; previewUrl: string | null; onTheme: boolean | null; addUrl: string | null }; focus: boolean }) {
+function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { changedAt: string | null }; focus: boolean }) {
   const fetcher = useFetcher<typeof action>();
+  const navigate = useNavigate();
   const pending = fetcher.state !== "idle";
   const on = pending ? fetcher.formData?.get("on") === "1" : widget.test.status !== "off";
   useEffect(() => {
@@ -149,19 +110,47 @@ function TestRow({ widget, focus }: { widget: WidgetStats & { changedAt: string 
       ? Math.min(1, (Math.min(test.showVisitors, MIN_VISITORS) + Math.min(test.holdVisitors, MIN_VISITORS)) / (2 * MIN_VISITORS))
       : null;
   return (
-    <li className={`pv-an-test is-${verdict.tone}${focus ? " is-focus" : ""}`} id={`test-${widget.id}`}>
+    // Mouse shortcut only: keyboard and screen-reader users open the details with the name link.
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
+    <li
+      className={`pv-an-test is-${verdict.tone}${focus ? " is-focus" : ""}${status !== "off" ? " is-link" : ""}`}
+      id={`test-${widget.id}`}
+      // A running test's whole row opens its details (the name link is the keyboard way in);
+      // the switch, split and "See it live" buttons keep working on their own.
+      onClick={
+        status !== "off"
+          ? (event) => {
+              const target = event.target as HTMLElement;
+              if (target.closest("a, button, select, label, form, s-button, input")) return;
+              if (window.getSelection()?.toString()) return;
+              navigate(`/app/ab-tests/${widget.id}`);
+            }
+          : undefined
+      }
+    >
       <span className="pv-an-test__icon">
         <Icon name={widget.icon} size={18} />
       </span>
       <div className="pv-an-test__main">
         <div className="pv-an-test__head">
-          <b>{widget.name}</b>
+          {status !== "off" ? (
+            <Link to={`/app/ab-tests/${widget.id}`} className="pv-ab-name">
+              {widget.name}
+            </Link>
+          ) : (
+            <b>{widget.name}</b>
+          )}
           <code>{widget.code}</code>
           <span className={`pv-an-verdict is-${verdict.tone}`}>{verdict.label}</span>
           {widget.changedAt && (
             <span className="pv-an-test__when" title={new Date(widget.changedAt).toLocaleString()}>
               Updated {timeAgo(widget.changedAt)}
             </span>
+          )}
+          {status !== "off" && (
+            <Link to={`/app/ab-tests/${widget.id}`} className="pv-ab-more" tabIndex={-1}>
+              View details →
+            </Link>
           )}
         </div>
         <p>
@@ -178,26 +167,8 @@ function TestRow({ widget, focus }: { widget: WidgetStats & { changedAt: string 
             Showing it to {test.split}% of shoppers, hidden from the rest
           </p>
         )}
-        {status !== "off" && widget.previewUrl && (
-          <div className="pv-ab-preview">
-            <span>See it live:</span>
-            <s-button variant="secondary" icon="view" href={abLink(widget.previewUrl, widget.code, "show")} target="_blank">
-              Variation (with the section)
-            </s-button>
-            <s-button variant="secondary" icon="hide" href={abLink(widget.previewUrl, widget.code, "hide")} target="_blank">
-              Control (without it)
-            </s-button>
-            <small>Opens your live store in that group. Your visit isn&apos;t counted in the results.</small>
-          </div>
-        )}
-        {status !== "off" && !widget.previewUrl && widget.onTheme === false && (
-          <div className="pv-ab-preview">
-            <small>
-              This section isn&apos;t on your live theme, so no shopper sees it and the test can&apos;t collect anything. Add it
-              to your theme to start the test and preview it here.
-            </small>
-            {widget.addUrl && <AddToThemeLink code={widget.code} href={widget.addUrl} />}
-          </div>
+        {status !== "off" && (
+          <AbPreviewLinks code={widget.code} previewUrl={widget.previewUrl} onTheme={widget.onTheme} addUrl={widget.addUrl} />
         )}
         {showBars && (
           <div className="pv-an-compare" aria-label="Share of visitors who ordered">

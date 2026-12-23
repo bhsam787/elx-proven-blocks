@@ -586,7 +586,7 @@ function testBotLines(
 
 function testInsights(rows: TestRowData[], untested: WidgetStats[]): Insight[] {
   const items: Insight[] = rows.map(({ widget, status, verdict }) => {
-    const href = `/app/ab-tests?focus=${widget.id}`;
+    const href = `/app/ab-tests/${widget.id}`;
     if (status === "winning")
       return {
         tone: "win",
@@ -877,7 +877,7 @@ function TestsDashboard({
               How each test is doing
             </h3>
             <p className="pv-an-sub">
-              Click a test to manage it: change the split or switch it off.
+              Click a test to see its details or switch it off.
             </p>
           </div>
         </div>
@@ -912,10 +912,10 @@ function TestsDashboard({
               return (
                 <Link
                   key={widget.id}
-                  to={`/app/ab-tests?focus=${widget.id}`}
+                  to={`/app/ab-tests/${widget.id}`}
                   className="pv-ap__row"
                   role="row"
-                  aria-label={`${widget.name}: manage test`}
+                  aria-label={`${widget.name}: test details`}
                 >
                   <span role="cell" className="pv-ap__name">
                     <span className="pv-an-row__icon">

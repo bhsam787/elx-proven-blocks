@@ -432,6 +432,16 @@
       exit.style.cssText = "color:#fff;text-decoration:underline;white-space:nowrap";
       bar.append(text, exit);
       doc.body.append(bar);
+      // Sit above Shopify's own admin bar (shown to logged-in staff at the bottom of the store).
+      const lift = () => {
+        // The bar's fixed wrapper (the iframe inside it is taller than what shows).
+        const pbar = doc.getElementById("PBarNextFrame")?.parentElement;
+        const r = pbar?.getBoundingClientRect();
+        bar.style.bottom = `${(r && r.height && r.top < innerHeight ? innerHeight - r.top : 0) + 12}px`;
+      };
+      lift();
+      setTimeout(lift, 1500);
+      addEventListener("resize", lift);
     };
     if (ready()) show();
     else doc.addEventListener("DOMContentLoaded", show);
