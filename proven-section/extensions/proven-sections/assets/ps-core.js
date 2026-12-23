@@ -280,7 +280,8 @@
   const emit = (data, action) => {
     const code = data?.code;
     const w = widgets[code] || {};
-    if (!code || off() || (w.v === "holdout") !== (action === "holdout_view")) return;
+    // window.PS_ABP: the merchant is previewing a test group (?elx_ab=CODE.show|hide): nothing is counted.
+    if (!code || off() || window.PS_ABP || (w.v === "holdout") !== (action === "holdout_view")) return;
     const key = `${code} ${action}`;
     if (sent[key]) return;
     if (action !== "add_to_cart") sent[key] = 1;
@@ -411,6 +412,40 @@
     renderers[type] = render;
     if (ready()) doc.querySelectorAll(`.ps-js[data-ps-type="${type}"]`).forEach(mount);
   };
+
+  // A/B preview (links on the app's A/B tests page): a small bar says which group this is, with a way out.
+  const abp = window.PS_ABP;
+  if (abp && !off() && !PS.abBar) {
+    PS.abBar = 1;
+    const show = () => {
+      if (!doc.body) return;
+      const bar = doc.createElement("div");
+      bar.setAttribute("role", "status");
+      bar.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:2147483646;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 24px);padding:8px 12px;border-radius:10px;background:#1a1a1a;color:#fff;font:500 13px/1.35 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25)";
+      const text = doc.createElement("span");
+      text.textContent = `A/B preview ${abp[0]}: ${abp[1] === "hide" ? "without the section (control)" : "with the section (variation)"}. Not counted in results.`;
+      const exit = doc.createElement("a");
+      const url = new URL(location.href);
+      url.searchParams.set("elx_ab", "off");
+      exit.href = url.toString();
+      exit.textContent = "Exit";
+      exit.style.cssText = "color:#fff;text-decoration:underline;white-space:nowrap";
+      bar.append(text, exit);
+      doc.body.append(bar);
+      // Sit above Shopify's own admin bar (shown to logged-in staff at the bottom of the store).
+      const lift = () => {
+        // The bar's fixed wrapper (the iframe inside it is taller than what shows).
+        const pbar = doc.getElementById("PBarNextFrame")?.parentElement;
+        const r = pbar?.getBoundingClientRect();
+        bar.style.bottom = `${(r && r.height && r.top < innerHeight ? innerHeight - r.top : 0) + 12}px`;
+      };
+      lift();
+      setTimeout(lift, 1500);
+      addEventListener("resize", lift);
+    };
+    if (ready()) show();
+    else doc.addEventListener("DOMContentLoaded", show);
+  }
 
   const blocks = Array.isArray(window.PSA) ? window.PSA : [];
   window.PSA = { push: add };

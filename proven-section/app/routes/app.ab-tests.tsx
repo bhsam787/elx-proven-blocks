@@ -1,11 +1,12 @@
 import { useEffect } from "react";
 import { timeAgo } from "../utils/time";
 import type { ActionFunctionArgs, HeadersFunction, LoaderFunctionArgs } from "react-router";
-import { isRouteErrorResponse, useFetcher, useLoaderData, useRouteError, useSearchParams } from "react-router";
+import { isRouteErrorResponse, Link, useFetcher, useLoaderData, useNavigate, useRouteError, useSearchParams } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { publishWidgets } from "../services/widgets.server";
+import { abPreviews, NO_PREVIEW, type AbPreview } from "../services/ab-preview.server";
 import {
   getAnalyticsSummary,
   setWidgetTest,
@@ -19,7 +20,6 @@ import {
   MIN_VISITORS,
   dayLabel,
   num,
-  percent,
   statusOf,
   verdictOf,
 } from "../components/analytics-ui-classic";
@@ -32,7 +32,7 @@ const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
  * shoppers and compare who orders more. The only page that makes causal claims.
  */
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-  const { session } = await authenticate.admin(request);
+  const { admin, session } = await authenticate.admin(request);
   const shop = await shopWithWidgets(session.shop);
   let summary: AnalyticsSummary | null = null;
   let failed = false;
@@ -50,9 +50,15 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     }),
   );
   const widgets = summary?.widgets ?? [];
+  // Running tests get "with / without the section" links to a live-theme page where the section is placed.
+  const live = await abPreviews(admin, session.shop, shop.widgets.filter((row) => row.testMode));
   return {
     failed,
-    widgets: widgets.map((widget) => ({ ...widget, changedAt: changedAt.get(widget.id) ?? null })),
+    widgets: widgets.map((widget) => ({
+      ...widget,
+      changedAt: changedAt.get(widget.id) ?? null,
+      ...(live.get(widget.id) ?? NO_PREVIEW),
+    })),
   };
 };
 
@@ -81,8 +87,9 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   return { ok: true as const, message: on ? "Test started" : "Test stopped" };
 };
 
-function TestRow({ widget, focus }: { widget: WidgetStats & { changedAt: string | null }; focus: boolean }) {
+function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { changedAt: string | null }; focus: boolean }) {
   const fetcher = useFetcher<typeof action>();
+  const navigate = useNavigate();
   const pending = fetcher.state !== "idle";
   const on = pending ? fetcher.formData?.get("on") === "1" : widget.test.status !== "off";
   useEffect(() => {
@@ -92,28 +99,49 @@ function TestRow({ widget, focus }: { widget: WidgetStats & { changedAt: string 
   }, [fetcher.state, fetcher.data]);
   const verdict = verdictOf(widget.test);
   const test = widget.test;
-  const scale = Math.max(test.showConversion, test.holdConversion, 0.0001);
   const status = statusOf(test);
-  // Early numbers invite over-reading: show progress instead until there's a verdict.
-  const showBars = status !== "off" && status !== "too_early";
-  const progress =
-    status === "too_early"
-      ? Math.min(1, (Math.min(test.showVisitors, MIN_VISITORS) + Math.min(test.holdVisitors, MIN_VISITORS)) / (2 * MIN_VISITORS))
-      : null;
   return (
-    <li className={`pv-an-test is-${verdict.tone}${focus ? " is-focus" : ""}`} id={`test-${widget.id}`}>
+    // Mouse shortcut only: keyboard and screen-reader users open the details with the name link.
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
+    <li
+      className={`pv-an-test is-${verdict.tone}${focus ? " is-focus" : ""}${status !== "off" ? " is-link" : ""}`}
+      id={`test-${widget.id}`}
+      // A running test's whole row opens its details (the name link is the keyboard way in);
+      // the switch and split keep working on their own.
+      onClick={
+        status !== "off"
+          ? (event) => {
+              const target = event.target as HTMLElement;
+              if (target.closest("a, button, select, label, form, s-button, input")) return;
+              if (window.getSelection()?.toString()) return;
+              navigate(`/app/ab-tests/${widget.id}`);
+            }
+          : undefined
+      }
+    >
       <span className="pv-an-test__icon">
         <Icon name={widget.icon} size={18} />
       </span>
       <div className="pv-an-test__main">
         <div className="pv-an-test__head">
-          <b>{widget.name}</b>
+          {status !== "off" ? (
+            <Link to={`/app/ab-tests/${widget.id}`} className="pv-ab-name">
+              {widget.name}
+            </Link>
+          ) : (
+            <b>{widget.name}</b>
+          )}
           <code>{widget.code}</code>
           <span className={`pv-an-verdict is-${verdict.tone}`}>{verdict.label}</span>
           {widget.changedAt && (
             <span className="pv-an-test__when" title={new Date(widget.changedAt).toLocaleString()}>
               Updated {timeAgo(widget.changedAt)}
             </span>
+          )}
+          {status !== "off" && (
+            <Link to={`/app/ab-tests/${widget.id}`} className="pv-ab-more" tabIndex={-1}>
+              View details →
+            </Link>
           )}
         </div>
         <p>
@@ -125,39 +153,15 @@ function TestRow({ widget, focus }: { widget: WidgetStats & { changedAt: string 
               : "No shopper has seen it in the last 30 days. Add it to your theme before testing."
             : verdict.text}
         </p>
+        {/* Slim row: the numbers, chart and live preview links are on the test's details page. */}
         {status !== "off" && (
           <p className="pv-ab-meta">
-            Showing it to {test.split}% of shoppers, hidden from the rest
+            {test.split}% see it · {num(test.showVisitors)} vs {num(test.holdVisitors)} visitors
+            {test.startedAt ? ` · since ${dayLabel(test.startedAt)}` : ""}
           </p>
         )}
-        {showBars && (
-          <div className="pv-an-compare" aria-label="Share of visitors who ordered">
-            <span>Saw it</span>
-            <span className="pv-an-compare__bar">
-              <i className="is-show" style={{ width: `${(test.showConversion / scale) * 100}%` }} />
-            </span>
-            <b>{percent(test.showConversion, 1)}</b>
-            <span>Didn&apos;t see it</span>
-            <span className="pv-an-compare__bar">
-              <i style={{ width: `${(test.holdConversion / scale) * 100}%` }} />
-            </span>
-            <b>{percent(test.holdConversion, 1)}</b>
-            <small>
-              {num(test.showVisitors)} vs {num(test.holdVisitors)} visitors
-              {test.startedAt ? ` · since ${dayLabel(test.startedAt)}` : ""}
-            </small>
-          </div>
-        )}
-        {progress !== null && (
-          <div className="pv-an-progress">
-            <span className="pv-an-compare__bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} aria-label="Visitors collected">
-              <i style={{ width: `${progress * 100}%` }} />
-            </span>
-            <small>
-              {num(test.showVisitors)} vs {num(test.holdVisitors)} visitors so far
-              {test.startedAt ? ` · since ${dayLabel(test.startedAt)}` : ""}
-            </small>
-          </div>
+        {status !== "off" && widget.onTheme === false && (
+          <p className="pv-ab-warn">Not on your live theme, so it isn&apos;t collecting anything. Open it to add it.</p>
         )}
       </div>
       <fetcher.Form method="post" className="pv-an-test__toggle pv-ab-toggle">
