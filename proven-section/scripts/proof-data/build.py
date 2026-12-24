@@ -809,7 +809,6 @@ def main(xlsx, tickets_folder, extra_folder=None, new_xlsx=None):
     apply_plain_copy(tests, scrub)
     section_of = {index: sections_of(t) for index, t in enumerate(tests)}
 
-    recent_from = date(2025, 6, 1).isoformat()
     sections = {}
     for section_id in SECTION_RULES:
         matched = [t for index, t in enumerate(tests) if section_id in section_of[index]]
@@ -847,7 +846,8 @@ def main(xlsx, tickets_folder, extra_folder=None, new_xlsx=None):
             "fullWins": sum(1 for t in matched if t["full"]),
             "brands": len({t["client"] for t in matched}),
             "industries": sorted({t["industry"] for t in matched}),
-            "recentWins": sum(1 for t in matched if t["start"] and t["start"] >= recent_from),
+            # The app ranks "Winning right now" from these on the day itself (sections/proof.ts).
+            "winDates": sorted((t["start"] for t in matched if t["start"]), reverse=True),
             "measured": len(with_lift),
             "medianLift": round(median(positive), 4) if positive else None,
             "bestLift": round(max(positive), 4) if positive else None,

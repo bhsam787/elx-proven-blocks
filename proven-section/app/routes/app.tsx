@@ -2,12 +2,15 @@ import type {
   HeadersFunction,
   LinksFunction,
   LoaderFunctionArgs,
+  ShouldRevalidateFunction,
 } from "react-router";
 import { Outlet, useLoaderData, useRouteError } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { AppProvider } from "@shopify/shopify-app-react-router/react";
 import { authenticate } from "../shopify.server";
 import { ensureShop } from "../models/shop.server";
+import { refreshPlan } from "../services/plan.server";
+import { planView } from "../services/plan-state.server";
 import { refreshPublishedOnce } from "../services/widgets.server";
 import appStyles from "../styles/app.css?url";
 import elxBotStyles from "../components/elx-bot.css?url";
@@ -33,14 +36,20 @@ export const links: LinksFunction = () => [
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session, admin } = await authenticate.admin(request);
-  await ensureShop(session.shop, admin);
+  const shop = await ensureShop(session.shop, admin);
+  // Opening the app: is the plan still what we think? (Shopify sends nothing when a paid period ends.)
+  await refreshPlan(admin, session.shop, shop.id);
   refreshPublishedOnce(admin, session.shop);
-  return { apiKey: process.env.SHOPIFY_API_KEY || "" };
+  return { apiKey: process.env.SHOPIFY_API_KEY || "", plan: await planView(shop.id) };
 };
 
-// The layout's loader (auth + shop row) only needs to run on the first load:
-// child loaders authenticate on their own, so page changes skip a few DB round trips.
-export const shouldRevalidate = () => false;
+// The layout's loader (auth, shop row, plan) runs on the first load only: child loaders
+// authenticate on their own, so page changes skip a few DB round trips. It runs again when
+// the plan or the Free plan's picks changed (every page reads them with usePlan).
+export const shouldRevalidate: ShouldRevalidateFunction = ({ formAction, formMethod }) => {
+  const path = formAction?.split("?")[0];
+  return formMethod === "POST" && (path === "/app/api/plan" || path === "/app/widgets");
+};
 
 export default function App() {
   const { apiKey } = useLoaderData<typeof loader>();

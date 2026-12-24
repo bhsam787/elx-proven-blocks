@@ -140,6 +140,12 @@ export function isRange(value: unknown): value is Range {
   return value === "7d" || value === "30d" || value === "90d";
 }
 
+/** The asked period (30 days by default), or the longest one the plan has. */
+export function rangeFor(asked: unknown, maxDays: number): Range {
+  const range = isRange(asked) ? asked : "30d";
+  return RANGE_DAYS[range] <= maxDays ? range : maxDays >= 30 ? "30d" : "7d";
+}
+
 /** YYYY-MM-DD (UTC). */
 export function dayKey(date: Date) {
   return date.toISOString().slice(0, 10);

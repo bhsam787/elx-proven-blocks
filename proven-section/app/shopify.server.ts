@@ -10,6 +10,7 @@ import { syncShop } from "./models/shop.server";
 import { publishWidgets } from "./services/widgets.server";
 import { republishLiveDrawer } from "./services/cart.server";
 import { resyncBundlesAfterAuth } from "./services/bundles.server";
+import { refreshPlan } from "./services/plan.server";
 import { ensurePixel } from "./services/pixel.server";
 import { scopedSessionStorage } from "./services/app-instance.server";
 
@@ -36,6 +37,8 @@ const shopify = shopifyApp({
           where: { shop: session.shop },
           select: { id: true, _count: { select: { widgets: true } } },
         });
+        // A reinstall: what does the merchant pay for now? (before anything goes back on the store)
+        if (shop) await refreshPlan(admin, session.shop, shop.id, { force: true });
         if (shop?._count.widgets) await publishWidgets(admin, shop.id);
         // The live ELX cart drawer too (proven.cart + its translations).
         if (shop) await republishLiveDrawer(admin, shop.id).catch((error) => console.error(`Republishing the cart drawer failed for ${session.shop}`, error));
@@ -77,3 +80,5 @@ export const authenticate = {
   admin: authenticateAdmin,
 };
 export const login = shopify.login;
+/** Admin API for a shop without a merchant request (offline token). */
+export const unauthenticated = shopify.unauthenticated;

@@ -9,7 +9,6 @@ import {
 } from "../../../app/sections/storeProof";
 import type { BundleTestInfo } from "../../../app/bundles/testResults";
 
-const now = new Date("2027-03-20T00:00:00Z");
 const at = (day: string) => new Date(`${day}T00:00:00Z`);
 const row = (over: Partial<StoreResultRow> = {}): StoreResultRow => ({
   shopId: "s1", kind: "section", type: "trust-badges", device: "all", pages: "product", startedAt: at("2027-03-01"), endedAt: at("2027-03-15"),
@@ -96,10 +95,11 @@ test("the median is computed again from every lift, the static way", () => {
 
 test("a section's proof with store wins", () => {
   const base = proofFor("press-logos"); // 3 wins, 1 lift: +0.99%
-  const merged = mergeProof(base, wins(row({ type: "press-logos", device: "mobile", revenueLift: 0.0301 }), row({ type: "press-logos", shopId: "s2", revenueLift: null, pages: "product,cart" }), row({ shopId: "s3" })), "press-logos", now);
+  const merged = mergeProof(base, wins(row({ type: "press-logos", device: "mobile", revenueLift: 0.0301 }), row({ type: "press-logos", shopId: "s2", revenueLift: null, pages: "product,cart" }), row({ shopId: "s3" })), "press-logos");
   assert.equal(merged.wins, base.wins + 2);
   assert.equal(merged.brands, base.brands + 2);
-  assert.equal(merged.recentWins, base.recentWins + 2);
+  assert.equal(merged.winDates.length, base.winDates.length + 2);
+  assert.equal(merged.winDates[0], "2027-03-15");
   assert.equal(merged.fullWins, base.fullWins + 1);
   assert.equal(merged.measured, 2);
   assert.deepEqual(merged.liftSeries, [0.0099, 0.0301]);
@@ -110,7 +110,7 @@ test("a section's proof with store wins", () => {
   assert.equal(merged.storeWins, 2);
   assert.equal(proofFor("press-logos").wins, 3);
   // A popular section has no static proof.
-  const faq = mergeProof(proofFor("faq"), wins(row({ type: "faq", revenueLift: null })), "faq", now);
+  const faq = mergeProof(proofFor("faq"), wins(row({ type: "faq", revenueLift: null })), "faq");
   assert.deepEqual([faq.wins, faq.medianLift, faq.bestLift], [1, null, null]);
 });
 

@@ -22,12 +22,12 @@ import { loadProof } from "../services/store-proof.server";
 import {
   ClassicEarlyEvidenceChip as EarlyEvidenceChip,
   ClassicProofPanel as ProofPanel,
-  ClassicTierChip as TierChip,
   ClassicTrendingChip as TrendingChip,
 } from "../sections/ui-classic";
 import { DevicePreview } from "../components/DevicePreview";
 import { Icon } from "../components/Icon";
 import { ElxBotTip } from "../components/PageHero";
+import { DraftStep } from "../components/Plan";
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const section = findSection(params.id ?? "");
@@ -107,7 +107,6 @@ export default function SectionDetail() {
                   </span>
                   <span className="pv-chip">{pagesText(section)}</span>
                   <span className="pv-chip">{goalLabel(section.goal)}</span>
-                  <TierChip tier={section.tier} />
                   <EarlyEvidenceChip proof={proof} />
                 </div>
                 <h2 className="pv-intro__title">{section.tagline}</h2>
@@ -270,7 +269,7 @@ export default function SectionDetail() {
             <aside className="pv-detail__side">
               <ProofPanel proof={proof} />
               <section className="pv-panel">
-                <h2 className="pv-panel__title">Live in three steps</h2>
+                <h2 className="pv-panel__title">Live in a few steps</h2>
                 <ol className="pv-steps">
                   <li>Click Add to my store: we fill it in with proven defaults</li>
                   {section.setup.slice(0, 1).map((step) => (
@@ -278,6 +277,7 @@ export default function SectionDetail() {
                       {step} in the editor, with a live preview
                     </li>
                   ))}
+                  <DraftStep />
                   <li>
                     Click Add to theme: we copy its ID, you paste it into the
                     ELX Proven Section block and save

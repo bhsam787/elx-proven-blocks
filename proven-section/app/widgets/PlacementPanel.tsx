@@ -120,6 +120,7 @@ export function PlacementPanel({
   savedPlace,
   code,
   themeLinks,
+  onMakeLive,
   deviceSwitches,
 }: {
   deviceSwitches: { id: string; name: string; on: string; testing: string };
@@ -128,6 +129,8 @@ export function PlacementPanel({
   savedPlace: Placement;
   /** Theme editor deep links that add the ELX block to each template ("all": header group). */
   themeLinks: { page: string; label: string; url: string }[];
+  /** Free plan: this section is a draft, it has to go live before it can show on the store. */
+  onMakeLive?: () => void;
   place: Placement;
   onChange: (next: Placement, label: string) => void;
   type: string;
@@ -231,7 +234,19 @@ export function PlacementPanel({
 
       <DeviceSwitchCard {...deviceSwitches} />
 
-      {themeLinks.length > 0 && (
+      {onMakeLive && (
+        <s-section heading="Add it to your theme">
+          <s-stack gap="base">
+            <s-paragraph color="subdued">
+              This section is a draft, so it doesn&apos;t show on your store yet. Make it live first, then the links to your theme show up here.
+            </s-paragraph>
+            <div>
+              <s-button onClick={onMakeLive}>Make it live</s-button>
+            </div>
+          </s-stack>
+        </s-section>
+      )}
+      {!onMakeLive && themeLinks.length > 0 && (
         <s-section heading="Add it to your theme">
           <s-stack gap="base">
             <s-paragraph color="subdued">

@@ -34,6 +34,8 @@
     {%- if ps_on != blank %} It is set to show only on {{ ps_on }}.{% endif -%}
     {%- if rule.i %} It only shows for the collections, products or product tags you picked.{% endif %}
     Changed it in the app? Save there, then reload this page. To change it: My sections → Edit → Placement.
+  {%- elsif draft -%}
+    Section {{ code }} is a draft, so shoppers don't see it. In the ELX - Proven Section app, open it and click “Make it live”, then reload this page.
   {%- elsif code != blank -%}
     No section with the ID “{{ code }}” was found. Copy the ID again from My sections in the ELX - Proven Section app, and make sure the section is saved.
   {%- else -%}

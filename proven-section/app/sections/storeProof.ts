@@ -13,8 +13,6 @@ import type { Proof, Summary } from "./proof";
 /** The lift policy of scripts/proof-data/build.py (MIN_CONFIDENCE, MAX_LIFT). */
 export const MIN_LIFT_CONFIDENCE = 0.8;
 export const MAX_LIFT = 0.6;
-/** A win counts as recent (trending) this long; the static data uses 18 months too. */
-const RECENT_MS = 548 * 864e5;
 
 /* ------------------------------------------------------------ one result */
 
@@ -181,7 +179,7 @@ const liftsOf = (wins: StoreWin[]) => wins.flatMap((win) => (win.lift === null ?
 const newestOf = (wins: StoreWin[]) => new Date(Math.max(...wins.map((win) => win.endedAt.getTime())));
 
 /** One section's proof with its store wins; the same object when there are none. */
-export function mergeProof(base: Proof, all: StoreWin[], type: string, now = new Date()): Proof {
+export function mergeProof(base: Proof, all: StoreWin[], type: string): Proof {
   const wins = all.filter((win) => win.type === type);
   if (!wins.length) return base;
   const lifts = liftsOf(wins);
@@ -195,7 +193,7 @@ export function mergeProof(base: Proof, all: StoreWin[], type: string, now = new
     fullWins: base.fullWins + wins.filter((win) => win.device === "all").length,
     // One win per store and type, so every win is another store.
     brands: base.brands + wins.length,
-    recentWins: base.recentWins + wins.filter((win) => now.getTime() - win.endedAt.getTime() <= RECENT_MS).length,
+    winDates: [...wins.map((win) => win.endedAt.toISOString().slice(0, 10)), ...base.winDates].sort().reverse(),
     measured: base.measured + lifts.length,
     ...(lifts.length ? { liftSeries, medianLift: typicalLift(liftSeries), bestLift: round4(Math.max(base.bestLift ?? 0, ...lifts)) || null } : {}),
     // Only the median of the old durations is known, so it can't be recomputed: the "about N weeks" line goes.

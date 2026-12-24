@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import prisma from "../db.server";
+import { refusal } from "./plan-state.server";
 import type { CartDesign } from "../../packages/cart-core/src/types";
 import { checkPublish, compileCart, compileTranslations } from "../../packages/cart-core/src/compile";
 import { normalizeDesign, startDesign } from "../cart/design";
@@ -256,6 +257,8 @@ export async function publishDrawer(
   if (design !== undefined) await saveDraft(shopId, id, design);
   const drawer = await getDrawer(shopId, id);
   if (!drawer) return { ok: false, error: "This cart drawer no longer exists." };
+  const refused = await refusal(admin, shopId, "Your design is saved. A live cart drawer is", (limits) => limits.cartDrawer);
+  if (refused) return { ok: false, error: refused };
   const check = checkPublish(drawer.draft);
   if (!check.ok) return { ok: false, error: check.errors.join(" ") };
   let compiled: CompiledCart;

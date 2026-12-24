@@ -7,6 +7,7 @@ import { bundleStatTable } from "./device-stats.server";
 import { saveBundleResult } from "./test-results.server";
 import type { DeviceFilter } from "../utils/device";
 import prisma from "../db.server";
+import { refusal } from "./plan-state.server";
 import type { Bundle, BundleKind, EvalDiscount, EvalLine, FnConfig, FnOffer } from "../../packages/bundle-core/src/types";
 import { buildSectionOffers, OFFER_TYPES, offerSourcesOf, type OfferSource } from "./section-offers.server";
 import {
@@ -21,6 +22,7 @@ import {
   compileFunctionConfig,
   type CompileEntry,
 } from "../../packages/bundle-core/src/compile";
+import { LIMITS } from "../plans";
 import { evaluate } from "../../packages/bundle-core/src/evaluate";
 
 /**
@@ -279,6 +281,10 @@ export async function publishBundle(admin: AdminApiContext, shopDomain: string, 
   const bundle = cleanBundle(row.draft);
   const problems = checkBundle(bundle);
   if (problems.length) return { ok: false, error: problems.join(" ") };
+  const refused =
+    (await noRoom(admin, shopId, id)) ??
+    (bundle.test?.status === "running" ? await refusal(admin, shopId, "Bundle A/B tests are", (limits) => limits.bundleTests) : null);
+  if (refused) return { ok: false, error: refused };
   const fnBytes = JSON.stringify(compileFunction(row.code, bundle)).length;
   if (fnBytes > FN_MAX_BYTES)
     return { ok: false, error: "This bundle has too many products for the checkout discount. Use fewer products or a collection." };
@@ -292,6 +298,21 @@ export async function publishBundle(admin: AdminApiContext, shopDomain: string, 
   const sync = await syncBundles(admin, shopDomain);
   if (!sync.ok) return { ok: false, error: `Saved as live, but your store couldn't be updated: ${sync.error}` };
   return { ok: true };
+}
+
+/** Why the plan doesn't allow one more live bundle, or null. `id`: the one going live (it doesn't count against itself). */
+async function noRoom(admin: AdminApiContext, shopId: string, id: string) {
+  const rows = await prisma.$queryRaw<{ n: bigint }[]>`
+    SELECT COUNT(*) AS "n" FROM "Bundle" WHERE "shopId" = ${shopId} AND "status" IN ('active', 'scheduled') AND "id" <> ${id}`;
+  const others = Number(rows[0]?.n ?? 0);
+  const most = LIMITS.pro.liveBundles;
+  if (others >= most) return `${most} bundles can be live at once. Pause one first.`;
+  return refusal(
+    admin,
+    shopId,
+    others ? "Your plan has 1 live bundle: pause the other one first, or upgrade. More live bundles are" : "Your bundle is saved. Live bundles are",
+    (limits) => limits.liveBundles > others,
+  );
 }
 
 /**
@@ -356,6 +377,8 @@ export async function setBundleStatus(
   const row = await readRow(shopId, id);
   if (!row) return { ok: false, error: "This bundle no longer exists." };
   if (status === "active" && !row.published) return publishBundle(admin, shopDomain, id);
+  const refused = status === "active" ? await noRoom(admin, shopId, id) : null;
+  if (refused) return { ok: false, error: refused };
   let next: Status = status;
   if (status === "active") {
     const published = cleanBundle(row.published);

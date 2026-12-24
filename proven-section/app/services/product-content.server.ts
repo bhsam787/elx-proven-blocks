@@ -9,6 +9,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import type { Widget } from "@prisma/client";
+import { liveWidgetIds } from "./plan-state.server";
 import prisma from "../db.server";
 import { usableTranslations, type Settings } from "../widgets/registry";
 import {
@@ -360,10 +361,16 @@ export async function publishProductContent(
   return { products: values.size, written: changed.size, removed: remove.length, capped };
 }
 
+/** The sections that are on the store (on Free: the picked ones). */
+async function liveWidgets(shopId: string) {
+  const [widgets, picked] = await Promise.all([prisma.widget.findMany({ where: { shopId } }), liveWidgetIds(shopId)]);
+  return picked ? widgets.filter((widget) => picked.has(widget.id)) : widgets;
+}
+
 /** Re-runs publishing from the database (Product content tab saves). */
 export async function republishProductContent(admin: AdminApiContext, shopId: string): Promise<PublishReport> {
   const { compileWidgets } = await import("./widgets.server");
-  const widgets = await prisma.widget.findMany({ where: { shopId } });
+  const widgets = await liveWidgets(shopId);
   return publishProductContent(admin, shopId, { compiled: compileWidgets(widgets).widgets, widgets });
 }
 
@@ -415,7 +422,7 @@ export async function refreshProduct(admin: AdminApiContext, shopId: string, pro
   const facts = await productFacts(admin, productId);
   if (!facts) return;
   const { compileWidgets } = await import("./widgets.server");
-  const widgets = await prisma.widget.findMany({ where: { shopId } });
+  const widgets = await liveWidgets(shopId);
   const compiled = compileWidgets(widgets).widgets;
   const value: Record<string, unknown> = {};
   for (const widget of [...widgets].sort((a, b) => a.code.localeCompare(b.code))) {

@@ -1,12 +1,13 @@
 import type { HeadersFunction, LoaderFunctionArgs } from "react-router";
 import { isRouteErrorResponse, Link, useLoaderData, useNavigation, useRouteError } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
+import { activePlan } from "../services/plan-state.server";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
-import { isRange } from "../services/analytics.server";
+import { rangeFor } from "../services/analytics.server";
 import { bundleDevices } from "../services/device-stats.server";
-import { DEVICES, deviceFilterOf } from "../utils/device";
-import { DeviceCard, DevicePicker } from "../components/DeviceReport";
+import { DEVICES, NO_DEVICES, deviceFilterOf } from "../utils/device";
+import { DeviceCard, DevicePicker, RangePicker } from "../components/DeviceReport";
 import { bundleAnalytics } from "../services/bundle-analytics.server";
 import { bundleTests, liveReach } from "../services/bundles.server";
 import { bundleBlockPlacement } from "../services/theme-placement.server";
@@ -29,9 +30,9 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
   const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop }, select: { id: true } });
   const search = new URL(request.url).searchParams;
-  const raw = search.get("range");
-  const device = deviceFilterOf(search.get("device"));
-  const range = isRange(raw) ? raw : "30d";
+  const { limits } = await activePlan(shop.id);
+  const device = limits.deviceReport ? deviceFilterOf(search.get("device")) : "all";
+  const range = rangeFor(search.get("range"), limits.analyticsDays);
   const days = RANGES.find((item) => item.id === range)?.days ?? 30;
   const id = params.bundleId ?? "";
   const [{ bundles, currency }, tests, reach, placement, devices] = await Promise.all([
@@ -40,7 +41,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     bundleTests(shop.id, id).catch(() => []),
     liveReach(admin, shop.id).catch(() => []),
     bundleBlockPlacement(admin),
-    bundleDevices(shop.id, days, id).catch(() => null),
+    limits.deviceReport ? bundleDevices(shop.id, days, id).catch(() => null) : NO_DEVICES,
   ]);
   const bundle = bundles.find((one) => one.id === id);
   if (!bundle) throw new Response("Bundle not found", { status: 404 });
@@ -110,19 +111,7 @@ export default function BundleAnalyticsDetail() {
           </div>
           <div className="pv-an-bar__tools">
           <DevicePicker device={device} href={href} />
-          <nav className="pv-an-range" aria-label="Period">
-            {RANGES.map((item) => (
-              <Link
-                key={item.id}
-                to={href({ range: item.id === "30d" ? null : item.id })}
-                className={item.id === range ? "is-on" : undefined}
-                aria-current={item.id === range ? "true" : undefined}
-                preventScrollReset
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <RangePicker range={range} href={href} />
           </div>
         </div>
 

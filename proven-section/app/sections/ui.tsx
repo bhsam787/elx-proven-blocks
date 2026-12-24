@@ -82,10 +82,6 @@ function ResearchBlock({ research, storeWins = 0 }: { research: Research; storeW
   );
 }
 
-export function TierChip({ tier }: { tier: "FREE" | "GROWTH" }) {
-  return tier === "FREE" ? <s-badge tone="success">Free</s-badge> : <s-badge tone="info">Growth</s-badge>;
-}
-
 export function TrendingChip() {
   return (
     <s-badge tone="caution" icon="chart-histogram-growth">
@@ -180,7 +176,7 @@ export function SectionCard({
         {page ? (
           <PageThumb key={device} kind={mobile ? "phone" : "desktop"} id={entry.id} title={entry.name} onHtml={setPageHtml} />
         ) : (
-          thumb && <ThumbFrame html={thumb} title={`${entry.name} preview`} width={390} height={STAGE_HEIGHT} />
+          thumb && <ThumbFrame html={thumb} title={`${entry.name} preview`} width={390} height={STAGE_HEIGHT} fit />
         )}
         <div className="pv-card__ribbons">
           {research && <LevelChip level={research.level} won={storeWins > 0} />}
@@ -231,7 +227,6 @@ export function SectionCard({
         <s-stack direction="inline" gap="small-300">
           <s-badge>{goalLabel(entry.goal)}</s-badge>
           <s-badge>{pagesBadge(entry)}</s-badge>
-          <TierChip tier={entry.tier} />
           {proof && <EarlyEvidenceChip proof={proof} short />}
         </s-stack>
         <div className="pv-card__actions">
@@ -275,7 +270,7 @@ export function SectionCard({
 }
 
 /** Section-only thumbnails (home): one stage height so a row lines up; the white box hugs the section, up to it. */
-const STAGE_HEIGHT = 250;
+const STAGE_HEIGHT = 150;
 
 /**
  * The whole demo page in a phone or a browser window, scrolled to the

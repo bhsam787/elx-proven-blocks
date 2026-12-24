@@ -107,14 +107,6 @@ export function ClassicProofPanel({ proof }: { proof: Proof }) {
   );
 }
 
-export function ClassicTierChip({ tier }: { tier: "FREE" | "GROWTH" }) {
-  return tier === "FREE" ? (
-    <span className="pv-chip pv-chip--free">Free</span>
-  ) : (
-    <span className="pv-chip pv-chip--growth">Growth</span>
-  );
-}
-
 export function ClassicTrendingChip() {
   return (
     <span className="pv-chip pv-chip--trending">

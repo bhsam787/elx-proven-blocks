@@ -4,7 +4,7 @@
  * what they are. Every proven section is in exactly one type: add new sections here too.
  * `icon` is a Polaris icon name (s-icon type).
  */
-export type QuickCategory = "trending" | "free" | "in-use" | "saved";
+export type QuickCategory = "trending" | "in-use" | "saved";
 
 export interface TypeCategory {
   id: string;
@@ -15,7 +15,6 @@ export interface TypeCategory {
 
 export const QUICK_CATEGORIES: { id: QuickCategory; label: string; icon: string }[] = [
   { id: "trending", label: "Trending", icon: "chart-line" },
-  { id: "free", label: "Free plan", icon: "gift-card" },
   { id: "in-use", label: "In use", icon: "check-circle" },
   { id: "saved", label: "Saved", icon: "heart" },
 ];

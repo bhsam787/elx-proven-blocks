@@ -27,6 +27,7 @@ import { ElxBot } from "../components/ElxBot";
 import { Ago } from "../cart/Ago";
 import { Segmented } from "../widgets/SettingsForm";
 import { scrollToEl } from "../utils/scroll";
+import { PlanNote } from "../components/Plan";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -421,6 +422,9 @@ export default function BundlesHome() {
           </div>
         </section>
 
+        <PlanNote allows={(limits) => limits.liveBundles > 0} heading={(name) => `Live bundles start on ${name}`}>
+            Build and preview any bundle here and save it. To sell it on your store with the discount at checkout, upgrade.
+          </PlanNote>
         {data.bundles && (
           <BundleStatus
             setup={data.setup}

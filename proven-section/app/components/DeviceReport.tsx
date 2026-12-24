@@ -1,12 +1,42 @@
 /** Numbers per device on the Analytics and A/B test pages: the filter, the "By device" card and a test's groups per device. */
 import { Link } from "react-router";
 import { DEVICES, type DeviceFilter, type DeviceGroup, type DeviceGroups, type DeviceReport } from "../utils/device";
-import { MIN_VISITORS, dayLabel, money, num, percent } from "./analytics-ui-classic";
+import { PLAN_NAME, planWith } from "../plans";
+import { PlanNote, usePlan } from "./Plan";
+import { MIN_VISITORS, RANGES, dayLabel, money, num, percent } from "./analytics-ui-classic";
 import { Icon } from "./Icon";
 
 type Href = (next: Record<string, string | null>) => string;
 
+/** The period links; periods the plan doesn't have lead to Pricing. */
+export function RangePicker({ range, href }: { range: string; href: Href }) {
+  const { limits } = usePlan();
+  return (
+    <nav className="pv-an-range" aria-label="Period">
+      {RANGES.map((item) => {
+        const open = item.days <= limits.analyticsDays;
+        const plan = PLAN_NAME[planWith((one) => item.days <= one.analyticsDays)];
+        return (
+          <Link
+            key={item.id}
+            to={open ? href({ range: item.id === "30d" ? null : item.id }) : "/app/pricing"}
+            className={item.id === range ? "is-on" : undefined}
+            aria-current={item.id === range ? "true" : undefined}
+            aria-label={open ? undefined : `${item.label}: on the ${plan} plan, see Pricing`}
+            preventScrollReset={open}
+          >
+            {item.label}
+            {!open && <small className="pv-an-range__plan">{plan}</small>}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
 export function DevicePicker({ device, href }: { device: DeviceFilter; href: Href }) {
+  const { limits } = usePlan();
+  if (!limits.deviceReport) return null;
   return (
     <nav className="pv-an-range pv-dev-pick" aria-label="Device">
       {[{ id: "all" as const, label: "All devices", icon: "" }, ...DEVICES].map((item) => (
@@ -49,6 +79,13 @@ export function DeviceCard({
   used: string;
   from?: string;
 }) {
+  const { limits } = usePlan();
+  if (!limits.deviceReport)
+    return (
+      <PlanNote allows={(one) => one.deviceReport} heading={(name) => `Phones, tablets and desktop side by side, on ${name}`}>
+        See how shoppers on each device view, use and buy, and filter this whole page by device.
+      </PlanNote>
+    );
   const total = report.rows.reduce((sum, row) => sum + row.saw, 0);
   const counted = report.rows.some((row) => row.saw + row.used + row.orders > 0);
   const note = since(report, from);
@@ -147,6 +184,13 @@ export function TestDevices({
   /** Set for bundle tests: also shows revenue per visitor. */
   currency?: string;
 }) {
+  const { limits } = usePlan();
+  if (!limits.deviceReport)
+    return (
+      <PlanNote allows={(one) => one.deviceReport} heading={(name) => `This test by device, on ${name}`}>
+        See how each group did on phones, tablets and desktop.
+      </PlanNote>
+    );
   const shown = DEVICES.filter(({ id }) => groups[id]);
   return (
     <s-section>

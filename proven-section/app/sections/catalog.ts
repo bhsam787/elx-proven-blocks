@@ -38,7 +38,6 @@ export interface SectionDef {
   placement: string;
   /** What the merchant sets in the theme editor. */
   setup: string[];
-  tier: Tier;
   icon: string;
   /** Missing means "proven". */
   collection?: Collection;
@@ -59,7 +58,6 @@ const PROVEN: SectionDef[] = [
     why: "Size doubt is the most common reason to leave an apparel product page. Showing how the item fits, backed by other buyers, takes the risk out of the decision.",
     placement: "Right below the size selector, above Add to cart.",
     setup: ["Set where the marker sits on the scale", "Enter the share of buyers who say it fits", "Optional: show the ‘rarely returned’ note"],
-    tier: "GROWTH",
     icon: "ruler",
   },
   {
@@ -76,7 +74,6 @@ const PROVEN: SectionDef[] = [
     why: "Seen next to an alternative, your strengths look bigger and are easier to remember. It also answers ‘why buy here?’ without a wall of text.",
     placement: "Product page below the description, or on the home page under the hero.",
     setup: ["Name your brand and the comparison column", "List up to six features", "Tick where you win"],
-    tier: "GROWTH",
     icon: "check-circle",
   },
   {
@@ -93,7 +90,6 @@ const PROVEN: SectionDef[] = [
     why: "A real date is easier to act on than a shipping policy, and the countdown gives a reason to buy now rather than later.",
     placement: "Directly below Add to cart.",
     setup: ["Set your dispatch cutoff time", "Set how many days delivery takes", "Choose whether weekends count"],
-    tier: "FREE",
     icon: "truck",
   },
   {
@@ -110,7 +106,6 @@ const PROVEN: SectionDef[] = [
     why: "People follow what others like them did. A few specific, credible reviews near the buy decision do more than hundreds hidden at the bottom of the page.",
     placement: "Product page near the top, or the home page below the hero.",
     setup: ["Add your rating and review count", "Paste three of your best reviews", "Optional: link to all reviews"],
-    tier: "GROWTH",
     icon: "star",
   },
   {
@@ -127,7 +122,6 @@ const PROVEN: SectionDef[] = [
     why: "What shoppers see first frames the whole visit. Leading with your strongest promises lowers the guard before they even reach a product.",
     placement: "Header group, above your theme's header.",
     setup: ["Write up to three short messages", "Pick an icon for each", "Choose rotation speed"],
-    tier: "GROWTH",
     icon: "sparkle",
   },
   {
@@ -144,7 +138,6 @@ const PROVEN: SectionDef[] = [
     why: "Right before clicking Add to cart, shoppers look for reasons not to. Answering them on the spot keeps the momentum going.",
     placement: "Directly below Add to cart.",
     setup: ["Write up to four benefits", "Pick an icon for each", "Choose list, grid or row"],
-    tier: "FREE",
     icon: "check-circle",
   },
   {
@@ -161,7 +154,6 @@ const PROVEN: SectionDef[] = [
     why: "An explicit amount saved feels like money you'd lose by waiting. It's processed faster than comparing two prices yourself.",
     placement: "Right below the price.",
     setup: ["Pick a badge style", "Choose amount, percent or both", "Works with your compare-at prices"],
-    tier: "GROWTH",
     icon: "tag",
   },
   {
@@ -178,7 +170,6 @@ const PROVEN: SectionDef[] = [
     why: "Things that might run out feel more valuable. Shown only when it's true, it nudges without pressure.",
     placement: "Below the variant selector or Add to cart.",
     setup: ["Set the stock level that triggers it", "Edit the message", "Optional: the ‘cart isn't reserved’ note"],
-    tier: "GROWTH",
     icon: "fire",
   },
   {
@@ -195,7 +186,6 @@ const PROVEN: SectionDef[] = [
     why: "First-time buyers look for signs that paying is safe. Payment logos they know and use every day are the quickest signal there is.",
     placement: "Below Add to cart, or in the cart.",
     setup: ["Payment icons come from your store", "Add up to three trust points", "Choose compact or card style"],
-    tier: "FREE",
     icon: "lock",
   },
   {
@@ -212,7 +202,6 @@ const PROVEN: SectionDef[] = [
     why: "When many others chose a product, picking it feels less risky. Popularity is a shortcut shoppers use all the time.",
     placement: "Above the product title or next to the price.",
     setup: ["Write your badge text", "Pick a style and icon", "Only use real numbers"],
-    tier: "GROWTH",
     icon: "award",
   },
   {
@@ -229,7 +218,6 @@ const PROVEN: SectionDef[] = [
     why: "Seeing the per-item price drop makes the bigger bundle the obvious deal. The middle option labelled ‘Most popular’ becomes the default.",
     placement: "Replace or sit above the quantity selector.",
     setup: ["Set up to three quantity tiers", "Create the matching discount in Shopify", "Mark one tier ‘Most popular’"],
-    tier: "GROWTH",
     icon: "gift",
   },
   {
@@ -246,7 +234,6 @@ const PROVEN: SectionDef[] = [
     why: "The closer people are to a goal, the harder they push to reach it. A progress bar makes the goal visible, and the cheer rewards reaching it.",
     placement: "Cart page above the checkout button.",
     setup: ["Set your free-shipping threshold", "Edit the messages", "Choose the bar color"],
-    tier: "GROWTH",
     icon: "truck",
   },
   {
@@ -263,7 +250,6 @@ const PROVEN: SectionDef[] = [
     why: "Motion shows what photos can't (fit, texture, how it works) and keeps shoppers on the page longer.",
     placement: "Product page below the main product section.",
     setup: ["Upload a video or paste a YouTube link", "Add a heading and key points", "Choose video left or right"],
-    tier: "GROWTH",
     icon: "play",
   },
   {
@@ -280,7 +266,6 @@ const PROVEN: SectionDef[] = [
     why: "Pictures are recognised faster than category names are read. Fewer clicks to the right products means fewer people leaving.",
     placement: "Home page below the hero, or the top of collection pages.",
     setup: ["Pick up to six collections", "Choose cards, tiles or story bubbles", "Optional: show product counts"],
-    tier: "GROWTH",
     icon: "box",
   },
   {
@@ -297,7 +282,6 @@ const PROVEN: SectionDef[] = [
     why: "Pointing at a detail makes people look at it, and features explained in place are remembered far better than a spec list.",
     placement: "Product page below the main product section.",
     setup: ["Upload a product image", "Place up to four hotspots", "Write a title and text for each"],
-    tier: "GROWTH",
     icon: "eye",
   },
   {
@@ -314,7 +298,6 @@ const PROVEN: SectionDef[] = [
     why: "Suggesting the natural next item at the right moment makes adding it effortless. It also catches shoppers whose first choice is sold out.",
     placement: "Below Add to cart or the product description.",
     setup: ["Uses Shopify's product recommendations", "Or pick the products yourself", "Choose row or grid"],
-    tier: "GROWTH",
     icon: "cart",
   },
   {
@@ -331,7 +314,6 @@ const PROVEN: SectionDef[] = [
     why: "Showing a little and revealing more on demand keeps the page scannable, while every question still has an answer one tap away.",
     placement: "Below Add to cart or the product description.",
     setup: ["Write up to five rows", "Pick an icon for each", "Optionally use your product description"],
-    tier: "GROWTH",
     icon: "layers",
   },
   {
@@ -348,7 +330,6 @@ const PROVEN: SectionDef[] = [
     why: "A guarantee moves the risk from the buyer to you. Fewer shoppers walk away over a “what if it's not right?” doubt.",
     placement: "Directly below Add to cart, or in the cart.",
     setup: ["Set the number of days", "Write your promise", "Link your returns policy"],
-    tier: "FREE",
     icon: "shield",
   },
   {
@@ -365,7 +346,6 @@ const PROVEN: SectionDef[] = [
     why: "Shoppers who scroll to read reviews or details can buy the moment they're convinced, without scrolling back. Shown only then, it never covers the page for no reason.",
     placement: "Anywhere on the product page: it attaches itself to the bottom of the screen.",
     setup: ["Choose top or bottom on desktop", "Pick the button text", "It follows the chosen variant by itself"],
-    tier: "GROWTH",
     icon: "cart",
   },
   {
@@ -382,7 +362,6 @@ const PROVEN: SectionDef[] = [
     why: "A visible end time makes the offer feel scarce and gives a concrete reason to decide today. Use it only for sales that really end.",
     placement: "Below the price or above Add to cart; works as a full-width banner too.",
     setup: ["Set when your sale ends", "Write the message", "Choose banner, boxes or inline"],
-    tier: "GROWTH",
     icon: "clock",
   },
   {
@@ -402,7 +381,6 @@ const PROVEN: SectionDef[] = [
       "Write 2–4 short quality badges, or one value line",
       "Choose badges or a subtitle line",
     ],
-    tier: "FREE",
     icon: "award",
   },
   {
@@ -419,7 +397,6 @@ const PROVEN: SectionDef[] = [
     why: "People take in and remember ideas shown with pictures far better than plain text, and reasons specific to the product raise its perceived value more than generic promises.",
     placement: "Product page, below the buy box or the description. Also works on any page.",
     setup: ["Add 3 to 4 reasons with a title and a short text", "Add an image for each (or pick an icon)", "Optional: fold it into a dropdown on phones"],
-    tier: "FREE",
     icon: "star",
   },
   {
@@ -436,7 +413,6 @@ const PROVEN: SectionDef[] = [
     why: "Fresh news (“+121 new styles just added”) gives returning shoppers a reason to dig into the sale again, and a red sale colour signals a deal at a glance. A visible code and a clear button remove the “how do I get the discount?” friction.",
     placement: "At the top of your sale or category collection, or high on the home page. The compact strip fits right above the product grid.",
     setup: ["Write your headline and how many products are new in the sale", "Add your promo code and button link", "Optional: add a photo and a sale end date"],
-    tier: "FREE",
     icon: "tag",
   },
   {
@@ -457,7 +433,6 @@ const PROVEN: SectionDef[] = [
       "Pick the unit word: portion, pair, day, wash…",
       "Optional: compare the unit price of every size",
     ],
-    tier: "FREE",
     icon: "tag",
   },
   {
@@ -474,7 +449,6 @@ const PROVEN: SectionDef[] = [
     why: "Splitting the range by who it's for removes the products a shopper would never buy, so the right ones are found faster. Quick add lets shoppers who have already decided act at once instead of losing momentum on an extra page.",
     placement: "Home page below the hero, or the top of a collection page.",
     setup: ["Name up to three tabs and pick a collection for each", "Choose how many cards show on desktop and the photo shape", "Optional: star ratings, quick add and a View all link"],
-    tier: "GROWTH",
     icon: "users",
   },
   // Added 2026-12-02: built by the section builders from NEW_SECTIONS.md (JS types).
@@ -491,7 +465,6 @@ const PROVEN: SectionDef[] = [
     why: "New visitors don't know your shop yet. A high score from thousands of buyers, shown at the moment they decide, tells them others ordered here and were happy.",
     placement: "Directly below Add to cart. Or the floating tab, placed once (e.g. in the footer), to show on every page.",
     setup: ["Type in your rating and number of reviews", "Add up to three short reviews", "Choose badge, wide strip or floating tab"],
-    tier: "GROWTH",
     icon: "star",
   },
   {
@@ -507,7 +480,6 @@ const PROVEN: SectionDef[] = [
     why: "When many people chose something, it feels like the right choice. A large, real number is a shortcut to trust that shoppers take in at a glance.",
     placement: "Under the product title or directly below Add to cart.",
     setup: ["Write your claim with your real number", "Pick an icon and a style", "Optional: a different claim per product with a tag"],
-    tier: "FREE",
     icon: "users",
   },
   {
@@ -523,7 +495,6 @@ const PROVEN: SectionDef[] = [
     why: "If many others bought it, it must be good. A real, rounded number gives that signal without overselling, and it also works for pre-orders (“250+ already pre-ordered”).",
     placement: "Under the price or directly below Add to cart.",
     setup: ["Add each product's sales number (a tag like sold:1200)", "Set the rounding steps and the minimum to show", "Choose “bought” or “pre-ordered” wording"],
-    tier: "GROWTH",
     icon: "trend",
   },
   {
@@ -539,7 +510,6 @@ const PROVEN: SectionDef[] = [
     why: "Shoppers who recognise a TV show or a newspaper borrow its credibility. The product feels popular and established before they read a single word about it.",
     placement: "Home page below the hero, or on the product page below the buy button.",
     setup: ["Add up to six logos (or names)", "Optional: link each logo to the article", "Or use the single “As seen on TV” badge on tagged products"],
-    tier: "FREE",
     icon: "globe",
   },
   {
@@ -555,7 +525,6 @@ const PROVEN: SectionDef[] = [
     why: "An independent stamp answers “is this safe and as good as they say?” faster than any product description, especially for products people use on their body or in their home.",
     placement: "Below the price or directly below Add to cart.",
     setup: ["Upload your seal images and captions", "Explain in one sentence what each one checks", "Optional: show a seal only on products with a tag"],
-    tier: "FREE",
     icon: "shield",
   },
   {
@@ -571,7 +540,6 @@ const PROVEN: SectionDef[] = [
     why: "A product that won't come back is worth buying now. Because the label follows your own tags, it's always true, and shoppers can trust it.",
     placement: "Under the product title or just above Add to cart.",
     setup: ["Tag your limited products (e.g. limited, last-chance)", "Write the label and the line", "Optional: pick a collection for “Other limited pieces”"],
-    tier: "GROWTH",
     icon: "sparkle",
   },
   {
@@ -587,7 +555,6 @@ const PROVEN: SectionDef[] = [
     why: "“Free and today” beats waiting days for delivery. Shoppers who live near a store buy right away instead of comparing shipping costs.",
     placement: "Directly below Add to cart.",
     setup: ["Turn on local pick-up in Shopify (Settings → Shipping and delivery)", "Adjust the message", "Choose whether to list other stores"],
-    tier: "GROWTH",
     icon: "box",
   },
   {
@@ -603,7 +570,6 @@ const PROVEN: SectionDef[] = [
     why: "Sale shoppers want the best deals fast. Shortcuts by discount level get them to products they can buy in one tap, while the excitement is still there.",
     placement: "Home page right below the hero, or at the top of your sale collection.",
     setup: ["Write up to four tiles (e.g. 10% off, 30% off, 50% off, All deals)", "Link each tile to a collection", "Set the date the sale ends"],
-    tier: "FREE",
     icon: "tag",
   },
   {
@@ -619,7 +585,6 @@ const PROVEN: SectionDef[] = [
     why: "When people are unsure, they look to someone with real knowledge. A specialist with a name, a photo and a reason makes the choice feel checked by a pro.",
     placement: "Product page, right under Add to cart (one-line version) or below the description (card). The card also works on the home page.",
     setup: ["Add the expert's photo, name and credential", "Write their quote in their own words", "Pick the card or the one-line layout"],
-    tier: "FREE",
     icon: "award",
   },
   {
@@ -635,7 +600,6 @@ const PROVEN: SectionDef[] = [
     why: "Photos from real buyers show the product in real life and help shoppers picture themselves using it. Real customers work better than paid influencers.",
     placement: "Product page below the description, or the home and collection pages.",
     setup: ["Add up to 8 customer photos (with permission)", "Add their first name, stars and what they said", "Optional: link each photo to the product in it"],
-    tier: "GROWTH",
     icon: "users",
   },
   {
@@ -651,7 +615,6 @@ const PROVEN: SectionDef[] = [
     why: "Realistic expectations reduce uncertainty. When people can see the steps to the result, the product feels more valuable over time.",
     placement: "Product page below the description. Also works on landing pages.",
     setup: ["Add 3 to 5 milestones (when, what changes, one line)", "Keep the small print realistic", "Optional: a button to Add to cart"],
-    tier: "FREE",
     icon: "clock",
   },
   {
@@ -667,7 +630,6 @@ const PROVEN: SectionDef[] = [
     why: "Seeing exactly what's included makes the product concrete and removes the 'what do I actually get?' question. Clear contents raise how much the bundle feels worth.",
     placement: "Product page, below the buy box or the description.",
     setup: ["List the items with quantity and purpose", "Optional: add pictures and a photo of everything"],
-    tier: "FREE",
     icon: "box",
   },
   {
@@ -683,7 +645,6 @@ const PROVEN: SectionDef[] = [
     why: "Knowing a product is easy to use and lasts when cared for makes the price feel worth it and removes a quiet reason to hesitate.",
     placement: "Product page, after the product details or below Add to cart.",
     setup: ["Add 3 to 5 steps with an icon and a short line", "Choose steps or a how-to-use row"],
-    tier: "FREE",
     icon: "sparkle",
   },
   {
@@ -699,7 +660,6 @@ const PROVEN: SectionDef[] = [
     why: "Readers skim. A short summary and a clear next step keep them on the page and lead them from reading to the product.",
     placement: "Top of the blog post template. Also works on info pages.",
     setup: ["Write 3 to 5 key points, or let it take them from the article", "Pick up to 3 products from the article", "Turn reading time and jump links on or off"],
-    tier: "GROWTH",
     icon: "layers",
   },
   {
@@ -715,7 +675,6 @@ const PROVEN: SectionDef[] = [
     why: "A quick visual scale is easier to judge than a paragraph. Shoppers see straight away whether this one matches what they need.",
     placement: "Product page, under the title or price, or below the size and colour pickers.",
     setup: ["Name up to 4 scales and set their level", "Pick a style: segments, slider, dots or drops"],
-    tier: "FREE",
     icon: "trend",
   },
   {
@@ -731,7 +690,6 @@ const PROVEN: SectionDef[] = [
     why: "Shoppers get the answer exactly where the question comes up, without leaving the page to look for it.",
     placement: "Product page, under the price or Add to cart. Also above collection grids.",
     setup: ["Add 2 to 5 terms with a short explanation", "Choose tap, or hover on desktop", "Pick a row or a stacked list"],
-    tier: "FREE",
     icon: "chat",
   },
   {
@@ -747,7 +705,6 @@ const PROVEN: SectionDef[] = [
     why: "Choosing between sizes, packs or firmness levels is hard without guidance. One plain line on who each option suits turns a guess into a confident choice.",
     placement: "Directly below the variant picker or quantity selector.",
     setup: ["Name the option to explain (Size, Pack, Firmness…)", "Write one “best for” line per option", "Optional: tag your most popular option"],
-    tier: "FREE",
     icon: "layers",
   },
   {
@@ -763,7 +720,6 @@ const PROVEN: SectionDef[] = [
     why: "People buy when they can picture the product solving their problem. Letting them pick their situation makes the benefit personal and easy to see.",
     placement: "Below the product details, or right under the description.",
     setup: ["Ask the question (“How do you sleep?”)", "Add 2–5 situations with a photo and 2–3 points", "Optional: a badge on the photo and a linked option"],
-    tier: "GROWTH",
     icon: "users",
   },
   {
@@ -779,7 +735,6 @@ const PROVEN: SectionDef[] = [
     why: "A clear, instant answer to “will it work with mine?” removes the main reason to hesitate, and a short “why it fits” list backs it up.",
     placement: "Near Add to cart, in the first view of the product.",
     setup: ["List the compatible models (or use product tags fits:…)", "Write three “why it fits” reasons", "Set where “find the right one” links to"],
-    tier: "GROWTH",
     icon: "check-circle",
   },
   {
@@ -795,7 +750,6 @@ const PROVEN: SectionDef[] = [
     why: "Size doubt is the top reason to leave a clothing product page. A quick answer from your own measurements is easier than reading a table.",
     placement: "Directly below the size selector.",
     setup: ["Enter your size ranges (height and weight per size)", "Paste your size chart", "Choose whether the result selects the size"],
-    tier: "GROWTH",
     icon: "ruler",
   },
   {
@@ -811,7 +765,6 @@ const PROVEN: SectionDef[] = [
     why: "A visible saving plus “cancel anytime” makes subscribing feel like a good deal with no commitment, which raises the value of every customer.",
     placement: "Above Add to cart, on products with a subscription plan.",
     setup: ["Have a subscription plan on the product (subscription app)", "Write the “best for” lines", "Choose which option is selected first"],
-    tier: "GROWTH",
     icon: "return",
   },
   {
@@ -827,7 +780,6 @@ const PROVEN: SectionDef[] = [
     why: "Something free feels like a reward far bigger than its price. A visible goal with a picture of the gift makes adding one more item feel worth it.",
     placement: "Cart page above the checkout button, or on the product page under Add to cart as a teaser.",
     setup: ["Set the amount that unlocks the gift", "Choose the gift product and the options shoppers can pick", "Save: the app makes the gift free at checkout"],
-    tier: "GROWTH",
     icon: "gift",
   },
   {
@@ -843,7 +795,6 @@ const PROVEN: SectionDef[] = [
     why: "Seeing the money saved just before paying confirms the choice. Shoppers feel smart about the order and have fewer second thoughts.",
     placement: "Cart page above the checkout button.",
     setup: ["Edit the savings message", "Choose what counts: sale prices, discounts or both", "Optional: show the breakdown"],
-    tier: "GROWTH",
     icon: "tag",
   },
   {
@@ -859,7 +810,6 @@ const PROVEN: SectionDef[] = [
     why: "“Later” often turns into never. A clear time frame turns a full cart into a finished order, while the shopper still wants the items.",
     placement: "Cart page, at the top above the products or right above the checkout button.",
     setup: ["Choose timer or note", "Set the minutes and the texts", "Pick the bar colour"],
-    tier: "GROWTH",
     icon: "clock",
   },
   {
@@ -875,7 +825,6 @@ const PROVEN: SectionDef[] = [
     why: "An empty code field sends shoppers off to hunt for a discount, and some never come back. Giving them the active code keeps them in the checkout flow.",
     placement: "Cart page above the checkout button, or on the product page below the price.",
     setup: ["Enter an active discount code", "Write the offer in a few words", "Optional: set the date the campaign ends"],
-    tier: "FREE",
     icon: "copy",
   },
   {
@@ -891,7 +840,6 @@ const PROVEN: SectionDef[] = [
     why: "Shoppers hesitate when a wrong choice might cost them money. Knowing they can send it back for free makes saying yes much easier.",
     placement: "Cart page above the checkout button, or on the product page below Add to cart.",
     setup: ["Enter your return window", "Edit the 3 return steps", "Link your returns policy"],
-    tier: "FREE",
     icon: "return",
   },
   {
@@ -907,7 +855,6 @@ const PROVEN: SectionDef[] = [
     why: "A visible saving on the next unit makes “one more” feel like money saved, not money spent.",
     placement: "Product page below the price or right above Add to cart. Also works on the cart page.",
     setup: ["Choose the offer type and value", "Optional: limit it to products with a tag", "Save: the app applies the discount at checkout"],
-    tier: "GROWTH",
     icon: "plus",
   },
   {
@@ -923,7 +870,6 @@ const PROVEN: SectionDef[] = [
     why: "A side cart that slides in can feel like a detour. A centred confirmation with two clear buttons removes the guesswork, and the quantity selector makes adding a second one a single tap.",
     placement: "Anywhere on the product or collection page. It stays invisible until something is added to the cart.",
     setup: ["Write the headline and the cheering line", "Choose where the main button goes: checkout or cart", "Optional: up to 3 small add-ons (off by default)"],
-    tier: "GROWTH",
     icon: "cart",
   },
   {
@@ -939,7 +885,6 @@ const PROVEN: SectionDef[] = [
     why: "Right after buying, people look for proof they chose well. A warm word at that moment confirms the decision, so fewer shoppers hesitate or remove the item later.",
     placement: "Anywhere on the product page: the message places itself above or below your theme's Add to cart button.",
     setup: ["Write the message (logged-in customers can see their first name)", "Pick an animation: tick, confetti or bounce", "Choose how long the theme's cart waits so the message is seen"],
-    tier: "FREE",
     icon: "sparkle",
   },
   {
@@ -955,7 +900,6 @@ const PROVEN: SectionDef[] = [
     why: "Shoppers who are leaving often just haven't found the right product yet. Your bestsellers, the products other customers already chose, give them a safe place to start.",
     placement: "Add it to your product, collection and home page templates. On desktop it opens when the mouse heads for the tabs, on phones after a minute.",
     setup: ["Pick your bestsellers collection", "Write the headline", "Choose the wait on phones (60 seconds won)"],
-    tier: "GROWTH",
     icon: "return",
   },
   {
@@ -971,7 +915,6 @@ const PROVEN: SectionDef[] = [
     why: "A shopper who clicked a partner or newsletter link wants proof the offer is real. Confirming it at once removes that doubt, so they shop with the reward in mind.",
     placement: "Header group, above or below your announcement bar. It shows only to shoppers who came with a code.",
     setup: ["List your codes and what they give (SAVE15 = 15% off)", "Choose a top banner or a small message", "Optional: a link parameter your partners use"],
-    tier: "FREE",
     icon: "tag",
   },
   {
@@ -987,7 +930,6 @@ const PROVEN: SectionDef[] = [
     why: "Being greeted by name feels like a shop that remembers you. That warmth makes returning customers feel at home and more willing to buy again.",
     placement: "Header group, above your theme's header. Only the customer's first name is used.",
     setup: ["Write the greeting with {first_name}", "Optional: a link, e.g. to new arrivals", "Choose a slim strip or a small message"],
-    tier: "FREE",
     icon: "heart",
   },
   {
@@ -1003,7 +945,6 @@ const PROVEN: SectionDef[] = [
     why: "On long product pages, shoppers scroll past the part they need or lose the buy button. A sticky menu takes them straight to the answer and back up again, so they keep moving toward buying.",
     placement: "Product page, right below the buy box. The links are found from your page's headings.",
     setup: ["Keep automatic links, or list your own", "Choose the sticky bar position on phones", "Turn the back-to-top button on or off"],
-    tier: "FREE",
     icon: "layers",
   },
   {
@@ -1019,7 +960,6 @@ const PROVEN: SectionDef[] = [
     why: "A shopper who hits “sold out” has already decided to buy. Offering a close, available alternative at that exact moment keeps the decision alive instead of sending them back to search, or to another shop.",
     placement: "Directly below Add to cart. It stays hidden until the selected option is sold out.",
     setup: ["Nothing to set up: uses Shopify's similar products", "Or pick a collection to suggest from", "Choose how many products to show (two won in testing)"],
-    tier: "GROWTH",
     icon: "search",
   },
   {
@@ -1035,7 +975,6 @@ const PROVEN: SectionDef[] = [
     why: "Most shoppers look at several products before they buy. Showing the ones they already viewed closes the loop without making them remember names or hit the back button.",
     placement: "Product page below the recommendations. Also works on the cart, collection and home page.",
     setup: ["Add it to your product page: it remembers what shoppers view there, on their own device", "Choose how many products to show", "Pick a swipeable row or a grid"],
-    tier: "FREE",
     icon: "clock",
   },
   {
@@ -1051,7 +990,6 @@ const PROVEN: SectionDef[] = [
     why: "Seeing products styled together makes the set easy to picture, and buying all of it in one go is easier than hunting for each piece. It works best on product and collection pages; on the home page it lost in testing.",
     placement: "Product page below the product, or the button display right below Add to cart. Also on collection pages.",
     setup: ["Upload a styled photo", "Pick up to 6 products and place their dots", "Choose the photo section or the button"],
-    tier: "GROWTH",
     icon: "eye",
   },
   {
@@ -1067,7 +1005,6 @@ const PROVEN: SectionDef[] = [
     why: "Many shoppers know their problem, not the product name. One clear question narrows a big catalogue to a few good options, so they decide faster and with more confidence.",
     placement: "Home page right below the hero. Also at the top of collection pages or on a landing page.",
     setup: ["Write up to 6 goals and link each to a collection", "Or switch to the quiz: questions, answers and results", "Optional: add products to each quiz result"],
-    tier: "GROWTH",
     icon: "wand",
   },
   {
@@ -1083,7 +1020,6 @@ const PROVEN: SectionDef[] = [
     why: "One generic banner makes everyone scroll and search. Showing the main options side by side, with who each one is for, lets shoppers go straight to the one that fits them.",
     placement: "Home page directly below the hero, or instead of it. Also at the top of collection pages.",
     setup: ["Add 2-3 panels with a photo and headline", "Pick the product or collection each panel opens", "Choose text on the photo or below it"],
-    tier: "FREE",
     icon: "layers",
   },
 ];

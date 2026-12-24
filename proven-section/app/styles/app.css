@@ -109,7 +109,7 @@
 }
 /* Section only (home): no phone, so a short stage. */
 .pv-card__stage:not(.is-page) {
-  padding: 50px 16px 22px;
+  padding: 46px 16px 16px;
 }
 .pv-thumbstage {
   display: flex;
@@ -395,6 +395,10 @@
   .pv-kpi__bars.is-xs {
     --bw: 3px;
     --gap: 2px;
+  }
+  /* Many tests: room for the whole "typical revenue lift". */
+  .pv-kpi__bars.is-xs {
+    --gap: 1px;
   }
 }
 @container (max-width: 230px) {
