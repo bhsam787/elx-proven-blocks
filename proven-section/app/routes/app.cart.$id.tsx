@@ -10,16 +10,17 @@ import {
   renameDrawer,
   saveDraft,
   shopIdOf,
-  shopLanguages,
   storeProducts,
   unpublishDrawer,
 } from "../services/cart.server";
+import { shopLanguages } from "../services/locales.server";
 import type { Block, CartDesign } from "../../packages/cart-core/src/types";
 import { applyPhoneBlock, applyPhoneView, forDevice, mergeOver, phoneCount, resetPhone } from "../../packages/cart-core/src/phone";
 import { blockName, changedSincePublish, locateBlock, stableJson, updateBlock } from "../cart/design";
 import { foreignTexts, hasGoal, withGoalToken } from "../../packages/cart-core/src/moneyCheck";
 import { useHistory } from "../cart/useHistory";
 import { describeChange } from "../cart/guide";
+import { PreviewLanguageNote, PreviewLanguageSelect, usePreviewLanguage } from "../components/PreviewLanguage";
 import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } from "../components/ElxGuide";
 import { BlockList } from "../cart/BlockList";
 import { BlockContent, BlockDesign, HeaderContent, HeaderDesign } from "../cart/BlockForm";
@@ -433,7 +434,14 @@ export default function CartEditor() {
       `tr:${locale}:${key}`,
     );
 
-  const previewLocale = tab === "translations" && trLocale ? trLocale : undefined;
+  const previewLang = usePreviewLanguage({
+    languages: data.languages,
+    editing: tab === "translations" ? "translation" : tab === "blocks" ? "main" : null,
+    locale: trLocale,
+    onLocale: setTrLocale,
+    edited: design,
+  });
+  const previewLocale = previewLang.shown || undefined;
   const highlight = hovered;
   const preview = (fit: "pane" | "card", extra: { selected?: string | null; device?: PreviewDevice } = {}) => {
     const shown = extra.device ?? (fit === "card" ? "phone" : device);
@@ -695,8 +703,8 @@ export default function CartEditor() {
                   value={device}
                   onValue={(next) => setDevice(next as PreviewDevice)}
                   options={[
-                    { value: "desktop", icon: "desktop", title: "Desktop", label: <span className="pve-lbl">Desktop</span> },
-                    { value: "phone", icon: "mobile", title: "Phone", label: <span className="pve-lbl">Phone</span> },
+                    { value: "desktop", icon: "desktop", title: "Desktop", label: "Desktop" },
+                    { value: "phone", icon: "mobile", title: "Phone", label: "Phone" },
                   ]}
                 />
                 <Segmented
@@ -705,12 +713,22 @@ export default function CartEditor() {
                   value={selecting ? "select" : "preview"}
                   onValue={(next) => setSelecting(next === "select")}
                   options={[
-                    { value: "preview", icon: "view", title: "Preview: use it like a shopper", label: <span className="pve-lbl">Preview</span> },
-                    { value: "select", icon: "cursor", title: "Select: click a part of the drawer to edit it", label: <span className="pve-lbl">Select</span> },
+                    { value: "preview", icon: "view", title: "Preview: use it like a shopper", label: "Preview" },
+                    { value: "select", icon: "cursor", title: "Select: click a part of the drawer to edit it", label: "Select" },
                   ]}
                 />
-                <PolarisSwitch label="Empty cart" checked={empty} onValue={setEmpty} />
+                <div className="pve-preview__what">
+                  <PreviewLanguageSelect languages={data.languages} shown={previewLang.shown} onPick={previewLang.pick} />
+                  <PolarisSwitch label="Empty cart" checked={empty} onValue={setEmpty} />
+                </div>
               </div>
+              <PreviewLanguageNote
+                languages={data.languages}
+                shown={previewLang.shown}
+                thing="drawer"
+                page={false}
+                action={tab !== "translations" && <s-button onClick={() => setTab("translations")}>Translate texts</s-button>}
+              />
               <div className="pve-preview__view">
                 <div className="pv-eguide-wrap" ref={guideWrap}>
                   {preview("pane")}
@@ -722,9 +740,7 @@ export default function CartEditor() {
                 <s-text color="subdued">
                   {selecting
                     ? "Click a part of the drawer to edit it."
-                    : previewLocale
-                      ? `Preview in ${data.languages.find((language) => language.locale === previewLocale)?.name ?? previewLocale}.`
-                      : "Hover a block or a setting to see it outlined."}
+                    : "Hover a block or a setting to see it outlined."}
                 </s-text>
               </div>
             </section>

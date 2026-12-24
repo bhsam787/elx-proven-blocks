@@ -6,6 +6,7 @@ import { CssCodeEditor, type CssEditorHandle, type CssVocabulary, type EditorThe
 import type { CssProblem } from "../../css/cssTools";
 import type { CatalogProduct } from "../lib";
 import { StorePagePreview } from "../StorePagePreview";
+import { usePreviewLanguageClicks } from "../../components/PreviewLanguage";
 import { countMatches, layersOf, type Layer } from "./selectors";
 
 const THEME_KEY = "elx-proven:css-theme";
@@ -57,6 +58,9 @@ export function BundleCssPanel({
 }) {
   const [draft, setDraft] = useState(value || STARTER);
   const [problems, setProblems] = useState<CssProblem[]>([]);
+  // The language switcher in the preview's store header (an unknown or main language = the main texts).
+  const [locale, setLocale] = useState("");
+  usePreviewLanguageClicks(setLocale);
   const [theme, setTheme] = useState<EditorTheme>("light");
   const [mode, setMode] = useState<"preview" | "select">("select");
   const [picked, setPicked] = useState<{ layers: Layer[]; index: number; scope: "all" | "one" } | null>(null);
@@ -337,6 +341,7 @@ export function BundleCssPanel({
             device={device}
             moneyFormat={moneyFormat}
             currency={currency}
+            locale={locale || undefined}
             highlight={null}
             title="Bundle on your product page"
           />

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DevicePreview, type Device } from "../components/DevicePreview";
 import { PolarisSelect, Segmented } from "./SettingsForm";
 
@@ -14,6 +14,8 @@ export function ProductPreviewPane({
   products,
   productId,
   onProduct,
+  language,
+  note,
 }: {
   html: string;
   title: string;
@@ -21,6 +23,9 @@ export function ProductPreviewPane({
   products: { id: string; title: string }[];
   productId?: string;
   onProduct: (id: string) => void;
+  /** Language select, and what the shown language means (PreviewLanguage.tsx). */
+  language?: ReactNode;
+  note?: ReactNode;
 }) {
   const [device, setDevice] = useState<Device>("desktop");
   const pane = useRef<HTMLDivElement>(null);
@@ -60,6 +65,7 @@ export function ProductPreviewPane({
             { value: "mobile", icon: "mobile", label: "Mobile" },
           ]}
         />
+        {language}
         {products.length > 1 && (
           <div className="pvpe__pick">
             <PolarisSelect
@@ -72,6 +78,7 @@ export function ProductPreviewPane({
           </div>
         )}
       </div>
+      {note}
       {!products.length && <s-banner tone="info">No {noun} picked yet: the preview shows a sample {noun}.</s-banner>}
       <DevicePreview html={html} device={device} title={title} live />
     </div>

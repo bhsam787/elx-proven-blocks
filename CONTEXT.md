@@ -492,6 +492,11 @@ https://{shop}/admin/themes/current/editor?template=…&addAppBlockId={apiKey}/p
   - No internal dashboard yet (user: later).
   - Webhooks (`app/uninstalled`, `app/scopes_update`, compliance topics) were never subscribed; now in `shopify.app.toml`, live after the next deploy. A second dev app (Sam, nabin) only deletes its own sessions on uninstall or redact, never the shared shop data.
   - App Store listing text and feature image carry no numbers any more (requirements 4.3.3, 4.3.4). Keep it that way, screenshots too.
+- 2026-12-24: **Working language switcher in every editor preview (user).** The store header's "English ⌄" is a real dropdown (all store languages, also when the theme hides its own; "DE" on phones), plus a language select in the preview bar (also for "Section only", "Bundle only" and the cart drawer, which have no header). Section, Custom data, bundle and cart editors share `app/components/PreviewLanguage.tsx` (`usePreviewLanguage`, select, note); both CSS studios follow the header dropdown.
+  - Rule: the preview always shows the language being edited. Translations tab open or typing there = that language, live; editing on Content / Offer / Blocks = back to the main language; picking a language in the preview also sets it in the Translations tab. The note says "N of M texts translated" and that only the section or bundle changes: product titles and theme texts stay in the main language in previews (would need `read_translations`).
+  - `storeContext` now carries `languages`; `previewDocument` / `/app/api/preview` / `/app/api/bundle-page` take `locale` ("" = main; left out = no working switcher). Settings are sent already translated. `<html lang>` and `request.locale` follow. The bundle's built-in German words come from `app/bundles/words.server.ts`.
+  - Preview bars of the section, bundle and cart editors (user): never drop the button words to save room. State, page, language and product are one group (`.pve-preview__what`) that wraps to a second row only when it doesn't fit; no measuring, no `data-compact` any more.
+  - Gotcha: never import files from `extensions/` in browser code; the dev server answers 404 and the whole page stays unhydrated.
 
 ## Open issues / next steps
 

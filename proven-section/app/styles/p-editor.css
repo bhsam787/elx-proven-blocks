@@ -435,31 +435,23 @@
 .pve .pv-eguide-wrap {
   overflow: visible;
 }
-/* Cart drawer and bundle editors: toolbar words go on smaller screens. */
-@media (max-width: 1180px) {
-  .pve-lbl:not(.pve-lbl--1):not(.pve-lbl--2) {
-    display: none;
-  }
-}
-/* Preview bar: one line. Labels stay while they fit; the editor measures the bar and
-   sets data-compact: 1 drops Desktop/Mobile words, 2 also Preview/Select (and may wrap). */
-.pve-preview__bar[data-compact] {
-  flex-wrap: nowrap;
-}
-.pve-preview__bar[data-compact="2"] {
+/* Preview bar (all editors): the buttons keep their words. What the preview shows (state,
+   page, language, product) is one group: it moves to a second row only when it doesn't fit. */
+.pve-preview__what {
+  display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
 }
-.pve-preview__bar[data-compact="1"] .pve-lbl--1,
-.pve-preview__bar[data-compact="2"] .pve-lbl {
+.pve-preview__what:empty {
   display: none;
 }
-/* View choices on the left, store actions (real menu, refresh) on the right. */
+/* Store actions (real menu, refresh): right after the view choices, so a second row is left-aligned too. */
 .pve-preview__end {
   display: flex;
   flex: none;
   align-items: center;
   gap: 4px;
-  margin-left: auto;
 }
 
 /* Device frames in the editor: neutral Polaris greys. */
@@ -965,3 +957,9 @@
 .pve-combo__option[aria-selected="true"] { font-weight: 600; }
 .pve-combo__note { margin: 0; padding: 8px; color: #616161; }
 .pvpe__ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+
+/* Preview language (components/PreviewLanguage.tsx) */
+.pve-preview__lang { width: 128px; flex: none; }
+.pve-preview__note--lang { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.pve-preview__note--lang > span { flex: 1 1 260px; min-width: 0; }
+.pvpe__bar { flex-wrap: wrap; }

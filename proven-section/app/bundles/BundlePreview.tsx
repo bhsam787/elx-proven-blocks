@@ -20,6 +20,8 @@ export interface BundlePreviewProps {
   currency: string;
   variant?: string;
   locale?: string;
+  /** The widget's built-in words in that language (English when left out). */
+  words?: Record<string, string>;
   interactive?: boolean;
   highlight?: string | null;
   /** Mount only once scrolled near (gallery cards). */
@@ -38,6 +40,7 @@ export function BundlePreview({
   currency,
   variant,
   locale,
+  words,
   interactive = false,
   highlight = null,
   lazy = false,
@@ -78,6 +81,7 @@ export function BundlePreview({
         variant: variant ?? "main",
         interactive,
         highlight,
+        words,
       }
     : null;
 

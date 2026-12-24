@@ -412,6 +412,9 @@ export function sampleContext(overrides = {}) {
   return {
     /** Sample data (not the merchant's store): previews may fill in media. */
     isSample: !overrides.product && !overrides.shopName,
+    /** The store's languages: [{ locale, name, primary }] (set by storeContext).
+     * @type {import("../utils/languages").ShopLanguage[]} */
+    languages: [],
     description: store.description,
     option: store.product.option,
     shop: {
@@ -652,7 +655,17 @@ a{color:inherit}
 .plp__filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
 .demo-switch{display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;padding:0 6px}
 .demo-head__icons{align-items:center}
-@media (max-width:749px){.demo-switch{display:none}.plp__bar .demo-switch{display:inline-flex}}
+@media (max-width:749px){.demo-switch{display:none}.plp__bar .demo-switch,.demo-lang .demo-switch{display:inline-flex}}
+.demo-lang{position:relative}
+.demo-lang summary{min-height:36px;border-radius:6px;cursor:pointer;list-style:none;user-select:none}
+.demo-lang summary::-webkit-details-marker{display:none}
+.demo-lang summary:hover{text-decoration:underline;text-underline-offset:3px}
+.demo-lang__code{display:none}
+.demo-lang__menu{position:absolute;z-index:60;top:calc(100% + 6px);right:0;display:grid;min-width:160px;max-height:260px;overflow:auto;padding:6px;border:1px solid #e3e3e3;border-radius:10px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.demo-lang__menu button{padding:9px 12px;border:0;border-radius:6px;background:none;color:#1c1b1f;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.demo-lang__menu button:hover{background:#f3f3f1}
+.demo-lang__menu button[aria-current]{font-weight:700}
+@media (max-width:749px){.demo-lang__name{display:none}.demo-lang__code{display:inline}}
 .home__hero{display:grid;align-items:end;min-height:300px;padding:32px;border-radius:14px;background:#2b2a2e center/cover no-repeat;color:#fff}
 .home__hero>div{display:grid;gap:10px;justify-items:start;max-width:420px}
 .home__hero small{text-transform:uppercase;letter-spacing:.12em;font-size:12px}
@@ -1047,13 +1060,26 @@ const CHEVRON = '<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true
 /** Country/currency and language switchers, when the theme shows them in its header. */
 function headerSwitchers(context) {
   const on = context.theme?.switchers;
-  if (!on?.country && !on?.language) return "";
   const currency = context.shop?.currency ?? "USD";
   const parts = [];
-  if (on.country) parts.push(`<span class="demo-switch">${esc(currency)} ${esc(CURRENCY_SIGNS[currency] ?? "")}${CHEVRON}</span>`);
-  if (on.language) parts.push(`<span class="demo-switch">English${CHEVRON}</span>`);
+  if (on?.country) parts.push(`<span class="demo-switch">${esc(currency)} ${esc(CURRENCY_SIGNS[currency] ?? "")}${CHEVRON}</span>`);
+  const languages = context.languages ?? [];
+  const current = languages.find((item) => item.locale === context.request.locale.iso_code) ?? languages.find((item) => item.primary);
+  // The editors' previews: a working switcher, also when the theme hides its own.
+  if (context.languageMenu && current && languages.length > 1) parts.push(languageMenu(languages, current));
+  else if (on?.language) parts.push(`<span class="demo-switch">${esc(current?.name ?? "English")}${CHEVRON}</span>`);
   return parts.join("");
 }
+
+function languageMenu(languages, current) {
+  const items = languages
+    .map((item) => `<button type="button" data-demo-lang="${esc(item.locale)}"${item === current ? ' aria-current="true"' : ""}>${esc(item.name)}</button>`)
+    .join("");
+  return `<details class="demo-lang"><summary class="demo-switch" aria-label="Language: ${esc(current.name)}"><span class="demo-lang__name">${esc(current.name)}</span><span class="demo-lang__code">${esc(current.locale.split("-")[0].toUpperCase())}</span>${CHEVRON}</summary><div class="demo-lang__menu">${items}</div></details>`;
+}
+
+/** Tells the editor which language was picked: it re-renders the preview (PREVIEW_LANGUAGE_MESSAGE in utils/languages.ts, components/PreviewLanguage.tsx). */
+const LANGUAGE_SCRIPT = `<script>document.addEventListener("click",function(e){var t=e.target.closest?e.target:null,b=t&&t.closest("[data-demo-lang]"),d=document.querySelector(".demo-lang");if(b){parent.postMessage({type:"elx:preview-language",locale:b.getAttribute("data-demo-lang")},location.origin==="null"?"*":location.origin);d.open=false}else if(d&&d.open&&!(t&&t.closest(".demo-lang")))d.open=false},true);document.addEventListener("keydown",function(e){var d=document.querySelector(".demo-lang");if(e.key==="Escape"&&d)d.open=false})</script>`;
 
 const PAGE_FOOT = (context) =>
   `<footer class="demo-foot"><div class="demo-foot__in"><span class="demo-logo demo-logo--sm">${esc(context.shop.name)}</span><span>${
@@ -1074,10 +1100,10 @@ const CART_DRAWER = `<div class="demo-drawer cart-drawer" id="CartDrawer" hidden
  */
 /**
  * @param {string} handle
- * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, page?: string, highlight?: boolean, assetBase?: string, css?: string, interactive?: boolean, thumb?: boolean, state?: string, raw?: { html: string, asset: string } | null }} [options]
+ * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, page?: string, highlight?: boolean, assetBase?: string, css?: string, interactive?: boolean, thumb?: boolean, state?: string, locale?: string, raw?: { html: string, asset: string } | null }} [options]
  *   css: the widget's custom CSS, already scoped to data-ps-widget="PREVIEW".
  */
-export async function previewDocument(handle, { settings = {}, context: given = sampleContext(), stage: givenStage = "product", page = "", highlight = false, assetBase = "/", css = "", interactive = false, thumb = false, state = "", raw = null } = {}) {
+export async function previewDocument(handle, { settings = {}, context: given = sampleContext(), stage: givenStage = "product", page = "", highlight = false, assetBase = "/", css = "", interactive = false, thumb = false, state = "", locale, raw = null } = {}) {
   // `page`: preview on another page type (editor's page picker). Like the
   // storefront, pages other than product pages have no product.
   let context = given;
@@ -1093,6 +1119,11 @@ export async function previewDocument(handle, { settings = {}, context: given = 
       request: { ...given.request, page_type: page },
     };
   }
+  // The page's language, like the storefront's request.locale; `locale` given = the header's switcher works.
+  const languages = context.languages ?? [];
+  const language = languages.find((item) => item.locale === locale) ?? languages.find((item) => item.primary);
+  const iso = language?.locale ?? "en";
+  context = { ...context, languageMenu: locale !== undefined, request: { ...context.request, locale: { iso_code: iso } } };
   // `raw`: ready-made block HTML plus one extension asset (ELX Bundles: the storefront widget on the store's page).
   // A page section's own demo: the page it belongs on, with the page around it.
   if (stage === "section") stage = PAGE_STAGES[ownPage(handle, "section")];
@@ -1149,7 +1180,7 @@ export async function previewDocument(handle, { settings = {}, context: given = 
   const previewJson = absolute(data);
   const demo = interactive ? `<script>window.PS_DEMO=${absolute(JSON.stringify(demoData(given)).replace(/</g, "\\u003c"))};</script><script>${readDemoRuntime()}</script>` : STORE_FETCH_STUB;
   const theme = themeStyleCss(context.theme);
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1">${theme.head}<style>${STAGE_CSS}${theme.css}</style><style>${assetCss}</style></head><body class="${interactive ? "is-demo" : ""}">${body}<script>window.PS_PREVIEW_DATA=${previewJson};${state ? `window.PS_PREVIEW_STATE=${JSON.stringify(String(state))};` : ""}</script>${demo}<script>${js}</script></body></html>`;
+  return `<!doctype html><html lang="${esc(iso)}"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1">${theme.head}<style>${STAGE_CSS}${theme.css}</style><style>${assetCss}</style></head><body class="${interactive ? "is-demo" : ""}">${body}<script>window.PS_PREVIEW_DATA=${previewJson};${state ? `window.PS_PREVIEW_STATE=${JSON.stringify(String(state))};` : ""}</script>${demo}${context.languageMenu ? LANGUAGE_SCRIPT : ""}<script>${js}</script></body></html>`;
 }
 
 /** The demo store's catalog and cart for the runtime (app/preview/demo-store.js). */
