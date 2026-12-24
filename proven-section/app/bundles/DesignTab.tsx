@@ -242,7 +242,7 @@ export function DesignTab({
   onHoverPart: (selector: string | null) => void;
   device: "desktop" | "phone";
   onDevice: (device: "desktop" | "phone") => void;
-  /** A live preview of this bundle in one layout, for the layout tiles (else the drawn pictures). */
+  /** A sample bundle in one layout, for the layout tiles (else the drawn pictures). */
   thumb?: (layout: BundleDesign["layout"]) => ReactNode;
 }) {
   const design = bundle.design;

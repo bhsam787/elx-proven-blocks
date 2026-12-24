@@ -96,7 +96,7 @@ async function uniqueName(shopId: string, wanted: string) {
   return `${wanted} ${Date.now()}`;
 }
 
-/** A new drawer from a template id, "blank", or "canvas" (a blank drawer with a canvas block). */
+/** A new drawer from a template id, "blank" (no blocks), or "canvas" (the basics with a canvas block). */
 export async function createDrawer(shopId: string, start: string, name?: string) {
   const { design, name: startName, template } = startDesign(start);
   const id = newId();

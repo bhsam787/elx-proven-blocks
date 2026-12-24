@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
-import { Link, redirect, useFetcher, useLoaderData, useNavigation } from "react-router";
+import { Link, redirect, useFetcher, useLoaderData, useNavigation, useRevalidator } from "react-router";
 import { authenticate } from "../shopify.server";
 import {
   createDrawer,
@@ -19,6 +19,7 @@ import {
 import { cartTemplates, changedSincePublish } from "../cart/design";
 import { FEATURE_LABELS, StartChoices, TemplateCard, templateFeatures, type Feature, type TemplateItem } from "../components/cart-gallery";
 import { ElxBot } from "../components/ElxBot";
+import { Step, Steps, stepStates } from "../components/Steps";
 import { Ago } from "../cart/Ago";
 import { PolarisField } from "../widgets/SettingsForm";
 
@@ -115,9 +116,129 @@ function Sparkle({ className }: { className: string }) {
   );
 }
 
-function StatusCard({ data }: { data: Data }) {
+/** What the merchant sees in the theme editor: the switch, then Save. */
+function EmbedPicture() {
+  return (
+    <div className="pvc-embedpic" aria-hidden="true">
+      <div className="pvc-embedpic__bar">
+        <span>Theme editor</span>
+        <b>
+          <i>3</i>Save
+        </b>
+      </div>
+      <div className="pvc-embedpic__body">
+        <strong>App embeds</strong>
+        <div className="pvc-embedpic__row">
+          <span>
+            ELX Cart Drawer
+            <small>Cart drawer for your store</small>
+          </span>
+          <i className="pvc-embedpic__n">2</i>
+          <em />
+        </div>
+        <div className="pvc-embedpic__row is-other">
+          <span>
+            <u />
+          </span>
+          <em />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Until the drawer shows on the store: what's left to do, one step at a time. */
+function GoLiveCard({ data, onTemplates }: { data: Data; onTemplates: () => void }) {
+  const live = data.drawers.find((drawer) => drawer.isLive);
+  const draft = data.drawers[0];
+  const on = data.status.enabled === true;
+  const unknown = data.status.enabled === null;
+  const revalidator = useRevalidator();
+  const [opened, setOpened] = useState(false);
+  const [checked, setChecked] = useState(false);
+  const check = () => {
+    setChecked(true);
+    void revalidator.revalidate();
+  };
+  // Back from the theme editor: look again by itself.
+  useEffect(() => {
+    if (!opened || on) return;
+    const onShow = () => {
+      if (document.visibilityState === "visible") void revalidator.revalidate();
+    };
+    document.addEventListener("visibilitychange", onShow);
+    return () => document.removeEventListener("visibilitychange", onShow);
+  }, [opened, on, revalidator]);
+  const states = stepStates([Boolean(live), on || opened, on]);
+  const theme = data.status.themeName ? `“${data.status.themeName}”` : "your live theme";
+  return (
+    <s-section heading="Put your cart drawer on your store" subheading="Three steps, about two minutes. Until then shoppers see your theme's own cart.">
+      <div className="pvc-golive">
+        <Steps label="Put your cart drawer on your store">
+          <Step
+            n={1}
+            state={states[0]}
+            title={live ? "Your drawer is published" : "Publish a drawer"}
+            text={live ? `“${live.name}” is ready.` : draft ? "Open a drawer, make it yours, then press Publish at the top right." : "Pick a template, make it yours, then press Publish."}
+          >
+            {!live && (
+              <div>
+                {draft ? (
+                  <s-button variant={states[0] === "now" ? "primary" : "secondary"} icon="edit" href={`/app/cart/${draft.id}`}>
+                    Open “{draft.name}”
+                  </s-button>
+                ) : (
+                  <s-button variant="primary" onClick={onTemplates}>
+                    Choose a template
+                  </s-button>
+                )}
+              </div>
+            )}
+          </Step>
+          <Step
+            n={2}
+            state={states[1]}
+            title={on ? "“ELX Cart Drawer” is on" : "Turn on “ELX Cart Drawer” in your theme"}
+            text={on ? `In ${theme}.` : "The button opens your theme editor at App embeds, with the switch turned on for you. If it's off, turn it on."}
+          >
+            {!on && (
+              // The link opens a new tab: from then on step 3 is next.
+              // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+              <div onClick={() => setOpened(true)}>
+                <s-button href={data.enableUrl} target="_blank" icon="external" variant={states[1] === "now" ? "primary" : "secondary"}>
+                  Open the theme editor
+                </s-button>
+              </div>
+            )}
+          </Step>
+          <Step
+            n={3}
+            state={states[2]}
+            title={on ? "Theme saved" : "Press Save in the theme editor"}
+            text={on ? undefined : "It's at the top right. Without saving, the drawer stays off. Then come back to this page."}
+          >
+            {!on && (
+              <s-stack direction="inline" gap="small-200" alignItems="center">
+                <s-button icon="refresh" variant={states[2] === "now" ? "primary" : "secondary"} loading={revalidator.state !== "idle" || undefined} onClick={check}>
+                  I saved it, check now
+                </s-button>
+                {checked && revalidator.state === "idle" && (
+                  <s-text color="subdued">{unknown ? "We can't read your theme right now. Open your store to see if the drawer shows." : "Still off. Did you press Save?"}</s-text>
+                )}
+              </s-stack>
+            )}
+          </Step>
+        </Steps>
+        {!on && <EmbedPicture />}
+      </div>
+    </s-section>
+  );
+}
+
+function StatusCard({ data, onTemplates }: { data: Data; onTemplates: () => void }) {
   const live = data.drawers.find((drawer) => drawer.isLive);
   const enabled = data.status.enabled;
+  if (!live || enabled !== true) return <GoLiveCard data={data} onTemplates={onTemplates} />;
   return (
     <s-section heading="Status">
       <div className="pvc-status">
@@ -125,26 +246,14 @@ function StatusCard({ data }: { data: Data }) {
           <s-stack gap="small-200">
             <s-stack direction="inline" gap="small-200" alignItems="center">
               <s-text type="strong">App embed</s-text>
-              {enabled === true ? (
-                <s-badge tone="success" icon="check">
-                  On
-                </s-badge>
-              ) : enabled === false ? (
-                <s-badge tone="warning">Off</s-badge>
-              ) : (
-                <s-badge>Unknown</s-badge>
-              )}
+              <s-badge tone="success" icon="check">
+                On
+              </s-badge>
             </s-stack>
-            <s-paragraph color="subdued">
-              {enabled === true
-                ? `“ELX Cart Drawer” is on in ${data.status.themeName ?? "your live theme"}.`
-                : enabled === false
-                  ? "Turn on “ELX Cart Drawer” in your theme's App embeds, then save the theme."
-                  : "Make sure “ELX Cart Drawer” is on in your theme's App embeds."}
-            </s-paragraph>
+            <s-paragraph color="subdued">“ELX Cart Drawer” is on in {data.status.themeName ?? "your live theme"}.</s-paragraph>
             <div>
-              <s-button href={data.enableUrl} target="_blank" icon="external" variant={enabled === true ? "secondary" : "primary"}>
-                {enabled === true ? "Open theme editor" : "Turn on the app embed"}
+              <s-button href={data.enableUrl} target="_blank" icon="external">
+                Open theme editor
               </s-button>
             </div>
           </s-stack>
@@ -153,25 +262,17 @@ function StatusCard({ data }: { data: Data }) {
           <s-stack gap="small-200">
             <s-stack direction="inline" gap="small-200" alignItems="center">
               <s-text type="strong">Live drawer</s-text>
-              {live ? <s-badge tone="success">Live</s-badge> : <s-badge>None</s-badge>}
+              <s-badge tone="success">Live</s-badge>
             </s-stack>
             <s-paragraph color="subdued">
-              {live
-                ? (
-                    <>
-                      “{live.name}” replaces your theme&apos;s cart{live.publishedAt && <Ago iso={live.publishedAt} prefix=", published " />}.
-                      {live.changed ? " It has unpublished changes." : ""}
-                    </>
-                  )
-                : "No drawer is published: your theme's own cart shows. Publish one from the editor."}
+              “{live.name}” replaces your theme&apos;s cart{live.publishedAt && <Ago iso={live.publishedAt} prefix=", published " />}.
+              {live.changed ? " It has unpublished changes." : ""}
             </s-paragraph>
-            {live && (
-              <div>
-                <s-button href={`/app/cart/${live.id}`} icon="edit">
-                  Edit live drawer
-                </s-button>
-              </div>
-            )}
+            <div>
+              <s-button href={`/app/cart/${live.id}`} icon="edit">
+                Edit live drawer
+              </s-button>
+            </div>
           </s-stack>
         </s-box>
       </div>
@@ -317,8 +418,6 @@ export default function CartHome() {
   ].filter((item) => item.key === "all" || item.count > 0);
   const toTemplates = () => document.getElementById("cart-templates")?.scrollIntoView({ behavior: "smooth", block: "start" });
   const [previewing, setPreviewing] = useState<string | null>(null);
-  const previewingRef = useRef(previewing);
-  previewingRef.current = previewing;
   const previewName = data.templates.find((template) => template.id === previewing)?.name ?? "Template";
 
   const openPreview = (id: string) => {
@@ -344,6 +443,7 @@ export default function CartHome() {
       if (event.origin !== window.location.origin) return;
       const message = event.data as { type?: string; id?: string } | null;
       if (message?.type === "elx:cart-template-view" && message.id) setPreviewing(message.id);
+      if (message?.type === "elx:cart-template-close") void (document.getElementById(PREVIEW_MODAL) as MaxModal | null)?.hide?.();
       if (message?.type === "elx:cart-template-use" && message.id) chooseFromPreviewRef.current(message.id);
     };
     window.addEventListener("message", onMessage);
@@ -382,7 +482,7 @@ export default function CartHome() {
           </div>
         </section>
 
-        <StatusCard data={data} />
+        <StatusCard data={data} onTemplates={toTemplates} />
         {data.drawers.length > 0 && (
           <DrawersTable
             drawers={data.drawers}
@@ -440,11 +540,8 @@ export default function CartHome() {
       </s-stack>
 
       <ui-modal id={PREVIEW_MODAL} variant="max">
-        <ui-title-bar title={previewName}>
-          <button {...({ variant: "primary" } as object)} onClick={() => chooseFromPreview(previewingRef.current)}>
-            Use this template
-          </button>
-        </ui-title-bar>
+        {/* "Use this template" and Close are inside the preview's own bar. */}
+        <ui-title-bar title={previewName}></ui-title-bar>
       </ui-modal>
 
       <s-modal id="cart-delete" heading={deleting ? `Delete “${deleting.name}”?` : "Delete drawer?"} ref={deleteModal}>

@@ -1,3 +1,5 @@
+import { PATCH_LABEL } from "../bundles/lib";
+import { testDays, type BundleTestInfo } from "../bundles/testResults";
 import { randomBytes } from "node:crypto";
 import { bakeBundle } from "../bundles/style";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
@@ -785,6 +787,55 @@ export async function bundleStats(
     for (const key of Object.keys(counters) as (keyof Counters)[]) entry.totals[key] += counters[key];
   }
   return out;
+}
+
+/** Every bundle whose published version has (had) an A/B test, running ones first, counted from the test's start. */
+export async function bundleTests(shopId: string, onlyId?: string): Promise<BundleTestInfo[]> {
+  const rows = await prisma.$queryRaw<Pick<RawRow, "id" | "code" | "name" | "status" | "published">[]>`
+    SELECT "id", "code", "name", "status", "published" FROM "Bundle"
+    WHERE "shopId" = ${shopId} AND "published"->'test'->>'status' IN ('running', 'ended')`;
+  const tests = rows
+    .filter((row) => !onlyId || row.id === onlyId)
+    .flatMap((row) => {
+      const test = cleanBundle(row.published).test;
+      return test?.startedAt && (test.variants.length || test.holdout) ? [{ row, test, startedAt: test.startedAt }] : [];
+    });
+  if (!tests.length) return [];
+  const oldest = Math.min(...tests.map(({ startedAt }) => Date.parse(startedAt)));
+  const stats = await bundleStats(shopId, {
+    bundleIds: tests.map(({ row }) => row.id),
+    days: Math.ceil((Date.now() - oldest) / 864e5) + 2,
+  });
+  return tests
+    .map(({ row, test, startedAt }): BundleTestInfo => {
+      const all = stats[row.id]?.daily ?? [];
+      const ended = test.status === "ended";
+      const days = testDays(startedAt, all, ended);
+      const covered = new Set(days);
+      const live = effectiveStatus(row) === "active";
+      const used = test.holdout + test.variants.reduce((sum, variant) => sum + variant.share, 0);
+      return {
+        id: row.id,
+        code: row.code,
+        name: row.name,
+        status: ended ? "ended" : live ? "running" : "paused",
+        startedAt,
+        days,
+        arms: [
+          { id: "main", name: "Main offer", letter: "A", share: Math.max(0, 100 - used), changes: [] },
+          ...test.variants.map((variant, index) => ({
+            id: variant.id,
+            name: variant.name,
+            letter: "BCDEFG"[index] ?? "?",
+            share: variant.share,
+            changes: Object.keys(variant.patch).map((key) => PATCH_LABEL[key as keyof typeof PATCH_LABEL] ?? key),
+          })),
+          ...(test.holdout ? [{ id: "holdout", name: "No bundle", letter: "–", share: test.holdout, changes: [] }] : []),
+        ],
+        daily: all.filter((day) => covered.has(day.day)),
+      };
+    })
+    .sort((a, b) => Number(a.status === "ended") - Number(b.status === "ended") || b.startedAt.localeCompare(a.startedAt));
 }
 
 // ---------------------------------------------------------------------------

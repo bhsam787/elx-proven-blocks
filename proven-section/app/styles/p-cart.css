@@ -631,3 +631,113 @@
 .pvc-popguide > .pv-eguide .pv-eguide__bot {
   flex: none;
 }
+
+/* "Put your cart drawer on your store": the steps, and what the theme editor looks like. */
+.pvc-golive {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 32px;
+  align-items: center;
+}
+.pvc-golive > .pv-steps {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+.pvc-embedpic {
+  flex: 0 1 300px;
+  overflow: hidden;
+  border: 1px solid #e3e3e3;
+  border-radius: 14px;
+  background: #fff;
+  color: #303030;
+  font-size: 12px;
+  box-shadow: 0 18px 36px -24px rgba(0, 0, 0, 0.35);
+}
+.pvc-embedpic__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 8px 14px;
+  background: #1a1a1a;
+  color: #e3e3e3;
+}
+.pvc-embedpic__bar b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 8px;
+  background: #fff;
+  color: #1a1a1a;
+  font-weight: 650;
+  box-shadow: 0 0 0 3px rgba(41, 132, 90, 0.75);
+}
+.pvc-embedpic__bar i,
+.pvc-embedpic__n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #29845a;
+  color: #fff;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 700;
+}
+.pvc-embedpic__body {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+.pvc-embedpic__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+}
+.pvc-embedpic__row > span {
+  display: grid;
+  flex: 1;
+  font-weight: 600;
+}
+.pvc-embedpic__row small {
+  color: #616161;
+  font-size: 11px;
+  font-weight: 400;
+}
+.pvc-embedpic__row em {
+  position: relative;
+  width: 30px;
+  height: 18px;
+  border-radius: 999px;
+  background: #303030;
+}
+.pvc-embedpic__row em::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+}
+.pvc-embedpic__row.is-other {
+  opacity: 0.5;
+}
+.pvc-embedpic__row.is-other em {
+  background: #c9c9c9;
+}
+.pvc-embedpic__row.is-other em::after {
+  right: 15px;
+}
+.pvc-embedpic__row u {
+  width: 90px;
+  height: 8px;
+  border-radius: 4px;
+  background: #e3e3e3;
+}

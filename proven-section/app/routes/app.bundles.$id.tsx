@@ -27,6 +27,7 @@ import { StorePagePreview } from "../bundles/StorePagePreview";
 import { bundleLine } from "../bundles/guide";
 import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } from "../components/ElxGuide";
 import { CopyCode } from "../components/WidgetId";
+import { defaultBundle } from "../../packages/bundle-core/src/defaults";
 import { bundleTemplate } from "../../packages/bundle-core/src/templates";
 import type { StatDay } from "../bundles/stats";
 import { bundlePartClass, bundlePartInfo, bundleStyleCss, withoutStyle } from "../bundles/style";
@@ -138,6 +139,9 @@ type Tab = "offer" | "design" | "rules" | "translations" | "test" | "analytics";
 const TABS: Tab[] = ["offer", "design", "rules", "translations", "test", "analytics"];
 type Device = "desktop" | "phone";
 
+/** The layout tiles show each layout's own look: the merchant's edits change the preview, never the tiles. */
+const LAYOUT_SAMPLE = defaultBundle("tiers");
+
 /** Select mode and the Design tab's outlines, inside the preview (page or shadow root). */
 const DZ_STYLE = `[data-pv-dz-hover]{outline:2px solid #005bd3!important;outline-offset:2px!important}
 [data-pv-dz-sel]{outline:2px dashed #005bd3!important;outline-offset:2px!important}
@@ -233,10 +237,11 @@ export default function BundleEditor() {
   }, [bundle.test, editing]);
 
   const submit = useCallback(
-    (intent: Intent) => {
+    // `next`: a bundle just set, before the history has re-rendered with it.
+    (intent: Intent, next: Bundle = history.value) => {
       const withBundle = intent === "save" || intent === "publish";
-      submitted.current = withBundle ? history.value : null;
-      fetcher.submit(JSON.stringify({ intent, bundle: withBundle ? history.value : undefined }), { method: "post", encType: "application/json" });
+      submitted.current = withBundle ? next : null;
+      fetcher.submit(JSON.stringify({ intent, bundle: withBundle ? next : undefined }), { method: "post", encType: "application/json" });
     },
     [fetcher, history.value],
   );
@@ -285,12 +290,12 @@ export default function BundleEditor() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Stats for the A/B and Analytics tabs.
-  const wantDays = tab === "test" ? 30 : days;
+  // Stats for the Analytics tab (A/B test results have their own page).
+  const wantDays = days;
   const stats = statsFetcher.data && "daily" in statsFetcher.data && statsFetcher.data.days === wantDays ? statsFetcher.data.daily : null;
   const statsError = statsFetcher.data && !statsFetcher.data.ok && statsFetcher.data.intent === "stats";
   useEffect(() => {
-    if (tab !== "test" && tab !== "analytics") return;
+    if (tab !== "analytics") return;
     if (statsFetcher.state !== "idle") return;
     if (statsFetcher.data && "days" in statsFetcher.data && statsFetcher.data.days === wantDays) return;
     statsFetcher.submit(JSON.stringify({ intent: "stats", days: wantDays }), { method: "post", encType: "application/json" });
@@ -479,8 +484,8 @@ export default function BundleEditor() {
     // A shadow root is a fragment (nodeType 11); the store page is a document (its <head> gets the styles).
     const isShadow = root.nodeType === 11;
     const host: ParentNode & Node = isShadow ? root : (root as Document).head;
-    if (!marked.__pvDz) {
-      marked.__pvDz = true;
+    // The styles are checked every time: a preview that mounts again empties its shadow root but keeps the listeners below.
+    if (!(root as ParentNode).querySelector("style[data-pv-live-design]")) {
       const doc = isShadow ? root.ownerDocument! : (root as Document);
       const tools = doc.createElement("style");
       tools.textContent = DZ_STYLE;
@@ -488,6 +493,9 @@ export default function BundleEditor() {
       const live = doc.createElement("style");
       live.setAttribute("data-pv-live-design", "");
       host.appendChild(live);
+    }
+    if (!marked.__pvDz) {
+      marked.__pvDz = true;
       let hovered: Element | null = null;
       root.addEventListener("mouseover", (event) => {
         if (!dz.current.picking) return;
@@ -521,12 +529,13 @@ export default function BundleEditor() {
     root.querySelectorAll(".elx-bd").forEach((element) => element.toggleAttribute("data-pv-dz-picking", on));
     const mark = (attr: string, selector: string | null) => {
       root.querySelectorAll(`[${attr}]`).forEach((element) => {
-        if (!selector || !element.matches(`.elx-bd ${selector}`)) element.removeAttribute(attr);
+        if (!selector || !element.matches(selector)) element.removeAttribute(attr);
       });
-      if (selector) root.querySelectorAll(`.elx-bd ${selector}`).forEach((element) => element.setAttribute(attr, ""));
+      if (selector) root.querySelectorAll(selector).forEach((element) => element.setAttribute(attr, ""));
     };
-    mark("data-pv-dz-sel", shownTab === "design" && selected && selected !== ":root" ? selected : null);
-    if (!on) mark("data-pv-dz-hover", hover);
+    const inBundle = (selector: string | null) => (!selector ? null : selector === ":root" ? ".elx-bd" : `.elx-bd ${selector}`);
+    mark("data-pv-dz-sel", shownTab === "design" ? inBundle(selected) : null);
+    if (!on) mark("data-pv-dz-hover", inBundle(hover));
   };
   /** The bundle's parts, in page order, from the preview on screen. */
   const readParts = () => {
@@ -720,7 +729,7 @@ export default function BundleEditor() {
               {editing !== "main" && (tab === "offer" || tab === "design") && (
                 <s-banner tone="info">
                   Editing {test.variants.find((variant) => variant.id === editing)?.name ?? "a variant"}: changes to tiers, deals, words and design apply to this variant only.{" "}
-                  <s-link onClick={() => setEditing("main")}>Back to the main offer</s-link>
+                  <s-link onClick={() => setTab("test")}>Done, back to the A/B test</s-link>
                 </s-banner>
               )}
               {problems.length > 0 && tab !== "test" && tab !== "analytics" && (
@@ -763,8 +772,8 @@ export default function BundleEditor() {
                   onOpenCss={openCss}
                   thumb={(layout) => (
                     <BundlePreview
-                      bundle={{ ...view, design: { ...view.design, layout } }}
-                      code={data.bundle.code}
+                      bundle={{ ...LAYOUT_SAMPLE, design: { ...LAYOUT_SAMPLE.design, layout } }}
+                      code="LAYOUT"
                       catalog={Object.values(byId)}
                       productId={shownProduct}
                       device="desktop"
@@ -801,18 +810,24 @@ export default function BundleEditor() {
                   editing={editing}
                   onEdit={(variant) => {
                     setEditing(variant);
-                    if (variant !== "main") shopify.toast.show("Now editing the variant: change its offer or design.");
                   }}
-                  stats={stats}
-                  loading={statsFetcher.state !== "idle"}
-                  format={format}
-                  published={Boolean(data.published)}
+                  onGo={setTab}
+                  onRun={(next) => {
+                    history.set(next, "test:run");
+                    submit("publish", next);
+                  }}
+                  busy={busy}
+                  problems={problems}
+                  live={live}
+                  liveTest={live && data.published?.test?.status === "running"}
+                  bundleId={data.bundle.id}
+                  hasResults={Boolean(data.published?.test?.startedAt && data.published.test.status !== "off")}
                 />
               )}
               {tab === "analytics" && (
                 <AnalyticsTab days={days} onDays={setDays} stats={stats} loading={statsFetcher.state !== "idle"} currency={currency} format={format} published={Boolean(data.published)} />
               )}
-              {statsError && (tab === "test" || tab === "analytics") && <s-banner tone="critical">The numbers couldn&apos;t load. Try again in a moment.</s-banner>}
+              {statsError && tab === "analytics" && <s-banner tone="critical">The numbers couldn&apos;t load. Try again in a moment.</s-banner>}
             </div>
 
             {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
@@ -838,7 +853,7 @@ export default function BundleEditor() {
             </div>
 
             <section className="pve-preview" aria-label="Live preview">
-              <div className="pve-preview__bar">
+              <div className="pve-preview__bar pvb-bar">
                 <Segmented
                   toolbar
                   label="Preview size"
@@ -869,7 +884,7 @@ export default function BundleEditor() {
                     { value: "select", icon: "cursor", title: "Select: click any part of the bundle to style it", label: <span className="pve-lbl">Select</span> },
                   ]}
                 />
-                <span className="pvb-pick">
+                <span className="pvb-pick" title={shownTitle || undefined}>
                   {/* Shopify's own product picker: any product in the store can be the preview's product page. */}
                   <s-button
                     icon="product"
@@ -882,7 +897,7 @@ export default function BundleEditor() {
                       setPreviewProduct(product.id);
                     }}
                   >
-                    {shownTitle.length > 26 ? `${shownTitle.slice(0, 25).trimEnd()}…` : shownTitle || "Choose a product"}
+                    {shownTitle.length > 19 ? `${shownTitle.slice(0, 18).trimEnd()}…` : shownTitle || "Choose a product"}
                   </s-button>
                 </span>
               </div>

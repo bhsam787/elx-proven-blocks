@@ -502,7 +502,14 @@ export default function CartEditor() {
     <s-badge>Draft</s-badge>
   );
 
-  const counts = useMemo(() => ({ body: design.body.length, footer: design.footer.length }), [design]);
+  /** What publishing would refuse to go live without (same rules as checkPublish). */
+  const missing = useMemo(() => {
+    const shown = [...design.body, ...design.footer].filter((block) => !block.hidden);
+    const list: string[] = [];
+    if (!shown.some((block) => block.type === "items")) list.push("Cart items");
+    if (!shown.some((block) => block.type === "checkout" || (block.type === "button" && block.action === "checkout"))) list.push("a Checkout button");
+    return list;
+  }, [design]);
 
   return (
     <s-page heading={name} inlineSize="large">
@@ -624,8 +631,10 @@ export default function CartEditor() {
                     <s-section heading="Header">
                       <s-stack gap="small-200">
                         {headerRow}
-                        {counts.body === 0 && counts.footer === 0 && (
-                          <s-banner tone="warning">Add a Cart items and a Checkout button block: shoppers need both.</s-banner>
+                        {missing.length > 0 && (
+                          <s-banner tone={isLive ? "warning" : "info"}>
+                            {`Before you publish, add ${missing.join(" and ")} with “Add block” below.`}
+                          </s-banner>
                         )}
                       </s-stack>
                     </s-section>
