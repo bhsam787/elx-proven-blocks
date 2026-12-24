@@ -8,24 +8,19 @@ import { sectionPreview, storeContext, thumbStage } from "../services/preview.se
 import {
   deleteWidget,
   duplicateWidget,
-  getWidget,
   publishWidgets,
-  updateWidget,
 } from "../services/widgets.server";
 import { addToThemeUrl, findSection } from "../sections/catalog";
 import { Pager } from "../components/Pager";
 import { PreviewFrame } from "../components/PreviewFrame";
 import { PageHero } from "../components/PageHero";
 import { useActiveBlocks } from "../components/useActiveBlocks";
-import { EVERYWHERE, sectionDevicesOf, type SectionDevices } from "../services/section-devices.server";
-import { DeviceSwitches } from "../components/DeviceSwitches";
 import { liveWidgetIds } from "../services/plan-state.server";
 import { FreeSlotsCard, isPicked, useMakeLive, usePlan } from "../components/Plan";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import type { Settings } from "../widgets/settingDefs";
-import { PLACE_KEY, placementOf, tagsOf } from "../widgets/placement";
+import { tagsOf } from "../widgets/placement";
 import { Highlight } from "../sections/ui";
-import { TagInput } from "../widgets/PlacementPanel";
 import { PolarisSelect } from "../widgets/polaris";
 import { useFieldValue } from "../components/useFieldValue";
 import { getAnalyticsSummary } from "../services/analytics.server";
@@ -65,7 +60,6 @@ type Item = {
   stats: { views: number; orders: number } | null;
   /** draft = not one of the free plan's 3 sections; live = shoppers saw it in the last 30 days. */
   status: "live" | "not-live" | "draft";
-  devices: SectionDevices;
 };
 
 function parseFilters(params: URLSearchParams): Filters & { page: number } {
@@ -136,7 +130,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { page, ...filters } = parseFilters(new URL(request.url).searchParams);
 
   // Views and orders per widget, last 30 days (none before real data): for the Status filter and sorting.
-  const [stats, devices, allowed] = await Promise.all([
+  const [stats, allowed] = await Promise.all([
     getAnalyticsSummary(shopId, "30d")
       .then((summary) =>
         summary.hasData
@@ -144,7 +138,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
           : {},
       )
       .catch(() => ({}) as Record<string, { views: number; orders: number }>),
-    sectionDevicesOf(shopId),
     liveWidgetIds(shopId),
   ]);
   const statsOf = (id: string) => (stats as Record<string, { views: number; orders: number }>)[id] ?? null;
@@ -155,7 +148,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     const section = findSection(widget.type);
     return {
       id: widget.id,
-      devices: devices[widget.id] ?? EVERYWHERE,
       code: widget.code,
       name: widget.name,
       type: widget.type,
@@ -168,7 +160,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       status: allowed && !allowed.has(widget.id) ? "draft" : (statsOf(widget.id)?.views ?? 0) > 0 ? "live" : "not-live",
     };
   });
-  const allTags = [...new Set(items.flatMap((item) => item.tags))].sort((a, b) => a.localeCompare(b));
   const typeCounts = items.reduce<Record<string, { name: string; count: number }>>((all, item) => {
     all[item.type] = { name: item.typeName, count: (all[item.type]?.count ?? 0) + 1 };
     return all;
@@ -198,7 +189,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     items,
     thumbs,
     withThumb: first.map((row) => row.id),
-    allTags,
     types,
   };
 };
@@ -214,23 +204,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   const form = await request.formData();
   const id = String(form.get("id") ?? "");
   const intent = form.get("intent");
-  if (intent === "tags") {
-    // Tags are admin-only: saved, nothing to publish.
-    const widget = await getWidget(shop.id, id);
-    if (!widget) return { ok: false as const, error: "This section no longer exists." };
-    let tags: unknown = [];
-    try {
-      tags = JSON.parse(String(form.get("tags") ?? "[]"));
-    } catch {
-      // Bad input: no tags.
-    }
-    const settings = widget.settings as Settings;
-    await updateWidget(shop.id, id, {
-      // The section's page rules sit next to its tags: keep them.
-      settings: { ...settings, [PLACE_KEY]: { ...placementOf(settings), tags } },
-    });
-    return { ok: true as const, message: "Tags saved" };
-  }
   if (intent === "delete") await deleteWidget(shop.id, id);
   else if (intent === "duplicate") await duplicateWidget(shop.id, id);
   else return { ok: false as const, error: "Unknown action" };
@@ -247,11 +220,9 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 };
 
 export default function Widgets() {
-  const { items, thumbs: loadingThumbs, withThumb, allTags, types } = useLoaderData<typeof loader>();
+  const { items, thumbs: loadingThumbs, withThumb, types } = useLoaderData<typeof loader>();
   const { value: thumbs } = useSettled(loadingThumbs);
   const [params, setParams] = useSearchParams();
-  const [tagging, setTagging] = useState<{ id: string; name: string; tags: string[] } | null>(null);
-  const tagModal = useRef<HTMLElementTagNameMap["s-modal"]>(null);
   type FilterKey = "q" | "type" | "status" | "sort";
   const DEFAULTS: Record<FilterKey, string> = { q: "", type: ANY, status: ANY, sort: "edited" };
   const setFilter = (key: FilterKey, value: string) =>
@@ -317,7 +288,6 @@ export default function Widgets() {
     if (fetcher.state !== "idle" || !fetcher.data) return;
     if (fetcher.data.ok) {
       modal.current?.hideOverlay();
-      tagModal.current?.hideOverlay();
       shopify.toast.show(fetcher.data.message);
     } else shopify.toast.show(fetcher.data.error, { isError: true });
   }, [fetcher.state, fetcher.data]);
@@ -330,7 +300,6 @@ export default function Widgets() {
                 <s-table-header-row>
                   <s-table-header listSlot="primary">Section</s-table-header>
                   <s-table-header listSlot="inline">Status</s-table-header>
-                  <s-table-header listSlot="labeled">Devices</s-table-header>
                   <s-table-header listSlot="labeled">Section ID</s-table-header>
                   <s-table-header listSlot="labeled">Last 30 days</s-table-header>
                   <s-table-header listSlot="labeled">Edited</s-table-header>
@@ -381,14 +350,11 @@ export default function Widgets() {
                           )}
                         </s-table-cell>
                         <s-table-cell>
-                          <DeviceSwitches id={widget.id} name={widget.name} {...widget.devices} compact />
-                        </s-table-cell>
-                        <s-table-cell>
                           <CopyCode code={widget.code} />
                         </s-table-cell>
                         <s-table-cell>
                           {widget.stats ? (
-                            <s-link href="/app/analytics" accessibilityLabel="Last 30 days in Analytics">
+                            <s-link href={`/app/analytics/${widget.id}?example=0&range=30d`} accessibilityLabel={`Analytics for ${widget.name}, last 30 days`}>
                               {widget.stats.views.toLocaleString("en-US")} {widget.stats.views === 1 ? "view" : "views"} ·{" "}
                               {widget.stats.orders.toLocaleString("en-US")} {widget.stats.orders === 1 ? "order" : "orders"}
                             </s-link>
@@ -415,15 +381,6 @@ export default function Widgets() {
                             <s-menu id={menuId} accessibilityLabel={`Actions for ${widget.name}`}>
                               <s-button icon="edit" href={`/app/widgets/${widget.id}`}>
                                 Edit
-                              </s-button>
-                              <s-button
-                                icon="hashtag"
-                                onClick={() => {
-                                  setTagging({ id: widget.id, name: widget.name, tags: widget.tags });
-                                  tagModal.current?.showOverlay();
-                                }}
-                              >
-                                Edit tags
                               </s-button>
                               <s-button icon="duplicate" onClick={() => submit("duplicate", widget.id)}>
                                 Duplicate
@@ -626,33 +583,6 @@ export default function Widgets() {
         </s-button>
       </s-modal>
       {makeLive.modal}
-      <s-modal id="tag-widget" heading={tagging ? `Tags for “${tagging.name}”` : "Tags"} ref={tagModal}>
-        <s-stack gap="base">
-          <s-paragraph color="subdued">Your own labels to filter and group sections. Shoppers never see them.</s-paragraph>
-          {tagging && (
-            <TagInput
-              label="Add a tag"
-              placeholder="e.g. PDP"
-              values={tagging.tags}
-              suggestions={allTags}
-              onChange={(tags) => setTagging((current) => (current ? { ...current, tags } : current))}
-            />
-          )}
-        </s-stack>
-        <s-button
-          slot="primary-action"
-          variant="primary"
-          loading={fetcher.state !== "idle" || undefined}
-          onClick={() =>
-            tagging && fetcher.submit({ intent: "tags", id: tagging.id, tags: JSON.stringify(tagging.tags) }, { method: "post" })
-          }
-        >
-          Save tags
-        </s-button>
-        <s-button slot="secondary-actions" commandFor="tag-widget" command="--hide">
-          Cancel
-        </s-button>
-      </s-modal>
     </s-page>
   );
 }
