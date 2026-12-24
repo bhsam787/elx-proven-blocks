@@ -6,9 +6,13 @@ import { PolarisField, PolarisSelect, Segmented } from "./SettingsForm";
 import type { SettingDef } from "./registry";
 import {
   fieldName,
+  namesOf,
+  pickedIn,
   plural,
+  repeatedRows,
   targetLabel,
   untranslated,
+  withoutPicked,
   type ContentRow,
   type ContentScopes,
   type ContentTarget,
@@ -75,7 +79,6 @@ export function ProductContentPanel({
   const [picked, setPicked] = useState<{
     kind: "products" | "collections";
     ids: string[];
-    labels: Record<string, string>;
   } | null>(null);
   const [check, setCheck] = useState<CheckResult | null>(null);
   const labelOf = useCallback((id: string) => fieldName(defs, id), [defs]);
@@ -112,11 +115,12 @@ export function ProductContentPanel({
   };
 
   /** Opens the row editor (its own page in a max modal). */
-  const open = (id: string) =>
+  const open = (id: string, query = new URLSearchParams()) =>
     beforeOpen(() => {
       const modal = document.getElementById(MODAL_ID) as Modal | null;
       if (!modal) return;
-      modal.src = `/app/product-content/${widgetId}/${id}?v=${Date.now()}`;
+      query.set("v", String(Date.now()));
+      modal.src = `/app/product-content/${widgetId}/${id}?${query}`;
       if (modal.show) void modal.show();
       else void shopify.modal.show(MODAL_ID);
     });
@@ -142,48 +146,62 @@ export function ProductContentPanel({
     };
   }, [load]);
 
-  const create = async (target: ContentTarget, each = false) => {
-    setBusy(true);
-    const result = await contentApi<{ ids: string[]; rows: ContentRow[] }>({
-      intent: "create",
-      widgetId,
-      target,
-      each,
-    });
-    setBusy(false);
+  /** Opens the editor on a new row. Nothing is stored until the merchant saves it there. */
+  const draft = (
+    kind: ContentTarget["kind"],
+    ids: string[] = [],
+    { from, each }: { from?: string; each?: boolean } = {},
+  ) => {
     setPicked(null);
-    if (!result.ok) return toastResult(result, "");
-    setRows(result.rows);
-    if (result.ids.length === 1) open(result.ids[0]);
-    else shopify.toast.show(`${result.ids.length} rows added: edit each one`);
+    const query = new URLSearchParams({ kind });
+    if (ids.length) query.set("ids", ids.join(","));
+    if (from) query.set("from", from);
+    if (each) query.set("each", "1");
+    open("new", query);
   };
 
+  /** Leaves out what already has a row: one product (or collection) can't have two. */
+  const fresh = (kind: "products" | "collections", items: { id: string; title: string }[]) => {
+    const taken = pickedIn(rows ?? [], kind);
+    const labels = Object.fromEntries(items.map((item) => [item.id, item.title]));
+    const all: ContentTarget = kind === "products" ? { kind, productIds: items.map((item) => item.id), labels } : { kind, collectionIds: items.map((item) => item.id), labels };
+    const { dropped } = withoutPicked(all, taken);
+    return {
+      ids: items.map((item) => item.id).filter((id) => !taken.has(id)),
+      dropped,
+      names: namesOf(dropped, labels, kind === "products" ? "Product" : "Collection"),
+      /** The row the first left-out one is in. */
+      row: taken.get(dropped[0]),
+    };
+  };
+  const addPicked = (kind: "products" | "collections", items: { id: string; title: string }[]) => {
+    const { ids, dropped, names, row } = fresh(kind, items);
+    if (dropped.length)
+      shopify.toast.show(
+        ids.length
+          ? `${names} already in the list, so left out`
+          : dropped.length === 1
+            ? `${names} is already in the list. Here is its content.`
+            : `${names} are already in the list`,
+        { duration: 6000 },
+      );
+    if (!ids.length) {
+      if (dropped.length === 1 && row) open(row);
+      return;
+    }
+    if (ids.length === 1) draft(kind, ids);
+    else setPicked({ kind, ids });
+  };
   const addProducts = async () => {
     const products = await pickProducts([], true);
-    if (!products?.length) return;
-    const labels = Object.fromEntries(
-      products.map((product) => [product.id, product.title]),
-    );
-    const ids = products.map((product) => product.id);
-    if (ids.length === 1)
-      void create({ kind: "products", productIds: ids, labels });
-    else setPicked({ kind: "products", ids, labels });
+    if (products?.length) addPicked("products", products);
   };
   const addCollections = async () => {
     const collections = await pickCollections([]);
-    if (!collections?.length) return;
-    const labels = Object.fromEntries(collections.map((item) => [item.id, item.title]));
-    const ids = collections.map((item) => item.id);
-    if (ids.length === 1) void create({ kind: "collections", collectionIds: ids, labels });
-    else setPicked({ kind: "collections", ids, labels });
+    if (collections?.length) addPicked("collections", collections);
   };
-  const targetOf = (from: NonNullable<typeof picked>): ContentTarget =>
-    from.kind === "products"
-      ? { kind: "products", productIds: from.ids, labels: from.labels }
-      : { kind: "collections", collectionIds: from.ids, labels: from.labels };
-
   const act = async (
-    intent: "delete" | "duplicate",
+    intent: "delete",
     id: string,
     done: string,
   ) => {
@@ -198,7 +216,30 @@ export function ProductContentPanel({
     toastResult(result, done);
   };
 
+  /** A copy opens as a new row too. For a picked row it is for other products (or collections): asks which. */
+  const copyTo = async (row: ContentRow) => {
+    if (row.target.kind === "rule") return draft("rule", [], { from: row.id });
+    const { kind } = row.target;
+    const items = kind === "products" ? await pickProducts([], true) : await pickCollections([]);
+    if (!items?.length) return;
+    const { ids, dropped, names } = fresh(kind, items);
+    if (!ids.length)
+      return shopify.toast.show(`${names} already ${dropped.length === 1 ? "has a row" : "have rows"} in the list. Pick others.`, { isError: true });
+    if (dropped.length) shopify.toast.show(`${names} already in the list, so left out`, { duration: 6000 });
+    draft(kind, ids, { from: row.id });
+  };
+
+  // Deleting asks first: a row can't be brought back.
+  const [deleting, setDeleting] = useState<ContentRow | null>(null);
+  const deleteModal = useRef<HTMLElementTagNameMap["s-modal"]>(null);
+  const remove = async () => {
+    if (!deleting) return;
+    await act("delete", deleting.id, "Deleted: those pages show the section's own content again");
+    deleteModal.current?.hideOverlay();
+  };
+
   const rules = (rows ?? []).filter((row) => row.target.kind === "rule");
+  const repeated = repeatedRows(rows ?? []);
   const nameOf = (row: ContentRow) => targetLabel(row.target);
   // 10 rows a page; search (products, collections, tags, changed fields), a kind filter and a sort.
   const [page, setPage] = useState(1);
@@ -324,9 +365,7 @@ export function ProductContentPanel({
           {scopes.product && (
             <s-button
               icon="filter"
-              onClick={() =>
-                void create({ kind: "rule", match: "any", rules: [] })
-              }
+              onClick={() => draft("rule")}
               disabled={busy || undefined}
             >
               Add a product rule
@@ -345,17 +384,13 @@ export function ProductContentPanel({
             <s-stack direction="inline" gap="small-200">
               <s-button
                 variant="primary"
-                onClick={() =>
-                  void create(targetOf(picked))
-                }
+                onClick={() => draft(picked.kind, picked.ids)}
                 disabled={busy || undefined}
               >
                 Same content for all
               </s-button>
               <s-button
-                onClick={() =>
-                  void create(targetOf(picked), true)
-                }
+                onClick={() => draft(picked.kind, picked.ids, { each: true })}
                 disabled={busy || undefined}
               >
                 Separate content for each
@@ -374,11 +409,7 @@ export function ProductContentPanel({
             onEdit={open}
             onAdd={() => {
               setCheck(null);
-              void create({
-                kind: "products",
-                productIds: [check.productId],
-                labels: { [check.productId]: check.title },
-              });
+              draft("products", [check.productId]);
             }}
             onClose={() => setCheck(null)}
           />
@@ -510,6 +541,13 @@ export function ProductContentPanel({
                             {nameOf(row)}
                           </s-link>
                         </s-stack>
+                        {repeated.has(row.id) && (
+                          <div className="pvpc__note">
+                            <s-text color="subdued">
+                              Listed twice: only one row can show. Delete the one you don&apos;t need.
+                            </s-text>
+                          </div>
+                        )}
                       </s-stack>
                     </s-table-cell>
                     <s-table-cell>
@@ -536,11 +574,7 @@ export function ProductContentPanel({
                       <s-text color="subdued">{timeAgo(row.updatedAt)}</s-text>
                     </s-table-cell>
                     <s-table-cell>
-                      <s-stack
-                        direction="inline"
-                        gap="small-200"
-                        justifyContent="end"
-                      >
+                      <div className="pvpc__actions">
                         <s-button onClick={() => open(row.id)}>Edit</s-button>
                         <s-button
                           variant="tertiary"
@@ -570,27 +604,24 @@ export function ProductContentPanel({
                           )}
                           <s-button
                             icon="duplicate"
-                            onClick={() =>
-                              void act("duplicate", row.id, "Duplicated")
-                            }
+                            onClick={() => void copyTo(row)}
                           >
-                            Duplicate
+                            {isRule
+                              ? "Duplicate"
+                              : `Copy to other ${row.target.kind === "collections" ? "collections" : "products"}`}
                           </s-button>
                           <s-button
                             icon="delete"
                             tone="critical"
-                            onClick={() =>
-                              void act(
-                                "delete",
-                                row.id,
-                                "Removed: those pages show the section's own content again",
-                              )
-                            }
+                            onClick={() => {
+                              setDeleting(row);
+                              deleteModal.current?.showOverlay();
+                            }}
                           >
                             Delete
                           </s-button>
                         </s-menu>
-                      </s-stack>
+                      </div>
                     </s-table-cell>
                   </s-table-row>
                 );
@@ -655,6 +686,21 @@ export function ProductContentPanel({
           rules, the top rule wins: use Move up / Move down to change the order.
         </s-text>
       )}
+
+      <s-modal id="pvpc-delete" heading={deleting ? `Delete the content for “${nameOf(deleting)}”?` : "Delete this content?"} ref={deleteModal}>
+        <s-paragraph>
+          {deleting && Object.keys(deleting.content).length
+            ? `Its ${plural(Object.keys(deleting.content).length, "change")} and translations are removed, and these pages show the section's own content again.`
+            : "It has no changes yet, so nothing changes on your store."}{" "}
+          You can&apos;t undo this.
+        </s-paragraph>
+        <s-button slot="primary-action" variant="primary" tone="critical" loading={busy || undefined} onClick={() => void remove()}>
+          Delete
+        </s-button>
+        <s-button slot="secondary-actions" commandFor="pvpc-delete" command="--hide">
+          Cancel
+        </s-button>
+      </s-modal>
 
       <ui-modal id={MODAL_ID} variant="max">
         <ui-title-bar title={modalTitle.current}></ui-title-bar>

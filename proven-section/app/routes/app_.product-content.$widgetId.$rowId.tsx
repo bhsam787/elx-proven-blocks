@@ -7,7 +7,7 @@ import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { customCssOf } from "../services/widgets.server";
 import { sectionPreview, storeContext, withPageCollection, withPageProduct } from "../services/preview.server";
-import { getContent, resolveTarget } from "../services/product-content.server";
+import { getContent, listContent, pickedTitles, resolveTarget } from "../services/product-content.server";
 import { otherLocales } from "../services/locales.server";
 import { productsByIds } from "../bundles/products.server";
 import { pickCollections, pickProducts } from "../bundles/lib";
@@ -17,23 +17,32 @@ import { PLACE_KEY } from "../widgets/placement";
 import { ignoredSettings } from "../widgets/ignoredSettings";
 import { findSection } from "../sections/catalog";
 import { scopeCss } from "../css/scope";
-import { PolarisField, PolarisSelect, Segmented, SettingsForm, TranslationField } from "../widgets/SettingsForm";
+import { PolarisSelect, Segmented, SettingsForm, TranslationField } from "../widgets/SettingsForm";
+import { SearchSelect } from "../widgets/SearchSelect";
 import { ProductPreviewPane } from "../widgets/ProductPreviewPane";
 import { contentApi } from "../widgets/ProductContentPanel";
 import {
   contentDefs,
   contentDiff,
+  cleanTarget,
   fieldName,
+  missingTarget,
   moveRowTranslations,
+  namesOf,
+  pickedIn,
   plural,
   RULE_FIELDS,
+  rowAllowed,
   rowSettings,
   rowTextIds,
   targetLabel,
+  targetReady,
+  type ContentRow,
   type ContentRule,
   type ContentTarget,
   type FieldMoves,
   type RuleField,
+  withoutPicked,
 } from "../widgets/productContent";
 import appStyles from "../styles/app.css?url";
 import editorStyles from "../styles/p-editor.css?url";
@@ -42,6 +51,9 @@ import editorStyles from "../styles/p-editor.css?url";
  * Custom data row editor: which products (picked or a rule) or collection pages, and
  * what they show instead of the section's own content. Opened by the editor's Custom data tab in an
  * App Bridge max modal; posts `elx:pc-done` to close.
+ *
+ * `/new?kind=products|collections|rule&ids=…` opens a row that isn't stored yet: only Save
+ * creates it. `from=<row>` starts it with that row's content (a copy); `each=1` makes one row per picked item.
  */
 export const links: LinksFunction = () => [
   { rel: "stylesheet", href: appStyles },
@@ -52,25 +64,46 @@ type Sample = { id: string; title: string; image: string | null };
 const samplesOf = (target: Extract<ContentTarget, { kind: "collections" }>): Sample[] =>
   target.collectionIds.map((id) => ({ id, title: target.labels?.[id] || `Collection ${id}`, image: null }));
 
+/** The row a `/new` address describes; id "" = not stored yet. */
+async function draftRow(admin: Parameters<typeof pickedTitles>[0], shopId: string, widget: { id: string; type: string }, params: URLSearchParams): Promise<ContentRow | null> {
+  const fromId = params.get("from");
+  const from = fromId ? await getContent(shopId, fromId) : null;
+  if (fromId && from?.widgetId !== widget.id) return null;
+  const kind = params.get("kind");
+  let target: ContentTarget | null = null;
+  if (kind === "rule") target = from?.target.kind === "rule" ? from.target : { kind: "rule", match: "any", rules: [{ field: "collection", value: "" }] };
+  else if (kind === "products" || kind === "collections") {
+    const ids = (params.get("ids") ?? "").split(",").filter(Boolean);
+    const picked = cleanTarget(kind === "products" ? { kind, productIds: ids } : { kind, collectionIds: ids });
+    if (picked && picked.kind !== "rule" && targetReady(picked))
+      target = { ...picked, labels: await pickedTitles(admin, kind, picked.kind === "products" ? picked.productIds : picked.collectionIds) };
+  }
+  if (!target || !rowAllowed(widget.type, target)) return null;
+  return { id: "", widgetId: widget.id, position: 0, name: null, target, content: from?.content ?? {}, translations: from?.translations ?? {}, updatedAt: new Date().toISOString() };
+}
+
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
   const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop }, select: { id: true } });
-  const [widget, row, cssById] = await Promise.all([
+  const isNew = params.rowId === "new";
+  const query = new URL(request.url).searchParams;
+  const [widget, stored, cssById] = await Promise.all([
     prisma.widget.findFirst({ where: { id: params.widgetId ?? "", shopId: shop.id } }),
-    getContent(shop.id, params.rowId ?? ""),
+    isNew ? null : getContent(shop.id, params.rowId ?? ""),
     customCssOf([params.widgetId ?? ""]),
   ]);
+  const row = isNew && widget ? await draftRow(admin, shop.id, widget, query) : stored;
   if (!widget || !row || row.widgetId !== widget.id) throw new Response("Not found", { status: 404 });
   const { [DESIGN_KEY]: design, ...rest } = cleanSettings(widget.type, widget.settings as Settings);
   const base = { ...rest };
   delete base[PLACE_KEY];
   const css = [designCss(design), cssById[widget.id] ?? ""].filter(Boolean).join("\n");
   // The products this row covers (a rule: the first matches), for the preview picker.
-  const resolved = await resolveTarget(admin, row.target).catch(() => ({ ids: [] as string[], capped: false }));
+  const resolved = await resolveTarget(admin, cleanTarget(row.target) ?? row.target).catch(() => ({ ids: [] as string[], capped: false }));
   const collections = row.target.kind === "collections" ? row.target : null;
   const products = collections ? [] : await productsByIds(admin, resolved.ids.slice(0, 30));
   const samples: Sample[] = collections ? samplesOf(collections) : products.map(({ id, title, image }) => ({ id, title, image }));
-  const [context, locales] = await Promise.all([storeContext(admin, session.shop), otherLocales(admin)]);
+  const [context, locales, rows] = await Promise.all([storeContext(admin, session.shop), otherLocales(admin), listContent(shop.id, widget.id)]);
   const first = products[0];
   return {
     apiKey: process.env.SHOPIFY_API_KEY || "",
@@ -82,9 +115,13 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     locales,
     css,
     row,
+    /** One row per picked product (or collection) on save. */
+    each: isNew && query.get("each") === "1",
     count: resolved.ids.length,
     capped: resolved.capped,
     samples,
+    /** Products (or collections) other rows have: they can't be picked here too. */
+    taken: row.target.kind === "rule" ? [] : [...pickedIn(rows, row.target.kind, row.id).keys()],
     defs: contentDefs(widget.type),
     hidden: ignoredSettings(widget.type, base.look),
     preview:
@@ -106,7 +143,12 @@ export default function ProductContentRoute() {
   );
 }
 
-const done = (message?: string, isError = false) => window.parent?.postMessage({ type: "elx:pc-done", message, isError }, window.location.origin);
+/** Closes the modal. App Bridge shows it in its own window, so the editor is the opener there. */
+const done = (message?: string, isError = false) => {
+  const data = { type: "elx:pc-done", message, isError };
+  window.opener?.postMessage(data, window.location.origin);
+  if (window.parent !== window) window.parent.postMessage(data, window.location.origin);
+};
 
 function RowEditor() {
   const data = useLoaderData<typeof loader>();
@@ -120,6 +162,9 @@ function RowEditor() {
   const snapshot = JSON.stringify({ target, content, translations });
   const [saved, setSaved] = useState(snapshot);
   const dirty = snapshot !== saved;
+  // "" until the first save creates the row.
+  const [rowId, setRowId] = useState(data.row.id);
+  const isNew = !rowId;
 
   /* ---------------------------------------------- who it applies to */
   const [match, setMatch] = useState({ count: data.count, capped: data.capped, samples: data.samples, loading: false });
@@ -143,17 +188,26 @@ function RowEditor() {
     void contentApi<{ values: { type: string[]; vendor: string[]; tag: string[] } }>({ intent: "values" }).then((result) => setValues(result.values ?? { type: [], vendor: [], tag: [] }));
   }, [target.kind, values]);
 
+  /** Leaves out what another row already has (unless it was in this one before), and says so. */
+  const setPicked = (next: Exclude<ContentTarget, { kind: "rule" }>) => {
+    const before = data.row.target.kind === "products" ? data.row.target.productIds : data.row.target.kind === "collections" ? data.row.target.collectionIds : [];
+    const taken = new Set(data.taken.filter((id) => !before.includes(id)));
+    const { target: kept, dropped } = withoutPicked(next, taken);
+    if (dropped.length)
+      shopify.toast.show(`${namesOf(dropped, next.labels, next.kind === "products" ? "Product" : "Collection")} left out: already in another row`, { isError: true, duration: 6000 });
+    setTarget(kept);
+  };
   const changeProducts = async () => {
     if (target.kind !== "products") return;
     const picked = await pickProducts(target.productIds, true);
     if (!picked) return;
-    setTarget({ kind: "products", productIds: picked.map((product) => product.id), labels: Object.fromEntries(picked.map((product) => [product.id, product.title])) });
+    setPicked({ kind: "products", productIds: picked.map((product) => product.id), labels: Object.fromEntries(picked.map((product) => [product.id, product.title])) });
   };
   const changeCollections = async () => {
     if (target.kind !== "collections") return;
     const picked = await pickCollections(target.collectionIds);
     if (!picked) return;
-    setTarget({ kind: "collections", collectionIds: picked.map((item) => item.id), labels: Object.fromEntries(picked.map((item) => [item.id, item.title])) });
+    setPicked({ kind: "collections", collectionIds: picked.map((item) => item.id), labels: Object.fromEntries(picked.map((item) => [item.id, item.title])) });
   };
   // Rows never change between products and collection pages.
   const isCollections = target.kind === "collections";
@@ -246,18 +300,31 @@ function RowEditor() {
   }, [shown, productId, widget.type, data.css]);
 
   /* ------------------------------------------------------------ save */
+  const busy = useRef(false);
   const save = useCallback(
     async (close: boolean) => {
+      // One at a time: a second press must not create the row twice.
+      if (busy.current) return;
+      if (!targetReady(target)) return shopify.toast.show(missingTarget(target), { isError: true });
+      busy.current = true;
       setSaving(true);
-      const result = await contentApi({ intent: "update", widgetId: widget.id, id: data.row.id, target, content, translations });
+      const result = await contentApi<{ ids?: string[] }>(
+        rowId
+          ? { intent: "update", widgetId: widget.id, id: rowId, target, content, translations }
+          : { intent: "create", widgetId: widget.id, target, content, translations, each: data.each },
+      ).catch(() => ({ ok: false, error: "Couldn't save. Check your connection and try again." }) as Awaited<ReturnType<typeof contentApi<{ ids?: string[] }>>>);
+      busy.current = false;
       setSaving(false);
       if (!result.ok) return shopify.toast.show(result.error ?? "Couldn't save.", { isError: true });
       setSaved(snapshot);
-      const message = result.publishError ?? (changed.length ? `Saved. These ${noun === "product" ? "products" : "collection pages"} show it now.` : "Saved");
-      if (close) done(message, Boolean(result.publishError));
+      const added = result.ids?.length ?? 0;
+      if (added === 1) setRowId(result.ids![0]);
+      const message = result.publishError ?? (added > 1 ? `${added} rows added: edit each one` : changed.length ? `Saved. These ${noun === "product" ? "products" : "collection pages"} show it now.` : "Saved");
+      // Several rows: there is no single one to go on editing.
+      if (close || added > 1) done(message, Boolean(result.publishError));
       else shopify.toast.show(message, result.publishError ? { isError: true, duration: 8000 } : undefined);
     },
-    [widget.id, data.row.id, target, content, translations, snapshot, changed.length, noun],
+    [widget.id, rowId, data.each, target, content, translations, snapshot, changed.length, noun],
   );
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -270,6 +337,8 @@ function RowEditor() {
     return () => window.removeEventListener("keydown", onKey);
   }, [save]);
 
+  // Asked in the header: a dialog inside this modal page can't close the modal around it.
+  const [asking, setAsking] = useState(false);
   const isRule = target.kind === "rule";
   const fieldLabel = (field: RuleField) => RULE_FIELDS.find((item) => item.value === field)?.label ?? field;
 
@@ -277,17 +346,28 @@ function RowEditor() {
     <div className="pvpe">
       <header className="pvpe__head">
         <s-stack gap="none">
-          <s-heading>{targetLabel(target)}</s-heading>
+          <s-heading>{isNew && isRule && !targetReady(target) ? "New product rule" : targetLabel(isRule ? { ...target, rules: target.rules.filter((rule) => rule.value) } : target)}</s-heading>
           <s-text color="subdued">
             {data.typeName} · {widget.code} · {match.loading ? `Counting ${noun}s…` : `${plural(match.count, noun)}${match.capped ? " (limit reached)" : ""}`}
+            {isNew ? (data.each ? ` · Not saved yet: Save adds one row per ${noun}, all starting with this content` : " · Not saved yet") : ""}
           </s-text>
         </s-stack>
-        <s-stack direction="inline" gap="small-200">
-          <s-button onClick={() => done()}>{dirty ? "Discard" : "Close"}</s-button>
-          <s-button variant="primary" onClick={() => void save(true)} loading={saving || undefined} disabled={(!dirty && !saving) || undefined}>
-            Save
-          </s-button>
-        </s-stack>
+        {asking && dirty ? (
+          <div className="pvpe__ask" role="alertdialog" aria-label="Discard your changes?">
+            <s-text type="strong">Discard your changes? You can&apos;t undo this.</s-text>
+            <s-button onClick={() => setAsking(false)}>Keep editing</s-button>
+            <s-button variant="primary" tone="critical" onClick={() => done()}>
+              Discard changes
+            </s-button>
+          </div>
+        ) : (
+          <s-stack direction="inline" gap="small-200">
+            <s-button onClick={() => (dirty ? setAsking(true) : done())}>{dirty ? "Discard" : isNew ? "Cancel" : "Close"}</s-button>
+            <s-button variant="primary" onClick={() => void save(true)} loading={saving || undefined} disabled={(!dirty && !isNew && !saving) || undefined}>
+              Save
+            </s-button>
+          </s-stack>
+        )}
       </header>
 
       <div className="pvpe__body">
@@ -319,23 +399,16 @@ function RowEditor() {
                         <s-button onClick={() => void pickCollection(index)} icon="collection">
                           {rule.label || (rule.value ? "Collection" : "Pick a collection")}
                         </s-button>
-                      ) : values && values[rule.field].length ? (
-                        <PolarisSelect
-                          label={fieldLabel(rule.field)}
-                          hideLabel
-                          value={rule.value || "__pick"}
-                          options={[
-                            ...(rule.value ? [] : [{ value: "__pick", label: `Pick a ${fieldLabel(rule.field).toLowerCase()}` }]),
-                            ...values[rule.field].map((value) => ({ value, label: value })),
-                          ]}
-                          onValue={(next) => next !== "__pick" && setRules(target.rules.map((item, i) => (i === index ? { ...item, value: next } : item)))}
-                        />
                       ) : (
-                        <PolarisField
+                        <SearchSelect
+                          key={rule.field}
                           label={fieldLabel(rule.field)}
-                          hideLabel
+                          noun={fieldLabel(rule.field).toLowerCase()}
                           value={rule.value}
-                          placeholder={rule.field === "tag" ? "e.g. vegan" : rule.field === "type" ? "e.g. Bags" : "e.g. Brand name"}
+                          options={values?.[rule.field] ?? []}
+                          // Shopify lists 250 at most: past that, a typed one counts too.
+                          allowOther={!values?.[rule.field].length || values[rule.field].length >= 250}
+                          placeholder={`Search or pick a ${fieldLabel(rule.field).toLowerCase()}`}
                           onValue={(next) => setRules(target.rules.map((item, i) => (i === index ? { ...item, value: next } : item)))}
                         />
                       )}

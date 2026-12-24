@@ -75,7 +75,9 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
 
 /** Tells the section editor (which opened this page in a modal) to close it and reload. */
 function notifyDone() {
-  window.parent?.postMessage({ type: "elx:css-done" }, window.location.origin);
+  const message = { type: "elx:css-done" };
+  window.opener?.postMessage(message, window.location.origin);
+  if (window.parent !== window) window.parent.postMessage(message, window.location.origin);
 }
 
 function CssStudio() {

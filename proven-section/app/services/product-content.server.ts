@@ -71,17 +71,18 @@ const hasChanges = (row: ContentRow) => Object.keys(row.content).length > 0;
 export async function createContent(
   shopId: string,
   widget: { id: string; type: string },
-  input: { target: unknown; content?: unknown; name?: string | null },
+  input: { target: unknown; content?: unknown; translations?: unknown; name?: string | null },
 ): Promise<string> {
   const target = cleanTarget(input.target);
   if (!target) throw new Error("Pick products, collections or a rule first.");
   const id = `pc${randomUUID().replace(/-/g, "").slice(0, 22)}`;
   const content = cleanContent(widget.type, input.content);
+  const translations = usableTranslations(widget.type, content, input.translations);
   await prisma.$executeRaw`
-    INSERT INTO "ProductContent" ("id", "shopId", "widgetId", "position", "name", "target", "content", "updatedAt")
+    INSERT INTO "ProductContent" ("id", "shopId", "widgetId", "position", "name", "target", "content", "translations", "updatedAt")
     VALUES (${id}, ${shopId}, ${widget.id},
       (SELECT COALESCE(MAX("position"), -1) + 1 FROM "ProductContent" WHERE "widgetId" = ${widget.id}),
-      ${input.name?.trim() || null}, ${JSON.stringify(target)}::jsonb, ${JSON.stringify(content)}::jsonb, NOW())`;
+      ${input.name?.trim() || null}, ${JSON.stringify(target)}::jsonb, ${JSON.stringify(content)}::jsonb, ${JSON.stringify(translations)}::jsonb, NOW())`;
   return id;
 }
 
@@ -109,14 +110,6 @@ export async function deleteContent(shopId: string, id: string) {
   await prisma.$executeRaw`DELETE FROM "ProductContent" WHERE "shopId" = ${shopId} AND "id" = ${id}`;
 }
 
-export async function duplicateContent(shopId: string, id: string, type: string) {
-  const row = await getContent(shopId, id);
-  if (!row) return null;
-  const copy = await createContent(shopId, { id: row.widgetId, type }, { target: row.target, content: row.content, name: row.name ? `${row.name} (copy)` : null });
-  if (Object.keys(row.translations).length) await updateContent(shopId, type, copy, { translations: row.translations });
-  return copy;
-}
-
 /** New order of the rule rows (top rule wins). */
 export async function reorderContent(shopId: string, widgetId: string, ids: string[]) {
   await prisma.$transaction(
@@ -132,6 +125,23 @@ export async function contentCounts(shopId: string): Promise<Record<string, numb
   const rows = await prisma.$queryRaw<{ widgetId: string; n: bigint }[]>`
     SELECT "widgetId", COUNT(*) AS n FROM "ProductContent" WHERE "shopId" = ${shopId} GROUP BY "widgetId"`;
   return Object.fromEntries(rows.map((row) => [row.widgetId, Number(row.n)]));
+}
+
+const TITLES = `#graphql
+  query ContentTitles($ids: [ID!]!) { nodes(ids: $ids) { ... on Product { id title } ... on Collection { id title } } }`;
+/** Names of picked products or collections (a new row's address only carries their ids). */
+export async function pickedTitles(admin: AdminApiContext, kind: "products" | "collections", ids: string[]): Promise<Record<string, string>> {
+  const labels: Record<string, string> = {};
+  for (let i = 0; i < ids.length; i += 250) {
+    try {
+      const response = await admin.graphql(TITLES, { variables: { ids: ids.slice(i, i + 250).map((id) => `gid://shopify/${kind === "products" ? "Product" : "Collection"}/${id}`) } });
+      const { data } = await response.json();
+      for (const node of (data?.nodes ?? []) as ({ id?: string; title?: string } | null)[]) if (node?.id) labels[tail(node.id)] = node.title ?? "";
+    } catch (error) {
+      console.error("Custom data titles failed", error);
+    }
+  }
+  return labels;
 }
 
 /* ------------------------------------------------------- rule → products */
@@ -206,7 +216,9 @@ export async function ruleValues(admin: AdminApiContext): Promise<{ type: string
   try {
     const response = await admin.graphql(VALUES);
     const { data } = await response.json();
-    const list = (value: { nodes?: string[] } | undefined) => (value?.nodes ?? []).filter(Boolean).sort((a, b) => a.localeCompare(b));
+    // Rules ignore upper and lower case, so "SHOES" and "Shoes" are one choice.
+    const list = (value: { nodes?: string[] } | undefined) =>
+      [...new Map((value?.nodes ?? []).filter(Boolean).map((item) => [item.trim().toLowerCase(), item])).values()].sort((a, b) => a.localeCompare(b));
     return { type: list(data?.productTypes), vendor: list(data?.productVendors), tag: list(data?.productTags) };
   } catch (error) {
     console.error("Product rule values failed", error);
