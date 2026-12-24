@@ -10,6 +10,7 @@ import { bundleReach, checkBundle, sharedProducts } from "../../packages/bundle-
 import { stableJson } from "../cart/design";
 import { useHistory } from "../cart/useHistory";
 import { PhoneMock } from "../components/cart-gallery";
+import { EditorTabs } from "../components/EditorTabs";
 import { PolarisField, Segmented } from "../widgets/SettingsForm";
 import { BundlePreview } from "../bundles/BundlePreview";
 import { CatalogContext, type Catalog } from "../bundles/fields";
@@ -34,7 +35,7 @@ import { defaultBundle } from "../../packages/bundle-core/src/defaults";
 import { bundleTemplate } from "../../packages/bundle-core/src/templates";
 import type { StatDay } from "../bundles/stats";
 import { bundlePartClass, bundlePartInfo, bundleStyleCss, withoutStyle } from "../bundles/style";
-import type { DesignPart } from "../widgets/DesignPanel";
+import type { DesignPart, DesignScope } from "../widgets/DesignPanel";
 import { scopeCss } from "../../packages/bundle-renderer/src/dom";
 
 const COLLECTIONS = `#graphql
@@ -166,6 +167,8 @@ export default function BundleEditor() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialTab = searchParams.get("tab") as Tab | null;
   const [tab, setTab] = useState<Tab>(initialTab && TABS.includes(initialTab) ? initialTab : "offer");
+  // Design tab's "which screens" choice: on Desktop or Mobile the preview switch shows only that device.
+  const [designScope, setDesignScope] = useState<DesignScope>("all");
   const [device, setDevice] = useState<Device>("desktop");
   // "page": the store's product page around the bundle (like the section editor); "bundle": the bundle alone.
   const [stage, setStage] = useState<"page" | "bundle">("page");
@@ -685,9 +688,7 @@ export default function BundleEditor() {
               {dirty && <s-badge tone="warning">Unsaved changes</s-badge>}
               <span className="pvb-undo">
                 <s-button variant="tertiary" icon="undo" onClick={history.undo} disabled={!history.canUndo || undefined} accessibilityLabel="Undo" interestFor="pvb-undo-tip" />
-                <s-tooltip id="pvb-undo-tip">Undo (⌘Z)</s-tooltip>
                 <s-button variant="tertiary" icon="redo" onClick={history.redo} disabled={!history.canRedo || undefined} accessibilityLabel="Redo" interestFor="pvb-redo-tip" />
-                <s-tooltip id="pvb-redo-tip">Redo (⇧⌘Z)</s-tooltip>
               </span>
               {live ? (
                 <s-button icon="pause-circle" onClick={() => submit("pause")} loading={pendingIntent === "pause" || undefined} disabled={busy || undefined}>
@@ -716,25 +717,28 @@ export default function BundleEditor() {
                 {live ? "Publish changes" : "Publish"}
               </s-button>
             </s-stack>
+            {/* Outside the button row, or an open tooltip moves the buttons (hover shake). */}
+            <span className="pv-tips">
+              <s-tooltip id="pvb-undo-tip">Undo</s-tooltip>
+              <s-tooltip id="pvb-redo-tip">Redo</s-tooltip>
+            </span>
           </header>
 
           <div className="pve-body" ref={body}>
             <div className="pve-settings">
-              <div className="pve-tools">
-                <Segmented
-                  label="Editor"
-                  value={tab}
-                  onValue={(next) => setTab(next as Tab)}
-                  options={[
-                    { value: "offer", icon: "discount", label: "Offer" },
-                    { value: "design", icon: "paint-brush-flat", label: "Design" },
-                    { value: "rules", icon: "settings", label: "Rules" },
-                    { value: "translations", icon: "language", label: "Translations" },
-                    { value: "test", icon: "chart-vertical", label: "A/B test" },
-                    { value: "analytics", icon: "chart-line", label: "Analytics" },
-                  ]}
-                />
-              </div>
+              <EditorTabs
+                label="Editor"
+                value={tab}
+                onValue={(next) => setTab(next as Tab)}
+                tabs={[
+                  { value: "offer", icon: "discount", label: "Offer", hint: "What shoppers get: packs, deals, gifts and add-ons." },
+                  { value: "design", icon: "paint-brush-flat", label: "Design", hint: "How it looks: layout, prices, button, colours and every part. Switch the preview to Select to click a part." },
+                  { value: "rules", icon: "settings", label: "Rules", hint: "Which products it shows on, when it runs, how the discount combines, and what shoppers pay." },
+                  { value: "translations", icon: "language", label: "Translations", hint: "The bundle's words in your store's other languages." },
+                  { value: "test", icon: "chart-vertical", label: "A/B test", hint: "Try a second version against this one and see which sells more." },
+                  { value: "analytics", icon: "chart-line", label: "Analytics", hint: "Views, adds, orders and revenue from this bundle." },
+                ]}
+              />
 
               {editing !== "main" && (tab === "offer" || tab === "design") && (
                 <s-banner tone="info">
@@ -779,6 +783,7 @@ export default function BundleEditor() {
                   onHoverPart={setHoverPart}
                   device={device}
                   onDevice={setDevice}
+                  onScope={setDesignScope}
                   onOpenCss={openCss}
                   thumb={(layout) => (
                     <BundlePreview
@@ -871,7 +876,10 @@ export default function BundleEditor() {
                   options={[
                     { value: "desktop", icon: "desktop", title: "Desktop", label: "Desktop" },
                     { value: "phone", icon: "mobile", title: "Mobile", label: "Mobile" },
-                  ]}
+                  ].filter(
+                    (option) =>
+                      tab !== "design" || designScope === "all" || option.value === (designScope === "mobile" ? "phone" : "desktop"),
+                  )}
                 />
                 <Segmented
                   toolbar

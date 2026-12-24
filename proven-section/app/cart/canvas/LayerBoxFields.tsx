@@ -74,7 +74,8 @@ export function LayerBoxFields({
         title={option.label}
         aria-label={option.label}
         aria-pressed={current === option.value}
-        // Clicking the active one again goes back to "fill the box".
+        // Clicking the active one again goes back to "fill the box" (so it isn't locked: lockSelected.ts).
+        data-repress
         onClick={() =>
           apply(current === option.value ? undefined : option.value)
         }

@@ -193,6 +193,7 @@ export function SectionCard({
             type="button"
             className={`pv-card__save${saved ? " is-saved" : ""}`}
             aria-pressed={Boolean(saved)}
+            data-repress // an on/off toggle, not a choice: clicking it again un-saves
             aria-label={saved ? "Remove from saved" : "Save for later"}
             title={saved ? "Saved" : "Save for later"}
             onClick={onToggleSave}

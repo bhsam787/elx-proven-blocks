@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { GLOSSARY } from "./analytics-ui";
+import { scrollToEl } from "../utils/scroll";
 
 /** Asks the section table to sort by a metric (the table listens for it). */
 export const SORT_EVENT = "pv-an-sort";
@@ -274,7 +275,7 @@ export function MetricExplainer() {
 
   const sortBy = () => {
     window.dispatchEvent(new CustomEvent(SORT_EVENT, { detail: tab }));
-    document.getElementById("pv-an-table-title")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToEl(document.getElementById("pv-an-table-title"));
   };
 
   return (

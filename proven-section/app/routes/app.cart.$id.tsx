@@ -30,6 +30,7 @@ import { CartPreview, type PreviewDevice } from "../cart/Preview";
 import { PhoneMock, screenColor } from "../components/cart-gallery";
 import { FilesContext, HighlightContext } from "../cart/fields";
 import { fileScopes } from "../cart/files.server";
+import { EditorTabs } from "../components/EditorTabs";
 import { PolarisField, PolarisSwitch, Segmented } from "../widgets/SettingsForm";
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
@@ -556,8 +557,11 @@ export default function CartEditor() {
               {dirty && <s-badge tone="warning">Unsaved</s-badge>}
             </s-stack>
             <s-stack direction="inline" gap="small-200" alignItems="center" justifyContent="end">
-              <s-button variant="tertiary" icon="undo" onClick={history.undo} disabled={!history.canUndo || undefined} accessibilityLabel="Undo (⌘Z)" />
-              <s-button variant="tertiary" icon="redo" onClick={history.redo} disabled={!history.canRedo || undefined} accessibilityLabel="Redo (⇧⌘Z)" />
+              <s-button variant="tertiary" icon="undo" onClick={history.undo} disabled={!history.canUndo || undefined} accessibilityLabel="Undo" />
+              <s-button variant="tertiary" icon="redo" onClick={history.redo} disabled={!history.canRedo || undefined} accessibilityLabel="Redo" />
+              <s-button icon="layout-block" onClick={() => openCanvas(firstCanvas ?? "new")}>
+                {firstCanvas ? "Edit canvas" : "Edit with canvas"}
+              </s-button>
               <s-button icon="code" onClick={openCss} accessibilityLabel="Custom CSS: opens the CSS studio">
                 Custom CSS
               </s-button>
@@ -582,27 +586,17 @@ export default function CartEditor() {
 
           <div className="pve-body" ref={body}>
             <div className="pve-settings">
-              <div className="pve-tools">
-                <Segmented
-                  label="Editor"
-                  value={tab}
-                  onValue={(next) => setTab(next as Tab)}
-                  options={[
-                    { value: "blocks", icon: "layout-block", label: "Blocks" },
-                    { value: "design", icon: "paint-brush-flat", label: "Design" },
-                    { value: "translations", icon: "language", label: "Translations" },
-                    { value: "settings", icon: "settings", label: "Settings" },
-                  ]}
-                />
-                <span className="pve-tools__fill" />
-                <s-button
-                  icon="layout-block"
-                  variant={firstCanvas ? "primary" : undefined}
-                  onClick={() => openCanvas(firstCanvas ?? "new")}
-                >
-                  {firstCanvas ? "Edit canvas" : "Edit with canvas"}
-                </s-button>
-              </div>
+              <EditorTabs
+                label="Editor"
+                value={tab}
+                onValue={(next) => setTab(next as Tab)}
+                tabs={[
+                  { value: "blocks", icon: "layout-block", label: "Blocks", hint: "What's in the drawer: rewards, cart items, upsells, totals and checkout. Drag to reorder, click one to edit it." },
+                  { value: "design", icon: "paint-brush-flat", label: "Design", hint: "How it looks: colours, fonts, spacing and the header, for desktop and phones." },
+                  { value: "translations", icon: "language", label: "Translations", hint: "The drawer's texts in your store's other languages." },
+                  { value: "settings", icon: "settings", label: "Settings", hint: "Where it opens from, its width, the overlay and what happens after add to cart." },
+                ]}
+              />
 
               {foreign.length > 0 && (
                 <s-banner tone="warning" heading={`Prices in another currency (your store sells in ${currency})`}>

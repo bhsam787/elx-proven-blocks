@@ -26,6 +26,7 @@ import { bundleBlockPlacement } from "../services/theme-placement.server";
 import { ElxBot } from "../components/ElxBot";
 import { Ago } from "../cart/Ago";
 import { Segmented } from "../widgets/SettingsForm";
+import { scrollToEl } from "../utils/scroll";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -362,7 +363,7 @@ export default function BundlesHome() {
 
   const act = (intent: string, id: string) => fetcher.submit({ intent, id }, { method: "post" });
   const start = (value: string) => create.submit({ intent: "create", start: value }, { method: "post" });
-  const toTemplates = () => document.getElementById("bundle-templates")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const toTemplates = () => scrollToEl(document.getElementById("bundle-templates"));
 
   const templates = data.templates;
   const matches = (template: BundleTemplate, key: Filter) => (key === "all" ? true : key === "proven" ? template.group === "proven" : template.kind === key);

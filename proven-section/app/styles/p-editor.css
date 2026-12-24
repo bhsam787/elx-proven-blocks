@@ -661,7 +661,10 @@
   gap: 8px;
   overflow-x: auto;
   scrollbar-width: thin;
-  padding-bottom: 2px;
+  /* A sideways scroller clips on every side: leave room for the picked tile's ring and the
+     focus outline (2px + 2px offset) so they aren't cut off, without moving the strip. */
+  padding: 4px;
+  margin: -4px;
 }
 .pve-dtile {
   display: grid;
@@ -717,11 +720,13 @@
   width: 100%;
   min-width: 0;
 }
-.pve-dtile__stage > s-spinner,
-.pve-dtile__stage > s-text,
-.pve-dcard__stage > s-spinner,
-.pve-dcard__stage > s-text {
-  width: auto;
+/* The loader and "unavailable" note fill the stage and sit in its middle (user); previews stay at the top. */
+.pve-dtile__stage > .pve-dload,
+.pve-dcard__stage > .pve-dload {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  height: 100%;
 }
 /* The tile is the button: the preview inside doesn't take clicks. */
 .pve-dtile__stage iframe {
@@ -963,3 +968,211 @@
 .pve-preview__note--lang { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
 .pve-preview__note--lang > span { flex: 1 1 260px; min-width: 0; }
 .pvpe__bar { flex-wrap: wrap; }
+/* Design tab, "which screens" header (DesignPanel.tsx): the picked scope on the left (icon tile,
+   title, one line), a compact All | Desktop | Mobile switch on the right, the Select tip below.
+   Desktop/Mobile tint the tile and the box blue so it's clear only one screen is being styled. */
+.pvz-scope {
+  container-type: inline-size;
+  display: grid;
+  gap: 12px;
+}
+.pvz-scope__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #fafafa;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.pvz-scope__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #e3e3e3;
+  color: #303030;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.pvz-scope__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.pvz-scope__title {
+  color: #303030;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.pvz-scope__line {
+  color: #616161;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.pvz-scope__switch {
+  justify-self: end;
+}
+/* Desktop / Mobile keep the same neutral box as All devices (user, 2026-12-24: no blue). */
+/* Narrow column: the switch goes under the title, full width. */
+@container (max-width: 520px) {
+  .pvz-scope__head {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .pvz-scope__switch {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+  }
+  .pvz-scope__switch .pv-tseg {
+    display: flex;
+  }
+  .pvz-scope__switch .pv-tseg__opt {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+}
+.pvz-scope__tip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px;
+}
+.pvz-scope__tip s-badge {
+  margin-left: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pvz-scope__head,
+  .pvz-scope__icon {
+    transition: none;
+  }
+}
+
+/* Editor tab row (user, 2026-12-24: design option A "Underline tabs"; shared by the section, bundle and
+   cart drawer editors, `EditorTabs`): Shopify-style underlined tabs, tools apart on the right,
+   one grey line saying what the open tab changes. */
+.pve-tabs {
+  container-type: inline-size;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+/* Wide: tabs | tools on one line, the hint under both. Narrow: tabs on their own line, tools beside the hint. */
+.pve-tabs__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "tabs tools" "hint hint";
+}
+.pve-tabs__grid.is-plain {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "tabs" "hint";
+}
+.pve-tabs__list {
+  grid-area: tabs;
+  display: flex;
+  min-width: 0;
+  padding: 0 6px;
+  border-bottom: 1px solid #e3e3e3;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pve-tabs__list::-webkit-scrollbar {
+  display: none;
+}
+.pve-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 12px 10px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: #616161;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  --s-icon-color: currentColor;
+}
+.pve-tabs__tab s-icon {
+  color: currentColor;
+}
+.pve-tabs__tab:hover {
+  color: #303030;
+  border-bottom-color: #d4d4d4;
+}
+.pve-tabs__tab.is-on {
+  color: #303030;
+  font-weight: 650;
+  border-bottom-color: #303030;
+}
+.pve-tabs__tab:focus-visible {
+  outline: 2px solid #005bd3;
+  outline-offset: -4px;
+  border-radius: 6px;
+}
+.pve-tabs__tools {
+  grid-area: tools;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 6px 10px 6px 4px;
+  border-bottom: 1px solid #e3e3e3;
+}
+@container (max-width: 780px) {
+  .pve-tabs__grid:not(.is-plain) {
+    grid-template-areas: "tabs tabs" "hint tools";
+  }
+  .pve-tabs__tools {
+    border-bottom: 0;
+    background: #f7f7f7;
+    padding: 4px 8px 4px 0;
+  }
+}
+.pve-tabs__sep {
+  width: 1px;
+  height: 22px;
+  margin: 0 4px;
+  background: #e3e3e3;
+}
+.pve-tabs__hint {
+  grid-area: hint;
+  margin: 0;
+  align-self: stretch;
+  padding: 9px 14px;
+  background: #f7f7f7;
+  color: #4a4a4a;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.pve-tabs__hint b {
+  color: #303030;
+  font-weight: 650;
+}
+
+/* Custom CSS button: a small dot when the section has custom CSS (the tooltip says so). */
+.pve-cssbtn {
+  position: relative;
+  display: inline-flex;
+}
+.pve-cssbtn.is-used::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #29845a;
+  pointer-events: none;
+}

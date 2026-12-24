@@ -740,6 +740,7 @@ export function ElxBotStage({
               data-tip={dancing ? "Stop dancing" : "Dance"}
               aria-label={dancing ? "Stop ELX dancing" : "Let ELX dance"}
               aria-pressed={!dancing}
+              data-repress
               onClick={() => setElxBotPref("dancing", !dancing)}
             >
               {dancing ? (

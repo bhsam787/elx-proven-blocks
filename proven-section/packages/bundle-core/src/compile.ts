@@ -442,14 +442,14 @@ function cleanDesign(v: unknown, kind: BundleKind): BundleDesign {
 
 const STYLE_PART = /^\.elx-bd__[a-z0-9-]+$/;
 const STYLE_KEY = /^[a-zA-Z]{1,20}$/;
-/** One part's style: short plain values only, phone overrides under `m`. */
+/** One part's style: short plain values only, phone overrides under `m`, desktop ones under `d`. */
 function cleanStyleValues(v: unknown, phone = true): Record<string, unknown> | undefined {
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(obj(v)).slice(0, 60)) {
     if (!STYLE_KEY.test(key)) continue;
-    if (key === "m" && phone) {
-      const m = cleanStyleValues(value, false);
-      if (m) out.m = m;
+    if ((key === "m" || key === "d") && phone) {
+      const over = cleanStyleValues(value, false);
+      if (over) out[key] = over;
     } else if (typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value))) out[key] = value;
     else if (typeof value === "string" && value.length <= 80 && value.trim()) out[key] = value;
   }

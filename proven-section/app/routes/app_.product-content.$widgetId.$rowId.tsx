@@ -17,6 +17,7 @@ import { ignoredSettings } from "../widgets/ignoredSettings";
 import { findSection } from "../sections/catalog";
 import { scopeCss } from "../css/scope";
 import { PolarisSelect, Segmented, SettingsForm, TranslationField } from "../widgets/SettingsForm";
+import { EditorTabs } from "../components/EditorTabs";
 import { SearchSelect } from "../widgets/SearchSelect";
 import { PreviewLanguageNote, PreviewLanguageSelect, usePreviewLanguage } from "../components/PreviewLanguage";
 import { ProductPreviewPane } from "../widgets/ProductPreviewPane";
@@ -474,13 +475,13 @@ function RowEditor() {
           </s-section>
 
           {locales.length > 0 && (
-            <Segmented
+            <EditorTabs
               label="Content or translations"
               value={view}
               onValue={(next) => setView(next as typeof view)}
-              options={[
-                { value: "content", icon: "text-block", label: "Content" },
-                { value: "translate", icon: "language", label: "Translations" },
+              tabs={[
+                { value: "content", icon: "text-block", label: "Content", hint: "The texts and photos these products get. Blank fields keep the section's own content." },
+                { value: "translate", icon: "language", label: "Translations", hint: "This row's changed texts in your store's other languages." },
               ]}
             />
           )}

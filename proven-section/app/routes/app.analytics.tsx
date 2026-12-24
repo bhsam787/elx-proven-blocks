@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { scrollToEl } from "../utils/scroll";
 import type { HeadersFunction, LoaderFunctionArgs } from "react-router";
 import {
   isRouteErrorResponse,
@@ -1545,9 +1546,7 @@ function SectionTable({
               shown={shown.length}
               onPage={(n) => {
                 setTablePage(n);
-                document
-                  .getElementById("pv-an-table-title")
-                  ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                scrollToEl(document.getElementById("pv-an-table-title"));
               }}
             />
           )}

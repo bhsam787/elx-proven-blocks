@@ -2385,11 +2385,6 @@
   gap: 4px 6px;
   max-width: 420px;
 }
-.pvp-filters {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
-  gap: 12px;
-}
 /* Placement tab: "Add it to your theme", one row per page */
 .pvp-pages {
   display: grid;
@@ -2408,15 +2403,17 @@
 .pvp-pages li:first-child {
   border-top: 0;
 }
-/* My sections: search + sort row above the filters */
+/* My sections "Find a section": ONE row like the Library (search | type | status | sort, labels hidden).
+   Narrower: search on its own line, the three selects below; phones: everything stacked. */
 .pvp-find {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
-  gap: 12px;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 8px;
   align-items: end;
 }
-@container (max-width: 560px) {
-  .pvp-find { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1000px) {
+  .pvp-find { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pvp-find__search { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
   .pvp-find { grid-template-columns: minmax(0, 1fr); }
@@ -2464,3 +2461,17 @@
 .pv-dsw.is-compact .pv-dsw__item.is-locked { color: #2c6ecb; }
 @media (prefers-reduced-motion: reduce) { .pv-dsw__item > i, .pv-dsw__item > i::after { transition: none; } }
 @media (max-width: 520px) { .pv-dsw:not(.is-compact) { grid-template-columns: 1fr; } }
+/* The selected option of a one-of-several choice can't be clicked again (components/lockSelected.ts):
+   plain arrow instead of the hand while it is hovered. */
+[data-pv-locked],
+[data-pv-locked] * {
+  cursor: default !important;
+}
+
+/* Holder for s-tooltip elements kept out of flex rows: an open Polaris tooltip takes a gap slot in a flex/stack row and shifts its neighbours (hover shake). */
+.pv-tips {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: visible;
+}

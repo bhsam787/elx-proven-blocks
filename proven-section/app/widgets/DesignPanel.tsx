@@ -5,6 +5,7 @@ import {
   FONTS,
   SHADOWS,
   MOBILE_KEYS,
+  desktopCount,
   groupsFor,
   phoneCount,
   styleCount,
@@ -14,6 +15,7 @@ import {
   type StyleKey,
   type StyleValue,
 } from "./design";
+import { scrollToEl } from "../utils/scroll";
 
 /** A part found in the preview (in page order). */
 export interface DesignPart {
@@ -45,23 +47,54 @@ const KIND_NAME: Record<PartKind, string> = {
 
 /* ---------- Small controls (blank = keep the section's own look) ---------- */
 
-/** Which screen the controls edit; on phones, `base` is the desktop style they fall back to. */
-const View = createContext<{ phone: boolean; base: PartStyle }>({ phone: false, base: {} });
-/** A control's key is a phone override right now (else it's shared with desktop). */
-function usePhone(k?: StyleKey) {
-  const { phone, base } = useContext(View);
-  const on = phone && !!k && MOBILE_KEYS.has(k);
-  return { on, inherited: on && k ? base[k] : undefined };
+/**
+ * Which screens the controls edit (user 2026-12-24): "all" = every device (the base style); "desktop"
+ * (≥750px) or "mobile" (≤749px) = only that device, for sizes, spacing and alignment (`d` / `m`).
+ * On a device, `base` is the "All devices" style the control falls back to.
+ */
+export type DesignScope = "all" | "desktop" | "mobile";
+const SCOPE_NAME: Record<Exclude<DesignScope, "all">, string> = { desktop: "Desktop", mobile: "Mobile" };
+/** Title + one line for each scope, shown at the top of the Design tab. */
+const SCOPE_TEXT: Record<DesignScope, { title: string; line: string }> = {
+  all: {
+    title: "All devices",
+    line: "Changes show on every screen. Use Desktop or Mobile to fine-tune one screen.",
+  },
+  desktop: {
+    title: "Desktop only",
+    line: "750px and wider, tablets too. Size and spacing changes apply only here.",
+  },
+  mobile: {
+    title: "Mobile only",
+    line: "Phones up to 749px. Size and spacing changes apply only here.",
+  },
+};
+const View = createContext<{ scope: DesignScope; base: PartStyle }>({ scope: "all", base: {} });
+/** A control's key is a device-only value right now (else it's shared by every device). */
+function useDeviceValue(k?: StyleKey) {
+  const { scope, base } = useContext(View);
+  const on = scope !== "all" && !!k && MOBILE_KEYS.has(k);
+  return { device: on ? (scope as Exclude<DesignScope, "all">) : undefined, inherited: on && k ? base[k] : undefined };
 }
 
-/** The label line of a control: its name, a phone mark, and ↺ to go back to the section's own look. */
-function RowLabel({ label, set, phone, onReset }: { label: string; set?: boolean; phone?: boolean; onReset?: () => void }) {
+/** The label line of a control: its name, a device mark, and ↺ to go back (to All devices, or the section's own look). */
+function RowLabel({
+  label,
+  set,
+  device,
+  onReset,
+}: {
+  label: string;
+  set?: boolean;
+  device?: Exclude<DesignScope, "all">;
+  onReset?: () => void;
+}) {
   return (
     <span className="pvz-row__label">
       {label && <s-text type={set ? "strong" : undefined}>{label}</s-text>}
-      {phone && set && (
-        <span className="pv-badgewrap" title="Phones only">
-          <s-icon type="mobile" size="small" color="subdued" />
+      {device && set && (
+        <span className="pv-badgewrap" title={`${SCOPE_NAME[device]} only`}>
+          <s-icon type={device} size="small" color="subdued" />
         </span>
       )}
       {set && onReset && (
@@ -69,7 +102,7 @@ function RowLabel({ label, set, phone, onReset }: { label: string; set?: boolean
           variant="tertiary"
           icon="reset"
           onClick={onReset}
-          accessibilityLabel={`Reset ${label}: ${phone ? "back to the desktop value" : "back to the section's own look"}`}
+          accessibilityLabel={`Reset ${label}: ${device ? "back to the All devices value" : "back to the section's own look"}`}
         />
       )}
     </span>
@@ -80,19 +113,19 @@ function Row({
   label,
   onReset,
   set,
-  phone,
+  device,
   children,
 }: {
   label: string;
   onReset?: () => void;
   set?: boolean;
-  /** This control edits the phone value. */
-  phone?: boolean;
+  /** This control edits a desktop-only or mobile-only value. */
+  device?: Exclude<DesignScope, "all">;
   children: ReactNode;
 }) {
   return (
     <div className={`pvz-row${set ? " is-set" : ""}`}>
-      <RowLabel label={label} set={set} phone={phone} onReset={onReset} />
+      <RowLabel label={label} set={set} device={device} onReset={onReset} />
       {children}
     </div>
   );
@@ -129,10 +162,10 @@ function SliderControl({
   start?: number;
   onChange: (value: number | undefined) => void;
 }) {
-  const { on: phone, inherited } = usePhone(k);
+  const { device, inherited } = useDeviceValue(k);
   const set = value !== undefined && value !== "";
-  const fromDesktop = !set && inherited !== undefined && inherited !== "";
-  const current = set ? Number(value) : fromDesktop ? Number(inherited) : (start ?? min);
+  const fromAll = !set && inherited !== undefined && inherited !== "";
+  const current = set ? Number(value) : fromAll ? Number(inherited) : (start ?? min);
   return (
     <div className={`pvz-row${set ? " is-set" : ""}`}>
       <RangeField
@@ -142,8 +175,8 @@ function SliderControl({
         max={max}
         step={step}
         muted={!set}
-        display={set || fromDesktop ? `${current}${unit}` : "Auto"}
-        labelExtra={<RowLabel label="" set={set} phone={phone} onReset={() => onChange(undefined)} />}
+        display={set || fromAll ? `${current}${unit}` : "Auto"}
+        labelExtra={<RowLabel label="" set={set} device={device} onReset={() => onChange(undefined)} />}
         onValue={(next) => onChange(next)}
       />
     </div>
@@ -163,19 +196,14 @@ function ChoiceControl({
   options: { value: string; label?: string; icon?: string; title?: string }[];
   onChange: (value: string | undefined) => void;
 }) {
-  const { on: phone, inherited } = usePhone(k);
+  const { device, inherited } = useDeviceValue(k);
   const set = value !== undefined && value !== "";
-  // Not set on phones: the desktop choice shows as pressed (it's what phones get).
+  // Not set for this device: the All devices choice shows as pressed (it's what this device gets).
   const shown = set ? String(value) : typeof inherited === "string" ? inherited : undefined;
   return (
-    <Row label={label} set={set} phone={phone} onReset={() => onChange(undefined)}>
-      <Segmented
-        label={label}
-        value={shown}
-        options={options}
-        // A second press on the chosen option goes back to "Auto".
-        onValue={(next) => onChange(value === next ? undefined : next)}
-      />
+    <Row label={label} set={set} device={device} onReset={() => onChange(undefined)}>
+      {/* The picked option can't be pressed again (lockSelected.ts); ↺ goes back to Auto. */}
+      <Segmented label={label} value={shown} options={options} onValue={(next) => onChange(next)} />
     </Row>
   );
 }
@@ -430,6 +458,7 @@ export function DesignPanel({
   onChange,
   device,
   onDevice,
+  onScope,
   noun = "section",
   ownStyleTitle = "Section style",
 }: {
@@ -437,9 +466,12 @@ export function DesignPanel({
   noun?: string;
   /** Title of the `sectionFields` group under "Whole …". */
   ownStyleTitle?: string;
-  /** The preview's device: on mobile, size and spacing changes are phone-only. */
+  /** The preview's device. Picking Desktop or Mobile in the panel switches it; while a device is
+   * picked, switching the preview's device switches the panel too. "All devices" leaves it alone. */
   device: "desktop" | "mobile";
   onDevice: (device: "desktop" | "mobile") => void;
+  /** Which screens are being styled; the editor shows only that device in its preview switch. */
+  onScope?: (scope: DesignScope) => void;
   design: Design;
   parts: DesignPart[];
   selected: string | null;
@@ -464,24 +496,40 @@ export function DesignPanel({
       if (!element) return;
       const top = element.getBoundingClientRect().top;
       const header = parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
-      if (top < header - 1 || top > window.innerHeight * 0.6) element.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (top < header - 1 || top > window.innerHeight * 0.6) scrollToEl(element);
     }, 60);
     return () => window.clearTimeout(id);
   }, [selected]);
 
   const styleOf = (selector: string): PartStyle => (selector === ROOT ? (design.root ?? {}) : (design.parts?.[selector] ?? {}));
-  const phone = device === "mobile";
+  const [scope, setScope] = useState<DesignScope>("all");
+  // While Desktop or Mobile is picked, the panel follows the preview's device switch.
+  useEffect(() => {
+    setScope((current) => (current === "all" ? current : device === "mobile" ? "mobile" : "desktop"));
+  }, [device]);
+  // Tell the editor (its preview switch shows only the styled device); "all" again when the panel closes.
+  const onScopeRef = useRef(onScope);
+  onScopeRef.current = onScope;
+  useEffect(() => {
+    onScopeRef.current?.(scope);
+  }, [scope]);
+  useEffect(() => () => onScopeRef.current?.("all"), []);
+  const pickScope = (next: DesignScope) => {
+    setScope(next);
+    if (next !== "all" && next !== device) onDevice(next);
+  };
   const update = (selector: string, label: string) => (key: StyleKey, value: StyleValue | undefined, what: string) => {
     const style: PartStyle = { ...styleOf(selector) };
     const empty = value === undefined || value === "" || value === false;
-    if (phone && MOBILE_KEYS.has(key)) {
-      // A phone override: desktop keeps its value.
-      const m = { ...(style.m ?? {}) };
-      if (empty) delete m[key];
-      else m[key] = value;
-      if (Object.keys(m).length) style.m = m;
-      else delete style.m;
-      what = `${what} on phones`;
+    if (scope !== "all" && MOBILE_KEYS.has(key)) {
+      // A device-only value: every other screen keeps the All devices value.
+      const slot = scope === "mobile" ? "m" : "d";
+      const over = { ...(style[slot] ?? {}) };
+      if (empty) delete over[key];
+      else over[key] = value;
+      if (Object.keys(over).length) style[slot] = over;
+      else delete style[slot];
+      what = `${what} on ${scope}`;
     } else if (empty) delete style[key];
     else style[key] = value;
     const next: Design =
@@ -508,14 +556,17 @@ export function DesignPanel({
   const all = [design.root, ...Object.values(design.parts ?? {})];
   const edited = all.reduce((sum, style) => sum + styleCount(style), 0);
   const onPhone = all.reduce((sum, style) => sum + phoneCount(style), 0);
+  const onDesktop = all.reduce((sum, style) => sum + desktopCount(style), 0);
 
   const item = (part: DesignPart) => {
     const isOpen = selected === part.selector;
     const style = styleOf(part.selector);
     const count = styleCount(style);
     const phones = phoneCount(style);
-    // On phones the controls show the phone values (size & spacing), the rest is shared.
-    const shown: PartStyle = phone ? { ...style, ...Object.fromEntries([...MOBILE_KEYS].map((key) => [key, style.m?.[key]])) } : style;
+    const desktops = desktopCount(style);
+    // On a device the controls show that device's values (size & spacing); the rest is shared.
+    const slot = scope === "mobile" ? style.m : scope === "desktop" ? style.d : undefined;
+    const shown: PartStyle = scope === "all" ? style : { ...style, ...Object.fromEntries([...MOBILE_KEYS].map((key) => [key, slot?.[key]])) };
     const set = update(part.selector, part.label);
     return (
       <div key={part.selector} className={`pvz-part${isOpen ? " is-open" : ""}`} ref={isOpen ? openRef : undefined}>
@@ -539,15 +590,20 @@ export function DesignPanel({
             </s-text>
           </span>
           {count > 0 && <s-badge tone="info">{count} edited</s-badge>}
+          {desktops > 0 && (
+            <span className="pv-badgewrap" title={`${desktops} desktop-only changes`}>
+              <s-badge icon="desktop">{desktops}</s-badge>
+            </span>
+          )}
           {phones > 0 && (
-            <span className="pv-badgewrap" title={`${phones} phone-only changes`}>
+            <span className="pv-badgewrap" title={`${phones} mobile-only changes`}>
               <s-badge icon="mobile">{phones}</s-badge>
             </span>
           )}
           <s-icon type={isOpen ? "chevron-up" : "chevron-down"} color="subdued" />
         </button>
         {isOpen && (
-          <View.Provider value={{ phone, base: style }}>
+          <View.Provider value={{ scope, base: style }}>
             <div className="pvz-part__body">
               {part.kind === "section" ? (
                 <>
@@ -594,35 +650,39 @@ export function DesignPanel({
   return (
     <>
       <s-section heading="Design">
-        <s-stack gap="base">
-          <s-stack direction="inline" gap="small-200" alignItems="center">
-            <Segmented
-              label="Which screen"
-              value={phone ? "mobile" : "desktop"}
-              onValue={(next) => onDevice(next as "desktop" | "mobile")}
-              options={[
-                { value: "desktop", icon: "desktop", label: "Desktop & all" },
-                { value: "mobile", icon: "mobile", label: "Phones" },
-              ]}
-            />
-            {onPhone > 0 && (
-              <span className="pv-badgewrap" title={`${onPhone} phone-only changes`}>
-                <s-badge icon="mobile">{onPhone}</s-badge>
-              </span>
-            )}
+        {/* Which screens (user 2026-12-24): on the left the picked scope as a title with one line under
+            it, on the right a compact All | Desktop | Mobile switch; the Select tip at the bottom. */}
+        <div className={`pvz-scope is-${scope}`}>
+          <div className="pvz-scope__head">
+            <span className="pvz-scope__icon" aria-hidden="true">
+              <s-icon type={scope === "all" ? "globe" : scope} />
+            </span>
+            <div className="pvz-scope__text">
+              <span className="pvz-scope__title">{SCOPE_TEXT[scope].title}</span>
+              <span className="pvz-scope__line">{SCOPE_TEXT[scope].line}</span>
+            </div>
+            <div className="pvz-scope__switch">
+              <Segmented
+                toolbar
+                label="Which screens you are styling"
+                value={scope}
+                onValue={(next) => pickScope(next as DesignScope)}
+                options={[
+                  { value: "all", icon: "globe", label: "All", title: "All devices" },
+                  { value: "desktop", icon: "desktop", label: onDesktop ? `Desktop · ${onDesktop}` : "Desktop", title: "Desktop only" },
+                  { value: "mobile", icon: "mobile", label: onPhone ? `Mobile · ${onPhone}` : "Mobile", title: "Mobile only" },
+                ]}
+              />
+            </div>
+          </div>
+          <div className="pvz-scope__tip">
+            <s-icon type="cursor" size="small" color="subdued" />
+            <s-text color="subdued">
+              Tip: switch the preview to <s-text type="strong">Select</s-text> and click a part to style it.
+            </s-text>
             {edited > 0 && <s-badge tone="info">{edited} changes</s-badge>}
-          </s-stack>
-          {phone ? (
-            <s-banner tone="info">
-              Sizes, spacing and alignment you change now are for phones only. Colors, fonts and hover stay the same on every screen.
-            </s-banner>
-          ) : (
-            <s-paragraph color="subdued">Changes here apply on every screen. Switch to Phones to fine-tune sizes and spacing for small screens.</s-paragraph>
-          )}
-          <s-paragraph color="subdued">
-            Switch the preview to <s-text type="strong">Select</s-text> and click any part to style it. Blank means the {noun}&apos;s own look; the reset button puts a control back.
-          </s-paragraph>
-        </s-stack>
+          </div>
+        </div>
       </s-section>
       <s-section heading="Parts">
         <div className="pvz-parts">

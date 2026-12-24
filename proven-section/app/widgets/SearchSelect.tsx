@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { scrollToEl } from "../utils/scroll";
 
 const MAX_SHOWN = 100;
 
@@ -88,7 +89,7 @@ export function SearchSelect({
     };
   }, [open]);
   useEffect(() => {
-    if (open) list.current?.querySelector<HTMLElement>('[data-active="true"]')?.scrollIntoView({ block: "nearest" });
+    if (open) scrollToEl(list.current?.querySelector<HTMLElement>('[data-active="true"]'), { block: "nearest", behavior: "auto" });
   }, [open, active, typed]);
 
   const keys = (event: KeyboardEvent) => {

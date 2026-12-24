@@ -17,6 +17,7 @@ import { ownPage as ownPageOf } from "../sections/spots.js";
 import { researchFor } from "../sections/research";
 import { LevelChip } from "../sections/ui";
 import { cleanSettings, defaultSettings, translatableIds, usableTranslations, WIDGET_DEFS, type Settings } from "../widgets/registry";
+import { EditorTabs } from "../components/EditorTabs";
 import { FieldGrid, PolarisField, PolarisSelect, Segmented, SettingsForm, styleDefs, TranslationField } from "../widgets/SettingsForm";
 import { clipToPhone, DevicePreview, sectionBox } from "../components/DevicePreview";
 import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } from "../components/ElxGuide";
@@ -30,7 +31,7 @@ import { EVERYWHERE, sectionDevicesOf } from "../services/section-devices.server
 import { PlacementPanel } from "../widgets/PlacementPanel";
 import { ProductContentPanel } from "../widgets/ProductContentPanel";
 import { contentDefs, contentScopes, fieldName, moveTranslations, restoreTranslations, type FieldMoves } from "../widgets/productContent";
-import { DesignPanel, type DesignPart } from "../widgets/DesignPanel";
+import { DesignPanel, type DesignPart, type DesignScope } from "../widgets/DesignPanel";
 import { DesignPicker } from "../widgets/DesignPicker";
 import { applyTemplate, designsFor } from "../widgets/templates";
 import { ignoredSettings } from "../widgets/ignoredSettings";
@@ -238,6 +239,8 @@ export default function WidgetEditor() {
   const [tab, setTab] = useState<"content" | "design" | "translate" | "place" | "products">(() =>
     params.get("tab") === "place" ? "place" : params.get("tab") === "products" ? "products" : "content",
   );
+  // Design tab's "which screens" choice: on Desktop or Mobile the preview switch shows only that device.
+  const [designScope, setDesignScope] = useState<DesignScope>("all");
   // Edited in the CSS studio (its own page in a max modal), saved there.
   const customCss = widget.customCss;
   const locales = useMemo(() => languages.filter((language) => !language.primary), [languages]);
@@ -844,6 +847,15 @@ export default function WidgetEditor() {
             </s-stack>
           </div>
           <s-stack direction="inline" gap="small-200" alignItems="center" justifyContent="end">
+            {/* Undo/redo and Custom CSS sit in the header like the cart and bundle editors (user, 2026-12-24): the tab row holds only tabs. */}
+            <s-button variant="tertiary" icon="undo" onClick={undo} disabled={!history.current.past.length || undefined} accessibilityLabel="Undo" interestFor="pve-undo-tip" />
+            <s-button variant="tertiary" icon="redo" onClick={redo} disabled={!history.current.future.length || undefined} accessibilityLabel="Redo" interestFor="pve-redo-tip" />
+            {/* In use: a small dot on the button and a tooltip, no badge (user). */}
+            <span className={`pve-cssbtn${customCss.trim() ? " is-used" : ""}`}>
+              <s-button icon="code" onClick={openCss} interestFor="pve-css-tip" accessibilityLabel={`Custom CSS: opens the CSS studio${customCss.trim() ? " (this section has custom CSS)" : ""}`}>
+                Custom CSS
+              </s-button>
+            </span>
             {dirty && <s-badge tone="warning">Unsaved changes</s-badge>}
             {dirty && (
               <s-button variant="secondary" disabled={saving || undefined} commandFor="discard-changes" command="--show">
@@ -861,33 +873,30 @@ export default function WidgetEditor() {
               Save
             </s-button>
           </s-stack>
+          {/* Tooltips live outside the button row: inside it an open tooltip took a gap slot and moved the buttons (hover shake). */}
+          <span className="pv-tips">
+            <s-tooltip id="pve-undo-tip">Undo</s-tooltip>
+            <s-tooltip id="pve-redo-tip">Redo</s-tooltip>
+            <s-tooltip id="pve-css-tip">{customCss.trim() ? "This section has custom CSS. Open the CSS studio to edit it." : "Open the CSS studio to add your own CSS."}</s-tooltip>
+          </span>
         </header>
 
         <div className="pve-body" ref={body}>
           <div className="pve-settings">
-            <div className="pve-tools">
-              <Segmented
-                label="Editor"
-                value={tab}
-                onValue={(next) => setTab(next as typeof tab)}
-                options={[
-                  { value: "content", icon: "text-block", label: "Content" },
-                  ...(customData ? [{ value: "products", icon: "metafields", label: "Custom data", title: `Different content for some ${scopes.product && scopes.collection ? "products or collections" : scopes.product ? "products" : "collections"}` }] : []),
-                  { value: "design", icon: "paint-brush-flat", label: "Design" },
-                  { value: "translate", icon: "language", label: "Translations" },
-                  { value: "place", icon: "location", label: "Placement" },
-                ]}
-              />
-              <span className="pve-tools__fill" />
-              <s-button variant="tertiary" icon="undo" onClick={undo} disabled={!history.current.past.length || undefined} accessibilityLabel="Undo" interestFor="pve-undo-tip" />
-              <s-tooltip id="pve-undo-tip">Undo (⌘Z)</s-tooltip>
-              <s-button variant="tertiary" icon="redo" onClick={redo} disabled={!history.current.future.length || undefined} accessibilityLabel="Redo" interestFor="pve-redo-tip" />
-              <s-tooltip id="pve-redo-tip">Redo (⇧⌘Z)</s-tooltip>
-              <s-button icon="code" onClick={openCss} accessibilityLabel={`Custom CSS: opens the CSS studio${customCss.trim() ? " (this section has custom CSS)" : ""}`}>
-                Custom CSS
-              </s-button>
-              {customCss.trim() && <s-badge tone="info">In use</s-badge>}
-            </div>
+            <EditorTabs
+              label="Editor"
+              value={tab}
+              onValue={(next) => setTab(next as typeof tab)}
+              tabs={[
+                { value: "content", icon: "text-block", label: "Content", hint: "What shoppers read: texts, items, photos and links. The preview updates as you type." },
+                ...(customData
+                  ? [{ value: "products", icon: "metafields", label: "Custom data", hint: `Different texts or photos on some ${scopes.product && scopes.collection ? "products or collections" : scopes.product ? "products" : "collections"}; everything else keeps the section's own content.` }]
+                  : []),
+                { value: "design", icon: "paint-brush-flat", label: "Design", hint: "How it looks: layout, colours, fonts, sizes and spacing, for all devices or one. Switch the preview to Select to click a part." },
+                { value: "translate", icon: "language", label: "Translations", hint: "The section's texts in your store's other languages. The preview shows the language you pick." },
+                { value: "place", icon: "location", label: "Placement", hint: "Which pages it shows on, and adding it to your theme." },
+              ]}
+            />
 
             {isRetired(widget.type) && (
               <div style={{ marginBlockEnd: 12 }}>
@@ -924,6 +933,7 @@ export default function WidgetEditor() {
 
             {tab === "design" ? (
               <DesignPanel
+                onScope={setDesignScope}
                 design={design}
                 parts={parts}
                 selected={part}
@@ -1084,7 +1094,7 @@ export default function WidgetEditor() {
                 options={[
                   { value: "desktop", icon: "desktop", title: "Desktop", label: "Desktop" },
                   { value: "mobile", icon: "mobile", title: "Mobile", label: "Mobile" },
-                ]}
+                ].filter((option) => tab !== "design" || designScope === "all" || option.value === designScope)}
               />
               <Segmented
                 toolbar
@@ -1163,7 +1173,7 @@ export default function WidgetEditor() {
                   interestFor="pve-refresh-tip"
                   onClick={refreshPreview}
                 />
-                <s-tooltip id="pve-refresh-tip">Refresh from my store (products and theme)</s-tooltip>
+                <span className="pv-tips"><s-tooltip id="pve-refresh-tip">Refresh from my store (products and theme)</s-tooltip></span>
               </div>
             </div>
             <PreviewLanguageNote

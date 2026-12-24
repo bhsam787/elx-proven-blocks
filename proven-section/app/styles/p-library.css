@@ -57,24 +57,23 @@
   overflow-wrap: anywhere;
 }
 
-/* Library filter bar (2026-12-19, user picked design V2 "Segmented bar").
-   Top row: search + type + page + sort (Polaris). Below it ONE segmented bar: a soft grey track with
-   All, the 5 goals (Familiar names, coloured icons), a divider, Trending and Saved. The picked item lifts
-   out in white. Icon colour comes from app.library._index.tsx via --pv-gc. */
+/* Library + Popular filter bar. Look = the Bundles / Cart template filter chips (`.chm-filter`, user
+   2026-12-24): white pills with a hairline border and a count bubble; the picked one is the green
+   gradient pill with white text. Goal icons are kept (colour via --pv-gc, white when picked).
+   One row (user): it slides sideways with arrows, white edge fades (left, right or both, whichever
+   side still has chips) and mouse drag when it is wider than the card. */
 .pv-gbar {
   position: relative;
   min-width: 0;
-  contain: inline-size; /* the track can be wider than the card: don't let it size the page */
-  border-radius: 12px;
-  background: #f1f1f1;
+  contain: inline-size; /* the chips can be wider than the card: don't let them size the page */
 }
 .pv-gbar__track {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 8px;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 4px;
+  padding: 2px 0 10px; /* room for the picked chip shadow */
   cursor: grab;
   user-select: none;
 }
@@ -85,86 +84,119 @@
 .pv-gbar__track::-webkit-scrollbar {
   display: none;
 }
-/* soft fades at the edges that can scroll */
-.pv-gbar.has-start .pv-gbar__track {
-  mask-image: linear-gradient(to right, transparent 0, #000 48px);
+.pv-gbar::before,
+.pv-gbar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 8px;
+  z-index: 1;
+  width: 72px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
-.pv-gbar.has-end .pv-gbar__track {
-  mask-image: linear-gradient(to left, transparent 0, #000 48px);
+.pv-gbar::before {
+  left: 0;
+  background: linear-gradient(to right, #fff 35%, rgba(255, 255, 255, 0));
 }
-.pv-gbar.has-start.has-end .pv-gbar__track {
-  mask-image: linear-gradient(to right, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
+.pv-gbar::after {
+  right: 0;
+  background: linear-gradient(to left, #fff 35%, rgba(255, 255, 255, 0));
+}
+.pv-gbar.has-start::before,
+.pv-gbar.has-end::after {
+  opacity: 1;
 }
 .pv-gbar__item {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 7px;
-  height: 36px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: #4a4a4a;
+  gap: 8px;
+  padding: 7px 8px 7px 12px;
+  border: 1px solid #e3e3e3;
+  border-radius: 999px;
+  background: #fff;
+  color: #303030;
   font: inherit;
-  font-size: 0.8125rem;
-  font-weight: 550;
+  font-size: 13px;
+  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .pv-gbar__icon {
   flex-shrink: 0;
   color: var(--pv-gc);
+  transition: color 0.2s ease;
 }
 .pv-gbar__count {
-  color: #8a8a8a;
-  font-size: 0.75rem;
-  font-weight: 500;
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #f1f1f1;
+  color: #616161;
+  font-size: 11.5px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 .pv-gbar__item:hover {
-  background: rgba(255, 255, 255, 0.6);
-  color: #303030;
+  border-color: #c9c9c9;
+  background: #fafafa;
 }
 .pv-gbar__item.is-on {
-  background: #fff;
-  color: #303030;
-  font-weight: 650;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 0 rgba(0, 0, 0, 0.04);
+  border-color: transparent;
+  background: linear-gradient(100deg, #5b9a35, #8dc45c);
+  color: #fff;
+  box-shadow: 0 6px 16px -8px rgba(91, 154, 53, 0.45);
+}
+.pv-gbar__item.is-on .pv-gbar__icon {
+  color: #fff;
 }
 .pv-gbar__item.is-on .pv-gbar__count {
-  color: #616161;
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
 }
 .pv-gbar__item:focus-visible,
 .pv-gbar__arrow:focus-visible {
-  outline: 2px solid #005bd3;
-  outline-offset: 1px;
+  outline: 2px solid #7cb04f;
+  outline-offset: 2px;
 }
 .pv-gbar__arrow {
   position: absolute;
   top: 50%;
-  z-index: 1;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 28px;
   height: 28px;
-  margin-top: -14px;
+  margin-top: -18px; /* centred on the chips, not the shadow room */
   border: 1px solid #e3e3e3;
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
   cursor: pointer;
 }
+.pv-gbar__arrow:hover {
+  background: #fafafa;
+}
 .pv-gbar__arrow.is-prev {
-  left: 4px;
+  left: 0;
 }
 .pv-gbar__arrow.is-next {
-  right: 4px;
+  right: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-  .pv-gbar__item {
+  .pv-gbar::before,
+  .pv-gbar::after,
+  .pv-gbar__item,
+  .pv-gbar__icon {
     transition: none;
   }
 }

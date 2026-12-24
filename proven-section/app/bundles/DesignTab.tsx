@@ -1,6 +1,6 @@
 /** Design tab: layout picker, colours, prices and the add button. Blank colours = the theme's look. */
 import type { ReactNode } from "react";
-import { DesignPanel, type DesignPart } from "../widgets/DesignPanel";
+import { DesignPanel, type DesignPart, type DesignScope } from "../widgets/DesignPanel";
 import type { Design } from "../widgets/design";
 import type {
   Bundle,
@@ -229,8 +229,11 @@ export function DesignTab({
   onHoverPart,
   device,
   onDevice,
+  onScope,
   onOpenCss,
 }: {
+  /** Which screens the Design panel styles (the preview switch then shows only that device). */
+  onScope?: (scope: DesignScope) => void;
   /** Opens the CSS studio (its own page in a full-screen modal). */
   onOpenCss: () => void;
   bundle: Bundle;
@@ -421,6 +424,7 @@ export function DesignTab({
         onHover={onHoverPart}
         device={device === "phone" ? "mobile" : "desktop"}
         onDevice={(next) => onDevice(next === "mobile" ? "phone" : "desktop")}
+        onScope={onScope}
         hideRoot={["accent", "text", "muted", "line", "bg", "radius"]}
         sectionFields={
           <s-stack gap="base">

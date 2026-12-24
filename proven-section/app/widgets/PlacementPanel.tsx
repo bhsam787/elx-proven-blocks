@@ -173,7 +173,7 @@ export function PlacementPanel({
             </s-banner>
           )}
           {choices.length > 1 && (
-            <div className="pve-presets" role="group" aria-label="Page types">
+            <div className="pve-presets" role="group" aria-label="Page types" data-multi>
               {choices.filter((page) => more || isMain(page.value)).map((page) => {
                 const current = required ? shownPages : pages;
                 const on = current.includes(page.value);

@@ -85,14 +85,35 @@ export function SegmentBar({ items }: { items: BarItem[] }) {
       end: el.scrollLeft + el.clientWidth < el.scrollWidth - 4,
     });
   };
+  // Re-measure when the bar OR any chip changes size (counts arriving, fonts loading): measuring the
+  // bar alone missed chips that grew later, so the right fade/arrow never showed until a scroll.
+  const itemsKey = items.map((item) => `${item.key}:${item.label}:${item.count}`).join("|");
   useEffect(() => {
     measure();
     const el = track.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
+    if (!el) return;
+    document.fonts?.ready.then(measure).catch(() => {});
+    if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(measure);
     observer.observe(el);
+    for (const child of Array.from(el.children)) observer.observe(child);
     return () => observer.disconnect();
-  }, []);
+  }, [itemsKey]);
+  /** A clicked chip that is cut off (or under a fade/arrow) slides fully into view, with room to
+   * show the next chip on that side when there is one (user: "the slider should move"). */
+  const reveal = (chip: HTMLElement) => {
+    const el = track.current;
+    if (!el) return;
+    const room = 80; // fade + arrow width, plus a peek at the neighbour
+    // position inside the scrolled track, whatever the current scroll
+    const left = chip.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft;
+    const right = left + chip.offsetWidth;
+    let target = el.scrollLeft;
+    if (left - room < el.scrollLeft) target = left - room;
+    else if (right + room > el.scrollLeft + el.clientWidth) target = right + room - el.clientWidth;
+    target = Math.max(0, Math.min(target, el.scrollWidth - el.clientWidth));
+    if (Math.abs(target - el.scrollLeft) > 1) el.scrollTo({ left: target, behavior: "smooth" });
+  };
   const scroll = (dir: 1 | -1) => {
     const el = track.current;
     if (el)
@@ -138,7 +159,10 @@ export function SegmentBar({ items }: { items: BarItem[] }) {
             type="button"
             className={`pv-gbar__item${item.active ? " is-on" : ""}`}
             aria-pressed={item.active}
-            onClick={item.onPick}
+            onClick={(event) => {
+              reveal(event.currentTarget);
+              item.onPick();
+            }}
             style={{ "--pv-gc": item.color } as CSSProperties}
           >
             <svg

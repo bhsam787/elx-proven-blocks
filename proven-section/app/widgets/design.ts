@@ -15,6 +15,8 @@ export type StyleValue = string | number | boolean;
 export type PartStyle = Partial<Record<StyleKey, StyleValue>> & {
   /** Phone overrides (≤749px) of the size and spacing keys; the rest is shared. */
   m?: Partial<Record<StyleKey, StyleValue>>;
+  /** Desktop overrides (≥750px) of the same keys (user 2026-12-24: All devices | Desktop | Mobile). */
+  d?: Partial<Record<StyleKey, StyleValue>>;
 };
 export interface Design {
   /** The whole section. */
@@ -69,9 +71,10 @@ export type StyleKey =
   | "line"
   | "anim";
 
-/** What can differ on phones: sizes, spacing, alignment. Colors and fonts are shared. */
+/** What can differ per device (desktop or phone): sizes, spacing, alignment. Colors and fonts are shared. */
 export const MOBILE_KEYS = new Set<StyleKey>(["size", "ls", "lh", "align", "padY", "padX", "gap", "radius", "bw", "w", "h", "mt", "mb", "maxw", "place"]);
 const PHONE_MEDIA = "(max-width: 749px)";
+const DESKTOP_MEDIA = "(min-width: 750px)";
 
 export type PartKind = "section" | "text" | "button" | "media" | "box" | "layout";
 
@@ -387,8 +390,13 @@ export function designCss(
   const rootDecl = rootDeclarations(root, vars);
   if (rootDecl.length) rules.push(`:root{${rootDecl.join(";")}}`);
   const phone: string[] = [];
-  const rootPhone = root.m ? rootDeclarations({ ...onlyMobile(root.m), ...(root.m.maxw !== undefined ? { place: root.m.place ?? root.place } : {}) }, vars) : [];
+  const desktop: string[] = [];
+  const rootOver = (o: PartStyle["m"]) =>
+    o ? rootDeclarations({ ...onlyMobile(o), ...(o.maxw !== undefined ? { place: o.place ?? root.place } : {}) }, vars) : [];
+  const rootPhone = rootOver(root.m);
   if (rootPhone.length) phone.push(`:root{${rootPhone.join(";")}}`);
+  const rootDesktop = rootOver(root.d);
+  if (rootDesktop.length) desktop.push(`:root{${rootDesktop.join(";")}}`);
   if (root.hideMobile) rules.push(`@media (max-width: 749px){:root{display:none !important}}`);
   if (root.hideDesktop) rules.push(`@media (min-width: 750px){:root{display:none !important}}`);
   for (const [selector, style] of Object.entries(parts)) {
@@ -398,6 +406,8 @@ export function designCss(
     if (decl.length) rules.push(`${doubled}{${decl.join(";")}}`);
     const declPhone = style.m ? declarations(onlyMobile(style.m)) : [];
     if (declPhone.length) phone.push(`${doubled}{${declPhone.join(";")}}`);
+    const declDesktop = style.d ? declarations(onlyMobile(style.d)) : [];
+    if (declDesktop.length) desktop.push(`${doubled}{${declDesktop.join(";")}}`);
     const hover = [
       color(style.hoverBg) && `background:${color(style.hoverBg)}`,
       color(style.hoverColor) && `color:${color(style.hoverColor)}`,
@@ -408,7 +418,8 @@ export function designCss(
     if (style.hideMobile) rules.push(`@media (max-width: 749px){${doubled}{display:none !important}}`);
     if (style.hideDesktop) rules.push(`@media (min-width: 750px){${doubled}{display:none !important}}`);
   }
-  // After the desktop rules, so the phone values win on phones.
+  // After the "all devices" rules, so the device values win on their own screens.
+  if (desktop.length) rules.push(`@media ${DESKTOP_MEDIA}{${desktop.join("")}}`);
   if (phone.length) rules.push(`@media ${PHONE_MEDIA}{${phone.join("")}}`);
   if (!rules.length) return "";
   if (root.anim) rules.unshift(KEYFRAMES);
@@ -432,4 +443,9 @@ export function styleCount(style: PartStyle | undefined) {
 /** How many phone overrides a style has. */
 export function phoneCount(style: PartStyle | undefined) {
   return style?.m ? Object.values(style.m).filter(counted).length : 0;
+}
+
+/** How many desktop-only overrides a style has. */
+export function desktopCount(style: PartStyle | undefined) {
+  return style?.d ? Object.values(style.d).filter(counted).length : 0;
 }

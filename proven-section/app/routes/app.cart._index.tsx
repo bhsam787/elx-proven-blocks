@@ -22,6 +22,7 @@ import { ElxBot } from "../components/ElxBot";
 import { Step, Steps, stepStates } from "../components/Steps";
 import { Ago } from "../cart/Ago";
 import { PolarisField } from "../widgets/SettingsForm";
+import { scrollToEl } from "../utils/scroll";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -411,7 +412,7 @@ export default function CartHome() {
     { key: "style" as Filter, label: "Style templates", count: gallery.filter((template) => template.group === "style").length },
     ...featureFilters,
   ].filter((item) => item.key === "all" || item.count > 0);
-  const toTemplates = () => document.getElementById("cart-templates")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const toTemplates = () => scrollToEl(document.getElementById("cart-templates"));
   const [previewing, setPreviewing] = useState<string | null>(null);
   const previewName = data.templates.find((template) => template.id === previewing)?.name ?? "Template";
 

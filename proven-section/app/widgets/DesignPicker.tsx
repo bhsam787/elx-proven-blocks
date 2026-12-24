@@ -37,8 +37,12 @@ const TILE_HEIGHT = 104;
 
 function Preview({ html, loaded, name, height }: { html?: string | null; loaded: boolean; name: string; height: number }) {
   if (html) return <ThumbFrame html={html} title={`${name} preview`} width={390} height={height} />;
-  if (loaded) return <s-text color="subdued">Preview unavailable</s-text>;
-  return <s-spinner accessibilityLabel="Loading preview" />;
+  // Polaris' s-spinner / s-text are display: contents, so they can't be centred themselves: a box does it.
+  return (
+    <span className="pve-dload">
+      {loaded ? <s-text color="subdued">Preview unavailable</s-text> : <s-spinner accessibilityLabel="Loading preview" />}
+    </span>
+  );
 }
 
 /**

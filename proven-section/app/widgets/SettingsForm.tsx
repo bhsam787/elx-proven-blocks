@@ -108,6 +108,7 @@ export function PolarisSelect({
   onValue,
   details,
   hideLabel = false,
+  icon,
 }: {
   label: string;
   value: string;
@@ -115,6 +116,8 @@ export function PolarisSelect({
   onValue: (value: string) => void;
   details?: string;
   hideLabel?: boolean;
+  /** Polaris icon shown inside the select (e.g. "sort"). */
+  icon?: string;
 }) {
   const current = useRef(value);
   current.current = value;
@@ -124,7 +127,7 @@ export function PolarisSelect({
   };
   const ref = usePolaris({ value }, { input: emit, change: emit });
   return (
-    <s-select ref={ref as never} label={label} value={value} details={details || undefined} labelAccessibilityVisibility={hideLabel ? "exclusive" : undefined}>
+    <s-select ref={ref as never} label={label} value={value} details={details || undefined} labelAccessibilityVisibility={hideLabel ? "exclusive" : undefined} icon={icon as never}>
       {options.map((option) => (
         <s-option key={option.value} value={option.value}>
           {option.label}

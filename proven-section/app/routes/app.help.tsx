@@ -7,6 +7,7 @@ import { rateLimited, recentSupport, submitSupport, supportInbox, validateSuppor
 import { SUPPORT_TOPICS } from "../services/support-topics";
 import { PageHero } from "../components/PageHero";
 import { timeAgo } from "../utils/time";
+import { scrollToEl } from "../utils/scroll";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -173,7 +174,7 @@ const FAQ: { group: (typeof FAQ_GROUPS)[number]; q: string; a: string }[] = [
   },
 ];
 
-const scrollToId = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+const scrollToId = (id: string) => scrollToEl(document.getElementById(id));
 
 const matchesAll = (text: string, query: string) => {
   const hay = text.toLowerCase();

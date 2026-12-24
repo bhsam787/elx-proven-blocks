@@ -9,6 +9,7 @@ import { pct } from "../sections/proof";
 import { PageHero } from "../components/PageHero";
 import { Pager } from "../components/Pager";
 import { ALL, useFieldValue } from "../components/useFieldValue";
+import { scrollToEl } from "../utils/scroll";
 
 /** Every winning test behind the library, anonymized: search and filter. */
 export const loader = async ({ request }: LoaderFunctionArgs) => {
@@ -292,7 +293,7 @@ export default function Tests() {
             noun="tests"
             onPage={(n) => {
               setCurrent(n);
-              document.getElementById("pv-tests-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              scrollToEl(document.getElementById("pv-tests-list"));
             }}
           />
         )}

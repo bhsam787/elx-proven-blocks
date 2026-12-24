@@ -30,6 +30,7 @@ import {
   statusOf,
   verdictOf,
 } from "../components/analytics-ui-classic";
+import { scrollToEl } from "../utils/scroll";
 
 /** Old-main look: scopes p-analytics-classic.css (s-page types have no className). */
 const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
@@ -236,6 +237,7 @@ function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { change
           aria-checked={on}
           aria-label={`Test ${widget.name}`}
           className={`pv-an-switch${on ? " is-on" : ""}`}
+          data-repress
           disabled={pending}
         >
           <i aria-hidden="true" />
@@ -253,7 +255,7 @@ export default function AbTests() {
   const [params] = useSearchParams();
   const focus = params.get("focus");
   useEffect(() => {
-    if (focus) document.getElementById(`test-${focus}`)?.scrollIntoView({ block: "center", behavior: "smooth" });
+    if (focus) scrollToEl(document.getElementById(`test-${focus}`), { block: "center" });
   }, [focus]);
   // Most recently created, edited or tested first.
   const ordered = [...widgets].sort((a, b) => (b.changedAt ?? "").localeCompare(a.changedAt ?? "") || b.totals.views - a.totals.views);

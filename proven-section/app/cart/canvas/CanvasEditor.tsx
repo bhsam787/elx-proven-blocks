@@ -46,6 +46,7 @@ import { previewMoney, sampleCart } from "./sampleCart";
 import { LiveBlocks } from "./LiveBlocks";
 import { newBlock } from "../design";
 import { sampleCart as storeSampleCart, type PreviewProduct } from "../sample";
+import { scrollToEl } from "../../utils/scroll";
 
 export interface CanvasEditorProps {
   drawerId: string;
@@ -639,7 +640,7 @@ export function CanvasEditor({ drawerId, drawerName, canvases, startId, design, 
     setSelectedIds([]);
     setActiveId(id);
     requestAnimationFrame(() =>
-      document.querySelector(".cvx-section.is-active")?.scrollIntoView({ block: "nearest", behavior: "smooth" }),
+      scrollToEl(document.querySelector(".cvx-section.is-active"), { block: "nearest" }),
     );
   };
 
@@ -691,8 +692,8 @@ export function CanvasEditor({ drawerId, drawerName, canvases, startId, design, 
           {dirty ? <s-badge tone="warning">Unsaved changes</s-badge> : <s-badge tone="success">Saved</s-badge>}
         </div>
         <div className="cvx__tools">
-          <s-button icon="undo" variant="tertiary" accessibilityLabel="Undo (⌘Z)" disabled={!history.canUndo || undefined} onClick={history.undo} />
-          <s-button icon="redo" variant="tertiary" accessibilityLabel="Redo (⇧⌘Z)" disabled={!history.canRedo || undefined} onClick={history.redo} />
+          <s-button icon="undo" variant="tertiary" accessibilityLabel="Undo" disabled={!history.canUndo || undefined} onClick={history.undo} />
+          <s-button icon="redo" variant="tertiary" accessibilityLabel="Redo" disabled={!history.canRedo || undefined} onClick={history.redo} />
           <span className="cvx__sep" />
           <s-button icon="minus" variant="tertiary" accessibilityLabel="Zoom out" onClick={() => setZoom((value) => Math.max(0.5, +(value - 0.1).toFixed(2)))} />
           <s-button variant="tertiary" accessibilityLabel="Reset zoom" onClick={() => setZoom(1)}>
