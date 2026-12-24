@@ -4,8 +4,8 @@
   "brands": 39,
   "industries": 31,
   "testsRun": 1406,
-  "medianLift": 0.0302,
-  "measured": 588,
+  "medianLift": 0.0311,
+  "measured": 611,
   "since": 2020,
   "generatedAt": "2026-12-24"
  },
@@ -153,8 +153,8 @@
     "2023-09-07",
     "2020-02-19"
    ],
-   "measured": 5,
-   "medianLift": 0.0201,
+   "measured": 6,
+   "medianLift": 0.0361,
    "bestLift": 0.2161,
    "medianDays": 33,
    "latest": "2026-06-26",
@@ -168,6 +168,7 @@
     -0.0129,
     0.0052,
     0.0201,
+    0.0521,
     0.2161
    ],
    "examples": [
@@ -178,6 +179,14 @@
      "device": "All devices",
      "days": 34,
      "year": 2024
+    },
+    {
+     "title": "Showed the chosen size right on the product image",
+     "industry": "Home & living",
+     "lift": 0.0521,
+     "device": "All devices",
+     "days": 48,
+     "year": 2025
     },
     {
      "title": "Replaced a broken size tool with a working one next to the size picker",
@@ -198,8 +207,8 @@
    ],
    "hypotheses": [
     "We added videos on the product page that show how the clothes fit on a real body. Shoppers could judge the size and fit before buying, and more of them bought.",
-    "We replaced a broken fit tool with a working one and put a single size guide link right next to the size choice. Shoppers felt sure about their size, so more of them bought.",
-    "We replaced the fit text with a fit scale based on what reviewers said about the size. Shoppers knew whether to size up or down, and more of them bought."
+    "When shoppers entered their measurements, we showed the size right on the product image. Seeing how it would fit their space made them confident to buy.",
+    "We replaced a broken fit tool with a working one and put a single size guide link right next to the size choice. Shoppers felt sure about their size, so more of them bought."
    ]
   },
   "delivery-promise": {
@@ -864,8 +873,8 @@
     "2024-07-03",
     "2024-07-03"
    ],
-   "measured": 4,
-   "medianLift": 0.0267,
+   "measured": 5,
+   "medianLift": 0.0248,
    "bestLift": 0.0834,
    "medianDays": 43,
    "latest": "2026-02-03",
@@ -875,6 +884,7 @@
     "Sitewide": 1
    },
    "liftSeries": [
+    0.0093,
     0.0133,
     0.0248,
     0.0287,
@@ -896,12 +906,20 @@
      "device": "All devices",
      "days": 77,
      "year": 2026
+    },
+    {
+     "title": "Compared the product with a no-name alternative",
+     "industry": "Home & living",
+     "lift": 0.0093,
+     "device": "All devices",
+     "days": 73,
+     "year": 2024
     }
    ],
    "hypotheses": [
     "We added a table comparing the product with the other options side by side, so shoppers could see the differences without clicking around. They decided faster and bought more.",
     "We added a comparison table to product pages, between the product details and the reviews, showing how the product stacks up against similar ones. Shoppers chose with confidence and bought more.",
-    "We added a table comparing similar products side by side on features and price. Shoppers could see the difference at a glance, chose faster and spent more."
+    "We added a side-by-side comparison of the product against a no-name alternative. Shoppers saw the difference in quality clearly, and conversion rate went up."
    ]
   },
   "announcement-bar": {
@@ -1316,7 +1334,7 @@
     "2024-09-24",
     "2024-07-31"
    ],
-   "measured": 12,
+   "measured": 14,
    "medianLift": 0.0455,
    "bestLift": 0.2161,
    "medianDays": 42,
@@ -1334,8 +1352,10 @@
     0.019,
     0.0221,
     0.0229,
+    0.035,
     0.0399,
     0.0511,
+    0.0628,
     0.0646,
     0.0664,
     0.1663,
@@ -1375,20 +1395,20 @@
      "year": 2026
     },
     {
+     "title": "Added an installation video to the product builder",
+     "industry": "Home & living",
+     "lift": 0.0628,
+     "device": "All devices",
+     "days": 48,
+     "year": 2025
+    },
+    {
      "title": "Added a product video to the photo gallery",
      "industry": "Lingerie",
      "lift": 0.0511,
      "device": "All devices",
      "days": 23,
      "year": 2026
-    },
-    {
-     "title": "Made the product video stand out in the photo gallery",
-     "industry": "Footwear",
-     "lift": 0.0229,
-     "device": "All devices",
-     "days": 49,
-     "year": 2024
     }
    ],
    "hypotheses": [
@@ -1551,7 +1571,7 @@
     "2024-01-09",
     "2023-11-30"
    ],
-   "measured": 4,
+   "measured": 5,
    "medianLift": 0.0483,
    "bestLift": 0.0645,
    "medianDays": 49,
@@ -1561,6 +1581,7 @@
     "Sitewide": 1
    },
    "liftSeries": [
+    -0.0053,
     0.0091,
     0.0391,
     0.0574,
@@ -2783,8 +2804,8 @@
     "2025-09-15",
     "2025-02-10"
    ],
-   "measured": 2,
-   "medianLift": 0.0995,
+   "measured": 3,
+   "medianLift": 0.0866,
    "bestLift": 0.0995,
    "medianDays": 48,
    "latest": "2025-12-01",
@@ -2794,6 +2815,7 @@
    },
    "liftSeries": [
     -0.0416,
+    0.0736,
     0.0995
    ],
    "examples": [
@@ -2803,6 +2825,14 @@
      "lift": 0.0995,
      "device": "All devices",
      "days": 49,
+     "year": 2025
+    },
+    {
+     "title": "Added \"Top\" badges to products on desktop",
+     "industry": "Home & living",
+     "lift": 0.0736,
+     "device": "Desktop",
+     "days": 48,
      "year": 2025
     }
    ],
@@ -3427,8 +3457,8 @@
    ]
   },
   "info-tooltips": {
-   "wins": 3,
-   "fullWins": 3,
+   "wins": 4,
+   "fullWins": 4,
    "brands": 3,
    "industries": [
     "Apparel basics",
@@ -3437,25 +3467,37 @@
    ],
    "winDates": [
     "2026-07-21",
+    "2026-02-19",
     "2025-11-21",
     "2020-05-12"
    ],
-   "measured": 0,
-   "medianLift": null,
-   "bestLift": null,
-   "medianDays": 14,
+   "measured": 1,
+   "medianLift": 0.0259,
+   "bestLift": 0.0259,
+   "medianDays": 31,
    "latest": "2026-07-21",
    "pages": {
+    "Collection page": 2,
     "Product page": 1,
-    "Collection page": 1,
     "Sitewide": 1
    },
-   "liftSeries": [],
-   "examples": [],
+   "liftSeries": [
+    0.0259
+   ],
+   "examples": [
+    {
+     "title": "Added reassurance points with explainer tooltips to product cards on collection pages",
+     "industry": "Office supplies",
+     "lift": 0.0259,
+     "device": "All devices",
+     "days": 49,
+     "year": 2026
+    }
+   ],
    "hypotheses": [
+    "We added three short reassurance points to product cards on collection pages, each with a tooltip that explains it, so shoppers could check fit and guarantees at a glance. Revenue per visitor went up.",
     "We added small info icons that explain key terms right where shoppers read them, so questions got answered without leaving the page. It won the test.",
-    "We added short tooltips explaining badges such as compatible, guarantee, delivery and returns, so shoppers understood them without leaving the page. It won the test.",
-    "Right where people entered their contact details, we explained what they would get in return, so they felt in control and finished the step. It won the test."
+    "We added short tooltips explaining badges such as compatible, guarantee, delivery and returns, so shoppers understood them without leaving the page. It won the test."
    ]
   },
   "pickup-highlight": {
@@ -4445,16 +4487,27 @@
     "2026-10-16",
     "2025-06-25"
    ],
-   "measured": 0,
-   "medianLift": null,
-   "bestLift": null,
+   "measured": 1,
+   "medianLift": 0.0758,
+   "bestLift": 0.0758,
    "medianDays": 42,
    "latest": "2026-10-16",
    "pages": {
     "Product page": 2
    },
-   "liftSeries": [],
-   "examples": [],
+   "liftSeries": [
+    0.0758
+   ],
+   "examples": [
+    {
+     "title": "Added a sticky jump menu to product pages",
+     "industry": "Pet health",
+     "lift": 0.0758,
+     "device": "All devices",
+     "days": 35,
+     "year": 2026
+    }
+   ],
    "hypotheses": [
     "We opened all product page sections and added a sticky menu that jumps to each one, so shoppers found the details they cared about fast. It won the test.",
     "We added a button that scrolls back to the top of long product pages, so shoppers got back to the buy button with one tap. It won the test."

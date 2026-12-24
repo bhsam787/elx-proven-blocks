@@ -131,7 +131,7 @@ export function PlacementPanel({
   onMakeLive,
   deviceSwitches,
 }: {
-  deviceSwitches: { id: string; name: string; on: string; testing: string };
+  deviceSwitches: { name: string; on: string; savedOn: string; testing: string; onChange: (on: string) => void };
   code: string;
   /** The placement as last saved (what the store uses now). */
   savedPlace: Placement;

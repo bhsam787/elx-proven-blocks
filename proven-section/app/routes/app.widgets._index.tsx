@@ -58,8 +58,8 @@ type Item = {
   updatedAt: string;
   addUrl: string | null;
   stats: { views: number; orders: number } | null;
-  /** draft = not one of the free plan's 3 sections; live = shoppers saw it in the last 30 days. */
-  status: "live" | "not-live" | "draft";
+  /** live = one of the free plan's 3 sections; on paid plans: shoppers saw it in the last 30 days. */
+  status: "live" | "draft";
 };
 
 function parseFilters(params: URLSearchParams): Filters & { page: number } {
@@ -68,8 +68,8 @@ function parseFilters(params: URLSearchParams): Filters & { page: number } {
   return {
     q: (params.get("q") ?? "").trim(),
     type: params.get("type") || ANY,
-    // "unseen" = old links for "Not live"
-    status: status === "live" || status === "draft" ? status : status === "not-live" || status === "unseen" ? "not-live" : ANY,
+    // "not-live" and "unseen": old links for "Draft"
+    status: status === "live" ? status : status === "draft" || status === "not-live" || status === "unseen" ? "draft" : ANY,
     sort: SORTS.some((item) => item.value === sort) ? (sort as Sort) : "edited",
     page: Math.max(1, Math.floor(Number(params.get("page")) || 1)),
   };
@@ -157,7 +157,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       updatedAt: widget.updatedAt.toISOString(),
       addUrl: section ? addToThemeUrl(session.shop, apiKey, section) : null,
       stats: statsOf(widget.id),
-      status: allowed && !allowed.has(widget.id) ? "draft" : (statsOf(widget.id)?.views ?? 0) > 0 ? "live" : "not-live",
+      status: (allowed ? allowed.has(widget.id) : (statsOf(widget.id)?.views ?? 0) > 0) ? "live" : "draft",
     };
   });
   const typeCounts = items.reduce<Record<string, { name: string; count: number }>>((all, item) => {
@@ -268,7 +268,7 @@ export default function Widgets() {
   );
   const { rows: widgets, page, pages, total, start, words } = found;
   const all = items.length;
-  const count = (status: Item["status"]) => items.filter((item) => item.status === status).length;
+  const liveCount = items.filter((item) => item.status === "live").length;
   const filtered = filters.q !== "" || filters.type !== ANY || filters.status !== ANY;
   const changed = filtered || filters.sort !== "edited";
   const clearAll = () => {
@@ -339,14 +339,12 @@ export default function Widgets() {
                           </s-stack>
                         </s-table-cell>
                         <s-table-cell>
-                          {widget.status === "draft" ? (
-                            <s-badge>Draft</s-badge>
-                          ) : widget.status === "live" ? (
+                          {widget.status === "live" ? (
                             <s-badge tone="success" icon="eye-check-mark">
                               Live
                             </s-badge>
                           ) : (
-                            <s-badge>Not live</s-badge>
+                            <s-badge>Draft</s-badge>
                           )}
                         </s-table-cell>
                         <s-table-cell>
@@ -367,7 +365,7 @@ export default function Widgets() {
                         </s-table-cell>
                         <s-table-cell>
                           <s-stack direction="inline" gap="small-200" alignItems="center" justifyContent="end">
-                            {widget.status === "draft" ? (
+                            {!isPicked(plan, widget.id) ? (
                               <s-button onClick={() => makeLive.open(widget)}>Make it live</s-button>
                             ) : (
                               widget.addUrl && <AddToThemeLink code={widget.code} href={widget.addUrl} />
@@ -480,7 +478,7 @@ export default function Widgets() {
                     <s-search-field
                       label="Search your sections"
                       labelAccessibilityVisibility="exclusive"
-                      placeholder="Search by name, section ID, type or tag"
+                      placeholder="Search by name, section ID or type"
                       value={query}
                       ref={searchRef}
                     />
@@ -503,9 +501,8 @@ export default function Widgets() {
                     value={filters.status}
                     options={[
                       { value: ANY, label: `Any status (${all})` },
-                      { value: "live", label: `Live (${count("live")})` },
-                      { value: "not-live", label: `Not live (${count("not-live")})` },
-                      ...(plan.slots || filters.status === "draft" ? [{ value: "draft", label: `Draft (${count("draft")})` }] : []),
+                      { value: "live", label: `Live (${liveCount})` },
+                      { value: "draft", label: `Draft (${all - liveCount})` },
                     ]}
                     onValue={(value) => setFilter("status", value)}
                   />

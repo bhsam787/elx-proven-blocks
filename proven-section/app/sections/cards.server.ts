@@ -19,8 +19,8 @@ const card = (section: SectionDef) => ({
 });
 
 export const libraryCard = (entry: LibraryEntry) => {
-  const { wins, brands, medianLift, liftSeries, storeWins } = entry.proof;
-  return { ...card(entry), trending: entry.trending, trendScore: entry.trendScore, proof: { wins, brands, medianLift, liftSeries, storeWins } };
+  const { wins, brands, medianLift, storeWins } = entry.proof;
+  return { ...card(entry), trending: entry.trending, trendScore: entry.trendScore, proof: { wins, brands, medianLift, storeWins } };
 };
 
 export const popularCard = (entry: PopularEntry) => {

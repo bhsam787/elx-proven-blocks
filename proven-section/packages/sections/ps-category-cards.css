@@ -136,12 +136,13 @@
 }
 /* Bubbles: round story circles with a ring. */
 .ps-cats--bubbles .ps-cats__list {
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  /* Columns wider than the 112px bubble + its 5px ring, so bubbles never touch (they did at 104px). */
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
   justify-items: center;
 }
 .ps-cats--bubbles .ps-cats__card {
   align-items: center;
-  width: 112px;
+  width: min(112px, 100%);
   text-align: center;
 }
 .ps-cats--bubbles .ps-cats__media {
