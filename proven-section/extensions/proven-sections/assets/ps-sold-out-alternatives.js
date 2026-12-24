@@ -52,7 +52,9 @@
     let pool = null;
     async function load() {
       if (pool) return pool;
-      if (PS.preview) return (pool = (window.PS_PREVIEW_DATA?.recommendations || []).map(norm));
+      const samples = () => (pool = (window.PS_PREVIEW_DATA?.recommendations || []).map(norm));
+      // Previews: the picked collection (the preview knows its products), else samples.
+      if (PS.preview && !(s.source === "collection" && s.collection)) return samples();
       try {
         const url =
           s.source === "collection" && s.collection
@@ -63,6 +65,7 @@
       } catch {
         pool = [];
       }
+      if (PS.preview && !pool.length) return samples();
       return pool;
     }
 

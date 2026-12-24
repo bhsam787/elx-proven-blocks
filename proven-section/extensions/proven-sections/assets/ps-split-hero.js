@@ -73,7 +73,8 @@
       node.hidden = false;
     };
     panels.forEach((panel, i) => {
-      if (panel.product && !PS.preview) {
+      // Previews know the picked products too; panels without one show a sample price.
+      if (panel.product) {
         fetch(`${base}products/${encodeURIComponent(panel.product)}.js`, { headers: { Accept: "application/json" } })
           .then((r) => (r.ok ? r.json() : null))
           .then((p) => p && show(panel, p.price_min ?? p.price))

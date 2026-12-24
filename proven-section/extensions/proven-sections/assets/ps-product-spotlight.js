@@ -15,8 +15,8 @@ async function render(el, data, PS) {
     return;
   }
   let p = null;
-  // Admin previews have no store unless the demo store answers.
-  if (!PS.preview || W.PS_DEMO) try {
+  // Admin previews answer the picked product (and the demo store's own ones).
+  if (!PS.preview || W.PS_DEMO || s.product) try {
     const r = await fetch(`${ctx.routes.products}/${encodeURIComponent(handle)}.js`);
     p = r.ok ? await r.json() : null;
   } catch {}

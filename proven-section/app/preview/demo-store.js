@@ -145,6 +145,18 @@
     images: product.images,
     media: product.images.map((src, i) => ({ id: i + 1, media_type: "image", src, preview_image: { src } })),
   });
+  // /collections/<h>/products.json has Shopify's own shape: prices as "59.00", images as { src }.
+  const decimal = (value) => (value == null ? null : (Number(value) / 100).toFixed(2));
+  const collectionJson = (product) => ({
+    id: product.id,
+    title: product.title,
+    handle: product.handle,
+    vendor: product.vendor,
+    product_type: product.type,
+    tags: [],
+    variants: product.variants.map((variant) => ({ ...variant, price: decimal(variant.price), compare_at_price: decimal(variant.compare_at_price) })),
+    images: product.images.map((src, index) => ({ id: index + 1, position: index + 1, src })),
+  });
   const original = window.__elxDemoFetch || window.fetch.bind(window);
   window.__elxDemoFetch = original;
   async function handle(path, init, method) {
@@ -185,7 +197,12 @@
     if (/\/recommendations\/products(\.json)?$/.test(path))
       return json({ products: products.slice(1).map(productJson), intent: "related" });
     match = path.match(/\/collections\/([^/]+)\/products\.json$/);
-    if (match) return json({ products: products.map(productJson) });
+    if (match) {
+      // A picked collection: its own products; any other collection: the demo catalog.
+      const own = D.collections?.[decodeURIComponent(match[1])];
+      const list = own ? own.map((handle) => products.find((item) => item.handle === handle)).filter(Boolean) : products;
+      return json({ products: list.map(collectionJson) });
+    }
     if (/\/discount\//.test(path)) return new Response("", { status: 200 });
     if (/\/(search|pages|account|checkout|collections|products|cart)\b/.test(path)) return new Response("", { status: 404 });
     return null;

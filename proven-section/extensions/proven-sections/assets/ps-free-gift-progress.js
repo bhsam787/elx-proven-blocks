@@ -101,23 +101,24 @@
     let pct = 0;
 
     async function loadGift() {
-      if (PS.preview) {
+      const sample = () => {
         const r = window.PS_PREVIEW_DATA?.recommendations?.[0];
         return r ? { title: r.title, price: r.price, image: r.image, url: "", choices: [{ id: r.variant_id || 1, title: "" }] } : null;
-      }
+      };
       const handle = String(s.gift_product || "").trim();
-      if (!handle) return null;
+      // Previews: the picked gift (the preview knows it), else a sample.
+      if (!handle) return PS.preview ? sample() : null;
       const p = await fetch(`${root}products/${encodeURIComponent(handle)}.js`, { headers: { Accept: "application/json" } })
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null);
-      if (!p) return null;
+      if (!p) return PS.preview ? sample() : null;
       const wanted = String(s.gift_options || "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
       const choices = (p.variants || [])
         .filter((v) => v.available && (!wanted.length || [v.title, v.option1].some((t) => wanted.includes(String(t).toLowerCase()))))
         .slice(0, 3)
         .map((v) => ({ id: v.id, title: v.title === "Default Title" ? "" : v.title, price: v.price }));
       // A sold-out gift is never promised.
-      if (!choices.length) return null;
+      if (!choices.length) return PS.preview ? sample() : null;
       return { title: p.title, price: choices[0].price ?? p.price, image: sized(p.featured_image), url: p.url || `${root}products/${handle}`, choices };
     }
 

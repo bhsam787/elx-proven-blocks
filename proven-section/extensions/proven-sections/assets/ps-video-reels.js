@@ -34,10 +34,17 @@
     const cache = {};
     const sample = (PS.preview && PS_PREVIEW_DATA.recommendations) || [];
     const hasProduct = (r) => !!r.handle || sample.length > 0;
-    const product = (r, i) => {
+    const fromSample = (i) => {
       const p = sample[i % sample.length];
-      if (p) return Promise.resolve({ title: p.title, url: p.url, price: p.price, featured_image: p.image, variants: [{ id: p.variant_id, price: p.price, available: true }] });
-      return (cache[r.handle] ||= fetch(`${route}/${encodeURIComponent(r.handle)}.js`).then((x) => (x.ok ? x.json() : null)).catch(() => null));
+      return p ? { title: p.title, url: p.url, price: p.price, featured_image: p.image, variants: [{ id: p.variant_id, price: p.price, available: true }] } : null;
+    };
+    // The reel's own product (previews know picked ones too); previews fill the rest with samples.
+    const product = (r, i) => {
+      if (!r.handle) return Promise.resolve(fromSample(i));
+      return (cache[r.handle] ||= fetch(`${route}/${encodeURIComponent(r.handle)}.js`)
+        .then((x) => (x.ok ? x.json() : null))
+        .catch(() => null)
+        .then((p) => p || fromSample(i)));
     };
     const info = (p, w, link) => {
       let u = String(p.featured_image || "").replace(/^\/\//, "https://");

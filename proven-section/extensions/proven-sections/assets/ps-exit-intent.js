@@ -52,7 +52,9 @@
 
     async function products() {
       const count = Math.min(6, Number(s.count) || 4);
-      if (PS.preview) return (window.PS_PREVIEW_DATA?.recommendations || []).slice(0, count);
+      const samples = () => (window.PS_PREVIEW_DATA?.recommendations || []).slice(0, count);
+      // Previews: the picked collection (the preview knows its products), else samples.
+      if (PS.preview && !s.collection) return samples();
       try {
         const handle = encodeURIComponent(s.collection || "all");
         const list = (await (await fetch(`${root}collections/${handle}/products.json?limit=${count * 2}`)).json()).products || [];
@@ -64,15 +66,16 @@
               .catch(() => null),
           ),
         );
-        return full
+        const picked = full
           .filter((p) => p && p.available && p.id !== ctx.product?.id)
           .slice(0, count)
           .map((p) => {
             const v = p.variants.find((x) => x.available) || p.variants[0];
             return { id: p.id, title: p.title, url: p.url, price: v.price, compare_at_price: v.compare_at_price, image: p.featured_image, variant_id: v.id, single: p.variants.length === 1 };
           });
+        return PS.preview && !picked.length ? samples() : picked;
       } catch {
-        return [];
+        return PS.preview ? samples() : [];
       }
     }
 

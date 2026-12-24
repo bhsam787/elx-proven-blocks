@@ -4,7 +4,7 @@ import { Link, useFetcher, useLoaderData, useNavigate, useRevalidator, useSearch
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { shopWithWidgets } from "../services/shop-data.server";
-import { sectionPreview, stageFor, storeContext, withPickedCollections, type Stage } from "../services/preview.server";
+import { sectionPreview, stageFor, storeContext, withPickedResources, type Stage } from "../services/preview.server";
 import { listContent } from "../services/product-content.server";
 import { bundleSetupStatus } from "../services/bundles.server";
 import { themeReadError } from "../services/theme-style.server";
@@ -77,7 +77,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const customCss = (await customCssOf([widget.id]))[widget.id] ?? "";
   // Previews use the merchant's own store: their products, photos, collections and name
   // (the demo store only when the store has no products with photos yet).
-  const context = await withPickedCollections(admin, session.shop, await storeContext(admin, session.shop, { freshTheme: true }), widget.type, settings);
+  const context = await withPickedResources(admin, session.shop, await storeContext(admin, session.shop, { freshTheme: true }), widget.type, settings);
   const [contentRows, discountSetup, devices, proven] = await Promise.all([
     listContent(shop.id, widget.id, widget.type).catch(() => []),
     // Free gift / second item: the app's own discount applies the saving (needs write_discounts).

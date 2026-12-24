@@ -59,12 +59,14 @@
       more.hidden = false;
       more.addEventListener("click", (event) => event.target.closest("a") && PS.track(data, "interact"));
     };
-    if (PS.preview) return draw((window.PS_PREVIEW_DATA?.recommendations || []).map((item) => ({ ...item, url: item.url || "#" })));
+    const samples = () => draw((window.PS_PREVIEW_DATA?.recommendations || []).map((item) => ({ ...item, url: item.url || "#" })));
+    // Previews: the picked collection (the preview knows its products), else samples.
+    if (PS.preview && !handle) return samples();
     const sized = (src) => (src ? `${src}${src.includes("?") ? "&" : "?"}width=160` : "");
     fetch(`${root}collections/${encodeURIComponent(handle)}/products.json?limit=${count + 4}`, { headers: { Accept: "application/json" } })
       .then((response) => (response.ok ? response.json() : { products: [] }))
       .then(({ products = [] }) =>
-        draw(
+        PS.preview && !products.length ? samples() : draw(
           products
             .filter((product) => product.variants?.some((variant) => variant.available))
             .map((product) => ({
@@ -76,6 +78,6 @@
             })),
         ),
       )
-      .catch(() => {});
+      .catch(() => PS.preview && samples());
   },
 ]);

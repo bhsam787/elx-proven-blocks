@@ -16,8 +16,8 @@ async function render(el, data, PS) {
   // Products: picked ones, else a collection's first available ones; previews use samples.
   const samples = () => (W.PS_PREVIEW_DATA?.recommendations || []).map((r) => ({ ...r, one: true }));
   async function products() {
-    if (PS.preview && !W.PS_DEMO) return samples();
     const handles = Array.isArray(s.products) ? s.products.slice(0, 12) : [];
+    if (PS.preview && !handles.length && !s.collection) return samples();
     let list = [];
     try {
       if (handles.length) {
