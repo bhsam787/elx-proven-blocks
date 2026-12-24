@@ -249,7 +249,7 @@ function Detail({
         />
       </s-section>
 
-      <Link to={`/app/ab-tests?focus=${stats.id}`} className={`pv-an-cta${testing ? ` is-${verdict.tone}` : ""}`}>
+      <Link to={testing ? `/app/ab-tests/${stats.id}` : `/app/ab-tests?focus=${stats.id}`} className={`pv-an-cta${testing ? ` is-${verdict.tone}` : ""}`}>
         <span className="pv-an-cta__icon">
           <Icon name="flask" size={20} />
         </span>

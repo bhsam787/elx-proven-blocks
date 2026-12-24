@@ -15,6 +15,12 @@ import type { Prisma, PrismaClient } from "@prisma/client";
 export const MAIN_CLIENT_ID = "4f4fd84ae69c927d38ad4c5070f85499";
 const apiKey = process.env.SHOPIFY_API_KEY ?? "";
 export const isMainApp = !apiKey || apiKey === MAIN_CLIENT_ID;
+/**
+ * Whether this app creates the web pixel: the main app, or a dev app whose .env sets ELX_PIXEL=1
+ * (read when needed, after .env is loaded). Only one app per store should run it at a time:
+ * the stores share one database, so two pixels count every visit twice.
+ */
+export const runsPixel = () => isMainApp || process.env.ELX_PIXEL === "1";
 const SECONDARY = "app-";
 const PREFIX = isMainApp ? "" : `${SECONDARY}${apiKey}__`;
 

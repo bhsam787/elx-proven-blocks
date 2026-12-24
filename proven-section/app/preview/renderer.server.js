@@ -348,12 +348,6 @@ function sampleVariants(context) {
   });
 }
 
-const SAMPLE_PRODUCT_MF = {
-  benefits: { value: "Soft on bare skin | Fine merino that doesn't itch\nStays fresh | Wear it again before you wash it\nEasy care | Machine wash on a wool cycle" },
-  faq: { value: "Does merino itch? | Not this one: fine merino feels soft on bare skin.\nHow do I wash it? | Machine wash cold on a wool cycle and dry it flat." },
-  specs: { value: "Material | 100% merino wool\nFit | Regular\nCare | Machine wash cold" },
-};
-
 /** Sample store data; `overrides` swaps in the merchant's own product. */
 export function sampleContext(overrides = {}) {
   const store = DEMO_STORE;
@@ -389,8 +383,6 @@ export function sampleContext(overrides = {}) {
       inventory_quantity: 7,
     },
     variants: [],
-    // Sample product metafields (namespace proven) for the "Product metafield" content source.
-    ...(overrides.product ? {} : { metafields: { proven: SAMPLE_PRODUCT_MF } }),
     ...overrides.product,
   };
   const collections = store.collections.map(
@@ -477,12 +469,56 @@ function withSampleMedia(handle, settings, context) {
 const SAMPLE_TEXT = {
   "review-highlights": { rating: "4.8" },
   "store-rating": { score: "4.8" },
+  // The sample store sells merino basics: its copy matches the demo photos. Real
+  // stores get the neutral defaults from the defs (QA 2026-12-23, M3).
+  "before-after": {
+    text: "Drag the handle to compare. Merino smooths itself out: hang it up after a hot shower and the creases drop away, no iron needed.",
+    before_label_1: "Out of the suitcase",
+    after_label_1: "After a steamy night",
+    caption_1: "Hung in the bathroom during a hot shower. Nothing else.",
+    before_label_2: "Pilled",
+    after_label_2: "Combed",
+    caption_2: "Five minutes with a wooden sweater comb brings the surface back.",
+  },
+  "bento-gallery": {
+    caption_1: "Made for the trail",
+    caption_2: "The city commute",
+    caption_3: "Work-from-home layers",
+    caption_5: "Slow mornings",
+    caption_6: "Pack light, travel far",
+  },
+  "expert-pick": { quote: "I've worn a lot of merino. This one keeps its shape wash after wash and never feels itchy." },
+  "product-spotlight": { highlights: "Our team's pick for everyday wear\nThoughtfully made to last\nEasy to care for" },
+  "video-reels": {
+    caption_1: "On in seconds, warm all day",
+    caption_2: "Soft knit with real stretch",
+    caption_3: "Made for moving",
+    caption_4: "Unboxing, wrapped in paper",
+  },
+  "hero-slideshow": {
+    heading_1: "Merino for every kind of morning",
+    text_1: "Soft, breathable layers that keep you warm on the coast and cool in the office.",
+    text_2: "Timeless knits in oat, forest and charcoal. Made to mix, made to keep.",
+    text_3: "Hoodie, joggers, beanie and socks: one cosy set, ready to wear.",
+  },
+  "text-marquee": { text_2: "Soft, breathable merino" },
+  "stats-counter": { label_1: "Natural merino wool" },
+  "video-spotlight": { bullet_3: "Soft merino that keeps its shape" },
+  "feature-callouts": { title_1: "Merino blend" },
+  "details-accordion": {
+    content_1: "<p>Fine merino wool, brushed for a soft hand feel. Breathable, temperature-regulating and naturally odour-resistant.</p>",
+    content_2: "<p>Machine wash cold on a wool cycle. Dry flat. No tumble dryer.</p>",
+  },
 };
-function withSampleText(handle, settings, context) {
+/** Sample values fill a field that is blank or still at its default (sample store only). */
+function withSampleText(handle, settings, context, defaults = {}) {
   const sample = SAMPLE_TEXT[handle];
   if (!sample || !context.isSample) return settings;
   const filled = { ...settings };
-  for (const [key, value] of Object.entries(sample)) if (!String(filled[key] ?? "").trim()) filled[key] = value;
+  for (const [key, value] of Object.entries(sample)) {
+    const now = String(filled[key] ?? "").trim();
+    if (!now || now === String(defaults[key] ?? "").trim()) filled[key] = value;
+  }
   return filled;
 }
 
@@ -500,7 +536,7 @@ async function renderBlockHtml(handle, { settings = {}, context = sampleContext(
             widgets: {
               [code]: {
                 type: handle,
-                s: withSampleText(handle, withSampleMedia(handle, { ...defaultSettings(defs), ...settings }, context), context),
+                s: withSampleText(handle, withSampleMedia(handle, { ...defaultSettings(defs), ...settings }, context), context, defaultSettings(defs)),
                 css,
               },
             },
@@ -718,7 +754,7 @@ function productStage(context, blockHtml, highlight, spot = "atc", id = "") {
     <div class="pdp__vendor">${esc(p.vendor ?? "")}</div>
     ${at("badge")}
     <h1 class="pdp__title">${esc(p.title)}</h1>
-    <div class="pdp__stars"><b>★★★★★</b> 4.8 · 1,284 reviews</div>
+    ${context.isSample ? `<div class="pdp__stars"><b>★★★★★</b> 4.8 · 1,284 reviews</div>` : ""}
     ${at("title")}
     <div class="pdp__price" data-demo-price>${money(current?.price ?? p.price)}${p.compare_at_price > p.price ? ` <s>${money(p.compare_at_price)}</s>` : ""}</div>
     ${at("price")}

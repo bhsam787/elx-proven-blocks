@@ -276,7 +276,7 @@
       "type": "text",
       "id": "heading_1",
       "label": "Headline",
-      "default": "Merino for every kind of morning"
+      "default": "Something new for every day"
     },
     {
       "type": "text",
@@ -289,7 +289,7 @@
       "type": "textarea",
       "id": "text_1",
       "label": "Text",
-      "default": "Soft, breathable layers that keep you warm on the coast and cool in the office."
+      "default": "Fresh arrivals, picked for quality and made to be used and loved."
     },
     {
       "type": "textarea",
@@ -308,20 +308,20 @@
       "type": "url",
       "id": "button_url_1",
       "label": "Button link",
-      "default": "/collections/new",
+      "default": "/collections/all",
       "info": "Button text blank but a link set: the whole slide becomes the link."
     },
     {
       "type": "text",
       "id": "button2_label_1",
       "label": "Second button text (optional)",
-      "default": "Our story"
+      "default": "Shop all"
     },
     {
       "type": "url",
       "id": "button2_url_1",
       "label": "Second button link",
-      "default": "/pages/about"
+      "default": "/collections/all"
     },
     {
       "type": "select",
@@ -451,7 +451,7 @@
       "type": "textarea",
       "id": "text_2",
       "label": "Text",
-      "default": "Timeless knits in oat, forest and charcoal. Made to mix, made to keep."
+      "default": "Timeless pieces, made to mix and made to keep."
     },
     {
       "type": "textarea",
@@ -612,7 +612,7 @@
       "type": "textarea",
       "id": "text_3",
       "label": "Text",
-      "default": "Hoodie, joggers, beanie and socks: one cosy set, ready to wear."
+      "default": "Our favourite pieces, put together and ready to go."
     },
     {
       "type": "textarea",
@@ -631,7 +631,7 @@
       "type": "url",
       "id": "button_url_3",
       "label": "Button link",
-      "default": "/collections/bundles"
+      "default": "/collections/all"
     },
     {
       "type": "text",

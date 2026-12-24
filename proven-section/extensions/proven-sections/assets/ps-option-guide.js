@@ -37,17 +37,10 @@
     if (values.length < 2 || values.some((v) => low(v) === "default title")) return;
 
     // Notes: "Value: note" lines match a value by name; other lines go to the
-    // values in order. A product metafield proven.options (JSON object or the
-    // same lines) replaces the widget's notes for that product.
+    // values in order.
     const notes = {};
-    const own = product.mf?.options;
-    let lines = String(s.notes || "").split("\n");
-    if (own && typeof own === "object" && !Array.isArray(own)) {
-      Object.entries(own).forEach(([k, v]) => (notes[low(k)] = String(v)));
-      lines = [];
-    } else if (own) lines = String(own).split("\n");
     let position = 0;
-    lines.map((l) => l.trim()).filter(Boolean).forEach((line) => {
+    String(s.notes || "").split("\n").map((l) => l.trim()).filter(Boolean).forEach((line) => {
       const cut = line.indexOf(":");
       const name = cut > 0 ? low(line.slice(0, cut)) : "";
       if (name && values.some((v) => low(v) === name)) notes[name] = line.slice(cut + 1).trim();

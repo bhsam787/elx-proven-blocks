@@ -31,7 +31,7 @@
     },
     {
       "type": "paragraph",
-      "content": "This section explains your offer, it doesn't create it. Set up the matching automatic discount in Shopify (Discounts → Create discount → “Amount off products” or “Buy X get Y”), so the saving really applies at checkout."
+      "content": "The app applies this offer at checkout itself, on every product line with 2 or more items, for shoppers who saw this section. No discount to create in Shopify."
     },
     {
       "type": "select",
@@ -66,7 +66,7 @@
       "id": "only_tag",
       "label": "Only for products with this tag",
       "default": "",
-      "info": "Match the products of your discount. Blank: every product."
+      "info": "Only products with this tag get the offer (on the page and at checkout). Blank: every product."
     },
     {
       "type": "text",
@@ -122,7 +122,7 @@
       "id": "note",
       "label": "Small print",
       "default": "Discount applied automatically at checkout.",
-      "info": "Only promise this when the discount exists in Shopify (Discounts → automatic discount, e.g. buy 2, get the 2nd at the shown price). Blank: hidden."
+      "info": "Blank: hidden."
     },
     {
       "type": "header",

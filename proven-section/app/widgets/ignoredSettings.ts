@@ -28,6 +28,7 @@ const IGNORED: Record<string, Record<string, string[]>> = {
   "bento-gallery": {
     "film": ["header_align","pattern","row_height"],
     "masonry": ["pattern","row_height"],
+    "spotlight": ["pattern"],
   },
   "bestseller-badge": {
     "ribbon": ["layout"],
@@ -52,6 +53,8 @@ const IGNORED: Record<string, Record<string, string[]>> = {
   },
   "complete-the-look": {
     "board": ["layout"],
+    "bundle": ["layout"],
+    "editorial": ["layout"],
   },
   "customer-photos": {
     "feature": ["layout"],
@@ -79,7 +82,7 @@ const IGNORED: Record<string, Record<string, string[]>> = {
   },
   "hero-slideshow": {
     "caption": ["position_1"],
-    "overlap": ["position_1"],
+    "overlap": ["content_box","position_1"],
     "split": ["content_box"],
   },
   "how-it-works": {
@@ -87,7 +90,9 @@ const IGNORED: Record<string, Record<string, string[]>> = {
     "zigzag": ["layout"],
   },
   "ingredients": {
+    "badges": ["layout","media_style"],
     "index": ["layout"],
+    "mosaic": ["layout"],
   },
   "limited-edition": {
     "bar": ["layout"],
@@ -103,8 +108,8 @@ const IGNORED: Record<string, Record<string, string[]>> = {
     "stat": ["layout"],
   },
   "product-spotlight": {
-    "centered": ["align"],
-    "compact": ["align"],
+    "centered": ["align","image_side"],
+    "compact": ["align","image_side"],
     "overlay": ["card_style","image_ratio","option_style"],
   },
   "product-tabs": {
@@ -184,6 +189,7 @@ const IGNORED: Record<string, Record<string, string[]>> = {
     "reel": ["aspect"],
   },
   "whats-inside": {
+    "packing": ["layout"],
     "unboxing": ["show_border"],
     "zigzag": ["layout"],
   },

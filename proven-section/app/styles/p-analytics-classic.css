@@ -880,25 +880,12 @@
   .pv-an-classic .pv-an-cta > svg {
     display: none;
   }
-  .pv-an-classic .pv-an-tipq > [role="tooltip"] {
-    max-width: 200px;
-  }
   .pv-an-classic .pv-ab-hero__title {
     font-size: 23px;
   }
   .pv-an-classic .pv-ab-toggle {
     grid-column: 1 / -1;
     justify-content: flex-start;
-  }
-  .pv-an-classic .pv-an-tipq > [role="tooltip"] {
-    position: fixed;
-    top: auto;
-    right: 16px;
-    bottom: 16px;
-    left: 16px;
-    width: auto;
-    max-width: none;
-    transform: none !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -911,8 +898,7 @@
   }
   .pv-an-classic .pv-an-pair__track i,
   .pv-an-classic .pv-an-funnel__track i,
-  .pv-an-classic .pv-an-cta,
-  .pv-an-classic .pv-an-tipq > [role="tooltip"] {
+  .pv-an-classic .pv-an-cta {
     transition: none;
   }
   .pv-an-classic .pv-mx__panel,
@@ -1071,36 +1057,6 @@
   border-color: #fc4c02;
   color: #fc4c02;
   outline: none;
-}
-.pv-an-classic .pv-an-tipq > [role="tooltip"] {
-  position: absolute;
-  z-index: 30;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  width: max-content;
-  max-width: 240px;
-  padding: 9px 11px;
-  border-radius: 10px;
-  background: #0f172a;
-  box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.6);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.45;
-  letter-spacing: 0;
-  text-align: left;
-  text-transform: none;
-  white-space: normal;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, 4px);
-  transition: opacity 0.15s, transform 0.15s;
-}
-.pv-an-classic .pv-an-tipq:hover > [role="tooltip"],
-.pv-an-classic .pv-an-tipq > button:focus-visible + [role="tooltip"],
-.pv-an-classic .pv-an-tipq.is-open > [role="tooltip"] {
-  opacity: 1;
-  transform: translate(-50%, 0);
 }
 .pv-an-classic .pv-an-insights {
   display: grid;
@@ -1733,14 +1689,6 @@
 }
 .pv-an-classic .pv-ab .pv-an-test p {
   margin: 4px 0 0;
-}
-.pv-an-classic .pv-an-tipq > [role="tooltip"] {
-  display: none;
-}
-.pv-an-classic .pv-an-tipq:hover > [role="tooltip"],
-.pv-an-classic .pv-an-tipq > button:focus-visible + [role="tooltip"],
-.pv-an-classic .pv-an-tipq.is-open > [role="tooltip"] {
-  display: block;
 }
 .pv-an-classic .pv-an-table {
   container-type: inline-size;
@@ -2524,4 +2472,150 @@
     opacity: 0;
     transform: translateY(6px);
   }
+}
+
+/* Metric tooltip bubble: portalled to <body> (outside .pv-an-classic), fixed,
+   placed by Tip() above the "i" or below it when there's no room. */
+.pv-an-tipbox {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 16px));
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #0f172a;
+  box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.6);
+  color: #fff;
+  font-family: Roboto, Inter, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  visibility: hidden;
+}
+.pv-an-tipbox.is-placed {
+  visibility: visible;
+  animation: pv-an-tipbox-in 0.12s ease-out;
+}
+.pv-an-tipbox::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: var(--pv-tip-arrow, 50%);
+  border: 6px solid transparent;
+  border-top-color: #0f172a;
+  transform: translateX(-50%);
+}
+.pv-an-tipbox.is-below::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: #0f172a;
+}
+@keyframes pv-an-tipbox-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv-an-tipbox.is-placed {
+    animation: none;
+  }
+}
+
+/* A/B tests: "See it live" links (control / variation) on a running test. */
+.pv-an-classic .pv-ab-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pv-an-classic .pv-ab-preview > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #303030;
+}
+.pv-an-classic .pv-ab-preview > small {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: #616161;
+}
+
+.pv-an-classic .pv-ab-name {
+  color: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pv-an-classic .pv-ab-name:hover,
+.pv-an-classic .pv-ab-name:focus-visible {
+  text-decoration: underline;
+}
+
+/* A/B test details page (app.ab-tests_.$widgetId.tsx). */
+.pv-an-classic .pv-abd__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pv-an-classic .pv-abd__verdict {
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px;
+  border: 1px solid var(--pv-line, #e3e3e3);
+  border-radius: 14px;
+  background: #fff;
+}
+.pv-an-classic .pv-abd__verdict > .pv-an-verdict {
+  justify-self: start;
+}
+.pv-an-classic .pv-abd__verdict > p {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #303030;
+}
+.pv-an-classic .pv-abd__verdict > small {
+  color: #616161;
+  font-size: 12.5px;
+}
+.pv-an-classic .pv-abd__verdict.is-win { border-color: #b4e2c8; background: #f3fbf6; }
+.pv-an-classic .pv-abd__verdict.is-lose { border-color: #f3c7c0; background: #fdf5f4; }
+.pv-an-classic .pv-abd__note {
+  margin: 10px 0 0;
+  color: #616161;
+  font-size: 13px;
+}
+
+/* A/B tests list: a running test's whole row opens its details page. */
+.pv-an-classic .pv-an-test.is-link {
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.pv-an-classic .pv-an-test.is-link:hover {
+  box-shadow: inset 0 0 0 1px #c9c9c9, 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.pv-an-classic .pv-an-test.is-link:hover .pv-ab-name {
+  text-decoration: underline;
+}
+.pv-an-classic .pv-ab-more {
+  color: #303030;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pv-an-classic .pv-ab-more:hover {
+  text-decoration: underline;
+}
+.pv-an-classic .pv-ab-warn {
+  margin: 4px 0 0;
+  color: #8a6116;
+  font-size: 12.5px;
 }

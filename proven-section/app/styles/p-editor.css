@@ -435,10 +435,31 @@
 .pve .pv-eguide-wrap {
   overflow: visible;
 }
+/* Cart drawer and bundle editors: toolbar words go on smaller screens. */
 @media (max-width: 1180px) {
-  .pve-lbl {
+  .pve-lbl:not(.pve-lbl--1):not(.pve-lbl--2) {
     display: none;
   }
+}
+/* Preview bar: one line. Labels stay while they fit; the editor measures the bar and
+   sets data-compact: 1 drops Desktop/Mobile words, 2 also Preview/Select (and may wrap). */
+.pve-preview__bar[data-compact] {
+  flex-wrap: nowrap;
+}
+.pve-preview__bar[data-compact="2"] {
+  flex-wrap: wrap;
+}
+.pve-preview__bar[data-compact="1"] .pve-lbl--1,
+.pve-preview__bar[data-compact="2"] .pve-lbl {
+  display: none;
+}
+/* View choices on the left, store actions (real menu, refresh) on the right. */
+.pve-preview__end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
 }
 
 /* Device frames in the editor: neutral Polaris greys. */
@@ -687,8 +708,10 @@
   box-sizing: border-box;
 }
 .pve-dtile__stage {
-  height: 84px;
+  /* Keep in step with TILE_HEIGHT in DesignPicker.tsx (this minus the padding). */
+  height: 112px;
   padding: 4px 6px;
+  align-items: start;
   overflow: hidden;
   border-bottom: 1px solid #e3e3e3;
 }
@@ -885,45 +908,6 @@
 .pvpc__search { padding: 0; }
 .pvpc__filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px 10px; }
 .pvpc__check { display: grid; gap: 8px; margin-top: 12px; padding: 14px; border: 1px solid #e3e3e3; border-radius: 12px; background: #f7f7f7; }
-
-/* Preview bar "More" row (re-QA 21 Dec: too many controls in one row). */
-.pve-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  margin-left: auto;
-  padding: 0 10px;
-  border: 1px solid #e3e3e3;
-  border-radius: 8px;
-  background: #fff;
-  color: #303030;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 550;
-  cursor: pointer;
-}
-.pve-more:hover { background: #f1f1f1; }
-.pve-more:focus-visible { outline: 2px solid #005bd3; outline-offset: 1px; }
-.pve-more[aria-expanded="true"] { background: #ebebeb; }
-.pve-more[aria-expanded="true"] .pve-more__chev { transform: rotate(180deg); }
-.pve-more__chev { font-size: 10px; transition: transform 0.15s ease; }
-.pve-more__count {
-  min-width: 16px;
-  padding: 0 5px;
-  border-radius: 8px;
-  background: #303030;
-  color: #fff;
-  font-size: 11px;
-  line-height: 16px;
-  text-align: center;
-}
-.pve-preview__more {
-  padding: 8px;
-  border: 1px solid #e3e3e3;
-  border-radius: 10px;
-  background: #fff;
-}
 
 /* "Paste a list" in list groups (SettingsForm PasteList) */
 .pve-paste {

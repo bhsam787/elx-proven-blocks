@@ -71,13 +71,21 @@ async function render(el, data, PS) {
     if (drawn) return;
     drawn = true;
     const list = await products();
-    el.innerHTML = `<div class="ps-empty__box ps-empty--${s.align === "left" ? "left" : "center"}${s.show_border ? " ps-empty--bordered" : ""}">
+    // The theme's empty cart already shows a button with the same text: don't repeat it.
+    const label = String(s.button_label || "").trim().toLowerCase();
+    const twin =
+      label &&
+      !PS.preview &&
+      [...document.querySelectorAll("a,button")].some(
+        (a) => !a.closest(".ps") && a.textContent.trim().toLowerCase() === label && (a.checkVisibility ? a.checkVisibility() : a.offsetParent),
+      );
+    el.innerHTML =`<div class="ps-empty__box ps-empty--${s.align === "left" ? "left" : "center"}${s.show_border ? " ps-empty--bordered" : ""}">
   <div class="ps-empty__intro">${
       s.show_icon !== false
         ? `<span class="ps-empty__icon" aria-hidden="true">${PS.iconImg(s.icon) || `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${ICONS[s.icon] || ICONS.bag}</svg>`}</span>`
         : ""
     }${head(s.heading, "heading")}${s.text ? `<p class="ps-empty__text ps-muted">${esc(s.text)}</p>` : ""}${
-      s.button_label ? `<a class="ps-empty__btn" href="${esc(s.button_url || `${root}collections/all`)}">${esc(s.button_label)}</a>` : ""
+      s.button_label && !twin ? `<a class="ps-empty__btn" href="${esc(s.button_url || `${root}collections/all`)}">${esc(s.button_label)}</a>` : ""
     }</div>${
       list.length
         ? `<div class="ps-empty__picks">${head(s.picks_heading, "subheading")}<ul class="ps-empty__grid ps-empty__grid--${s.layout === "row" ? "row" : "grid"}">${list.map(card).join("")}</ul></div>`

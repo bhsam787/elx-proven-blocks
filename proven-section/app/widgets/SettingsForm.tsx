@@ -343,15 +343,26 @@ const hasContent = (item: Group, values: Settings) =>
         .trim() !== ""
     );
   });
-/** A short name for an item: its first filled text. */
+/** "adidas-classic-backpack" → "Adidas classic backpack" (product settings store the handle only). */
+const humanHandle = (handle: string) => {
+  const words = handle.replace(/^\/?(products|collections)\//, "").replace(/[-_]+/g, " ").trim();
+  return words ? words[0].toUpperCase() + words.slice(1) : "";
+};
+const short = (text: string) => (text.length > 42 ? `${text.slice(0, 40)}…` : text);
+/** A short name for an item: its picked product, else its first filled text. */
 const summary = (item: Group, values: Settings) => {
+  for (const setting of item.settings) {
+    if (!setting.id || setting.type !== "product") continue;
+    const name = humanHandle(String(values[setting.id] ?? ""));
+    if (name) return short(name);
+  }
   for (const setting of item.settings) {
     if (!setting.id || !["text", "textarea", "richtext", "inline_richtext"].includes(setting.type)) continue;
     const text = String(values[setting.id] ?? "")
       .replace(/<[^>]+>/g, " ")
       .replace(/\s+/g, " ")
       .trim();
-    if (text) return text.length > 42 ? `${text.slice(0, 40)}…` : text;
+    if (text) return short(text);
   }
   return "";
 };
@@ -394,11 +405,14 @@ function ListGroup({
   values,
   onChange,
   onChangeMany,
+  onShown,
 }: {
   group: Group & { list: NonNullable<Group["list"]> };
   values: Settings;
   onChange: (id: string, value: unknown) => void;
   onChangeMany: (patch: Settings, label: string, moves: Record<string, string | null>) => void;
+  /** How many items the list shows (added empty ones included), for the group's count badge. */
+  onShown?: (shown: number | null) => void;
 }) {
   const { noun, items } = group.list;
   const used = items.reduce((last, item, index) => (hasContent(item, values) ? index + 1 : last), 0);
@@ -406,6 +420,11 @@ function ListGroup({
   // An added item that gets filled in counts as used: no extra empty one appears.
   useEffect(() => setExtra(0), [used]);
   const shown = Math.min(items.length, Math.max(1, used + extra));
+  useEffect(() => {
+    onShown?.(shown);
+  }, [shown, onShown]);
+  // Closed group = no added empty items any more: the badge falls back to the filled count.
+  useEffect(() => () => onShown?.(null), [onShown]);
   const [open, setOpen] = useState<number | null>(used ? null : 0);
   const [pasting, setPasting] = useState(false);
 
@@ -704,6 +723,21 @@ export function SettingsForm({
       return next;
     });
   const allOpen = groups.length > 1 && groups.every((group) => open.has(group.title));
+  // Items each open list shows (incl. added empty ones), keyed by group title.
+  const [shownBy, setShownBy] = useState<Record<string, number>>({});
+  const shownSetters = useMemo(() => {
+    const setters: Record<string, (shown: number | null) => void> = {};
+    for (const group of groups)
+      setters[group.title] = (shown) =>
+        setShownBy((current) => {
+          if ((current[group.title] ?? null) === shown) return current;
+          const next = { ...current };
+          if (shown === null) delete next[group.title];
+          else next[group.title] = shown;
+          return next;
+        });
+    return setters;
+  }, [groups]);
   const many = onChangeMany ?? ((patch: Settings) => Object.entries(patch).forEach(([id, value]) => onChange(id, value)));
   return (
     <PlaceContext.Provider value={onPlace ?? null}>
@@ -717,12 +751,15 @@ export function SettingsForm({
           {groups.map((group, index) => {
             const isOpen = open.has(group.title);
             const list = group.list;
-            const count = list
-              ? `${Math.max(
-                  1,
-                  list.items.reduce((last, item, at) => (hasContent(item, values) ? at + 1 : last), 0),
-                )} / ${list.items.length}`
-              : String(group.settings.filter((s) => s.id).length);
+            let count = String(group.settings.filter((s) => s.id).length);
+            if (list) {
+              const lastUsed = list.items.reduce((last, item, at) => (hasContent(item, values) ? at + 1 : last), 0);
+              const total = Math.min(list.items.length, Math.max(1, lastUsed, shownBy[group.title] ?? 0));
+              const filled = list.items.slice(0, total).filter((item) => hasContent(item, values)).length;
+              const empty = total - filled;
+              // "4 / 12 (1 empty)": added items with nothing in them yet (QA L5).
+              count = `${total} / ${list.items.length}${filled && empty ? ` (${empty} empty)` : ""}`;
+            }
             return (
               <div key={group.title} className={`pve-row${isOpen ? " is-open" : ""}`}>
                 {index > 0 && <s-divider />}
@@ -737,7 +774,7 @@ export function SettingsForm({
                 {isOpen && (
                   <div className="pve-row__body">
                     {list ? (
-                      <ListGroup group={{ ...group, list }} values={values} onChange={onChange} onChangeMany={many} />
+                      <ListGroup group={{ ...group, list }} values={values} onChange={onChange} onChangeMany={many} onShown={shownSetters[group.title]} />
                     ) : (
                       <FieldGrid defs={group.settings} values={values} onChange={onChange} />
                     )}

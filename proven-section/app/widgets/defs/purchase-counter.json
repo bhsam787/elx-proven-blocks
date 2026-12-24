@@ -31,7 +31,7 @@
     },
     {
       "type": "paragraph",
-      "content": "Shows a real, rounded-down number of orders. Set it per product: a number metafield proven.sold, or a tag like “sold:1200”. Products without a number, or below the minimum, show nothing. No live or simulated counters."
+      "content": "Shows a real, rounded-down number of orders. Set it per product with a tag like “sold:1200”, or use one fixed number for every product. Products without a number, or below the minimum, show nothing. No live or simulated counters."
     },
     {
       "type": "select",
@@ -61,7 +61,7 @@
       "id": "preorder_message",
       "label": "Pre-order message",
       "default": "{count} already pre-ordered",
-      "info": "Pre-order counts can also come from the metafield proven.preorders or a tag like “preorders:250”."
+      "info": "Pre-order counts come from a product tag like “preorders:250”."
     },
     {
       "type": "text",

@@ -360,23 +360,6 @@
       "content": "Content source"
     },
     {
-      "type": "select",
-      "id": "source",
-      "label": "Questions come from",
-      "options": [
-        {
-          "value": "settings",
-          "label": "These settings"
-        },
-        {
-          "value": "mf",
-          "label": "Product metafield when the product has one"
-        }
-      ],
-      "default": "settings",
-      "info": "To use it: Shopify admin → Settings → Custom data → Products → Add definition, namespace and key proven.faq, type Multi-line text. On each product write one question per line as \"Question | Answer\" (a line without | is a question with no answer). Products without a value show the questions below."
-    },
-    {
       "type": "header",
       "content": "Question 1"
     },

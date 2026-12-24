@@ -76,7 +76,7 @@
       "type": "text",
       "id": "title_1",
       "label": "Title (blank: hidden)",
-      "default": "Merino blend"
+      "default": "Premium materials"
     },
     {
       "type": "text",

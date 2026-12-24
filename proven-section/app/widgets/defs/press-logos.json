@@ -360,6 +360,7 @@
     {
       "type": "select",
       "id": "badge_icon",
+      "show_if": {"badge_text": "$set"},
       "label": "Badge icon",
       "options": [
         {

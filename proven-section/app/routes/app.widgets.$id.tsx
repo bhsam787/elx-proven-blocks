@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ShouldRevalidateFunction, ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { Link, useFetcher, useLoaderData, useNavigate, useRevalidator, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
@@ -7,9 +7,10 @@ import { shopWithWidgets } from "../services/shop-data.server";
 import { sectionPreview, stageFor, storeContext, type Stage } from "../services/preview.server";
 import { otherLocales } from "../services/locales.server";
 import { listContent } from "../services/product-content.server";
+import { bundleSetupStatus } from "../services/bundles.server";
 import { themeReadError } from "../services/theme-style.server";
 import { customCssOf, getWidget, publishWidgets, updateWidget } from "../services/widgets.server";
-import { addToThemeUrl, addToThemeUrlFor, findSection } from "../sections/catalog";
+import { addToThemeUrl, addToThemeUrlFor, findSection, isRetired } from "../sections/catalog";
 import { pct, proofFor } from "../sections/proof";
 import { fitPageTypes } from "../sections/pages";
 import { ownPage as ownPageOf } from "../sections/spots.js";
@@ -35,6 +36,8 @@ import { defaultPreviewState, previewStatesFor } from "../widgets/previewStates"
 import type { PlaceRequest } from "../widgets/SettingsForm";
 
 /** A section part's class (BEM element), the only selectors the Design tab styles. */
+/** Sections that promise money off: the discount itself is the merchant's to create (no Function yet). */
+const NEEDS_DISCOUNT = new Set(["free-gift-progress", "second-item-offer"]);
 const PART_CLASS = /^ps-[a-z0-9-]+__[a-z0-9-]+$/;
 const partClassOf = (element: Element) => [...element.classList].find((name) => PART_CLASS.test(name));
 const DZ_STYLE = `[data-pv-dz-hover]{outline:2px solid #005bd3!important;outline-offset:2px!important}
@@ -71,7 +74,12 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   // Previews use the merchant's own store: their products, photos, collections and name
   // (the demo store only when the store has no products with photos yet).
   const context = await storeContext(admin, session.shop, { freshTheme: true });
-  const [locales, contentRows] = await Promise.all([otherLocales(admin), listContent(shop.id, widget.id, widget.type).catch(() => [])]);
+  const [locales, contentRows, discountSetup] = await Promise.all([
+    otherLocales(admin),
+    listContent(shop.id, widget.id, widget.type).catch(() => []),
+    // Free gift / second item: the app's own discount applies the saving (needs write_discounts).
+    NEEDS_DISCOUNT.has(widget.type) ? bundleSetupStatus(admin, session.shop).catch(() => null) : Promise.resolve(null),
+  ]);
   return {
     widget: {
       id: widget.id,
@@ -95,6 +103,8 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     /** The preview shows the theme's own header menu (else collections, until navigation access is granted). */
     menuFromTheme: Boolean((context as { theme?: { menu?: string[] } }).theme?.menu?.length),
     hasTheme: Boolean((context as { theme?: unknown }).theme),
+    /** null: not an offer section. */
+    discountReady: discountSetup ? discountSetup.scope && discountSetup.discount !== "error" : null,
     /** Why the live theme couldn't be read (the preview then has a plain look). */
     themeError: themeReadError(session.shop),
     stage: stageFor(widget.type),
@@ -240,16 +250,10 @@ export default function WidgetEditor() {
     if (previewState && !states.some((item) => item.value === previewState)) setPreviewState("");
   }, [previewState, states]);
   const [menuGranted, setMenuGranted] = useState(false);
-  // Preview bar: less-used controls sit in a "More" row (re-QA 21 Dec: seven controls in one row).
-  const [moreOpen, setMoreOpen] = useState(false);
-  // Choices hidden in the closed "More" row that change the preview (shown as a count on the button).
-  const moreCount = (stage === "bare" ? 1 : 0) + (previewPage && stage !== "bare" ? 1 : 0);
-  useEffect(() => {
-    if (localStorage.getItem("elx:editor-more") === "1") setMoreOpen(true);
-  }, []);
-  useEffect(() => {
-    localStorage.setItem("elx:editor-more", moreOpen ? "1" : "0");
-  }, [moreOpen]);
+  // Preview bar on one line: labels stay while they fit; when the bar would overflow, the
+  // Desktop/Mobile words go first (data-compact 1), then Preview/Select (2, which may wrap).
+  const [previewBar, setPreviewBar] = useState<HTMLDivElement | null>(null);
+  const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
   const [html, setHtml] = useState(preview ?? "");
   const [saved, setSaved] = useState(() =>
     JSON.stringify({ name: widget.name, settings: widget.settings, translations: widget.translations }),
@@ -283,6 +287,20 @@ export default function WidgetEditor() {
           : [{ value: item.value, label: item.label }],
     ),
   ];
+  useBrowserLayoutEffect(() => {
+    const bar = previewBar;
+    if (!bar) return;
+    const fit = () => {
+      for (const level of ["0", "1", "2"]) {
+        bar.dataset.compact = level;
+        if (bar.scrollWidth <= bar.clientWidth + 1) return;
+      }
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, [previewBar, states.length, stage, previewPages.length, menuGranted, data.menuFromTheme]);
   const dirty = snapshot !== saved;
   const saving = save.state !== "idle";
 
@@ -700,7 +718,7 @@ export default function WidgetEditor() {
   // "Set up A/B test" saves unsaved changes first (the test runs on the saved section), then opens the page.
   const navigate = useNavigate();
   const pendingAb = useRef(false);
-  const abTestsUrl = `/app/ab-tests?example=0&focus=${widget.id}`;
+  const abTestsUrl = `/app/ab-tests?focus=${widget.id}`;
   const openAbTests = () => {
     if (dirty) {
       pendingAb.current = true;
@@ -834,6 +852,9 @@ export default function WidgetEditor() {
                 Discard
               </s-button>
             )}
+            <s-button variant="secondary" icon="split" onClick={openAbTests} accessibilityLabel={dirty ? "Set up A/B test (saves your changes first)" : undefined}>
+              Set up A/B test
+            </s-button>
             <s-button variant="tertiary" icon="external" href={storeUrl} target="_blank" accessibilityLabel="View store: opens your store in a new tab">
               View store
             </s-button>
@@ -869,6 +890,39 @@ export default function WidgetEditor() {
               </s-button>
               {customCss.trim() && <s-badge tone="info">In use</s-badge>}
             </div>
+
+            {isRetired(widget.type) && (
+              <div style={{ marginBlockEnd: 12 }}>
+                <s-banner tone="warning" heading="Use Bundles instead">
+                  <s-paragraph>
+                    This old section&apos;s discount isn&apos;t applied automatically: shoppers pay full price unless you create a matching discount yourself. Bundles applies its discounts at checkout for you.
+                  </s-paragraph>
+                  <s-button slot="secondary-actions" href="/app/bundles">
+                    Go to Bundles
+                  </s-button>
+                </s-banner>
+              </div>
+            )}
+            {NEEDS_DISCOUNT.has(widget.type) && data.discountReady === false && (
+              <div style={{ marginBlockEnd: 12 }}>
+                <s-banner tone="warning" heading="Approve the discounts permission">
+                  <s-paragraph>
+                    The app applies this section&apos;s discount at checkout itself, but it needs permission to create discounts first. Until then shoppers pay full price. Open the app again and approve the new permission.
+                  </s-paragraph>
+                </s-banner>
+              </div>
+            )}
+            {NEEDS_DISCOUNT.has(widget.type) && data.discountReady !== false && (
+              <div style={{ marginBlockEnd: 12 }}>
+                <s-banner tone="info" heading="The discount is applied at checkout for you">
+                  <s-paragraph>
+                    {widget.type === "free-gift-progress"
+                      ? "Once the rest of the cart reaches the goal, the app takes 100% off one gift added by this section. No discount to create in Shopify."
+                      : "The app takes the offer off at checkout when a shopper buys 2 or more of a product (in carts that showed this section). No discount to create in Shopify."}
+                  </s-paragraph>
+                </s-banner>
+              </div>
+            )}
 
             {tab === "design" ? (
               <DesignPanel
@@ -1022,15 +1076,15 @@ export default function WidgetEditor() {
           </div>
 
           <section className="pve-preview" aria-label="Live preview">
-            <div className="pve-preview__bar">
+            <div className="pve-preview__bar" ref={setPreviewBar}>
               <Segmented
                 toolbar
                 label="Preview size"
                 value={device}
                 onValue={(next) => setDevice(next as typeof device)}
                 options={[
-                  { value: "desktop", icon: "desktop", title: "Desktop", label: <span className="pve-lbl">Desktop</span> },
-                  { value: "mobile", icon: "mobile", title: "Mobile", label: <span className="pve-lbl">Mobile</span> },
+                  { value: "desktop", icon: "desktop", title: "Desktop", label: <span className="pve-lbl pve-lbl--1">Desktop</span> },
+                  { value: "mobile", icon: "mobile", title: "Mobile", label: <span className="pve-lbl pve-lbl--1">Mobile</span> },
                 ]}
               />
               <Segmented
@@ -1042,8 +1096,8 @@ export default function WidgetEditor() {
                   if (next === "select") setTab("design");
                 }}
                 options={[
-                  { value: "preview", icon: "view", title: "Preview: use it like a shopper", label: <span className="pve-lbl">Preview</span> },
-                  { value: "select", icon: "cursor", title: "Select: click any part of the section to style it", label: <span className="pve-lbl">Select</span> },
+                  { value: "preview", icon: "view", title: "Preview: use it like a shopper", label: <span className="pve-lbl pve-lbl--2">Preview</span> },
+                  { value: "select", icon: "cursor", title: "Select: click any part of the section to style it", label: <span className="pve-lbl pve-lbl--2">Select</span> },
                 ]}
               />
               {states.length > 0 && (
@@ -1057,49 +1111,32 @@ export default function WidgetEditor() {
                   />
                 </div>
               )}
-              <s-button variant="secondary" icon="split" onClick={openAbTests} accessibilityLabel={dirty ? "Set up A/B test (saves your changes first)" : undefined}>
-                Set up A/B test
-              </s-button>
-              <button
-                type="button"
-                className="pve-more"
-                aria-expanded={moreOpen}
-                aria-controls="pve-more-row"
-                onClick={() => setMoreOpen((open) => !open)}
-              >
-                More
-                {moreCount > 0 && <span className="pve-more__count">{moreCount}</span>}
-                <span className="pve-more__chev" aria-hidden="true">▾</span>
-              </button>
-              {render.state !== "idle" && <s-spinner size="base" accessibilityLabel="Updating preview" />}
-            </div>
-            {moreOpen && (
-              <div className="pve-preview__bar pve-preview__more" id="pve-more-row">
-                <Segmented
-                  toolbar
-                  label="Preview context"
-                  value={stage === "bare" ? "bare" : "page"}
-                  onValue={(next) => setStage(next === "bare" ? "bare" : data.stage)}
-                  options={[
-                    { value: "page", label: "On a page" },
-                    { value: "bare", label: "Section only" },
-                  ]}
-                />
-                {stage !== "bare" && data.stage !== "header" && previewPages.length > 1 && (
-                  <div className="pve-preview__source">
-                    <PolarisSelect
-                      label="Preview on page"
-                      hideLabel
-                      value={previewPage || "own"}
-                      options={previewPages}
-                      onValue={(next) => setPreviewPage(next === "own" ? "" : next)}
-                    />
-                  </div>
-                )}
+              <Segmented
+                toolbar
+                label="Preview context"
+                value={stage === "bare" ? "bare" : "page"}
+                onValue={(next) => setStage(next === "bare" ? "bare" : data.stage)}
+                options={[
+                  { value: "page", label: "On a page" },
+                  { value: "bare", label: "Section only" },
+                ]}
+              />
+              {stage !== "bare" && data.stage !== "header" && previewPages.length > 1 && (
+                <div className="pve-preview__source">
+                  <PolarisSelect
+                    label="Preview on page"
+                    hideLabel
+                    value={previewPage || "own"}
+                    options={previewPages}
+                    onValue={(next) => setPreviewPage(next === "own" ? "" : next)}
+                  />
+                </div>
+              )}
+              <div className="pve-preview__end">
                 {!data.menuFromTheme && !menuGranted && (
                   <s-button
                     variant="tertiary"
-                    icon="menu"
+                    accessibilityLabel="Use my real menu: lets the preview show your store's header menu"
                     onClick={async () => {
                       try {
                         const answer = await shopify.scopes.request(["read_online_store_navigation"]);
@@ -1113,19 +1150,20 @@ export default function WidgetEditor() {
                       }
                     }}
                   >
-                    Show my real menu
+                    Use my real menu
                   </s-button>
                 )}
                 <s-button
                   variant="tertiary"
                   icon="refresh"
+                  loading={render.state !== "idle" || undefined}
                   accessibilityLabel="Refresh from my store: re-reads your products and your live theme's look"
                   interestFor="pve-refresh-tip"
                   onClick={refreshPreview}
                 />
                 <s-tooltip id="pve-refresh-tip">Refresh from my store (products and theme)</s-tooltip>
               </div>
-            )}
+            </div>
             {(() => {
               // The preview ignores product/collection/tag rules (it would often show nothing): say so.
               const only = describeItems(placementOf(settings));
@@ -1137,7 +1175,7 @@ export default function WidgetEditor() {
             })()}
             {data.themeError && !data.hasTheme && (
               <s-banner tone="warning">
-                The preview couldn&apos;t read your live theme, so it uses a plain look ({data.themeError}). Try More → ↻ Refresh from my store.
+                The preview couldn&apos;t read your live theme, so it uses a plain look ({data.themeError}). Try ↻ Refresh from my store in the preview bar.
               </s-banner>
             )}
             <div className="pve-preview__view" ref={view}>

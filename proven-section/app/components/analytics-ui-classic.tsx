@@ -1,6 +1,7 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import type { DailyPoint, StoreTotals, TestResult, WidgetMarker, WidgetStats } from "../services/analytics.server";
 import { MIN_ORDERS_TOTAL, MIN_VISITORS_PER_GROUP } from "../services/analytics-stats";
+import { createPortal } from "react-dom";
 import { Icon } from "./Icon";
 import { CountUp } from "./HeroMotion";
 
@@ -738,29 +739,92 @@ export function verdictOf(test: TestResult): Verdict {
 
 /* ---------- Glossary tooltip ---------- */
 
-/** A small "i" that explains a metric in plain words (hover, focus or tap). */
+/**
+ * A small "i" that explains a metric in plain words (hover, focus or tap).
+ * The bubble is portalled to <body> with fixed coordinates, so no card can clip
+ * or cover it: above the "i" when there's room, else below, kept on screen.
+ */
 export function Tip({ text, label }: { text: string; label: string }) {
   const id = useId();
   const [open, setOpen] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [focus, setFocus] = useState(false);
+  const [place, setPlace] = useState<{ top: number; left: number; below: boolean; arrow: number } | null>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const bubble = useRef<HTMLSpanElement>(null);
+  const shown = open || hover || focus;
+  // useLayoutEffect only runs in the browser; the bubble is never server-rendered.
+  const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+  useBrowserLayoutEffect(() => {
+    if (!shown) {
+      setPlace(null);
+      return;
+    }
+    const measure = () => {
+      const anchor = button.current?.getBoundingClientRect();
+      const box = bubble.current;
+      if (!anchor || !box) return;
+      const gap = 8;
+      const edge = 8;
+      const width = box.offsetWidth;
+      const height = box.offsetHeight;
+      const viewport = document.documentElement.clientWidth;
+      const centre = anchor.left + anchor.width / 2;
+      const below = anchor.top - gap - height < edge;
+      const left = Math.min(Math.max(edge, centre - width / 2), Math.max(edge, viewport - width - edge));
+      setPlace({ top: below ? anchor.bottom + gap : anchor.top - gap - height, left, below, arrow: centre - left });
+    };
+    measure();
+    window.addEventListener("scroll", measure, true);
+    window.addEventListener("resize", measure);
+    return () => {
+      window.removeEventListener("scroll", measure, true);
+      window.removeEventListener("resize", measure);
+    };
+  }, [shown, text]);
+  const close = () => {
+    setOpen(false);
+    setHover(false);
+    setFocus(false);
+  };
   return (
-    <span className={`pv-an-tipq${open ? " is-open" : ""}`}>
+    <span className="pv-an-tipq" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
       <button
+        ref={button}
         type="button"
         aria-label={`What is “${label}”?`}
         aria-describedby={id}
-        aria-expanded={open}
+        aria-expanded={shown}
         onClick={(event) => {
           event.preventDefault();
           event.stopPropagation();
           setOpen(!open);
         }}
-        onBlur={() => setOpen(false)}
+        onFocus={(event) => setFocus(event.currentTarget.matches(":focus-visible"))}
+        onBlur={close}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") close();
+        }}
       >
         i
       </button>
-      <span role="tooltip" id={id}>
+      <span id={id} className="pv-an-sr">
         {text}
       </span>
+      {shown &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <span
+            ref={bubble}
+            role="tooltip"
+            aria-hidden="true"
+            className={`pv-an-tipbox${place?.below ? " is-below" : ""}${place ? " is-placed" : ""}`}
+            style={{ top: place?.top ?? 0, left: place?.left ?? 0, "--pv-tip-arrow": `${place?.arrow ?? 0}px` } as CSSProperties}
+          >
+            {text}
+          </span>,
+          document.body,
+        )}
     </span>
   );
 }

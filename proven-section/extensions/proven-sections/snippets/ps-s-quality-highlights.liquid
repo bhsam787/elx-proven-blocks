@@ -1,40 +1,18 @@
 {%- liquid
 if s
-assign line = ''
-assign raw = ''
-if s.use_metafields and product
-assign k = s.line_metafield | split: '.'
-assign line = product.metafields[k[0]][k[1]].value | strip
-assign k = s.badges_metafield | split: '.'
-assign mf = product.metafields[k[0]][k[1]]
-if mf.type contains 'list'
-assign raw = mf.value | join: '¦'
-elsif mf.value != blank
-assign raw = mf.value | newline_to_br | strip_newlines | replace: '<br />', '¦'
-endif
-endif
 assign icons = ''
-assign texts = raw
+assign texts = ''
 for i in (1..12)
 assign t = 'text_' | append: i
+if s[t] != blank
 assign c = 'icon_' | append: i
-if raw != blank or s[t] != blank
 assign icons = icons | append: s[c] | append: '¦'
-endif
-if raw == blank and s[t] != blank
 assign texts = texts | append: s[t] | append: '¦'
 endif
 endfor
-endif
-if s and line == blank and raw == blank and s.fallback == 'hide'
-assign hide = true
-endif
-if s and hide != true
 assign icons = icons | split: '¦'
 assign items = texts | split: '¦'
-if line == blank
 assign line = s.line
-endif
 if s.layout == 'subtitle' and line == blank
 assign sep = s.separator | default: '·' | prepend: ' ' | append: ' '
 assign line = items | join: sep
@@ -45,7 +23,7 @@ assign show_line = true
 endif
 endif
 -%}
-{%- if s and hide != true -%}
+{%- if s -%}
 <div
   class="ps ps-quality ps-quality--{{ s.layout }} ps-quality--{{ s.badge_style }} ps-quality--{{ s.line_color }} ps-quality--{{ s.alignment }} ps-quality--{{ s.look | default: 'classic' }}"
   id="ps-{{ block.id }}"

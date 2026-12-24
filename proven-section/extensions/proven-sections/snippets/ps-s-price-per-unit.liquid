@@ -1,20 +1,12 @@
 {%- liquid
-assign mf = s.metafield_key | split: '.'
-assign ns = mf[0]
-assign key = mf[1]
-assign base = s.default_count
-if s.count_source != 'fixed'
-assign base = product.metafields[ns][key].value | default: base | plus: 0
-endif
+assign base = s.default_count | plus: 0
 assign v = product.selected_or_first_available_variant
 assign cur = base
 capture data
 for x in product.variants
 assign n = 0
-if s.count_source == 'title'
+if s.count_source != 'fixed'
 assign n = x.title | plus: 0
-elsif s.count_source == 'metafield'
-assign n = x.metafields[ns][key].value | plus: 0
 endif
 if n < 1
 assign n = base

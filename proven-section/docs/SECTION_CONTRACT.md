@@ -98,7 +98,6 @@ falls into its `else` branch and becomes a JS mount.
       "id": 1, "handle": "…", "title": "…", "url": "/products/…", "vendor": "…", "type": "…",
       "tags": [], "price": 5900, "compare_at_price": 7900, "available": true,
       "image": "//cdn…/x.jpg?width=800", "variant": 11, "options": ["Size"],
-      "mf": { "fit_note": "Runs small" },                            // product metafields in the `proven` namespace (key → value)
       "pickup": [{ "location": "Main store", "available": true,     // selected variant's store_availabilities (≤ 3)
                    "pick_up_enabled": true, "pick_up_time": "Usually ready in 2 hours" }],
       "variants": [{ "id": 11, "title": "M", "price": 5900, "compare_at_price": 7900,

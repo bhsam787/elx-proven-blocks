@@ -2,7 +2,7 @@ import type { LoaderFunctionArgs } from "react-router";
 import { useLoaderData } from "react-router";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
-import { SECTIONS } from "../sections/catalog";
+import { SECTIONS, isRetired } from "../sections/catalog";
 import { SUMMARY } from "../sections/proof";
 import { PageHero } from "../components/PageHero";
 
@@ -15,8 +15,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop } });
   return {
     plan: shop.plan,
-    freeSections: SECTIONS.filter((section) => section.tier === "FREE").map((section) => section.name),
-    total: SECTIONS.length,
+    freeSections: SECTIONS.filter((section) => section.tier === "FREE" && !isRetired(section.id)).map((section) => section.name),
+    total: SECTIONS.filter((section) => !isRetired(section.id)).length,
     summary: SUMMARY,
   };
 };

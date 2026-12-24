@@ -6,19 +6,11 @@
     const { s, ctx } = data;
     const esc = PS.esc;
     const items = [];
-    // Content source "Product metafield": proven.faq, one "Question | Answer" per line.
-    const mf = s.source === "mf" && String(ctx.product?.mf?.faq || "").trim();
-    if (mf)
-      mf.split(/\r?\n/).forEach((line, i) => {
-        const [q, ...a] = line.split("|");
-        if (q.trim()) items.push({ q: q.trim(), a: a.join("|").trim(), t: "", m: s[`marker_${i + 1}`] });
-      });
-    else
-      for (let i = 1; i <= 12; i++) {
-        const q = String(s[`question_${i}`] || "").trim();
-        const a = String(s[`answer_${i}`] || "").trim();
-        if (q && a) items.push({ q, a, t: String(s[`topic_${i}`] || "").trim(), m: s[`marker_${i}`] });
-      }
+    for (let i = 1; i <= 12; i++) {
+      const q = String(s[`question_${i}`] || "").trim();
+      const a = String(s[`answer_${i}`] || "").trim();
+      if (q && a) items.push({ q, a, t: String(s[`topic_${i}`] || "").trim(), m: s[`marker_${i}`] });
+    }
     if (!items.length) return;
     PS.tokens(el, s);
     const id = el.id || `ps-faq-${data.block}`;

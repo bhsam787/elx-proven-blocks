@@ -124,9 +124,9 @@ function contextFrom(data: StoreData): Context {
     const price = cents(main.priceRangeV2.minVariantPrice.amount) ?? 0;
     const compare = cents(main.compareAtPriceRange?.maxVariantCompareAtPrice?.amount);
     const images = main.images.nodes.map((node) => image(node.url, node.altText ?? main.title));
-    // Without a real compare-at price, the sample keeps a 25% saving so
-    // price-based sections still show something.
-    const compareAt = compare && compare > price ? compare : Math.round(price / 0.75 / 100) * 100;
+    // Only the product's real compare-at price: an invented saving on the
+    // merchant's own product would mislead (QA M4, 2026-12-23).
+    const compareAt = compare && compare > price ? compare : null;
     Object.assign(base.product, {
       title: main.title,
       description: main.descriptionHtml || base.product.description,

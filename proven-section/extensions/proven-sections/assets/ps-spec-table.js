@@ -1,42 +1,15 @@
 /* Specifications Table: grouped label / value rows in one column, zebra
-   rows, "Show all" after N rows, spec sheet link. Rows can read product
-   metafields (proven.<key>); proven.specs (JSON list) replaces the rows on
-   that product. Empty rows are hidden. Contract: docs/SECTION_CONTRACT.md */
+   rows, "Show all" after N rows, spec sheet link. Rows come from the
+   section's settings; empty rows are hidden. Contract: docs/SECTION_CONTRACT.md */
 (window.PSQ = window.PSQ || []).push([
   "spec-table",
   (el, data, PS) => {
     const { s, ctx } = data;
     const esc = PS.esc;
-    const mf = ctx.product?.mf || {};
-    const text = (v) => {
-      if (v == null) return "";
-      if (Array.isArray(v)) return v.map(text).filter(Boolean).join(", ");
-      if (typeof v === "object") return text(v.value ?? v.text ?? "");
-      return String(v).trim();
-    };
-    let list = mf.specs;
-    if (typeof list === "string") {
-      try {
-        list = JSON.parse(list);
-      } catch {
-        list = list.trim();
-      }
-    }
-    let rows = Array.isArray(list)
-      ? list.map((r) => ({ g: text(r.group), l: text(r.label || r.name), v: text(r.value), u: text(r.unit) }))
-      : // Content source "Product metafield": proven.specs as multi-line text, one "Label | Value" per line.
-        s.source === "mf" && typeof list === "string"
-        ? list.split(/\r?\n/).map((line) => {
-            const [l, ...v] = line.split("|");
-            return { g: "", l: l.trim(), v: v.join("|").trim() || " ", u: "" };
-          })
-        : [];
-    if (!rows.length)
-      for (let i = 1; i <= 12; i++) {
-        const key = text(s[`metafield_${i}`]).replace(/^proven\./, "");
-        const fromMf = key ? text(mf[key]) : "";
-        rows.push({ g: text(s[`group_${i}`]), l: text(s[`label_${i}`]), v: fromMf || text(s[`value_${i}`]), u: text(s[`unit_${i}`]) });
-      }
+    const text = (v) => (v == null ? "" : String(v).trim());
+    let rows = [];
+    for (let i = 1; i <= 12; i++)
+      rows.push({ g: text(s[`group_${i}`]), l: text(s[`label_${i}`]), v: text(s[`value_${i}`]), u: text(s[`unit_${i}`]) });
     rows = rows.filter((r) => r.l && r.v);
     if (!rows.length) return;
     PS.tokens(el, s);

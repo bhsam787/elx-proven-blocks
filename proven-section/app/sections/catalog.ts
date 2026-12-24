@@ -400,7 +400,6 @@ const PROVEN: SectionDef[] = [
     placement: "Directly under the product title or price (drag it there in the theme editor).",
     setup: [
       "Write 2–4 short quality badges, or one value line",
-      "Optional: add product metafields for different text on each product",
       "Choose badges or a subtitle line",
     ],
     tier: "FREE",
@@ -454,7 +453,7 @@ const PROVEN: SectionDef[] = [
     why: "Shoppers judge a price by the unit they picture. A small per-unit amount lowers the felt cost of buying, and comparing unit prices across sizes nudges them toward bigger packs.",
     placement: "Right below the price (drag it there in the theme editor).",
     setup: [
-      "Add a number metafield (e.g. custom.portions) to your products, or use the number in the option name",
+      "Use the number at the start of the option name (\"3 pairs\"), or one number for every product",
       "Pick the unit word: portion, pair, day, wash…",
       "Optional: compare the unit price of every size",
     ],
@@ -523,7 +522,7 @@ const PROVEN: SectionDef[] = [
     principle: "Social proof",
     why: "If many others bought it, it must be good. A real, rounded number gives that signal without overselling, and it also works for pre-orders (“250+ already pre-ordered”).",
     placement: "Under the price or directly below Add to cart.",
-    setup: ["Add each product's sales number (a tag like sold:1200, or a metafield)", "Set the rounding steps and the minimum to show", "Choose “bought” or “pre-ordered” wording"],
+    setup: ["Add each product's sales number (a tag like sold:1200)", "Set the rounding steps and the minimum to show", "Choose “bought” or “pre-ordered” wording"],
     tier: "GROWTH",
     icon: "trend",
   },
@@ -667,7 +666,7 @@ const PROVEN: SectionDef[] = [
     principle: "Perceived value",
     why: "Seeing exactly what's included makes the product concrete and removes the 'what do I actually get?' question. Clear contents raise how much the bundle feels worth.",
     placement: "Product page, below the buy box or the description.",
-    setup: ["List the items with quantity and purpose", "Optional: add pictures and a photo of everything", "Optional: per-product or per-variant contents with a metafield"],
+    setup: ["List the items with quantity and purpose", "Optional: add pictures and a photo of everything"],
     tier: "FREE",
     icon: "box",
   },
@@ -683,7 +682,7 @@ const PROVEN: SectionDef[] = [
     principle: "Ease of use",
     why: "Knowing a product is easy to use and lasts when cared for makes the price feel worth it and removes a quiet reason to hesitate.",
     placement: "Product page, after the product details or below Add to cart.",
-    setup: ["Add 3 to 5 steps with an icon and a short line", "Choose steps or a how-to-use row", "Optional: different steps per product with a metafield"],
+    setup: ["Add 3 to 5 steps with an icon and a short line", "Choose steps or a how-to-use row"],
     tier: "FREE",
     icon: "sparkle",
   },
@@ -715,7 +714,7 @@ const PROVEN: SectionDef[] = [
     principle: "Processing fluency",
     why: "A quick visual scale is easier to judge than a paragraph. Shoppers see straight away whether this one matches what they need.",
     placement: "Product page, under the title or price, or below the size and colour pickers.",
-    setup: ["Name up to 4 scales and set their level", "Pick a style: segments, slider, dots or drops", "Optional: per-product values with a metafield"],
+    setup: ["Name up to 4 scales and set their level", "Pick a style: segments, slider, dots or drops"],
     tier: "FREE",
     icon: "trend",
   },
@@ -779,7 +778,7 @@ const PROVEN: SectionDef[] = [
     principle: "Risk removal",
     why: "A clear, instant answer to “will it work with mine?” removes the main reason to hesitate, and a short “why it fits” list backs it up.",
     placement: "Near Add to cart, in the first view of the product.",
-    setup: ["List the compatible models (or use product tags fits:… / a metafield)", "Write three “why it fits” reasons", "Set where “find the right one” links to"],
+    setup: ["List the compatible models (or use product tags fits:…)", "Write three “why it fits” reasons", "Set where “find the right one” links to"],
     tier: "GROWTH",
     icon: "check-circle",
   },
@@ -827,7 +826,7 @@ const PROVEN: SectionDef[] = [
     principle: "Zero-price effect",
     why: "Something free feels like a reward far bigger than its price. A visible goal with a picture of the gift makes adding one more item feel worth it.",
     placement: "Cart page above the checkout button, or on the product page under Add to cart as a teaser.",
-    setup: ["Set the amount that unlocks the gift", "Choose the gift product and the options shoppers can pick", "Create a Shopify discount that makes the gift free"],
+    setup: ["Set the amount that unlocks the gift", "Choose the gift product and the options shoppers can pick", "Save: the app makes the gift free at checkout"],
     tier: "GROWTH",
     icon: "gift",
   },
@@ -907,7 +906,7 @@ const PROVEN: SectionDef[] = [
     principle: "Anchoring",
     why: "A visible saving on the next unit makes “one more” feel like money saved, not money spent.",
     placement: "Product page below the price or right above Add to cart. Also works on the cart page.",
-    setup: ["Create the automatic discount in Shopify", "Choose the offer type and value", "Optional: limit it to products with a tag"],
+    setup: ["Choose the offer type and value", "Optional: limit it to products with a tag", "Save: the app applies the discount at checkout"],
     tier: "GROWTH",
     icon: "plus",
   },
@@ -1091,6 +1090,15 @@ const PROVEN: SectionDef[] = [
 
 /** Every section type: the proven library first, then the popular ones. */
 export const SECTIONS: SectionDef[] = [...PROVEN, ...POPULAR];
+
+/**
+ * Sections no longer offered for NEW widgets (user, 2026-12-23: Bundles replaces
+ * the old Bundle picker, whose discount was never applied automatically).
+ * Existing widgets of these types keep working in My sections, the editor and
+ * on the storefront; the library, home, pricing and "Add to my store" skip them.
+ */
+export const RETIRED_SECTIONS = new Set(["bundle-picker"]);
+export const isRetired = (id: string) => RETIRED_SECTIONS.has(id);
 
 export function isPopular(section: Pick<SectionDef, "collection">) {
   return section.collection === "popular";

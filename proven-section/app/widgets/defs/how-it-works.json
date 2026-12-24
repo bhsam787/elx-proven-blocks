@@ -168,6 +168,7 @@
     {
       "type": "select",
       "id": "media_position",
+      "show_if": {"$any": [{"media_image": "$set"}, {"media_video": "$set"}]},
       "label": "Image position",
       "options": [
         {

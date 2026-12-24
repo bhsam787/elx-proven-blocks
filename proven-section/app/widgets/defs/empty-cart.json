@@ -87,12 +87,13 @@
       "type": "text",
       "id": "button_label",
       "label": "Button text",
-      "default": "Continue shopping",
-      "info": "Blank: no button."
+      "default": "",
+      "info": "Most themes already show a “Continue shopping” button on an empty cart, so this starts blank. Blank: no button. If your theme shows a button with the same text, this one is left out."
     },
     {
       "type": "url",
       "id": "button_url",
+      "show_if": {"button_label": "$set"},
       "label": "Button link",
       "default": "/collections/all"
     },

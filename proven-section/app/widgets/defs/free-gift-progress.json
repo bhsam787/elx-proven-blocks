@@ -40,7 +40,7 @@
       "type": "product",
       "id": "gift_product",
       "label": "Gift product",
-      "info": "The product shoppers get for free. Make it free in Shopify: Discounts → Create discount → “Buy X get Y” or “Amount off products” (100% off this product, minimum purchase = the amount above). Without a gift product the section only shows the progress."
+      "info": "The app takes this gift off at checkout automatically: 100% off one gift added by this section, once the rest of the cart reaches the amount above. No discount to create in Shopify. Without a gift product the section only shows the progress."
     },
     {
       "type": "text",
@@ -144,7 +144,7 @@
       "type": "text",
       "id": "added_text",
       "label": "Once the gift is in the cart",
-      "default": "Your free gift is in the cart 🎁"
+      "default": "Your gift is in the cart 🎁"
     },
     {
       "type": "header",

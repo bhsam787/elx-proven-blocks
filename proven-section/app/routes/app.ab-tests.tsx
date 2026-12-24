@@ -1,19 +1,18 @@
 import { useEffect } from "react";
 import { timeAgo } from "../utils/time";
 import type { ActionFunctionArgs, HeadersFunction, LoaderFunctionArgs } from "react-router";
-import { isRouteErrorResponse, Link, useFetcher, useLoaderData, useRouteError, useSearchParams } from "react-router";
+import { isRouteErrorResponse, Link, useFetcher, useLoaderData, useNavigate, useRouteError, useSearchParams } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { publishWidgets } from "../services/widgets.server";
+import { abPreviews, NO_PREVIEW, type AbPreview } from "../services/ab-preview.server";
 import {
   getAnalyticsSummary,
-  sampleAnalyticsSummary,
   setWidgetTest,
   type AnalyticsSummary,
   type WidgetStats,
 } from "../services/analytics.server";
-import { findSection } from "../sections/catalog";
 import { Icon } from "../components/Icon";
 import { Pager } from "../components/PagerClassic";
 import {
@@ -21,7 +20,6 @@ import {
   MIN_VISITORS,
   dayLabel,
   num,
-  percent,
   statusOf,
   verdictOf,
 } from "../components/analytics-ui-classic";
@@ -34,19 +32,8 @@ const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
  * shoppers and compare who orders more. The only page that makes causal claims.
  */
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-  const { session } = await authenticate.admin(request);
+  const { admin, session } = await authenticate.admin(request);
   const shop = await shopWithWidgets(session.shop);
-  const infos = shop.widgets.map((widget) => {
-    const section = findSection(widget.type);
-    return {
-      id: widget.id,
-      code: widget.code,
-      name: widget.name,
-      type: widget.type,
-      sectionName: section?.name ?? widget.type,
-      icon: section?.icon ?? "layers",
-    };
-  });
   let summary: AnalyticsSummary | null = null;
   let failed = false;
   try {
@@ -55,9 +42,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     console.error(`A/B tests failed for ${session.shop}`, error);
     failed = true;
   }
-  // Example results on request (clearly labelled), to show what a test looks like.
-  // Example results are on by default (for now); ?example=0 shows the real tests.
-  const example = new URL(request.url).searchParams.get("example") !== "0";
   // Last change per section: created, edited/saved, or a test switched on or off.
   const changedAt = new Map(
     shop.widgets.map((widget) => {
@@ -65,12 +49,16 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       return [widget.id, new Date(Math.max(...times.map((t) => t.getTime()))).toISOString()];
     }),
   );
-  const widgets = (example ? sampleAnalyticsSummary("30d", infos) : summary)?.widgets ?? [];
+  const widgets = summary?.widgets ?? [];
+  // Running tests get "with / without the section" links to a live-theme page where the section is placed.
+  const live = await abPreviews(admin, session.shop, shop.widgets.filter((row) => row.testMode));
   return {
     failed,
-    example,
-    widgets: widgets.map((widget) => ({ ...widget, changedAt: changedAt.get(widget.id) ?? null })),
-    count: infos.length,
+    widgets: widgets.map((widget) => ({
+      ...widget,
+      changedAt: changedAt.get(widget.id) ?? null,
+      ...(live.get(widget.id) ?? NO_PREVIEW),
+    })),
   };
 };
 
@@ -99,8 +87,9 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   return { ok: true as const, message: on ? "Test started" : "Test stopped" };
 };
 
-function TestRow({ widget, disabled, focus }: { widget: WidgetStats & { changedAt: string | null }; disabled: boolean; focus: boolean }) {
+function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { changedAt: string | null }; focus: boolean }) {
   const fetcher = useFetcher<typeof action>();
+  const navigate = useNavigate();
   const pending = fetcher.state !== "idle";
   const on = pending ? fetcher.formData?.get("on") === "1" : widget.test.status !== "off";
   useEffect(() => {
@@ -110,28 +99,49 @@ function TestRow({ widget, disabled, focus }: { widget: WidgetStats & { changedA
   }, [fetcher.state, fetcher.data]);
   const verdict = verdictOf(widget.test);
   const test = widget.test;
-  const scale = Math.max(test.showConversion, test.holdConversion, 0.0001);
   const status = statusOf(test);
-  // Early numbers invite over-reading: show progress instead until there's a verdict.
-  const showBars = status !== "off" && status !== "too_early";
-  const progress =
-    status === "too_early"
-      ? Math.min(1, (Math.min(test.showVisitors, MIN_VISITORS) + Math.min(test.holdVisitors, MIN_VISITORS)) / (2 * MIN_VISITORS))
-      : null;
   return (
-    <li className={`pv-an-test is-${verdict.tone}${focus ? " is-focus" : ""}`} id={`test-${widget.id}`}>
+    // Mouse shortcut only: keyboard and screen-reader users open the details with the name link.
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
+    <li
+      className={`pv-an-test is-${verdict.tone}${focus ? " is-focus" : ""}${status !== "off" ? " is-link" : ""}`}
+      id={`test-${widget.id}`}
+      // A running test's whole row opens its details (the name link is the keyboard way in);
+      // the switch and split keep working on their own.
+      onClick={
+        status !== "off"
+          ? (event) => {
+              const target = event.target as HTMLElement;
+              if (target.closest("a, button, select, label, form, s-button, input")) return;
+              if (window.getSelection()?.toString()) return;
+              navigate(`/app/ab-tests/${widget.id}`);
+            }
+          : undefined
+      }
+    >
       <span className="pv-an-test__icon">
         <Icon name={widget.icon} size={18} />
       </span>
       <div className="pv-an-test__main">
         <div className="pv-an-test__head">
-          <b>{widget.name}</b>
+          {status !== "off" ? (
+            <Link to={`/app/ab-tests/${widget.id}`} className="pv-ab-name">
+              {widget.name}
+            </Link>
+          ) : (
+            <b>{widget.name}</b>
+          )}
           <code>{widget.code}</code>
           <span className={`pv-an-verdict is-${verdict.tone}`}>{verdict.label}</span>
           {widget.changedAt && (
             <span className="pv-an-test__when" title={new Date(widget.changedAt).toLocaleString()}>
               Updated {timeAgo(widget.changedAt)}
             </span>
+          )}
+          {status !== "off" && (
+            <Link to={`/app/ab-tests/${widget.id}`} className="pv-ab-more" tabIndex={-1}>
+              View details →
+            </Link>
           )}
         </div>
         <p>
@@ -143,39 +153,15 @@ function TestRow({ widget, disabled, focus }: { widget: WidgetStats & { changedA
               : "No shopper has seen it in the last 30 days. Add it to your theme before testing."
             : verdict.text}
         </p>
+        {/* Slim row: the numbers, chart and live preview links are on the test's details page. */}
         {status !== "off" && (
           <p className="pv-ab-meta">
-            Showing it to {test.split}% of shoppers, hidden from the rest
+            {test.split}% see it · {num(test.showVisitors)} vs {num(test.holdVisitors)} visitors
+            {test.startedAt ? ` · since ${dayLabel(test.startedAt)}` : ""}
           </p>
         )}
-        {showBars && (
-          <div className="pv-an-compare" aria-label="Share of visitors who ordered">
-            <span>Saw it</span>
-            <span className="pv-an-compare__bar">
-              <i className="is-show" style={{ width: `${(test.showConversion / scale) * 100}%` }} />
-            </span>
-            <b>{percent(test.showConversion, 1)}</b>
-            <span>Didn&apos;t see it</span>
-            <span className="pv-an-compare__bar">
-              <i style={{ width: `${(test.holdConversion / scale) * 100}%` }} />
-            </span>
-            <b>{percent(test.holdConversion, 1)}</b>
-            <small>
-              {num(test.showVisitors)} vs {num(test.holdVisitors)} visitors
-              {test.startedAt ? ` · since ${dayLabel(test.startedAt)}` : ""}
-            </small>
-          </div>
-        )}
-        {progress !== null && (
-          <div className="pv-an-progress">
-            <span className="pv-an-compare__bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} aria-label="Visitors collected">
-              <i style={{ width: `${progress * 100}%` }} />
-            </span>
-            <small>
-              {num(test.showVisitors)} vs {num(test.holdVisitors)} visitors so far
-              {test.startedAt ? ` · since ${dayLabel(test.startedAt)}` : ""}
-            </small>
-          </div>
+        {status !== "off" && widget.onTheme === false && (
+          <p className="pv-ab-warn">Not on your live theme, so it isn&apos;t collecting anything. Open it to add it.</p>
         )}
       </div>
       <fetcher.Form method="post" className="pv-an-test__toggle pv-ab-toggle">
@@ -185,7 +171,7 @@ function TestRow({ widget, disabled, focus }: { widget: WidgetStats & { changedA
         {!on && (
           <label className="pv-ab-split">
             <span className="pv-an-sr">Shoppers who see it</span>
-            <select name="split" defaultValue={String(widget.test.split || 50)} disabled={disabled || pending}>
+            <select name="split" defaultValue={String(widget.test.split || 50)} disabled={pending}>
               <option value="50">Show to 50%</option>
               <option value="70">Show to 70%</option>
               <option value="90">Show to 90%</option>
@@ -198,8 +184,7 @@ function TestRow({ widget, disabled, focus }: { widget: WidgetStats & { changedA
           aria-checked={on}
           aria-label={`Test ${widget.name}`}
           className={`pv-an-switch${on ? " is-on" : ""}`}
-          disabled={disabled || pending}
-          title={disabled ? "Example data: switch to your real numbers to run a test" : undefined}
+          disabled={pending}
         >
           <i aria-hidden="true" />
         </button>
@@ -212,7 +197,7 @@ function TestRow({ widget, disabled, focus }: { widget: WidgetStats & { changedA
 
 
 export default function AbTests() {
-  const { failed, example, widgets, count } = useLoaderData<typeof loader>();
+  const { failed, widgets } = useLoaderData<typeof loader>();
   const [params] = useSearchParams();
   const focus = params.get("focus");
   useEffect(() => {
@@ -303,12 +288,6 @@ export default function AbTests() {
             Something went wrong on our side. Reload the page in a minute; your data is safe.
           </s-banner>
         )}
-        {example && (
-          <s-banner tone="info" heading="Example data">
-            These are example results to show what a test looks like.{" "}
-            <Link to="/app/ab-tests?example=0">Show my sections</Link>
-          </s-banner>
-        )}
 
         <section className="pv-an-proven" aria-labelledby="pv-ab-list">
           <div className="pv-an-card-head">
@@ -320,17 +299,6 @@ export default function AbTests() {
                 Pick who sees the section during the test (50% gives an answer fastest), then switch it on.
               </p>
             </div>
-            {count > 0 && (
-              <Link
-                to={example ? "/app/ab-tests?example=0" : "/app/ab-tests"}
-                className={`pv-an-example${example ? " is-on" : ""}`}
-                role="switch"
-                aria-checked={example}
-                preventScrollReset
-              >
-                <i aria-hidden="true" /> Example data
-              </Link>
-            )}
           </div>
           {widgets.length === 0 ? (
             <div className="pv-an-none">
@@ -341,7 +309,7 @@ export default function AbTests() {
             <>
               <ul className="pv-an-tests">
                 {visible.map((widget) => (
-                  <TestRow key={widget.id} widget={widget} disabled={example} focus={focus === widget.id} />
+                  <TestRow key={widget.id} widget={widget} focus={focus === widget.id} />
                 ))}
               </ul>
               {pages > 1 && (

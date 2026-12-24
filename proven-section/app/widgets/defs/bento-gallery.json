@@ -205,13 +205,13 @@
       "type": "text",
       "id": "caption_1",
       "label": "Caption",
-      "default": "Made for the trail"
+      "default": "Everyday favourites"
     },
     {
       "type": "url",
       "id": "link_1",
       "label": "Link (optional)",
-      "default": "/collections/outdoor",
+      "default": "/collections/all",
       "info": "A product, collection or page. Blank: the tile isn't clickable."
     },
     {
@@ -251,13 +251,13 @@
       "type": "text",
       "id": "caption_2",
       "label": "Caption",
-      "default": "The city commute"
+      "default": "New arrivals"
     },
     {
       "type": "url",
       "id": "link_2",
       "label": "Link (optional)",
-      "default": "/collections/hoodies"
+      "default": "/collections/all"
     },
     {
       "type": "text",
@@ -294,13 +294,13 @@
       "type": "text",
       "id": "caption_3",
       "label": "Caption",
-      "default": "Work-from-home layers"
+      "default": "Best sellers"
     },
     {
       "type": "url",
       "id": "link_3",
       "label": "Link (optional)",
-      "default": "/collections/t-shirts"
+      "default": "/collections/all"
     },
     {
       "type": "text",
@@ -343,7 +343,7 @@
       "type": "url",
       "id": "link_4",
       "label": "Link (optional)",
-      "default": "/collections/accessories"
+      "default": "/collections/all"
     },
     {
       "type": "text",
@@ -380,7 +380,7 @@
       "type": "text",
       "id": "caption_5",
       "label": "Caption",
-      "default": "Slow mornings"
+      "default": "Made to last"
     },
     {
       "type": "url",
@@ -423,13 +423,13 @@
       "type": "text",
       "id": "caption_6",
       "label": "Caption",
-      "default": "Pack light, travel far"
+      "default": "Shop the collection"
     },
     {
       "type": "url",
       "id": "link_6",
       "label": "Link (optional)",
-      "default": "/collections/travel"
+      "default": "/collections/all"
     },
     {
       "type": "text",
