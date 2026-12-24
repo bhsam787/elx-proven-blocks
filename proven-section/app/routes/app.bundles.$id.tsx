@@ -20,7 +20,7 @@ import { DesignTab } from "../bundles/DesignTab";
 import { RulesTab } from "../bundles/RulesTab";
 import { TranslationsTab } from "../bundles/TranslationsTab";
 import { TestTab, testOf } from "../bundles/TestTab";
-import { AnalyticsTab } from "../bundles/AnalyticsTab";
+import { AnalyticsTab, GLANCE_DAYS } from "../bundles/AnalyticsTab";
 import { CartSimulator, type SimResult } from "../bundles/CartSimulator";
 import { clipToPhone } from "../components/DevicePreview";
 import { StorePagePreview } from "../bundles/StorePagePreview";
@@ -171,7 +171,6 @@ export default function BundleEditor() {
   const [previewProduct, setPreviewProduct] = useState<string>("");
   const [trLocale, setTrLocale] = useState(data.languages.find((language) => !language.primary)?.locale ?? "");
   const [collections, setCollections] = useState<Record<string, string>>(data.collections);
-  const [days, setDays] = useState(30);
   const fetcher = useFetcher<typeof action>();
   const simFetcher = useFetcher<typeof action>();
   const statsFetcher = useFetcher<typeof action>();
@@ -290,17 +289,16 @@ export default function BundleEditor() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Stats for the Analytics tab (A/B test results have their own page).
-  const wantDays = days;
-  const stats = statsFetcher.data && "daily" in statsFetcher.data && statsFetcher.data.days === wantDays ? statsFetcher.data.daily : null;
+  // A glance for the Analytics tab; the full numbers and test results have their own pages.
+  const stats = statsFetcher.data && "daily" in statsFetcher.data && statsFetcher.data.days === GLANCE_DAYS ? statsFetcher.data.daily : null;
   const statsError = statsFetcher.data && !statsFetcher.data.ok && statsFetcher.data.intent === "stats";
   useEffect(() => {
     if (tab !== "analytics") return;
     if (statsFetcher.state !== "idle") return;
-    if (statsFetcher.data && "days" in statsFetcher.data && statsFetcher.data.days === wantDays) return;
-    statsFetcher.submit(JSON.stringify({ intent: "stats", days: wantDays }), { method: "post", encType: "application/json" });
+    if (statsFetcher.data && "days" in statsFetcher.data) return;
+    statsFetcher.submit(JSON.stringify({ intent: "stats", days: GLANCE_DAYS }), { method: "post", encType: "application/json" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab, wantDays]);
+  }, [tab]);
 
   // ⌘Z / ⇧⌘Z, ⌘S.
   useEffect(() => {
@@ -825,9 +823,8 @@ export default function BundleEditor() {
                 />
               )}
               {tab === "analytics" && (
-                <AnalyticsTab days={days} onDays={setDays} stats={stats} loading={statsFetcher.state !== "idle"} currency={currency} format={format} published={Boolean(data.published)} />
+                <AnalyticsTab bundleId={data.bundle.id} stats={stats} failed={Boolean(statsError)} format={format} published={Boolean(data.published)} />
               )}
-              {statsError && tab === "analytics" && <s-banner tone="critical">The numbers couldn&apos;t load. Try again in a moment.</s-banner>}
             </div>
 
             {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}

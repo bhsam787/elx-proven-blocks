@@ -670,3 +670,53 @@ button.chm-stage:focus-visible {
   background: linear-gradient(100deg, #5b9a35, #8dc45c);
   color: #fff;
 }
+
+/* A hovered card lifts a few px. This strip under it keeps the pointer on the card: without it,
+   a pointer on the bottom edge makes the card lift, lose the hover, drop and lift again, endlessly. */
+.chm-look,
+.chm-start {
+  position: relative;
+}
+.chm-look {
+  overflow: visible;
+}
+/* The card no longer clips: the stage rounds its own top corners. */
+.chm-look__stage .chm-stage {
+  border-radius: 15px 15px 0 0;
+}
+.chm-look:hover::after,
+.chm-start:hover::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 5px;
+}
+
+/* "My drawers": Polaris draws the table as a tall stacked list first, then as a table.
+   Keep its final height and hide it for that moment, so nothing below jumps. */
+.chm-table {
+  animation: chm-table-in 0.4s ease-out backwards;
+}
+@media (min-width: 600px) {
+  .chm-table {
+    animation:
+      chm-table-hold 0.24s,
+      chm-table-in 0.4s ease-out backwards;
+  }
+}
+@keyframes chm-table-hold {
+  from,
+  to {
+    height: var(--chm-table-h);
+    overflow: hidden;
+  }
+}
+@keyframes chm-table-in {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

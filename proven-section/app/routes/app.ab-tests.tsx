@@ -17,6 +17,7 @@ import {
   type WidgetStats,
 } from "../services/analytics.server";
 import { Icon } from "../components/Icon";
+import { sectionPlan } from "../utils/nextSteps";
 import { Pager } from "../components/PagerClassic";
 import {
   MIN_ORDERS,
@@ -91,7 +92,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     console.error(`Publish failed for ${session.shop}`, error);
     return { ok: false as const, error: "Saved, but your store couldn't be updated. Please try again." };
   }
-  return { ok: true as const, message: on ? "Test started" : "Test stopped" };
+  return { ok: true as const, message: on ? "Test started" : "Test ended: every shopper sees it wherever it's on your theme" };
 };
 
 function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { changedAt: string | null }; focus: boolean }) {
@@ -107,6 +108,18 @@ function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { change
   const verdict = verdictOf(widget.test);
   const test = widget.test;
   const status = statusOf(test);
+  const next = sectionPlan({
+    id: widget.id,
+    name: widget.name,
+    status,
+    startedAt: test.startedAt,
+    showVisitors: test.showVisitors,
+    holdVisitors: test.holdVisitors,
+    orders: Math.round(test.showVisitors * test.showConversion + test.holdVisitors * test.holdConversion),
+    split: test.split,
+    onTheme: widget.onTheme,
+    themeUrl: widget.themeUrl,
+  })?.headline;
   return (
     // Mouse shortcut only: keyboard and screen-reader users open the details with the name link.
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
@@ -160,6 +173,11 @@ function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { change
               : "No shopper has seen it in the last 30 days. Add it to your theme before testing."
             : verdict.text}
         </p>
+        {next && (
+          <p className="pv-ab-next">
+            <b>Next:</b> {next}
+          </p>
+        )}
         {/* Slim row: the numbers, chart and live preview links are on the test's details page. */}
         {status !== "off" && (
           <p className="pv-ab-meta">

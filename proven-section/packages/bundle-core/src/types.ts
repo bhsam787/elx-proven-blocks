@@ -200,6 +200,8 @@ export interface BundleTest {
   /** % of shoppers who see no bundle (0 = no holdout). */
   holdout: number;
   startedAt?: string;
+  /** Ended with a choice: the version every shopper gets now ("main" or a variant id, already merged into the bundle). */
+  winner?: string;
 }
 
 export interface Bundle {

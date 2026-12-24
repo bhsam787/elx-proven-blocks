@@ -26,6 +26,8 @@ export interface BundleTestInfo {
   days: string[];
   arms: BundleTestArm[];
   daily: StatDay[];
+  /** The version the merchant kept for everyone ("main" or a variant id). */
+  winner?: string;
 }
 
 export type BundleTone = "win" | "lose" | "wait" | "even";

@@ -542,6 +542,7 @@ function cleanTest(v: unknown, kind: BundleKind): BundleTest | undefined {
   };
   const startedAt = cleanDate(o.startedAt);
   if (startedAt) test.startedAt = startedAt;
+  if (test.status === "ended" && typeof o.winner === "string" && used.has(o.winner)) test.winner = o.winner;
   return test;
 }
 

@@ -2386,7 +2386,7 @@
 }
 .pv-an-classic .pv-an-tabs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   padding: 6px;
   border-radius: 18px;
@@ -2449,7 +2449,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-@media (max-width: 560px) {
+@media (max-width: 760px) {
   .pv-an-classic .pv-an-tabs {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2682,3 +2682,30 @@
 .pv-an-classic .pv-abb-card dt { color: #616161; font-size: 12px; }
 .pv-an-classic .pv-abb-card dd { margin: 0; color: #0f172a; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .pv-an-classic .pv-abb-card .pv-abd__note { margin: 0; }
+
+/* "Next: …" in the A/B test lists. */
+.pv-an-classic .pv-an-test__main p.pv-ab-next {
+  color: #303030;
+}
+
+/* Details pages (A/B tests, bundle analytics): every card has the same head, frame and spacing. */
+.pv-an-classic .pv-abd .pv-an-card-head h3,
+.pv-an-classic .pv-abd .pv-an-funnel h3 {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+.pv-an-classic .pv-abd .pv-an-funnel {
+  padding: 16px;
+  border-color: #e3e3e3;
+  border-radius: 16px;
+  box-shadow: none;
+}
+.pv-an-classic .pv-abd .pv-an-funnel__value {
+  justify-self: end;
+}
+.pv-an-classic .pv-abd__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 20px;
+}

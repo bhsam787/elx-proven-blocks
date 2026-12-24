@@ -1,4 +1,4 @@
-import { PATCH_LABEL } from "../bundles/lib";
+import { PATCH_LABEL, withVariant } from "../bundles/lib";
 import { testDays, type BundleTestInfo } from "../bundles/testResults";
 import { randomBytes } from "node:crypto";
 import { bakeBundle } from "../bundles/style";
@@ -288,6 +288,34 @@ export async function publishBundle(admin: AdminApiContext, shopDomain: string, 
   const sync = await syncBundles(admin, shopDomain);
   if (!sync.ok) return { ok: false, error: `Saved as live, but your store couldn't be updated: ${sync.error}` };
   return { ok: true };
+}
+
+/**
+ * Ends the published bundle's A/B test and gives every shopper one version: "main", or a
+ * variant whose changes become the main offer. Unpublished edits stay in the draft.
+ */
+export async function finishBundleTest(admin: AdminApiContext, shopDomain: string, id: string, keep: string): Promise<Result> {
+  const shopId = await shopIdOf(shopDomain);
+  if (!shopId) return { ok: false, error: "Shop not found." };
+  const row = await readRow(shopId, id);
+  if (!row?.published) return { ok: false, error: "This bundle no longer exists." };
+  const published = cleanBundle(row.published);
+  const test = published.test;
+  if (!test || test.status === "off") return { ok: false, error: "This bundle has no test." };
+  if (test.winner) return { ok: false, error: "This test already has its result. Reload the page." };
+  if (keep !== "main" && !test.variants.some((variant) => variant.id === keep)) return { ok: false, error: "That version no longer exists." };
+  const settle = (bundle: Bundle): Bundle => cleanBundle({ ...withVariant({ ...bundle, test }, keep), test: { ...test, status: "ended", winner: keep } });
+  const next = settle(published);
+  const problems = checkBundle(next);
+  if (problems.length) return { ok: false, error: problems.join(" ") };
+  if (JSON.stringify(compileFunction(row.code, next)).length > FN_MAX_BYTES)
+    return { ok: false, error: "This version has too many products for the checkout discount. Use fewer products or a collection." };
+  await prisma.$executeRaw`
+    UPDATE "Bundle" SET "published" = ${JSON.stringify(next)}::jsonb, "draft" = ${JSON.stringify(settle(cleanBundle(row.draft)))}::jsonb,
+      "publishedAt" = NOW(), "updatedAt" = NOW()
+    WHERE "shopId" = ${shopId} AND "id" = ${id}`;
+  const sync = await syncBundles(admin, shopDomain);
+  return sync.ok ? { ok: true } : { ok: false, error: `Saved, but your store couldn't be updated: ${sync.error}` };
 }
 
 export async function setBundleStatus(
@@ -819,6 +847,7 @@ export async function bundleTests(shopId: string, onlyId?: string): Promise<Bund
         code: row.code,
         name: row.name,
         status: ended ? "ended" : live ? "running" : "paused",
+        winner: test.winner,
         startedAt,
         days,
         arms: [

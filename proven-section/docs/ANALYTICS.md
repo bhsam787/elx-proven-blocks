@@ -143,8 +143,8 @@ retry after 10 minutes. Status is stored on `Shop.pixelStatus`
 Conversion = orders ÷ visitors per group (visitors = daily unique `view` or
 `holdout_view` counts since the test started). Confidence = one-sided
 two-proportion z-test, P(show beats holdout). "Too early to tell" until each
-group has 100 visitors and both together 10 orders; then **winning** (≥ 0.9 and
-show converts better), **losing** (≤ 0.1), else **no difference**.
+group has 100 visitors and both together 10 orders; then **winning** (≥ 0.95 and
+show converts better), **losing** (≤ 0.05), else **no difference**.
 
 
 ## 7. The two admin pages

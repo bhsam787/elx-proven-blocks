@@ -99,6 +99,27 @@ export function TestTab({ bundle, change, editing, onEdit, onGo, onRun, busy, pr
     </s-section>
   );
 
+  // The winner is part of the main offer now, so its versions say nothing any more.
+  if (test.status === "ended" && test.winner)
+    return (
+      <>
+        {hasResults && resultsSection}
+        <s-section heading="Test your next idea">
+          <s-stack gap="base">
+            <s-paragraph>
+              {test.winner === "main" ? "You kept the main offer." : `${test.variants.find((variant) => variant.id === test.winner)?.name ?? "The winner"} is your main offer now.`} Start
+              fresh with a new second version. The last results stay until you publish the new test.
+            </s-paragraph>
+            <s-stack direction="inline">
+              <s-button variant="primary" icon="plus" onClick={() => change({ ...bundle, test: EMPTY }, "test:new")}>
+                Plan a new test
+              </s-button>
+            </s-stack>
+          </s-stack>
+        </s-section>
+      </>
+    );
+
   return (
     <>
       {running && resultsSection}

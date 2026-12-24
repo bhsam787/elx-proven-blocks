@@ -1,4 +1,5 @@
 /** Bundle stats as the admin shows them (from `bundleStats`, money in minor units). */
+import { SURE_ENOUGH, sureLabel } from "../services/analytics-stats";
 
 export interface StatDay {
   day: string;
@@ -95,12 +96,11 @@ export function verdict(a: StatTotals, b: StatTotals, name: string): Verdict {
   const sure = sureness(a, b);
   // The certainty is about orders, so revenue has to point the same way before we call it.
   const orderLift = b.orders / b.views - a.orders / a.views;
-  // Never "100% sure".
-  const surePct = sure > 0.99 ? "over 99%" : `${Math.floor(sure * 100)}%`;
+  const surePct = sureLabel(sure);
   const pct = `${Math.abs(lift * 100).toFixed(1)}%`;
-  if (sure >= 0.95 && lift > 0 && orderLift > 0) return { tone: "success", label: "Winning", text: `${name} earns ${pct} more per visitor, and we're ${surePct} sure it's real.` };
-  if (sure >= 0.95 && lift < 0 && orderLift < 0) return { tone: "critical", label: "Losing", text: `${name} earns ${pct} less per visitor (${surePct} sure). Consider stopping it.` };
-  if (sure >= 0.95 && lift * orderLift < 0)
+  if (sure >= SURE_ENOUGH && lift > 0 && orderLift > 0) return { tone: "success", label: "Winning", text: `${name} earns ${pct} more per visitor, and we're ${surePct} sure it's real.` };
+  if (sure >= SURE_ENOUGH && lift < 0 && orderLift < 0) return { tone: "critical", label: "Losing", text: `${name} earns ${pct} less per visitor (${surePct} sure).` };
+  if (sure >= SURE_ENOUGH && lift * orderLift < 0)
     return {
       tone: "neutral",
       label: "Mixed result",

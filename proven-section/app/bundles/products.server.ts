@@ -4,6 +4,7 @@
  */
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import { storeProducts } from "../services/cart.server";
+import { pathForFile } from "../services/theme-placement.server";
 import { numericId, sampleCatalog, type CatalogProduct } from "./lib";
 
 const cents = (value: unknown) => (value == null ? null : Math.round(Number(value) * 100));
@@ -90,4 +91,11 @@ export async function previewPool(admin: AdminApiContext, shop: string) {
     products: products.length ? products : sampleCatalog(),
     isSample: products.length === 0,
   };
+}
+
+/** A product page where shoppers can see one of these products' bundle ("See it on your store"); null when there is none. */
+export async function productPageUrl(admin: AdminApiContext, shop: string, productIds: string[], file: string | null): Promise<string | null> {
+  const [product] = await productsByIds(admin, productIds.slice(0, 5));
+  const path = product && pathForFile(file ?? "templates/product.json", product.handle);
+  return path ? `https://${shop}${path}` : null;
 }

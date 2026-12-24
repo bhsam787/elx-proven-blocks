@@ -5,10 +5,13 @@ import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { getAnalyticsSummary, type Range } from "../services/analytics.server";
+import { SURE_ENOUGH, sureLabel, sureOf } from "../services/analytics-stats";
 import { abPreviews, NO_PREVIEW } from "../services/ab-preview.server";
 import { findSection } from "../sections/catalog";
 import { Icon } from "../components/Icon";
 import { AbPreviewLinks } from "../components/AbPreviewLinks";
+import { NextSteps } from "../components/NextSteps";
+import { sectionPlan } from "../utils/nextSteps";
 import {
   Kpi,
   MIN_ORDERS,
@@ -76,6 +79,20 @@ export default function AbTestDetail() {
   const holdOrders = test?.daily.reduce((sum, day) => sum + day.holdO, 0) ?? 0;
   const running = test?.startedAt ? Math.max(1, Math.round((Date.now() - new Date(test.startedAt).getTime()) / 864e5)) : null;
   const scale = test ? Math.max(test.showConversion, test.holdConversion, 0.0001) : 1;
+  const plan = test
+    ? sectionPlan({
+        id: info.id,
+        name: info.name,
+        status,
+        startedAt: test.startedAt,
+        showVisitors: test.showVisitors,
+        holdVisitors: test.holdVisitors,
+        orders: Math.round(test.showVisitors * test.showConversion + test.holdVisitors * test.holdConversion),
+        split: test.split,
+        onTheme: preview.onTheme,
+        themeUrl: preview.themeUrl,
+      })
+    : null;
   const hasVerdict = status !== "off" && status !== "too_early";
 
   return (
@@ -149,6 +166,8 @@ export default function AbTestDetail() {
               )}
             </section>
 
+            {plan && <NextSteps plan={plan} action="/app/ab-tests" fields={{ intent: "test", id: info.id, on: "0" }} />}
+
             {status !== "off" && (
               <>
                 <dl className="pv-an-kpis pv-an-kpis--card">
@@ -181,9 +200,9 @@ export default function AbTestDetail() {
                   <Kpi
                     icon="shield"
                     label="How sure"
-                    hint={hasVerdict ? "We call a winner at 90% or more" : `Needs ${MIN_VISITORS} visitors per group and ${MIN_ORDERS} orders`}
-                    value={hasVerdict ? (test.confidence ?? 0) : 0}
-                    format={(n) => (hasVerdict ? percent(n) : "–")}
+                    hint={hasVerdict ? `We call a result at ${SURE_ENOUGH * 100}% or more` : `Needs ${MIN_VISITORS} visitors per group and ${MIN_ORDERS} orders`}
+                    value={hasVerdict ? sureOf(test.confidence) : 0}
+                    format={(n) => (hasVerdict ? sureLabel(n) : "–")}
                     days={days.length}
                   />
                 </dl>

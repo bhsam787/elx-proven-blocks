@@ -601,34 +601,6 @@
 }
 
 /* Funnel. */
-.pvb-funnel {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.pvb-funnel__step {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #f7f7f7;
-}
-.pvb-funnel__bar {
-  position: absolute;
-  inset: 0 auto 0 0;
-  background: rgba(44, 138, 232, 0.16);
-}
-.pvb-funnel__label,
-.pvb-funnel__value {
-  position: relative;
-  color: #303030;
-  font-size: 13px;
-}
-
 /* Cart simulator. */
 
 
@@ -838,4 +810,18 @@
   .pvb-item {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
+}
+
+/* My bundles: a long overlap note wraps instead of pushing the buttons out of the table. */
+.pvb-overlapnote {
+  max-width: 340px;
+  color: #616161;
+  white-space: normal;
+}
+.pvb-rowactions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  white-space: nowrap;
 }

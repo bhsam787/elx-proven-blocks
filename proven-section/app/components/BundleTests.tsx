@@ -4,6 +4,7 @@ import { formatMoney } from "../bundles/lib";
 import { summarize, type BundleTestInfo } from "../bundles/testResults";
 import { dayLabel, num, percent } from "./analytics-ui-classic";
 import { Icon } from "./Icon";
+import { bundlePlan } from "../utils/nextSteps";
 
 export function BundleTests({ data }: { data: { tests: BundleTestInfo[]; moneyFormat: string; currency: string } }) {
   if (!data.tests.length) return null;
@@ -57,6 +58,9 @@ function BundleTestRow({ test, money }: { test: BundleTestInfo; money: (minor: n
           </Link>
         </div>
         <p>{result.text}</p>
+        <p className="pv-ab-next">
+          <b>Next:</b> {bundlePlan(test, result).headline}
+        </p>
         <ul className="pv-abb-arms">
           {result.arms.map((arm) => (
             <li key={arm.id}>

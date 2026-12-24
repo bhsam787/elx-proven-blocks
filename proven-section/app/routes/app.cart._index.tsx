@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { Link, redirect, useFetcher, useLoaderData, useNavigation, useRevalidator } from "react-router";
 import { authenticate } from "../shopify.server";
@@ -51,6 +51,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     templates,
     status,
     enableUrl: embedDeepLink(session.shop, process.env.SHOPIFY_API_KEY || ""),
+    storeUrl: `https://${session.shop}`,
     currency: store.currency || "USD",
   };
 };
@@ -235,46 +236,37 @@ function GoLiveCard({ data, onTemplates }: { data: Data; onTemplates: () => void
   );
 }
 
+/** The setup steps until the drawer shows on the store, then one line about the live drawer. */
 function StatusCard({ data, onTemplates }: { data: Data; onTemplates: () => void }) {
   const live = data.drawers.find((drawer) => drawer.isLive);
   const enabled = data.status.enabled;
   if (!live || enabled !== true) return <GoLiveCard data={data} onTemplates={onTemplates} />;
   return (
-    <s-section heading="Status">
-      <div className="pvc-status">
-        <s-box padding="base" borderWidth="base" borderRadius="base">
-          <s-stack gap="small-200">
-            <s-stack direction="inline" gap="small-200" alignItems="center">
-              <s-text type="strong">App embed</s-text>
-              <s-badge tone="success" icon="check">
-                On
-              </s-badge>
-            </s-stack>
-            <s-paragraph color="subdued">“ELX Cart Drawer” is on in {data.status.themeName ?? "your live theme"}.</s-paragraph>
-            <div>
-              <s-button href={data.enableUrl} target="_blank" icon="external">
-                Open theme editor
-              </s-button>
-            </div>
+    <s-section accessibilityLabel="Your live cart drawer">
+      <div className="pvc-live">
+        <span className="pvc-live__icon" aria-hidden="true">
+          <s-icon type="cart" />
+        </span>
+        <div className="pvc-live__text">
+          <s-stack direction="inline" gap="small-200" alignItems="center">
+            <s-heading>“{live.name}” is live on your store</s-heading>
+            {live.changed ? <s-badge tone="warning">Changes not published</s-badge> : <s-badge tone="success">Live</s-badge>}
           </s-stack>
-        </s-box>
-        <s-box padding="base" borderWidth="base" borderRadius="base">
-          <s-stack gap="small-200">
-            <s-stack direction="inline" gap="small-200" alignItems="center">
-              <s-text type="strong">Live drawer</s-text>
-              <s-badge tone="success">Live</s-badge>
-            </s-stack>
-            <s-paragraph color="subdued">
-              “{live.name}” replaces your theme&apos;s cart{live.publishedAt && <Ago iso={live.publishedAt} prefix=", published " />}.
-              {live.changed ? " It has unpublished changes." : ""}
-            </s-paragraph>
-            <div>
-              <s-button href={`/app/cart/${live.id}`} icon="edit">
-                Edit live drawer
-              </s-button>
-            </div>
-          </s-stack>
-        </s-box>
+          <s-paragraph color="subdued">
+            {live.changed
+              ? "Shoppers still see the version you published last. Open the drawer and press Publish to update it."
+              : `Shoppers see it instead of the cart in ${data.status.themeName ?? "your theme"}`}
+            {!live.changed && live.publishedAt && <Ago iso={live.publishedAt} prefix=" · Published " />}
+          </s-paragraph>
+        </div>
+        <div className="pvc-live__actions">
+          <s-button href={data.storeUrl} target="_blank" icon="external">
+            View store
+          </s-button>
+          <s-button variant="primary" href={`/app/cart/${live.id}`} icon="edit">
+            {live.changed ? "Review and publish" : "Edit drawer"}
+          </s-button>
+        </div>
       </div>
     </s-section>
   );
@@ -288,6 +280,8 @@ function DrawersTable({ drawers, onAction, onDelete, onRename }: {
 }) {
   return (
     <s-section padding="none" heading="My drawers">
+      {/* 30 px header + 41 px a row: see .chm-table */}
+      <div className="chm-table" style={{ "--chm-table-h": `${30 + drawers.length * 41}px` } as CSSProperties}>
       <s-table>
         <s-table-header-row>
           <s-table-header listSlot="primary">Drawer</s-table-header>
@@ -368,6 +362,7 @@ function DrawersTable({ drawers, onAction, onDelete, onRename }: {
           })}
         </s-table-body>
       </s-table>
+      </div>
     </s-section>
   );
 }

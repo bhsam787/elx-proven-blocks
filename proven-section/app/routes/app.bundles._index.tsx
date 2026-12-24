@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
-import { Link, redirect, useFetcher, useLoaderData, useNavigation, useRevalidator } from "react-router";
+import { Link, redirect, useFetcher, useLoaderData, useNavigation } from "react-router";
 import { authenticate } from "../shopify.server";
 import { shopIdOf } from "../services/cart.server";
 import {
@@ -17,10 +17,12 @@ import {
 import { defaultBundle } from "../../packages/bundle-core/src/defaults";
 import { bundleTemplate, bundleTemplates, type BundleTemplate } from "../../packages/bundle-core/src/templates";
 import type { BundleKind } from "../../packages/bundle-core/src/types";
-import { previewPool } from "../bundles/products.server";
+import { previewPool, productPageUrl } from "../bundles/products.server";
 import { BundlePreview } from "../bundles/BundlePreview";
 import { KIND_INFO, KINDS, formatMoney, provenHeadline } from "../bundles/lib";
 import { blockDeepLink } from "../bundles/links";
+import { BundleStatus } from "../bundles/StatusCard";
+import { bundleBlockPlacement } from "../services/theme-placement.server";
 import { ElxBot } from "../components/ElxBot";
 import { Ago } from "../cart/Ago";
 import { Segmented } from "../widgets/SettingsForm";
@@ -28,23 +30,25 @@ import { Segmented } from "../widgets/SettingsForm";
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
   const shopId = await shopIdOf(session.shop);
-  const [bundles, setup, pool, overlaps] = await Promise.all([
+  const [bundles, setup, pool, reach, placement] = await Promise.all([
     listBundles(shopId).catch((error) => {
       console.error(`Bundles list failed for ${session.shop}`, error);
       return null;
     }),
     bundleSetupStatus(admin, session.shop).catch(() => ({ scope: false, discount: "error" as const, message: "Couldn't check the discount." })),
     previewPool(admin, session.shop),
-    liveReach(admin, shopId)
-      .then(overlapsOf)
-      .catch((error) => {
-        console.error(`Bundle overlaps failed for ${session.shop}`, error);
-        return {} as ReturnType<typeof overlapsOf>;
-      }),
+    liveReach(admin, shopId).catch((error) => {
+      console.error(`Bundle overlaps failed for ${session.shop}`, error);
+      return [];
+    }),
+    bundleBlockPlacement(admin),
   ]);
   return {
     bundles,
-    overlaps,
+    overlaps: overlapsOf(reach),
+    placement,
+    viewUrl:
+      (placement.placed !== false && (await productPageUrl(admin, session.shop, reach.flatMap((one) => one.pages), placement.file))) || `https://${session.shop}/collections/all`,
     setup,
     pool,
     templates: bundleTemplates(),
@@ -117,92 +121,6 @@ function Sparkle({ className }: { className: string }) {
   );
 }
 
-/** Discount engine + product page block. */
-function StatusCard({ setup, blockUrl, onGranted }: { setup: Data["setup"]; blockUrl: string; onGranted: () => void }) {
-  const [asking, setAsking] = useState(false);
-  const ask = async () => {
-    setAsking(true);
-    try {
-      const answer = await shopify.scopes.request(["write_discounts"]);
-      if (answer.result === "granted-all") {
-        shopify.toast.show("Permission approved. Bundle prices now apply at checkout.");
-        onGranted();
-      }
-    } catch {
-      shopify.toast.show("Couldn't ask for the permission. Reload the app and try again.", { isError: true });
-    } finally {
-      setAsking(false);
-    }
-  };
-  const discount = setup.discount;
-  return (
-    <s-section heading="Status">
-      <div className="pvc-status">
-        <s-box padding="base" borderWidth="base" borderRadius="base">
-          <s-stack gap="small-200">
-            <s-stack direction="inline" gap="small-200" alignItems="center">
-              <s-text type="strong">Bundle prices at checkout</s-text>
-              {!setup.scope ? (
-                <s-badge tone="warning">Needs permission</s-badge>
-              ) : discount === "active" ? (
-                <s-badge tone="success" icon="check">
-                  On
-                </s-badge>
-              ) : discount === "missing" ? (
-                <s-badge>Not set up yet</s-badge>
-              ) : discount === "inactive" ? (
-                <s-badge tone="warning">Off</s-badge>
-              ) : (
-                <s-badge tone="critical">Problem</s-badge>
-              )}
-            </s-stack>
-            <s-paragraph color="subdued">
-              {!setup.scope
-                ? "Approve the discounts permission so the price shoppers see on the bundle is the price they pay at checkout."
-                : discount === "active"
-                  ? "The automatic “ELX Bundles” discount is on: bundle prices apply in the cart and at checkout."
-                  : discount === "missing"
-                    ? "Publish your first bundle and we create the automatic “ELX Bundles” discount for you."
-                    : discount === "inactive"
-                      ? "The “ELX Bundles” discount is turned off in Discounts. Turn it on, or publish a bundle again to restart it."
-                      : (setup.message ?? "We couldn't check the discount. Reload the page in a moment.")}
-            </s-paragraph>
-            {!setup.scope ? (
-              <div>
-                <s-button variant="primary" loading={asking || undefined} onClick={() => void ask()}>
-                  Approve the new permission
-                </s-button>
-              </div>
-            ) : discount === "inactive" ? (
-              <div>
-                <s-button href="shopify://admin/discounts" target="_top" icon="external">
-                  Open Discounts
-                </s-button>
-              </div>
-            ) : null}
-          </s-stack>
-        </s-box>
-        <s-box padding="base" borderWidth="base" borderRadius="base">
-          <s-stack gap="small-200">
-            <s-stack direction="inline" gap="small-200" alignItems="center">
-              <s-text type="strong">“ELX Bundle” block</s-text>
-            </s-stack>
-            <s-paragraph color="subdued">
-              Add the block to your product page once, then drag it right above the Add to cart button (themes put new blocks at the
-              end). It shows the right active bundle on every product it applies to.
-            </s-paragraph>
-            <div>
-              <s-button href={blockUrl} target="_blank" icon="external">
-                Add to product page
-              </s-button>
-            </div>
-          </s-stack>
-        </s-box>
-      </div>
-    </s-section>
-  );
-}
-
 function BundlesTable({ rows, overlaps, currency, moneyFormat, onAction, onDelete }: {
   rows: Row[];
   overlaps: Data["overlaps"];
@@ -252,10 +170,14 @@ function BundlesTable({ rows, overlaps, currency, moneyFormat, onAction, onDelet
                     {others.length > 0 && <s-badge tone="warning">Overlaps</s-badge>}
                   </s-stack>
                   {others.length > 0 && (
-                    <s-text color="subdued">
-                      Shares products with {others.map((other) => `“${other.name}”`).join(", ")}.{" "}
-                      {behind ? "Those product pages show the other bundle." : "Those product pages show this one."}
-                    </s-text>
+                    <div className="pvb-overlapnote">
+                      Shares products with{" "}
+                      {others
+                        .slice(0, 2)
+                        .map((other) => `“${other.name}”`)
+                        .join(", ")}
+                      {others.length > 2 && ` and ${others.length - 2} more`}. {behind ? "Those product pages show the other bundle." : "Those product pages show this one."}
+                    </div>
                   )}
                 </s-table-cell>
                 <s-table-cell>
@@ -271,7 +193,7 @@ function BundlesTable({ rows, overlaps, currency, moneyFormat, onAction, onDelet
                   </s-text>
                 </s-table-cell>
                 <s-table-cell>
-                  <s-stack direction="inline" gap="small-200" alignItems="center" justifyContent="end">
+                  <div className="pvb-rowactions">
                     <s-button href={`/app/bundles/${row.id}`} icon="edit">
                       Edit
                     </s-button>
@@ -291,6 +213,9 @@ function BundlesTable({ rows, overlaps, currency, moneyFormat, onAction, onDelet
                           {row.publishedAt ? "Activate" : "Publish and activate"}
                         </s-button>
                       )}
+                      <s-button icon="chart-line" href={`/app/analytics/bundle/${row.id}`}>
+                        See analytics
+                      </s-button>
                       <s-button icon="duplicate" onClick={() => onAction("duplicate", row.id)}>
                         Duplicate
                       </s-button>
@@ -298,7 +223,7 @@ function BundlesTable({ rows, overlaps, currency, moneyFormat, onAction, onDelet
                         Delete
                       </s-button>
                     </s-menu>
-                  </s-stack>
+                  </div>
                 </s-table-cell>
               </s-table-row>
             );
@@ -415,7 +340,6 @@ export default function BundlesHome() {
   const fetcher = useFetcher<typeof action>();
   const create = useFetcher<typeof action>();
   const navigation = useNavigation();
-  const revalidator = useRevalidator();
   const [deleting, setDeleting] = useState<Row | null>(null);
   const [filter, setFilter] = useState<Filter>("all");
   const [previewing, setPreviewing] = useState<string | null>(null);
@@ -496,7 +420,16 @@ export default function BundlesHome() {
           </div>
         </section>
 
-        <StatusCard setup={data.setup} blockUrl={data.blockUrl} onGranted={() => revalidator.revalidate()} />
+        {data.bundles && (
+          <BundleStatus
+            setup={data.setup}
+            active={data.bundles.filter((row) => row.status === "active").length}
+            placed={data.placement.placed}
+            themeName={data.placement.themeName}
+            blockUrl={data.blockUrl}
+            viewUrl={data.viewUrl}
+          />
+        )}
 
         {data.bundles === null ? (
           <s-banner tone="warning" heading="Your bundles couldn't load">

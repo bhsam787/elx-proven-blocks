@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import type { DailyPoint, StoreTotals, TestResult, WidgetMarker, WidgetStats } from "../services/analytics.server";
-import { MIN_ORDERS_TOTAL, MIN_VISITORS_PER_GROUP } from "../services/analytics-stats";
+import { MIN_ORDERS_TOTAL, MIN_VISITORS_PER_GROUP, sureLabel, sureOf } from "../services/analytics-stats";
 
 /** Shared pieces of the Analytics and A/B tests pages. */
 
@@ -729,19 +729,19 @@ export function statusOf(test: TestResult): TestResult["status"] {
 
 export function verdictOf(test: TestResult): Verdict {
   const lift = test.lift ?? 0;
-  const sure = test.confidence ?? 0;
+  const sure = sureLabel(sureOf(test.confidence));
   switch (statusOf(test)) {
     case "winning":
       return {
         tone: "win",
         label: "Winning",
-        text: `Shoppers who saw it bought ${percent(Math.abs(lift))} more often — ${percent(sure)} sure.`,
+        text: `Shoppers who saw it bought ${percent(Math.abs(lift))} more often — ${sure} sure.`,
       };
     case "losing":
       return {
         tone: "lose",
         label: "Not helping",
-        text: `Shoppers who saw it bought ${percent(Math.abs(lift))} less often — ${percent(1 - sure)} sure. Consider turning it off or trying another style.`,
+        text: `Shoppers who saw it bought ${percent(Math.abs(lift))} less often — ${sure} sure.`,
       };
     case "no_difference":
       return {
