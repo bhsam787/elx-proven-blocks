@@ -8,7 +8,7 @@ import { useLoaderData, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { shopWithWidgets } from "../services/shop-data.server";
-import { libraryEntries, SUMMARY } from "../sections/proof";
+import { loadProof } from "../services/store-proof.server";
 import { GOALS, goalLabel } from "../sections/catalog";
 import { FIT_PAGES, fitPageParam, pagesOf } from "../sections/pages";
 import { QUICK_CATEGORIES } from "../sections/categories";
@@ -37,8 +37,8 @@ export const shouldRevalidate: ShouldRevalidateFunction = ({
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
-  const entries = libraryEntries();
+  const [shop, proven] = await Promise.all([shopWithWidgets(session.shop), loadProof()]);
+  const entries = proven.libraryEntries();
   const inUse: Record<string, number> = {};
   for (const widget of shop.widgets)
     inUse[widget.type] = (inUse[widget.type] ?? 0) + 1;
@@ -46,7 +46,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     entries,
     inUse,
     saved: shop.saved.map((row) => row.sectionId),
-    summary: SUMMARY,
+    summary: proven.summary,
   };
 };
 

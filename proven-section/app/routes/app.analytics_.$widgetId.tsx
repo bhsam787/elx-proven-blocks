@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { HeadersFunction, LoaderFunctionArgs } from "react-router";
 import { isRouteErrorResponse, Link, useLoaderData, useNavigation, useRouteError, useSearchParams } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
@@ -14,6 +15,10 @@ import {
   type Range,
   type WidgetStats,
 } from "../services/analytics.server";
+import { sampleDeviceReport } from "../services/analytics.server";
+import { sectionDevices } from "../services/device-stats.server";
+import { deviceFilterOf, type DeviceReport } from "../utils/device";
+import { DeviceCard, DevicePicker } from "../components/DeviceReport";
 import { findSection } from "../sections/catalog";
 import { Icon } from "../components/Icon";
 import {
@@ -45,6 +50,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const search = new URL(request.url).searchParams;
   const raw = search.get("range");
   const range: Range = isRange(raw) ? raw : "30d";
+  const device = deviceFilterOf(search.get("device"));
   const section = findSection(widget.type);
   const info = {
     id: widget.id,
@@ -57,7 +63,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
 
   let summary: AnalyticsSummary | null = null;
   try {
-    summary = await getAnalyticsSummary(shop.id, range);
+    summary = await getAnalyticsSummary(shop.id, range, device);
   } catch (error) {
     console.error(`Section analytics failed for ${session.shop}`, error);
   }
@@ -65,12 +71,15 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const example = search.get("example") !== "0";
   let beforeAfter: BeforeAfter | null = null;
   if (example) {
-    summary = sampleAnalyticsSummary(range, [info]);
+    summary = sampleAnalyticsSummary(range, [info], device);
     beforeAfter = sampleBeforeAfter(widget.code, summary.widgets[0]?.firstSeen);
   } else if (summary) {
-    beforeAfter = await getBeforeAfter(shop.id, widget.code).catch(() => null);
+    beforeAfter = await getBeforeAfter(shop.id, widget.code, device).catch(() => null);
   }
   const stats = summary?.widgets.find((w) => w.id === widget.id) ?? null;
+  const devices: DeviceReport | null = example
+    ? sampleDeviceReport(range, [info])
+    : await sectionDevices(shop.id, RANGES.find((item) => item.id === range)?.days ?? 30, widget.code).catch(() => null);
   return {
     range,
     example,
@@ -78,12 +87,14 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     stats,
     summary,
     beforeAfter,
+    device,
+    devices,
     isTop: !!stats && stats.totals.revenue > 0 && !!summary && summary.widgets.every((w) => w.totals.revenue <= stats.totals.revenue),
   };
 };
 
 export default function SectionAnalytics() {
-  const { range, example, info, stats, summary, beforeAfter, isTop } = useLoaderData<typeof loader>();
+  const { range, example, info, stats, summary, beforeAfter, isTop, device, devices } = useLoaderData<typeof loader>();
   const navigation = useNavigation();
   const [params] = useSearchParams();
   const loading = navigation.state === "loading";
@@ -116,6 +127,8 @@ export default function SectionAnalytics() {
               <h2 className="pv-an-bar__title">{info.name}</h2>
             </div>
           </div>
+          <div className="pv-an-bar__tools">
+          <DevicePicker device={device} href={href} />
           <nav className="pv-an-range" aria-label="Period">
             {RANGES.map((item) => (
               <Link
@@ -129,6 +142,7 @@ export default function SectionAnalytics() {
               </Link>
             ))}
           </nav>
+          </div>
         </div>
 
         {example && (
@@ -149,6 +163,11 @@ export default function SectionAnalytics() {
             days={days}
             isTop={isTop}
             example={example}
+            devices={
+              devices && (
+                <DeviceCard report={devices} device={device} href={href} currency={summary.currency} used="Used it" from={summary.from} />
+              )
+            }
           />
         )}
       </div>
@@ -163,6 +182,7 @@ function Detail({
   days,
   isTop,
   example,
+  devices,
 }: {
   stats: WidgetStats;
   summary: AnalyticsSummary;
@@ -170,6 +190,7 @@ function Detail({
   days: number;
   isTop: boolean;
   example: boolean;
+  devices: ReactNode;
 }) {
   const { currency } = summary;
   const compare = compareStore(summary.store);
@@ -228,6 +249,8 @@ function Detail({
         />
       </dl>
 
+      {devices}
+
       <div className="pv-an-split">
         <Funnel stats={stats} />
         <BeforeAfterCard data={beforeAfter} currency={currency} example={example} />
@@ -249,7 +272,7 @@ function Detail({
         />
       </s-section>
 
-      <Link to={testing ? `/app/ab-tests/${stats.id}` : `/app/ab-tests?focus=${stats.id}`} className={`pv-an-cta${testing ? ` is-${verdict.tone}` : ""}`}>
+      <Link to={`/app/ab-tests/${stats.id}`} className={`pv-an-cta${testing ? ` is-${verdict.tone}` : ""}`}>
         <span className="pv-an-cta__icon">
           <Icon name="flask" size={20} />
         </span>

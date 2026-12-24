@@ -12,7 +12,7 @@ import {
 } from "../sections/research";
 import { GOALS, goalLabel } from "../sections/catalog";
 import { FIT_PAGES, fitPageParam, pagesOf } from "../sections/pages";
-import { SUMMARY } from "../sections/proof";
+import { loadProof } from "../services/store-proof.server";
 import { matchSection, searchTerms, sectionSearchFields } from "../sections/search";
 import { LevelChip, SectionCard } from "../sections/ui";
 import { useSavedSections } from "../sections/useSaved";
@@ -31,8 +31,8 @@ export const shouldRevalidate: ShouldRevalidateFunction = ({ currentUrl, nextUrl
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
-  const entries = popularEntries();
+  const [shop, proven] = await Promise.all([shopWithWidgets(session.shop), loadProof()]);
+  const entries = popularEntries().map((entry) => ({ ...entry, storeWins: proven.proofFor(entry.id).storeWins }));
   const inUse: Record<string, number> = {};
   for (const widget of shop.widgets)
     inUse[widget.type] = (inUse[widget.type] ?? 0) + 1;
@@ -41,7 +41,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     entries,
     inUse,
     saved: shop.saved.map((row) => row.sectionId).filter((id) => ids.has(id)),
-    winningTests: SUMMARY.winningTests,
+    winningTests: proven.summary.winningTests,
+    stores: proven.summary.stores,
   };
 };
 
@@ -92,7 +93,7 @@ function adds(stat: string) {
 }
 
 export default function PopularSections() {
-  const { entries, inUse, saved, winningTests } =
+  const { entries, inUse, saved, winningTests, stores } =
     useLoaderData<typeof loader>();
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState("");
@@ -237,7 +238,9 @@ export default function PopularSections() {
               pose: "point",
             },
             {
-              text: `Our ${winningTests} winning A/B tests live in the Section library. These are the popular extras.`,
+              text: stores
+                ? `${winningTests} winning A/B tests are behind this app, almost all of them in the Section library. These are the popular extras.`
+                : `Our ${winningTests} winning A/B tests live in the Section library. These are the popular extras.`,
               pose: "radar",
             },
             {

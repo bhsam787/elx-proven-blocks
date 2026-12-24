@@ -52,7 +52,7 @@ function base(kind: BundleKind, name: string, template: string, design: Partial<
       onlyViaWidget: kind !== "tiers",
       combinesWith: { order: true, product: false, shipping: true },
     },
-    design: { ...DESIGN, ...(kind === "tiers" ? {} : { addButton: "own" as const }), ...design },
+    design: { ...DESIGN, ...(kind !== "box" ? {} : { addButton: "own" as const }), ...design },
     copy: {},
   };
 }

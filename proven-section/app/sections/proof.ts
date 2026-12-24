@@ -26,6 +26,8 @@ export interface Proof {
   liftSeries: number[];
   examples: ProofExample[];
   hypotheses: string[];
+  /** How many of the wins come from stores using the app (missing = none, see storeProof.ts). */
+  storeWins?: number;
 }
 
 export interface Summary {
@@ -37,6 +39,9 @@ export interface Summary {
   measured: number;
   since: number;
   generatedAt: string;
+  /** Stores using the app with a win in these totals, and the year of the newest one (missing = none). */
+  stores?: number;
+  latestYear?: number;
 }
 
 const data = proofData as unknown as {
@@ -44,6 +49,7 @@ const data = proofData as unknown as {
   sections: Record<string, Proof>;
 };
 
+/** Echologyx's own tests only: loaders read `loadProof()` (store-proof.server.ts) instead. */
 export const SUMMARY = data.summary;
 
 const EMPTY: Proof = {
@@ -83,9 +89,9 @@ export interface LibraryEntry extends SectionDef {
 }
 
 /** Every proven section with its proof, trending ones flagged (top 4). Popular sections live on their own page. */
-export function libraryEntries(): LibraryEntry[] {
+export function libraryEntries(proofOf: (id: string) => Proof = proofFor): LibraryEntry[] {
   const scored = SECTIONS.filter((section) => !isPopular(section) && !isRetired(section.id)).map((section) => {
-    const proof = proofFor(section.id);
+    const proof = proofOf(section.id);
     const trendScore =
       proof.recentWins * 3 + proof.brands * 1.5 + (proof.medianLift ?? 0) * 100;
     return { ...section, proof, trendScore, trending: false };

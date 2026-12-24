@@ -44,6 +44,10 @@
     "remove": "Remove",
     "step_up": "+{total} for {n}",
     "at_least": "pick at least {n}",
-    "regular": "Regular price"
+    "regular": "Regular price",
+    "just_item": "Just this item",
+    "full_set": "The full set",
+    "your_choice": "What goes in your cart",
+    "go_button": "Go to Add to cart"
   }
 }

@@ -37,7 +37,7 @@ export interface TestVerdict {
 }
 
 /** Standard normal CDF (Abramowitz–Stegun 7.1.26 via erf, error < 1.5e-7). */
-function normalCdf(z: number): number {
+export function normalCdf(z: number): number {
   const sign = z < 0 ? -1 : 1;
   const x = Math.abs(z) / Math.SQRT2;
   const t = 1 / (1 + 0.3275911 * x);

@@ -8,15 +8,15 @@ import { defaultSettings } from "../widgets/registry";
 import { ThumbFrame } from "../components/ThumbFrame";
 import { FullPreview } from "../components/FullPreview";
 import { isEarlyEvidence, pct, type LibraryEntry, type Proof } from "./proof";
-import { LEVEL_LABEL, LEVEL_NOTE, type EvidenceLevel, type PopularEntry, type Research } from "./research";
+import { LEVEL_LABEL, levelNote, storeWinsText, type EvidenceLevel, type PopularEntry, type Research } from "./research";
 
 const LEVEL_ICON = { research: "book-open", insight: "lightbulb", popular: "chart-popular" } as const;
 const LEVEL_TONE = { research: "info", insight: "neutral", popular: "caution" } as const;
 
 /** The honest evidence label of a popular section. */
-export function LevelChip({ level }: { level: EvidenceLevel }) {
+export function LevelChip({ level, won }: { level: EvidenceLevel; won?: boolean }) {
   return (
-    <span className="pv-badgewrap" title={LEVEL_NOTE[level]}>
+    <span className="pv-badgewrap" title={levelNote(level, won)}>
       <s-badge tone={LEVEL_TONE[level]} icon={LEVEL_ICON[level]}>
         {LEVEL_LABEL[level]}
       </s-badge>
@@ -47,16 +47,17 @@ function leadFact(research: Research): { stat: string | null; text: string; sour
 }
 
 /** The evidence block of a popular section's card (in place of the A/B proof). Same shape for every level so rows line up. */
-function ResearchBlock({ research }: { research: Research }) {
+function ResearchBlock({ research, storeWins = 0 }: { research: Research; storeWins?: number }) {
   const fact = leadFact(research);
   const pop = research.popularity;
   let foot: string;
-  if (research.level === "popular") foot = "Not A/B tested by us yet · track it in Analytics";
+  if (storeWins) foot = `It ${storeWinsText(storeWins)}`;
+  else if (research.level === "popular") foot = "Not A/B tested by us yet · track it in Analytics";
   else if (!fact.usesPopularity) foot = isCount(pop.stat) ? `Popularity: ${pop.stat} installs on the top section store` : `Popularity: ${pop.label}`;
   else foot = "Sources linked on the section page";
   return (
     // Same tile shell as the A/B proof (CardProof, user: apply to Popular too); no bars, popular sections have no test data.
-    <div className={`pv-kpi pv-kpi--${research.level}`} title={LEVEL_NOTE[research.level]}>
+    <div className={`pv-kpi pv-kpi--${research.level}`} title={levelNote(research.level, storeWins > 0)}>
       <div className="pv-kpi__top">
         <span className="pv-kpi__eyebrow">
           <s-icon type={LEVEL_ICON[research.level]} size="small" />
@@ -156,6 +157,7 @@ export function SectionCard({
   matchExcerpt?: { label: string; text: string } | null;
 }) {
   const research = "research" in entry ? entry.research : null;
+  const storeWins = "storeWins" in entry ? (entry.storeWins ?? 0) : 0;
   const proof = "proof" in entry ? entry.proof : null;
   const base = research ? "/app/popular" : "/app/library";
   const href = `${base}/${entry.id}${query}`;
@@ -181,7 +183,7 @@ export function SectionCard({
           thumb && <ThumbFrame html={thumb} title={`${entry.name} preview`} width={390} height={STAGE_HEIGHT} />
         )}
         <div className="pv-card__ribbons">
-          {research && <LevelChip level={research.level} />}
+          {research && <LevelChip level={research.level} won={storeWins > 0} />}
           {"trending" in entry && entry.trending && <TrendingChip />}
           {inUse > 0 && <s-badge tone="success">In use</s-badge>}
         </div>
@@ -221,7 +223,7 @@ export function SectionCard({
             </p>
           )}
         </s-stack>
-        {research && <ResearchBlock research={research} />}
+        {research && <ResearchBlock research={research} storeWins={storeWins} />}
         {proof && (
           <CardProof proof={proof} />
         )}
@@ -415,7 +417,7 @@ function CardProof({ proof }: { proof: Proof }) {
   const slots = series.length + pad;
   const size = slots > 20 ? "xs" : slots > 12 ? "s" : "m";
   return (
-    <div className="pv-kpi" title="From our winning A/B tests">
+    <div className="pv-kpi" title={proof.storeWins ? "From winning A/B tests: ours and those of stores using this app" : "From our winning A/B tests"}>
       <div className="pv-kpi__top">
         <span className="pv-kpi__eyebrow">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

@@ -248,10 +248,9 @@ export function DesignTab({
   const design = bundle.design;
   const set = (patch: Partial<BundleDesign>, key: string) =>
     change({ ...bundle, design: { ...design, ...patch } }, `design:${key}`);
-  // Layouts, the price per item, the step up and the theme's button only exist for quantity tiers
-  // (sets, boxes and Buy X get Y have one fixed look and always their own button).
+  // Layouts, the price per item and the step up only exist for quantity tiers.
   const tiers = bundle.kind === "tiers";
-  const ownButton = !tiers || design.addButton === "own";
+  const ownButton = bundle.kind === "box" || design.addButton === "own";
   return (
     <>
       {tiers && (
@@ -359,25 +358,44 @@ export function DesignTab({
 
       <s-section heading="Add to cart">
         <s-stack gap="base">
-          {tiers && (
+          {bundle.kind === "box" ? (
+            <s-text color="subdued">
+              A box has its own button: the theme&apos;s Add to cart button only knows the one product of the page. It takes your theme&apos;s
+              button style, so it looks like part of your store.
+            </s-text>
+          ) : (
             <PolarisSelect
               label="Button"
               value={design.addButton}
               options={[
-                { value: "theme", label: "The theme's own Add to cart button" },
+                { value: "theme", label: "Your theme's Add to cart button" },
                 { value: "own", label: "The bundle's own button" },
               ]}
-              details="With the theme's button, the pack's quantity is set for it. When the block isn't right next to that button, the bundle shows its own so shoppers never have to scroll back up."
+              details={
+                ownButton
+                  ? "The bundle shows a second button in your theme's button style. Pages without an Add to cart button always show it."
+                  : `${tiers ? "Your theme's button adds the pack the shopper picks." : "Shoppers choose “Just this item” or the offer, and your theme's button adds it."} Put the bundle right above that button. Pages without one show the bundle's own.`
+              }
               onValue={(value) =>
-                set({ addButton: value as BundleDesign["addButton"] }, "button")
+                set({ addButton: value as BundleDesign["addButton"], ownPicked: value === "own" || undefined }, "button")
               }
             />
           )}
-          {!tiers && (
-            <s-text color="subdued">
-              This bundle always has its own button: the theme&apos;s Add to cart button only adds the one product of the page. Keep the number in the label (“Add 3 items to
-              cart”) so the two are easy to tell apart.
-            </s-text>
+          {!tiers && !ownButton && (
+            <div className="pvb-grid2">
+              <PolarisField
+                label="Choice 1: the product alone"
+                value={bundle.copy.single ?? ""}
+                placeholder="Just this item"
+                onValue={(single) => change({ ...bundle, copy: { ...bundle.copy, single: single || undefined } }, "copy:single")}
+              />
+              <PolarisField
+                label="Choice 2: the offer"
+                value={bundle.copy.full ?? ""}
+                placeholder={bundle.kind === "set" ? "The full set" : `Buy ${bundle.bxgy?.buy.qty ?? 1}, Get ${bundle.bxgy?.get.qty ?? 1}`}
+                onValue={(full) => change({ ...bundle, copy: { ...bundle.copy, full: full || undefined } }, "copy:full")}
+              />
+            </div>
           )}
           {ownButton && (
             <PolarisField

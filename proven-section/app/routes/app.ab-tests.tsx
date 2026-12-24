@@ -6,6 +6,8 @@ import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { publishWidgets } from "../services/widgets.server";
+import { EVERYWHERE, sectionDevicesOf, setSectionDevices } from "../services/section-devices.server";
+import { devicesAtEnd, devicesAtStart, onText } from "../utils/sectionDevices";
 import { bundleTestsWithMoney } from "../services/bundle-tests.server";
 import { BundleTests } from "../components/BundleTests";
 import { summarize } from "../bundles/testResults";
@@ -17,6 +19,7 @@ import {
   type WidgetStats,
 } from "../services/analytics.server";
 import { Icon } from "../components/Icon";
+import { TEST_DEVICES, deviceWords, testDeviceOf } from "../utils/testDevice";
 import { sectionPlan } from "../utils/nextSteps";
 import { Pager } from "../components/PagerClassic";
 import {
@@ -55,9 +58,10 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   );
   const widgets = summary?.widgets ?? [];
   // Running tests get "with / without the section" links to a live-theme page where the section is placed.
-  const [live, bundles] = await Promise.all([
+  const [live, bundles, devices] = await Promise.all([
     abPreviews(admin, session.shop, shop.widgets.filter((row) => row.testMode)),
     bundleTestsWithMoney(admin, session.shop, shop.id),
+    sectionDevicesOf(shop.id),
   ]);
   return {
     failed,
@@ -65,6 +69,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     widgets: widgets.map((widget) => ({
       ...widget,
       changedAt: changedAt.get(widget.id) ?? null,
+      on: (devices[widget.id] ?? EVERYWHERE).on,
       ...(live.get(widget.id) ?? NO_PREVIEW),
     })),
   };
@@ -79,8 +84,16 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   const split = Number(form.get("split") ?? NaN);
   if (form.get("intent") !== "test" || !shop.widgets.some((widget) => widget.id === id))
     return { ok: false as const, error: "That section wasn't found." };
+  const widget = shop.widgets.find((item) => item.id === id)!;
+  // The result only counts for the tested devices, so only those are switched on or off at the end.
+  let devices = EVERYWHERE.on;
   try {
-    await setWidgetTest(shop.id, id, on, Number.isFinite(split) ? split : undefined);
+    devices = (await sectionDevicesOf(shop.id))[id]?.on ?? devices;
+    const device = testDeviceOf(form.get("device"));
+    if (on && !widget.testMode) devices = devicesAtStart(devices, device);
+    else if (!on && widget.testMode) devices = devicesAtEnd(devices, testDeviceOf(widget.testDevice), form.get("keep") === "hide" ? "hide" : "show");
+    await setWidgetTest(shop.id, id, on, Number.isFinite(split) ? split : undefined, device);
+    await setSectionDevices(shop.id, id, devices);
   } catch (error) {
     console.error(`Test toggle failed for ${session.shop}`, error);
     return { ok: false as const, error: "The test couldn't be changed. Please try again in a minute." };
@@ -92,10 +105,10 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     console.error(`Publish failed for ${session.shop}`, error);
     return { ok: false as const, error: "Saved, but your store couldn't be updated. Please try again." };
   }
-  return { ok: true as const, message: on ? "Test started" : "Test ended: every shopper sees it wherever it's on your theme" };
+  return { ok: true as const, message: `${on ? "Test started" : "Test ended"}. ${onText(devices)}` };
 };
 
-function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { changedAt: string | null }; focus: boolean }) {
+function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { changedAt: string | null; on: string }; focus: boolean }) {
   const fetcher = useFetcher<typeof action>();
   const navigate = useNavigate();
   const pending = fetcher.state !== "idle";
@@ -117,6 +130,8 @@ function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { change
     holdVisitors: test.holdVisitors,
     orders: Math.round(test.showVisitors * test.showConversion + test.holdVisitors * test.holdConversion),
     split: test.split,
+    device: test.device,
+    on: widget.on,
     onTheme: widget.onTheme,
     themeUrl: widget.themeUrl,
   })?.headline;
@@ -124,33 +139,25 @@ function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { change
     // Mouse shortcut only: keyboard and screen-reader users open the details with the name link.
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
     <li
-      className={`pv-an-test is-${verdict.tone}${focus ? " is-focus" : ""}${status !== "off" ? " is-link" : ""}`}
+      className={`pv-an-test is-${verdict.tone}${focus ? " is-focus" : ""} is-link`}
       id={`test-${widget.id}`}
-      // A running test's whole row opens its details (the name link is the keyboard way in);
+      // The whole row opens its details (the name link is the keyboard way in);
       // the switch and split keep working on their own.
-      onClick={
-        status !== "off"
-          ? (event) => {
-              const target = event.target as HTMLElement;
-              if (target.closest("a, button, select, label, form, s-button, input")) return;
-              if (window.getSelection()?.toString()) return;
-              navigate(`/app/ab-tests/${widget.id}`);
-            }
-          : undefined
-      }
+      onClick={(event) => {
+        const target = event.target as HTMLElement;
+        if (target.closest("a, button, select, label, form, s-button, input")) return;
+        if (window.getSelection()?.toString()) return;
+        navigate(`/app/ab-tests/${widget.id}`);
+      }}
     >
       <span className="pv-an-test__icon">
         <Icon name={widget.icon} size={18} />
       </span>
       <div className="pv-an-test__main">
         <div className="pv-an-test__head">
-          {status !== "off" ? (
-            <Link to={`/app/ab-tests/${widget.id}`} className="pv-ab-name">
-              {widget.name}
-            </Link>
-          ) : (
-            <b>{widget.name}</b>
-          )}
+          <Link to={`/app/ab-tests/${widget.id}`} className="pv-ab-name">
+            {widget.name}
+          </Link>
           <code>{widget.code}</code>
           <span className={`pv-an-verdict is-${verdict.tone}`}>{verdict.label}</span>
           {widget.changedAt && (
@@ -172,6 +179,14 @@ function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { change
                 }`
               : "No shopper has seen it in the last 30 days. Add it to your theme before testing."
             : verdict.text}
+          {status === "off" && (
+            <>
+              {" "}
+              <Link to={`/app/ab-tests/${widget.id}`} className="pv-ab-more" tabIndex={-1}>
+                Set up →
+              </Link>
+            </>
+          )}
         </p>
         {next && (
           <p className="pv-ab-next">
@@ -181,7 +196,7 @@ function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { change
         {/* Slim row: the numbers, chart and live preview links are on the test's details page. */}
         {status !== "off" && (
           <p className="pv-ab-meta">
-            {test.split}% see it · {num(test.showVisitors)} vs {num(test.holdVisitors)} visitors
+            {test.split}% see it{deviceWords(test.device)} · {num(test.showVisitors)} vs {num(test.holdVisitors)} visitors
             {test.startedAt ? ` · since ${dayLabel(test.startedAt)}` : ""}
           </p>
         )}
@@ -194,14 +209,26 @@ function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { change
         <input type="hidden" name="id" value={widget.id} />
         <input type="hidden" name="on" value={on ? "0" : "1"} />
         {!on && (
-          <label className="pv-ab-split">
-            <span className="pv-an-sr">Shoppers who see it</span>
-            <select name="split" defaultValue={String(widget.test.split || 50)} disabled={pending}>
-              <option value="50">Show to 50%</option>
-              <option value="70">Show to 70%</option>
-              <option value="90">Show to 90%</option>
-            </select>
-          </label>
+          <>
+            <label className="pv-ab-split">
+              <span className="pv-an-sr">Devices in the test</span>
+              <select name="device" defaultValue={widget.test.device} disabled={pending}>
+                {TEST_DEVICES.map((device) => (
+                  <option key={device.value} value={device.value}>
+                    {device.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="pv-ab-split">
+              <span className="pv-an-sr">Shoppers who see it</span>
+              <select name="split" defaultValue={String(widget.test.split || 50)} disabled={pending}>
+                <option value="50">Show to 50%</option>
+                <option value="70">Show to 70%</option>
+                <option value="90">Show to 90%</option>
+              </select>
+            </label>
+          </>
         )}
         <button
           type="submit"
@@ -325,7 +352,7 @@ export default function AbTests() {
                 Your sections
               </h3>
               <p className="pv-an-sub">
-                Pick who sees the section during the test (50% gives an answer fastest), then switch it on.
+                Pick the devices and how many shoppers see the section (all devices at 50% gives an answer fastest), then switch it on. Open a section for all its details.
               </p>
             </div>
           </div>

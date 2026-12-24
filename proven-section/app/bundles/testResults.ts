@@ -113,6 +113,7 @@ export function asTestResult(test: BundleTestInfo, armId: string): TestResult {
     confidence: sureness(main, arm),
     startedAt: test.startedAt,
     split: test.arms.find((one) => one.id === armId)?.share ?? 50,
+    device: "all",
     daily: [...byDay.values()],
   };
 }

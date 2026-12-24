@@ -3,6 +3,9 @@ import { testDays, type BundleTestInfo } from "../bundles/testResults";
 import { randomBytes } from "node:crypto";
 import { bakeBundle } from "../bundles/style";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
+import { bundleStatTable } from "./device-stats.server";
+import { saveBundleResult } from "./test-results.server";
+import type { DeviceFilter } from "../utils/device";
 import prisma from "../db.server";
 import type { Bundle, BundleKind, EvalDiscount, EvalLine, FnConfig, FnOffer } from "../../packages/bundle-core/src/types";
 import { buildSectionOffers, OFFER_TYPES, offerSourcesOf, type OfferSource } from "./section-offers.server";
@@ -282,12 +285,35 @@ export async function publishBundle(admin: AdminApiContext, shopDomain: string, 
   const startsAt = bundle.rules.startsAt ? Date.parse(bundle.rules.startsAt) : 0;
   const status: Status = startsAt > Date.now() ? "scheduled" : "active";
   const json = JSON.stringify(bundle);
+  await recordBundleTests(shopId, id, bundle);
   await prisma.$executeRaw`
     UPDATE "Bundle" SET "published" = ${json}::jsonb, "draft" = ${json}::jsonb, "publishedAt" = NOW(), "status" = ${status}, "updatedAt" = NOW()
     WHERE "shopId" = ${shopId} AND "id" = ${id}`;
   const sync = await syncBundles(admin, shopDomain);
   if (!sync.ok) return { ok: false, error: `Saved as live, but your store couldn't be updated: ${sync.error}` };
   return { ok: true };
+}
+
+/**
+ * Writes down the result of the published, running test of one bundle (or of every bundle,
+ * on uninstall). Call it before the test ends; never throws. `next`: what is about to be
+ * published, nothing is recorded when the same test simply goes on.
+ */
+export async function recordBundleTests(shopId: string, id?: string, next?: Bundle): Promise<void> {
+  try {
+    const rows = await prisma.$queryRaw<{ id: string; kind: string; startedAt: string | null }[]>`
+      SELECT "id", "kind", "published"->'test'->>'startedAt' AS "startedAt" FROM "Bundle"
+      WHERE "shopId" = ${shopId} AND "published"->'test'->>'status' = 'running' AND (${id ?? null}::text IS NULL OR "id" = ${id ?? null})`;
+    if (!rows.length) return;
+    if (next?.test?.status === "running" && next.test.startedAt === rows[0].startedAt) return;
+    const tests = await bundleTests(shopId, id);
+    for (const row of rows) {
+      const test = tests.find((one) => one.id === row.id);
+      if (test) await saveBundleResult(shopId, row.kind, test).catch((error) => console.error(`Test result not recorded for bundle ${row.id}`, error));
+    }
+  } catch (error) {
+    console.error(`Bundle test results not recorded for shop ${shopId}`, error);
+  }
 }
 
 /**
@@ -310,6 +336,7 @@ export async function finishBundleTest(admin: AdminApiContext, shopDomain: strin
   if (problems.length) return { ok: false, error: problems.join(" ") };
   if (JSON.stringify(compileFunction(row.code, next)).length > FN_MAX_BYTES)
     return { ok: false, error: "This version has too many products for the checkout discount. Use fewer products or a collection." };
+  await recordBundleTests(shopId, id, next);
   await prisma.$executeRaw`
     UPDATE "Bundle" SET "published" = ${JSON.stringify(next)}::jsonb, "draft" = ${JSON.stringify(settle(cleanBundle(row.draft)))}::jsonb,
       "publishedAt" = NOW(), "updatedAt" = NOW()
@@ -345,6 +372,7 @@ export async function deleteBundle(admin: AdminApiContext, shopDomain: string, i
   if (!shopId) return { ok: false, error: "Shop not found." };
   const row = await readRow(shopId, id);
   if (!row) return { ok: false, error: "This bundle no longer exists." };
+  await recordBundleTests(shopId, id);
   await prisma.$executeRaw`DELETE FROM "Bundle" WHERE "shopId" = ${shopId} AND "id" = ${id}`;
   if (row.status === "active" || row.status === "scheduled") {
     const sync = await syncBundles(admin, shopDomain);
@@ -787,14 +815,14 @@ type DailyRow = { day: string; variant: string } & Counters;
 
 export async function bundleStats(
   shopId: string,
-  opts: { bundleIds?: string[]; days: number },
+  opts: { bundleIds?: string[]; days: number; device?: DeviceFilter },
 ): Promise<Record<string, { daily: DailyRow[]; totals: Counters }>> {
   const days = Math.max(1, Math.min(365, Math.round(opts.days || 30)));
   const rows = await prisma.$queryRaw<
     { bundleId: string; day: Date; variant: string; views: number; selects: number; adds: number; orders: number; revenue: number; units: number }[]
   >`
     SELECT s."bundleId", s."day", s."variant", s."views", s."selects", s."adds", s."orders", s."revenue", s."units"
-    FROM "BundleDailyStat" s JOIN "Bundle" b ON b."id" = s."bundleId"
+    FROM ${bundleStatTable(opts.device ?? "all")} s JOIN "Bundle" b ON b."id" = s."bundleId"
     WHERE b."shopId" = ${shopId} AND s."day" >= (CURRENT_DATE - ${days - 1}::int)
     ORDER BY s."day" ASC, s."variant" ASC`;
   const wanted = opts.bundleIds?.length ? new Set(opts.bundleIds) : null;

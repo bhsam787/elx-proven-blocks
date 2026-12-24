@@ -1,16 +1,21 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import type { HeadersFunction, LoaderFunctionArgs } from "react-router";
 import { isRouteErrorResponse, Link, useFetcher, useLoaderData, useRouteError } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { getAnalyticsSummary, type Range } from "../services/analytics.server";
+import { sectionTestDevices } from "../services/device-stats.server";
+import { EVERYWHERE, sectionDevicesOf } from "../services/section-devices.server";
+import { ALL_ON, deviceNames, devicesAtStart, onText, testedLetters, without } from "../utils/sectionDevices";
+import { TestDevices } from "../components/DeviceReport";
 import { SURE_ENOUGH, sureLabel, sureOf } from "../services/analytics-stats";
 import { abPreviews, NO_PREVIEW } from "../services/ab-preview.server";
 import { findSection } from "../sections/catalog";
 import { Icon } from "../components/Icon";
 import { AbPreviewLinks } from "../components/AbPreviewLinks";
 import { NextSteps } from "../components/NextSteps";
+import { TEST_DEVICES, deviceWords, type TestDevice } from "../utils/testDevice";
 import { sectionPlan } from "../utils/nextSteps";
 import {
   Kpi,
@@ -28,6 +33,12 @@ import type { action as listAction } from "./app.ab-tests";
 /** Old-main look: scopes p-analytics-classic.css (s-page types have no className). */
 const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
 
+const SPLITS = [
+  { value: 50, text: "Fastest answer" },
+  { value: 70, text: "Most shoppers see it" },
+  { value: 90, text: "Takes the longest" },
+];
+
 /** One A/B test: verdict, both groups, day by day, live preview links and the on/off switch. */
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -37,13 +48,15 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const section = findSection(widget.type);
   // A chart range that covers the whole test (results are counted since it started anyway).
   const age = widget.testStartedAt ? (Date.now() - widget.testStartedAt.getTime()) / 864e5 : 0;
-  const range: Range = age <= 7 ? "7d" : age <= 30 ? "30d" : "90d";
-  const [summary, previews] = await Promise.all([
+  const range: Range = !widget.testMode ? "30d" : age <= 7 ? "7d" : age <= 30 ? "30d" : "90d";
+  const [summary, previews, devices, switches] = await Promise.all([
     getAnalyticsSummary(shop.id, range).catch((error) => {
       console.error(`A/B test page failed for ${session.shop}`, error);
       return null;
     }),
     widget.testMode ? abPreviews(admin, session.shop, [widget]) : Promise.resolve(new Map()),
+    widget.testMode ? sectionTestDevices(shop.id, widget.code).catch(() => null) : null,
+    sectionDevicesOf(shop.id),
   ]);
   const stats = summary?.widgets.find((w) => w.id === widget.id) ?? null;
   return {
@@ -58,11 +71,13 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     stats,
     days: summary?.series.map((point) => point.day) ?? [],
     preview: previews.get(widget.id) ?? NO_PREVIEW,
+    devices,
+    switches: switches[widget.id] ?? EVERYWHERE,
   };
 };
 
 export default function AbTestDetail() {
-  const { info, stats, days, preview } = useLoaderData<typeof loader>();
+  const { info, stats, days, preview, devices, switches } = useLoaderData<typeof loader>();
   const fetcher = useFetcher<typeof listAction>();
   const pending = fetcher.state !== "idle";
   useEffect(() => {
@@ -72,6 +87,10 @@ export default function AbTestDetail() {
   }, [fetcher.state, fetcher.data]);
 
   const test = stats?.test ?? null;
+  // Setting up: what the picked devices mean for the other ones.
+  const [picked, setPicked] = useState<TestDevice>(test?.device ?? "all");
+  const during = devicesAtStart(switches.on, picked);
+  const goesOff = without(switches.on, during);
   const on = pending ? fetcher.formData?.get("on") === "1" : !!test && test.status !== "off";
   const status = test ? statusOf(test) : "off";
   const verdict = test ? verdictOf(test) : null;
@@ -89,6 +108,8 @@ export default function AbTestDetail() {
         holdVisitors: test.holdVisitors,
         orders: Math.round(test.showVisitors * test.showConversion + test.holdVisitors * test.holdConversion),
         split: test.split,
+        device: test.device,
+        on: switches.on,
         onTheme: preview.onTheme,
         themeUrl: preview.themeUrl,
       })
@@ -119,20 +140,11 @@ export default function AbTestDetail() {
               <h2 className="pv-an-bar__title">{info.name}</h2>
             </div>
           </div>
+          {test && status !== "off" && (
           <fetcher.Form method="post" action="/app/ab-tests" className="pv-ab-toggle pv-abd__toggle">
             <input type="hidden" name="intent" value="test" />
             <input type="hidden" name="id" value={info.id} />
             <input type="hidden" name="on" value={on ? "0" : "1"} />
-            {!on && (
-              <label className="pv-ab-split">
-                <span className="pv-an-sr">Shoppers who see it</span>
-                <select name="split" defaultValue={String(info.split || 50)} disabled={pending}>
-                  <option value="50">Show to 50%</option>
-                  <option value="70">Show to 70%</option>
-                  <option value="90">Show to 90%</option>
-                </select>
-              </label>
-            )}
             <button
               type="submit"
               role="switch"
@@ -145,6 +157,7 @@ export default function AbTestDetail() {
             </button>
             <span>{on ? "Testing" : "Test off"}</span>
           </fetcher.Form>
+          )}
         </div>
 
         {!test || !verdict ? (
@@ -154,10 +167,16 @@ export default function AbTestDetail() {
             <section className={`pv-abd__verdict is-${verdict.tone}`}>
               <span className={`pv-an-verdict is-${verdict.tone}`}>{verdict.label}</span>
               <p>{verdict.text}</p>
+              {status === "off" && switches.on !== ALL_ON && (
+                <small>
+                  {onText(switches.on)}. <Link to={`/app/widgets/${info.id}?tab=place`}>Change devices</Link>
+                </small>
+              )}
               {status !== "off" && (
                 <small>
-                  Showing it to {test.split}% of shoppers, hidden from the rest
+                  Showing it to {test.split}% of shoppers{deviceWords(test.device)}, hidden from the rest
                   {test.startedAt ? ` · since ${dayLabel(test.startedAt)}` : ""}
+                  {switches.on !== ALL_ON ? ` · off on ${deviceNames(without(ALL_ON, switches.on))}` : ""}
                   {running ? ` · ${running} ${running === 1 ? "day" : "days"} running` : ""}
                 </small>
               )}
@@ -249,17 +268,77 @@ export default function AbTestDetail() {
                   </div>
                   <TestTrendChart days={days} tests={[{ code: info.code, name: info.name, test }]} />
                 </s-section>
+
+                {devices && <TestDevices groups={devices} arms={[{ id: "show", name: "Saw it" }, { id: "holdout", name: "Didn't see it" }]} />}
               </>
             )}
 
             {status === "off" && (
-              <s-section>
-                <p className="pv-abd__note">
-                  Pick who sees the section, then switch the test on above. Shoppers are split at random and each one stays
-                  in their group, so the only difference between the groups is this section.
-                </p>
-                <Link to={`/app/ab-tests?focus=${info.id}`}>See all your tests</Link>
-              </s-section>
+              <>
+                {test.startedAt && test.showVisitors + test.holdVisitors > 0 && (
+                  <s-section heading="Your last test">
+                    <p className="pv-abd__note">
+                      Started {dayLabel(test.startedAt)} at {test.split}%{deviceWords(test.device)}: {percent(test.showConversion, 1)} of{" "}
+                      {num(test.showVisitors)} shoppers who saw it bought, {percent(test.holdConversion, 1)} of {num(test.holdVisitors)} who
+                      didn&apos;t. Starting again counts from zero.
+                    </p>
+                  </s-section>
+                )}
+                <s-section heading="Set up the test">
+                  <fetcher.Form method="post" action="/app/ab-tests" className="pv-abd__setup">
+                    <input type="hidden" name="intent" value="test" />
+                    <input type="hidden" name="id" value={info.id} />
+                    <input type="hidden" name="on" value="1" />
+                    <fieldset disabled={pending}>
+                      <legend>Which devices?</legend>
+                      <div className="pv-abd__options pv-abd__options--three">
+                        {TEST_DEVICES.map((device) => (
+                          <label key={device.value}>
+                            <input type="radio" name="device" value={device.value} checked={picked === device.value} onChange={() => setPicked(device.value)} />
+                            <b>{device.label}</b>
+                            <small>{device.text}</small>
+                          </label>
+                        ))}
+                      </div>
+                      {(picked !== "all" || during !== switches.on) && (
+                        <p className="pv-abd__note" role="status">
+                          During the test: {onText(during).toLowerCase()}.
+                          {goesOff ? ` It's on for ${deviceNames(goesOff)} now and goes off there. You can switch it on again in the section's Placement tab.` : ""} If it
+                          wins, you keep it on for {deviceNames(testedLetters(picked))}; if it loses, you switch it off there.
+                        </p>
+                      )}
+                    </fieldset>
+                    <fieldset disabled={pending}>
+                      <legend>How many of them see the section?</legend>
+                      <div className="pv-abd__options">
+                        {SPLITS.map((split) => (
+                          <label key={split.value}>
+                            <input type="radio" name="split" value={split.value} defaultChecked={(info.split || 50) === split.value} />
+                            <b>{split.value}%</b>
+                            <small>{split.text}</small>
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+                    <p className="pv-abd__note">
+                      {stats && stats.totals.views > 0
+                        ? `${num(stats.totals.views)} shoppers saw this section in the last ${days.length} days, on all devices. `
+                        : "No shopper has seen this section lately: add it to your theme before you start. "}
+                      A result needs {MIN_VISITORS}+ shoppers in each group and {MIN_ORDERS}+ orders. Devices and split can&apos;t change
+                      while the test runs.
+                    </p>
+                    <div>
+                      <s-button
+                        variant="primary"
+                        loading={pending || undefined}
+                        onClick={(event: { currentTarget: EventTarget }) => (event.currentTarget as HTMLElement).closest("form")?.requestSubmit()}
+                      >
+                        Start test
+                      </s-button>
+                    </div>
+                  </fetcher.Form>
+                </s-section>
+              </>
             )}
           </>
         )}

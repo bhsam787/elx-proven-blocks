@@ -5,11 +5,13 @@
  */
 import { MIN_ORDERS_TOTAL, MIN_VISITORS_PER_GROUP, type TestStatus } from "../services/analytics-stats";
 import { MIN_ORDERS, MIN_VIEWS } from "../bundles/stats";
+import { ALL_ON, deviceNames, testedLetters, without } from "./sectionDevices";
+import type { TestDevice } from "./testDevice";
 import type { BundleTestInfo, BundleTestSummary } from "../bundles/testResults";
 
 export type NextAction =
   | { kind: "link"; label: string; href: string; external?: boolean }
-  /** Ends the test, after asking. `keep`: the version everyone gets ("main" or a variant id; "show" for sections). */
+  /** Ends the test, after asking. `keep`: the version everyone gets ("main" or a variant id). Sections: "show" / "hide" = on or off on the tested devices. */
   | { kind: "finish"; label: string; keep: string; confirm: string };
 
 export interface NextStep {
@@ -73,6 +75,10 @@ export interface SectionTestFacts {
   holdVisitors: number;
   orders: number;
   split: number;
+  /** The devices in the test: the result only counts for those. */
+  device: TestDevice;
+  /** Letters of the devices the section is on now. */
+  on: string;
   /** On the live theme? null = unknown. */
   onTheme: boolean | null;
   /** Theme editor, on the page where the section is. */
@@ -87,8 +93,29 @@ export function sectionPlan(test: SectionTestFacts, now = new Date()): NextPlan 
     text: "One at a time on a page is easiest to read. Start with the busiest one that isn't tested yet.",
     actions: [{ kind: "link", label: "Pick a section to test", href: "/app/ab-tests" }],
   };
-  const stop = (label: string, confirm: string): NextAction => ({ kind: "finish", label, keep: "show", confirm });
-  const everyone = `The test ends and all shoppers see ${test.name}. Its numbers go away from this page; a new test starts counting from zero.`;
+  const tested = testedLetters(test.device);
+  const limited = tested !== ALL_ON;
+  const names = deviceNames(tested);
+  const where = limited ? ` on ${names}` : "";
+  /** Devices the test says nothing about, and what happens there. */
+  const rest = without(ALL_ON, tested);
+  const restOn = without(test.on, tested);
+  const restOff = without(rest, restOn);
+  const others = [restOn && `It stays on for ${deviceNames(restOn)}`, restOff && `${restOn ? "it stays" : "It stays"} off on ${deviceNames(restOff)}`].filter(Boolean).join("; ");
+  const otherText = others ? ` ${others}.` : "";
+  const numbers = "The test's numbers go away from this page; a new test starts counting from zero.";
+  const turnOn = limited ? `Implement on ${names}` : "Implement for everyone";
+  const turnOff = limited ? `Turn it off on ${names}` : "Turn it off";
+  const keepIt = (label: string): NextAction => ({ kind: "finish", label, keep: "show", confirm: `The test ends and ${test.name} is on for 100% of your shoppers${where}.${otherText} ${numbers}` });
+  const dropIt = (label: string): NextAction => ({
+    kind: "finish",
+    label,
+    keep: "hide",
+    confirm: `The test ends and no shopper${where} sees ${test.name} any more.${otherText} You can leave the block on your theme. ${numbers}`,
+  });
+  const testRest: NextStep | null = restOff
+    ? { title: `Then test it on ${deviceNames(restOff)}`, text: `This result only counts for ${names}. Shoppers often behave differently on other devices, so keep it off there until a test says it works. You set that test up on this page, once this one has ended.` }
+    : null;
   switch (test.status) {
     case "winning":
       if (test.onTheme === false)
@@ -96,40 +123,35 @@ export function sectionPlan(test: SectionTestFacts, now = new Date()): NextPlan 
           headline: "Put it back on your theme",
           steps: [
             { title: "Put it back on your theme", text: "It brought more orders, but it isn't on your live theme now. Use the Add to theme button above, then save in the theme editor." },
-            { title: "Show it to everyone", text: "Then end the test, so no shopper misses it.", actions: [stop("End test, show to everyone", everyone)] },
-            another,
+            { title: turnOn, text: `Then end the test, so no shopper${where} misses it.${otherText}`, actions: [keepIt(turnOn)] },
+            testRest ?? another,
           ],
         };
       return {
-        headline: ran < FULL_WEEK ? "Finish the first week, then show it to everyone" : "Show it to everyone",
+        headline: ran < FULL_WEEK ? `Finish the first week, then ${turnOn[0].toLowerCase()}${turnOn.slice(1)}` : turnOn,
         steps: steps(
           weekStep(ran),
           {
-            title: "Show it to everyone",
-            text: `${100 - test.split}% of your shoppers still don't see it, so you're missing orders while the test runs. End the test and keep the section.`,
-            actions: [stop("End test, show to everyone", everyone)],
+            title: turnOn,
+            text: `${100 - test.split}% of your shoppers${where} still don't see it, so you're missing orders while the test runs. Implement ends the test and shows it to all of them. The section is already on your theme, so there is nothing else to do.${otherText}`,
+            actions: [keepIt(turnOn)],
           },
+          testRest,
           { title: "Use it on more pages", text: "What works here may work elsewhere too. Add it to other pages from its Placement tab, and test it there again.", actions: [{ kind: "link", label: "Open Placement", href: `/app/widgets/${test.id}?tab=place` }] },
           another,
         ),
       };
     case "losing":
       return {
-        headline: test.onTheme === false ? "It's off your theme: end the test" : ran < FULL_WEEK ? "Finish the first week, then take it off or change it" : "Take it off your theme, or change it",
+        headline: ran < FULL_WEEK ? `Finish the first week, then ${turnOff[0].toLowerCase()}${turnOff.slice(1)} or change it` : `${turnOff}, or change it`,
         steps: steps(
           weekStep(ran),
           {
-            title: "Take it off your theme",
-            text: "Remove the ELX block in the theme editor and save. Do this before you end the test: ending it shows the section to everyone.",
-            done: test.onTheme === false,
-            actions: test.onTheme !== false && test.themeUrl ? [{ kind: "link", label: "Open theme editor", href: test.themeUrl, external: true }] : undefined,
+            title: turnOff,
+            text: `Shoppers${where} who see it buy less often. One click ends the test and switches it off${limited ? " there" : ""}; the block can stay on your theme.${otherText}`,
+            actions: [dropIt(turnOff)],
           },
-          {
-            title: "End the test",
-            text: "Once the block is gone, there is nothing left to compare.",
-            actions: test.onTheme === false ? [stop("End test", `The test for ${test.name} ends. The section isn't on your theme, so shoppers won't see it.`)] : undefined,
-          },
-          { title: "Try a different version", text: "The idea may still be right. Change one big thing (another layout, a shorter text, another place on the page), add it again and start a new test.", actions: [edit("Edit section")] },
+          { title: "Try a different version", text: `The idea may still be right. Change one big thing (another layout, a shorter text, another place on the page) and start a new test${where}: that switches it on again.`, actions: [edit("Edit section")] },
         ),
       };
     case "no_difference":
@@ -144,7 +166,7 @@ export function sectionPlan(test: SectionTestFacts, now = new Date()): NextPlan 
         : {
             headline: "Make a bigger change, or keep it as it is",
             steps: steps(
-              { title: "Decide: keep it or change it", text: "After four weeks, more waiting rarely helps. We see no clear effect on orders, so keep it if you like it.", actions: [stop("End test, keep the section", everyone)] },
+              { title: "Decide: keep it or change it", text: "After four weeks, more waiting rarely helps. We see no clear effect on orders, so keep it if you like it, or switch it off for a simpler page.", actions: [keepIt(limited ? `Keep it on ${names}` : "Keep the section"), dropIt(turnOff)] },
               { title: "Or try something bolder", text: "End the test, change one big thing (layout, offer or place on the page) and start a new test, so the new version is counted from zero.", actions: [edit("Edit section")] },
               another,
             ),

@@ -25,6 +25,7 @@ const PATHS: Record<string, JSX.Element> = {
   external: <><path d="M13.5 4.5h6v6M19.5 4.5l-8.5 8.5" /><path d="M18 14v4.2a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.2V7.8A1.8 1.8 0 0 1 5.8 6H10" /></>,
   desktop: <><rect x="3" y="4.5" width="18" height="12" rx="2" /><path d="M9 20h6M12 16.5V20" /></>,
   phone: <><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4" /><path d="M10.5 18h3" /></>,
+  tablet: <><rect x="4.5" y="2.8" width="15" height="18.4" rx="2.2" /><path d="M10.5 18.2h3" /></>,
   arrow: <path d="M4.5 12h15M13.5 6l6 6-6 6" />,
   plus: <path d="M12 5v14M5 12h14" />,
   users: <><circle cx="9" cy="8.5" r="3.3" /><path d="M3.5 19.5c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5" /><circle cx="16.8" cy="9.3" r="2.6" /><path d="M15.8 14.6c2.3-.2 4.2 1.2 4.7 4.2" /></>,

@@ -36,8 +36,10 @@ export interface Env {
   variant: string;
   /** Honest preselect allowed (the widget sits by the buy button, or has its own). */
   preselect: boolean;
-  /** Storefront theme form integration ("theme" add button); null = own button. */
+  /** The page's own product form ("theme" add button); null = there is none, so the widget shows its own button. */
   theme?: ThemeLink | null;
+  /** The theme's button isn't next to the widget: a link takes the shopper to it. */
+  far?: boolean;
   add(items: CartItem[], summary: { total: number; units: number }): Promise<AddResult>;
   /** Loads products by id (box steps beyond what the page printed). */
   load?(ids: string[]): Promise<Record<string, Product>>;
@@ -52,6 +54,10 @@ export interface Env {
 export interface ThemeLink {
   /** Writes the quantity and the hidden line properties into the form. */
   sync(qty: number, properties: Record<string, string>): void;
+  /** "Buy it now" only knows the page's product: hidden while the choice needs more lines. */
+  express(show: boolean): void;
+  /** Scrolls to the theme's Add to cart button. */
+  go(): void;
 }
 
 interface State {
@@ -60,6 +66,10 @@ interface State {
   units: string[];
   /** The page's (theme's) variant. */
   base: string;
+  /** Set / Buy X get Y with the theme's button: the offer is chosen (else just this item). */
+  offer: boolean;
+  /** The theme's quantity field (set / Buy X get Y with the theme's button). */
+  qty: number;
   setOn: Record<string, boolean>;
   setVar: Record<string, string>;
   addOn: Record<string, boolean>;
@@ -96,6 +106,8 @@ export class BundleWidget {
       tier: "",
       units: [],
       base: String(product?.selected || defaultVariant(product)?.id || ""),
+      offer: false,
+      qty: 1,
       setOn: {},
       setVar: {},
       addOn: {},
@@ -141,15 +153,58 @@ export class BundleWidget {
 
   /** The theme's quantity changed: pick the tier with that quantity, if any. */
   setQty(qty: number) {
+    if (this.view.kind !== "tiers") {
+      const next = Math.max(1, Math.floor(qty) || 1);
+      if (!this.choice() || next === this.s.qty) return;
+      this.s.qty = next;
+      return this.render();
+    }
     const tier = this.tiers().find((t) => t.qty === qty);
     if (tier && tier.id !== this.s.tier) this.pickTier(tier.id, false);
   }
 
   /** Theme button pressed: true when the widget must add the lines itself (mixed variants, gift, add-ons). */
   needsOwnAdd(): boolean {
-    if (this.view.kind !== "tiers") return true;
+    if (!this.usesTheme()) return false;
+    if (this.view.kind !== "tiers") return this.offerOn() || this.addonItems().length > 0;
     const tier = this.tier();
     return Boolean(this.s.units.some((id) => id !== this.s.base) || this.giftOf(tier) || this.addonItems().length);
+  }
+
+  /** The theme's button added the chosen pack by itself. */
+  themeAdded() {
+    if (this.view.kind !== "tiers" || !this.usesTheme() || !this.tier()) return;
+    const total = this.summary();
+    this.env.track?.("add", { value: total.total, units: total.units, tier: this.s.tier || undefined });
+  }
+
+  /**
+   * The theme's Add to cart button adds what's chosen here. A box always has its own button (the page's product
+   * isn't what goes in it), and so has a Buy X get Y offer that doesn't start with the page's product.
+   */
+  usesTheme(): boolean {
+    const { view, product, env } = this;
+    if (view.kind === "box" || view.design.addButton !== "theme" || !product) return false;
+    if (view.kind === "bxgy" && !this.buyIds().includes(product.id)) return false;
+    return Boolean(env.theme || env.preview);
+  }
+
+  /** Set / Buy X get Y next to the theme's button: the shopper chooses between just this item and the offer. */
+  private choice() {
+    return this.view.kind !== "tiers" && this.usesTheme();
+  }
+  private offerReady(): boolean {
+    if (this.view.kind === "set") return !this.setRows().some((r) => r.on && r.required && !r.variant?.available);
+    const p = this.bxgyPrice();
+    return Boolean(p.getUnits.length) && ![...p.buyUnits, ...p.getUnits].some((v) => !v.available);
+  }
+  private offerOn(): boolean {
+    return !this.choice() || (this.s.offer && this.offerReady());
+  }
+  /** How many times the offer is added: the theme's quantity (once when the offer doesn't repeat). */
+  private times(): number {
+    if (!this.choice()) return 1;
+    return this.view.kind === "bxgy" && !this.view.bxgy?.repeat ? 1 : this.s.qty;
   }
 
   add = async () => {
@@ -163,10 +218,10 @@ export class BundleWidget {
     try {
       const result = await this.env.add(items, total);
       // Buy X get Y: the merchant's "deal reached" words confirm the add (the offer is complete once added).
-      const done = this.view.kind === "bxgy" && this.view.copy.done ? fill(this.view.copy.done, { buy: this.view.bxgy?.buy.qty || 1, get: this.view.bxgy?.get.qty || 1 }) : "";
+      const done = this.view.kind === "bxgy" && this.offerOn() && this.view.copy.done ? fill(this.view.copy.done, { buy: this.view.bxgy?.buy.qty || 1, get: this.view.bxgy?.get.qty || 1 }) : "";
       this.s.note = result.ok ? { kind: "ok", text: result.message || done || this.env.tx.added, link: result.link } : { kind: "err", text: result.message || this.env.tx.error };
       if (result.ok) {
-        this.env.track?.("add", { value: total.total, units: total.units, tier: this.s.tier || undefined });
+        if (this.offerOn()) this.env.track?.("add", { value: total.total, units: total.units, tier: this.s.tier || undefined });
         if (this.view.kind === "box") this.s.picks = {};
         if (this.view.kind === "bxgy") void this.after();
       }
@@ -175,6 +230,8 @@ export class BundleWidget {
     }
     this.s.busy = false;
     this.render();
+    // The theme's button may be out of sight of the message.
+    if (this.s.note?.kind === "err" && this.usesTheme()) this.el.querySelector(".elx-bd__note")?.scrollIntoView({ block: "nearest" });
   };
 
   /* ------------------------------------------------------------ setup */
@@ -261,8 +318,18 @@ export class BundleWidget {
     const d = t.dataset || {};
     const s = this.s;
     if (t.name?.startsWith("elx-tier")) return this.pickTier(t.value, true);
+    if (t.name?.startsWith("elx-offer")) {
+      s.offer = t.value === "1";
+      s.note = null;
+      const total = this.summary();
+      this.env.track?.("select", { value: total.total, units: total.units });
+      return this.render();
+    }
+    const single = !this.offerOn();
+    // Choosing a size or product of the offer means the shopper wants the offer.
+    if (d.unit || d.set || d.setv || d.getv || d.getp) s.offer = true;
     if (d.unit) s.units[Number(d.unit)] = t.value;
-    else if (d.set) s.setOn[d.set] = (t as HTMLInputElement).checked;
+    else if (d.set) s.setOn[d.set] = single || (t as HTMLInputElement).checked;
     else if (d.setv) s.setVar[d.setv] = t.value;
     else if (d.addon) s.addOn[d.addon] = (t as HTMLInputElement).checked;
     else if (d.addonv) s.addVar[d.addonv] = t.value;
@@ -297,6 +364,7 @@ export class BundleWidget {
     if (!button || !this.el.contains(button) || (button as HTMLButtonElement).disabled) return;
     const { act, key } = button.dataset;
     if (act === "add") void this.add();
+    else if (act === "go") this.env.theme?.go();
     else if (act === "step" && key) {
       this.s.step = key;
       this.render();
@@ -436,7 +504,7 @@ export class BundleWidget {
   /** Set rows: the page product first (added when the set doesn't list it), then the other items. */
   private setRows() {
     const items = this.view.items || [];
-    const rows: { item: BundleItem; product?: Product; variant?: Variant; on: boolean; required: boolean; page: boolean; extra: boolean }[] = [];
+    const rows: { item: BundleItem; product?: Product; variant?: Variant; on: boolean; required: boolean; page: boolean; extra: boolean; follows: boolean }[] = [];
     if (this.product && !items.some((item) => String(item.productId) === this.product!.id)) {
       rows.push({
         item: { id: "__page", productId: this.product.id, qty: 1 },
@@ -446,12 +514,15 @@ export class BundleWidget {
         required: true,
         page: true,
         extra: true,
+        follows: true,
       });
     }
     for (const item of items) {
       const product = item.productId === this.product?.id ? this.product : this.products[item.productId];
-      const variant = this.variantOf(product, this.s.setVar[item.id]) || (product === this.product ? this.baseVariant() : defaultVariant(product, item));
-      rows.push({ item, product, variant, on: !item.optional || this.s.setOn[item.id] !== false, required: !item.optional, page: product === this.product, extra: false });
+      // With the theme's button, the page's product follows the theme's own size and colour picker.
+      const follows = product === this.product && this.usesTheme() && itemVariants(product, item).some((v) => v.id === this.s.base);
+      const variant = (follows && this.baseVariant()) || this.variantOf(product, this.s.setVar[item.id]) || (product === this.product ? this.baseVariant() : defaultVariant(product, item));
+      rows.push({ item, product, variant, on: !item.optional || this.s.setOn[item.id] !== false, required: !item.optional, page: product === this.product, extra: false, follows });
     }
     // Each product's own page starts with that product ("This item").
     return rows.sort((a, b) => Number(b.page) - Number(a.page));
@@ -468,10 +539,11 @@ export class BundleWidget {
     const plain = price(units(rest), undefined, this.env.money, this.view.design.showCompareAt);
     return { ...main, subtotal: main.subtotal + plain.subtotal, total: main.total + plain.total, compare: main.compare + plain.compare, units: main.units + plain.units, dealRows };
   }
-  private bxgyPrice() {
+  /** `full`: without counting what's already in the cart (a second, third… time the offer is added). */
+  private bxgyPrice(full = false) {
     const bx = this.view.bxgy!;
     const buy = this.buyProduct();
-    const need = this.needBuy();
+    const need = full ? this.s.units.length : this.needBuy();
     const buyUnits = this.s.units.slice(0, need).map((id) => this.variantOf(buy, id) || defaultVariant(buy)).filter(Boolean) as Variant[];
     const getP = this.getProducts().find((p) => p.id === this.s.getP);
     const getUnits = this.s.getVar.map((id) => this.variantOf(getP, id) || defaultVariant(getP)).filter(Boolean) as Variant[];
@@ -486,14 +558,26 @@ export class BundleWidget {
     return price(units, this.boxTier(units.length)?.deal, this.env.money, this.view.design.showCompareAt);
   }
 
+  /** Just this item, at its normal price. */
+  private singlePrice(qty: number) {
+    const base = this.baseVariant();
+    return price(base ? Array.from({ length: qty }, () => base) : [], undefined, this.env.money, this.view.design.showCompareAt);
+  }
+  /** The offer's price for the theme's quantity: once `first`, then `more` for every further time. */
+  private repeated(first: { total: number; units: number; compare: number; saved: number }, more: typeof first) {
+    const n = this.times() - 1;
+    return { total: first.total + more.total * n, units: first.units + more.units * n, compare: first.compare + more.compare * n, saved: first.saved + more.saved * n };
+  }
+
   /** Total of what the button adds (bundle + ticked add-ons). */
   private summary(): { total: number; units: number; compare: number; saved: number } {
     let p: { total: number; units: number; compare: number; saved: number } = { total: 0, units: 0, compare: 0, saved: 0 };
     if (this.view.kind === "tiers") {
       const tier = this.tier();
       if (tier) p = this.tierPrice(tier);
-    } else if (this.view.kind === "set") p = this.setPrice();
-    else if (this.view.kind === "bxgy" && this.view.bxgy) p = this.bxgyPrice();
+    } else if (!this.offerOn()) p = this.singlePrice(this.s.qty);
+    else if (this.view.kind === "set") p = this.repeated(this.setPrice(), this.setPrice());
+    else if (this.view.kind === "bxgy" && this.view.bxgy) p = this.repeated(this.bxgyPrice(), this.bxgyPrice(true));
     else if (this.view.kind === "box") p = this.boxPrice();
     const extra = this.addonTotal();
     return { total: p.total + extra, units: p.units + this.addonItems().length, compare: p.compare + extra, saved: p.saved };
@@ -525,14 +609,20 @@ export class BundleWidget {
       this.s.units.forEach((id) => push(id || this.s.base, 1, this.attrs()));
       const gift = this.giftOf(tier);
       if (gift) push(gift.variantId, 1, this.attrs(undefined, true));
+    } else if (!this.offerOn()) {
+      push(this.s.base, this.s.qty);
     } else if (view.kind === "set") {
-      const group = uid();
-      for (const row of this.setRows()) if (row.on && row.variant?.available) push(row.variant.id, Math.max(1, row.item.qty || 1), row.extra ? undefined : this.attrs(group));
+      for (let n = 0; n < this.times(); n++) {
+        const group = uid();
+        for (const row of this.setRows()) if (row.on && row.variant?.available) push(row.variant.id, Math.max(1, row.item.qty || 1), row.extra ? undefined : this.attrs(group));
+      }
     } else if (view.kind === "bxgy" && view.bxgy) {
-      const group = uid();
-      const p = this.bxgyPrice();
-      p.buyUnits.forEach((v) => push(v.id, 1, this.attrs(group)));
-      p.getUnits.forEach((v) => push(v.id, 1, this.attrs(group, this.isFree())));
+      for (let n = 0; n < this.times(); n++) {
+        const group = uid();
+        const p = this.bxgyPrice(n > 0);
+        p.buyUnits.forEach((v) => push(v.id, 1, this.attrs(group)));
+        p.getUnits.forEach((v) => push(v.id, 1, this.attrs(group, this.isFree())));
+      }
     } else if (view.kind === "box") {
       const group = uid();
       this.boxUnits().forEach((u) => push(u.variant.id, u.count, this.attrs(group)));
@@ -558,8 +648,11 @@ export class BundleWidget {
   }
 
   private syncTheme() {
-    if (this.view.kind !== "tiers" || !this.env.theme) return;
-    this.env.theme.sync(this.tier()?.qty || 1, this.attrs());
+    if (!this.env.theme || !this.usesTheme()) return;
+    // Sets and Buy X get Y write nothing into the theme's form: "just this item" is the theme's normal add,
+    // and the offer (several lines) is added by the widget when the theme's button is pressed.
+    if (this.view.kind === "tiers") this.env.theme.sync(this.tier()?.qty || 1, this.attrs());
+    this.env.theme.express(!this.needsOwnAdd());
   }
 
   private paintHighlight() {
@@ -635,12 +728,34 @@ export class BundleWidget {
     }${unit}</span></span><span class="elx-bd__tv">${was}<strong>${this.m(p.total)}</strong></span></div>`;
   }
 
-  private buttonHtml(label: string, total: number, disabled = false, forceOwn = false) {
+  /** "Just this item" or the offer: what the theme's Add to cart button will add. */
+  private choiceHtml(offerPrice: { total: number; compare: number; saved: number; percent: number }, name: string, sub: string, vars: Record<string, string | number>) {
+    if (!this.choice()) return "";
+    const ready = this.offerReady();
+    const on = this.offerOn();
+    const option = (value: "0" | "1", title: string, small: string, p: { total: number; compare: number }, extra = "", disabled = false) => {
+      const picked = (value === "1") === on;
+      return `<label class="elx-bd__opt${picked ? " is-on" : ""}${disabled ? " is-off" : ""}" data-k="o-${value}"><input class="elx-bd__in" type="radio" name="elx-offer-${esc(this.view.code)}-${this.uidSuffix()}" value="${value}" data-f="o${value}"${
+        picked ? " checked" : ""
+      }${disabled ? " disabled" : ""}><span class="elx-bd__dot" aria-hidden="true"></span><span class="elx-bd__body"><span class="elx-bd__name">${esc(title)}</span>${small ? `<span class="elx-bd__sub">${esc(small)}</span>` : ""}</span>${this.priceHtml(p, extra)}</label>`;
+    };
+    const { copy } = this.view;
+    const save = this.savingText(offerPrice);
+    return `<fieldset class="elx-bd__tiers elx-bd__choice" data-part="choice" data-k="choice"><legend class="elx-bd__sr">${this.t("your_choice")}</legend>${option(
+      "0",
+      fill(copy.single, vars) || this.env.tx.just_item,
+      "",
+      this.singlePrice(1),
+    )}${option("1", fill(copy.full, vars) || name, ready ? sub : this.env.tx.sold_out, offerPrice, save ? `<span class="elx-bd__save">${save}</span>` : "", !ready)}</fieldset>`;
+  }
+
+  private buttonHtml(label: string, total: number, disabled = false) {
     const { design } = this.view;
-    const theme = design.addButton === "theme" && !forceOwn;
+    const theme = this.usesTheme();
     const note = this.noteHtml();
-    if (theme && this.env.theme) return note;
-    if (theme && this.env.preview)
+    if (theme && this.env.theme)
+      return `${this.env.far ? `<button type="button" class="elx-bd__go" data-act="go" data-k="go" data-f="go">${this.t("go_button")}</button>` : ""}${note}`;
+    if (theme)
       return `<div class="elx-bd__themebtn" data-part="button" data-k="btn">${this.t("theme_button")}</div>${note}`;
     const text = design.showTotal ? label : `${label} · ${this.m(total)}`;
     return `<button type="button" class="elx-bd__btn${this.s.busy ? " is-busy" : ""}" data-act="add" data-part="button" data-k="btn" data-f="add"${
@@ -770,45 +885,52 @@ export class BundleWidget {
     const rows = this.setRows();
     if (!rows.some((r) => r.product && !r.extra)) return ["", {}];
     const p = this.setPrice();
+    const single = !this.offerOn();
     const rowsHtml = rows
       .map((r) => {
         if (!r.product || !r.variant) return "";
         const qty = Math.max(1, r.item.qty || 1);
         const title = r.item.title || r.product.title;
         const variants = itemVariants(r.product, r.item);
-        const check = r.required
+        // "Just this item": the other items aren't ticked; ticking one chooses the set.
+        const ticked = r.on && (!single || r.page);
+        const check = r.required && ticked
           ? `<span class="elx-bd__check is-fixed"><span class="elx-bd__box is-on" aria-hidden="true"></span></span>`
-          : `<label class="elx-bd__check"><input class="elx-bd__in" type="checkbox" data-set="${esc(r.item.id)}" data-f="s-${esc(r.item.id)}"${r.on ? " checked" : ""}${
+          : `<label class="elx-bd__check"><input class="elx-bd__in" type="checkbox" data-set="${esc(r.item.id)}" data-f="s-${esc(r.item.id)}"${ticked ? " checked" : ""}${
               r.variant.available ? "" : " disabled"
             }><span class="elx-bd__box" aria-hidden="true"></span><span class="elx-bd__sr">${esc(title)}</span></label>`;
         const unitPrices = { total: r.variant.price * qty, compare: Math.max(r.variant.price, r.variant.compare || 0) * qty };
-        const select = r.page && r.extra ? "" : this.select(variants, r.variant.id, `data-setv="${esc(r.item.id)}" data-f="sv-${esc(r.item.id)}"`, title);
+        const select = r.follows ? "" : this.select(variants, r.variant.id, `data-setv="${esc(r.item.id)}" data-f="sv-${esc(r.item.id)}"`, title);
         return `<div class="elx-bd__row${r.on ? " is-on" : ""}" data-part="${esc(r.item.id)}" data-k="s-${esc(r.item.id)}">${check}${this.img(
           r.variant.image || r.product.image || r.item.image?.url,
           "",
           52,
         )}<span class="elx-bd__body"><span class="elx-bd__name">${r.page ? `<span class="elx-bd__tag">${this.t("this_item")}</span> ` : ""}${esc(title)}${
           qty > 1 ? ` <span class="elx-bd__muted">× ${qty}</span>` : ""
-        }</span>${r.page && r.extra && r.variant.title !== "Default Title" ? `<span class="elx-bd__sub">${esc(r.variant.title)}</span>` : ""}${select}</span>${this.priceHtml(
+        }</span>${r.follows && r.variant.title !== "Default Title" ? `<span class="elx-bd__sub">${esc(r.variant.title)}</span>` : ""}${select}</span>${this.priceHtml(
           unitPrices,
         )}</div>`;
       })
       .join("");
     const sum = this.summary();
     const count = this.items().reduce((n, line) => n + line.quantity, 0);
-    const save = this.savingText(p);
-    const total = this.view.design.showTotal
+    const save = this.savingText({ saved: p.saved * this.times(), percent: p.percent });
+    const total = !this.offerOn()
+      ? this.totalHtml(sum)
+      : this.view.design.showTotal
       ? `<div class="elx-bd__total" data-part="total" data-k="total"><span class="elx-bd__tl">${this.t("total")}${
           save ? ` <span class="elx-bd__save">${save}</span>` : ""
         }</span><span class="elx-bd__tv">${sum.compare > sum.total && this.view.design.showCompareAt !== false ? `<s class="elx-bd__was"><span class="elx-bd__sr">${this.t("regular")} </span>${this.m(sum.compare)}</s>` : ""}<strong>${this.m(
           sum.total,
         )}</strong></span></div>`
       : "";
+    const vars = this.varsFor(p, p.units);
+    const choice = this.choiceHtml(p, this.env.tx.full_set, fill(this.env.tx.items, { n: p.units }), vars);
     const unavailable = rows.some((r) => r.on && r.required && r.variant && !r.variant.available);
     const label = unavailable ? this.env.tx.sold_out : fill(this.view.design.buttonLabel || this.env.tx.add_set, { n: count, qty: count, total: money(sum.total, this.env.money.format) });
     return [
-      `<div class="elx-bd__w" data-kind="set" data-k="w"><div class="elx-bd__rows" data-k="rows">${rowsHtml}</div>${this.addonsHtml()}${total}${this.buttonHtml(esc(label), sum.total, unavailable, true)}</div>`,
-      this.varsFor(p, p.units),
+      `<div class="elx-bd__w" data-kind="set" data-k="w"><div class="elx-bd__rows" data-k="rows">${rowsHtml}</div>${choice}${this.addonsHtml()}${total}${this.buttonHtml(esc(label), sum.total, unavailable)}</div>`,
+      vars,
     ];
   }
 
@@ -835,7 +957,8 @@ export class BundleWidget {
     const inCart = this.s.inCart && this.s.inCart.buy > 0 && need < bq ? `<p class="elx-bd__chip is-info" data-k="incart">${this.t("in_cart", { n: bq - need })}</p>` : "";
     const buyVariants = p.buy.variants;
     const fields: string[] = [];
-    if (buyVariants.length > 1)
+    // One item to buy: the theme's own picker already chooses its size or colour.
+    if (buyVariants.length > 1 && !(this.choice() && bq === 1))
       for (let i = 0; i < need; i++)
         fields.push(
           `<label class="elx-bd__field"><span class="elx-bd__flabel">${this.t("unit", { n: i + 1 })}</span>${this.select(buyVariants, this.s.units[i], `data-unit="${i}" data-f="u${i}"`, fill(this.env.tx.unit, { n: i + 1 }))}</label>`,
@@ -856,17 +979,20 @@ export class BundleWidget {
       );
     const picker = getChoice || fields.length ? `<div class="elx-bd__units" data-k="units">${getChoice}<div class="elx-bd__ugrid">${fields.join("")}</div></div>` : "";
     const sum = this.summary();
-    const save = this.savingText(p);
-    const total = this.view.design.showTotal
-      ? `<div class="elx-bd__total" data-part="total" data-k="total"><span class="elx-bd__tl">${this.t("total")} <span class="elx-bd__muted">· ${this.t("items", { n: p.units })}</span>${
+    const save = this.savingText({ saved: p.saved * this.times(), percent: p.percent });
+    const total = !this.offerOn()
+      ? this.totalHtml(sum)
+      : this.view.design.showTotal
+      ? `<div class="elx-bd__total" data-part="total" data-k="total"><span class="elx-bd__tl">${this.t("total")} <span class="elx-bd__muted">· ${this.t("items", { n: sum.units - this.addonItems().length })}</span>${
           save ? ` <span class="elx-bd__save">${save}</span>` : ""
         }</span><span class="elx-bd__tv">${sum.compare > sum.total && this.view.design.showCompareAt !== false ? `<s class="elx-bd__was"><span class="elx-bd__sr">${this.t("regular")} </span>${this.m(sum.compare)}</s>` : ""}<strong>${this.m(sum.total)}</strong></span></div>`
       : "";
     const soldOut = [...p.buyUnits, ...p.getUnits].some((v) => !v.available);
     const label = soldOut ? this.env.tx.sold_out : fill(this.view.design.buttonLabel || this.env.tx.add_set, { n: p.units, qty: p.units, total: money(sum.total, this.env.money.format) });
+    const choice = this.choiceHtml(p, `${fill(this.env.tx.buy, { n: bq })}, ${fill(this.env.tx.get, { n: gq })} · ${getWord}`, fill(this.env.tx.items, { n: p.units }), vars);
     const done = need === 0 && this.view.copy.done ? `<p class="elx-bd__done" data-k="done">${esc(fill(this.view.copy.done, vars))}</p>` : "";
     return [
-      `<div class="elx-bd__w" data-kind="bxgy" data-k="w">${offer}${inCart}${done}${picker}${this.addonsHtml()}${total}${this.buttonHtml(esc(label), sum.total, soldOut, true)}</div>`,
+      `<div class="elx-bd__w" data-kind="bxgy" data-k="w">${offer}${inCart}${done}${picker}${choice}${this.addonsHtml()}${total}${this.buttonHtml(esc(label), sum.total, soldOut)}</div>`,
       vars,
     ];
   }
@@ -961,7 +1087,7 @@ export class BundleWidget {
       count === 1 ? this.t("item") : this.t("items", { n: count })
     }</span>${save ? ` <span class="elx-bd__save">${save}</span>` : ""}</span><span class="elx-bd__tv">${sum.compare > sum.total && this.view.design.showCompareAt !== false ? `<s class="elx-bd__was"><span class="elx-bd__sr">${this.t("regular")} </span>${this.m(sum.compare)}</s>` : ""}<strong>${this.m(
       sum.total,
-    )}</strong></span></div>${this.buttonHtml(esc(label), sum.total, !ready, true).replace('class="elx-bd__btn', `class="elx-bd__btn${ready ? " is-ready" : ""}`)}</div>`;
+    )}</strong></span></div>${this.buttonHtml(esc(label), sum.total, !ready).replace('class="elx-bd__btn', `class="elx-bd__btn${ready ? " is-ready" : ""}`)}</div>`;
     return [`<div class="elx-bd__w" data-kind="box" data-k="w">${ladder}${tabs}${grid}${this.addonsHtml()}${summary}</div>`, vars];
   }
 }

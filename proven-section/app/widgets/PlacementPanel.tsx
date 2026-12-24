@@ -2,6 +2,7 @@ import { useState } from "react";
 import { PolarisField, Press } from "./SettingsForm";
 import type { PageKind } from "../sections/catalog";
 import { fitPageTypes } from "../sections/pages";
+import { DeviceSwitchCard } from "../components/DeviceSwitches";
 import { AddToThemeLink } from "../components/WidgetId";
 import {
   describePlacement,
@@ -119,7 +120,9 @@ export function PlacementPanel({
   savedPlace,
   code,
   themeLinks,
+  deviceSwitches,
 }: {
+  deviceSwitches: { id: string; name: string; on: string; testing: string };
   code: string;
   /** The placement as last saved (what the store uses now). */
   savedPlace: Placement;
@@ -225,6 +228,8 @@ export function PlacementPanel({
           )}
         </s-stack>
       </s-section>
+
+      <DeviceSwitchCard {...deviceSwitches} />
 
       {themeLinks.length > 0 && (
         <s-section heading="Add it to your theme">

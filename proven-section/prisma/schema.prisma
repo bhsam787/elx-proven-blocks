@@ -56,12 +56,15 @@ model Shop {
   widgets                 Widget[]
   widgetStats             WidgetDailyStat[]
   shopStats               ShopDailyStat[]
+  widgetDeviceStats       WidgetDeviceStat[]
+  shopDeviceStats         ShopDeviceStat[]
   orders                  AttributedOrder[]
   supportRequests         SupportRequest[]
   cartDrawers             CartDrawer[]
   bundles                 Bundle[]
   productContents         ProductContent[]
   productContentPublished ProductContentPublish[]
+  testResults             StoreTestResult[]
 }
 
 /// A configured section the merchant made in the app. The theme block shows
@@ -86,7 +89,11 @@ model Widget {
   /// On-store A/B holdout test: when on, `testSplit`% of visitors see it.
   testMode        Boolean          @default(false)
   testSplit       Int              @default(50)
+  /// Devices the test runs on: a `TestDevice` (app/utils/testDevice.ts), e.g. "all", "mobile", "tablet_desktop".
+  testDevice      String           @default("all")
   testStartedAt   DateTime?
+  /// Devices the section is on: any of m (phones), t (tablets), d (computers); "" = off everywhere.
+  devices         String           @default("mtd")
   createdAt       DateTime         @default(now())
   productContents ProductContent[]
   updatedAt       DateTime         @updatedAt
@@ -134,6 +141,8 @@ model WidgetDailyStat {
   addToCarts   Int      @default(0)
   orders       Int      @default(0)
   revenue      Decimal  @default(0) @db.Decimal(12, 2)
+  /// Sum of the squared order values: how sure a test's revenue lift is needs their spread.
+  revenueSq    Float    @default(0)
 
   @@unique([shopId, widgetCode, day, variant])
   @@index([shopId, day])
@@ -160,6 +169,44 @@ model ShopDailyStat {
   currency     String?
 
   @@unique([shopId, day])
+}
+
+/// WidgetDailyStat split by the shopper's device ("mobile" | "tablet" | "desktop"), written next to it.
+/// WidgetDailyStat keeps the totals, also of days before devices were tracked.
+model WidgetDeviceStat {
+  id           String   @id @default(cuid())
+  shopId       String
+  shop         Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  widgetCode   String
+  type         String
+  day          DateTime @db.Date
+  variant      String   @default("all")
+  device       String
+  views        Int      @default(0)
+  interactions Int      @default(0)
+  addToCarts   Int      @default(0)
+  orders       Int      @default(0)
+  revenue      Decimal  @default(0) @db.Decimal(12, 2)
+
+  @@unique([shopId, widgetCode, day, variant, device])
+  @@index([shopId, day])
+}
+
+/// ShopDailyStat split by device.
+model ShopDeviceStat {
+  id           String   @id @default(cuid())
+  shopId       String
+  shop         Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  day          DateTime @db.Date
+  device       String
+  visitors     Int      @default(0)
+  seenVisitors Int      @default(0)
+  orders       Int      @default(0)
+  revenue      Decimal  @default(0) @db.Decimal(12, 2)
+  seenOrders   Int      @default(0)
+  seenRevenue  Decimal  @default(0) @db.Decimal(12, 2)
+
+  @@unique([shopId, day, device])
 }
 
 /// Order ids already counted (dedupe). Rows older than 60 days are pruned.
@@ -231,23 +278,24 @@ model CartDrawerVersion {
 /// "ELX Bundles" automatic discount's config (Function). Read and written with
 /// raw SQL in bundles.server.ts (works with a stale Prisma client).
 model Bundle {
-  id          String            @id @default(cuid())
+  id          String             @id @default(cuid())
   shopId      String
-  shop        Shop              @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  shop        Shop               @relation(fields: [shopId], references: [id], onDelete: Cascade)
   /// "BND-4K2P": the `_elx_b` line attribute and the storefront block's ID.
   code        String
   name        String
   /// tiers | set | bxgy | box
   kind        String
   /// draft | active | paused | scheduled
-  status      String            @default("draft")
+  status      String             @default("draft")
   draft       Json
   published   Json?
   publishedAt DateTime?
   template    String?
-  createdAt   DateTime          @default(now())
-  updatedAt   DateTime          @updatedAt
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
   stats       BundleDailyStat[]
+  deviceStats BundleDeviceStat[]
 
   @@unique([shopId, code])
   @@index([shopId, updatedAt])
@@ -269,6 +317,25 @@ model BundleDailyStat {
   units    Int      @default(0)
 
   @@unique([bundleId, day, variant])
+  @@index([day])
+}
+
+/// BundleDailyStat split by device.
+model BundleDeviceStat {
+  id       String   @id @default(cuid())
+  bundleId String
+  bundle   Bundle   @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  day      DateTime @db.Date
+  variant  String   @default("main")
+  device   String
+  views    Int      @default(0)
+  selects  Int      @default(0)
+  adds     Int      @default(0)
+  orders   Int      @default(0)
+  revenue  Int      @default(0)
+  units    Int      @default(0)
+
+  @@unique([bundleId, day, variant, device])
   @@index([day])
 }
 
@@ -309,4 +376,54 @@ model ProductContentPublish {
   updatedAt DateTime @default(now())
 
   @@id([shopId, productId])
+}
+
+/// The final result of every ended A/B test (won, lost or undecided): the
+/// section and its daily counters can change or go, this stays until the shop's
+/// data is deleted. No names, products or customer data. One row per test run.
+/// Raw SQL in app/services/test-results.server.ts.
+model StoreTestResult {
+  id                String   @id @default(cuid())
+  shopId            String
+  shop              Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  /// "section" (shown vs hidden) | "bundle" (best other version vs the main offer).
+  kind              String
+  /// Widget or Bundle id; the row may be gone.
+  refId             String
+  /// Section type, or bundle kind (tiers | set | bxgy | box).
+  type              String
+  /// The section's layout (settings.look).
+  layout            String?
+  /// A `TestDevice` (app/utils/testDevice.ts).
+  device            String   @default("all")
+  /// Page types the section was limited to, comma separated; "" = wherever it was placed.
+  pages             String   @default("")
+  startedAt         DateTime
+  endedAt           DateTime
+  /// % of shoppers who got the section / the other version.
+  split             Int
+  showVisitors      Int
+  holdVisitors      Int
+  showOrders        Int
+  holdOrders        Int
+  /// Shop currency, major units.
+  showRevenue       Decimal  @db.Decimal(14, 2)
+  holdRevenue       Decimal  @db.Decimal(14, 2)
+  currency          String?
+  /// Relative, 0.12 = +12%; null without a baseline.
+  conversionLift    Float?
+  revenueLift       Float?
+  /// P(the section or other version converts better), 0..1.
+  confidence        Float?
+  /// The same for revenue per visitor; null when it can't be judged.
+  revenueConfidence Float?
+  /// winning | losing | no_difference | too_early
+  outcome           String
+  /// A development store: never counts in any proof.
+  isTestStore       Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @default(now())
+
+  @@unique([shopId, kind, refId, startedAt])
+  @@index([kind, isTestStore])
 }

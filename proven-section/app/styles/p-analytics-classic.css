@@ -2709,3 +2709,62 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: 20px;
 }
+
+/* A/B test details page: set-up form while the test is off. */
+.pv-an-classic .pv-abd__setup { display: grid; gap: 18px; }
+.pv-an-classic .pv-abd__setup fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.pv-an-classic .pv-abd__setup legend { margin: 0 0 8px; padding: 0; color: #303030; font-size: 13.5px; font-weight: 600; }
+.pv-an-classic .pv-abd__setup .pv-abd__note { margin: 0; }
+.pv-an-classic .pv-abd__setup .pv-abd__options + .pv-abd__note { margin-top: 10px; }
+.pv-an-classic .pv-abd__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 10px; }
+.pv-an-classic .pv-abd__options label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: center; padding: 12px 14px; border: 1px solid #e3e3e3; border-radius: 12px; background: #fff; cursor: pointer; }
+.pv-an-classic .pv-abd__options label:hover { border-color: #b5b5b5; }
+.pv-an-classic .pv-abd__options label:has(input:checked) { border-color: #303030; box-shadow: inset 0 0 0 1px #303030; background: #fafafa; }
+.pv-an-classic .pv-abd__options label:has(input:focus-visible) { outline: 2px solid #005bd3; outline-offset: 2px; }
+.pv-an-classic .pv-abd__options input { width: 16px; height: 16px; margin: 0; accent-color: #303030; }
+.pv-an-classic .pv-abd__options b { color: #303030; font-size: 14px; }
+.pv-an-classic .pv-abd__options small { grid-column: 2; color: #616161; font-size: 12.5px; }
+
+/* ---------- By device ---------- */
+.pv-an-classic .pv-dev-pick a { display: inline-flex; align-items: center; gap: 6px; }
+.pv-an-classic .pv-dev { display: grid; }
+.pv-an-classic .pv-dev__row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.7fr) repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: 14px;
+  padding: 12px 10px;
+  border-top: 1px solid #f1f1f1;
+  border-radius: 10px;
+  color: #303030;
+  font-size: 13.5px;
+  text-decoration: none;
+}
+.pv-an-classic .pv-dev--test .pv-dev__row { grid-template-columns: minmax(120px, 0.8fr) repeat(var(--n), minmax(0, 1fr)); }
+.pv-an-classic .pv-dev__row--head { padding-block: 6px; border-top: 0; color: #616161; font-size: 12px; font-weight: 600; }
+.pv-an-classic a.pv-dev__row:hover { background: #f7f7f7; }
+.pv-an-classic a.pv-dev__row.is-on { background: #fcf5f3; box-shadow: inset 0 0 0 1px #ffd2c1; }
+.pv-an-classic .pv-dev__row small { display: block; color: #616161; font-size: 12px; }
+.pv-an-classic .pv-dev__name { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pv-an-classic .pv-dev__name > span { flex: 1; min-width: 0; }
+.pv-an-classic .pv-dev__name b { font-weight: 600; }
+.pv-an-classic .pv-dev__bar { display: block; height: 6px; margin-top: 6px; overflow: hidden; border-radius: 99px; background: #f1f1f1; }
+.pv-an-classic .pv-dev__bar i { display: block; height: 100%; border-radius: inherit; background: #fc4c02; }
+.pv-an-classic .pv-dev__note { margin: 12px 0 0; color: #616161; font-size: 12.5px; }
+@media (max-width: 760px) {
+  .pv-an-classic .pv-dev__row--head { display: none; }
+  .pv-an-classic .pv-dev__row,
+  .pv-an-classic .pv-dev--test .pv-dev__row { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 10px 14px; }
+  .pv-an-classic .pv-dev__name { grid-column: 1 / -1; }
+  .pv-an-classic .pv-dev__row [data-label]::before { content: attr(data-label); display: block; color: #616161; font-size: 11.5px; }
+}
+@media (max-width: 560px) {
+  .pv-an-classic .pv-dev-pick { display: flex; width: 100%; }
+  .pv-an-classic .pv-dev-pick a { flex: 1; justify-content: center; padding-inline: 4px; font-size: 12px; }
+  .pv-an-classic .pv-dev-pick svg { display: none; }
+}
+.pv-an-classic .pv-abd__options label { align-content: start; }
+.pv-an-classic .pv-abd__options--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .pv-an-classic .pv-abd__options--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,9 +1,10 @@
 /** Analytics → Bundles: how each bundle sells (always on, no test needed). */
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { BundleAnalyticsData, BundleNumbers } from "../services/bundle-analytics.server";
 import type { DailyPoint } from "../services/analytics.server";
 import { KIND_INFO } from "../bundles/lib";
+import { DEVICES, type DeviceFilter } from "../utils/device";
 import { sum, type StatTotals } from "../bundles/stats";
 import { ElxBotStage, type ElxBotLine } from "./ElxBot";
 import { Icon } from "./Icon";
@@ -57,7 +58,20 @@ function botLines(bundles: BundleNumbers[], totals: StatTotals, previous: StatTo
   return lines;
 }
 
-export function BundlesDashboard({ data, days, range }: { data: BundleAnalyticsData; days: number; range: string }) {
+export function BundlesDashboard({
+  data,
+  days,
+  range,
+  device,
+  devices,
+}: {
+  data: BundleAnalyticsData;
+  days: number;
+  range: string;
+  device: DeviceFilter;
+  /** The "By device" card. */
+  devices: ReactNode;
+}) {
   const { bundles, currency } = data;
   const totals = useMemo(() => sum(bundles.map((bundle) => bundle.totals)), [bundles]);
   const previous = useMemo(() => sum(bundles.map((bundle) => bundle.previous)), [bundles]);
@@ -94,7 +108,7 @@ export function BundlesDashboard({ data, days, range }: { data: BundleAnalyticsD
           <div className="pv-an-hero__copy">
             <span className="pv-hero2__hello">
               <i aria-hidden="true" />
-              Last {days} days
+              Last {days} days{device === "all" ? "" : ` · ${DEVICES.find((one) => one.id === device)?.label} only`}
             </span>
             <h2 id="pv-an-bundles-title" className="pv-an-hero__title">
               {totals.revenue > 0 ? (
@@ -135,7 +149,9 @@ export function BundlesDashboard({ data, days, range }: { data: BundleAnalyticsD
         <TrendChart series={series} markers={[]} currency={currency} rangeDays={days} subject="orders with a bundle" />
       </s-section>
 
-      <BundleTable bundles={bundles} currency={currency} days={days} range={range} />
+      {devices}
+
+      <BundleTable bundles={bundles} currency={currency} days={days} range={range} device={device} />
 
       <Link to="/app/analytics?view=tests" className="pv-an-cta" preventScrollReset>
         <span className="pv-an-cta__icon">
@@ -162,14 +178,15 @@ const COLUMNS: { key: SortKey; label: string; tip: string }[] = [
 ];
 const PER_PAGE = 10;
 
-function BundleTable({ bundles, currency, days, range }: { bundles: BundleNumbers[]; currency: string; days: number; range: string }) {
+function BundleTable({ bundles, currency, days, range, device }: { bundles: BundleNumbers[]; currency: string; days: number; range: string; device: DeviceFilter }) {
   const [sort, setSort] = useState<SortKey>("revenue");
   const [page, setPage] = useState(1);
   const sortBy = (key: SortKey) => {
     setSort(key);
     setPage(1);
   };
-  const to = (id: string) => `/app/analytics/bundle/${id}${range === "30d" ? "" : `?range=${range}`}`;
+  const query = new URLSearchParams({ ...(range === "30d" ? {} : { range }), ...(device === "all" ? {} : { device }) }).toString();
+  const to = (id: string) => `/app/analytics/bundle/${id}${query ? `?${query}` : ""}`;
   const rows = bundles
     .map((bundle) => {
       const t = bundle.totals;

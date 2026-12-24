@@ -58,7 +58,7 @@ export function defaultBundle(kind: BundleKind): Bundle {
         // The set's deal: one tier (qty 1 = one full set). `Bundle.deal` also works and wins.
         tiers: [tier("set", 1, 10, "The set")],
         copy: { heading: "Complete the set", subheading: "Save {saved} when you buy them together" },
-        design: { ...base.design, layout: "list", addButton: "own", buttonLabel: "Add set to cart" },
+        design: { ...base.design, layout: "list", buttonLabel: "Add set to cart" },
       };
     case "bxgy":
       return {

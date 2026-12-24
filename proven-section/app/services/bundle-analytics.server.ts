@@ -1,6 +1,7 @@
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import type { DailyPoint } from "./analytics.server";
 import type { BundleKind } from "../../packages/bundle-core/src/types";
+import type { DeviceFilter } from "../utils/device";
 import { byDay, sum, type StatTotals } from "../bundles/stats";
 import { previewPool } from "../bundles/products.server";
 import { bundleStats, listBundles } from "./bundles.server";
@@ -23,14 +24,13 @@ export interface BundleAnalyticsData {
 }
 
 /** Every bundle's numbers for the last `days` days (Analytics → Bundles). */
-export async function bundleAnalytics(admin: AdminApiContext, shop: string, shopId: string, days: number, onlyId?: string): Promise<BundleAnalyticsData> {
+export async function bundleAnalytics(admin: AdminApiContext, shop: string, shopId: string, days: number, device: DeviceFilter = "all"): Promise<BundleAnalyticsData> {
   const [rows, stats, { currency }] = await Promise.all([
     listBundles(shopId),
-    bundleStats(shopId, { bundleIds: onlyId ? [onlyId] : undefined, days: days * 2 }),
+    bundleStats(shopId, { days: days * 2, device }),
     previewPool(admin, shop),
   ]);
   const bundles = rows
-    .filter((row) => !onlyId || row.id === onlyId)
     .map(({ id, code, name, kind, status }): BundleNumbers => {
       const all = byDay(stats[id]?.daily ?? [], days * 2);
       const now = all.slice(-days);

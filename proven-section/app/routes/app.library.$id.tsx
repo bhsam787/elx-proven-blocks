@@ -16,10 +16,9 @@ import { findSection, goalLabel, isPopular, isRetired } from "../sections/catalo
 import { pagesText } from "../sections/pages";
 import {
   isEarlyEvidence,
-  libraryEntries,
   pct,
-  proofFor,
 } from "../sections/proof";
+import { loadProof } from "../services/store-proof.server";
 import {
   ClassicEarlyEvidenceChip as EarlyEvidenceChip,
   ClassicProofPanel as ProofPanel,
@@ -37,10 +36,11 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   // Retired (Bundle picker): Bundles replaces it, so its old page goes there.
   if (isRetired(section.id)) throw redirect("/app/bundles");
   const { session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
+  const [shop, proven] = await Promise.all([shopWithWidgets(session.shop), loadProof()]);
   const context = showcaseContext();
-  const entry = libraryEntries().find((item) => item.id === section.id)!;
-  const related = libraryEntries()
+  const entries = proven.libraryEntries();
+  const entry = entries.find((item) => item.id === section.id)!;
+  const related = entries
     .filter((item) => item.goal === section.goal && item.id !== section.id)
     .slice(0, 3)
     .map((item) => ({
@@ -52,7 +52,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   return {
     section,
     trending: entry.trending,
-    proof: proofFor(section.id),
+    proof: entry.proof,
     preview: await sectionPreview(section.id, context, { interactive: true }),
     widgets: shop.widgets
       .filter((widget) => widget.type === section.id)
@@ -237,7 +237,10 @@ export default function SectionDetail() {
                 <section className="pv-panel">
                   <h2 className="pv-panel__title">Winning tests behind it</h2>
                   <p className="pv-panel__sub">
-                    A selection, one per industry. Brand names are kept private.{" "}
+                    {proof.storeWins
+                      ? `A selection of our own tests, one per industry. ${proof.storeWins} more ${proof.storeWins === 1 ? "win comes" : "wins come"} from stores using this app.`
+                      : "A selection, one per industry."}{" "}
+                    Brand names are kept private.{" "}
                     <Link
                       to={`/app/tests?section=${section.id}`}
                       className="pv-link"

@@ -9,7 +9,7 @@ import { effective, isLive, type Payload, type Product } from "./model";
 import { fromBlock } from "./normalize";
 import { injectCss } from "./styles";
 import { texts } from "./text";
-import { addToCart, cartUnits, linkThemeForm, loadProducts, nearButton, productForm, win } from "./theme";
+import { addToCart, cartUnits, linkThemeForm, loadProducts, nearButton, formQty, productForm, themeButtonVars, win } from "./theme";
 import { BundleWidget, designVars } from "./widget";
 import type { CompiledBundle } from "../../bundle-core/src/types";
 
@@ -61,9 +61,15 @@ function assign(b: CompiledBundle): string {
   return pick;
 }
 
+/** m = phone, t = tablet, d = computer (the same rule as blocks/proven-section.liquid). */
+function device() {
+  if (Math.min(screen.width, screen.height) < 600) return "m";
+  return matchMedia("(pointer:coarse)").matches ? "t" : "d";
+}
+
 function publish(data: Record<string, unknown>) {
   try {
-    win().Shopify?.analytics?.publish?.("elx_bundle", data);
+    win().Shopify?.analytics?.publish?.("elx_bundle", { ...data, device: device() });
   } catch {
     /* analytics must never break the page */
   }
@@ -167,16 +173,20 @@ function mount(el: HTMLElement) {
   host.className = "elx-bd__root";
   el.appendChild(host);
 
-  const form = view.kind === "tiers" && view.design.addButton === "theme" ? productForm() : null;
-  // Too far from the theme's button: the widget shows its own (it still follows the page's variant).
+  for (const [name, value] of Object.entries(themeButtonVars(Boolean(view.design.accent)))) el.style.setProperty(name, value);
+
+  // The theme's own button adds the offer wherever the page has one; without it (home, landing pages) the widget shows its own.
+  const form = view.kind !== "box" && view.design.addButton === "theme" && page ? productForm(page) : null;
+  // Too far from that button: nothing bigger is chosen for the shopper, and a link leads to it.
   const near = nearButton(el, form);
   let widget: BundleWidget | null = null;
   const theme = form
     ? linkThemeForm(form, {
         variant: (id) => widget?.setBase(id),
-        qty: (n) => near && widget?.setQty(n),
-        submit: () => near && Boolean(widget?.needsOwnAdd()),
+        qty: (n) => widget?.setQty(n),
+        submit: () => Boolean(widget?.needsOwnAdd()),
         add: () => void widget?.add(),
+        added: () => widget?.themeAdded(),
       })
     : null;
   const rate = Number(win().Shopify?.currency?.rate) || 1;
@@ -185,8 +195,9 @@ function mount(el: HTMLElement) {
     money: { format: data.mf || "${{amount}}", rate },
     tx: texts(data.tx),
     variant,
-    preselect: true,
-    theme: near ? theme : null,
+    preselect: !form || near,
+    theme,
+    far: Boolean(form) && !near,
     add: (items) => addToCart(items),
     load: (ids) => loadProducts(handlesOf(b), ids),
     inCart: (c, ids) => cartUnits(c, ids),
@@ -197,8 +208,9 @@ function mount(el: HTMLElement) {
     el.hidden = true;
     return;
   }
-  // Theme editor only: say how to get the theme's own button back.
-  if (editor && form && !near) {
+  if (form && view.kind !== "tiers") widget.setQty(formQty(form));
+  // Theme editor only: the block belongs next to the theme's button.
+  if (editor && form && !near && widget.usesTheme()) {
     const tip = document.createElement("p");
     tip.className = "elx-bd__sub";
     tip.textContent = texts(data.tx).move_block;

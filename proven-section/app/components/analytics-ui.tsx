@@ -1006,7 +1006,7 @@ export function insightsOf(
       icon: "split",
       title: `Prove ${untested.name} works`,
       text: "It has enough shoppers for an A/B test, the only way to know the section itself made the difference.",
-      href: `/app/ab-tests?focus=${untested.id}`,
+      href: `/app/ab-tests/${untested.id}`,
       cta: "Start a test",
     });
   return out.slice(0, 4);

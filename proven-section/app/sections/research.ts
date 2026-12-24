@@ -42,12 +42,20 @@ export const LEVEL_NOTE: Record<EvidenceLevel, string> = {
   popular: "A merchant favourite. No published test proves it lifts sales yet.",
 };
 
+/** A popular section a store has won an A/B test with (none of our own tests cover it). */
+export const storeWinsText = (wins: number) => `won ${wins === 1 ? "an A/B test on a store" : `A/B tests on ${wins} stores`} using this app`;
+/** The level's note; "no published test" is no longer the whole story once a store has won with it. */
+export const levelNote = (level: EvidenceLevel, won = false) =>
+  won && level === "popular" ? "A merchant favourite. No published research yet, but it has won on stores using this app." : LEVEL_NOTE[level];
+
 export function researchFor(id: string): Research | null {
   return data.sections[id] ?? null;
 }
 
 export interface PopularEntry extends SectionDef {
   research: Research;
+  /** Stores using the app that won an A/B test with it. */
+  storeWins?: number;
 }
 
 /** The popular sections with their research, in catalog order. */

@@ -410,7 +410,7 @@ const color = (v: unknown) => {
   return s && COLOR.test(s) ? s : undefined;
 };
 
-function cleanDesign(v: unknown): BundleDesign {
+function cleanDesign(v: unknown, kind: BundleKind): BundleDesign {
   const o = obj(v);
   const d: BundleDesign = {
     layout: oneOf(o.layout, ["cards", "list", "grid", "compact"] as const, DEFAULT_DESIGN.layout),
@@ -419,8 +419,10 @@ function cleanDesign(v: unknown): BundleDesign {
     showCompareAt: o.showCompareAt === undefined ? DEFAULT_DESIGN.showCompareAt : bool(o.showCompareAt),
     showImages: o.showImages === undefined ? DEFAULT_DESIGN.showImages : bool(o.showImages),
     showTotal: o.showTotal === undefined ? DEFAULT_DESIGN.showTotal : bool(o.showTotal),
-    addButton: oneOf(o.addButton, ["theme", "own"] as const, "theme"),
+    // A box always has its own button. "own" on a set or Buy X get Y only counts when the merchant chose it.
+    addButton: kind === "box" ? "own" : kind !== "tiers" && !bool(o.ownPicked) ? "theme" : oneOf(o.addButton, ["theme", "own"] as const, "theme"),
   };
+  if (d.addButton === "own" && (kind === "set" || kind === "bxgy")) d.ownPicked = true;
   for (const key of ["accent", "text", "background", "cardBackground", "selectedBackground", "border"] as const) {
     const c = color(o[key]);
     if (c) d[key] = c;
@@ -468,7 +470,7 @@ function cleanStyle(v: unknown): BundleStyle | undefined {
 function cleanCopy(v: unknown): BundleCopy {
   const o = obj(v);
   const c: BundleCopy = {};
-  for (const key of ["heading", "subheading", "progress", "done", "button", "unit"] as const) {
+  for (const key of ["heading", "subheading", "progress", "done", "button", "unit", "single", "full"] as const) {
     const s = opt(o[key], 240);
     if (s) c[key] = s;
   }
@@ -526,7 +528,7 @@ function cleanTest(v: unknown, kind: BundleKind): BundleTest | undefined {
         const box = obj(p.box);
         patch.box = { steps: cleanSteps(box.steps), tiers: cleanTiers(box.tiers, "b") };
       }
-      if (p.design) patch.design = cleanDesign(p.design);
+      if (p.design) patch.design = cleanDesign(p.design, kind);
       if (p.copy) patch.copy = cleanCopy(p.copy);
       return {
         id: cleanId(vo.id, "v", used, i),
@@ -571,7 +573,7 @@ export function cleanBundle(input: unknown): Bundle {
         shipping: combines.shipping === undefined ? base.rules.combinesWith.shipping : bool(combines.shipping),
       },
     },
-    design: o.design ? cleanDesign(o.design) : base.design,
+    design: o.design ? cleanDesign(o.design, kind) : base.design,
     copy: o.copy ? cleanCopy(o.copy) : base.copy,
   };
   const resolved = ids(target.resolvedProductIds, 2000);

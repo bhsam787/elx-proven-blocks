@@ -4,6 +4,9 @@ import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { isRange } from "../services/analytics.server";
+import { bundleDevices } from "../services/device-stats.server";
+import { DEVICES, deviceFilterOf } from "../utils/device";
+import { DeviceCard, DevicePicker } from "../components/DeviceReport";
 import { bundleAnalytics } from "../services/bundle-analytics.server";
 import { bundleTests, liveReach } from "../services/bundles.server";
 import { bundleBlockPlacement } from "../services/theme-placement.server";
@@ -25,16 +28,19 @@ const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
   const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop }, select: { id: true } });
-  const raw = new URL(request.url).searchParams.get("range");
+  const search = new URL(request.url).searchParams;
+  const raw = search.get("range");
+  const device = deviceFilterOf(search.get("device"));
   const range = isRange(raw) ? raw : "30d";
   const days = RANGES.find((item) => item.id === range)?.days ?? 30;
   const id = params.bundleId ?? "";
-  const [{ bundles, currency }, tests, reach, placement] = await Promise.all([
+  const [{ bundles, currency }, tests, reach, placement, devices] = await Promise.all([
     // All bundles: this one is compared with the others.
-    bundleAnalytics(admin, session.shop, shop.id, days),
+    bundleAnalytics(admin, session.shop, shop.id, days, device),
     bundleTests(shop.id, id).catch(() => []),
     liveReach(admin, shop.id).catch(() => []),
     bundleBlockPlacement(admin),
+    bundleDevices(shop.id, days, id).catch(() => null),
   ]);
   const bundle = bundles.find((one) => one.id === id);
   if (!bundle) throw new Response("Bundle not found", { status: 404 });
@@ -44,6 +50,8 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const own = pages.filter((page) => !before.has(page));
   return {
     range,
+    device,
+    devices,
     days,
     currency,
     bundle,
@@ -56,7 +64,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
 };
 
 export default function BundleAnalyticsDetail() {
-  const { range, days, currency, bundle, others, test, placed, blockUrl, viewUrl } = useLoaderData<typeof loader>();
+  const { range, device, devices, days, currency, bundle, others, test, placed, blockUrl, viewUrl } = useLoaderData<typeof loader>();
   const loading = useNavigation().state === "loading";
   const result = test && summarize(test);
   const { totals } = bundle;
@@ -68,6 +76,12 @@ export default function BundleAnalyticsDetail() {
   const perOther = others.views ? others.revenue / 100 / others.views : 0;
   const comparable = Math.min(totals.views, others.views) >= ENOUGH_SHOPPERS;
   const scale = Math.max(perShopper, perOther) || 1;
+  const href = (next: Record<string, string | null>) => {
+    const query = new URLSearchParams();
+    const now = { range: range === "30d" ? null : range, device: device === "all" ? null : device, ...next };
+    for (const [key, value] of Object.entries(now)) if (value) query.set(key, value);
+    return `/app/analytics/bundle/${bundle.id}${query.size ? `?${query}` : ""}`;
+  };
   return (
     <s-page {...CLASSIC} heading={bundle.name} inlineSize="large">
       <s-link slot="breadcrumb-actions" href="/app/analytics?view=bundles">
@@ -94,11 +108,13 @@ export default function BundleAnalyticsDetail() {
               <h2 className="pv-an-bar__title">{bundle.name}</h2>
             </div>
           </div>
+          <div className="pv-an-bar__tools">
+          <DevicePicker device={device} href={href} />
           <nav className="pv-an-range" aria-label="Period">
             {RANGES.map((item) => (
               <Link
                 key={item.id}
-                to={`/app/analytics/bundle/${bundle.id}${item.id === "30d" ? "" : `?range=${item.id}`}`}
+                to={href({ range: item.id === "30d" ? null : item.id })}
                 className={item.id === range ? "is-on" : undefined}
                 aria-current={item.id === range ? "true" : undefined}
                 preventScrollReset
@@ -107,13 +123,14 @@ export default function BundleAnalyticsDetail() {
               </Link>
             ))}
           </nav>
+          </div>
         </div>
 
         <section className={`pv-abd__verdict is-${health.tone}`}>
           <span className={`pv-an-verdict is-${health.tone}`}>{health.label}</span>
           <p>{health.text}</p>
           <small>
-            Last {days} days · {num(totals.views)} {totals.views === 1 ? "shopper" : "shoppers"} saw it
+            Last {days} days{device === "all" ? "" : ` · ${DEVICES.find((one) => one.id === device)?.label} only`} · {num(totals.views)} {totals.views === 1 ? "shopper" : "shoppers"} saw it
           </small>
           {viewUrl && (
             <div className="pv-ab-preview">
@@ -124,9 +141,12 @@ export default function BundleAnalyticsDetail() {
           )}
         </section>
 
-        <NextSteps plan={health.plan} fields={{}} />
+        {/* What to do next follows from all shoppers, not from one device. */}
+        {device === "all" && <NextSteps plan={health.plan} fields={{}} />}
 
         <BundleKpis totals={totals} previous={bundle.previous} currency={currency} days={days} card />
+
+        {devices && <DeviceCard report={devices} device={device} href={href} currency={currency} used="Added" from={bundle.series[0]?.day} />}
 
         <div className={comparable ? "pv-abd__pair" : undefined}>
           <BundleFunnel totals={totals} />
