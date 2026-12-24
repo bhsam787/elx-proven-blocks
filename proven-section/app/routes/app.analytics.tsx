@@ -18,6 +18,9 @@ import {
   type Range,
   type WidgetStats,
 } from "../services/analytics.server";
+import { bundleTestsWithMoney } from "../services/bundle-tests.server";
+import { BundleTests } from "../components/BundleTests";
+import { summarize, type BundleTestInfo } from "../bundles/testResults";
 import { findSection } from "../sections/catalog";
 import { Icon } from "../components/Icon";
 import { MetricExplainer, SORT_EVENT } from "../components/MetricExplainerClassic";
@@ -57,7 +60,7 @@ const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
  * never proof of cause; that's what the A/B tests page is for.
  */
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-  const { session } = await authenticate.admin(request);
+  const { admin, session } = await authenticate.admin(request);
   const shop = await shopWithWidgets(session.shop);
   const params = new URL(request.url).searchParams;
   const raw = params.get("range");
@@ -77,6 +80,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   });
   let summary: AnalyticsSummary | null = null;
   let failed = false;
+  const bundlesReady = bundleTestsWithMoney(admin, session.shop, shop.id);
   try {
     summary = await getAnalyticsSummary(shop.id, range);
   } catch (error) {
@@ -92,6 +96,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     widgetCount: infos.length,
     pixel: summary?.pixel ?? "active",
     summary,
+    bundles: await bundlesReady,
   };
 };
 
@@ -152,7 +157,7 @@ function botLines(
 /* ---------- Page ---------- */
 
 export default function Analytics() {
-  const { range, view, failed, summary, pixel, widgetCount } =
+  const { range, view, failed, summary, pixel, widgetCount, bundles } =
     useLoaderData<typeof loader>();
   const navigation = useNavigation();
   const [params] = useSearchParams();
@@ -206,7 +211,7 @@ export default function Analytics() {
           </div>
         </div>
 
-        {summary && <ViewTabs view={view} summary={summary} href={href} />}
+        {summary && <ViewTabs view={view} summary={summary} bundleTests={bundles.tests} href={href} />}
 
         {failed && (
           <s-banner tone="critical" heading="Your numbers couldn't load">
@@ -231,7 +236,7 @@ export default function Analytics() {
 
         {summary && !failed ? (
           view === "tests" ? (
-            <TestsDashboard summary={summary} days={days} />
+            <TestsDashboard summary={summary} days={days} bundles={bundles} />
           ) : (
             <Dashboard
               summary={summary}
@@ -253,14 +258,20 @@ export default function Analytics() {
 function ViewTabs({
   view,
   summary,
+  bundleTests,
   href,
 }: {
   view: "performance" | "tests";
   summary: AnalyticsSummary;
+  bundleTests: BundleTestInfo[];
   href: (next: Record<string, string | null>) => string;
 }) {
   const running = summary.widgets.filter((w) => w.test.status !== "off");
-  const winners = running.filter((w) => statusOf(w.test) === "winning").length;
+  const bundlesOn = bundleTests.filter((test) => test.status === "running");
+  const count = running.length + bundlesOn.length;
+  const winners =
+    running.filter((w) => statusOf(w.test) === "winning").length +
+    bundlesOn.filter((test) => summarize(test).tone === "win").length;
   const tabs = [
     {
       id: "performance" as const,
@@ -272,9 +283,9 @@ function ViewTabs({
       id: "tests" as const,
       icon: "flask",
       label: "A/B test results",
-      sub: running.length
-        ? `${running.length} running · ${winners} ${winners === 1 ? "winner" : "winners"}`
-        : "Proof a section causes sales",
+      sub: count
+        ? `${count} running · ${winners} ${winners === 1 ? "winner" : "winners"}`
+        : "Sections and bundles",
     },
   ];
   return (
@@ -535,10 +546,22 @@ function testBotLines(
   rows: TestRowData[],
   untested: WidgetStats[],
   extraOrders: number,
+  bundlesOn: number,
 ): ElxBotLine[] {
   const winners = rows.filter((r) => r.status === "winning");
   const losers = rows.filter((r) => r.status === "losing");
   const early = rows.filter((r) => r.status === "too_early");
+  if (rows.length === 0 && bundlesOn > 0)
+    return [
+      {
+        text: `You have ${bundlesOn} bundle ${bundlesOn === 1 ? "test" : "tests"} running. I'm keeping score below.`,
+        pose: "wave",
+      },
+      {
+        text: "Your sections can be tested too. Start with the busiest one.",
+        pose: "point",
+      },
+    ];
   if (rows.length === 0)
     return [
       {
@@ -552,7 +575,7 @@ function testBotLines(
     ];
   const lines: ElxBotLine[] = [
     {
-      text: `You have ${rows.length} ${rows.length === 1 ? "test" : "tests"} running. I'm keeping score.`,
+      text: `You have ${rows.length + bundlesOn} ${rows.length + bundlesOn === 1 ? "test" : "tests"} running. I'm keeping score.`,
       pose: "wave",
     },
   ];
@@ -643,9 +666,11 @@ function testInsights(rows: TestRowData[], untested: WidgetStats[]): Insight[] {
 function TestsDashboard({
   summary,
   days,
+  bundles,
 }: {
   summary: AnalyticsSummary;
   days: number;
+  bundles: { tests: BundleTestInfo[]; moneyFormat: string; currency: string };
 }) {
   const { currency, totals } = summary;
   const rows: TestRowData[] = summary.widgets
@@ -682,6 +707,7 @@ function TestsDashboard({
   );
   const aov = totals.orders ? totals.revenue / totals.orders : 0;
   const best = winners[0]?.widget;
+  const bundlesOn = bundles.tests.filter((test) => test.status === "running").length;
   const [trendTest, setTrendTest] = useState<string | null>(null);
 
   return (
@@ -700,7 +726,7 @@ function TestsDashboard({
                   {winners.length === 1 ? "section is" : "sections are"} proven
                   to bring <span>+{percent(avgLift)} more orders</span>
                 </>
-              ) : rows.length > 0 ? (
+              ) : rows.length + bundlesOn > 0 ? (
                 <>
                   Your tests are <span>running</span>
                 </>
@@ -712,9 +738,9 @@ function TestsDashboard({
             </h2>
             <p className="pv-an-hero__lead">
               {rows.length
-                ? `${rows.length} ${rows.length === 1 ? "test" : "tests"} running, ${untested.length} ${untested.length === 1 ? "section" : "sections"} not tested yet. `
+                ? `${rows.length} section ${rows.length === 1 ? "test" : "tests"} running, ${untested.length} ${untested.length === 1 ? "section" : "sections"} not tested yet. `
                 : ""}
-              Each test hides a section from a random group of shoppers, so any
+              A section test hides a section from a random group of shoppers, so any
               difference in orders is caused by the section itself.
             </p>
             {best && (
@@ -726,7 +752,7 @@ function TestsDashboard({
             )}
           </div>
           <div className="pv-an-hero__stage">
-            <ElxBotStage lines={testBotLines(rows, untested, extraOrders)} />
+            <ElxBotStage lines={testBotLines(rows, untested, extraOrders, bundlesOn)} />
           </div>
         </div>
         <dl className="pv-an-kpis">
@@ -768,9 +794,13 @@ function TestsDashboard({
           />
           <Kpi
             label="Tests running"
-            hint={`${winners.length} winning · ${early.length} too early`}
-            tip="Sections with an A/B test switched on right now."
-            value={rows.length}
+            hint={
+              bundlesOn
+                ? `${rows.length} ${rows.length === 1 ? "section" : "sections"} · ${bundlesOn} ${bundlesOn === 1 ? "bundle" : "bundles"}`
+                : `${winners.length} winning · ${early.length} too early`
+            }
+            tip="Sections and bundles with an A/B test switched on right now."
+            value={rows.length + bundlesOn}
             format={num}
             days={days}
             icon="flask"
@@ -781,6 +811,8 @@ function TestsDashboard({
       {rows.length + untested.length > 0 && (
         <Insights items={testInsights(rows, untested)} />
       )}
+
+      <BundleTests data={bundles} />
 
       <section className="pv-an-vs" aria-labelledby="pv-an-tvs-title">
         <div className="pv-an-card-head">
@@ -883,7 +915,7 @@ function TestsDashboard({
         </div>
         {rows.length === 0 ? (
           <div className="pv-an-none">
-            <p>No tests yet. Pick a section and switch its test on.</p>
+            <p>No section tests yet. Pick a section and switch its test on.</p>
             <s-button href="/app/ab-tests">Start a test</s-button>
           </div>
         ) : (

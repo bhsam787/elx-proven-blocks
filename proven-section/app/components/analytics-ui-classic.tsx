@@ -397,7 +397,12 @@ export interface TestLine {
  * plus each day's orders per group. Running totals settle as data comes in;
  * daily rates would jump around and invite early calls.
  */
-export function TestTrendChart({ days, tests }: { days: string[]; tests: TestLine[] }) {
+export function TestTrendChart({ days, tests, who = ["Shown", "Hidden"] }: {
+  days: string[];
+  tests: TestLine[];
+  /** Names of the two groups (a bundle test compares two offers). */
+  who?: [string, string];
+}) {
   const wrap = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(720);
   const [active, setActive] = useState<number | null>(null);
@@ -483,7 +488,7 @@ export function TestTrendChart({ days, tests }: { days: string[]; tests: TestLin
   const last = series[n - 1];
   const aria = empty
     ? "No test data in this period yet."
-    : `Running bought rate, last ${n} days: shown ${percent(last.show ?? 0, 1)}, hidden ${percent(last.hold ?? 0, 1)}.`;
+    : `Running bought rate, last ${n} days: ${who[0]} ${percent(last.show ?? 0, 1)}, ${who[1]} ${percent(last.hold ?? 0, 1)}.`;
 
   const pick = (event: PointerEvent<SVGSVGElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -504,13 +509,13 @@ export function TestTrendChart({ days, tests }: { days: string[]; tests: TestLin
     <div className="pv-an-chart" ref={wrap}>
       <div className="pv-an-chart__legend" aria-hidden="true">
         <span>
-          <i className="is-rev" /> Shown: bought
+          <i className="is-rev" /> {who[0]}: bought
         </span>
         <span>
-          <i className="is-hold" /> Hidden: bought
+          <i className="is-hold" /> {who[1]}: bought
         </span>
         <span>
-          <i className="is-ord" /> Orders (shown + hidden)
+          <i className="is-ord" /> Orders ({who.join(" + ")})
         </span>
         {starts.size > 0 && (
           <span>
@@ -628,10 +633,10 @@ export function TestTrendChart({ days, tests }: { days: string[]; tests: TestLin
           ) : (
             <>
               <span>
-                <i className="is-rev" /> Shown: {percent(point.show, 1)} bought so far
+                <i className="is-rev" /> {who[0]}: {percent(point.show, 1)} bought so far
               </span>
               <span>
-                <i className="is-hold" /> Hidden: {percent(point.hold ?? 0, 1)} bought so far
+                <i className="is-hold" /> {who[1]}: {percent(point.hold ?? 0, 1)} bought so far
               </span>
               <span className="pv-an-tip__muted">
                 That day: {num(point.showO)} + {num(point.holdO)} orders from {num(point.showV)} + {num(point.holdV)} visitors
@@ -653,10 +658,10 @@ export function TestTrendChart({ days, tests }: { days: string[]; tests: TestLin
         <thead>
           <tr>
             <th scope="col">Day</th>
-            <th scope="col">Shown bought</th>
-            <th scope="col">Hidden bought</th>
-            <th scope="col">Orders shown</th>
-            <th scope="col">Orders hidden</th>
+            <th scope="col">{who[0]} bought</th>
+            <th scope="col">{who[1]} bought</th>
+            <th scope="col">Orders, {who[0]}</th>
+            <th scope="col">Orders, {who[1]}</th>
           </tr>
         </thead>
         <tbody>

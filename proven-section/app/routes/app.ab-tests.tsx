@@ -6,6 +6,9 @@ import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { publishWidgets } from "../services/widgets.server";
+import { bundleTestsWithMoney } from "../services/bundle-tests.server";
+import { BundleTests } from "../components/BundleTests";
+import { summarize } from "../bundles/testResults";
 import { abPreviews, NO_PREVIEW, type AbPreview } from "../services/ab-preview.server";
 import {
   getAnalyticsSummary,
@@ -51,9 +54,13 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   );
   const widgets = summary?.widgets ?? [];
   // Running tests get "with / without the section" links to a live-theme page where the section is placed.
-  const live = await abPreviews(admin, session.shop, shop.widgets.filter((row) => row.testMode));
+  const [live, bundles] = await Promise.all([
+    abPreviews(admin, session.shop, shop.widgets.filter((row) => row.testMode)),
+    bundleTestsWithMoney(admin, session.shop, shop.id),
+  ]);
   return {
     failed,
+    bundles,
     widgets: widgets.map((widget) => ({
       ...widget,
       changedAt: changedAt.get(widget.id) ?? null,
@@ -197,7 +204,7 @@ function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { change
 
 
 export default function AbTests() {
-  const { failed, widgets } = useLoaderData<typeof loader>();
+  const { failed, widgets, bundles } = useLoaderData<typeof loader>();
   const [params] = useSearchParams();
   const focus = params.get("focus");
   useEffect(() => {
@@ -224,6 +231,8 @@ export default function AbTests() {
   const running = widgets.filter((w) => w.test.status !== "off");
   const winning = widgets.filter((w) => statusOf(w.test) === "winning");
   const early = widgets.filter((w) => statusOf(w.test) === "too_early");
+  // Bundle tests count along with the section tests.
+  const bundleTones = bundles.tests.filter((test) => test.status === "running").map((test) => summarize(test).tone);
 
   return (
     <s-page {...CLASSIC} heading="A/B tests">
@@ -270,15 +279,15 @@ export default function AbTests() {
           <dl className="pv-ab-stats">
             <div>
               <dt>Tests running</dt>
-              <dd>{running.length}</dd>
+              <dd>{running.length + bundleTones.length}</dd>
             </div>
             <div>
               <dt>Winning</dt>
-              <dd className="is-win">{winning.length}</dd>
+              <dd className="is-win">{winning.length + bundleTones.filter((tone) => tone === "win").length}</dd>
             </div>
             <div>
               <dt>Collecting data</dt>
-              <dd>{early.length}</dd>
+              <dd>{early.length + bundleTones.filter((tone) => tone === "wait").length}</dd>
             </div>
           </dl>
         </section>
@@ -288,6 +297,8 @@ export default function AbTests() {
             Something went wrong on our side. Reload the page in a minute; your data is safe.
           </s-banner>
         )}
+
+        <BundleTests data={bundles} />
 
         <section className="pv-an-proven" aria-labelledby="pv-ab-list">
           <div className="pv-an-card-head">

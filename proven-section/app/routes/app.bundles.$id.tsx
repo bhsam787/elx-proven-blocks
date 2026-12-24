@@ -290,12 +290,12 @@ export default function BundleEditor() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Stats for the A/B and Analytics tabs.
-  const wantDays = tab === "test" ? 30 : days;
+  // Stats for the Analytics tab (A/B test results have their own page).
+  const wantDays = days;
   const stats = statsFetcher.data && "daily" in statsFetcher.data && statsFetcher.data.days === wantDays ? statsFetcher.data.daily : null;
   const statsError = statsFetcher.data && !statsFetcher.data.ok && statsFetcher.data.intent === "stats";
   useEffect(() => {
-    if (tab !== "test" && tab !== "analytics") return;
+    if (tab !== "analytics") return;
     if (statsFetcher.state !== "idle") return;
     if (statsFetcher.data && "days" in statsFetcher.data && statsFetcher.data.days === wantDays) return;
     statsFetcher.submit(JSON.stringify({ intent: "stats", days: wantDays }), { method: "post", encType: "application/json" });
@@ -820,16 +820,14 @@ export default function BundleEditor() {
                   problems={problems}
                   live={live}
                   liveTest={live && data.published?.test?.status === "running"}
-                  stats={stats}
-                  loading={statsFetcher.state !== "idle"}
-                  format={format}
-                  published={Boolean(data.published)}
+                  bundleId={data.bundle.id}
+                  hasResults={Boolean(data.published?.test?.startedAt && data.published.test.status !== "off")}
                 />
               )}
               {tab === "analytics" && (
                 <AnalyticsTab days={days} onDays={setDays} stats={stats} loading={statsFetcher.state !== "idle"} currency={currency} format={format} published={Boolean(data.published)} />
               )}
-              {statsError && (tab === "test" || tab === "analytics") && <s-banner tone="critical">The numbers couldn&apos;t load. Try again in a moment.</s-banner>}
+              {statsError && tab === "analytics" && <s-banner tone="critical">The numbers couldn&apos;t load. Try again in a moment.</s-banner>}
             </div>
 
             {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}

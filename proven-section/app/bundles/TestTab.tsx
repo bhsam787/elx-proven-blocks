@@ -1,6 +1,6 @@
 /**
  * A/B test of offers as a step-by-step guide: make a second version, change
- * one thing in it, split the shoppers, start. Then the results in plain words.
+ * one thing in it, split the shoppers, start. Results: /app/ab-tests/bundle/:id.
  * Variants are edited in the Offer and Design tabs ("Editing Variant B").
  */
 import type { CSSProperties } from "react";
@@ -9,7 +9,6 @@ import { Step, Steps, stepStates } from "../components/Steps";
 import { PolarisField } from "../widgets/SettingsForm";
 import { newId, PATCH_LABEL } from "./lib";
 import type { Change } from "./OfferTab";
-import { MIN_ORDERS, MIN_VIEWS, byVariant, verdict, ZERO, type StatDay } from "./stats";
 
 const EMPTY: BundleTest = { status: "off", variants: [], holdout: 0 };
 
@@ -24,7 +23,7 @@ const COLORS = ["#303030", "#2c8ae8", "#8051ff", "#29845a"];
 const HOLDOUT_COLOR = "#b5b5b5";
 const tint = (color: string) => ({ "--v": color }) as CSSProperties;
 
-export function TestTab({ bundle, change, editing, onEdit, onGo, onRun, busy, problems, live, liveTest, stats, loading, format, published }: {
+export function TestTab({ bundle, change, editing, onEdit, onGo, onRun, busy, problems, live, liveTest, bundleId, hasResults }: {
   bundle: Bundle;
   change: Change;
   editing: string;
@@ -40,10 +39,9 @@ export function TestTab({ bundle, change, editing, onEdit, onGo, onRun, busy, pr
   live: boolean;
   /** The published bundle is running this test. */
   liveTest: boolean;
-  stats: StatDay[] | null;
-  loading: boolean;
-  format: (minor: number) => string;
-  published: boolean;
+  bundleId: string;
+  /** The published bundle has a test (running or ended) with results to show. */
+  hasResults: boolean;
 }) {
   const test = testOf(bundle);
   const withTest = (patch: Partial<BundleTest>): Bundle => ({ ...bundle, test: { ...test, ...patch } });
@@ -61,8 +59,6 @@ export function TestTab({ bundle, change, editing, onEdit, onGo, onRun, busy, pr
     const share = Math.floor((100 - test.holdout) / (test.variants.length + 1));
     setTest({ variants: test.variants.map((variant) => ({ ...variant, share })) }, "even");
   };
-  const results = stats ? byVariant(stats) : null;
-  const main = results?.main ?? ZERO;
   const split = mainShare(test);
   const over = usedShare(test) > 100;
 
@@ -86,64 +82,21 @@ export function TestTab({ bundle, change, editing, onEdit, onGo, onRun, busy, pr
   const states = stepStates([hasGroups, changed, splitOk, running]);
   const ready = splitOk && problems.length === 0;
 
+  // The numbers live with every other test, on the A/B tests and Analytics pages.
   const resultsSection = (
-      <s-section heading="Results" subheading="Last 30 days. Revenue per visitor = bundle revenue ÷ shoppers who saw the offer.">
-        {loading && !stats ? (
-          <s-text color="subdued">Loading results…</s-text>
-        ) : !published ? (
-          <s-text color="subdued">Results appear after you publish and shoppers see the bundle.</s-text>
-        ) : !results || Object.keys(results).length === 0 ? (
-          <s-text color="subdued">No visits yet.</s-text>
-        ) : (
-          <s-stack gap="base">
-            <s-table>
-              <s-table-header-row>
-                <s-table-header listSlot="primary">Offer</s-table-header>
-                <s-table-header listSlot="labeled" format="numeric">
-                  Views
-                </s-table-header>
-                <s-table-header listSlot="labeled" format="numeric">
-                  Orders
-                </s-table-header>
-                <s-table-header listSlot="labeled" format="numeric">
-                  Order rate
-                </s-table-header>
-                <s-table-header listSlot="labeled" format="currency">
-                  Revenue / visitor
-                </s-table-header>
-                <s-table-header listSlot="inline">Verdict</s-table-header>
-              </s-table-header-row>
-              <s-table-body>
-                {[{ id: "main", name: "Main offer" }, ...test.variants, ...(results.holdout ? [{ id: "holdout", name: "No bundle (holdout)" }] : [])].map((row) => {
-                  const data = results[row.id] ?? ZERO;
-                  const say = row.id === "main" ? null : verdict(main, data, row.name);
-                  return (
-                    <s-table-row key={row.id}>
-                      <s-table-cell>{row.name}</s-table-cell>
-                      <s-table-cell>{data.views.toLocaleString("en-US")}</s-table-cell>
-                      <s-table-cell>{data.orders.toLocaleString("en-US")}</s-table-cell>
-                      <s-table-cell>{data.views ? `${((data.orders / data.views) * 100).toFixed(1)}%` : "–"}</s-table-cell>
-                      <s-table-cell>{data.views ? format(Math.round(data.revenue / data.views)) : "–"}</s-table-cell>
-                      <s-table-cell>{say ? <s-badge tone={say.tone}>{say.label}</s-badge> : <s-text color="subdued">Baseline</s-text>}</s-table-cell>
-                    </s-table-row>
-                  );
-                })}
-              </s-table-body>
-            </s-table>
-            {[...test.variants, ...(results.holdout ? [{ id: "holdout", name: "No bundle" }] : [])].map((row) => {
-              const say = verdict(main, results[row.id] ?? ZERO, row.name);
-              return (
-                <s-paragraph key={row.id}>
-                  <s-text type="strong">{row.name}:</s-text> {say.text}
-                </s-paragraph>
-              );
-            })}
-            <s-text color="subdued">
-              We call a result only with {MIN_VIEWS}+ views per offer, {MIN_ORDERS}+ orders and 95% certainty.
-            </s-text>
-          </s-stack>
-        )}
-      </s-section>
+    <s-section heading="Results">
+      <s-stack gap="base">
+        <s-text color="subdued">
+          {running ? "Your test is collecting numbers. " : "Your last test's numbers are saved. "}
+          You&apos;ll find them in A/B tests and Analytics, next to your section tests.
+        </s-text>
+        <div>
+          <s-button variant={running ? "primary" : "secondary"} icon="chart-line" href={`/app/ab-tests/bundle/${bundleId}`}>
+            See the results
+          </s-button>
+        </div>
+      </s-stack>
+    </s-section>
   );
 
   return (
@@ -371,7 +324,7 @@ export function TestTab({ bundle, change, editing, onEdit, onGo, onRun, busy, pr
           </Step>
         </Steps>
       </s-section>
-      {!running && published && resultsSection}
+      {!running && hasResults && resultsSection}
     </>
   );
 }

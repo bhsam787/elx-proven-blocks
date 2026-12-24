@@ -93,8 +93,18 @@ export function verdict(a: StatTotals, b: StatTotals, name: string): Verdict {
   const rpvB = b.revenue / b.views;
   const lift = rpvA ? (rpvB - rpvA) / rpvA : 0;
   const sure = sureness(a, b);
+  // The certainty is about orders, so revenue has to point the same way before we call it.
+  const orderLift = b.orders / b.views - a.orders / a.views;
+  // Never "100% sure".
+  const surePct = sure > 0.99 ? "over 99%" : `${Math.floor(sure * 100)}%`;
   const pct = `${Math.abs(lift * 100).toFixed(1)}%`;
-  if (sure >= 0.95 && lift > 0) return { tone: "success", label: "Winning", text: `${name} earns ${pct} more per visitor, and we're ${Math.round(sure * 100)}% sure it's real.` };
-  if (sure >= 0.95 && lift < 0) return { tone: "critical", label: "Losing", text: `${name} earns ${pct} less per visitor (${Math.round(sure * 100)}% sure). Consider stopping it.` };
-  return { tone: "neutral", label: "No clear difference", text: `${name} is ${lift >= 0 ? "up" : "down"} ${pct} per visitor, but that could still be chance (${Math.round(sure * 100)}% sure). Keep it running.` };
+  if (sure >= 0.95 && lift > 0 && orderLift > 0) return { tone: "success", label: "Winning", text: `${name} earns ${pct} more per visitor, and we're ${surePct} sure it's real.` };
+  if (sure >= 0.95 && lift < 0 && orderLift < 0) return { tone: "critical", label: "Losing", text: `${name} earns ${pct} less per visitor (${surePct} sure). Consider stopping it.` };
+  if (sure >= 0.95 && lift * orderLift < 0)
+    return {
+      tone: "neutral",
+      label: "Mixed result",
+      text: `${name} gets ${orderLift > 0 ? "more orders but less" : "fewer orders but more"} revenue per visitor (${pct}). Keep it running, or decide which one matters more to you.`,
+    };
+  return { tone: "neutral", label: "No clear difference", text: `${name} is ${lift >= 0 ? "up" : "down"} ${pct} per visitor, but that could still be chance (${surePct} sure). Keep it running.` };
 }
