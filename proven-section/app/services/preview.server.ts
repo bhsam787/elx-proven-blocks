@@ -6,6 +6,7 @@ import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import { previewDocument, sampleContext } from "../preview/renderer.server.js";
 import stages from "../sections/stages.json";
 import { WIDGET_DEFS } from "../widgets/registry";
+import { EXAMPLE_SALE, withExampleValues } from "../widgets/previewExamples";
 
 /**
  * Previews render the real theme blocks with the merchant's own store: their
@@ -488,6 +489,39 @@ export function stageFor(id: string): Stage {
 }
 
 /** The iframe document for one section. */
+/**
+ * Previews only: a product that isn't on sale gets an example compare-at price (25% above),
+ * so a sale-only section can be seen and styled. The storefront still shows it only on
+ * products with a real compare-at price; the rest of the demo page keeps the real prices.
+ */
+/** Whether the preview's product has a real saving (compare-at above price). */
+export function productOnSale(context: Context): boolean {
+  const product = context.product as { price?: number; compare_at_price?: number | null };
+  return Number(product?.compare_at_price) > (Number(product?.price) || 0);
+}
+
+function withExampleSale(context: Context): Context {
+  type Priced = { price?: number; compare_at_price?: number | null };
+  const product = context.product as Priced & { variants?: Priced[]; selected_or_first_available_variant?: Priced };
+  const price = Number(product?.price) || 0;
+  if (!price || Number(product.compare_at_price) > price) return context;
+  const example = (value: number) => Math.round((value * 1.25) / 100) * 100;
+  const onSale = (variant: Priced) => {
+    const own = Number(variant.price) || price;
+    return Number(variant.compare_at_price) > own ? variant : { ...variant, compare_at_price: example(own) };
+  };
+  return {
+    ...context,
+    product: {
+      ...product,
+      compare_at_price: example(price),
+      compare_at_price_max: example(price),
+      variants: (product.variants ?? []).map(onSale),
+      ...(product.selected_or_first_available_variant ? { selected_or_first_available_variant: onSale(product.selected_or_first_available_variant) } : {}),
+    },
+  } as Context;
+}
+
 export async function sectionPreview(
   id: string,
   context: Context,
@@ -518,11 +552,11 @@ export async function sectionPreview(
 ) {
   try {
     const html = await previewDocument(id, {
-      context,
+      context: EXAMPLE_SALE.has(id) ? withExampleSale(context) : context,
       stage: stage ?? stageFor(id),
       page,
       highlight,
-      settings,
+      settings: withExampleValues(id, settings),
       // The widget's design (Design tab) first; custom CSS after it wins.
       css: [scopeCss(designCss(settings?.[DESIGN_KEY]), "PREVIEW"), css ?? ""].filter(Boolean).join("\n"),
       interactive,
