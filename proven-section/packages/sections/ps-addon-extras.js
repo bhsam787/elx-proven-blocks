@@ -48,7 +48,7 @@ async function mount(el, data, PS) {
 
   const slots = Array.from({ length: 12 }, (_, i) => i + 1).filter((n) => s[`product_${n}`]);
   let items = [];
-  if (slots.length && (!preview || window.PS_DEMO)) {
+  if (slots.length) {
     items = await Promise.all(
       slots.map((n) =>
         fetch(`${ctx.routes.products}/${encodeURIComponent(s[`product_${n}`])}.js`)

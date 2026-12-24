@@ -142,17 +142,18 @@ ${shop ? `<div class="ps-sum__shop" hidden>${s.products_heading ? `<p class="ps-
     const handles = handlesOf(s);
     const live = shop.querySelector("[aria-live]");
     const img = (src, w) => (src ? `${src.startsWith("//") ? "https:" : ""}${src}${src.includes("?") ? "&" : "?"}width=${w}` : "");
-    const load = PS.preview
-      ? Promise.resolve(
-          (window.PS_PREVIEW_DATA?.recommendations || []).slice(0, handles.length || 2).map((p) => ({
+    const samples = () =>
+      (window.PS_PREVIEW_DATA?.recommendations || []).slice(0, handles.length || 2).map((p) => ({
             title: p.title,
             url: p.url,
             price: p.price,
             image: p.image,
             id: p.variant_id,
             many: false,
-          })),
-        )
+          }));
+    // Previews: the picked products (the preview knows them), else samples.
+    const load = PS.preview && !handles.length
+      ? Promise.resolve(samples())
       : Promise.all(
           handles.map((h) =>
             fetch(`${ctx.routes.products}/${encodeURIComponent(h)}.js`, { headers: { Accept: "application/json" } })
@@ -174,6 +175,7 @@ ${shop ? `<div class="ps-sum__shop" hidden>${s.products_heading ? `<p class="ps-
         );
     load.then((list) => {
       list = list.filter(Boolean);
+      if (!list.length && PS.preview) list = samples();
       if (!list.length) return;
       shop.querySelector("ul").innerHTML = list
         .map(

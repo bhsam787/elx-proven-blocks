@@ -3,7 +3,7 @@ import type { ActionFunctionArgs, ClientActionFunctionArgs, LoaderFunctionArgs, 
 import { Link, useFetcher, useLoaderData, useNavigate, useRevalidator, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
-import { sectionPreview, stageFor, storeContext, type Stage } from "../services/preview.server";
+import { productOnSale, sectionPreview, stageFor, storeContext, withPickedResources, type Stage } from "../services/preview.server";
 import { listContent } from "../services/product-content.server";
 import { bundleSetupStatus } from "../services/bundles.server";
 import { themeReadError } from "../services/theme-style.server";
@@ -28,6 +28,7 @@ import { PlanNote, isPicked, useMakeLive, usePlan } from "../components/Plan";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss, itemNoun, partKind, partLabel, uniqueLabels, type Design, type StyleKey } from "../widgets/design";
+import { exampleNote } from "../widgets/previewExamples";
 import { cleanPlacement, describeItems, PAGE_TYPES, effectivePlacement, PLACE_KEY, placementOf, type Placement } from "../widgets/placement";
 import { EVERYWHERE, sectionDevicesOf, setSectionDevices } from "../services/section-devices.server";
 import { cleanDevices } from "../utils/sectionDevices";
@@ -73,7 +74,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const id = params.id ?? "";
   const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop }, select: { id: true } });
   // Everything that needs only the ID, side by side: the editor opens faster.
-  const [widget, cssById, context, devices, proven] = await Promise.all([
+  const [widget, cssById, storeCtx, devices, proven] = await Promise.all([
     getWidget(shop.id, id),
     customCssOf([id]),
     // Previews use the merchant's own store: their products, photos, collections and name
@@ -86,6 +87,8 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const section = findSection(widget.type);
   const settings = cleanSettings(widget.type, widget.settings as Settings);
   const customCss = cssById[widget.id] ?? "";
+  // Products and collections picked in the settings, read from the store for the preview.
+  const context = await withPickedResources(admin, session.shop, storeCtx, widget.type, settings);
   const [contentRows, discountSetup, preview] = await Promise.all([
     listContent(shop.id, widget.id, widget.type).catch(() => []),
     // Free gift / second item: the app's own discount applies the saving (needs write_discounts).
@@ -114,8 +117,8 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     devices: devices[widget.id] ?? EVERYWHERE,
     /** Custom data rows: their texts are translated in the row. */
     contentRows: contentRows.length,
-    /** The preview shows the theme's own header menu (else collections, until navigation access is granted). */
-    menuFromTheme: Boolean((context as { theme?: { menu?: string[] } }).theme?.menu?.length),
+    /** Savings price: the preview product has a real compare-at price (else an example saving is shown). */
+    productOnSale: productOnSale(context),
     hasTheme: Boolean((context as { theme?: unknown }).theme),
     /** null: not an offer section. */
     discountReady: discountSetup ? discountSetup.scope && discountSetup.discount !== "error" : null,
@@ -287,7 +290,6 @@ export default function WidgetEditor() {
   useEffect(() => {
     if (previewState && !states.some((item) => item.value === previewState)) setPreviewState("");
   }, [previewState, states]);
-  const [menuGranted, setMenuGranted] = useState(false);
   const [html, setHtml] = useState(preview ?? "");
   // Device switches are edited like everything else: unsaved until Save, reset by Discard.
   const [devicesOn, setDevicesOn] = useState(data.devices.on);
@@ -1195,26 +1197,6 @@ export default function WidgetEditor() {
                 <PreviewLanguageSelect languages={languages} shown={previewLang.shown} onPick={previewLang.pick} />
               </div>
               <div className="pve-preview__end">
-                {!data.menuFromTheme && !menuGranted && (
-                  <s-button
-                    variant="tertiary"
-                    accessibilityLabel="Use my real menu: lets the preview show your store's header menu"
-                    onClick={async () => {
-                      try {
-                        const answer = await shopify.scopes.request(["read_online_store_navigation"]);
-                        if (answer.result === "granted-all") {
-                          setMenuGranted(true);
-                          refreshPreview();
-                          shopify.toast.show("Done. The preview now uses your store's menu.");
-                        }
-                      } catch {
-                        shopify.toast.show("Couldn't ask for menu access. Try again.", { isError: true });
-                      }
-                    }}
-                  >
-                    Use my real menu
-                  </s-button>
-                )}
                 <s-button
                   variant="tertiary"
                   icon="refresh"
@@ -1238,10 +1220,21 @@ export default function WidgetEditor() {
             {(() => {
               // The preview ignores product/collection/tag rules (it would often show nothing): say so.
               const only = describeItems(placementOf(settings));
-              return only ? (
-                <p className="pve-preview__note" role="note">
-                  The preview shows this section on any product. On your store it only shows for: {only}.
-                </p>
+              // Sections hidden until a real sale price / code exists show an example: say so.
+              const example = exampleNote(widget.type, settings, data.productOnSale);
+              return only || example ? (
+                <>
+                  {only && (
+                    <p className="pve-preview__note" role="note">
+                      The preview shows this section on any product. On your store it only shows for: {only}.
+                    </p>
+                  )}
+                  {example && (
+                    <p className="pve-preview__note" role="note">
+                      {example}
+                    </p>
+                  )}
+                </>
               ) : null;
             })()}
             {data.themeError && !data.hasTheme && (

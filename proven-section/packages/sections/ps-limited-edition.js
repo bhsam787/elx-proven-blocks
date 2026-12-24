@@ -56,14 +56,16 @@
           more.style.setProperty("--ps-ltd-n", n <= 4 ? Math.max(3, n) : n % 4 === 0 || n % 4 === 3 || n % 3 === 1 ? 4 : 3);
           more.hidden = false;
         };
-        if (PS.preview) return draw((window.PS_PREVIEW_DATA?.recommendations || []).map((item) => ({ ...item, url: item.url || "#" })));
+        const samples = () => draw((window.PS_PREVIEW_DATA?.recommendations || []).map((item) => ({ ...item, url: item.url || "#" })));
+        // Previews: the picked collection (the preview knows its products), else samples.
+        if (PS.preview && !handle) return samples();
         const sized = (src) => (src ? `${src}${src.includes("?") ? "&" : "?"}width=160` : "");
         // products.json prices are in the shop's own currency.
         const rate = Number(window.Shopify?.currency?.rate) || 1;
         fetch(`${root}collections/${encodeURIComponent(handle)}/products.json?limit=${count + 4}`, { headers: { Accept: "application/json" } })
           .then((response) => (response.ok ? response.json() : { products: [] }))
           .then(({ products = [] }) =>
-            draw(
+            PS.preview && !products.length ? samples() : draw(
               products
                 .filter((product) => product.variants?.some((variant) => variant.available))
                 .map((product) => ({
@@ -75,7 +77,7 @@
                 })),
             ),
           )
-          .catch(() => {});
+          .catch(() => PS.preview && samples());
       },
     },
   ]);

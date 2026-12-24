@@ -276,7 +276,7 @@ async function readMenu(admin: AdminApiContext, handle: string): Promise<string[
     const titles = (data?.menus?.nodes?.[0]?.items ?? []).map((item) => item.title).filter(Boolean);
     return titles.length ? titles.slice(0, 7) : null;
   } catch (error) {
-    // No read_online_store_navigation yet (merchant hasn't granted it): collections instead.
+    // Scope missing (e.g. an install from before it was required): collections instead.
     console.warn("Preview menu not read (navigation access not granted?)", (error as Error)?.message ?? error);
     return null;
   }

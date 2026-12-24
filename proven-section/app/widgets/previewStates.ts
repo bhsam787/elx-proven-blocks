@@ -44,8 +44,8 @@ const STATES: Record<string, PreviewState[]> = {
     { value: "short", label: "Search too short" },
   ],
   "discount-applied": [{ value: "other", label: "A code not on your list" }],
-  // Starts closed on the store, so its steps can't be seen while they're edited.
-  "care-guide": [{ value: "open", label: "Guide opened" }],
+  // Closed dropdown: the preview shows it closed like the store; this opens it to see the steps.
+  "care-guide": [{ value: "open", label: "Guide opened", show_if: { display: "closed" } }],
   // Layers shoppers only see after an action: drawn over the page right away.
   "added-popup": [{ value: "added", label: "After add to cart" }],
   "atc-cheer": [{ value: "added", label: "After add to cart" }],
@@ -54,8 +54,8 @@ const STATES: Record<string, PreviewState[]> = {
   "product-finder": [{ value: "result", label: "Result", show_if: { mode: "quiz" } }],
 };
 
-/** The moment the editor opens on (care guide: opened, so step edits show). */
-const DEFAULT_STATE: Record<string, string> = { "care-guide": "open" };
+/** The moment the editor opens on ("" = the section as shoppers first see it). */
+const DEFAULT_STATE: Record<string, string> = {};
 export function defaultPreviewState(type: string): string {
   return DEFAULT_STATE[type] ?? "";
 }
