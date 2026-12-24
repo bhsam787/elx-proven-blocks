@@ -7,7 +7,7 @@
  */
 import { ATTR_BUNDLE, ATTR_GIFT, ATTR_GROUP, ATTR_VARIANT, type BoxStep, type BundleItem, type Tier } from "../../bundle-core/src/types";
 import { esc, luminance, morph, sized } from "./dom";
-import { defaultVariant, fill, itemVariants, money, percentText, price, type MoneyCtx, type Price, type Product, type Variant, type View } from "./model";
+import { defaultVariant, fill, itemVariants, money, packPrice, percentText, price, type MoneyCtx, type Price, type Product, type Variant, type View } from "./model";
 import { TEXT, type Texts } from "./text";
 
 /** Copy the merchant never changed from our English default counts as empty, so the shop's own language is used. */
@@ -88,12 +88,15 @@ interface State {
 }
 
 const MINUS = "−";
+const LOAD_BATCH = 24;
 const uid = () => Math.random().toString(36).slice(2, 10);
 const byQty = (a: Tier, b: Tier) => a.qty - b.qty;
 
 export class BundleWidget {
   private s: State;
   private seq = 0;
+  /** Products the page didn't print are loaded (the first render may be empty without them). */
+  readonly ready: Promise<void>;
 
   constructor(
     private el: HTMLElement,
@@ -126,7 +129,7 @@ export class BundleWidget {
     el.addEventListener("change", (e) => this.onChange(e));
     el.addEventListener("click", (e) => this.onClick(e));
     this.render();
-    void this.after();
+    this.ready = this.after();
   }
 
   /** New bundle / products (admin preview): keeps the shopper's choices that still apply. */
@@ -147,7 +150,8 @@ export class BundleWidget {
   setBase(variantId: string) {
     if (!variantId || variantId === this.s.base || !this.product?.variants.some((v) => v.id === variantId)) return;
     this.s.base = variantId;
-    this.s.units = this.s.units.map(() => variantId);
+    // Buy X get Y can start with another product: its sizes are the shopper's own picks.
+    if (this.view.kind !== "bxgy" || this.buyProduct() === this.product) this.s.units = this.s.units.map(() => variantId);
     this.render();
   }
 
@@ -269,7 +273,7 @@ export class BundleWidget {
       const buy = this.buyProduct();
       const bq = Math.max(1, view.bxgy.buy.qty || 1);
       const def = buy === this.product ? s.base : defaultVariant(buy)?.id || "";
-      if (s.units.length !== bq) s.units = Array.from({ length: bq }, (_, i) => s.units[i] || def);
+      s.units = Array.from({ length: bq }, (_, i) => (this.variantOf(buy, s.units[i]) ? s.units[i] : def));
       const gets = this.getProducts();
       if (!gets.some((p) => p.id === s.getP)) s.getP = gets[0]?.id || "";
       const gq = Math.max(1, view.bxgy.get.qty || 1);
@@ -295,14 +299,17 @@ export class BundleWidget {
       if (missing.length) {
         this.s.loading = true;
         this.render();
-        try {
-          Object.assign(this.products, await env.load(missing));
-        } catch {
-          /* cards for products that didn't load are left out */
+        // In batches, the first step's products first: a big box fills up while the shopper looks at it.
+        for (let i = 0; i < missing.length; i += LOAD_BATCH) {
+          try {
+            Object.assign(this.products, await env.load(missing.slice(i, i + LOAD_BATCH)));
+          } catch {
+            /* cards for products that didn't load are left out */
+          }
+          this.s.loading = i + LOAD_BATCH < missing.length;
+          this.init();
+          this.render();
         }
-        this.s.loading = false;
-        this.init();
-        this.render();
       }
     }
     if (view.kind === "bxgy" && env.inCart && this.isFree()) {
@@ -448,7 +455,8 @@ export class BundleWidget {
   private buyProduct(): Product | undefined {
     const ids = this.buyIds();
     if (this.product && ids.includes(this.product.id)) return this.product;
-    return ids.map((id) => this.products[id]).find(Boolean) || this.product;
+    // None of them loaded: no offer, rather than one with a product that doesn't count (the admin preview shows a sample).
+    return ids.map((id) => this.products[id]).find(Boolean) || (this.env.preview ? this.product : undefined);
   }
   private getProducts(): Product[] {
     const ids = this.view.bxgy?.get.productIds || [];
@@ -497,6 +505,9 @@ export class BundleWidget {
       })
       .filter((x) => x.product && x.variant?.available) as { item: BundleItem; product: Product; variant: Variant }[];
   }
+  private addonUnits() {
+    return this.addonItems().reduce((sum, x) => sum + Math.max(1, x.item.qty || 1), 0);
+  }
   private addonTotal() {
     return this.addonItems().reduce((sum, x) => sum + x.variant.price * Math.max(1, x.item.qty || 1), 0);
   }
@@ -522,7 +533,7 @@ export class BundleWidget {
       // With the theme's button, the page's product follows the theme's own size and colour picker.
       const follows = product === this.product && this.usesTheme() && itemVariants(product, item).some((v) => v.id === this.s.base);
       const variant = (follows && this.baseVariant()) || this.variantOf(product, this.s.setVar[item.id]) || (product === this.product ? this.baseVariant() : defaultVariant(product, item));
-      rows.push({ item, product, variant, on: !item.optional || this.s.setOn[item.id] !== false, required: !item.optional, page: product === this.product, extra: false, follows });
+      rows.push({ item, product, variant, on: !item.optional || (this.s.setOn[item.id] !== false && Boolean(variant?.available)), required: !item.optional, page: product === this.product, extra: false, follows });
     }
     // Each product's own page starts with that product ("This item").
     return rows.sort((a, b) => Number(b.page) - Number(a.page));
@@ -547,15 +558,24 @@ export class BundleWidget {
     const buyUnits = this.s.units.slice(0, need).map((id) => this.variantOf(buy, id) || defaultVariant(buy)).filter(Boolean) as Variant[];
     const getP = this.getProducts().find((p) => p.id === this.s.getP);
     const getUnits = this.s.getVar.map((id) => this.variantOf(getP, id) || defaultVariant(getP)).filter(Boolean) as Variant[];
-    const a = price(buyUnits, undefined, this.env.money, this.view.design.showCompareAt);
-    const b = price(getUnits, bx.get.deal, this.env.money, this.view.design.showCompareAt);
+    let whole = buyUnits;
+    let off = getUnits;
+    // Both sides can be either product: checkout discounts the cheapest ones (a free item is marked, so it stays the free one).
+    const getIds = bx.get.productIds.map(String);
+    if (buy && getP && !this.isFree() && this.buyIds().includes(getP.id) && (!getIds.length || getIds.includes(buy.id))) {
+      const sorted = [...buyUnits, ...getUnits].sort((x, y) => x.price - y.price);
+      off = sorted.slice(0, getUnits.length);
+      whole = sorted.slice(getUnits.length);
+    }
+    const a = price(whole, undefined, this.env.money, this.view.design.showCompareAt);
+    const b = price(off, bx.get.deal, this.env.money, this.view.design.showCompareAt);
     const subtotal = a.subtotal + b.subtotal;
     const total = a.total + b.total;
     return { subtotal, total, compare: a.compare + b.compare, saved: subtotal - total, percent: subtotal ? Math.floor(((subtotal - total) / subtotal) * 100 + 1e-6) : 0, units: a.units + b.units, buyUnits, getUnits, getP, buy };
   }
   private boxPrice() {
     const units = this.boxUnits().flatMap((u) => Array.from({ length: u.count }, () => u.variant));
-    return price(units, this.boxTier(units.length)?.deal, this.env.money, this.view.design.showCompareAt);
+    return packPrice(units, this.tiers(), this.env.money, this.view.design.showCompareAt);
   }
 
   /** Just this item, at its normal price. */
@@ -580,7 +600,7 @@ export class BundleWidget {
     else if (this.view.kind === "bxgy" && this.view.bxgy) p = this.repeated(this.bxgyPrice(), this.bxgyPrice(true));
     else if (this.view.kind === "box") p = this.boxPrice();
     const extra = this.addonTotal();
-    return { total: p.total + extra, units: p.units + this.addonItems().length, compare: p.compare + extra, saved: p.saved };
+    return { total: p.total + extra, units: p.units + this.addonUnits(), compare: p.compare + extra, saved: p.saved };
   }
 
   /* -------------------------------------------------------------- items */
@@ -746,7 +766,7 @@ export class BundleWidget {
       fill(copy.single, vars) || this.env.tx.just_item,
       "",
       this.singlePrice(1),
-    )}${option("1", fill(copy.full, vars) || name, ready ? sub : this.env.tx.sold_out, offerPrice, save ? `<span class="elx-bd__save">${save}</span>` : "", !ready)}</fieldset>`;
+    )}${option("1", fill(copy.full, vars) || name, ready ? sub : this.s.loading ? "" : this.env.tx.sold_out, offerPrice, save ? `<span class="elx-bd__save">${save}</span>` : "", !ready)}</fieldset>`;
   }
 
   private buttonHtml(label: string, total: number, disabled = false) {
@@ -926,10 +946,12 @@ export class BundleWidget {
       : "";
     const vars = this.varsFor(p, p.units);
     const choice = this.choiceHtml(p, this.env.tx.full_set, fill(this.env.tx.items, { n: p.units }), vars);
-    const unavailable = rows.some((r) => r.on && r.required && r.variant && !r.variant.available);
+    // A product the store doesn't show (unpublished, still loading) can't be added: without it the set's price doesn't count.
+    const missing = !this.env.preview && rows.some((r) => r.required && !r.variant);
+    const unavailable = (missing && !this.s.loading) || rows.some((r) => r.required && r.variant && !r.variant.available);
     const label = unavailable ? this.env.tx.sold_out : fill(this.view.design.buttonLabel || this.env.tx.add_set, { n: count, qty: count, total: money(sum.total, this.env.money.format) });
     return [
-      `<div class="elx-bd__w" data-kind="set" data-k="w"><div class="elx-bd__rows" data-k="rows">${rowsHtml}</div>${choice}${this.addonsHtml()}${total}${this.buttonHtml(esc(label), sum.total, unavailable)}</div>`,
+      `<div class="elx-bd__w" data-kind="set" data-k="w"><div class="elx-bd__rows" data-k="rows">${rowsHtml}</div>${choice}${this.addonsHtml()}${total}${this.buttonHtml(esc(label), sum.total, unavailable || missing)}</div>`,
       vars,
     ];
   }
@@ -983,7 +1005,7 @@ export class BundleWidget {
     const total = !this.offerOn()
       ? this.totalHtml(sum)
       : this.view.design.showTotal
-      ? `<div class="elx-bd__total" data-part="total" data-k="total"><span class="elx-bd__tl">${this.t("total")} <span class="elx-bd__muted">· ${this.t("items", { n: sum.units - this.addonItems().length })}</span>${
+      ? `<div class="elx-bd__total" data-part="total" data-k="total"><span class="elx-bd__tl">${this.t("total")} <span class="elx-bd__muted">· ${this.t("items", { n: sum.units - this.addonUnits() })}</span>${
           save ? ` <span class="elx-bd__save">${save}</span>` : ""
         }</span><span class="elx-bd__tv">${sum.compare > sum.total && this.view.design.showCompareAt !== false ? `<s class="elx-bd__was"><span class="elx-bd__sr">${this.t("regular")} </span>${this.m(sum.compare)}</s>` : ""}<strong>${this.m(sum.total)}</strong></span></div>`
       : "";

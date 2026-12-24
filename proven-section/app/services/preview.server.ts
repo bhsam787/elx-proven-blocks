@@ -63,6 +63,9 @@ export function previewError(shop: string) {
   return errors.get(shop) ?? null;
 }
 const TTL = 10 * 60 * 1000;
+/** After a failed read: ask the store again this soon. */
+const RETRY = 30 * 1000;
+const MAX_SHOPS = 300;
 
 const cents = (amount?: string | null) =>
   amount ? Math.round(Number(amount) * 100) : null;
@@ -90,7 +93,9 @@ export async function storeContext(
     return context;
   }
 
-  let context = sampleContext();
+  // When the products can't be read: what we knew before, else the sample store.
+  let context = hit ? ({ ...hit.context } as Context) : sampleContext();
+  let failed = false;
   // The live theme's look (fonts, colours, width), read beside the products; a product
   // failure doesn't lose the theme.
   const themeRead = Promise.all([readThemeStyle(admin, shop), shopLanguages(admin)]);
@@ -98,8 +103,10 @@ export async function storeContext(
     const response = await admin.graphql(STORE_QUERY);
     const { data } = (await response.json()) as { data?: StoreData };
     if (data) context = contextFrom(data);
+    else failed = true;
     errors.delete(shop);
   } catch (error) {
+    failed = true;
     console.error(`Preview store data failed for ${shop}`, error);
     const detail = (error as { body?: { errors?: unknown }; message?: string });
     errors.set(shop, JSON.stringify(detail.body?.errors ?? detail.message ?? String(error)).slice(0, 600));
@@ -107,7 +114,9 @@ export async function storeContext(
   const [theme, languages] = await themeRead;
   context.languages = languages;
   if (theme) (context as Context & { theme?: ThemeStyle }).theme = theme;
-  cache.set(shop, { at: Date.now(), context });
+  cache.delete(shop);
+  cache.set(shop, { at: failed ? Date.now() - TTL + RETRY : Date.now(), context });
+  if (cache.size > MAX_SHOPS) cache.delete(cache.keys().next().value as string);
   return context;
 }
 
@@ -265,7 +274,7 @@ export function showcaseContext(): Context {
   return sampleContext();
 }
 
-export type Stage = "product" | "cart" | "section" | "header" | "popup" | "bare" | "mini";
+export type Stage = "product" | "cart" | "section" | "header" | "popup" | "bare";
 
 /** Cards show the section alone, with no product page around it (user, 2026-12-03). */
 export function thumbStage(): Stage {
@@ -275,7 +284,7 @@ export function thumbStage(): Stage {
 /** Library cards in Mobile view: the whole demo page around the section (a page section if it has none). */
 export function phoneStage(id: string): Stage {
   const stage = stageFor(id);
-  return stage === "bare" || stage === "mini" ? "section" : stage;
+  return stage === "bare" ? "section" : stage;
 }
 
 export function stageFor(id: string): Stage {

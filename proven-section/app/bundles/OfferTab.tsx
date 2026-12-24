@@ -9,11 +9,8 @@ import type {
   BundleItem,
   Tier,
 } from "../../packages/bundle-core/src/types";
-import {
-  MediaField,
-  PolarisField,
-  PolarisSwitch,
-} from "../widgets/SettingsForm";
+import { PolarisField, PolarisSwitch } from "../widgets/polaris";
+import { MediaField } from "../widgets/SettingsForm";
 import {
   DealField,
   ProductList,
@@ -289,7 +286,7 @@ function TierCard({
   );
 }
 
-export function TiersEditor({
+function TiersEditor({
   tiers,
   onChange,
   unit = "tiers",
@@ -375,11 +372,9 @@ export function TiersEditor({
 function ItemsEditor({
   items,
   onChange,
-  optionalAllowed = true,
 }: {
   items: BundleItem[];
   onChange: (items: BundleItem[], key?: string) => void;
-  optionalAllowed?: boolean;
 }) {
   const catalog = useCatalog();
   const add = async () => {
@@ -467,17 +462,11 @@ function ItemsEditor({
                   }
                 />
               </div>
-              {optionalAllowed ? (
-                <PolarisSwitch
-                  label="Optional"
-                  checked={Boolean(item.optional)}
-                  onValue={(on) =>
-                    set({ optional: on || undefined }, "optional")
-                  }
-                />
-              ) : (
-                <span />
-              )}
+              <PolarisSwitch
+                label="Optional"
+                checked={Boolean(item.optional)}
+                onValue={(on) => set({ optional: on || undefined }, "optional")}
+              />
               <s-button
                 variant="tertiary"
                 icon="delete"

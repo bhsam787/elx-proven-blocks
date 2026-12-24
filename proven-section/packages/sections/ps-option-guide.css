@@ -1,0 +1,448 @@
+/* Option Guide: the "best for" note of the selected option, and the
+   "Help me choose" list of every option. */
+.ps-optg {
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.ps-optg__box {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--ps-bg, var(--ps-softer));
+}
+.ps-optg__heading {
+  font-size: 0.95em;
+}
+.ps-optg__now {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ps-optg__now .ps-icon-badge {
+  width: 2.1em;
+  height: 2.1em;
+  background: var(--ps-soft);
+}
+.ps-optg__text {
+  min-width: 0;
+  font-size: 0.94em;
+  line-height: 1.45;
+}
+.ps-optg__value {
+  font-weight: 700;
+  color: var(--ps-accent);
+}
+.ps-optg__sep {
+  color: var(--ps-muted);
+}
+.ps-optg__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 4px;
+  min-height: 32px;
+  margin: -4px 0 -4px calc(2.1em + 12px);
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.86em;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ps-optg__toggle:hover {
+  color: var(--ps-accent);
+}
+.ps-optg__chev {
+  width: 1.05em;
+  height: 1.05em;
+  color: currentColor;
+  transition: transform 0.2s ease;
+}
+.ps-optg__toggle[aria-expanded="true"] .ps-optg__chev {
+  transform: rotate(180deg);
+}
+.ps-optg__list {
+  display: grid;
+  gap: 7px;
+}
+.ps-optg__list[hidden] {
+  display: none;
+}
+.ps-optg__opt {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--ps-line);
+  border-radius: calc(var(--ps-radius) * 0.75);
+  background: var(--ps-bg, #fff);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.ps-optg__opt:hover {
+  border-color: color-mix(in srgb, var(--ps-accent) 45%, transparent);
+}
+.ps-optg__opt.is-on {
+  border-color: var(--ps-accent);
+  box-shadow: 0 0 0 3px var(--ps-soft);
+}
+.ps-optg__toggle:focus-visible,
+.ps-optg__opt:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+.ps-optg__dot {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 50%;
+}
+.ps-optg__opt.is-on .ps-optg__dot {
+  border-color: var(--ps-accent);
+}
+.ps-optg__opt.is-on .ps-optg__dot::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ps-accent);
+}
+.ps-optg__opt-main {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.ps-optg__opt-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 0.93em;
+  font-weight: 650;
+}
+.ps-optg__tag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 0.75em;
+  font-style: normal;
+  font-weight: 700;
+}
+.ps-optg__opt-note {
+  color: var(--ps-muted);
+  font-size: 0.86em;
+  line-height: 1.4;
+}
+@container (min-width: 560px) {
+  .ps-optg__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 340px) {
+  .ps-optg__toggle {
+    margin-left: 0;
+  }
+}
+
+/* Design styles (look) */
+/* cards: every option is a tappable card in a row; the picked one is filled.
+   The list is always shown, so the "Help me choose" link and the summary
+   line are not needed (the line stays when the list is turned off). */
+.ps-optg.ps-look--cards .ps-optg__box {
+  gap: 12px;
+}
+.ps-optg.ps-look--cards .ps-optg__heading {
+  font-size: 1.05em;
+}
+.ps-optg.ps-look--cards .ps-optg__toggle,
+.ps-optg.ps-look--cards .ps-optg__box:has(.ps-optg__list) .ps-optg__now {
+  display: none;
+}
+.ps-optg.ps-look--cards .ps-optg__list,
+.ps-optg.ps-look--cards .ps-optg__list[hidden] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 8px;
+}
+/* Even rows: 2 per row in a buy-box column, all in one row when there is room;
+   three options stay on one row. */
+@container (min-width: 400px) {
+  .ps-optg.ps-look--cards .ps-optg__list:has(> li:nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (min-width: 640px) {
+  .ps-optg.ps-look--cards .ps-optg__list,
+  .ps-optg.ps-look--cards .ps-optg__list[hidden] {
+    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  }
+}
+@container (max-width: 300px) {
+  .ps-optg.ps-look--cards .ps-optg__list,
+  .ps-optg.ps-look--cards .ps-optg__list[hidden] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ps-optg.ps-look--cards .ps-optg__list li {
+  display: grid;
+}
+.ps-optg.ps-look--cards .ps-optg__opt {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 14px 14px 14px;
+  border-radius: var(--ps-radius);
+}
+.ps-optg.ps-look--cards .ps-optg__dot {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  margin: 0;
+}
+.ps-optg.ps-look--cards .ps-optg__opt-main {
+  gap: 4px;
+}
+.ps-optg.ps-look--cards .ps-optg__opt-name {
+  padding-right: 24px;
+  font-size: 1.08em;
+  font-weight: 750;
+}
+.ps-optg.ps-look--cards .ps-optg__tag {
+  position: absolute;
+  top: -9px;
+  left: 12px;
+  font-size: 0.7em;
+  white-space: nowrap;
+}
+.ps-optg.ps-look--cards .ps-optg__opt-note {
+  font-size: 0.84em;
+}
+.ps-optg.ps-look--cards .ps-optg__opt.is-on {
+  background: color-mix(in srgb, var(--ps-accent) 8%, var(--ps-bg, #fff));
+  box-shadow: 0 0 0 1px var(--ps-accent);
+}
+
+/* bubble: the note reads like a quote from a helper (icon "avatar" + speech
+   bubble); "Help me choose" is a pill; the list is a ruled table. */
+.ps-optg.ps-look--bubble .ps-optg__box {
+  gap: 14px;
+  padding: 16px 18px 18px;
+}
+.ps-optg.ps-look--bubble .ps-optg__now {
+  align-items: flex-end;
+  gap: 14px;
+}
+.ps-optg.ps-look--bubble .ps-optg__now .ps-icon-badge {
+  width: 2.7em;
+  height: 2.7em;
+  background: var(--ps-accent);
+}
+.ps-optg.ps-look--bubble .ps-optg__now .ps-icon-badge .ps-icon {
+  width: 1.3em;
+  height: 1.3em;
+  color: var(--ps-accent-ink);
+}
+.ps-optg.ps-look--bubble .ps-optg__text {
+  position: relative;
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius) var(--ps-radius) var(--ps-radius) 4px;
+  background: color-mix(in srgb, var(--ps-bg, #fff) 55%, #fff);
+  color: #1f1f1f;
+  font-size: 1.02em;
+  box-shadow: 0 8px 22px -18px rgb(0 0 0 / 0.5);
+}
+.ps-optg.ps-look--bubble .ps-optg__text::before {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border-bottom: 1px solid var(--ps-line);
+  border-left: 1px solid var(--ps-line);
+  background: inherit;
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  transform: none;
+}
+.ps-optg.ps-look--bubble .ps-optg__value {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.74em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ps-optg.ps-look--bubble .ps-optg__sep {
+  display: none;
+}
+.ps-optg.ps-look--bubble .ps-optg__toggle {
+  min-height: 36px;
+  margin: 0 0 0 calc(2.7em + 14px);
+  padding: 6px 14px;
+  border: 1.5px solid var(--ps-accent);
+  border-radius: 999px;
+  color: var(--ps-accent);
+  text-decoration: none;
+}
+.ps-optg.ps-look--bubble .ps-optg__toggle[aria-expanded="true"] {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-optg.ps-look--bubble .ps-optg__list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, #fff);
+}
+.ps-optg.ps-look--bubble .ps-optg__list[hidden] {
+  display: none;
+}
+.ps-optg.ps-look--bubble .ps-optg__list li + li {
+  border-top: 1px solid var(--ps-line);
+}
+.ps-optg.ps-look--bubble .ps-optg__opt {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.ps-optg.ps-look--bubble .ps-optg__opt.is-on {
+  background: var(--ps-soft);
+  box-shadow: inset 3px 0 0 var(--ps-accent);
+}
+.ps-optg.ps-look--bubble .ps-optg__opt:focus-visible {
+  outline-offset: -3px;
+}
+.ps-optg.ps-look--bubble .ps-optg__dot {
+  margin: 0;
+}
+@container (min-width: 520px) {
+  .ps-optg.ps-look--bubble .ps-optg__opt-main {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 16px;
+  }
+}
+@container (max-width: 340px) {
+  .ps-optg.ps-look--bubble .ps-optg__toggle {
+    margin-left: 0;
+  }
+}
+
+/* segments: the options as one segmented control, the picked option's note
+   in a card under it with a little pointer. */
+.ps-optg.ps-look--segments .ps-optg__box {
+  gap: 0;
+}
+.ps-optg.ps-look--segments .ps-optg__heading {
+  margin-bottom: 10px;
+}
+.ps-optg.ps-look--segments .ps-optg__toggle {
+  display: none;
+}
+.ps-optg.ps-look--segments .ps-optg__list,
+.ps-optg.ps-look--segments .ps-optg__list[hidden] {
+  display: flex;
+  flex-wrap: wrap;
+  order: 1;
+  gap: 4px;
+  padding: 4px;
+  border-radius: min(var(--ps-radius), 16px);
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.ps-optg.ps-look--segments .ps-optg__list li {
+  display: grid;
+  flex: 1 1 70px;
+  min-width: 0;
+}
+.ps-optg.ps-look--segments .ps-optg__opt {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  min-height: 46px;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: max(0px, min(var(--ps-radius), 16px) - 3px);
+  background: transparent;
+  text-align: center;
+}
+.ps-optg.ps-look--segments .ps-optg__opt:hover {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.ps-optg.ps-look--segments .ps-optg__opt.is-on {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  box-shadow: 0 4px 12px -6px rgb(0 0 0 / 0.4);
+}
+.ps-optg.ps-look--segments .ps-optg__dot {
+  display: none;
+}
+.ps-optg.ps-look--segments .ps-optg__opt-main {
+  justify-items: center;
+}
+.ps-optg.ps-look--segments .ps-optg__opt-name {
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.95em;
+  font-weight: 700;
+}
+.ps-optg.ps-look--segments .ps-optg__tag {
+  padding: 0;
+  background: none;
+  color: inherit;
+  opacity: 0.8;
+  font-size: 0.68em;
+  font-weight: 600;
+}
+.ps-optg.ps-look--segments .ps-optg__opt-note {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.ps-optg.ps-look--segments .ps-optg__now {
+  position: relative;
+  order: 2;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: min(var(--ps-radius), 16px);
+  background: var(--ps-soft);
+}
+.ps-optg.ps-look--segments .ps-optg__box:has(.ps-optg__list) .ps-optg__now::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 22px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.ps-optg.ps-look--segments .ps-optg__now .ps-icon-badge {
+  background: var(--ps-bg, #fff);
+}

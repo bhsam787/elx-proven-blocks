@@ -1,48 +1,22 @@
 // Renders the theme extension's real Liquid block (blocks/proven-section.liquid,
 // the one app block) outside Shopify, so the admin previews (and the QA
-// screenshots) show exactly what shoppers get. Each widget type is a Liquid
-// snippet (snippets/ps-s-<type>.liquid) or a JS section type
-// (assets/ps-<type>.js on top of assets/ps-core.js): docs/SECTION_CONTRACT.md.
+// screenshots) show exactly what shoppers get. Every section type is
+// assets/ps-<type>.js on top of assets/ps-core.js: docs/SECTION_CONTRACT.md.
 // Shopify-only filters and objects are imitated with sample data, or with
 // the merchant's own product when the admin passes one in.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { Liquid } from "liquidjs";
+import { Liquid, RenderTag } from "liquidjs";
 import { homeSpot, isDocked, ownPage, productSpot } from "../sections/spots.js";
+import { assetFile, defsDirs, EXTENSION_DIR, findFile, readAsset, snippetDirs } from "./files.server.js";
+import { rootClass, withHtml } from "./prepare.server.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-// Built server code lives elsewhere: look for the extension from the cwd too.
-const CANDIDATES = [
-  path.resolve(here, "../../extensions/proven-sections"),
-  path.resolve(process.cwd(), "extensions/proven-sections"),
-];
-export const EXTENSION_DIR =
-  CANDIDATES.find((dir) => fs.existsSync(dir)) ?? CANDIDATES[1];
 const BLOCK_FILE = path.join(EXTENSION_DIR, "blocks", "proven-section.liquid");
-const SNIPPETS_DIR = path.join(EXTENSION_DIR, "snippets");
-const ASSETS_DIR = path.join(EXTENSION_DIR, "assets");
-const DEFS_CANDIDATES = [
-  path.resolve(here, "../widgets/defs"),
-  path.resolve(process.cwd(), "app/widgets/defs"),
-];
-const DEFS_DIR = DEFS_CANDIDATES.find((dir) => fs.existsSync(dir)) ?? DEFS_CANDIDATES[1];
-/**
- * Development only: extra folders with section types that aren't in the
- * extension yet (PS_EXTRA_DIRS="/a:/b", each with defs/<type>.json and
- * assets/ps-<type>.js|css, optionally snippets/). Lets a new type render in
- * previews and QA before it ships.
- */
-const EXTRA_DIRS = (process.env.PS_EXTRA_DIRS ?? "")
-  .split(path.delimiter)
-  .filter((dir) => dir && fs.existsSync(dir));
-const defsDirs = () => [DEFS_DIR, ...EXTRA_DIRS.map((dir) => path.join(dir, "defs"))];
-const assetDirs = () => [ASSETS_DIR, ...EXTRA_DIRS.map((dir) => path.join(dir, "assets"))];
-const snippetDirs = () => [SNIPPETS_DIR, ...EXTRA_DIRS.map((dir) => path.join(dir, "snippets"))];
-const findFile = (dirs, name) => dirs.map((dir) => path.join(dir, name)).find((file) => fs.existsSync(file)) ?? null;
 
 const engine = new Liquid({
-  root: snippetDirs(),
+  root: snippetDirs,
   extname: ".liquid",
   cache: process.env.NODE_ENV === "production",
   strictFilters: false,
@@ -62,6 +36,19 @@ engine.registerTag("schema", {
     return "";
   },
 });
+
+// Shopify prints a comment before and after every snippet, inside attributes and JSON too.
+// Doing the same here shows what that breaks before a store does.
+engine.registerTag(
+  "render",
+  class extends RenderTag {
+    *render(ctx, emitter) {
+      emitter.write(`<!-- BEGIN app snippet: ${this.file} -->`);
+      yield* super.render(ctx, emitter);
+      emitter.write("<!-- END app snippet -->");
+    }
+  },
+);
 
 const CURRENCY_LOCALE = { EUR: "de-DE", USD: "en-US", GBP: "en-GB", CHF: "de-CH" };
 let currentCurrency = "EUR";
@@ -97,6 +84,9 @@ engine.registerFilter("money_with_currency", function (value) {
 engine.registerFilter("money_without_trailing_zeros", function (value) {
   return money(value, { trim: true, currency: currencyOf(this) });
 });
+engine.registerFilter("money_without_currency", function (value) {
+  return money(value, { currency: currencyOf(this) }).replace(/^[^\d-]+|[^\d]+$/g, "");
+});
 engine.registerFilter("image_url", (image, ...args) => {
   const src = imageSrc(image);
   if (!src || src.startsWith("data:")) return src;
@@ -109,7 +99,7 @@ engine.registerFilter("image_tag", (src, ...args) => {
     .filter(([key]) => !["widths", "sizes", "preload"].includes(key))
     .map(([key, value]) => `${key}="${String(value).replace(/"/g, "&quot;")}"`)
     .join(" ");
-  return `<img src="${src}" ${extra} loading="lazy">`;
+  return `<img src="${esc(src)}" ${extra} loading="lazy">`;
 });
 engine.registerFilter("asset_url", (name) => `ps-asset:${name}`);
 // Stylesheets and scripts are inlined into the preview document instead.
@@ -117,6 +107,9 @@ engine.registerFilter("stylesheet_tag", () => "");
 engine.registerFilter("script_tag", () => "");
 engine.registerFilter("t", (key) => String(key));
 // Shopify's json escapes "<" and ">", so JSON can sit inside <script>.
+// Shopify reads the number a text starts with ("30 pack" is 30); liquidjs makes NaN of it.
+const asNumber = (value) => (typeof value === "number" ? value : Number(value) || parseInt(value, 10) || 0);
+engine.registerFilter("plus", (value, other) => asNumber(value) + asNumber(other));
 engine.registerFilter("json", (value) =>
   (JSON.stringify(value ?? null) ?? "null").replace(/</g, "\\u003c").replace(/>/g, "\\u003e"),
 );
@@ -165,24 +158,14 @@ export function blockSource() {
   return fs.readFileSync(BLOCK_FILE, "utf8");
 }
 
-/** A Liquid type's snippet (snippets/ps-s-<type>.liquid), or null for JS types. */
-function snippetFile(type) {
-  return findFile(snippetDirs(), `ps-s-${type}.liquid`);
-}
-
-/** True when the type renders in the browser (assets/ps-<type>.js on ps-core.js). */
-function isJsType(type) {
-  return !snippetFile(type) && !!findFile(assetDirs(), `ps-${type}.js`);
-}
-
-/** Every section type that can render: a defs file plus a snippet or a JS renderer. */
+/** Every section type that can render: a defs file plus its script. */
 function listTypes() {
   const types = new Set();
-  for (const dir of defsDirs()) {
+  for (const dir of defsDirs) {
     if (!fs.existsSync(dir)) continue;
     for (const file of fs.readdirSync(dir)) if (file.endsWith(".json")) types.add(file.replace(/\.json$/, ""));
   }
-  return [...types].filter((type) => snippetFile(type) || isJsType(type)).sort();
+  return [...types].filter((type) => assetFile(`ps-${type}.js`)).sort();
 }
 
 /** Every section type with its schema-like info (QA scripts). */
@@ -191,24 +174,19 @@ export function listBlocks() {
 }
 
 /**
- * One section type: `source` is its markup source (the Liquid snippet, or the
- * JS renderer for JS types), `schema` names its stylesheet and script, `defs`
- * is its settings form (app/widgets/defs/<type>.json).
+ * One section type: `source` is its renderer, `schema` names its stylesheet and
+ * script, `defs` is its settings form (app/widgets/defs/<type>.json) and `root`
+ * its own root class.
  */
 export function readBlock(handle) {
-  const snippet = snippetFile(handle);
-  const script = findFile(assetDirs(), `ps-${handle}.js`);
-  const style = findFile(assetDirs(), `ps-${handle}.css`);
-  const source = snippet ? fs.readFileSync(snippet, "utf8") : script ? fs.readFileSync(script, "utf8") : "";
-  const defsFile = findFile(defsDirs(), `${handle}.json`);
+  const defsFile = findFile(defsDirs, `${handle}.json`);
   const defs = defsFile ? JSON.parse(fs.readFileSync(defsFile, "utf8")) : { name: handle, settings: [] };
   const schema = {
     name: defs.name ?? handle,
-    stylesheet: style ? `ps-${handle}.css` : undefined,
-    javascript: script ? `ps-${handle}.js` : undefined,
-    js: !snippet && !!script,
+    stylesheet: assetFile(`ps-${handle}.css`) ? `ps-${handle}.css` : undefined,
+    javascript: assetFile(`ps-${handle}.js`) ? `ps-${handle}.js` : undefined,
   };
-  return { handle, source, schema, defs };
+  return { handle, source: readAsset(`ps-${handle}.js`), schema, defs, root: rootClass(handle, defaultSettings(defs)) };
 }
 
 /** The block's settings with every default filled in. */
@@ -220,11 +198,6 @@ function defaultSettings(schema) {
       setting.default ?? (setting.type === "checkbox" ? false : setting.type === "range" ? setting.min : "");
   }
   return settings;
-}
-
-function readAsset(name) {
-  const file = findFile(assetDirs(), name);
-  return file ? fs.readFileSync(file, "utf8") : "";
 }
 
 // Curated sample photos (public/samples), served by the app at /samples/.
@@ -311,19 +284,7 @@ const SAMPLE_MEDIA = {
   },
 };
 
-const MONEY_FORMATS = {
-  EUR: "{{amount_with_comma_separator}} €",
-  USD: "${{amount}}",
-  GBP: "£{{amount}}",
-  CHF: "CHF {{amount_with_apostrophe_separator}}",
-  CAD: "${{amount}}",
-  AUD: "${{amount}}",
-};
-
-/**
- * Variants for JS section types (Liquid types keep the sample product's
- * empty variant list, so their previews stay as they were).
- */
+/** The sample product's variants (one per option value). */
 function sampleVariants(context) {
   const product = context.product;
   const [, values = [], selected = 0] = context.option ?? [];
@@ -420,7 +381,6 @@ export function sampleContext(overrides = {}) {
     shop: {
       name: overrides.shopName ?? store.shop,
       currency: overrides.currency ?? "EUR",
-      money_format: MONEY_FORMATS[overrides.currency ?? "EUR"] ?? `{{amount}} ${overrides.currency ?? "EUR"}`,
       enabled_payment_types: ["visa", "master", "american_express", "paypal", "apple_pay", "google_pay", "klarna"],
     },
     product,
@@ -528,26 +488,12 @@ function withSampleText(handle, settings, context, defaults = {}) {
 /** The block's markup with the given settings (as saved in the app). */
 async function renderBlockHtml(handle, { settings = {}, context = sampleContext(), css = "" } = {}) {
   const { schema, defs } = readBlock(handle);
+  const defaults = defaultSettings(defs);
   currentCurrency = context.shop?.currency ?? "EUR";
   const code = "PREVIEW";
-  // What the storefront reads from the app metafield, for this one widget.
-  const app = {
-    metafields: {
-      proven: {
-        widgets: {
-          value: {
-            widgets: {
-              [code]: {
-                type: handle,
-                s: withSampleText(handle, withSampleMedia(handle, { ...defaultSettings(defs), ...settings }, context), context, defaultSettings(defs)),
-                css,
-              },
-            },
-          },
-        },
-      },
-    },
-  };
+  const s = withSampleText(handle, withSampleMedia(handle, { ...defaults, ...settings }, context), context, defaults);
+  // What the storefront reads from the section's metafield.
+  const app = { metafields: { proven: { [`w_${code}`]: { value: { ...withHtml(handle, { s }), type: handle, css } } } } };
   const block = { id: `preview-${handle}`, type: "proven-section", shopify_attributes: "", settings: { widget_id: code } };
   let scope = { ...context, app, block };
   // Like the storefront: every type sees the product's variants (pages without a product excepted).
@@ -565,7 +511,6 @@ async function renderBlockHtml(handle, { settings = {}, context = sampleContext(
 function blockAssets(schema) {
   const css = readAsset("ps-base.css") + "\n" + (schema.stylesheet ? readAsset(schema.stylesheet) : "");
   const own = schema.javascript ? readAsset(schema.javascript) : "";
-  // The storefront block always loads ps-core.js (analytics, PS helpers), Liquid types too.
   const js = `${readAsset("ps-core.js")}\n;\n${own}`;
   return { css, js };
 }
@@ -731,16 +676,15 @@ a{color:inherit}
 .demo-dock--float .ps-chat__stage{min-height:0;padding:0;border:0;background:none;box-shadow:none}
 .demo-dock--float .ps-chat__stage:before,.demo-dock--float .ps-chat__stage:after{display:none}
 .demo-dock--float .ps-chat__dock{pointer-events:auto}
-.mini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
-.mini__img{width:150px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
-.mini .pdp__info{gap:8px}
-.mini .pdp__atc{flex:none}
-.mini__block{position:relative;margin-top:4px;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #fc4c02,0 12px 26px -14px rgba(252,76,2,.55)}
 @media (max-width:700px){.stage{padding:16px}.pdp{grid-template-columns:1fr;gap:18px}.demo-head__in{gap:10px;padding:10px 12px}.demo-nav,.demo-head__user{display:none}.demo-head__menu{display:inline-grid}.demo-logo{font-size:17px}.demo-foot__in{padding:14px 16px}.pdp__title{font-size:22px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 `;
 
 const esc = (text) => String(text ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+/** An image's URL for a src attribute. */
+const srcAttr = (image) => esc(imageSrc(image));
+/** JSON for an inline script: "<" escaped, so no text can close it. */
+const scriptJson = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 
 /** The demo product's variants (the same ids the section types see). */
 function demoVariants(context) {
@@ -757,10 +701,10 @@ function productStage(context, blockHtml, highlight, spot = "atc", id = "") {
   const current = variants[selected] ?? variants[0];
   const images = p.images.slice(0, 4);
   return `<div class="pdp">
-  <div class="pdp__gallery"><div class="pdp__media"><img data-demo-main src="${imageSrc(p.featured_image)}" alt="${esc(p.title)}" width="800" height="800"></div><div class="pdp__thumbs">${images
+  <div class="pdp__gallery"><div class="pdp__media"><img data-demo-main src="${srcAttr(p.featured_image)}" alt="${esc(p.title)}" width="800" height="800"></div><div class="pdp__thumbs">${images
     .map(
       (image, index) =>
-        `<button type="button" class="pdp__thumb${index === 0 ? " is-on" : ""}" data-demo-thumb="${imageSrc(image)}" aria-label="Photo ${index + 1}"><img src="${imageSrc(image)}" alt="" width="200" height="200"></button>`,
+        `<button type="button" class="pdp__thumb${index === 0 ? " is-on" : ""}" data-demo-thumb="${srcAttr(image)}" aria-label="Photo ${index + 1}"><img src="${srcAttr(image)}" alt="" width="200" height="200"></button>`,
     )
     .join("")}</div></div>
   <div class="pdp__info">
@@ -811,24 +755,12 @@ function belowProduct(context, block, id) {
   return `<div class="plp plp--below">${id === "recently-viewed" ? more + block : block + content + more}</div>`;
 }
 
-/** The buy box alone (title, price, button) with the block: library cards. */
-function miniStage(context, blockHtml) {
-  const p = context.product;
-  const money = (cents) => moneyIn(context, cents);
-  return `<div class="mini"><img class="mini__img" src="${imageSrc(p.featured_image)}" alt=""><div class="pdp__info">
-    <h1 class="pdp__title" style="font-size:20px">${p.title}</h1>
-    <div class="pdp__price" style="font-size:17px">${money(p.price)}${p.compare_at_price > p.price ? ` <s>${money(p.compare_at_price)}</s>` : ""}</div>
-    <div class="pdp__atc" style="padding:11px">Add to cart</div>
-    <div class="mini__block">${blockHtml}</div>
-  </div></div>`;
-}
-
 function cartLines(context) {
   const money = (cents) => moneyIn(context, cents);
   return context.cart.items
     .map(
       (item, index) =>
-        `<div class="cart__line"><img src="${imageSrc(item.image)}" alt="" width="64" height="64"><span><b>${esc(item.title)}</b><small>${esc(item.variant_title ?? "")}</small><span class="cart__qty"><button type="button" data-demo-line="${index + 1}" data-demo-step="-1" aria-label="Fewer">−</button><em>${item.quantity}</em><button type="button" data-demo-line="${index + 1}" data-demo-step="1" aria-label="More">+</button></span></span><b>${money(item.final_line_price)}</b></div>`,
+        `<div class="cart__line"><img src="${srcAttr(item.image)}" alt="" width="64" height="64"><span><b>${esc(item.title)}</b><small>${esc(item.variant_title ?? "")}</small><span class="cart__qty"><button type="button" data-demo-line="${index + 1}" data-demo-step="-1" aria-label="Fewer">−</button><em>${item.quantity}</em><button type="button" data-demo-line="${index + 1}" data-demo-step="1" aria-label="More">+</button></span></span><b>${money(item.final_line_price)}</b></div>`,
     )
     .join("");
 }
@@ -851,7 +783,7 @@ function productGrid(context, count) {
   return `<div class="plp__grid${count === 4 ? " plp__grid--row" : ""}">${items
     .map(
       (item, index) =>
-        `<a class="plp__card${cls}" href="#"><img src="${imageSrc(item.featured_image)}" alt="" width="400" height="400"><span class="plp__info">${card?.vendor ? `<small>${esc(context.shop?.name ?? "")}</small>` : ""}<b>${esc(item.title)}</b>${card?.rating ? `<small class="plp__stars">★★★★★</small>` : ""}<span>${money(item.price)}${item.compare_at_price > item.price ? ` <s>${money(item.compare_at_price)}</s>` : ""}</span>${quick(item, index)}</span></a>`,
+        `<a class="plp__card${cls}" href="#"><img src="${srcAttr(item.featured_image)}" alt="" width="400" height="400"><span class="plp__info">${card?.vendor ? `<small>${esc(context.shop?.name ?? "")}</small>` : ""}<b>${esc(item.title)}</b>${card?.rating ? `<small class="plp__stars">★★★★★</small>` : ""}<span>${money(item.price)}${item.compare_at_price > item.price ? ` <s>${money(item.compare_at_price)}</s>` : ""}</span>${quick(item, index)}</span></a>`,
     )
     .join("")}</div>`;
 }
@@ -892,7 +824,7 @@ function homeStage(context, blockHtml, highlight, id = "") {
   const block = pageBlock(blockHtml, highlight);
   const hero = context.isSample ? photo(["demo/slide-1.jpg"], "home-hero") : (storePhotos(context)[0] ?? "");
   const [eyebrow, title, cta] = context.isSample ? ["New season", "Merino for every day", "Shop new in"] : ["New in", `Welcome to ${context.shop?.name ?? "our store"}`, "Shop now"];
-  const banner = `<div class="home__hero" style="background-image:linear-gradient(90deg,rgba(0,0,0,.38),transparent 70%),url('${hero}')"><div><small>${esc(eyebrow)}</small><h1>${esc(title)}</h1><a href="#" class="pdp__atc">${esc(cta)}</a></div></div>`;
+  const banner = `<div class="home__hero" style="background-image:linear-gradient(90deg,rgba(0,0,0,.38),transparent 70%),url('${esc(hero).replace(/'/g, "%27")}')"><div><small>${esc(eyebrow)}</small><h1>${esc(title)}</h1><a href="#" class="pdp__atc">${esc(cta)}</a></div></div>`;
   // The product tabs are the best sellers themselves.
   const products = id === "product-tabs" ? "" : `<h2 class="home__h2">Best sellers</h2>${productGrid(context, 4)}`;
   const parts = { hero: [block, products], top: [block, banner, products], low: [banner, products, block], under: [banner, block, products] }[spot];
@@ -929,7 +861,7 @@ function blogStage(context, blockHtml, highlight) {
   return `<div class="plp"><h1>${context.isSample ? "Journal" : "Blog"}</h1><p class="plp__count">Stories, guides and tips</p>${pageBlock(blockHtml, highlight)}<div class="blog__grid">${posts(context)
     .map(
       (post, index) =>
-        `<a class="blog__card" href="#">${post.image ? `<img src="${post.image}" alt="" width="600" height="400">` : ""}<small>${index + 3} min read</small><b>${esc(post.title)}</b><span>${esc(post.text)}</span></a>`,
+        `<a class="blog__card" href="#">${post.image ? `<img src="${srcAttr(post.image)}" alt="" width="600" height="400">` : ""}<small>${index + 3} min read</small><b>${esc(post.title)}</b><span>${esc(post.text)}</span></a>`,
     )
     .join("")}</div></div>`;
 }
@@ -942,7 +874,7 @@ function articleStage(context, blockHtml, highlight, id = "") {
   const text = context.isSample
     ? ["Merino is naturally soft, breathable and resists odour, so it needs less washing than you might think. A good airing between wears is often enough.", "When it is time to wash, use a cold, gentle cycle with a wool detergent, then dry it flat in the shade.", "Store your knits folded rather than hung, and they keep their shape season after season."]
     : ["Finding the right fit starts with a few simple measurements. Take them in the morning, over light clothing, with a soft tape.", "Compare them with the size chart on each product page. Between two sizes? Pick the larger one for a relaxed fit.", "Still not sure? Our team is happy to help, and exchanges are easy."];
-  return `<article class="article"><small>${context.isSample ? "Journal" : "Blog"} · 4 min read</small><h1>${esc(post.title)}</h1>${post.image ? `<img src="${post.image}" alt="" width="900" height="500">` : ""}${first ? pageBlock(blockHtml, highlight) : ""}<p>${esc(text[0])}</p><p>${esc(text[1])}</p>${first ? "" : pageBlock(blockHtml, highlight)}<p>${esc(text[2])}</p></article>`;
+  return `<article class="article"><small>${context.isSample ? "Journal" : "Blog"} · 4 min read</small><h1>${esc(post.title)}</h1>${post.image ? `<img src="${srcAttr(post.image)}" alt="" width="900" height="500">` : ""}${first ? pageBlock(blockHtml, highlight) : ""}<p>${esc(text[0])}</p><p>${esc(text[1])}</p>${first ? "" : pageBlock(blockHtml, highlight)}<p>${esc(text[2])}</p></article>`;
 }
 
 /** A content page (About us, FAQ…): title and text with the section. */
@@ -1022,7 +954,8 @@ function themeStyleCss(theme) {
   const head = theme.fontsHref
     ? `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${esc(theme.fontsHref)}">`
     : "";
-  return { head, css: rules.join("\n") };
+  // Values from the theme's settings never contain "<": without it they can't close the <style>.
+  return { head, css: rules.join("\n").replace(/</g, "") };
 }
 
 /** Builders of the demo pages the editor's page picker adds. */
@@ -1097,8 +1030,7 @@ const CART_DRAWER = `<div class="demo-drawer cart-drawer" id="CartDrawer" hidden
  * stage: "product" (beside a product), "cart", "section" (a page section),
  * "header" (above the page header), "popup" (open over the product page) or
  * "bare" (the block alone). Where it sits on the page: app/sections/spots.js.
- */
-/**
+ *
  * @param {string} handle
  * @param {{ settings?: Record<string, unknown>, context?: ReturnType<typeof sampleContext>, stage?: string, page?: string, highlight?: boolean, assetBase?: string, css?: string, interactive?: boolean, thumb?: boolean, state?: string, locale?: string, raw?: { html: string, asset: string } | null }} [options]
  *   css: the widget's custom CSS, already scoped to data-ps-widget="PREVIEW".
@@ -1124,9 +1056,9 @@ export async function previewDocument(handle, { settings = {}, context: given = 
   const language = languages.find((item) => item.locale === locale) ?? languages.find((item) => item.primary);
   const iso = language?.locale ?? "en";
   context = { ...context, languageMenu: locale !== undefined, request: { ...context.request, locale: { iso_code: iso } } };
-  // `raw`: ready-made block HTML plus one extension asset (ELX Bundles: the storefront widget on the store's page).
   // A page section's own demo: the page it belongs on, with the page around it.
   if (stage === "section") stage = PAGE_STAGES[ownPage(handle, "section")];
+  // `raw`: ready-made block HTML plus one extension asset (ELX Bundles: the storefront widget on the store's page).
   const { html, schema } = raw ? { html: raw.html, schema: null } : await renderBlockHtml(handle, { settings, context, css });
   const { css: assetCss, js } = raw ? { css: "", js: readAsset(raw.asset) } : blockAssets(schema);
   const head = PAGE_HEAD(context);
@@ -1138,7 +1070,6 @@ export async function previewDocument(handle, { settings = {}, context: given = 
   const block = popup || docked ? "" : html;
   let body;
   if (stage === "product") body = `${head}<main class="stage">${productStage(context, block, highlight, raw ? "atc" : productSpot(handle, givenStage), handle)}</main>${foot}`;
-  else if (stage === "mini") body = `<div class="stage stage--bare">${miniStage(context, html)}</div>`;
   else if (PAGE_BUILDERS[stage]) body = `${head}<main class="stage">${PAGE_BUILDERS[stage](context, block, highlight, handle)}</main>${foot}`;
   else if (stage === "cart") body = `${head}<main class="stage">${cartStage(context, block, highlight, handle)}</main>${foot}`;
   else if (stage === "header") body = `<div class="${highlight ? "ps-highlight ps-highlight--flush" : ""}">${html}</div>${head}<main class="stage">${productStage(context, "", false)}</main>${foot}`;
@@ -1169,7 +1100,7 @@ export async function previewDocument(handle, { settings = {}, context: given = 
     })),
     cart: { item_count: context.cart.item_count, total_price: context.cart.total_price, items: cartItems },
   };
-  const data = JSON.stringify(previewData).replace(/</g, "\\u003c");
+  const data = scriptJson(previewData);
   // Sample photos are "samples/…": make them absolute against assetBase, so
   // they never depend on how the frame resolves <base> (an about:srcdoc frame
   // can fall back to the admin page's URL, e.g. /app/samples/…).
@@ -1178,9 +1109,9 @@ export async function previewDocument(handle, { settings = {}, context: given = 
   const absolute = (text) => text.replace(/(["'(\s,])samples\//g, `$1${imgBase}`);
   body = absolute(body);
   const previewJson = absolute(data);
-  const demo = interactive ? `<script>window.PS_DEMO=${absolute(JSON.stringify(demoData(given)).replace(/</g, "\\u003c"))};</script><script>${readDemoRuntime()}</script>` : STORE_FETCH_STUB;
+  const demo = interactive ? `<script>window.PS_DEMO=${absolute(scriptJson(demoData(given)))};</script><script>${readDemoRuntime()}</script>` : STORE_FETCH_STUB;
   const theme = themeStyleCss(context.theme);
-  return `<!doctype html><html lang="${esc(iso)}"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1">${theme.head}<style>${STAGE_CSS}${theme.css}</style><style>${assetCss}</style></head><body class="${interactive ? "is-demo" : ""}">${body}<script>window.PS_PREVIEW_DATA=${previewJson};${state ? `window.PS_PREVIEW_STATE=${JSON.stringify(String(state))};` : ""}</script>${demo}${context.languageMenu ? LANGUAGE_SCRIPT : ""}<script>${js}</script></body></html>`;
+  return `<!doctype html><html lang="${esc(iso)}"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1">${theme.head}<style>${STAGE_CSS}${theme.css}</style><style>${assetCss}</style></head><body class="${interactive ? "is-demo" : ""}">${body}<script>window.PS_PREVIEW_DATA=${previewJson};${state ? `window.PS_PREVIEW_STATE=${scriptJson(String(state))};` : ""}</script>${demo}${context.languageMenu ? LANGUAGE_SCRIPT : ""}<script>${js}</script></body></html>`;
 }
 
 /** The demo store's catalog and cart for the runtime (app/preview/demo-store.js). */

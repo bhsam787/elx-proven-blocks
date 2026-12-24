@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { PolarisField, Press } from "./SettingsForm";
+import { useRef, useState } from "react";
+import { PolarisField, Press } from "./polaris";
 import type { PageKind } from "../sections/catalog";
 import { fitPageTypes } from "../sections/pages";
 import { DeviceSwitchCard } from "../components/DeviceSwitches";
@@ -33,6 +33,13 @@ export function TagInput({
   suggestions?: string[];
 }) {
   const [draft, setDraft] = useState("");
+  const box = useRef<HTMLDivElement>(null);
+  /** Empties the field. A field being typed in keeps its own text, so it is emptied directly too. */
+  const clear = () => {
+    setDraft("");
+    const field = box.current?.querySelector("s-text-field");
+    if (field) field.value = "";
+  };
   const add = (text: string) => {
     const next = [...values];
     for (const part of text.split(",")) {
@@ -48,11 +55,12 @@ export function TagInput({
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
       <div
         className="pvp-taginput"
+        ref={box}
         onKeyDown={(event) => {
           if (event.key !== "Enter") return;
           event.preventDefault();
           add(draft);
-          setDraft("");
+          clear();
         }}
       >
         <PolarisField
@@ -63,7 +71,7 @@ export function TagInput({
           onValue={(next) => {
             if (next.includes(",")) {
               add(next);
-              setDraft("");
+              clear();
             } else setDraft(next);
           }}
         />
@@ -71,7 +79,7 @@ export function TagInput({
           disabled={!draft.trim() || undefined}
           onClick={() => {
             add(draft);
-            setDraft("");
+            clear();
           }}
         >
           Add

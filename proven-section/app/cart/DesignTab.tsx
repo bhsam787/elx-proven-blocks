@@ -4,7 +4,7 @@
  */
 import type { BoxStyle, CartDesign, Tokens, Behavior } from "../../packages/cart-core/src/types";
 import { applyPhoneView, forDevice, phoneCount, resetPhone, type DesignDevice } from "../../packages/cart-core/src/phone";
-import { Press, Segmented } from "../widgets/SettingsForm";
+import { Press, Segmented } from "../widgets/polaris";
 import { BoxFields, Card, Choice, ColorInput, FONTS, Pair, Slider, Text, Toggle } from "./fields";
 import { HeaderDesign } from "./BlockForm";
 

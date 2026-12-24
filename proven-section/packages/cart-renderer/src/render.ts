@@ -33,7 +33,7 @@ import type {
 } from "../../cart-core/src/types";
 import { forDevice } from "../../cart-core/src/phone";
 import { numericId } from "../../cart-core/src/compile";
-import { renderCanvas } from "./canvas";
+import { formatTime, renderCanvas, rewardsOf } from "./canvas";
 import type { RenderContext } from "./context";
 import { boxCss, clamp, cssValue, esc, img, safeUrl, styleAttr, text, textCss } from "./html";
 import { icon } from "./icons";
@@ -48,8 +48,7 @@ type Line = CartLine & { handle?: string; line_level_total_discount?: number };
 
 /** The goal / gift block id a gift line belongs to ("" = not a gift). */
 export const giftOf = (line: CartLine) => String(line.properties?.[GIFT_PROP] ?? line.properties?.[REWARD_PROP] ?? "");
-export const isRewardLine = (line: CartLine) => Boolean(giftOf(line));
-export const isGiftLine = isRewardLine;
+const isRewardLine = (line: CartLine) => Boolean(giftOf(line));
 
 /** Cart value a rewards bar or gift block measures: gift lines never count (no add/remove loops). */
 export function rewardBasis(cart: Cart, basis: "subtotal" | "total"): number {
@@ -181,7 +180,7 @@ function announcement(block: AnnouncementBlock, scope: Scope): string {
   if (block.mode === "ticker") {
     const run = items.map((item) => `<span class="elx-ann__item">${icon(item.icon, 16)}<span>${fill(item.text, scope.vars)}</span></span>`).join("");
     const seconds = clamp(30 - (block.speed ?? 4) * 2.5, 6, 60, 20) * Math.max(1, items.length / 2);
-    return `<div class="elx-ann elx-ann--ticker"${styleAttr(style)}><span class="elx-sr">${items.map((item) => esc(item.text)).join(". ")}</span><div class="elx-ann__track" aria-hidden="true" style="animation-duration:${seconds}s">${run}${run}</div></div>`;
+    return `<div class="elx-ann elx-ann--ticker"${styleAttr(style)}><span class="elx-sr">${items.map((item) => fill(item.text, scope.vars)).join(". ")}</span><div class="elx-ann__track" aria-hidden="true" style="animation-duration:${seconds}s">${run}${run}</div></div>`;
   }
   if (block.mode === "rotate" && items.length > 1)
     return `<div class="elx-ann elx-ann--rotate" data-elx-rotate="${clamp(block.speed ?? 4, 2, 20, 4)}"${styleAttr(style)}>${items.map(one).join("")}</div>`;
@@ -320,7 +319,7 @@ function upsellCard(block: UpsellBlock, product: CardProduct, scope: Scope): str
   const added = Boolean(variant && state.added?.[variant.id]);
   const busy = Boolean(variant && state.busy?.[`v${variant.id}`]);
   const picker =
-    block.variantPicker && product.variants.length > 1 && !(product.variants.length === 1 && product.variants[0].title === "Default Title")
+    block.variantPicker && product.variants.length > 1
       ? `<select class="elx-select" data-elx-variant="${esc(`${block.id}:${product.id}`)}" aria-label="${esc(product.title)}">${product.variants
           .map((item) => `<option value="${item.id}"${item.id === variant?.id ? " selected" : ""}${item.available ? "" : " disabled"}>${esc(item.title)}${item.available ? "" : ` · ${esc(ctx.ui("soldOut"))}`}</option>`)
           .join("")}</select>`
@@ -453,7 +452,7 @@ function itemLine(block: ItemsBlock, line: Line, scope: Scope): string {
     block.subscribe?.enabled && line.selling_plans?.length
       ? `<label class="elx-sub" data-elx-part="subscribe"><input type="checkbox" class="elx-switch" data-elx-action="plan" data-key="${esc(line.key)}" data-plan="${line.selling_plans[0].id}"${line.selling_plan_allocation ? " checked" : ""}${busy ? " disabled" : ""}><span>${fill(block.subscribe.text, scope.vars)}</span></label>`
       : "";
-  const price = `<div class="elx-line__price"${part("price")}${styleAttr(textCss(block.priceStyle))}>${strike ? `<s class="elx-compare">${ctx.money(strike)}</s>` : ""}<span class="elx-price${strike ? " is-sale" : ""}">${line.final_line_price === 0 && reward ? esc(ctx.money(0)) : ctx.money(line.final_line_price)}</span></div>`;
+  const price = `<div class="elx-line__price"${part("price")}${styleAttr(textCss(block.priceStyle))}>${strike ? `<s class="elx-compare">${ctx.money(strike)}</s>` : ""}<span class="elx-price${strike ? " is-sale" : ""}">${ctx.money(line.final_line_price)}</span></div>`;
   const left = ctx.stock?.[String(line.variant_id)];
   const lowStock =
     block.lowStockAt && block.lowStockText && left !== undefined && left > 0 && left <= block.lowStockAt
@@ -478,7 +477,7 @@ function items(block: ItemsBlock, scope: Scope): string {
   const lines = scope.cart.items as Line[];
   if (!lines.length) return "";
   const gone = scope.ctx.state.giftGone;
-  const note = gone ? `<p class="elx-line__prop elx-giftgone">${esc(scope.ctx.ui("giftGone").replace("{title}", gone))}</p>` : "";
+  const note = gone ? `<p class="elx-line__prop elx-giftgone">${esc(scope.ctx.ui("giftGone").replace("{title}", () => gone))}</p>` : "";
   return `${note}<ul class="elx-lines" role="list"${part("lines")}>${lines.map((line) => itemLine(block, line, scope)).join("")}</ul>`;
 }
 
@@ -569,7 +568,8 @@ function totals(block: TotalsBlock, scope: Scope): string {
     // Once the rewards "shipping" goal is reached, shippingDoneText (in the success colour).
     const rewardsBlock = [...scope.design.body, ...scope.design.footer].find((item): item is RewardsBlock => item.type === "rewards" && !item.hidden);
     const goal = rewardsBlock?.goals.find((item) => item.reward === "shipping");
-    const done = Boolean(block.shippingDoneText && goal && rewardBasis(cart, rewardsBlock!.basis) >= toPresentment(goal.amount, ctx.rate));
+    const at = goal ? goalAmount(goal, ctx) : null;
+    const done = Boolean(block.shippingDoneText && at !== null && rewardBasis(cart, rewardsBlock!.basis) >= at);
     rows.push(row("shipping", fill(block.shippingLabel, scope.vars), done ? `<span class="elx-ok">${fill(block.shippingDoneText, scope.vars)}</span>` : fill(block.shippingText, scope.vars)));
   }
   if (block.showTotal) rows.push(row("total", fill(block.totalLabel, scope.vars), ctx.money(cart.total_price), " is-total"));
@@ -646,17 +646,7 @@ function notice(block: NoticeBlock, scope: Scope): string {
   return `<p class="elx-notice">${icon(block.icon, 16)}<span${part("text")}>${fill(block.text, scope.vars)}</span>${action}</p>`;
 }
 
-/** "mm:ss" or "h:mm:ss". */
-export function clock(ms: number): string {
-  const total = Math.max(0, Math.floor(ms / 1000));
-  const h = Math.floor(total / 3600);
-  const m = Math.floor((total % 3600) / 60);
-  const s = total % 60;
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return h ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
-}
-
-export function countdownEnd(block: CountdownBlock, ctx: RenderContext): number | null {
+function countdownEnd(block: CountdownBlock, ctx: RenderContext): number | null {
   if (block.mode === "deadline") {
     const end = block.endsAt ? Date.parse(block.endsAt) : NaN;
     return Number.isFinite(end) ? end : null;
@@ -670,8 +660,8 @@ function countdown(block: CountdownBlock, scope: Scope): string {
   const left = end - (scope.ctx.state.now ?? Date.now());
   const ended = left <= 0;
   if (ended && !block.endedText) return "";
-  const body = ended ? fill(block.endedText, scope.vars) : fill(block.text, { ...scope.vars, time: "\u0000" }).replace("\u0000", `<span class="elx-time" data-elx-time="${end}">${clock(left)}</span>`);
-  return `<p class="elx-countdown" data-elx-ended="${esc(block.endedText ? fill(block.endedText, scope.vars) : "")}"${part("text")}${styleAttr(textCss(block.style))}>${icon(block.icon, 16)}<span>${body}</span></p>`;
+  const body = ended ? fill(block.endedText, scope.vars) : fill(block.text, { ...scope.vars, time: "\u0000" }).replace("\u0000", `<span class="elx-time" data-elx-time="${end}">${formatTime(left)}</span>`);
+  return `<p class="elx-countdown"${part("text")}${styleAttr(textCss(block.style))}>${icon(block.icon, 16)}<span>${body}</span></p>`;
 }
 
 function button(block: ButtonBlock, scope: Scope): string {
@@ -738,11 +728,15 @@ function blockHtml(block: Block, scope: Scope): string {
       return `<div class="elx-spacer" style="height:${clamp(block.height, 0, 400, 16)}px" aria-hidden="true"></div>`;
     case "divider":
       return `<hr class="elx-divider"${styleAttr(`border-top-width:${clamp(block.thickness, 1, 12, 1)}px`, block.color && `border-color:${cssValue(block.color)}`)}>`;
-    case "canvas":
+    case "canvas": {
+      const rewards = rewardsOf(scope.design);
       return renderCanvas(block, {
         design: scope.design,
         cart: scope.cart,
         rate: scope.ctx.rate,
+        // The same goals (this market) and cart value (without gifts) as the rewards bar.
+        goals: rewards && activeGoals(rewards, scope.ctx).map((goal) => goal.at),
+        basis: (kind) => rewardBasis(scope.cart, kind),
         money: scope.ctx.money,
         fill: (value) => String(value ?? "").replace(/\{(\w+)\}/g, (match, key: string) => (scope.vars[key] !== undefined ? String(scope.vars[key]) : match)),
         icon: (name) => icon(name, 20),
@@ -750,6 +744,7 @@ function blockHtml(block: Block, scope: Scope): string {
         appliedCodes: (scope.cart.discount_codes ?? []).filter((code) => code.applicable).map((code) => code.code),
         now: scope.ctx.state.now,
       });
+    }
     default:
       return "";
   }

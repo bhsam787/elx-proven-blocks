@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from "react";
+import { useRef } from "react";
 
 export type EditorTab = {
   value: string;
@@ -11,21 +11,19 @@ export type EditorTab = {
 
 /**
  * The tab row of every editor (section, bundle, cart drawer): underlined tabs like the Shopify admin,
- * the editor's tools (undo/redo, Custom CSS, canvas…) apart on the right, and one grey line under them
- * that says what the open tab changes (user, 2026-12-24: the old chips didn't read as tabs).
+ * with one grey line under them that says what the open tab changes (user, 2026-12-24: the old chips
+ * didn't read as tabs). The editor's tools (undo/redo, Custom CSS, canvas…) sit in its header, not here.
  */
 export function EditorTabs({
   label,
   value,
   tabs,
   onValue,
-  tools,
 }: {
   label: string;
   value: string;
   tabs: EditorTab[];
   onValue: (value: string) => void;
-  tools?: ReactNode;
 }) {
   const list = useRef<HTMLDivElement>(null);
   const current = tabs.find((tab) => tab.value === value) ?? tabs[0];
@@ -45,7 +43,7 @@ export function EditorTabs({
   };
   return (
     <div className="pve-tabs">
-      <div className={`pve-tabs__grid${tools ? "" : " is-plain"}`}>
+      <div className="pve-tabs__grid">
         <div className="pve-tabs__list" role="tablist" aria-label={label} ref={list}>
           {tabs.map((tab) => {
             const on = tab.value === current.value;
@@ -68,7 +66,6 @@ export function EditorTabs({
             );
           })}
         </div>
-        {tools && <div className="pve-tabs__tools">{tools}</div>}
         <p className="pve-tabs__hint" aria-live="polite">
           <b>{current.label}:</b> {current.hint}
         </p>

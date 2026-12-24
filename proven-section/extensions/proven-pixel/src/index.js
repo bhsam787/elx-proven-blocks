@@ -69,28 +69,17 @@ register(({ analytics, browser, settings, init }) => {
   // localStorage is async here: chain every read-modify-write.
   let chain = Promise.resolve();
 
+  const blank = () => ({ s: {}, h: {}, i: {}, v: "", sv: "", bv: {}, bs: {}, bd: {}, ba: {}, dv: "" });
   const load = () =>
     browser.localStorage.getItem(KEY).then(
       (raw) => {
         try {
-          const state = JSON.parse(raw || "{}");
-          return {
-            s: state.s || {},
-            h: state.h || {},
-            i: state.i || {},
-            v: state.v || "",
-            sv: state.sv || "",
-            bv: state.bv || {},
-            bs: state.bs || {},
-            bd: state.bd || {},
-            ba: state.ba || {},
-            dv: state.dv || "",
-          };
+          return { ...blank(), ...JSON.parse(raw || "{}") };
         } catch (_) {
-          return { s: {}, h: {}, i: {}, v: "", sv: "", bv: {}, bs: {}, bd: {}, ba: {}, dv: "" };
+          return blank();
         }
       },
-      () => ({ s: {}, h: {}, i: {}, v: "", sv: "", bv: {}, bs: {}, bd: {}, ba: {}, dv: "" }),
+      blank,
     );
   const prune = (map) => {
     const out = {};
@@ -167,7 +156,8 @@ register(({ analytics, browser, settings, init }) => {
         learn(state, d);
         if (state.i[code] === item.day) return undefined;
         state.i[code] = item.day;
-        enqueue(item);
+        // At once: the click may leave the page before a timer fires, and it isn't sent again that day.
+        enqueue(item, true);
         return save(state);
       });
       return;

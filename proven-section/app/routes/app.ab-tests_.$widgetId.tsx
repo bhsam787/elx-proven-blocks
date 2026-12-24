@@ -3,8 +3,8 @@ import type { HeadersFunction, LoaderFunctionArgs } from "react-router";
 import { isRouteErrorResponse, Link, useFetcher, useLoaderData, useRouteError } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
-import { shopWithWidgets } from "../services/shop-data.server";
-import { getAnalyticsSummary, type Range } from "../services/analytics.server";
+import prisma from "../db.server";
+import { getAnalyticsSummary } from "../services/analytics.server";
 import { sectionTestDevices } from "../services/device-stats.server";
 import { EVERYWHERE, sectionDevicesOf } from "../services/section-devices.server";
 import { ALL_ON, deviceNames, devicesAtStart, onText, testedLetters, without } from "../utils/sectionDevices";
@@ -16,8 +16,10 @@ import { Icon } from "../components/Icon";
 import { AbPreviewLinks } from "../components/AbPreviewLinks";
 import { NextSteps } from "../components/NextSteps";
 import { TEST_DEVICES, deviceWords, type TestDevice } from "../utils/testDevice";
+import { daysRunning, rangeOfTest } from "../utils/analytics";
 import { sectionPlan } from "../utils/nextSteps";
 import {
+  CLASSIC,
   Kpi,
   MIN_ORDERS,
   MIN_VISITORS,
@@ -31,9 +33,6 @@ import {
 import type { action as listAction } from "./app.ab-tests";
 import { PlanNote } from "../components/Plan";
 
-/** Old-main look: scopes p-analytics-classic.css (s-page types have no className). */
-const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
-
 const SPLITS = [
   { value: 50, text: "Fastest answer" },
   { value: 70, text: "Most shoppers see it" },
@@ -43,23 +42,25 @@ const SPLITS = [
 /** One A/B test: verdict, both groups, day by day, live preview links and the on/off switch. */
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
-  const widget = shop.widgets.find((w) => w.id === params.widgetId);
+  const widget = await prisma.widget.findFirst({
+    where: { id: params.widgetId ?? "", shop: { shop: session.shop } },
+    select: { id: true, shopId: true, code: true, name: true, type: true, settings: true, testMode: true, testSplit: true, testStartedAt: true },
+  });
   if (!widget) throw new Response("Section not found", { status: 404 });
   const section = findSection(widget.type);
   // A chart range that covers the whole test (results are counted since it started anyway).
-  const age = widget.testStartedAt ? (Date.now() - widget.testStartedAt.getTime()) / 864e5 : 0;
-  const range: Range = !widget.testMode ? "30d" : age <= 7 ? "7d" : age <= 30 ? "30d" : "90d";
+  const range = widget.testMode && widget.testStartedAt ? rangeOfTest(widget.testStartedAt) : "30d";
   const [summary, previews, devices, switches] = await Promise.all([
-    getAnalyticsSummary(shop.id, range).catch((error) => {
+    getAnalyticsSummary(widget.shopId, range).catch((error) => {
       console.error(`A/B test page failed for ${session.shop}`, error);
       return null;
     }),
     widget.testMode ? abPreviews(admin, session.shop, [widget]) : Promise.resolve(new Map()),
-    widget.testMode ? sectionTestDevices(shop.id, widget.code).catch(() => null) : null,
-    sectionDevicesOf(shop.id),
+    widget.testMode ? sectionTestDevices(widget.shopId, widget.code).catch(() => null) : null,
+    sectionDevicesOf(widget.shopId),
   ]);
-  const stats = summary?.widgets.find((w) => w.id === widget.id) ?? null;
+  const found = summary?.widgets.find((w) => w.id === widget.id);
+  const stats = found ? { test: found.test, views: found.totals.views } : null;
   return {
     info: {
       id: widget.id,
@@ -95,9 +96,10 @@ export default function AbTestDetail() {
   const on = pending ? fetcher.formData?.get("on") === "1" : !!test && test.status !== "off";
   const status = test ? statusOf(test) : "off";
   const verdict = test ? verdictOf(test) : null;
-  const showOrders = test?.daily.reduce((sum, day) => sum + day.showO, 0) ?? 0;
-  const holdOrders = test?.daily.reduce((sum, day) => sum + day.holdO, 0) ?? 0;
-  const running = test?.startedAt ? Math.max(1, Math.round((Date.now() - new Date(test.startedAt).getTime()) / 864e5)) : null;
+  // From the whole test, like the rates: the daily numbers stop at 90 days.
+  const showOrders = test ? Math.round(test.showVisitors * test.showConversion) : 0;
+  const holdOrders = test ? Math.round(test.holdVisitors * test.holdConversion) : 0;
+  const running = test?.startedAt ? daysRunning(test.startedAt) : null;
   const scale = test ? Math.max(test.showConversion, test.holdConversion, 0.0001) : 1;
   const plan = test
     ? sectionPlan({
@@ -107,7 +109,7 @@ export default function AbTestDetail() {
         startedAt: test.startedAt,
         showVisitors: test.showVisitors,
         holdVisitors: test.holdVisitors,
-        orders: Math.round(test.showVisitors * test.showConversion + test.holdVisitors * test.holdConversion),
+        orders: showOrders + holdOrders,
         split: test.split,
         device: test.device,
         on: switches.on,
@@ -211,10 +213,10 @@ export default function AbTestDetail() {
                   <Kpi
                     icon="trend"
                     label="Difference"
-                    hint={hasVerdict ? "How much more often the 'saw it' group bought" : "Shown once there's enough data"}
+                    hint={hasVerdict ? (test.lift === null ? "Nobody who didn't see it ordered" : "How much more often the 'saw it' group bought") : "Shown once there's enough data"}
                     tip="How much more (or less) often shoppers who saw the section placed an order than shoppers who didn't. +20% means 1.2 times as often."
                     value={hasVerdict ? (test.lift ?? 0) : 0}
-                    format={(n) => (hasVerdict ? `${n >= 0 ? "+" : "−"}${percent(Math.abs(n), 1)}` : "–")}
+                    format={(n) => (hasVerdict && test.lift !== null ? `${n >= 0 ? "+" : "−"}${percent(Math.abs(n), 1)}` : "–")}
                     days={days.length}
                   />
                   <Kpi
@@ -325,8 +327,8 @@ export default function AbTestDetail() {
                       </div>
                     </fieldset>
                     <p className="pv-abd__note">
-                      {stats && stats.totals.views > 0
-                        ? `${num(stats.totals.views)} shoppers saw this section in the last ${days.length} days, on all devices. `
+                      {stats && stats.views > 0
+                        ? `${num(stats.views)} shoppers saw this section in the last ${days.length} days, on all devices. `
                         : "No shopper has seen this section lately: add it to your theme before you start. "}
                       A result needs {MIN_VISITORS}+ shoppers in each group and {MIN_ORDERS}+ orders. Devices and split can&apos;t change
                       while the test runs.

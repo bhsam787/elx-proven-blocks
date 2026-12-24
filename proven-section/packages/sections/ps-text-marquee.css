@@ -1,0 +1,331 @@
+/* Scrolling Marquee: a band of short lines that loops sideways. */
+.ps-mq {
+  container-type: inline-size;
+  overflow-wrap: normal;
+}
+.ps-mq__band {
+  position: relative;
+  display: grid;
+  gap: calc(var(--ps-mq-pad, 14px) * 0.6);
+  padding-block: var(--ps-mq-pad, 14px);
+  overflow: hidden;
+}
+.ps-mq.is-bleed .ps-mq__band {
+  border-radius: 0;
+}
+.ps-mq--lines .ps-mq__band {
+  border-block: 1px solid var(--ps-line);
+}
+.ps-mq__row {
+  overflow: hidden;
+}
+.ps-mq--fade .ps-mq__row {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.ps-mq__track {
+  display: flex;
+  width: max-content;
+}
+.ps-mq__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ps-mq-gap, 28px);
+  padding-inline-end: var(--ps-mq-gap, 28px);
+}
+.ps-mq__item,
+.ps-mq__sep {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.ps-mq__inner,
+.ps-mq__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.ps-mq__link:hover .ps-mq__text {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: max(1px, 0.06em);
+}
+.ps-mq__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.ps-mq__text {
+  font-size: var(--ps-mq-size, 1.2em);
+  font-weight: var(--ps-mq-weight, 500);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+.ps-mq--upper .ps-mq__text {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ps-mq--s {
+  --ps-mq-size: 0.92em;
+}
+.ps-mq--m {
+  --ps-mq-size: 1.2em;
+}
+.ps-mq--l {
+  --ps-mq-size: clamp(1.4em, 1.1em + 2cqi, 2.1em);
+}
+.ps-mq--xl {
+  --ps-mq-size: clamp(2em, 1.1em + 5.5cqi, 5em);
+}
+.ps-mq--xl .ps-mq__text {
+  font-family: var(--ps-heading-font);
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+.ps-mq--xl.ps-mq--upper .ps-mq__text {
+  letter-spacing: 0.01em;
+}
+.ps-mq__item.is-outline .ps-mq__text,
+.ps-mq__row--outline .ps-mq__text {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: max(1px, 0.028em) currentColor;
+}
+.ps-mq__row--accent .ps-mq__text {
+  color: var(--ps-accent);
+}
+.ps-mq__icon {
+  flex: none;
+  width: calc(var(--ps-mq-size, 1.2em) * 0.95);
+  height: calc(var(--ps-mq-size, 1.2em) * 0.95);
+  color: var(--ps-accent);
+}
+.ps-mq__img {
+  flex: none;
+  width: calc(var(--ps-mq-size, 1.2em) * 1.5);
+  height: calc(var(--ps-mq-size, 1.2em) * 1.5);
+  max-width: none;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.ps-mq--xl .ps-mq__img {
+  width: calc(var(--ps-mq-size) * 1.05);
+  height: calc(var(--ps-mq-size) * 1.05);
+}
+.ps-mq--img-rounded .ps-mq__img {
+  border-radius: 0.3em;
+}
+.ps-mq--img-pill .ps-mq__img {
+  width: calc(var(--ps-mq-size, 1.2em) * 2.4);
+  border-radius: 999px;
+}
+.ps-mq--xl.ps-mq--img-pill .ps-mq__img {
+  width: calc(var(--ps-mq-size) * 1.9);
+}
+
+/* Separators */
+.ps-mq__sep {
+  color: var(--ps-accent);
+  font-size: var(--ps-mq-size, 1.2em);
+}
+.ps-mq__dot {
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ps-mq__sepicon {
+  width: 0.7em;
+  height: 0.7em;
+}
+.ps-mq__slash {
+  font-weight: 300;
+  line-height: 1;
+  opacity: 0.7;
+}
+.ps-mq__dash {
+  width: 1.6em;
+  height: max(1px, 0.07em);
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* Motion: one copy's width per loop, so the seam never shows. */
+@media (prefers-reduced-motion: no-preference) {
+  .ps-mq.is-moving .ps-mq__track {
+    animation: ps-mq-run var(--ps-mq-t, 30s) linear infinite;
+  }
+  .ps-mq__row--rev .ps-mq__track {
+    animation-direction: reverse !important;
+  }
+}
+@keyframes ps-mq-run {
+  to {
+    transform: translate3d(calc(-1 * var(--ps-mq-w, 50%)), 0, 0);
+  }
+}
+.ps-mq.is-paused .ps-mq__track,
+.ps-mq.is-off .ps-mq__track,
+.ps-mq--hover .ps-mq__band:hover .ps-mq__track,
+.ps-mq__band:focus-within .ps-mq__track {
+  animation-play-state: paused;
+}
+
+/* Still row (reduced motion): the items wrap and sit centered. */
+@media (prefers-reduced-motion: reduce) {
+  .ps-mq .ps-mq__track {
+    width: auto;
+    justify-content: center;
+  }
+  .ps-mq .ps-mq__group {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px calc(var(--ps-mq-gap, 28px) * 1.2);
+    padding-inline: 16px;
+  }
+  .ps-mq .ps-mq__sep,
+  .ps-mq .ps-mq__row--alt,
+  .ps-mq .ps-mq__pause {
+    display: none;
+  }
+}
+/* Until the script has measured: already full width on phones, so nothing moves then. */
+@media (max-width: 749px) {
+  .ps-mq[data-ps-wide] .ps-mq__band {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+}
+
+/* Pause button: small, always reachable. */
+.ps-mq__pause {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ps-bg, #fff) 82%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.8;
+  transform: translateY(-50%);
+  transition: opacity 0.15s ease;
+}
+.ps-mq__pause:hover,
+.ps-mq__pause:focus-visible {
+  opacity: 1;
+}
+.ps-mq__pause:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.ps-mq__pause svg {
+  width: 12px;
+  height: 12px;
+}
+.ps-mq__ico-play,
+.ps-mq.is-paused .ps-mq__ico-pause {
+  display: none;
+}
+.ps-mq.is-paused .ps-mq__ico-play {
+  display: inline;
+}
+.ps-mq.is-bleed .ps-mq__pause {
+  right: max(10px, 2vw);
+}
+
+.ps-mq__empty {
+  padding: 14px;
+  border: 1px dashed var(--ps-line);
+  border-radius: 8px;
+  color: var(--ps-muted);
+  font-size: 0.85em;
+}
+
+/* Design styles (look) */
+/* ribbon: a tilted tape with an accent stripe under it. chips: every line
+   sits in its own pill, no separators. capsule: a floating rounded band with
+   a fixed accent badge at the start. */
+
+/* Tilted ribbon (skewY keeps the band's width, so no sideways overflow) */
+.ps-mq.ps-look--ribbon { padding-block: calc(max(2.3cqi, 2.3vw) + 10px); }
+.ps-mq.ps-look--ribbon .ps-mq__band {
+  border-radius: 0;
+  background: var(--ps-bg, #161616);
+  color: var(--ps-text, #fff);
+  box-shadow: 0 0.6em 0 0 var(--ps-accent);
+  transform: skewY(-2.5deg);
+}
+.ps-mq.ps-look--ribbon.ps-mq--lines .ps-mq__band { border-block: 0; }
+
+/* Pill chips */
+.ps-mq.ps-look--chips .ps-mq__band { gap: 10px; }
+.ps-mq.ps-look--chips .ps-mq__group {
+  gap: max(10px, calc(var(--ps-mq-gap, 28px) * 0.45));
+  padding-inline-end: max(10px, calc(var(--ps-mq-gap, 28px) * 0.45));
+}
+.ps-mq.ps-look--chips .ps-mq__sep { display: none; }
+.ps-mq.ps-look--chips :is(.ps-mq__inner, .ps-mq__link) {
+  padding: 0.5em 1.1em;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.ps-mq.ps-look--chips :is(.ps-mq__inner, .ps-mq__link):has(.ps-mq__img) { padding-inline-start: 0.35em; }
+.ps-mq.ps-look--chips .ps-mq__link:hover {
+  border-color: var(--ps-accent);
+  background: color-mix(in srgb, var(--ps-accent) 16%, transparent);
+}
+.ps-mq.ps-look--chips .ps-mq__img { width: calc(var(--ps-mq-size, 1.2em) * 1.6); height: calc(var(--ps-mq-size, 1.2em) * 1.6); border-radius: 999px; }
+.ps-mq.ps-look--chips.ps-mq--img-pill .ps-mq__img { width: calc(var(--ps-mq-size, 1.2em) * 2.6); }
+.ps-mq.ps-look--chips.ps-mq--img-rounded .ps-mq__img { border-radius: 0.3em; }
+
+/* Badge capsule */
+.ps-mq.ps-look--capsule .ps-mq__band {
+  --ps-mq-badge: max(34px, calc(var(--ps-mq-size, 1.2em) * 2));
+  align-content: center;
+  width: auto !important;
+  min-height: calc(var(--ps-mq-badge) + 14px);
+  margin: 0 clamp(0px, 2cqi, 24px) !important;
+  padding-inline: calc(var(--ps-mq-badge) + 16px) 14px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 999px !important;
+  background: var(--ps-bg, color-mix(in srgb, var(--ps-accent) 8%, transparent));
+  box-shadow: 0 14px 34px -22px rgba(0, 0, 0, 0.55);
+}
+.ps-mq.ps-look--capsule .ps-mq__band:has(.ps-mq__pause:not([hidden])) { padding-inline-end: 48px; }
+.ps-mq.ps-look--capsule .ps-mq__band::before,
+.ps-mq.ps-look--capsule .ps-mq__band::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 7px;
+  z-index: 2;
+  width: var(--ps-mq-badge);
+  height: var(--ps-mq-badge);
+  border-radius: 50%;
+  background: var(--ps-accent);
+  translate: 0 -50%;
+}
+.ps-mq.ps-look--capsule .ps-mq__band::after {
+  background: var(--ps-bg, #fff);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3c.8 4.6 2.4 6.2 7 7-4.6.8-6.2 2.4-7 7-.8-4.6-2.4-6.2-7-7 4.6-.8 6.2-2.4 7-7z'/%3E%3C/svg%3E") center / 56% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3c.8 4.6 2.4 6.2 7 7-4.6.8-6.2 2.4-7 7-.8-4.6-2.4-6.2-7-7 4.6-.8 6.2-2.4 7-7z'/%3E%3C/svg%3E") center / 56% no-repeat;
+}
+.ps-mq.ps-look--capsule .ps-mq__row {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+}
+.ps-mq.ps-look--capsule.ps-mq--lines .ps-mq__band { border-block: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+.ps-mq.ps-look--capsule.is-static .ps-mq__group { padding-inline: 4px; }

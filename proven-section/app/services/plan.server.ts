@@ -36,7 +36,7 @@ async function fillSlots(shopId: string) {
     slotsOf(shopId),
     prisma.$queryRaw<{ id: string; name: string }[]>`
       SELECT w."id", w."name" FROM "Widget" w
-      LEFT JOIN "WidgetDailyStat" s ON s."shopId" = w."shopId" AND s."widgetCode" = w."code" AND s."variant" <> 'holdout'
+      LEFT JOIN "WidgetDailyStat" s ON s."shopId" = w."shopId" AND s."widgetCode" = w."code" AND s."variant" NOT IN ('show', 'holdout')
         AND s."day" >= (CURRENT_DATE - INTERVAL '30 days')
       WHERE w."shopId" = ${shopId}
       GROUP BY w."id", w."name", w."updatedAt"

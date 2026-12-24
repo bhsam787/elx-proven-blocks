@@ -391,8 +391,12 @@ export function designCss(
   if (rootDecl.length) rules.push(`:root{${rootDecl.join(";")}}`);
   const phone: string[] = [];
   const desktop: string[] = [];
-  const rootOver = (o: PartStyle["m"]) =>
-    o ? rootDeclarations({ ...onlyMobile(o), ...(o.maxw !== undefined ? { place: o.place ?? root.place } : {}) }, vars) : [];
+  // Position only works with a max width, and a border width needs its style: one device's value goes with the shared other half.
+  const rootOver = (o: PartStyle["m"]) => {
+    if (!o) return [];
+    const pair = o.maxw !== undefined || o.place !== undefined ? { maxw: o.maxw ?? root.maxw, place: o.place ?? root.place } : {};
+    return rootDeclarations({ ...deviceStyle(o, root), ...pair }, vars);
+  };
   const rootPhone = rootOver(root.m);
   if (rootPhone.length) phone.push(`:root{${rootPhone.join(";")}}`);
   const rootDesktop = rootOver(root.d);
@@ -404,9 +408,9 @@ export function designCss(
     const doubled = selector.repeat(Math.max(1, repeat));
     const decl = declarations(style);
     if (decl.length) rules.push(`${doubled}{${decl.join(";")}}`);
-    const declPhone = style.m ? declarations(onlyMobile(style.m)) : [];
+    const declPhone = style.m ? declarations(deviceStyle(style.m, style)) : [];
     if (declPhone.length) phone.push(`${doubled}{${declPhone.join(";")}}`);
-    const declDesktop = style.d ? declarations(onlyMobile(style.d)) : [];
+    const declDesktop = style.d ? declarations(deviceStyle(style.d, style)) : [];
     if (declDesktop.length) desktop.push(`${doubled}{${declDesktop.join(";")}}`);
     const hover = [
       color(style.hoverBg) && `background:${color(style.hoverBg)}`,
@@ -427,9 +431,11 @@ export function designCss(
   return rules.join("\n");
 }
 
-function onlyMobile(style: PartStyle["m"]): PartStyle {
+/** One device's own values (the keys that may differ); a border width keeps the shared line style. */
+function deviceStyle(own: PartStyle["m"], shared: PartStyle): PartStyle {
   const out: PartStyle = {};
-  for (const [key, value] of Object.entries(style ?? {})) if (MOBILE_KEYS.has(key as StyleKey)) out[key as StyleKey] = value;
+  for (const [key, value] of Object.entries(own ?? {})) if (MOBILE_KEYS.has(key as StyleKey)) out[key as StyleKey] = value;
+  if (out.bw !== undefined) out.bs = shared.bs;
   return out;
 }
 

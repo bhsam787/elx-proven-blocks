@@ -11,8 +11,8 @@ import { findSection } from "./catalog";
 import type { Proof, Summary } from "./proof";
 
 /** The lift policy of scripts/proof-data/build.py (MIN_CONFIDENCE, MAX_LIFT). */
-export const MIN_LIFT_CONFIDENCE = 0.8;
-export const MAX_LIFT = 0.6;
+const MIN_LIFT_CONFIDENCE = 0.8;
+const MAX_LIFT = 0.6;
 
 /* ------------------------------------------------------------ one result */
 
@@ -122,7 +122,7 @@ export interface StoreProof {
 export const NO_STORE_PROOF: StoreProof = { wins: [], testsRun: 0 };
 
 /** The lift, if the policy allows it in the median. Never a conversion lift. */
-export function usableLift(row: Pick<StoreResultRow, "revenueLift" | "revenueConfidence">): number | null {
+function usableLift(row: Pick<StoreResultRow, "revenueLift" | "revenueConfidence">): number | null {
   if (row.revenueLift === null || row.revenueConfidence === null) return null;
   if (sureOf(row.revenueConfidence) < MIN_LIFT_CONFIDENCE || Math.abs(row.revenueLift) > MAX_LIFT) return null;
   return Math.round(row.revenueLift * 1e4) / 1e4;

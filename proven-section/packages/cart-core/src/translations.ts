@@ -247,12 +247,14 @@ export function collectTexts(design: CartDesign, options: { ui?: boolean } = {})
   return out;
 }
 
+const isText = (value: unknown) => typeof value === "string" && value.trim() !== "";
+
 function translateBlock(block: Block, map: Record<string, string>): Block {
   if (block.type === "canvas") return applyCanvasTranslations(block, map);
   const copy = JSON.parse(JSON.stringify(block)) as Block & Record<string, unknown>;
   for (const field of BLOCK_FIELDS[block.type] ?? []) {
     const text = map[`${block.id}.${field}`];
-    if (text?.trim()) setPath(copy, field, text);
+    if (text?.trim() && isText(getPath(copy, field))) setPath(copy, field, text);
   }
   for (const [list, fields] of Object.entries(LIST_FIELDS[block.type] ?? {})) {
     const items = copy[list];
@@ -262,20 +264,23 @@ function translateBlock(block: Block, map: Record<string, string>): Block {
       const record = item as Record<string, unknown>;
       for (const field of fields) {
         const text = map[`${block.id}.${list}.${String(record.id)}.${field}`];
-        if (text?.trim() && typeof record[field] === "string") record[field] = text;
+        if (text?.trim() && isText(record[field])) record[field] = text;
       }
     }
   }
   return copy;
 }
 
-/** The design with `map`'s texts in place (blank entries keep the default text). */
+/**
+ * The design with `map`'s texts in place (blank entries keep the default text).
+ * A text the merchant emptied stays empty, also when an old translation of it is still stored.
+ */
 export function applyTranslations(design: CartDesign, map: Record<string, string> | null | undefined): CartDesign {
   if (!map || !Object.keys(map).length) return design;
   const header = { ...design.header };
   for (const field of HEADER_FIELDS) {
     const text = map[`header.${field}`];
-    if (text?.trim()) (header as Record<string, unknown>)[field] = text;
+    if (text?.trim() && isText(header[field])) (header as Record<string, unknown>)[field] = text;
   }
   return {
     ...design,

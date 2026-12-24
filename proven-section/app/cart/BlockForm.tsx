@@ -7,7 +7,6 @@ import type {
   AnnouncementBlock,
   Block,
   Header,
-  IconName,
   RewardGoal,
   TextStyle,
   TrustBlock,
@@ -1049,5 +1048,3 @@ export function HeaderDesign({ header, onChange }: { header: Header; onChange: (
     </s-stack>
   );
 }
-
-export type { IconName };

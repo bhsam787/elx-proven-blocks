@@ -13,7 +13,7 @@ import type {
   Spacing,
   TextStyle,
 } from "../../packages/cart-core/src/types";
-import { PolarisField, PolarisSelect, PolarisSwitch, RangeField, Segmented } from "../widgets/SettingsForm";
+import { PolarisField, PolarisSelect, PolarisSwitch, RangeField, Segmented } from "../widgets/polaris";
 
 // ---------------------------------------------------------------------------
 // Hover → highlight in the preview

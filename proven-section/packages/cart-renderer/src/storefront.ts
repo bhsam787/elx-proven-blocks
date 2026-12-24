@@ -34,6 +34,7 @@ function start() {
 
   let pending: Promise<CartAppHandle> | null = null;
   let failed = false;
+  let showThemeDrawers = () => {};
   const load = (): Promise<CartAppHandle> =>
     (pending ??= new Promise<CartApp>((resolve, reject) => {
       if (window.__elxCartApp) return resolve(window.__elxCartApp);
@@ -43,14 +44,15 @@ function start() {
       script.onload = () => (window.__elxCartApp ? resolve(window.__elxCartApp) : reject(new Error("ELX cart")));
       script.onerror = () => reject(new Error("ELX cart"));
       document.head.appendChild(script);
-    }).then(
-      (app) => app.mount(config),
-      (error) => {
+    })
+      .then((app) => app.mount(config))
+      .catch((error) => {
+        // The theme's own cart takes over again.
         pending = null;
         failed = true;
+        showThemeDrawers();
         throw error;
-      },
-    ));
+      }));
 
   const open = (trigger?: HTMLElement | null, added?: number[]) =>
     load().then(
@@ -64,23 +66,27 @@ function start() {
       },
     );
 
+  /** Only when the drawer is on the page (or loading): else it reads the cart when it mounts. */
+  const refresh = () => void pending?.then((app) => app.refresh(), () => undefined);
+
   if (takeover) {
     if (behavior.hideThemeDrawer) {
-      hideThemeDrawers();
+      showThemeDrawers = hideThemeDrawers();
       guardThemeLocks(() => Boolean(document.querySelector("elx-cart-drawer")?.shadowRoot?.querySelector(".elx.is-open")));
     }
     const onCart = (event: CartEvent) => {
+      if (failed) return;
       if (behavior.hideThemeDrawer) {
         closeThemeDrawers();
         setTimeout(closeThemeDrawers, 350);
       }
       if (event.kind === "add" && behavior.openOnAdd && behavior.addMode !== "none") void open(null, event.variants);
-      else if (pending) void pending.then((app) => app.refresh());
+      else refresh();
     };
     watchCartRequests(onCart);
-    interceptForms(root, onCart);
+    interceptForms(root, onCart, () => !failed);
     if (behavior.takeoverIcon) {
-      const selector = triggerSelector(config.selector);
+      const selector = triggerSelector([config.selector, behavior.cartSelector]);
       window.addEventListener(
         "click",
         (event) => {
@@ -97,7 +103,7 @@ function start() {
     }
     // Back/forward cache: the cart may have changed on another page.
     window.addEventListener("pageshow", (event) => {
-      if (event.persisted && pending) void pending.then((app) => app.refresh());
+      if (event.persisted) refresh();
     });
     const idle = window.requestIdleCallback ?? ((callback: () => void) => window.setTimeout(callback, 1500));
     const warm = () => idle(() => load().catch(() => undefined));
@@ -141,8 +147,8 @@ function start() {
 
   window.ElxCart = {
     open: () => void open(),
-    close: () => void pending?.then((app) => app.close()),
-    refresh: () => void pending?.then((app) => app.refresh()),
+    close: () => void pending?.then((app) => app.close(), () => undefined),
+    refresh,
   };
 }
 

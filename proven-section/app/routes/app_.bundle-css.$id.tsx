@@ -10,7 +10,7 @@ import { previewPool, productsByIds } from "../bundles/products.server";
 import { referencedIds } from "../bundles/lib";
 import { bundleCssVocabulary } from "../bundles/css/vocabulary";
 import { BUNDLE_CSS_MAX, BundleCssPanel } from "../bundles/css/BundleCssPanel";
-import { PolarisSelect } from "../widgets/SettingsForm";
+import { PolarisSelect } from "../widgets/polaris";
 import appStyles from "../styles/app.css?url";
 import studioStyles from "../css/cssEditor.css?url";
 import editorStyles from "../styles/p-editor.css?url";

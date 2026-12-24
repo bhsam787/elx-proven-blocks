@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { PolarisField, PolarisSelect, PolarisSwitch, RangeField, Segmented } from "./SettingsForm";
+import { PolarisField, PolarisSelect, PolarisSwitch, RangeField, Segmented } from "./polaris";
 import {
   ANIMATIONS,
   FONTS,

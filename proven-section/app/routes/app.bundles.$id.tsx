@@ -6,12 +6,12 @@ import { shopIdOf } from "../services/cart.server";
 import { shopLanguages } from "../services/locales.server";
 import { bundleStats, collectionProducts, getBundle, liveReach, publishBundle, saveBundleDraft, setBundleStatus, simulateCart } from "../services/bundles.server";
 import type { Bundle, EvalLine } from "../../packages/bundle-core/src/types";
-import { bundleReach, checkBundle, sharedProducts } from "../../packages/bundle-core/src/compile";
+import { bundleReach, checkBundle, cleanBundle, sharedProducts } from "../../packages/bundle-core/src/compile";
 import { stableJson } from "../cart/design";
 import { useHistory } from "../cart/useHistory";
 import { PhoneMock } from "../components/cart-gallery";
 import { EditorTabs } from "../components/EditorTabs";
-import { PolarisField, Segmented } from "../widgets/SettingsForm";
+import { PolarisField, Segmented } from "../widgets/polaris";
 import { BundlePreview } from "../bundles/BundlePreview";
 import { CatalogContext, type Catalog } from "../bundles/fields";
 import { KIND_INFO, PATCH_KEYS, formatMoney, pickProducts, provenHeadline, referencedIds, withVariant, type CatalogProduct } from "../bundles/lib";
@@ -111,7 +111,9 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
         return result.ok ? { ok: true as const, intent: body.intent } : { ok: false as const, intent: body.intent, error: result.error };
       }
       case "simulate": {
-        const discounts = simulateCart(body.bundle as Bundle, body.code ?? "", body.lines ?? []);
+        const bundle = body.bundle as Bundle;
+        const collections = bundle.target?.mode === "collections" ? Object.values(await collectionProducts(admin, bundle.target.collectionIds)).flat() : undefined;
+        const discounts = simulateCart(bundle, body.code ?? "", body.lines ?? [], collections);
         return { ok: true as const, intent: body.intent, discounts };
       }
       case "stats": {
@@ -192,7 +194,8 @@ export default function BundleEditor() {
   const pendingIntent = busy ? (fetcher.json as { intent?: Intent } | undefined)?.intent : undefined;
   const status = data.bundle.status;
   const live = status === "active" || status === "scheduled";
-  const changedSinceLive = data.published ? stableJson(data.published) !== stableJson(bundle) : true;
+  // Compared the way it is stored: a stray space in a field isn't a change.
+  const changedSinceLive = useMemo(() => !data.published || stableJson(data.published) !== stableJson(cleanBundle(bundle)), [data.published, bundle]);
   const problems = useMemo(() => checkBundle(bundle), [bundle]);
   const currency = data.pool.currency;
   const format = useCallback((minor: number) => formatMoney(minor, data.pool.moneyFormat, currency), [data.pool.moneyFormat, currency]);
@@ -626,9 +629,11 @@ export default function BundleEditor() {
     window.setTimeout(() => simModal.current?.showOverlay(), 0);
   };
 
+  const collectionIdsOf = bundle.target.mode === "collections" ? bundle.target.collectionIds : null;
+  const inTarget = useMemo(() => collectionIdsOf?.flatMap((id) => data.inCollections[id] ?? []), [collectionIdsOf, data.inCollections]);
   // Other live bundles on the same products: a product page shows only one of them.
   const overlaps = useMemo(() => {
-    const mine = bundleReach(bundle, bundle.target.mode === "collections" ? bundle.target.collectionIds.flatMap((id) => data.inCollections[id] ?? []) : undefined);
+    const mine = bundleReach(bundle, inTarget);
     return data.others.flatMap((other) => {
       const shared = sharedProducts(mine, other);
       if (!shared.length) return [];
@@ -636,7 +641,7 @@ export default function BundleEditor() {
       const what = shared === "all" ? "All products are" : names.length === 1 && shared.length === 1 ? `${names[0]} is` : names.length ? `${names[0]} and ${shared.length - 1} more are` : `${shared.length} products are`;
       return [{ id: other.id, name: other.name, what }];
     });
-  }, [bundle, byId, data.others, data.inCollections]);
+  }, [bundle, byId, data.others, inTarget]);
 
   const statusInfo = STATUS[status] ?? STATUS.draft;
   // The proven template it started from: its best result as a chip (like a section's "Won N tests").
@@ -977,6 +982,7 @@ export default function BundleEditor() {
             <CartSimulator
               key={simOpen}
               bundle={bundle}
+              inTarget={inTarget}
               code={data.bundle.code}
               live={live && !changedSinceLive}
               running={simFetcher.state !== "idle"}

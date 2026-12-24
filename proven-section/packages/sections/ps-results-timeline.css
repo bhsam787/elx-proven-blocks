@@ -1,0 +1,534 @@
+/* Results Timeline: milestones on a line. Top to bottom by default; across
+   (.is-row, set from the column's width) when there's room. */
+.ps-tml {
+  overflow-wrap: anywhere;
+  --ps-dot: 34px;
+  --ps-gap: 18px;
+}
+.ps-tml__wrap {
+  display: grid;
+  gap: 20px;
+}
+.ps-tml[style*="--ps-bg"] .ps-tml__wrap,
+.ps-tml__wrap.ps-surface--bordered {
+  padding: 22px 20px;
+}
+.ps-tml.is-row .ps-tml__wrap.ps-surface--bordered,
+.ps-tml.is-row[style*="--ps-bg"] .ps-tml__wrap {
+  padding: 30px 32px;
+}
+.ps-tml__head {
+  display: grid;
+  gap: 6px;
+}
+.ps-tml.is-row .ps-tml__head {
+  justify-items: center;
+  text-align: center;
+}
+.ps-tml__eyebrow {
+  color: var(--ps-accent);
+  font-size: 0.74em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.ps-tml__heading {
+  font-size: clamp(1.35em, 1.1em + 1.2vw, 1.85em);
+}
+.ps-tml__sub {
+  max-width: 56ch;
+  color: var(--ps-muted);
+  font-size: 0.95em;
+}
+
+/* Steps, top to bottom */
+.ps-tml__list {
+  display: grid;
+  gap: var(--ps-gap);
+}
+.ps-tml__step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--ps-dot) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+.ps-tml__step:not(:last-child)::before,
+.ps-tml__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--ps-dot) + 4px);
+  bottom: calc(var(--ps-gap) * -1 + 4px);
+  left: calc(var(--ps-dot) / 2 - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--ps-line);
+}
+.ps-tml__step:not(:last-child)::after {
+  background: var(--ps-accent);
+  transform-origin: top;
+}
+.ps-tml__list.is-armed .ps-tml__step::after {
+  transform: scaleY(0);
+}
+.ps-tml__list.is-armed.is-in .ps-tml__step::after {
+  transform: none;
+}
+.ps-tml__dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--ps-dot);
+  height: var(--ps-dot);
+  border: 2px solid var(--ps-accent);
+  border-radius: 50%;
+  background: var(--ps-bg, #fff);
+  color: var(--ps-accent);
+  font-size: 0.82em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+}
+.ps-tml__dot svg {
+  width: 16px;
+  height: 16px;
+}
+.ps-tml__dot:empty::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ps-tml__step.is-goal .ps-tml__dot {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  box-shadow: 0 0 0 5px var(--ps-soft);
+}
+.ps-tml__copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding-top: 5px;
+}
+.ps-tml__label {
+  justify-self: start;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+  font-size: 0.76em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.ps-tml__title {
+  margin-top: 3px;
+  font-family: var(--ps-heading-font);
+  font-size: 1.04em;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.ps-tml__text {
+  color: var(--ps-muted);
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+/* Across */
+.ps-tml.is-row .ps-tml__list {
+  grid-template-columns: repeat(var(--ps-n), minmax(0, 1fr));
+  --ps-gap: 20px;
+}
+.ps-tml.is-row .ps-tml__step {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.ps-tml.is-row .ps-tml__step:not(:last-child)::before,
+.ps-tml.is-row .ps-tml__step:not(:last-child)::after {
+  top: calc(var(--ps-dot) / 2 - 1px);
+  bottom: auto;
+  left: calc(50% + var(--ps-dot) / 2 + 6px);
+  right: calc(-50% - var(--ps-gap) + var(--ps-dot) / 2 + 6px);
+  width: auto;
+  height: 2px;
+}
+.ps-tml.is-row .ps-tml__step::after {
+  transform-origin: left;
+}
+.ps-tml.is-row .ps-tml__list.is-armed .ps-tml__step::after {
+  transform: scaleX(0);
+}
+.ps-tml.is-row .ps-tml__list.is-armed.is-in .ps-tml__step::after {
+  transform: none;
+}
+.ps-tml.is-row .ps-tml__copy {
+  justify-items: center;
+  padding-top: 0;
+}
+.ps-tml.is-row .ps-tml__label {
+  justify-self: center;
+}
+.ps-tml.is-row .ps-tml__text {
+  max-width: 26ch;
+}
+.ps-tml.is-row .ps-tml__dot {
+  --ps-dot: 40px;
+  width: 40px;
+  height: 40px;
+  font-size: 0.9em;
+}
+.ps-tml.is-row {
+  --ps-dot: 40px;
+}
+/* Across in a narrow column: a sideways strip, ~1.6 milestones in view. */
+.ps-tml.is-row.is-scroll .ps-tml__wrap {
+  min-width: 0;
+  padding-inline: 20px;
+}
+.ps-tml.is-row.is-scroll .ps-tml__list {
+  grid-template-columns: repeat(var(--ps-n), minmax(150px, 62%));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding-bottom: 8px;
+}
+.ps-tml.is-row.is-scroll .ps-tml__step {
+  scroll-snap-align: start;
+}
+
+.ps-tml__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ps-line);
+}
+.ps-tml.is-row .ps-tml__foot {
+  justify-content: center;
+  text-align: center;
+}
+.ps-tml__note {
+  color: var(--ps-muted);
+  font-size: 0.8em;
+}
+.ps-tml__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: min(var(--ps-radius), 999px);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink) !important;
+  font: inherit;
+  font-size: 0.94em;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ps-tml__btn:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-tml__list.is-armed .ps-tml__step::after {
+    transition: transform 0.55s ease-out;
+    transition-delay: calc(var(--ps-i) * 0.35s + 0.1s);
+  }
+  .ps-tml__list.is-armed .ps-tml__dot {
+    transition: transform 0.35s ease-out;
+    transition-delay: calc(var(--ps-i) * 0.35s);
+  }
+  .ps-tml__list.is-armed:not(.is-in) .ps-tml__dot {
+    transform: scale(0.7);
+  }
+}
+
+/* Design styles (look): each look sets its own structure (the Direction
+   setting and .is-row don't apply) and draws its own line, so the classic
+   step lines are switched off. */
+:is(.ps-tml.ps-look--cards, .ps-tml.ps-look--bars, .ps-tml.ps-look--zigzag) .ps-tml__wrap .ps-tml__list .ps-tml__step::before,
+:is(.ps-tml.ps-look--cards, .ps-tml.ps-look--bars, .ps-tml.ps-look--zigzag) .ps-tml__wrap .ps-tml__list .ps-tml__step::after {
+  content: none;
+}
+
+/* Progress cards: one card per milestone, a bar on top that fills step by step. */
+.ps-tml.ps-look--cards {
+  container-type: inline-size;
+}
+.ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@container (min-width: 480px) {
+  .ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+}
+.ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list .ps-tml__step {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  overflow: hidden;
+  padding: 22px 18px 18px;
+  border-radius: calc(var(--ps-radius) * 0.8);
+  background: var(--ps-softer);
+  box-shadow: inset 0 0 0 1px var(--ps-line);
+  text-align: left;
+}
+.ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list .ps-tml__step::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  width: auto;
+  height: 5px;
+  border-radius: 0;
+  background: linear-gradient(90deg, var(--ps-accent) calc((var(--ps-i) + 1) / var(--ps-n) * 100%), var(--ps-soft) 0);
+  transform: none;
+}
+.ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list .ps-tml__dot {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  border-width: 1.5px;
+  font-size: 0.74em;
+  box-shadow: none;
+}
+.ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list .ps-tml__dot svg {
+  width: 13px;
+  height: 13px;
+}
+.ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list .ps-tml__copy {
+  justify-items: start;
+  gap: 4px;
+  padding: 0;
+}
+.ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list .ps-tml__label {
+  justify-self: start;
+  padding: 0 36px 4px 0;
+  background: none;
+  font-family: var(--ps-heading-font);
+  font-size: 1.4em;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-transform: none;
+}
+.ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list .ps-tml__text {
+  max-width: none;
+}
+.ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list .ps-tml__step.is-goal {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  box-shadow: none;
+}
+.ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list .ps-tml__step.is-goal::before {
+  background: color-mix(in srgb, var(--ps-accent-ink) 55%, transparent);
+}
+.ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list .is-goal :is(.ps-tml__label, .ps-tml__text) {
+  color: inherit;
+}
+.ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list .is-goal .ps-tml__text {
+  opacity: 0.85;
+}
+.ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list .is-goal .ps-tml__dot {
+  border-color: var(--ps-accent-ink);
+  background: var(--ps-accent-ink);
+  color: var(--ps-accent);
+}
+
+/* Growth bars: one row per milestone, "when" on the left and a bar that grows longer at each step. */
+.ps-tml.ps-look--bars {
+  container-type: inline-size;
+}
+.ps-tml.ps-look--bars .ps-tml__wrap .ps-tml__list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.ps-tml.ps-look--bars .ps-tml__wrap .ps-tml__list .ps-tml__step {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(40%, 1fr);
+  grid-template-areas: "l b" "t t" "x x";
+  align-items: center;
+  justify-items: stretch;
+  gap: 4px 16px;
+  text-align: left;
+}
+.ps-tml.ps-look--bars .ps-tml__wrap .ps-tml__list .ps-tml__step:not(:last-child) {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ps-line);
+}
+.ps-tml.ps-look--bars .ps-tml__wrap .ps-tml__list .ps-tml__step::before,
+.ps-tml.ps-look--bars .ps-tml__wrap .ps-tml__list .ps-tml__step::after {
+  content: "";
+  position: static;
+  grid-area: b;
+  align-self: center;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  transform: none;
+}
+.ps-tml.ps-look--bars .ps-tml__wrap .ps-tml__list .ps-tml__step::after {
+  width: calc((var(--ps-i) + 1) / var(--ps-n) * 100%);
+  background: var(--ps-accent);
+  transform-origin: left;
+}
+.ps-tml.ps-look--bars .ps-tml__wrap .ps-tml__list.is-armed:not(.is-in) .ps-tml__step::after {
+  transform: scaleX(0);
+}
+.ps-tml.ps-look--bars .ps-tml__wrap .ps-tml__list .ps-tml__dot {
+  display: none;
+}
+.ps-tml.ps-look--bars .ps-tml__wrap .ps-tml__list .ps-tml__copy {
+  display: contents;
+}
+.ps-tml.ps-look--bars .ps-tml__wrap .ps-tml__list .ps-tml__label {
+  grid-area: l;
+  justify-self: start;
+  padding: 0;
+  background: none;
+  font-size: 0.82em;
+  letter-spacing: 0.06em;
+}
+.ps-tml.ps-look--bars .ps-tml__wrap .ps-tml__list .ps-tml__title {
+  grid-area: t;
+  margin-top: 6px;
+}
+.ps-tml.ps-look--bars .ps-tml__wrap .ps-tml__list .ps-tml__text {
+  grid-area: x;
+  max-width: 62ch;
+}
+.ps-tml.ps-look--bars .ps-tml__wrap .ps-tml__list .ps-tml__step:not(:has(.ps-tml__label)) {
+  grid-template-areas: "b b" "t t" "x x";
+}
+@container (min-width: 560px) {
+  .ps-tml.ps-look--bars .ps-tml__wrap .ps-tml__list .ps-tml__step:has(.ps-tml__label) {
+    grid-template-columns: minmax(5em, 8em) minmax(0, 1fr);
+    grid-template-areas: "l b" ". t" ". x";
+  }
+}
+
+/* Zigzag path: milestones alternate left and right of a centre line on wide columns. */
+.ps-tml.ps-look--zigzag {
+  container-type: inline-size;
+}
+.ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__head {
+  justify-items: center;
+  text-align: center;
+}
+.ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list::before,
+.ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: calc(var(--ps-dot) / 2 - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--ps-line);
+}
+.ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list::after {
+  background: var(--ps-accent);
+  transform-origin: top;
+}
+.ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list.is-armed:not(.is-in)::after {
+  transform: scaleY(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list.is-armed::after {
+    transition: transform calc(var(--ps-n) * 0.35s) ease-out 0.1s;
+  }
+}
+.ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list .ps-tml__step {
+  grid-template-columns: var(--ps-dot) minmax(0, 1fr);
+  justify-items: stretch;
+  gap: 14px;
+  text-align: left;
+}
+.ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list .ps-tml__copy {
+  justify-items: start;
+  padding: 14px 16px;
+  border-radius: calc(var(--ps-radius) * 0.75);
+  background: var(--ps-softer);
+  box-shadow: inset 0 0 0 1px var(--ps-line);
+}
+.ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list .ps-tml__label {
+  justify-self: start;
+}
+.ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list .is-goal .ps-tml__copy {
+  box-shadow: inset 0 0 0 2px var(--ps-accent);
+}
+@container (min-width: 620px) {
+  .ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list::before,
+  .ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list::after {
+    left: calc(50% - 1px);
+  }
+  .ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list {
+    gap: 6px;
+  }
+  .ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list .ps-tml__step {
+    grid-template-columns: minmax(0, 1fr) var(--ps-dot) minmax(0, 1fr);
+    gap: 20px;
+  }
+  .ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list .ps-tml__dot {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list .ps-tml__copy {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list .ps-tml__step:nth-child(odd) .ps-tml__copy {
+    grid-column: 1;
+    justify-items: end;
+    text-align: right;
+  }
+  .ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__list .ps-tml__step:nth-child(odd) .ps-tml__label {
+    justify-self: end;
+  }
+  .ps-tml.ps-look--zigzag .ps-tml__wrap .ps-tml__foot {
+    justify-content: center;
+    text-align: center;
+  }
+}
+/* cards with 7+ steps: even rows (3 in medium columns; 4-6 on wide ones) instead of one crammed row. */
+@container (min-width: 480px) {
+  .ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list:has(> :nth-child(7)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (min-width: 820px) {
+  .ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list:has(> :nth-child(7)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list:has(> :nth-child(9):last-child),
+  .ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list:has(> :nth-child(10):last-child) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .ps-tml.ps-look--cards .ps-tml__wrap .ps-tml__list:has(> :nth-child(11)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.ps-tml__dot .ps-icon--img {
+  width: 58%;
+  height: 58%;
+  object-fit: contain;
+}

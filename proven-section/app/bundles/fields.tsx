@@ -7,7 +7,7 @@ import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, us
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import type { Deal } from "../../packages/bundle-core/src/types";
-import { PolarisField, PolarisSelect } from "../widgets/SettingsForm";
+import { PolarisField, PolarisSelect } from "../widgets/polaris";
 import { pickCollections, pickProducts, trimNumber, type CatalogProduct } from "./lib";
 
 /* ---------- Catalog: every product the editor knows (names, photos, prices) ---------- */

@@ -3,6 +3,7 @@
  * branch). These are the pre-Polaris versions of ProofPanel and the chips, kept apart from `ui.tsx` so the
  * library cards keep their current look. Styles: `app/styles/p-section-classic.css`, scoped to `.pv-classic`.
  */
+import { Form, useNavigation } from "react-router";
 import { Icon } from "../components/Icon";
 import { isEarlyEvidence, pct, type Proof } from "./proof";
 import {
@@ -11,6 +12,27 @@ import {
   type EvidenceLevel,
   type Research,
 } from "./research";
+
+/** The page's one action: posts to the page itself, which makes the section and opens the editor. */
+export function AddToMyStore({ fill }: { fill?: boolean }) {
+  const navigation = useNavigation();
+  const creating = navigation.state !== "idle" && navigation.formMethod === "POST";
+  return (
+    <Form method="post">
+      <s-button
+        variant="primary"
+        icon={fill ? undefined : "wand"}
+        inlineSize={fill ? "fill" : undefined}
+        loading={creating || undefined}
+        onClick={(event) => {
+          if (!creating) (event.currentTarget as HTMLElement).closest("form")?.requestSubmit();
+        }}
+      >
+        Add to my store
+      </s-button>
+    </Form>
+  );
+}
 
 function LiftBars({ series }: { series: number[] }) {
   if (!series.length) return null;
@@ -82,6 +104,7 @@ export function ClassicProofPanel({ proof }: { proof: Proof }) {
             {new Date(proof.latest).toLocaleDateString("en-US", {
               month: "short",
               year: "numeric",
+              timeZone: "UTC", // a date without a time: west of UTC it showed the month before
             })}
           </span>
         )}

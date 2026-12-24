@@ -20,6 +20,7 @@ import {
   type LayerEffects,
   type ProgressElement,
 } from "../../cart-core/src/canvas";
+import { numericId } from "../../cart-core/src/compile";
 
 export interface CanvasRenderContext {
   /** The whole drawer: rewards goals for progress bars and {remaining}/{goal}. */
@@ -27,6 +28,10 @@ export interface CanvasRenderContext {
   cart?: Cart | null;
   /** Shop → presentment currency (`Shopify.currency.rate`). */
   rate?: number;
+  /** Rewards thresholds, presentment minor units, lowest first (else the design's own, converted). */
+  goals?: number[];
+  /** Cart value the goals measure (else the cart's subtotal or total). */
+  basis?: (kind: "subtotal" | "total") => number;
   /** Presentment minor units → formatted money. */
   money?: (minor: number) => string;
   /** Replaces tokens in a text (the drawer's own token logic); else the built-in one. */
@@ -168,7 +173,7 @@ interface Values {
   allReached: boolean;
 }
 
-function rewardsOf(design: CartDesign | undefined): RewardsBlock | undefined {
+export function rewardsOf(design: CartDesign | undefined): RewardsBlock | undefined {
   if (!design) return undefined;
   // A shown rewards block first; a hidden one still feeds {goal} / {remaining}
   // (the "Start on canvas" template hides it and shows the goal on the canvas).
@@ -180,9 +185,9 @@ function valuesOf(ctx: CanvasRenderContext): Values {
   const rate = ctx.rate && ctx.rate > 0 ? ctx.rate : 1;
   const cart = ctx.cart ?? null;
   const basis = (kind: "subtotal" | "total" = "subtotal") =>
-    cart ? (kind === "total" ? cart.total_price : cart.items_subtotal_price) : 0;
+    ctx.basis ? ctx.basis(kind) : cart ? (kind === "total" ? cart.total_price : cart.items_subtotal_price) : 0;
   const rewards = rewardsOf(ctx.design);
-  const goals = (rewards?.goals ?? []).map((goal) => Math.round(goal.amount * rate)).sort((a, b) => a - b);
+  const goals = ctx.goals ?? (rewards?.goals ?? []).map((goal) => Math.round(goal.amount * rate)).sort((a, b) => a - b);
   const current = basis(rewards?.basis);
   const next = goals.find((goal) => goal > current) ?? null;
   return {
@@ -272,7 +277,7 @@ function safeUrl(url: string | undefined): string {
 
 function progressHtml(element: ProgressElement, ctx: CanvasRenderContext, values: Values): string {
   const own = element.source === "amount" || (values.nextGoal === null && !values.allReached);
-  const goal = own ? Math.round(num(element.amount, 5000) * values.rate) : (values.nextGoal ?? 0);
+  const goal = own ? Math.round(num(element.amount, 5000) * values.rate) : (values.shownGoal ?? 0);
   const basis = values.basis(element.basis ?? rewardsOf(ctx.design)?.basis);
   const reached = own ? basis >= goal : values.allReached;
   const pct = reached ? 100 : goal > 0 ? Math.min(100, Math.round((basis / goal) * 1000) / 10) : 0;
@@ -333,8 +338,6 @@ export function formatTime(ms: number): string {
   const pad = (n: number) => String(n).padStart(2, "0");
   return h ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
 }
-
-const numericId = (gid: string | undefined) => (gid ? (/(\d+)$/.exec(gid)?.[1] ?? "") : "");
 
 function renderElement(element: CanvasElement, ctx: CanvasRenderContext, values: Values): string {
   switch (element.type) {
@@ -444,7 +447,7 @@ function renderElement(element: CanvasElement, ctx: CanvasRenderContext, values:
             ? `<img class="elx-cv__pimg" src="${esc(product.image)}" alt="" loading="lazy" width="80" height="80">`
             : `<span class="elx-cv__pimg elx-cv__img--empty"></span>`
           : "";
-      const button = `<button type="button" class="elx-cv__padd" data-elx-action="add"${product ? ` data-elx-handle="${esc(product.handle)}" data-elx-variant="${esc(numericId(product.variantId))}"` : " disabled"} style="${esc(
+      const button = `<button type="button" class="elx-cv__padd" data-elx-action="add"${product ? ` data-elx-handle="${esc(product.handle)}" data-elx-variant="${numericId(product.variantId) ?? ""}"` : " disabled"} style="${esc(
         join(
           `background:${color(element.buttonColor) || "var(--elx-accent, #1a1a1a)"}`,
           `color:${color(element.buttonText) || "var(--elx-accent-text, #fff)"}`,
@@ -586,9 +589,10 @@ const RESERVE_KEY = "elx-cart-cd:";
 /**
  * Wires the canvases under `root`: action buttons, discount chips, product
  * add buttons (one delegated click listener) and countdown ticking. Call it
- * once per root; re-rendered canvases inside keep working. Returns a cleanup.
+ * once per root; re-rendered canvases inside keep working: call `tick` after a
+ * render, so per-visit countdowns show the time that's really left.
  */
-export function attachCanvas(root: HTMLElement | ShadowRoot, actions: CanvasActions): () => void {
+export function attachCanvas(root: HTMLElement | ShadowRoot, actions: CanvasActions): { tick(): void; detach(): void } {
   const onClick = (event: Event) => {
     const origin = event.target as Element | null;
     if (actions.preventLinks && origin?.closest?.(".elx-cv a[href]")) event.preventDefault();
@@ -644,9 +648,12 @@ export function attachCanvas(root: HTMLElement | ShadowRoot, actions: CanvasActi
   };
   tick();
   const timer = setInterval(tick, 1000);
-  return () => {
-    root.removeEventListener("click", onClick);
-    clearInterval(timer);
+  return {
+    tick,
+    detach() {
+      root.removeEventListener("click", onClick);
+      clearInterval(timer);
+    },
   };
 }
 

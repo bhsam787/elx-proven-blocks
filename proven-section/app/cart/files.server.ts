@@ -29,7 +29,7 @@ const PICKED = `#graphql
   }
 `;
 
-export interface ResolvedFile {
+interface ResolvedFile {
   fileId: string;
   url: string | null;
   alt: string;
@@ -63,7 +63,7 @@ const STATUS = `#graphql
   query CartImageStatus($id: ID!) { node(id: $id) { ... on MediaImage { fileStatus image { url } } } }
 `;
 
-const MAX_BYTES = 20 * 1024 * 1024;
+export const MAX_BYTES = 20 * 1024 * 1024;
 const TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml"];
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -78,6 +78,7 @@ export async function uploadImage(admin: AdminApiContext, file: File): Promise<{
   );
   userErrors(staged.stagedUploadsCreate.userErrors);
   const target = staged.stagedUploadsCreate.stagedTargets[0];
+  if (!target) throw new Error("Shopify didn't answer. Try again.");
   const form = new FormData();
   for (const parameter of target.parameters) form.append(parameter.name, parameter.value);
   form.append("file", file);
@@ -87,7 +88,8 @@ export async function uploadImage(admin: AdminApiContext, file: File): Promise<{
     files: [{ originalSource: target.resourceUrl, contentType: "IMAGE", alt: file.name.replace(/\.[^.]+$/, "") }],
   });
   userErrors(created.fileCreate.userErrors);
-  const fileId = created.fileCreate.files[0].id;
+  const fileId = created.fileCreate.files[0]?.id;
+  if (!fileId) throw new Error("Shopify didn't answer. Try again.");
   for (let attempt = 0; attempt < 20; attempt++) {
     const status = await gql<{ node?: { fileStatus?: string; image?: { url?: string } } }>(admin, STATUS, { id: fileId });
     if (status.node?.image?.url) return { url: status.node.image.url, fileId };

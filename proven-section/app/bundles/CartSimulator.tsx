@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Bundle, EvalDiscount, EvalLine } from "../../packages/bundle-core/src/types";
 import { ATTR_BUNDLE, ATTR_GROUP } from "../../packages/bundle-core/src/types";
 import { percentOff } from "../../packages/bundle-core/src/deal";
-import { PolarisField, PolarisSelect, Segmented } from "../widgets/SettingsForm";
+import { PolarisField, PolarisSelect, Segmented } from "../widgets/polaris";
 import { useCatalog } from "./fields";
 import { newId, referencedIds, type CatalogProduct } from "./lib";
 
@@ -32,8 +32,8 @@ const line = (product: CatalogProduct | undefined, quantity: number, via = true)
   product ? { productId: product.id, variantId: product.variants.find((variant) => variant.available)?.id ?? product.variants[0]?.id ?? "", quantity, via } : null;
 
 /** Ready-made shopping situations for this bundle, in plain words. */
-function scenariosFor(bundle: Bundle, products: CatalogProduct[], byId: Record<string, CatalogProduct>): Scenario[] {
-  const page = products.find((product) => bundle.target.productIds.includes(product.id)) ?? products[0];
+function scenariosFor(bundle: Bundle, inTarget: string[], products: CatalogProduct[], byId: Record<string, CatalogProduct>): Scenario[] {
+  const page = products.find((product) => inTarget.includes(product.id)) ?? products[0];
   const out: Scenario[] = [];
   const add = (id: string, label: string, lines: (Omit<SimLine, "id"> | null)[]) => {
     const clean = lines.filter(Boolean) as Omit<SimLine, "id">[];
@@ -87,8 +87,10 @@ function scenariosFor(bundle: Bundle, products: CatalogProduct[], byId: Record<s
   return out;
 }
 
-export function CartSimulator({ bundle, code, live, result, running, onRun }: {
+export function CartSimulator({ bundle, inTarget = bundle.target.productIds, code, live, result, running, onRun }: {
   bundle: Bundle;
+  /** The products of its collections, when it targets collections. */
+  inTarget?: string[];
   code: string;
   live: boolean;
   result: SimResult | null;
@@ -98,7 +100,7 @@ export function CartSimulator({ bundle, code, live, result, running, onRun }: {
   const catalog = useCatalog();
   const refs = new Set(referencedIds(bundle));
   const products = Object.values(catalog.byId).sort((a, b) => Number(refs.has(b.id)) - Number(refs.has(a.id)));
-  const scenarios = useMemo(() => scenariosFor(bundle, products, catalog.byId), [bundle, products, catalog.byId]);
+  const scenarios = useMemo(() => scenariosFor(bundle, inTarget, products, catalog.byId), [bundle, inTarget, products, catalog.byId]);
   // Start with the situation the bundle is made for (the preselected pack, or the first full deal).
   const start = scenarios.find((scenario) => /^(one|all|t\d|b\d)/.test(scenario.id) && scenario.id !== "t1") ?? scenarios[0];
   const [picked, setPicked] = useState<string | null>(start?.id ?? null);

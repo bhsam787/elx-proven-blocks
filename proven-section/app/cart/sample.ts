@@ -1,6 +1,6 @@
 /**
- * Sample carts for the admin preview: the Northwind demo store (photos in
- * public/samples) or the merchant's own products ("My store").
+ * Sample carts for the admin preview, from the merchant's own products
+ * (the demo cart for stores without products is in cart-renderer's sample.ts).
  */
 import type { Cart, CardProduct, CartLine } from "../../packages/cart-core/src/types";
 
@@ -14,56 +14,6 @@ export interface PreviewProduct {
 }
 
 const numeric = (gid: string | number) => Number(String(gid).match(/(\d+)$/)?.[1] ?? 0);
-
-/** Northwind, the demo store used everywhere in the app (merino basics). */
-export const DEMO_PRODUCTS: PreviewProduct[] = [
-  {
-    id: "gid://shopify/Product/9001",
-    handle: "everyday-merino-hoodie",
-    title: "Everyday Merino Hoodie",
-    vendor: "Northwind",
-    image: "/samples/_t/product-1.jpg",
-    variants: [
-      { id: "gid://shopify/ProductVariant/90011", title: "M / Charcoal", price: 5900, compareAt: 7900, available: true },
-      { id: "gid://shopify/ProductVariant/90012", title: "L / Charcoal", price: 5900, compareAt: 7900, available: true },
-    ],
-  },
-  {
-    id: "gid://shopify/Product/9002",
-    handle: "trail-joggers",
-    title: "Trail Joggers",
-    vendor: "Northwind",
-    image: "/samples/_t/rec-joggers.jpg",
-    variants: [{ id: "gid://shopify/ProductVariant/90021", title: "M", price: 6900, compareAt: 8900, available: true }],
-  },
-  {
-    id: "gid://shopify/Product/9003",
-    handle: "merino-beanie",
-    title: "Merino Beanie",
-    vendor: "Northwind",
-    image: "/samples/_t/rec-beanie.jpg",
-    variants: [{ id: "gid://shopify/ProductVariant/90031", title: "One size", price: 2900, compareAt: null, available: true }],
-  },
-  {
-    id: "gid://shopify/Product/9004",
-    handle: "organic-tee",
-    title: "Organic Tee",
-    vendor: "Northwind",
-    image: "/samples/_t/rec-tee.jpg",
-    variants: [
-      { id: "gid://shopify/ProductVariant/90041", title: "S", price: 3500, compareAt: null, available: true },
-      { id: "gid://shopify/ProductVariant/90042", title: "M", price: 3500, compareAt: null, available: true },
-    ],
-  },
-  {
-    id: "gid://shopify/Product/9005",
-    handle: "wool-socks-3-pack",
-    title: "Wool Socks 3-pack",
-    vendor: "Northwind",
-    image: "/samples/_t/rec-socks.jpg",
-    variants: [{ id: "gid://shopify/ProductVariant/90051", title: "39–42", price: 1900, compareAt: 2400, available: true }],
-  },
-];
 
 function line(product: PreviewProduct, quantity: number, index: number): CartLine {
   const variant = product.variants[0];

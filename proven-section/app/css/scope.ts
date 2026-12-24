@@ -9,9 +9,25 @@ import { CUSTOM_CSS_MAX } from "./cssTools";
 
 const stripComments = (css: string) => css.replace(/\/\*[\s\S]*?(\*\/|$)/g, "");
 
+/** The selectors of a list; commas inside brackets (`:is(a, b)`) belong to their selector. */
+function splitSelectors(list: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let index = 0; index < list.length; index++) {
+    const char = list[index];
+    if (char === "(" || char === "[") depth++;
+    else if (char === ")" || char === "]") depth--;
+    else if (char === "," && depth <= 0) {
+      out.push(list.slice(start, index));
+      start = index + 1;
+    }
+  }
+  return [...out, list.slice(start)];
+}
+
 function scopeSelector(selector: string, scope: string): string {
-  return selector
-    .split(",")
+  return splitSelectors(selector)
     .map((part) => part.trim())
     .filter(Boolean)
     .map((part) => {

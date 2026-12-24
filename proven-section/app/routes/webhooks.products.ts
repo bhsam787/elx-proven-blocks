@@ -9,6 +9,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   const id = String((payload as { id?: number | string }).id ?? "");
   if (!admin || !id) return new Response();
   const row = await prisma.shop.findUnique({ where: { shop }, select: { id: true } });
-  if (row) await refreshProduct(admin, row.id, id).catch((error) => console.error(`Product content refresh failed for ${shop}`, error));
+  // Not awaited: Shopify wants its answer within 5 seconds, else it sends the webhook again.
+  if (row) void refreshProduct(admin, row.id, id).catch((error) => console.error(`Product content refresh failed for ${shop}`, error));
   return new Response();
 };

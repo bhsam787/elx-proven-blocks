@@ -1,0 +1,498 @@
+/* Layout follows the width of the place the section is put in, not the
+   screen (a narrow column on desktop gets the compact layout too). */
+.ps-callouts {
+  container-type: inline-size;
+}
+.ps-callouts__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  margin-inline: auto;
+}
+.ps-callouts--right .ps-callouts__stage {
+  order: 2;
+}
+/* Background colour: a coloured panel behind the whole section (Overlay uses it on its glass panel). */
+.ps-callouts[style*="--ps-bg"]:not(.ps-callouts--overlay) {
+  box-sizing: border-box;
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg);
+}
+.ps-callouts__stage {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--ps-radius);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.ps-callouts__img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.ps-callouts__spot {
+  position: absolute;
+  /* Dots at 0% / 100% stay fully on the image. */
+  left: clamp(18px, var(--x, 50%), calc(100% - 18px));
+  top: clamp(18px, var(--y, 50%), calc(100% - 18px));
+  z-index: 1;
+  transform: translate(-50%, -50%);
+}
+.ps-callouts__spot.is-open {
+  z-index: 3;
+}
+.ps-callouts__dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease;
+}
+.ps-callouts__dot::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ps-accent) 35%, transparent);
+  animation: ps-callouts-ping 2.4s ease-out infinite;
+  z-index: -1;
+}
+.ps-callouts__dot:hover,
+.ps-callouts__spot.is-open .ps-callouts__dot {
+  transform: scale(1.1);
+}
+@keyframes ps-callouts-ping {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.ps-callouts__tip {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 12px);
+  display: grid;
+  gap: 3px;
+  width: max-content;
+  max-width: 220px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: #fff;
+  color: #1c1b1f;
+  font-size: 0.82em;
+  line-height: 1.4;
+  box-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.45);
+  /* Text only: an open tip never blocks the dot under it. */
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%) translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+.ps-callouts__spot.is-flip .ps-callouts__tip {
+  right: calc(100% + 12px);
+  left: auto;
+  transform: translateY(-50%) translateX(4px);
+}
+.ps-callouts__tip span {
+  color: #5c5866;
+}
+.ps-callouts__spot.is-open .ps-callouts__tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%);
+}
+.ps-callouts__copy {
+  display: grid;
+  gap: 12px;
+  max-width: 480px;
+}
+.ps-callouts__eyebrow {
+  color: var(--ps-accent);
+  font-size: 0.78em;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ps-callouts__heading {
+  font-size: clamp(1.5em, 1.1em + 1.5vw, 2.1em);
+}
+.ps-callouts__list {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  counter-reset: none;
+}
+.ps-callouts__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: default;
+  transition: background 0.2s ease;
+}
+.ps-callouts__item.is-active {
+  background: var(--ps-soft);
+}
+.ps-callouts__item > span:last-child {
+  display: grid;
+  gap: 1px;
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+.ps-callouts__item strong {
+  font-weight: 650;
+}
+.ps-callouts__num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+  font-size: 0.8em;
+  font-weight: 700;
+}
+.ps-callouts__item.is-active .ps-callouts__num {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+@container (max-width: 749px) {
+  .ps-callouts__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ps-callouts--right .ps-callouts__stage {
+    order: 0;
+  }
+  /* Phones: numbered dots on the image, the details in the list below. */
+  .ps-callouts__tip {
+    display: none;
+  }
+  .ps-callouts__dot {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+}
+
+/* Design styles (look): diagram, overlay, row. Classic is the default above. */
+/* Diagram: heading on top, the callouts around the image like a spec sheet. */
+.ps-callouts:where(.ps-callouts--diagram, .ps-callouts--row) .ps-callouts__inner {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  align-items: start;
+  gap: 12px;
+}
+.ps-callouts:where(.ps-callouts--diagram, .ps-callouts--row) :is(.ps-callouts__copy, .ps-callouts__list) {
+  display: contents;
+}
+.ps-callouts:where(.ps-callouts--diagram, .ps-callouts--row) :is(.ps-callouts__eyebrow, .ps-callouts__heading, .ps-callouts__sub) {
+  grid-column: 1 / -1;
+  max-width: 34ch;
+  justify-self: center;
+  text-align: center;
+}
+.ps-callouts:where(.ps-callouts--diagram, .ps-callouts--row) .ps-callouts__sub {
+  margin-bottom: 10px;
+}
+.ps-callouts:where(.ps-callouts--diagram, .ps-callouts--row) .ps-callouts__stage {
+  grid-column: 1 / -1;
+  order: 1;
+  width: 100%;
+  margin-bottom: 8px;
+}
+.ps-callouts:where(.ps-callouts--diagram, .ps-callouts--row) .ps-callouts__item {
+  order: 2;
+  min-width: 0;
+}
+.ps-callouts--diagram .ps-callouts__item {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid var(--ps-line);
+  border-radius: min(var(--ps-radius), 16px);
+}
+.ps-callouts--diagram .ps-callouts__item.is-active {
+  border-color: var(--ps-accent);
+}
+/* Narrow columns: one spec card per row, number beside the text. */
+@container (max-width: 479px) {
+  .ps-callouts--diagram .ps-callouts__inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+  }
+  .ps-callouts--diagram .ps-callouts__item {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: 12px;
+  }
+}
+@container (min-width: 750px) {
+  .ps-callouts--diagram .ps-callouts__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(20px, 3cqi, 40px);
+    row-gap: 12px;
+  }
+  .ps-callouts--diagram .ps-callouts__stage {
+    grid-column: 2;
+    grid-row: span 2;
+    margin: 0;
+  }
+  .ps-callouts--diagram .ps-callouts__item {
+    position: relative;
+    grid-column: 1;
+    height: auto;
+    padding: 6px 0;
+    border: 0;
+    border-radius: 0;
+    background: none !important;
+  }
+  .ps-callouts--diagram .ps-callouts__item:nth-child(n + 3) {
+    grid-column: 3;
+  }
+  /* Left column reads towards the image: text right-aligned, number on the inside. */
+  .ps-callouts--diagram .ps-callouts__item:nth-child(-n + 2) {
+    justify-items: end;
+    text-align: right;
+  }
+  .ps-callouts--diagram .ps-callouts__num {
+    position: relative;
+  }
+  /* A short rule from each number towards the image. */
+  .ps-callouts--diagram .ps-callouts__num::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: clamp(14px, 2.4cqi, 30px);
+    border-top: 1.5px dashed color-mix(in srgb, var(--ps-accent) 55%, transparent);
+  }
+  .ps-callouts--diagram .ps-callouts__item:nth-child(-n + 2) .ps-callouts__num::after {
+    left: calc(100% + 6px);
+  }
+  .ps-callouts--diagram .ps-callouts__item:nth-child(n + 3) .ps-callouts__num::after,
+  .ps-callouts--diagram .ps-callouts__item:nth-child(2):last-child .ps-callouts__num::after {
+    right: calc(100% + 6px);
+    left: auto;
+  }
+  /* Five or more callouts: half on each side, the image spans all their rows. */
+  .ps-callouts--diagram .ps-callouts__inner:has(.ps-callouts__item:nth-child(5)) .ps-callouts__stage {
+    grid-row: span 3;
+  }
+  .ps-callouts--diagram .ps-callouts__list:has(> :nth-child(5)) > .ps-callouts__item:nth-child(-n + 3) {
+    grid-column: 1;
+    justify-items: end;
+    text-align: right;
+  }
+  .ps-callouts--diagram .ps-callouts__list:has(> :nth-child(5)) > .ps-callouts__item:nth-child(-n + 3) .ps-callouts__num::after {
+    right: auto;
+    left: calc(100% + 6px);
+  }
+  .ps-callouts--diagram .ps-callouts__inner:has(.ps-callouts__item:nth-child(7)) .ps-callouts__stage {
+    grid-row: span 4;
+  }
+  .ps-callouts--diagram .ps-callouts__list:has(> :nth-child(7)) > .ps-callouts__item:nth-child(-n + 4) {
+    grid-column: 1;
+    justify-items: end;
+    text-align: right;
+  }
+  .ps-callouts--diagram .ps-callouts__list:has(> :nth-child(7)) > .ps-callouts__item:nth-child(-n + 4) .ps-callouts__num::after {
+    right: auto;
+    left: calc(100% + 6px);
+  }
+  .ps-callouts--diagram .ps-callouts__inner:has(.ps-callouts__item:nth-child(9)) .ps-callouts__stage {
+    grid-row: span 5;
+  }
+  .ps-callouts--diagram .ps-callouts__list:has(> :nth-child(9)) > .ps-callouts__item:nth-child(-n + 5) {
+    grid-column: 1;
+    justify-items: end;
+    text-align: right;
+  }
+  .ps-callouts--diagram .ps-callouts__list:has(> :nth-child(9)) > .ps-callouts__item:nth-child(-n + 5) .ps-callouts__num::after {
+    right: auto;
+    left: calc(100% + 6px);
+  }
+  .ps-callouts--diagram .ps-callouts__inner:has(.ps-callouts__item:nth-child(11)) .ps-callouts__stage {
+    grid-row: span 6;
+  }
+  .ps-callouts--diagram .ps-callouts__list:has(> :nth-child(11)) > .ps-callouts__item:nth-child(-n + 6) {
+    grid-column: 1;
+    justify-items: end;
+    text-align: right;
+  }
+  .ps-callouts--diagram .ps-callouts__list:has(> :nth-child(11)) > .ps-callouts__item:nth-child(-n + 6) .ps-callouts__num::after {
+    right: auto;
+    left: calc(100% + 6px);
+  }
+  /* Two callouts: one on each side. */
+  .ps-callouts--diagram .ps-callouts__item:nth-child(2):last-child {
+    grid-column: 3;
+    justify-items: start;
+    text-align: left;
+  }
+}
+
+/* Overlay: the image fills the section, heading and list sit on a glass panel. */
+.ps-callouts--overlay .ps-callouts__inner {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.ps-callouts--overlay .ps-callouts__stage {
+  order: 0;
+  aspect-ratio: 4 / 5;
+}
+.ps-callouts--overlay .ps-callouts__img {
+  position: absolute;
+  inset: 0;
+}
+.ps-callouts--overlay .ps-callouts__spot {
+  display: none;
+}
+.ps-callouts--overlay .ps-callouts__copy {
+  position: relative;
+  z-index: 1;
+  gap: 8px;
+  max-width: none;
+  margin: -72px 12px 0;
+  padding: 20px;
+  border-radius: min(var(--ps-radius), 20px);
+  background: color-mix(in srgb, var(--ps-bg, #fff) 92%, transparent);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.ps-callouts--overlay .ps-callouts__list {
+  gap: 0;
+  margin-top: 4px;
+}
+.ps-callouts--overlay .ps-callouts__item {
+  padding: 10px 0;
+  border-top: 1px solid var(--ps-line);
+  border-radius: 0;
+  background: none !important;
+}
+.ps-callouts--overlay .ps-callouts__num {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+@container (min-width: 750px) {
+  .ps-callouts--overlay .ps-callouts__inner {
+    align-items: stretch;
+  }
+  .ps-callouts--overlay .ps-callouts__inner > * {
+    grid-area: 1 / 1;
+  }
+  .ps-callouts--overlay .ps-callouts__stage {
+    aspect-ratio: auto;
+    min-height: 58cqi;
+  }
+  .ps-callouts--overlay .ps-callouts__copy {
+    align-self: end;
+    width: min(420px, 48%);
+    box-sizing: border-box;
+    margin: clamp(16px, 3cqi, 32px);
+    padding: clamp(20px, 2.6cqi, 28px);
+  }
+}
+
+/* Row: centred heading, the image, then the callouts side by side. */
+.ps-callouts--row .ps-callouts__stage {
+  justify-self: center;
+  max-width: 560px;
+}
+.ps-callouts--row .ps-callouts__item {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 14px 4px 4px;
+  border-top: 2px solid var(--ps-line);
+  border-radius: 0;
+  background: none !important;
+  transition: border-color 0.2s ease;
+}
+.ps-callouts--row .ps-callouts__item.is-active {
+  border-top-color: var(--ps-accent);
+}
+.ps-callouts--row .ps-callouts__num {
+  width: auto;
+  height: auto;
+  place-items: start;
+  background: none !important;
+  color: var(--ps-accent) !important;
+  font-size: 1.5em;
+  font-weight: 750;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  display: block;
+}
+.ps-callouts--row .ps-callouts__num::before {
+  content: "0";
+}
+.ps-callouts--row .ps-callouts__item:nth-child(n + 10) .ps-callouts__num::before,
+.ps-callouts--row .ps-callouts__num[data-c]::before {
+  content: none;
+}
+@container (min-width: 750px) {
+  .ps-callouts--row .ps-callouts__inner {
+    grid-template-columns: repeat(var(--ps-n, 4), minmax(0, 1fr));
+    column-gap: clamp(16px, 2.6cqi, 32px);
+  }
+  .ps-callouts--row .ps-callouts__stage {
+    margin-bottom: 20px;
+  }
+  .ps-callouts--row .ps-callouts__inner:has(.ps-callouts__item:is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child) {
+    --ps-n: 3;
+  }
+  .ps-callouts--row .ps-callouts__inner:not(:has(.ps-callouts__item:nth-child(4))) {
+    --ps-n: 3;
+  }
+  .ps-callouts--row .ps-callouts__inner:not(:has(.ps-callouts__item:nth-child(3))) {
+    --ps-n: 2;
+  }
+  .ps-callouts--row .ps-callouts__inner:not(:has(.ps-callouts__item:nth-child(2))) {
+    --ps-n: 1;
+  }
+}
+@container (max-width: 749px) {
+  .ps-callouts--row .ps-callouts__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Phones: the callouts become a swipe row. */
+  .ps-callouts.ps-callouts--row .ps-callouts__list {
+    order: 2;
+    display: flex;
+    gap: 12px;
+    margin: 0 -2px;
+    padding: 0 2px 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .ps-callouts--row .ps-callouts__item {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+}

@@ -5,7 +5,7 @@ import { FREE_SECTIONS } from "../plans";
  * is locked, and one of them can be swapped every 30 days. Deleting or switching off a section
  * doesn't free its slot (else the picks could rotate through the whole library).
  */
-export const GRACE_HOURS = 24;
+const GRACE_HOURS = 24;
 export const SWAP_DAYS = 30;
 /** After moving to Free from a paid plan: time to choose which 3 stay. */
 export const CHOOSE_DAYS = 7;

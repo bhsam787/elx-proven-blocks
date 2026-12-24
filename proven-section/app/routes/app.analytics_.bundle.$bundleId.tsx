@@ -20,10 +20,7 @@ import { BundleFunnel, BundleKpis } from "../components/BundleAnalytics";
 import { Icon } from "../components/Icon";
 import { NextSteps } from "../components/NextSteps";
 import { bundleHealth, ENOUGH_SHOPPERS } from "../utils/bundleHealth";
-import { RANGES, TrendChart, money, num } from "../components/analytics-ui-classic";
-
-/** Old-main look: scopes p-analytics-classic.css (s-page types have no className). */
-const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
+import { CLASSIC, RANGES, TrendChart, money, num } from "../components/analytics-ui-classic";
 
 /** One bundle's full story: numbers, shopper journey, day by day. */
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
@@ -110,8 +107,8 @@ export default function BundleAnalyticsDetail() {
             </div>
           </div>
           <div className="pv-an-bar__tools">
-          <DevicePicker device={device} href={href} />
-          <RangePicker range={range} href={href} />
+            <DevicePicker device={device} href={href} />
+            <RangePicker range={range} href={href} />
           </div>
         </div>
 

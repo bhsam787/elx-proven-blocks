@@ -58,26 +58,20 @@ const SHOP_TTL = 60_000;
 const shops = new Map<string, ShopEntry>();
 
 async function loadShop(domain: string): Promise<ShopEntry> {
-  const rows = await prisma.$queryRaw<{ id: string }[]>`
-    SELECT "id" FROM "Shop" WHERE "shop" = ${domain} AND "uninstalledAt" IS NULL`;
-  const id = rows[0]?.id ?? null;
-  const widgets = new Map<string, WidgetMeta>();
-  if (id) {
-    const list = await prisma.$queryRaw<{ code: string; type: string; testMode: boolean; testDevice: string }[]>`
-      SELECT "code", "type", "testMode", "testDevice" FROM "Widget" WHERE "shopId" = ${id}`;
-    for (const w of list) widgets.set(w.code, { type: w.type, testMode: w.testMode, oneDevice: w.testDevice !== "all" });
-  }
-  const bundles = new Map<string, string>();
-  if (id) {
-    try {
-      const rows = await prisma.$queryRaw<{ id: string; code: string }[]>`
-        SELECT "id", "code" FROM "Bundle" WHERE "shopId" = ${id}`;
-      for (const b of rows) bundles.set(b.code, b.id);
-    } catch {
-      // Bundle table not migrated yet on this database.
-    }
-  }
-  const entry = { id, at: Date.now(), widgets, bundles };
+  const [rows, widgets, bundles] = await Promise.all([
+    prisma.$queryRaw<{ id: string }[]>`
+      SELECT "id" FROM "Shop" WHERE "shop" = ${domain} AND "uninstalledAt" IS NULL`,
+    prisma.$queryRaw<{ code: string; type: string; testMode: boolean; testDevice: string }[]>`
+      SELECT w."code", w."type", w."testMode", w."testDevice" FROM "Widget" w JOIN "Shop" s ON s."id" = w."shopId" WHERE s."shop" = ${domain}`,
+    prisma.$queryRaw<{ id: string; code: string }[]>`
+      SELECT b."id", b."code" FROM "Bundle" b JOIN "Shop" s ON s."id" = b."shopId" WHERE s."shop" = ${domain}`,
+  ]);
+  const entry: ShopEntry = {
+    id: rows[0]?.id ?? null,
+    at: Date.now(),
+    widgets: new Map(widgets.map((w) => [w.code, { type: w.type, testMode: w.testMode, oneDevice: w.testDevice !== "all" }])),
+    bundles: new Map(bundles.map((b) => [b.code, b.id])),
+  };
   shops.set(domain, entry);
   if (shops.size > 5000) shops.delete(shops.keys().next().value as string);
   return entry;
@@ -95,9 +89,8 @@ async function shopFor(domain: string, codes: string[]): Promise<ShopEntry> {
 }
 
 /** Drops the cached shop row (called on uninstall and `shop/redact`). */
-export function forgetShop(domain?: string) {
-  if (domain) shops.delete(domain);
-  else shops.clear();
+export function forgetShop(domain: string) {
+  shops.delete(domain);
 }
 
 /* ---------------- rate limits (per process, fixed 1-minute window) ---------------- */
@@ -105,13 +98,15 @@ export function forgetShop(domain?: string) {
 const SHOP_LIMIT = 1200; // requests per shop per minute
 const IP_LIMIT = 120; // requests per visitor IP per minute
 const windows = new Map<string, { start: number; count: number }>();
+let sweptAt = 0;
 
 export function rateLimited(key: string, limit: number): boolean {
   const now = Date.now();
   const w = windows.get(key);
   if (!w || now - w.start >= 60_000) {
     windows.set(key, { start: now, count: 1 });
-    if (windows.size > 20_000) {
+    if (windows.size > 20_000 && now - sweptAt > 10_000) {
+      sweptAt = now;
       for (const [k, v] of windows) if (now - v.start >= 60_000) windows.delete(k);
     }
     return false;
@@ -200,7 +195,7 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
   const seen = new Set<string>();
   const held = new Set<string>();
   // Codes the shopper saw as part of the test's "show" group; null = sent by an older pixel.
-  const shown = Array.isArray(rawOrder?.codesShown) ? new Set(rawOrder.codesShown.slice(0, 30).map(cleanCode)) : null;
+  const shown = Array.isArray(rawOrder?.codesShown) ? new Set(rawOrder.codesShown.slice(0, MAX_CODES).map(cleanCode)) : null;
   if (rawOrder) {
     for (const c of (Array.isArray(rawOrder.codesSeen) ? rawOrder.codesSeen : []).slice(0, MAX_CODES)) {
       const code = cleanCode(c);
@@ -215,7 +210,8 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
     .map((e) => cleanCode((e as { code?: unknown })?.code))
     .filter((c): c is string => Boolean(c));
 
-  const orderBundleCodes = (rawOrder && Array.isArray(rawOrder.bundles) ? rawOrder.bundles.slice(0, MAX_BUNDLES) : [])
+  const rawBundles = Array.isArray(rawOrder?.bundles) ? rawOrder.bundles.slice(0, MAX_BUNDLES) : [];
+  const orderBundleCodes = rawBundles
     .map((b) => cleanCode((b as { code?: unknown })?.code))
     .filter((c): c is string => Boolean(c));
   const shop = await shopFor(domain, [...eventCodes, ...seen, ...held, ...orderBundleCodes]);
@@ -310,8 +306,7 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
 
   // Order: counted once per order id, credited to every section the shopper saw.
   let orderResult: IngestResult["order"] = "none";
-  let shopRow: { orders: number; revenue: number; seenOrders: number; seenRevenue: number; currency: string | null } | null =
-    null;
+  let shopRow: (OrderRow & { currency: string | null }) | null = null;
   if (rawOrder) {
     const orderId = String(rawOrder.id ?? "").slice(0, 120);
     const total = Number(rawOrder.total);
@@ -330,7 +325,8 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
         orderResult = "counted";
         // Presentment currency != shop currency: count the order, not the
         // amount (we have no exchange rate; mixing currencies would lie).
-        const revenue = shopCurrency && currency && shopCurrency !== currency ? 0 : Math.round(total * 100) / 100;
+        const sameCurrency = !shopCurrency || !currency || shopCurrency === currency;
+        const revenue = sameCurrency ? Math.round(total * 100) / 100 : 0;
         const seenCodes = [...seen].filter((code) => shop.widgets.has(code));
         for (const code of seenCodes) {
           const meta = shop.widgets.get(code)!;
@@ -344,8 +340,6 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
           bump(code, meta, today, "holdout", "orders", revenue);
         }
         // ELX Bundles bought in this order (line properties, or the pixel's estimate).
-        const sameCurrency = !(shopCurrency && currency && shopCurrency !== currency);
-        const rawBundles = Array.isArray(rawOrder.bundles) ? rawOrder.bundles.slice(0, MAX_BUNDLES) : [];
         const credited = new Set<string>();
         for (const raw of rawBundles) {
           if (!raw || typeof raw !== "object") continue;
@@ -371,13 +365,17 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
     }
   }
 
+  // Always in the same order: two batches that lock the same rows the other way round would fail (deadlock).
+  const sectionRows = sorted(counters);
+  const bundleRows = sorted(bundleCounters);
+  const visitRows = [...visits.values()];
   try {
-    await writeCounters(shopId, today, counters, shopRow);
-    await writeVisits(shopId, [...visits.values()]);
-    await writeBundleCounters([...bundleCounters.values()]);
+    await writeCounters(shopId, today, sectionRows, shopRow);
+    await writeVisits(shopId, visitRows);
+    await writeBundleCounters(bundleRows);
     // After the totals, and never failing the request: a retry would count the totals twice.
     if (device)
-      await writeDevice(device, shopId, today, [...counters.values()], [...visits.values()], shopRow, [...bundleCounters.values()]).catch((error) =>
+      await writeDevice(device, shopId, today, sectionRows, visitRows, shopRow, bundleRows).catch((error) =>
         console.error(`Device counters failed for ${domain}`, error),
       );
   } catch (error) {
@@ -394,6 +392,8 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
   pruneOrders().catch(() => {});
   return { ok: true, status: 202, accepted, order: orderResult };
 }
+
+const sorted = <T>(rows: Map<string, T>) => [...rows.keys()].sort().map((key) => rows.get(key)!);
 
 interface OrderRow {
   orders: number;
@@ -502,11 +502,11 @@ async function writeVisits(
 async function writeCounters(
   shopId: string,
   today: Date,
-  counters: Map<string, Counter>,
-  shopRow: { orders: number; revenue: number; seenOrders: number; seenRevenue: number; currency: string | null } | null,
+  counters: Counter[],
+  shopRow: (OrderRow & { currency: string | null }) | null,
 ) {
-  if (counters.size) {
-    const values = [...counters.values()].map(
+  if (counters.length) {
+    const values = counters.map(
       (c) => Prisma.sql`(gen_random_uuid()::text, ${shopId}, ${c.code}, ${c.type}, ${c.day}::date, ${c.variant},
         ${c.views}, ${c.interactions}, ${c.addToCarts}, ${c.orders}, ${c.revenue.toFixed(2)}::numeric, ${c.revenueSq}::float8)`,
     );

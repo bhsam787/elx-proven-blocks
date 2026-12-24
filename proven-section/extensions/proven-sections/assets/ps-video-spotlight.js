@@ -1,42 +1,10 @@
-(() => {
-  // Loaded once per page, even when several blocks of this type add the script.
-  const loaded = (window.__psLoaded = window.__psLoaded || {});
-  if (loaded["video-spotlight"]) return;
-  loaded["video-spotlight"] = 1;
-  function embedUrl(type, id) {
-    if (type === "youtube") return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1`;
-    if (type === "vimeo") return `https://player.vimeo.com/video/${encodeURIComponent(id)}?autoplay=1`;
-    return "";
-  }
-
-  /** A pasted YouTube / Vimeo link, when the setting is a plain URL. */
-  function parseUrl(url) {
-    const youtube = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/);
-    if (youtube) return ["youtube", youtube[1]];
-    const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-    return vimeo ? ["vimeo", vimeo[1]] : ["", ""];
-  }
-
-  function init() {
-    document.querySelectorAll("[data-ps-video-play]").forEach((button) => {
-      if (button.dataset.psReady) return;
-      button.dataset.psReady = "1";
-      button.addEventListener("click", () => {
-        const [type, id] = button.dataset.url ? parseUrl(button.dataset.url) : [button.dataset.type, button.dataset.id];
-        const src = embedUrl(type, id);
-        if (!src) return;
-        const frame = document.createElement("iframe");
-        frame.src = src;
-        frame.title = "Video";
-        frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-        frame.allowFullscreen = true;
-        const media = button.closest(".ps-video__media");
-        media.querySelectorAll(".ps-video__poster").forEach((poster) => poster.remove());
-        button.replaceWith(frame);
-      });
-    });
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
-  document.addEventListener("shopify:section:load", init);
-})();
+(()=>{const l=({s,ctx:o},e)=>!e.has(s.video)&&!e.has(s.video_url)&&!e.has(s.poster)&&o.design!==!0;function p(s){const o=s.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/);if(o)return`https://www.youtube-nocookie.com/embed/${o[1]}?autoplay=1&rel=0&playsinline=1`;const e=s.match(/vimeo\.com\/(?:video\/)?(\d+)/);return e?`https://player.vimeo.com/video/${e[1]}?autoplay=1`:""}(window.PSQ=window.PSQ||[]).push(["video-spotlight",{cls:(s,o)=>{const{s:e}=s;return`ps-video ps-video--${e.layout} ps-video--${e.aspect} ps-video--${e.look||"classic"}${e.numbering==="icon"?" ps-video--n-icon":""}${l(s,o)?" ps-video--nomedia":""}`},attrs:()=>({"data-ps-video":!0}),html(s,o){const{s:e}=s,t=(i,_,c)=>o.has(c)?`<${i} class="${_}">${c}</${i}>`:"",n=i=>i==="none"?"":o.icon(i),a=o.has(e.poster)&&o.esc(o.sized(e.poster,1600)),r='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>',u=()=>o.has(e.video)?`<video class="ps-video__player" src="${o.esc(e.video)}" playsinline${e.autoplay?" autoplay muted loop":" controls"}${a?` poster="${a}"`:""}></video>`:(a?`<img class="ps-video__poster" src="${a}" width="1280" height="720" alt="${o.esc(e.heading)}" loading="lazy">`:'<span class="ps-video__poster ps-video__poster--blank" aria-hidden="true"></span>')+(o.has(e.video_url)?`<button type="button" class="ps-video__play" data-ps-video-play data-url="${o.esc(e.video_url)}" aria-label="Play video">${r}</button>`:`<span class="ps-video__play" aria-hidden="true">${r.replace(' aria-hidden="true"',"")}</span>`),v=n(o.or(e.bullet_icon,"check"));let d="";for(let i=1;i<=12;i++)o.has(e[`bullet_${i}`])&&(d+=`<li><span class="ps-icon-badge">${v}</span>${e[`bullet_${i}`]}</li>`);return`<div class="ps-video__inner${o.has(e.background_color)?" ps-video__inner--filled":""} ps-surface">
+          ${l(s,o)?"":`<div class="ps-video__media">${u()}</div>`}
+          <div class="ps-video__copy">
+            ${t("p","ps-video__eyebrow",e.eyebrow)}
+            ${t("h2","ps-video__heading ps-heading",e.heading)}
+            ${t("div","ps-video__text ps-muted",e.text)}
+            <ul class="ps-video__points" role="list">${d}</ul>
+            ${o.has(e.button_label)?`<a class="ps-video__button" href="${o.esc(o.or(e.button_link,"#"))}">${e.button_label} ${n(o.or(e.button_icon,"arrow-right"))}</a>`:""}
+          </div>
+        </div>`},mount(s){const o=s.querySelector("[data-ps-video-play]");o?.addEventListener("click",()=>{const e=p(o.dataset.url);if(!e)return;const t=document.createElement("iframe");t.src=e,t.title="Video",t.allow="autoplay; encrypted-media; picture-in-picture; fullscreen",t.allowFullscreen=!0,s.querySelector(".ps-video__poster")?.remove(),o.replaceWith(t),t.focus({preventScroll:!0})})}}])})();

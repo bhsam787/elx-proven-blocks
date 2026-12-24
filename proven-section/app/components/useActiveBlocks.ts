@@ -3,8 +3,6 @@ import { THEME_BLOCK_HANDLE } from "../sections/catalog";
 
 export type BlockStatus = {
   state: "loading" | "ready" | "unknown";
-  /** Active block handles on the live theme. */
-  active: Set<string>;
   /**
    * The ELX Proven Section block is on the live theme. There is one block for
    * every section, so this can't tell which sections it shows.
@@ -17,7 +15,7 @@ export type BlockStatus = {
  * theme app extension's activations).
  */
 export function useActiveBlocks(): BlockStatus {
-  const [status, setStatus] = useState<BlockStatus>({ state: "loading", active: new Set(), onTheme: false });
+  const [status, setStatus] = useState<BlockStatus>({ state: "loading", onTheme: false });
   useEffect(() => {
     let cancelled = false;
     shopify.app
@@ -29,12 +27,10 @@ export function useActiveBlocks(): BlockStatus {
             (extension) =>
               (extension.activations ?? []) as unknown as { handle: string; status: string }[],
           );
-        const active = new Set(
-          blocks.filter((block) => block.status === "active").map((block) => block.handle),
-        );
-        if (!cancelled) setStatus({ state: "ready", active, onTheme: active.has(THEME_BLOCK_HANDLE) });
+        const onTheme = blocks.some((block) => block.status === "active" && block.handle === THEME_BLOCK_HANDLE);
+        if (!cancelled) setStatus({ state: "ready", onTheme });
       })
-      .catch(() => !cancelled && setStatus({ state: "unknown", active: new Set(), onTheme: false }));
+      .catch(() => !cancelled && setStatus({ state: "unknown", onTheme: false }));
     return () => {
       cancelled = true;
     };

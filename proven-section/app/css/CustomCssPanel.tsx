@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PreviewFrame } from "../components/PreviewFrame";
 import { Icon } from "../components/Icon";
+import { copyText } from "../components/WidgetId";
 import { CssCodeEditor, type CssEditorHandle, type CssVocabulary, type EditorTheme } from "./CssCodeEditor";
 import { CUSTOM_CSS_MAX, type CssProblem } from "./cssTools";
 import { countMatches, layersOf, type Layer } from "./selectors";
@@ -210,13 +211,10 @@ export function CustomCssPanel({
   });
 
   const copy = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
+    if (await copyText(text)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
-    } catch {
-      shopify.toast.show("Couldn't copy: select the text instead");
-    }
+    } else shopify.toast.show("Couldn't copy: select the text instead");
   };
 
   // The phone fills the stage's height (tools sit beside it), like Chopi.

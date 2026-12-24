@@ -19,7 +19,7 @@ export const isPicked = (plan: PlanView, id: string) => !plan.slots || plan.slot
 export const dateText = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
 
 /** One line: how the 3 free places stand. */
-export function slotsText(slots: SlotsView) {
+function slotsText(slots: SlotsView) {
   const left = slots.total - slots.used;
   if (left) return `${slots.used} of ${slots.total} free sections used. ${left === 1 ? "1 place is" : `${left} places are`} open.`;
   return `All ${slots.total} free sections used. ${slots.canSwap ? "You can swap 1 of them now." : `Next swap on ${dateText(slots.nextSwapAt!)}.`}`;

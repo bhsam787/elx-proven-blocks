@@ -23,7 +23,7 @@ const NAMESPACE = "proven";
 const KEY = "cart";
 const T_PREFIX = "cart_t_";
 /** Shopify's limit for one JSON metafield value. */
-export const CART_MAX_BYTES = 128 * 1024;
+const CART_MAX_BYTES = 128 * 1024;
 /** Above this, the editor warns (still publishes). */
 const CART_WARN_BYTES = 100 * 1024;
 const VERSIONS_KEPT = 20;
@@ -85,6 +85,13 @@ export async function getDrawer(shopId: string, id: string): Promise<DrawerRow |
     SELECT "id", "name", "draft", "published", "publishedAt", "isLive", "template", "createdAt", "updatedAt"
     FROM "CartDrawer" WHERE "shopId" = ${shopId} AND "id" = ${id} LIMIT 1`;
   return rows[0] ? toRow(rows[0]) : null;
+}
+
+/** Name of the drawer that's live on the store, when it isn't `id`. */
+export async function otherLiveName(shopId: string, id: string): Promise<string | null> {
+  const rows = await prisma.$queryRaw<{ name: string }[]>`
+    SELECT "name" FROM "CartDrawer" WHERE "shopId" = ${shopId} AND "isLive" = true AND "id" <> ${id} LIMIT 1`;
+  return rows[0]?.name ?? null;
 }
 
 export const cleanName = (name: unknown) => String(name ?? "").replace(/\s+/g, " ").trim().slice(0, 80);
@@ -212,7 +219,7 @@ export interface CompiledCart {
 }
 
 /** The storefront values for a design, with their sizes. */
-export function compileForStore(design: CartDesign): CompiledCart {
+function compileForStore(design: CartDesign): CompiledCart {
   const payload = JSON.stringify(compileCart(design));
   const translations = Object.entries(compileTranslations(design)).map(
     ([locale, texts]) => [translationKey(locale), JSON.stringify(texts)] as [string, string],
@@ -254,7 +261,13 @@ export async function publishDrawer(
   id: string,
   design?: unknown,
 ): Promise<PublishResult> {
-  if (design !== undefined) await saveDraft(shopId, id, design);
+  if (design !== undefined)
+    try {
+      await saveDraft(shopId, id, design);
+    } catch (error) {
+      console.error("Cart drawer save before publishing failed", error);
+      return { ok: false, error: "Something went wrong and your changes weren't saved. Please try again." };
+    }
   const drawer = await getDrawer(shopId, id);
   if (!drawer) return { ok: false, error: "This cart drawer no longer exists." };
   const refused = await refusal(admin, shopId, "Your design is saved. A live cart drawer is", (limits) => limits.cartDrawer);
@@ -268,11 +281,6 @@ export async function publishDrawer(
     console.error("compileCart failed", error);
     return { ok: false, error: "This drawer couldn't be prepared for your store. Check its blocks and try again." };
   }
-  if (compiled.largest > CART_MAX_BYTES)
-    return {
-      ok: false,
-      error: `This drawer is ${Math.ceil(compiled.largest / 1024)} KB, over Shopify's 128 KB limit. Remove some blocks, canvas layers or custom CSS.`,
-    };
   await writeStorefront(admin, compiled);
   const json = JSON.stringify(drawer.draft);
   await prisma.$transaction([
@@ -430,7 +438,9 @@ export async function storeProducts(admin: AdminApiContext, shop: string) {
       })),
     };
   } catch (error) {
+    // Not cached: the next page tries again.
     console.error(`Cart preview products failed for ${shop}`, error);
+    return value;
   }
   productCache.set(shop, { at: Date.now(), value });
   return value;

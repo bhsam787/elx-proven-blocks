@@ -35,6 +35,24 @@ function clientIp(request: Request) {
   );
 }
 
+/** The body as text, or null when it is over the limit (stops reading there: the length header can be missing). */
+async function readLimited(request: Request): Promise<string | null> {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return Buffer.concat(parts).toString("utf8");
+    size += value.byteLength;
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    parts.push(value);
+  }
+}
+
 export const action = async ({ request }: ActionFunctionArgs) => {
   if (request.method === "OPTIONS") return reply(204);
   if (request.method !== "POST") return reply(405);
@@ -45,8 +63,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   let body: unknown;
   try {
-    const text = await request.text();
-    if (text.length > MAX_BODY_BYTES) return reply(413);
+    const text = await readLimited(request);
+    if (text === null) return reply(413);
     body = JSON.parse(text);
   } catch {
     return reply(400);

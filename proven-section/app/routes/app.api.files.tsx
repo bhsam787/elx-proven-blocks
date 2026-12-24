@@ -157,6 +157,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { admin } = await authenticate.admin(request);
+  // Before reading it all into memory (the form around the file adds a little).
+  if (Number(request.headers.get("content-length") ?? 0) > KINDS.video.maxBytes + 1024 * 1024) return { error: "This file is too big." };
   const form = await request.formData();
   const file = form.get("file");
   const kindName = kindOf(form.get("kind"));

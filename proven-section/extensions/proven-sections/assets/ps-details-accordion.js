@@ -1,27 +1,7 @@
-(() => {
-  // Loaded once per page, even when several blocks of this type add the script.
-  const loaded = (window.__psLoaded = window.__psLoaded || {});
-  if (loaded["details-accordion"]) return;
-  loaded["details-accordion"] = 1;
-  // "One row open at a time": opening a row closes its siblings.
-  function init() {
-    document.querySelectorAll("[data-ps-acc][data-single]").forEach((root) => {
-      if (root.dataset.psReady) return;
-      root.dataset.psReady = "1";
-      root.addEventListener(
-        "toggle",
-        (event) => {
-          const row = event.target;
-          if (!(row instanceof HTMLDetailsElement) || !row.open) return;
-          root.querySelectorAll("details[open]").forEach((other) => {
-            if (other !== row) other.open = false;
-          });
-        },
-        true,
-      );
-    });
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
-  document.addEventListener("shopify:section:load", init);
-})();
+(window.PSQ=window.PSQ||[]).push(["details-accordion",{cls:({s:e})=>`ps-acc ps-acc--${e.look||"classic"} ps-acc--n-${e.numbering}${e.show_border?" ps-acc--boxed":""}`,attrs:({s:e})=>({"data-ps-acc":!0,"data-single":!!e.single_open}),html(e,n){const{s,ctx:i}=e;let o="";const t=(c,a,r,d)=>{o+=`<details class="ps-acc__row"${!o&&s.first_open?" open":""}>
+          <summary class="ps-acc__summary"${n.has(a)?` data-n="${n.esc(a)}"`:""}>${c}<span class="ps-acc__title">${r}</span><span class="ps-acc__chev" aria-hidden="true"></span></summary>
+          <div class="ps-acc__content">${d}</div>
+        </details>`};if(s.use_description){const c=n.or(s.description_icon,"box"),a=n.live(e)[0];i.product,n.has(a)&&t(s.show_icons&&c!=="none"?n.icon(c):"","",s.description_title,a)}for(let c=1;c<=12;c++)n.has(s[`title_${c}`])&&t(s.show_icons?n.icon(s[`icon_${c}`]):"",s[`marker_${c}`],s[`title_${c}`],s[`content_${c}`]);return`<div class="ps-acc__box ps-surface${s.show_border?" ps-surface--bordered":""}">
+        ${n.has(s.heading)?`<h3 class="ps-acc__heading ps-heading">${s.heading}</h3>`:""}
+        ${o}
+      </div>`},mount(e,{s:n}){n.single_open&&e.addEventListener("toggle",({target:s})=>{!(s instanceof HTMLDetailsElement)||!s.open||e.querySelectorAll("details[open]").forEach(i=>{i!==s&&(i.open=!1)})},!0)}}]);

@@ -1,145 +1,20 @@
-/* Store rating badge: the shop's overall score ("4.8 ★★★★★ Excellent ·
-   12,400 reviews on Trustpilot"), typed in by the merchant. Modes: badge
-   (below Add to cart, with up to 12 reviews), wide strip, or a floating tab in
-   the bottom corner of every page that opens the reviews (PS.portal). */
-(window.PSQ = window.PSQ || []).push([
-  "store-rating",
-  (el, data, PS) => {
-    const { s, ctx } = data;
-    const esc = PS.esc;
-    const text = (value) => String(value ?? "").trim();
-    const score = Math.max(0, Math.min(5, parseFloat(text(s.score).replace(",", ".")) || 0));
-    const quotes = Array.from({ length: 12 }, (_, n) => [text(s[`quote_${n + 1}`]), text(s[`name_${n + 1}`]), s[`stars_${n + 1}`] ?? 5]).filter(([q]) => q);
-    const mode = ["strip", "floating"].includes(s.mode) ? s.mode : "inline";
-    PS.tokens(el, s);
-    if (s.star_color) el.style.setProperty("--ps-rtg-star", s.star_color);
-
-    const STAR = {
-      heart: '<path d="M12 20.5s-8.5-5.1-8.5-11.2A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 8.5 2.9c0 6.1-8.5 11.2-8.5 11.2Z"/>',
-      circle: '<circle cx="12" cy="12" r="8"/>',
-    }[s.star_icon] || '<path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/>';
-    // Quote marks and the dash before the name (Capsule layout): CSS defaults unless changed.
-    const Q = { low: "„“", angle: "«»", straight: '""', none: "" }[s.quote_marks];
-    if (Q != null) ["--ps-qo", "--ps-qc"].forEach((v, i) => el.style.setProperty(v, JSON.stringify(Q[i] || "")));
-    if (s.name_prefix != null && s.name_prefix !== "—") el.style.setProperty("--ps-np", JSON.stringify(text(s.name_prefix) ? `${text(s.name_prefix)}\u00a0` : ""));
-    const stars = (value, size = "", label = `${text(s.score) || value} / 5`) => {
-      const row = (cls) =>
-        `<span class="${cls}">${'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'.concat(STAR, "</svg>").repeat(5)}</span>`;
-      return `<span class="ps-rtg__stars ${size}" role="img" aria-label="${esc(label)}">${row("ps-rtg__stars-base")}<span class="ps-rtg__stars-fill" style="width:${(value / 5) * 100}%">${row("ps-rtg__stars-on")}</span></span>`;
-    };
-    const source = () => {
-      if (s.source_logo) return `<img class="ps-rtg__logo" src="${esc(s.source_logo)}" alt="${esc(text(s.source) || "Reviews")}" width="88" height="20" loading="lazy">`;
-      return text(s.source) ? `<b class="ps-rtg__source">${esc(s.source)}</b>` : "";
-    };
-    // No review count typed in: "{count} reviews on X" reads "Reviews on X".
-    const fillCount = (t) => {
-      if (!text(s.count)) t = t.replace(/\{count\}\s*/g, "").trim().replace(/^./, (c) => c.toUpperCase());
-      return PS.fill(t, { count: text(s.count), source: "\u0001" });
-    };
-    const summary = () => {
-      let template = text(s.summary) || "{count}";
-      const src = source();
-      if (!src) template = template.replace(/\s*\S*\s*\{source\}/, "");
-      return fillCount(template).replace("\u0001", src);
-    };
-    const link = () =>
-      text(s.link_label) && text(s.link_url)
-        ? `<a class="ps-rtg__link" href="${esc(s.link_url)}">${esc(s.link_label)}${s.link_arrow === false ? "" : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg>'}</a>`
-        : "";
-    // No rating typed in: the store leaves the score and stars out; the editor preview says what's missing.
-    const hasScore = score > 0;
-    const scoreHtml = hasScore
-      ? `<span class="ps-rtg__score">${esc(text(s.score))}</span>`
-      : PS.preview
-        ? `<span class="ps-rtg__score ps-rtg__score--missing">[Add your rating]</span>`
-        : "";
-    const head = () => `<div class="ps-rtg__head">
-        ${scoreHtml}
+(()=>{const r=t=>String(t??"").trim(),m=t=>["strip","floating"].includes(t.mode)?t.mode:"inline",w=t=>`ps-rtg ps-rtg-float ps-rtg-float--${t.side==="left"?"left":"right"}${t.hide_mobile?" ps-rtg-float--hide-mobile":""}`;function v({s:t,id:n},e){const s=e.esc,i=Math.max(0,Math.min(5,parseFloat(r(t.score).replace(",","."))||0)),c=Array.from({length:12},(a,l)=>[r(t[`quote_${l+1}`]),r(t[`name_${l+1}`]),t[`stars_${l+1}`]??5]).filter(([a])=>a),_={heart:'<path d="M12 20.5s-8.5-5.1-8.5-11.2A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 8.5 2.9c0 6.1-8.5 11.2-8.5 11.2Z"/>',circle:'<circle cx="12" cy="12" r="8"/>'}[t.star_icon]||'<path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/>',d=(a,l="",u=`${r(t.score)||a} / 5`)=>{const x=E=>`<span class="${E}">${'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'.concat(_,"</svg>").repeat(5)}</span>`;return`<span class="ps-rtg__stars ${l}" role="img" aria-label="${s(u)}">${x("ps-rtg__stars-base")}<span class="ps-rtg__stars-fill" style="width:${a/5*100}%">${x("ps-rtg__stars-on")}</span></span>`},b=()=>t.source_logo?`<img class="ps-rtg__logo" src="${s(e.sized(t.source_logo,360))}" alt="${s(r(t.source)||"Reviews")}" width="88" height="20" loading="lazy">`:r(t.source)?`<b class="ps-rtg__source">${s(t.source)}</b>`:"",f=a=>(r(t.count)||(a=a.replace(/\{count\}\s*/g,"").trim().replace(/^./,l=>l.toUpperCase())),e.fill(a,{count:r(t.count),source:""})),h=()=>{let a=r(t.summary)||"{count}";const l=b();return l||(a=a.replace(/\s*\S*\s*\{source\}/,"")),f(a).replace("",()=>l)},g=()=>r(t.link_label)&&r(t.link_url)?`<a class="ps-rtg__link" href="${s(t.link_url)}">${s(t.link_label)}${t.link_arrow===!1?"":'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg>'}</a>`:"",o=i>0,p=o?`<span class="ps-rtg__score">${s(r(t.score))}</span>`:e.preview?'<span class="ps-rtg__score ps-rtg__score--missing">[Add your rating]</span>':"",$=()=>`<div class="ps-rtg__head">
+        ${p}
         <span class="ps-rtg__meta">
-          <span class="ps-rtg__line">${text(s.rating_label) ? `<strong class="ps-rtg__word">${esc(s.rating_label)}</strong>` : ""}${hasScore ? stars(score) : ""}</span>
-          <span class="ps-rtg__count">${summary()}</span>
+          <span class="ps-rtg__line">${r(t.rating_label)?`<strong class="ps-rtg__word">${s(t.rating_label)}</strong>`:""}${o?d(i):""}</span>
+          <span class="ps-rtg__count">${h()}</span>
         </span>
-      </div>`;
-    const quote = ([q, name, n]) =>
-      `<figure class="ps-rtg__quote">${Number(n) > 0 ? stars(Math.min(5, Number(n)), "ps-rtg__stars--sm", `${n} / 5`) : ""}<blockquote>${esc(q)}</blockquote>${name ? `<figcaption>${esc(name)}</figcaption>` : ""}</figure>`;
-    const track = (root) =>
-      root.addEventListener("click", (event) => {
-        if (event.target.closest("a, button")) PS.track(data, "interact");
-      });
-
-    if (mode !== "floating") {
-      el.classList.add("ps-rtg", `ps-rtg--${mode}`);
-      const showQuotes = s.show_quotes !== false && quotes.length;
-      el.innerHTML = `<div class="ps-rtg__box ps-surface${s.show_border !== false ? " ps-surface--bordered" : ""}">
-        <div class="ps-rtg__top">${head()}${text(s.claim) ? `<p class="ps-rtg__claim">${esc(s.claim)}</p>` : ""}${link()}</div>
-        ${showQuotes ? `<div class="ps-rtg__quotes" tabindex="0" role="group" aria-label="${esc(text(s.rating_label) || "Reviews")}">${quotes.map(quote).join("")}</div>` : ""}
-      </div>`;
-      track(el);
-      return;
-    }
-
-    /* Floating tab: one per page, in a page-level layer. In the admin preview
-       it sits in the block, opened, so the merchant sees the whole thing. */
-    el.classList.add("ps-rtg");
-    if (!PS.preview && document.querySelector('.ps-portal[data-ps-type="store-rating"]')) return;
-    if (ctx.design && !PS.preview) {
-      el.innerHTML = '<p class="ps-rtg__note">Store rating: the floating tab shows in the bottom corner of the page.</p>';
-    }
-    const layer = PS.preview ? el : PS.portal(el, "ps-rtg ps-rtg-float");
-    if (PS.preview) el.classList.add("ps-rtg-float", "ps-rtg-float--preview");
-    layer.classList.add(`ps-rtg-float--${s.side === "left" ? "left" : "right"}`);
-    if (s.hide_mobile) layer.classList.add("ps-rtg-float--hide-mobile");
-    const id = `${el.id || "ps-rtg"}-panel`;
-    layer.innerHTML = `<div class="ps-rtg__panel" id="${id}" role="dialog" aria-label="${esc(text(s.rating_label) || "Reviews")}" hidden>
-        <button type="button" class="ps-rtg__close" aria-label="${esc(text(s.close_label) || "Close")}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
-        ${head()}
-        ${text(s.claim) ? `<p class="ps-rtg__claim">${esc(s.claim)}</p>` : ""}
-        ${quotes.length ? `<div class="ps-rtg__slides" aria-live="polite">${quotes.map(quote).join("")}</div>` : ""}
-        ${quotes.length > 1 ? `<div class="ps-rtg__dots">${quotes.map((_, i) => `<button type="button" aria-label="${i + 1} / ${quotes.length}"></button>`).join("")}</div>` : ""}
-        ${link()}
+      </div>`,k=([a,l,u])=>`<figure class="ps-rtg__quote">${Number(u)>0?d(Math.min(5,Number(u)),"ps-rtg__stars--sm",`${u} / 5`):""}<blockquote>${s(a)}</blockquote>${l?`<figcaption>${s(l)}</figcaption>`:""}</figure>`,q=r(t.claim)?`<p class="ps-rtg__claim">${s(t.claim)}</p>`:"";return{box:()=>{const a=t.show_quotes!==!1&&c.length;return`<div class="ps-rtg__box ps-surface${t.show_border!==!1?" ps-surface--bordered":""}">
+        <div class="ps-rtg__top">${$()}${q}${g()}</div>
+        ${a?`<div class="ps-rtg__quotes" tabindex="0" role="group" aria-label="${s(r(t.rating_label)||"Reviews")}">${c.map(k).join("")}</div>`:""}
+      </div>`},tab:()=>{const a=`${n||"ps-rtg"}-panel`;return`<div class="ps-rtg__panel" id="${a}" role="dialog" aria-label="${s(r(t.rating_label)||"Reviews")}" hidden>
+        <button type="button" class="ps-rtg__close" aria-label="${s(r(t.close_label)||"Close")}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+        ${$()}
+        ${q}
+        ${c.length?`<div class="ps-rtg__slides" aria-live="polite">${c.map(k).join("")}</div>`:""}
+        ${c.length>1?`<div class="ps-rtg__dots">${c.map((l,u)=>`<button type="button" aria-label="${u+1} / ${c.length}"></button>`).join("")}</div>`:""}
+        ${g()}
       </div>
-      <button type="button" class="ps-rtg__tab" aria-expanded="false" aria-controls="${id}">
-        ${hasScore ? `${stars(score, "ps-rtg__stars--sm")}<span class="ps-rtg__tab-score">${esc(text(s.score))}</span>` : ""}<span class="ps-rtg__tab-count">${fillCount(text(s.summary).replace(/\s*\S*\s*\{source\}/, "") || "{count}")}</span>
-      </button>`;
-    const panel = layer.querySelector(".ps-rtg__panel");
-    const tab = layer.querySelector(".ps-rtg__tab");
-    const slides = [...layer.querySelectorAll(".ps-rtg__quote")];
-    const dots = [...layer.querySelectorAll(".ps-rtg__dots button")];
-    let current = 0;
-    let timer = null;
-    const show = (index) => {
-      current = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => (slide.hidden = i !== current));
-      dots.forEach((dot, i) => dot.setAttribute("aria-current", i === current ? "true" : "false"));
-    };
-    const stop = () => clearInterval(timer);
-    const start = () => {
-      stop();
-      if (slides.length > 1 && !PS.reducedMotion()) timer = setInterval(() => show(current + 1), 10000);
-    };
-    const open = (yes, focus = true) => {
-      panel.hidden = !yes;
-      tab.setAttribute("aria-expanded", String(yes));
-      layer.classList.toggle("is-open", yes);
-      if (yes) {
-        start();
-        if (focus) panel.querySelector(".ps-rtg__close").focus();
-      } else {
-        stop();
-        if (focus) tab.focus();
-      }
-    };
-    if (slides.length) show(0);
-    dots.forEach((dot, i) => dot.addEventListener("click", () => (show(i), start())));
-    panel.addEventListener("mouseenter", stop);
-    panel.addEventListener("mouseleave", () => !panel.hidden && start());
-    tab.addEventListener("click", () => open(panel.hidden));
-    panel.querySelector(".ps-rtg__close").addEventListener("click", () => open(false));
-    layer.addEventListener("keydown", (event) => event.key === "Escape" && !panel.hidden && open(false));
-    document.addEventListener("click", (event) => {
-      if (!panel.hidden && !layer.contains(event.target) && !PS.preview) open(false, false);
-    });
-    track(layer);
-    if (PS.preview) open(true, false);
-  },
-]);
+      <button type="button" class="ps-rtg__tab" aria-expanded="false" aria-controls="${a}">
+        ${o?`${d(i,"ps-rtg__stars--sm")}<span class="ps-rtg__tab-score">${s(r(t.score))}</span>`:""}<span class="ps-rtg__tab-count">${f(r(t.summary).replace(/\s*\S*\s*\{source\}/,"")||"{count}")}</span>
+      </button>`}}}function y(t,n){const e=t.querySelector(".ps-rtg__panel"),s=t.querySelector(".ps-rtg__tab"),i=[...t.querySelectorAll(".ps-rtg__quote")],c=[...t.querySelectorAll(".ps-rtg__dots button")];let _=0,d=null;const b=o=>{_=(o+i.length)%i.length,i.forEach((p,$)=>p.hidden=$!==_),c.forEach((p,$)=>p.setAttribute("aria-current",$===_?"true":"false"))},f=()=>clearInterval(d),h=()=>{f(),i.length>1&&!n.reducedMotion()&&(d=setInterval(()=>b(_+1),1e4))},g=(o,p=!0)=>{e.hidden=!o,s.setAttribute("aria-expanded",String(o)),t.classList.toggle("is-open",o),o?(h(),p&&e.querySelector(".ps-rtg__close").focus()):(f(),p&&s.focus())};i.length&&b(0),c.forEach((o,p)=>o.addEventListener("click",()=>(b(p),h()))),e.addEventListener("mouseenter",f),e.addEventListener("mouseleave",()=>!e.hidden&&h()),s.addEventListener("click",()=>g(e.hidden)),e.querySelector(".ps-rtg__close").addEventListener("click",()=>g(!1)),t.addEventListener("keydown",o=>o.key==="Escape"&&!e.hidden&&g(!1)),document.addEventListener("click",o=>{!e.hidden&&!t.contains(o.target)&&!n.preview&&g(!1,!1)}),n.preview&&g(!0,!1)}(window.PSQ=window.PSQ||[]).push(["store-rating",{interact:!1,cls:({s:t},n)=>{const e=m(t);return e!=="floating"?`ps-rtg ps-rtg--${e}`:n.preview?`${w(t)} ps-rtg-float--preview`:"ps-rtg"},style({s:t},n){let e=n.style(t);t.star_color&&(e+=`--ps-rtg-star: ${t.star_color}; `);const s={low:"\u201E\u201C",angle:"\xAB\xBB",straight:'""',none:""}[t.quote_marks];return s!=null&&(e+=`--ps-qo: ${JSON.stringify(s[0]||"")}; --ps-qc: ${JSON.stringify(s[1]||"")}; `),t.name_prefix!=null&&t.name_prefix!=="\u2014"&&(e+=`--ps-np: ${JSON.stringify(r(t.name_prefix)?`${r(t.name_prefix)}\xA0`:"")}; `),e},html(t,n){return m(t.s)!=="floating"?v(t,n).box():n.preview?v(t,n).tab():t.ctx.design?'<p class="ps-rtg__note">Store rating: the floating tab shows in the bottom corner of the page.</p>':""},mount(t,n,e){let s=t;if(m(n.s)==="floating"){if(!e.preview&&document.querySelector('.ps-portal[data-ps-type="store-rating"]'))return;e.preview||(s=e.portal(t,w(n.s)),s.innerHTML=v(n,e).tab()),y(s,e)}s.addEventListener("click",i=>{i.target.closest("a, button")&&e.track(n,"interact")})}}])})();

@@ -2,6 +2,8 @@ import { testDeviceCode } from "../utils/testDevice";
 import { ALL_ON, cleanDevices } from "../utils/sectionDevices";
 import { sectionDevicesOf, setSectionDevices } from "./section-devices.server";
 import { recordSectionTests } from "./test-results.server";
+import { inTurn } from "./publish-queue.server";
+import { readInstallation, setAppMetafields, writeSections } from "./section-metafields.server";
 import { activePlan, liveWidgetIds } from "./plan-state.server";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import type { Prisma, Widget } from "@prisma/client";
@@ -17,13 +19,11 @@ import {
 } from "../widgets/registry";
 import { findSection } from "../sections/catalog";
 import { scopeCss } from "../css/scope";
+import { withHtml } from "../preview/prepare.server.js";
 import { DESIGN_KEY, designCss } from "../widgets/design";
 import { CUSTOM_CSS_MAX } from "../css/cssTools";
 import { cleanPlacement, effectivePlacement, PLACE_KEY, REQUIRED_PAGES, storefrontRule, suggestedPages } from "../widgets/placement";
 
-/** Where the storefront reads widgets: app.metafields.proven.widgets.value */
-const NAMESPACE = "proven";
-const KEY = "widgets";
 // Codes without look-alike characters (no 0/O, 1/I).
 const ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
@@ -35,19 +35,14 @@ function randomCode(type: string) {
 }
 
 /**
- * Custom CSS lives in its own column, read and written with SQL: it then works
- * with any generated Prisma client (a running dev server keeps the one it
- * started with).
+ * Custom CSS per widget id. Not limited to a shop: only use it for widgets
+ * already found through their shop.
  */
 export async function customCssOf(ids: string[]): Promise<Record<string, string>> {
   if (!ids.length) return {};
   const rows = await prisma.$queryRaw<{ id: string; customCss: string }[]>`
     SELECT "id", "customCss" FROM "Widget" WHERE "id" = ANY(${ids})`;
   return Object.fromEntries(rows.map((row) => [row.id, row.customCss ?? ""]));
-}
-
-async function setCustomCss(id: string, css: string) {
-  await prisma.$executeRaw`UPDATE "Widget" SET "customCss" = ${css.slice(0, CUSTOM_CSS_MAX)} WHERE "id" = ${id}`;
 }
 
 export async function getWidget(shopId: string, id: string) {
@@ -90,7 +85,7 @@ export async function createWidget(
   const section = findSection(type);
   for (let attempt = 0; attempt < 6; attempt++) {
     try {
-      const created = await prisma.widget.create({
+      return await prisma.widget.create({
         data: {
           shopId,
           type,
@@ -100,10 +95,9 @@ export async function createWidget(
             `${section?.name ?? WIDGET_DEFS[type].name}${existing ? ` ${existing + 1}` : ""}`,
           settings: (from?.settings ?? freshDefaults(type)) as Prisma.InputJsonValue,
           translations: (from?.translations ?? {}) as Prisma.InputJsonValue,
+          customCss: (from?.customCss ?? "").slice(0, CUSTOM_CSS_MAX),
         },
       });
-      if (from?.customCss) await setCustomCss(created.id, from.customCss);
-      return created;
     } catch (error) {
       // Code taken (unique per shop): try another one.
       if ((error as { code?: string }).code !== "P2002") throw error;
@@ -130,14 +124,13 @@ export async function updateWidget(
         Object.entries(data.translations).map(([locale, values]) => [
           locale,
           Object.fromEntries(
-            Object.entries(values).filter(
+            Object.entries(values ?? {}).filter(
               ([key, value]) => allowed.has(key) && typeof value === "string" && value.trim() !== "",
             ),
           ),
         ]),
       )
     : undefined;
-  if (data.customCss !== undefined) await setCustomCss(widget.id, data.customCss);
   return prisma.widget.update({
     where: { id: widget.id },
     data: {
@@ -146,6 +139,7 @@ export async function updateWidget(
         ? { settings: cleanSettings(widget.type, data.settings) as Prisma.InputJsonValue }
         : {}),
       ...(translations ? { translations: translations as Prisma.InputJsonValue } : {}),
+      ...(data.customCss !== undefined ? { customCss: data.customCss.slice(0, CUSTOM_CSS_MAX) } : {}),
     },
   });
 }
@@ -159,15 +153,15 @@ export async function deleteWidget(shopId: string, id: string) {
 }
 
 export async function duplicateWidget(shopId: string, id: string) {
-  const widget = await getWidget(shopId, id);
+  const [widget, css, devicesById] = await Promise.all([getWidget(shopId, id), customCssOf([id]), sectionDevicesOf(shopId)]);
   if (!widget) return null;
   const copy = await createWidget(shopId, widget.type, {
     name: `${widget.name} (copy)`,
     settings: widget.settings as Settings,
     translations: widget.translations,
-    customCss: (await customCssOf([widget.id]))[widget.id] ?? "",
+    customCss: css[id] ?? "",
   });
-  const devices = (await sectionDevicesOf(shopId))[widget.id]?.on ?? ALL_ON;
+  const devices = devicesById[id]?.on ?? ALL_ON;
   if (devices !== ALL_ON) await setSectionDevices(shopId, copy.id, devices);
   return copy;
 }
@@ -210,45 +204,7 @@ export function compileWidgets(
       ...(rule ? { r: rule } : {}),
     };
   }
-  return { v: 1, widgets: compiled };
-}
-
-const INSTALLATION = `#graphql
-  query Installation { currentAppInstallation { id } shop { ianaTimezone } }
-`;
-const SET = `#graphql
-  mutation SetWidgets($metafields: [MetafieldsSetInput!]!) {
-    metafieldsSet(metafields: $metafields) { userErrors { field message } }
-  }
-`;
-
-/** The app installation's id never changes for a shop: ask Shopify once. */
-const installationIds = new Map<string, string>();
-/** The store's time zone (e.g. "Europe/Berlin"), published as `tz` so sections use store time, not the shopper's clock. */
-const shopTimezones = new Map<string, string>();
-const readAt = new Map<string, number>();
-async function installationId(admin: AdminApiContext, shopId: string) {
-  // Re-read every hour so a changed store time zone reaches the storefront without a restart.
-  const cached = installationIds.get(shopId);
-  if (cached && Date.now() - (readAt.get(shopId) ?? 0) < 60 * 60 * 1000) return cached;
-  const response = await admin.graphql(INSTALLATION);
-  const { data } = await response.json();
-  const id = data?.currentAppInstallation?.id;
-  if (!id) throw new Error("No app installation id");
-  if (data?.shop?.ianaTimezone) shopTimezones.set(shopId, data.shop.ianaTimezone as string);
-  installationIds.set(shopId, id);
-  readAt.set(shopId, Date.now());
-  return id as string;
-}
-
-/** Writes one app-data JSON metafield (namespace "proven"); throws on user errors. */
-async function setAppMetafield(admin: AdminApiContext, ownerId: string, key: string, value: string) {
-  const response = await admin.graphql(SET, {
-    variables: { metafields: [{ ownerId, namespace: NAMESPACE, key, type: "json", value }] },
-  });
-  const result = await response.json();
-  const errors = result.data?.metafieldsSet?.userErrors ?? [];
-  if (errors.length) throw new Error(errors.map((e: { message: string }) => e.message).join("; "));
+  return { widgets: compiled };
 }
 
 /**
@@ -329,7 +285,8 @@ async function migrateEuroCopy<
     widgets.map(async (widget) => {
       const euro =
         EURO_TYPES.has(widget.type) &&
-        /€\s?50(?![\d.,])/.test(JSON.stringify([widget.settings, widget.translations]));
+        // search, not test: a /g pattern's test() remembers where it stopped.
+        JSON.stringify([widget.settings, widget.translations]).search(EURO_50) >= 0;
       const proof = hasOldProof(widget.type, widget.settings, widget.translations, widget.updatedAt);
       if (!euro && !proof) return widget;
       let settings = widget.settings;
@@ -352,16 +309,21 @@ async function migrateEuroCopy<
 }
 
 /**
- * Writes the sections to the storefront (app-data metafield). On the Free plan only the
+ * Writes the sections to the storefront (section-metafields.server.ts), each with its
+ * first paint prepared (prepare.server.js). On the Free plan only the
  * picked ones; the others are listed as drafts (`x`), so the theme editor can say why the
  * block is empty.
  */
-export async function publishWidgets(admin: AdminApiContext, shopId: string) {
-  const [allWidgets, cssRows, ownerId, picked, { limits }] = await Promise.all([
+export function publishWidgets(admin: AdminApiContext, shopId: string): Promise<void> {
+  return inTurn(shopId, "sections", () => publishNow(admin, shopId));
+}
+
+async function publishNow(admin: AdminApiContext, shopId: string) {
+  const [allWidgets, cssRows, installation, picked, { limits }] = await Promise.all([
     prisma.widget.findMany({ where: { shopId } }),
     prisma.$queryRaw<{ id: string; customCss: string; testMode: boolean; testSplit: number; testDevice: string; devices: string }[]>`
       SELECT "id", "customCss", "testMode", "testSplit", "testDevice", "devices" FROM "Widget" WHERE "shopId" = ${shopId}`,
-    installationId(admin, shopId),
+    readInstallation(admin),
     liveWidgetIds(shopId),
     activePlan(shopId),
   ]);
@@ -375,7 +337,6 @@ export async function publishWidgets(admin: AdminApiContext, shopId: string) {
   const testDeviceById = Object.fromEntries(
     cssRows.map((row) => [row.id, testDeviceCode(row.testDevice)]),
   );
-  const tz = shopTimezones.get(shopId);
   const compiled = compileWidgets(
     widgets,
     cssById,
@@ -383,7 +344,13 @@ export async function publishWidgets(admin: AdminApiContext, shopId: string) {
     testDeviceById,
     Object.fromEntries(cssRows.map((row) => [row.id, cleanDevices(row.devices)])),
   );
-  await setAppMetafield(admin, ownerId, KEY, JSON.stringify({ ...compiled, widgets: { ...drafts, ...compiled.widgets }, ...(tz ? { tz } : {}) }));
+  const { tz } = installation;
+  const sections = Object.fromEntries(
+    Object.entries(compiled.widgets).map(([code, section]) => [code, { ...withHtml(section.type, section), ...(tz ? { tz } : {}) }]),
+  );
+  // A section Shopify refuses is reported at the end: the rest of the publish still runs.
+  let failed: unknown = null;
+  await writeSections(admin, installation, { ...drafts, ...sections }).catch((error) => (failed = error));
   // Product content is the section's settings + each product's changes: it follows
   // every save of the section. Hash checks keep unchanged products untouched.
   const { publishProductContent } = await import("./product-content.server");
@@ -399,6 +366,7 @@ export async function publishWidgets(admin: AdminApiContext, shopId: string) {
     .sort((a, b) => +new Date(b.updatedAt) - +new Date(a.updatedAt))
     .map((w) => ({ code: w.code, type: w.type, s: compiled.widgets[w.code].s }));
   await syncSectionOffers(admin, shopId, sources);
+  if (failed) throw failed;
 }
 
 /**
@@ -407,14 +375,14 @@ export async function publishWidgets(admin: AdminApiContext, shopId: string) {
  * paste (Shopify deep links can't fill block settings). App-data metafield
  * proven.pending = { c: code, at: unix seconds }. Storefront never uses it.
  */
-export async function setPendingWidget(admin: AdminApiContext, shopId: string, code: string) {
-  const ownerId = await installationId(admin, shopId);
-  await setAppMetafield(admin, ownerId, "pending", JSON.stringify({ c: code, at: Math.floor(Date.now() / 1000) }));
+export async function setPendingWidget(admin: AdminApiContext, code: string) {
+  const { id } = await readInstallation(admin);
+  await setAppMetafields(admin, id, [["pending", JSON.stringify({ c: code, at: Math.floor(Date.now() / 1000) })]]);
 }
 
 /**
- * New settings reach the storefront only when a shop's sections are published
- * again (publishing fills every setting's default). After an app update the
+ * New settings and changed markup reach the storefront only when a shop's sections are
+ * published again (publishing fills every setting's default and prepares the HTML). After an app update the
  * first admin load per shop republishes once, in the background, so sections
  * saved before the update get the new settings' defaults.
  */

@@ -1,6 +1,8 @@
+import path from "node:path";
 import { reactRouter } from "@react-router/dev/vite";
 import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
+import { buildSection, SOURCES } from "./scripts/build-sections.mjs";
 
 // Related: https://github.com/remix-run/remix/issues/2835#issuecomment-1144102176
 // Replace the HOST env var with SHOPIFY_APP_URL so that it doesn't break the Vite server.
@@ -35,6 +37,19 @@ if (host === "localhost") {
   };
 }
 
+/** Development: a changed section file (packages/sections) is minified into the theme extension at once. */
+const sections = {
+  name: "elx-sections",
+  apply: "serve",
+  configureServer(server) {
+    const build = (file) => {
+      if (path.resolve(path.dirname(file)) !== SOURCES) return;
+      buildSection(path.basename(file)).catch((error) => server.config.logger.error(`Section not built: ${error.message}`));
+    };
+    server.watcher.on("add", build).on("change", build);
+  },
+};
+
 export default defineConfig({
   server: {
     allowedHosts: [host],
@@ -48,11 +63,8 @@ export default defineConfig({
       allow: ["app", "node_modules", "extensions"],
     },
   },
-  plugins: [reactRouter(), tsconfigPaths()],
+  plugins: [reactRouter(), tsconfigPaths(), sections],
   build: {
     assetsInlineLimit: 0,
-  },
-  optimizeDeps: {
-    include: ["@shopify/app-bridge-react"],
   },
 });

@@ -12,7 +12,7 @@ import { Session } from "@shopify/shopify-app-react-router/server";
 import type { PrismaSessionStorage } from "@shopify/shopify-app-session-storage-prisma";
 import type { Prisma, PrismaClient } from "@prisma/client";
 
-export const MAIN_CLIENT_ID = "4f4fd84ae69c927d38ad4c5070f85499";
+const MAIN_CLIENT_ID = "4f4fd84ae69c927d38ad4c5070f85499";
 const apiKey = process.env.SHOPIFY_API_KEY ?? "";
 export const isMainApp = !apiKey || apiKey === MAIN_CLIENT_ID;
 /**

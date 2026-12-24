@@ -28,7 +28,7 @@ The app is modelled on the user's earlier app **Chopi** (`/Users/shiam/Shopify/A
 
 - React Router 7 (`@shopify/shopify-app-react-router`), Polaris web components (`s-page`, `s-section`…), App Bridge (max modal, resourcePicker, toast).
 - Prisma on **Neon Postgres**. `.env` holds `DATABASE_URL` (pooler) and `DIRECT_URL` (non-pooler). It's private, never print or commit it.
-- One theme app extension: `extensions/proven-sections` with 25 app blocks.
+- One theme app extension: `extensions/proven-sections` (blocks: proven-section, bundle, cart-drawer).
 - App: client_id `4f4fd84ae69c927d38ad4c5070f85499`, scopes `read_products,read_themes,read_locales`.
 - Dev store **shiam-dev-05**, storefront password **`sam`**. Live theme Horizon. Draft themes used for QA: Dawn 195721920880, Savor 195722019184, Tinker 195721953648, Dwell 195721986416.
 
@@ -36,10 +36,10 @@ The app is modelled on the user's earlier app **Chopi** (`/Users/shiam/Shopify/A
 
 1. **Settings live in the app admin, not the theme editor.** Each block's only theme setting is **Widget ID**.
 2. A configured section is a **Widget** (Prisma), with a code like `DLV-4K2P`. The one app block can be used many times on a page, each with a different widget ID. A blank ID renders nothing.
-3. All widgets are published into **one app-data JSON metafield**, `app.metafields.proven.widgets`:
-   `{v, defaults:{type:code}, widgets:{CODE:{type, s:settings, l:{locale:settings}, css}}}`.
+3. Each widget is published into **its own app-data JSON metafield**, `app.metafields.proven.w_<CODE>`:
+   `{type, s:settings, h:html, l:{locale:settings}, hl:{locale:html}, css, …}` (since 2026-12-24; before, all in `proven.widgets`).
    It holds translations per locale under `l`, and custom CSS (scoped server-side to `[data-ps-widget="CODE"]`) under `css`.
-4. Settings forms come from `app/widgets/defs/<section>.json` (Shopify setting format). They were moved out of the block schemas because of the **100 KB Liquid limit** per extension. Total Liquid is about 92 KB (2026-12-02), after compacting comments, schema JSON and `{% liquid %}` indentation with `scratchpad/trim_liquid.py`. New blocks must stay ≤3.5 KB, and the extension total must stay under 100 KB.
+4. Settings forms come from `app/widgets/defs/<section>.json` (Shopify setting format). They were moved out of the block schemas because of the **100 KB Liquid limit** per extension (about 33 KB used since 2026-12-24).
 5. **Plans: Free $0 / Growth $19 / Pro $49** through Shopify App Pricing (see "Pricing plans built" in Current state).
 6. **Admin look = native Polaris (user, 2026-12-12; replaces the ELX Chatbot palette).** The CEO found the orange/slate ELX look "sweet but against Shopify's native colors". The admin is rebuilt with Polaris web components as far as possible (`s-section` cards with heading/subheading/secondary-actions, tiles, `s-table`, `s-badge`, Polaris fields), following the App Home templates (Homepage, Index, Details, Settings). Custom CSS only where Polaris can't (previews, charts, device frames), with Polaris values only (text #303030, subdued #616161, border #e3e3e3, subdued surface #f7f7f7, success #29845a, chart blue #2c8ae8). Per-page extra CSS lives in `app/styles/p-{library,popular,manage,analytics,editor}.css`, loaded after app.css. **The hero banners stay as they are for now** (home `pv-hero2`, `PageHero` on each page, analytics `pv-an-hero`, the ELX Chatbot promo); they still use the old ELX palette.
    - Old branding notes (ELX Chatbot palette: orange `#fc4c02`, slate `#0f172a`, green `#43a047`, Roboto) now apply only to those banners and the logo. The home page has a welcome hero, an Echologyx byline and an **ELX Chatbot promo** ("our product").
@@ -107,16 +107,17 @@ Tests are merged by key, and repeated ABlyft runs count once.
 | Styles | `app/styles/app.css` (ELX tokens, all `pv-*` classes) |
 | Brand | `brand/` (app icon 1200, logo and mark SVG, `listing/LISTING.md` App Store copy, feature image) |
 
-## Theme block pattern (one app block, since 2026-12-02)
+## Theme block pattern (one way for all sections, since 2026-12-24)
 
-The extension has **one app block**, `blocks/proven-section.liquid` ("ELX Proven Section", handle `proven-section`). Its only setting is the section ID. It reads `app.metafields.proven.widgets.value.widgets[CODE]`, picks the locale copy (`l[iso] | default: s`), prints the type's CSS and the scoped custom CSS, then `case type`:
+The extension has **one app block**, `blocks/proven-section.liquid` ("ELX Proven Section", handle `proven-section`); its only setting is the section ID. Every section type is one renderer, `packages/sections/ps-<type>.js` (+ `.css`) on `ps-core.js`. How to build one: `proven-section/docs/SECTION_CONTRACT.md`.
 
-- **Liquid types** (the 25 existing ones): `snippets/ps-s-<type>.liquid`, rendered with `s`, `ps_code`, `block`, `product`. Their JS (`ps-<type>.js`, `defer`) loads from the block unless the type is in the block's no-JS list; every asset JS is guarded against running twice.
-- **JS types** (every new section): the `else` branch renders `snippets/ps-js.liquid`, a mount `<div class="ps ps-js" data-ps-type data-ps-widget>` with a JSON blob (settings + compact page context), plus `ps-core.js` and `ps-<type>.js`. **0 bytes of Liquid per type.** How to build one: `proven-section/docs/SECTION_CONTRACT.md`.
-- **Blank ID renders nothing** (no more "default widget" on the storefront); the theme editor shows "Paste your section ID…". Unknown ID: nothing, plus a "not found" note in the editor.
-- Liquid total: about 76 KB of 100 KB (blocks + snippets).
-- Blocks use `"target": "section"`. Layouts use **container queries**. `ps-base.css` (schema stylesheet) has a `.shopify-app-block:has(> .ps)` stretch fix for Horizon.
-- The sticky ATC hides itself when the theme already has a sticky bar. The bundle picker only presets the quantity when it sits near the buy button.
+- **Publishing** runs the renderer's `html()` in the app (`app/preview/prepare.server.js`) and stores the finished HTML with the settings, per language, in one metafield per section: `app.metafields.proven.w_<CODE>` (`section-metafields.server.ts`; Shopify's limit is 128 KB each, we stop at 120). Custom data rows carry their own HTML in the product or collection metafield.
+- **The page** prints that HTML with the first paint (also without JavaScript). `ps-js.liquid` fills in money and page values, `ps-live.liquid` the values only Liquid knows (stock, prices, picked products), `ps-data.liquid` the data only the script needs. Scripts then attach near the screen or on idle; sections that need none load none.
+- **Minified files:** edit only `packages/sections`; `npm run build:sections` (part of dev, build and deploy, and automatic while the dev server runs) writes the minified copies to `extensions/proven-sections/assets`. Commit both.
+- **Blank ID renders nothing**; the theme editor shows "Paste your section ID…". Unknown ID: nothing, plus a note in the editor.
+- **Liquid total about 33 KB of 100 KB**; a new section normally adds none.
+- Layouts use **container queries**. `ps-base.css` (schema stylesheet) has a `.shopify-app-block:has(> .ps)` stretch fix for Horizon.
+- The sticky ATC hides itself when the theme already has a sticky bar.
 
 "Add to theme" deep link format:
 
@@ -565,6 +566,28 @@ https://{shop}/admin/themes/current/editor?template=…&addAppBlockId={apiKey}/p
 - 2026-12-24: **"Tracking isn't set up yet" on a dev app** was wrong (Sam/nabin never create the pixel): Analytics now shows an info banner "Dev app: tracking is off here" when `runsPixel()` is false. Merchants set nothing up: the main app creates the pixel by itself when the app is opened.
 - 2026-12-24: **Billing code reviewed against Shopify's docs, 4 fixes.** (1) A plan switch that fails halfway keeps what it paused (`pausedByPlan` is written first) and is retried on the next app open; a failed bundle sync counts as failed. (2) A switch cut off by a server restart is done again: `settledPlan` is "plan@time" while a switch runs, taken over after 2 minutes. (3) The `app_subscriptions/update` webhook answers at once and works in the background (Shopify's 5-second limit). (4) "Make it live" from a stale tab after an upgrade just publishes. **`SHOPIFY_PARTNER_ORG_ID` = the number in the PARTNER Dashboard URL**, not the Dev Dashboard's. Checked with injected failures and faked Partner API answers on temporary shops; real billing is still untested.
 
+- 2026-12-24: **Whole project reviewed line by line (user; 8 agents, about 270 files, ~3,700 lines less).** Bugs, dead code, duplicates and page weight. Rules that came out of it:
+  - Browser code imports setting names and defaults from `app/widgets/settingDefs.ts`; only loaders and services may import `registry.ts` (it carries every section's settings, 582 KB). JavaScript per page (gzipped): home 218 → 121 KB, library 211 → 113, section editor 267 → 173.
+  - Shared Polaris fields live in `app/widgets/polaris.tsx`; number and date helpers in `app/utils/numbers.ts` (fixed language, so server and browser print the same text); analytics UI in `analytics-ui-classic.tsx`.
+  - Everything that writes to the store runs through `inTurn(shopId, job, run)` (`app/services/publish-queue.server.ts`), so two saves can't overwrite each other. Never call it from inside another job of the same shop.
+  - Storefront helpers for every section: `PS.liveCart`, `PS.cartEvents`, `PS.sized`, `PS.scrollTo` (docs/SECTION_CONTRACT.md). A section taller than the screen counts as seen when it fills half the screen.
+  - Bundles: the widget's price and the checkout Function agree again; publishing is refused when the live bundles no longer fit the discount's 10 kB config.
+  - Cart drawer: "Phones" design values were dropped on every save (fixed; old drawers need them set again). Pre-checked add-ons only go into a cart that was empty.
+  - Placement: editing a section's tags used to wipe its page rules (fixed; check sections whose tags were edited).
+  - Removed: 7 QA scripts that no longer worked (copy-id, css-flow, deeplink, editor-flow, paste-helper, theme-add, theme-all), `p-popular.css`, `MetricExplainer.tsx`, `@shopify/app-bridge-react`, prettier. New test: `scripts/qa/registry.test.ts` (every section has its files, settings, category and proof).
+  - Checked: 626 section pictures (79 types, desktop + phone) identical to before, 95 unit tests, billing and cart checks, admin pages. Not checked: a real checkout, a real reinstall, the pixel on a live store.
+
+- 2026-12-24: **Fast page changes in the admin (user).** The 10 menu pages remember their data (`export const clientLoader = rememberPage`, `app/utils/pageMemory.ts`): a page opened before shows at once and refreshes itself right after (`app/components/PageMemory.tsx`, in the app layout). Everything is forgotten after any save (POST) and after a visit to a section, cart or bundle editor; memory lasts 10 minutes. Only for pages that draw straight from their loader data, never for editors. Also: Shopify's loading bar during a page change, the menu pages' code is preloaded when idle (production only), `routeDiscovery: "initial"` (`react-router.config.ts`). Measured on the dev store: second visit 0.7-2.8 s → about 0.1 s. A page that filters in the browser uses `shouldRevalidate = filtersInBrowser`.
+- 2026-12-24: **One way for all 79 sections (user: "maintain e jamela hbe").** The 25 Liquid snippets and the JS types became one renderer per type, with the finished HTML prepared at publish time (see Theme block pattern). Extension Liquid 102 → 33 KB.
+  - Checked: 626 pictures (every type and layout, desktop + phone, minified files) identical to before; markup compared for ~3,100 setting combinations; behaviour scripts old against new.
+  - Speed, old → new, slow phone, 5 test pages: 11-13% less to download, first section visible 494 → 393 ms (one section) and 754 → 384 (homepage), layout shift 0.22 / 0.48 → 0, no blocking time, taps unchanged. `scripts/qa/speed.mjs <old tree> <new tree> <types>`.
+  - Pop-ups now count their views; sections that show nothing no longer do.
+  - **After a deploy each store republishes when the app is opened once**: release the app server and the extension together.
+  - Menu pages with slow Shopify calls (My sections, Cart drawer, Bundles) show the list first and fill in the status (`app/utils/useSettled.ts`, `StatusWait.tsx`).
+- 2026-12-24: **Billing works on the Sam app, tested at $0** (public distribution, Shopify App Pricing, plans `free` / `growth` / `pro`; the two Partner API keys are in Sam's `.env`, the client only needs "Manage apps"). Free → Growth → Pro → Growth → Pro yearly → Free → Pro all switched and settled: drawer and bundles pause and come back, 3 sections stay live on Free. Shopify may send the merchant back to `/`: the home loader forwards `plan_handle` to `/app/pricing`. Every plan limit was then checked page by page on Free, Growth and Pro (pages, limits skipped by URL or a direct request, the store itself): sections 3 / all / all, analytics 7 / 30 / 90 days, device report Pro only, section tests 0 / 1 / many, live bundles 0 / 1 / 8, drawer off / on / on, bundle tests and the checkout discount Pro only. My sections' Status filter now has Live / Not live / Draft and matches the badges (on Free, drafts seen earlier were counted as Live). Not tested: a real paid charge, cancelling by uninstall. The main app needs the same plans and keys before launch.
+- 2026-12-24: **New section system checked on a real theme** (Dawn draft, all 79 types, 1440 + 390, Sam app). It found a bug no local check could: **Shopify prints `<!-- BEGIN app snippet: … -->` comments around every rendered snippet, inside JSON and attributes too**, which broke every section's data. Removed now in `ps-js.liquid`, `ps-live.liquid` and `readData` (ps-core.js); a section whose data can't be read keeps its printed HTML. The local renderer prints the same comments (`RenderTag` in renderer.server.js) and `prepare.test.ts` checks them. Test templates `*.elx24-*` are on the Dawn draft (ask before deleting).
+  - The Sam block's id changed to `01a2a868-7612-70bd-ace6-3818037a5d3d`: Shopify silently drops blocks saved with the old one (`01a28e6d…`), so older Sam blocks on themes are gone.
+
 ## Open issues / next steps
 
 1. ~~Neon DB was unreachable~~ The DB is reachable again (checked 2026-12-02: migrations up to date, 23 widgets). `shopify app dev` still needs a restart by the user: the dev preview is currently held by another team member's session, and starting it takes the preview over from them.
@@ -614,7 +637,7 @@ https://{shop}/admin/themes/current/editor?template=…&addAppBlockId={apiKey}/p
    - Sections with weak evidence (fewer than 3 winning tests, or a single brand) show a small "Early evidence · N tests" label in the library and on the section page, so they are honest without being removed. Built (`isEarlyEvidence` in `app/sections/proof.ts`, `EarlyEvidenceChip` in `app/sections/ui.tsx`).
 5. QA left test blocks and widgets on the **live Horizon theme** and the 4 draft themes. Ask the user before removing them.
 6. Translations are untested because the dev store has no second language.
-7. Billing is built but not connected: set up the plans in the Partner Dashboard and add the two Partner API keys to `.env`.
+7. Billing is connected on Sam only: the main app still needs public distribution, the 3 plans (redirect `/app/pricing`) and the two Partner API keys on its server.
 
 ## Working rules
 

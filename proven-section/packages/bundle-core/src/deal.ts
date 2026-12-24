@@ -38,7 +38,3 @@ export function toFnDeal(deal: Deal | undefined): { t: FnDeal["t"]; v: number } 
   if (!deal) return { t: "n", v: 0 };
   return { t: deal.type === "percent" ? "p" : deal.type === "amount" ? "a" : deal.type === "price" ? "x" : "n", v: Number(deal.value) || 0 };
 }
-
-export function fromFnDeal(deal: FnDeal): Deal {
-  return { type: deal.t === "p" ? "percent" : deal.t === "a" ? "amount" : deal.t === "x" ? "price" : "none", value: deal.v };
-}

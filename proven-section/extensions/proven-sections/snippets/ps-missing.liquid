@@ -37,7 +37,7 @@
   {%- elsif draft -%}
     Section {{ code }} is a draft, so shoppers don't see it. In the ELX - Proven Section app, open it and click “Make it live”, then reload this page.
   {%- elsif code != blank -%}
-    No section with the ID “{{ code }}” was found. Copy the ID again from My sections in the ELX - Proven Section app, and make sure the section is saved.
+    No section with the ID “{{ code | escape }}” was found. Copy the ID again from My sections in the ELX - Proven Section app, and make sure the section is saved.
   {%- else -%}
     Paste your section ID from the ELX - Proven Section app in this block's settings.
   {%- endif -%}

@@ -4,7 +4,7 @@
  * component.
  */
 import { useEffect, useRef, type ReactNode } from "react";
-import { PolarisField, PolarisSelect, PolarisSwitch } from "../../widgets/SettingsForm";
+import { PolarisField, PolarisSelect, PolarisSwitch } from "../../widgets/polaris";
 
 export function TextField({
   label,

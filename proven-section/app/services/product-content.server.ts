@@ -3,13 +3,17 @@
  * pages. Rows live in "ProductContent" (raw SQL, works with a stale Prisma
  * client). Publishing resolves each row to product ids, picks the winning row per
  * product and section, and writes the merged settings into the product's app-owned
- * (or collection's) metafield `$app:proven.sections` = { CODE: { s, l? } }. The theme block reads it
+ * (or collection's) metafield `$app:proven.sections` = { CODE: { s, l?, h?, hl? } } (h, hl: the
+ * prepared HTML, app/preview/prepare.server.js). The theme block reads it
  * (blocks/proven-section.liquid) and falls back to the section's own settings.
  */
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import type { Widget } from "@prisma/client";
 import { liveWidgetIds } from "./plan-state.server";
+import { inTurn } from "./publish-queue.server";
+import { chunks, fitJson, hashOf } from "./section-metafields.server";
+import { withHtml } from "../preview/prepare.server.js";
 import prisma from "../db.server";
 import { usableTranslations, type Settings } from "../widgets/registry";
 import {
@@ -29,7 +33,7 @@ import {
 const NAMESPACE = "$app:proven";
 const KEY = "sections";
 /** Most products one row may cover (rules are resolved with the Admin API). */
-export const MAX_PRODUCTS = 5000;
+const MAX_PRODUCTS = 5000;
 
 type Raw = { id: string; widgetId: string; position: number; name: string | null; target: unknown; content: unknown; translations: unknown; updatedAt: Date };
 const toRow = (raw: Raw): ContentRow => ({
@@ -83,22 +87,22 @@ export async function createContent(
     INSERT INTO "ProductContent" ("id", "shopId", "widgetId", "position", "name", "target", "content", "translations", "updatedAt")
     VALUES (${id}, ${shopId}, ${widget.id},
       (SELECT COALESCE(MAX("position"), -1) + 1 FROM "ProductContent" WHERE "widgetId" = ${widget.id}),
-      ${input.name?.trim() || null}, ${JSON.stringify(target)}::jsonb, ${JSON.stringify(content)}::jsonb, ${JSON.stringify(translations)}::jsonb, NOW())`;
+      ${input.name?.trim().slice(0, 80) || null}, ${JSON.stringify(target)}::jsonb, ${JSON.stringify(content)}::jsonb, ${JSON.stringify(translations)}::jsonb, NOW())`;
   return id;
 }
 
 export async function updateContent(
   shopId: string,
-  type: string,
+  widget: { id: string; type: string },
   id: string,
   input: { name?: string | null; target?: unknown; content?: unknown; translations?: unknown },
 ) {
   const row = await getContent(shopId, id);
-  if (!row) return false;
+  if (!row || row.widgetId !== widget.id) return false;
   const target = input.target !== undefined ? (cleanTarget(input.target) ?? row.target) : row.target;
-  const content = input.content !== undefined ? cleanContent(type, input.content) : row.content;
+  const content = input.content !== undefined ? cleanContent(widget.type, input.content) : row.content;
   // Only texts this row changes: a field that follows the section again uses the section's translation.
-  const translations = usableTranslations(type, content, input.translations !== undefined ? input.translations : row.translations);
+  const translations = usableTranslations(widget.type, content, input.translations !== undefined ? input.translations : row.translations);
   const name = input.name !== undefined ? input.name?.trim().slice(0, 80) || null : row.name;
   await prisma.$executeRaw`
     UPDATE "ProductContent" SET "name" = ${name}, "target" = ${JSON.stringify(target)}::jsonb,
@@ -113,19 +117,10 @@ export async function deleteContent(shopId: string, id: string) {
 
 /** New order of the rule rows (top rule wins). */
 export async function reorderContent(shopId: string, widgetId: string, ids: string[]) {
-  await prisma.$transaction(
-    ids.map(
-      (id, index) => prisma.$executeRaw`
-        UPDATE "ProductContent" SET "position" = ${index} WHERE "shopId" = ${shopId} AND "widgetId" = ${widgetId} AND "id" = ${id}`,
-    ),
-  );
-}
-
-/** How many rows each section has (My sections badge, editor tab count). */
-export async function contentCounts(shopId: string): Promise<Record<string, number>> {
-  const rows = await prisma.$queryRaw<{ widgetId: string; n: bigint }[]>`
-    SELECT "widgetId", COUNT(*) AS n FROM "ProductContent" WHERE "shopId" = ${shopId} GROUP BY "widgetId"`;
-  return Object.fromEntries(rows.map((row) => [row.widgetId, Number(row.n)]));
+  await prisma.$executeRaw`
+    UPDATE "ProductContent" c SET "position" = o."n"::int - 1
+    FROM unnest(${ids}::text[]) WITH ORDINALITY AS o("id", "n")
+    WHERE c."shopId" = ${shopId} AND c."widgetId" = ${widgetId} AND c."id" = o."id"`;
 }
 
 const TITLES = `#graphql
@@ -236,7 +231,6 @@ const SET = `#graphql
 const DELETE = `#graphql
   mutation ContentDelete($metafields: [MetafieldIdentifierInput!]!) { metafieldsDelete(metafields: $metafields) { userErrors { field message } } }`;
 
-const chunks = <T,>(list: T[], size: number) => Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, i * size + size));
 async function inParallel<T>(items: T[], limit: number, run: (item: T) => Promise<void>) {
   let next = 0;
   await Promise.all(
@@ -245,7 +239,11 @@ async function inParallel<T>(items: T[], limit: number, run: (item: T) => Promis
     }),
   );
 }
-const hashOf = (value: string) => createHash("sha1").update(value).digest("hex");
+/** One owner's metafield value from the copies of its sections ({ CODE: copy }). */
+function ownerJson(id: string, copies: Map<string, ReturnType<typeof rowCopy>>): string | null {
+  const value = Object.fromEntries([...copies].sort(([a], [b]) => (a < b ? -1 : 1)).map(([code, copy]) => [code, { ...copy }]));
+  return fitJson(`Custom data of ${ownerGid(id)}`, value, Object.values(value));
+}
 
 /**
  * Products and collections share the publish log: a collection's key is "c" + its id.
@@ -276,9 +274,11 @@ async function writeOwners(admin: AdminApiContext, shopId: string, values: Map<s
       errors.push(...userErrors.map((error) => error.message));
       return;
     }
-    for (const [id, value] of batch)
+    if (batch.length)
       await prisma.$executeRaw`
-        INSERT INTO "ProductContentPublish" ("shopId", "productId", "hash", "updatedAt") VALUES (${shopId}, ${id}, ${hashOf(value)}, NOW())
+        INSERT INTO "ProductContentPublish" ("shopId", "productId", "hash", "updatedAt")
+        SELECT ${shopId}, p."id", p."hash", NOW()
+        FROM unnest(${batch.map(([id]) => id)}::text[], ${batch.map(([, value]) => hashOf(value))}::text[]) AS p("id", "hash")
         ON CONFLICT ("shopId", "productId") DO UPDATE SET "hash" = EXCLUDED."hash", "updatedAt" = NOW()`;
   });
   await inParallel(chunks(remove, 50), 2, async (batch) => {
@@ -332,13 +332,18 @@ export async function publishProductContent(
   let capped = false;
   const byWidget = new Map<string, ContentRow[]>();
   // A row with no changes yet would only repeat the section's own content.
-  for (const row of rows.filter(hasChanges)) byWidget.set(row.widgetId, [...(byWidget.get(row.widgetId) ?? []), row]);
+  for (const row of rows.filter(hasChanges))
+    if (base.compiled[codeOf.get(row.widgetId) ?? ""]) byWidget.set(row.widgetId, [...(byWidget.get(row.widgetId) ?? []), row]);
+  // The same rule in several sections is looked up once.
+  const keyOf = (row: ContentRow) => JSON.stringify(row.target);
+  const targets = new Map([...byWidget.values()].flat().map((row) => [keyOf(row), row.target]));
+  const covers = new Map<string, Awaited<ReturnType<typeof resolveTarget>>>();
+  await inParallel([...targets], 3, async ([key, target]) => void covers.set(key, await resolveTarget(admin, target)));
   for (const [widgetId, list] of byWidget) {
-    const code = codeOf.get(widgetId);
-    if (!code || !base.compiled[code]) continue;
+    const code = codeOf.get(widgetId)!;
     // Lowest priority first, so higher rows overwrite.
     for (const row of byPriority(list).reverse()) {
-      const resolved = await resolveTarget(admin, row.target);
+      const resolved = covers.get(keyOf(row))!;
       capped ||= resolved.capped;
       for (const found of resolved.ids) {
         const id = row.target.kind === "collections" ? collectionKey(found) : found;
@@ -348,11 +353,19 @@ export async function publishProductContent(
       }
     }
   }
+  // A row's copy is the same for every product it covers: prepared once.
+  const copies = new Map<ContentRow, ReturnType<typeof rowCopy>>();
+  const copyOf = (code: string, row: ContentRow) => {
+    const known = copies.get(row);
+    if (known) return known;
+    const copy = withHtml(base.compiled[code].type, rowCopy(base.compiled[code], row));
+    copies.set(row, copy);
+    return copy;
+  };
   const values = new Map<string, string>();
   for (const [id, map] of winners) {
-    const value: Record<string, unknown> = {};
-    for (const code of [...map.keys()].sort()) value[code] = rowCopy(base.compiled[code], map.get(code)!);
-    values.set(id, JSON.stringify(value));
+    const json = ownerJson(id, new Map([...map].map(([code, row]) => [code, copyOf(code, row)])));
+    if (json) values.set(id, json);
   }
   const old = new Map(published.map((row) => [row.productId, row.hash]));
   const changed = new Map([...values].filter(([id, value]) => old.get(id) !== hashOf(value)));
@@ -368,10 +381,12 @@ async function liveWidgets(shopId: string) {
 }
 
 /** Re-runs publishing from the database (Product content tab saves). */
-export async function republishProductContent(admin: AdminApiContext, shopId: string): Promise<PublishReport> {
-  const { compileWidgets } = await import("./widgets.server");
-  const widgets = await liveWidgets(shopId);
-  return publishProductContent(admin, shopId, { compiled: compileWidgets(widgets).widgets, widgets });
+export function republishProductContent(admin: AdminApiContext, shopId: string): Promise<PublishReport> {
+  return inTurn(shopId, "content", async () => {
+    const { compileWidgets } = await import("./widgets.server");
+    const widgets = await liveWidgets(shopId);
+    return publishProductContent(admin, shopId, { compiled: compileWidgets(widgets).widgets, widgets });
+  });
 }
 
 /* -------------------------------------------------- one product at a time */
@@ -380,7 +395,7 @@ const FACTS = `#graphql
   query ContentFacts($id: ID!) {
     product(id: $id) { id title productType vendor tags collections(first: 250) { nodes { id title } } }
   }`;
-export async function productFacts(admin: AdminApiContext, id: string): Promise<(ProductFacts & { title: string; collectionTitles: Record<string, string> }) | null> {
+async function productFacts(admin: AdminApiContext, id: string): Promise<(ProductFacts & { title: string; collectionTitles: Record<string, string> }) | null> {
   const response = await admin.graphql(FACTS, { variables: { id: `gid://shopify/Product/${tail(id)}` } });
   const { data } = await response.json();
   const product = data?.product;
@@ -415,26 +430,26 @@ export async function checkProduct(admin: AdminApiContext, shopId: string, widge
 
 /** Webhook (products/create, products/update): re-checks that one product against every rule. */
 export async function refreshProduct(admin: AdminApiContext, shopId: string, productId: string) {
-  const rows = await allRows(shopId);
-  const [old] = await prisma.$queryRaw<{ hash: string }[]>`
-    SELECT "hash" FROM "ProductContentPublish" WHERE "shopId" = ${shopId} AND "productId" = ${tail(productId)}`;
+  const [rows, [old]] = await Promise.all([
+    allRows(shopId),
+    prisma.$queryRaw<{ hash: string }[]>`
+      SELECT "hash" FROM "ProductContentPublish" WHERE "shopId" = ${shopId} AND "productId" = ${tail(productId)}`,
+  ]);
   if (!rows.some((row) => row.target.kind === "rule") && !old) return;
-  const facts = await productFacts(admin, productId);
+  const [facts, widgets, { compileWidgets }] = await Promise.all([productFacts(admin, productId), liveWidgets(shopId), import("./widgets.server")]);
   if (!facts) return;
-  const { compileWidgets } = await import("./widgets.server");
-  const widgets = await liveWidgets(shopId);
   const compiled = compileWidgets(widgets).widgets;
-  const value: Record<string, unknown> = {};
-  for (const widget of [...widgets].sort((a, b) => a.code.localeCompare(b.code))) {
+  const value = new Map<string, ReturnType<typeof rowCopy>>();
+  for (const widget of widgets) {
     if (!compiled[widget.code]) continue;
     const winner = byPriority(rows.filter((row) => row.widgetId === widget.id && hasChanges(row))).find((row) => targetMatches(row.target, facts));
-    if (winner) value[widget.code] = rowCopy(compiled[widget.code], winner);
+    if (winner) value.set(widget.code, withHtml(widget.type, rowCopy(compiled[widget.code], winner)));
   }
-  if (!Object.keys(value).length) {
+  if (!value.size) {
     if (old) await writeOwners(admin, shopId, new Map(), [facts.id]);
     return;
   }
-  const json = JSON.stringify(value);
-  if (old?.hash === hashOf(json)) return;
+  const json = ownerJson(facts.id, value);
+  if (!json || old?.hash === hashOf(json)) return;
   await writeOwners(admin, shopId, new Map([[facts.id, json]]), []);
 }

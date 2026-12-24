@@ -8,7 +8,7 @@
  * content keys that differ from the section are stored; publishing writes the full
  * merged settings into each product's app metafield `$app:proven.sections`.
  */
-import { hasText, translatableIds, usableTranslations, WIDGET_DEFS, type SettingDef, type Settings } from "./registry";
+import { defsOf, hasText, translatableIds, usableTranslations, type SettingDef, type Settings } from "./settingDefs";
 import { styleDefs } from "./SettingsForm";
 
 export type RuleField = "collection" | "type" | "vendor" | "tag";
@@ -45,7 +45,7 @@ const FIELD_LABEL = Object.fromEntries(RULE_FIELDS.map((field) => [field.value, 
 
 /** Settings a product can change: the section's content, not its look (Style group, layout). */
 export function contentDefs(type: string): SettingDef[] {
-  const defs = WIDGET_DEFS[type]?.settings ?? [];
+  const defs = defsOf(type);
   const style = new Set(styleDefs(defs).map((def) => def.id));
   return defs.filter((def) => !def.id || (!style.has(def.id) && def.id !== "look"));
 }

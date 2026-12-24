@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import type { LoaderFunctionArgs } from "react-router";
 import { Link, useLoaderData } from "react-router";
 import { authenticate } from "../shopify.server";
-import { shopWithWidgets } from "../services/shop-data.server";
-import { previewError, sectionPreview, showcaseContext, storeContext, thumbStage } from "../services/preview.server";
+import { shopOverview } from "../services/shop-overview.server";
+import { previewError, storeContext } from "../services/preview.server";
 import { pct } from "../sections/proof";
 import { loadProof } from "../services/store-proof.server";
 import { GOALS, goalLabel } from "../sections/catalog";
+import { libraryCard } from "../sections/cards.server";
 import { SectionCard } from "../sections/ui";
 import { ReviewCard, SupportHub } from "../components/HomeSupport";
 import { Icon } from "../components/Icon";
@@ -18,40 +19,43 @@ import { useActiveBlocks } from "../components/useActiveBlocks";
 import { ResultsCard, type HomeResults } from "../components/ResultsCard";
 import { getAnalyticsSummary } from "../services/analytics.server";
 import { FreeSlotsCard } from "../components/Plan";
+import { rememberPage } from "../utils/pageMemory";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-  const { admin, session } = await authenticate.admin(request);
-  const [shop, context, proven] = await Promise.all([
-    shopWithWidgets(session.shop),
-    storeContext(admin, session.shop),
-    loadProof(),
-  ]);
+  const { admin, session, redirect } = await authenticate.admin(request);
+  // Back from Shopify's plan page: the Pricing page confirms the new plan.
+  const { search, searchParams } = new URL(request.url);
+  if (searchParams.has("plan_handle")) return redirect(`/app/pricing${search}`);
+  const overview = shopOverview(session.shop);
+  // The previews' store data (products, theme) can take seconds: read it ahead for the next pages, don't wait.
+  void storeContext(admin, session.shop).catch(() => null);
   // "Your results": the last 30 days, or null before any shopper saw a section.
-  const results: HomeResults | null = await getAnalyticsSummary(shop.id, "30d")
-    .then((summary) =>
-      summary.hasData
-        ? {
-            revenue: summary.totals.revenue,
-            orders: summary.totals.orders,
-            views: summary.totals.views,
-            currency: summary.currency,
-          }
-        : null,
-    )
-    .catch(() => null);
+  const results = async (): Promise<HomeResults | null> => {
+    const { id } = await overview;
+    const summary = await getAnalyticsSummary(id, "30d").catch(() => null);
+    return summary?.hasData ? { revenue: summary.totals.revenue, orders: summary.totals.orders, views: summary.totals.views, currency: summary.currency } : null;
+  };
+  const shopName = async (): Promise<string> => {
+    try {
+      const { data } = await (await admin.graphql(`#graphql
+        query HomeShop { shop { name } }`)).json();
+      return data?.shop?.name ?? "";
+    } catch {
+      return ""; // The greeting leaves the name out.
+    }
+  };
+  const [shop, name, proven, homeResults] = await Promise.all([
+    overview,
+    shopName(),
+    loadProof(),
+    results(),
+  ]);
   const entries = proven.libraryEntries();
   const trending = entries
     .filter((entry) => entry.trending)
     .sort((a, b) => b.trendScore - a.trendScore)
-    .slice(0, 3);
-  const thumbs = Object.fromEntries(
-    await Promise.all(
-      trending.map(async (entry) => [
-        entry.id,
-        await sectionPreview(entry.id, showcaseContext(), { stage: thumbStage(), highlight: false, interactive: true, thumb: true }),
-      ]),
-    ),
-  );
+    .slice(0, 3)
+    .map(libraryCard);
   const leaders = [...entries]
     .sort((a, b) => (b.proof.medianLift ?? 0) - (a.proof.medianLift ?? 0))
     .slice(0, 6)
@@ -73,10 +77,10 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     };
   });
   return {
-    shopName: context.shop.name,
-    widgets: shop.widgets.map((widget) => ({ id: widget.id, type: widget.type })),
+    shopName: name,
+    inUse: shop.inUse,
+    widgetCount: shop.widgets.length,
     trending,
-    thumbs,
     leaders,
     goals,
     summary: proven.summary,
@@ -102,10 +106,12 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       .sort((a, b) => b.lift - a.lift)
       .slice(0, 16),
     sectionCount: entries.length,
-    results,
+    results: homeResults,
     diagnostics: process.env.NODE_ENV === "development" ? previewError(session.shop) : null,
   };
 };
+
+export const clientLoader = rememberPage;
 
 function useGreeting() {
   const [greeting, setGreeting] = useState("Hello");
@@ -125,12 +131,11 @@ const GOAL_ICON: Record<string, "shield-check-mark" | "check-circle" | "clock" |
 };
 
 export default function Home() {
-  const { shopName, widgets, trending, thumbs, leaders, goals, summary, showcase, ticker, diagnostics, sectionCount, results } =
+  const { shopName, inUse, widgetCount, trending, leaders, goals, summary, showcase, ticker, diagnostics, sectionCount, results } =
     useLoaderData<typeof loader>();
   const greeting = useGreeting();
   const blocks = useActiveBlocks();
-  const usedTypes = new Set(widgets.map((widget) => widget.type));
-  const hasWidget = widgets.length > 0;
+  const hasWidget = widgetCount > 0;
   const onTheme = blocks.onTheme;
   const steps = [
     {
@@ -189,7 +194,7 @@ export default function Home() {
                 <s-button variant="primary" href="/app/library" icon="arrow-right">
                   Explore proven sections
                 </s-button>
-                <s-button href="/app/widgets">My sections{widgets.length ? ` (${widgets.length})` : ""}</s-button>
+                <s-button href="/app/widgets">My sections{widgetCount ? ` (${widgetCount})` : ""}</s-button>
               </div>
               <ul className="pv-hero2__trust">
                 <li>
@@ -328,14 +333,8 @@ export default function Home() {
             See all {sectionCount}
           </s-button>
           <div className="pv-grid pv-grid--trio">
-            {trending.map((entry, index) => (
-              <SectionCard
-                key={entry.id}
-                entry={entry}
-                thumb={thumbs[entry.id] ?? null}
-                index={index}
-                inUse={usedTypes.has(entry.id) ? 1 : 0}
-              />
+            {trending.map((entry) => (
+              <SectionCard key={entry.id} entry={entry} inUse={inUse[entry.id]} />
             ))}
           </div>
         </s-section>

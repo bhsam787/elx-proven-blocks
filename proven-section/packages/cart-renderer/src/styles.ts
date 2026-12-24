@@ -305,7 +305,6 @@ const BASE_CSS = `
 .elx--select .elx-b:hover,.elx--select .elx-header:hover{outline:1.5px dashed #005bd3;outline-offset:-1.5px}
 .elx--select [data-elx-part]:hover{outline:1.5px solid #005bd3;outline-offset:1px}
 .elx .is-selected{outline:2px dashed #005bd3!important;outline-offset:-2px}
-.elx-placeholder{display:flex;align-items:center;justify-content:center;min-height:64px;border:1px dashed var(--elx-border);border-radius:var(--elx-radius);color:var(--elx-muted);font-size:12px;text-align:center}
 `;
 
 /** Token CSS variables (one "--name:value" per entry). */

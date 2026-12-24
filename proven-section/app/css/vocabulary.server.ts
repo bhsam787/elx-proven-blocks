@@ -1,6 +1,5 @@
-import fs from "node:fs";
-import path from "node:path";
-import { EXTENSION_DIR, readBlock } from "../preview/renderer.server.js";
+import { readAsset } from "../preview/files.server.js";
+import { readBlock } from "../preview/renderer.server.js";
 import type { CssVocabulary } from "./CssCodeEditor";
 
 const VARIABLES: { name: string; info: string }[] = [
@@ -22,17 +21,14 @@ function labelForClass(selector: string, root: string): string {
 
 /** Classes, main parts and variables of one section type (for autocomplete). */
 export function cssVocabulary(type: string): CssVocabulary & { root: string } {
-  const { source, schema } = readBlock(type);
-  const css = schema.stylesheet
-    ? fs.readFileSync(path.join(EXTENSION_DIR, "assets", schema.stylesheet), "utf8")
-    : "";
+  const { source, root: own } = readBlock(type);
+  const css = readAsset(`ps-${type}.css`);
   const fromCss = css.match(/\.ps-[a-z0-9_-]+/g) ?? [];
   const fromMarkup = (source.match(/\bps-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9-]+)?/g) ?? []).map((c) => `.${c}`);
   const classes = [...new Set([...fromCss, ...fromMarkup])]
     .filter((name) => !/\{|\}/.test(name))
     .sort();
-  const rootMatch = source.match(/class="ps (ps-[a-z0-9-]+)/);
-  const root = rootMatch ? `.${rootMatch[1]}` : ".ps";
+  const root = own ? `.${own}` : ".ps";
   const parts = classes
     .filter((name) => name === root || (name.includes("__") && !name.includes("--")))
     .map((selector) => ({ selector, label: labelForClass(selector, root) }));

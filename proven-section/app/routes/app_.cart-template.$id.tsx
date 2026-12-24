@@ -18,7 +18,7 @@ import { CartPreview } from "../cart/Preview";
 import { BLOCK_META } from "../../packages/cart-core/src/blocks";
 import type { Block, CartDesign, FontKey } from "../../packages/cart-core/src/types";
 import { firstVertical, goalCart, headlineProof, parseProof, PhoneMock, screenColor, stageStyle, topGoal, type TemplateItem } from "../components/cart-gallery";
-import { Segmented } from "../widgets/SettingsForm";
+import { Segmented } from "../widgets/polaris";
 import appStyles from "../styles/app.css?url";
 import editorStyles from "../styles/p-editor.css?url";
 import cartStyles from "../styles/p-cart.css?url";

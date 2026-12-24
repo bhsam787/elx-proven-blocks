@@ -14,13 +14,11 @@ export type Goal =
 
 export type PageKind = "Product page" | "Cart" | "Any page" | "Sitewide";
 
-export type Tier = "FREE" | "GROWTH";
-
 /** proven: backed by our own A/B tests (the library). popular: market favourites (research only). */
 export type Collection = "proven" | "popular";
 
 export interface SectionDef {
-  /** Also the theme block's handle (extensions/proven-sections/blocks/<id>.liquid). */
+  /** The section type: its defs, storefront files and widgets use the same name. */
   id: string;
   name: string;
   /** The promise, in a few words. */
@@ -1033,7 +1031,7 @@ export const SECTIONS: SectionDef[] = [...PROVEN, ...POPULAR];
  * Existing widgets of these types keep working in My sections, the editor and
  * on the storefront; the library, home, pricing and "Add to my store" skip them.
  */
-export const RETIRED_SECTIONS = new Set(["bundle-picker"]);
+const RETIRED_SECTIONS = new Set(["bundle-picker"]);
 export const isRetired = (id: string) => RETIRED_SECTIONS.has(id);
 
 export function isPopular(section: Pick<SectionDef, "collection">) {
@@ -1049,7 +1047,7 @@ export const GOALS: Goal[] = [
 ];
 
 /** What merchants see for each goal (user, 2026-12-19: the "Familiar" names). The Goal values stay as ids (URLs, data). */
-export const GOAL_LABEL: Record<Goal, string> = {
+const GOAL_LABEL: Record<Goal, string> = {
   "Build trust": "Trust & reviews",
   "Remove doubt": "Product info",
   "Create urgency": "Urgency & scarcity",
@@ -1057,8 +1055,6 @@ export const GOAL_LABEL: Record<Goal, string> = {
   "Help shoppers find": "Navigation & discovery",
 };
 export const goalLabel = (goal: string) => GOAL_LABEL[goal as Goal] ?? goal;
-
-export const PAGES: PageKind[] = ["Product page", "Cart", "Any page", "Sitewide"];
 
 export function findSection(id: string) {
   return SECTIONS.find((section) => section.id === id);
@@ -1069,21 +1065,14 @@ export const THEME_BLOCK_HANDLE = "proven-section";
 export const THEME_BLOCK_NAME = "ELX Proven Section";
 
 /**
- * Theme editor deep link that opens the section's template and adds the ELX
- * Proven Section block at the section's usual target. The merchant then
- * pastes the widget ID into the block.
+ * Theme editor deep link that opens a template and adds the ELX Proven Section
+ * block at the target. The merchant then pastes the section ID into the block.
  */
-/** "Add to theme" for another template, e.g. a product-page section on the home page ("index"). */
 export function addToThemeUrlFor(shop: string, apiKey: string, template: string, target = "newAppsSection") {
   const params = new URLSearchParams({ template, addAppBlockId: `${apiKey}/${THEME_BLOCK_HANDLE}`, target });
   return `https://${shop}/admin/themes/current/editor?${params.toString()}`;
 }
 
-export function addToThemeUrl(shop: string, apiKey: string, section: SectionDef) {
-  const params = new URLSearchParams({
-    template: section.template,
-    addAppBlockId: `${apiKey}/${THEME_BLOCK_HANDLE}`,
-    target: section.target,
-  });
-  return `https://${shop}/admin/themes/current/editor?${params.toString()}`;
-}
+/** "Add to theme" at the section's own template and usual target. */
+export const addToThemeUrl = (shop: string, apiKey: string, section: SectionDef) =>
+  addToThemeUrlFor(shop, apiKey, section.template, section.target);

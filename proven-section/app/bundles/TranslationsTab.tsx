@@ -1,6 +1,6 @@
 /** Translations: the bundle's words per shop language. Blank = the main language's text. */
 import type { Bundle, BundleCopy, Tier } from "../../packages/bundle-core/src/types";
-import { PolarisField, PolarisSelect } from "../widgets/SettingsForm";
+import { PolarisField, PolarisSelect } from "../widgets/polaris";
 import type { Change } from "./OfferTab";
 import type { ShopLanguage } from "../utils/languages";
 

@@ -13,8 +13,7 @@ const TRIGGERS = [
   '[data-action="open-cart"]',
   '[aria-controls="CartDrawer"]',
   '[aria-controls="cart-drawer"]',
-  // Horizon family: <button on:click="#cart-drawer/toggle"><cart-icon>…
-  '[aria-controls="cart-drawer"][aria-haspopup="dialog"]',
+  // Horizon family: <button aria-controls="cart-drawer"><cart-icon>…
   "cart-icon",
   ".cart-icon-bubble",
   ".js-cart-toggle",
@@ -41,26 +40,28 @@ const CART_URL = /\/cart\/(add|change|update|clear)(\.js|\.json)?(\?|$)/;
 
 export type CartEvent = { kind: "add"; variants: number[] } | { kind: "change" };
 
-export function triggerSelector(extra?: string): string {
-  let custom = "";
-  const value = extra?.trim();
-  if (value) {
+/** The theme's cart buttons, plus the merchant's own selectors (embed setting, drawer settings). */
+export function triggerSelector(extras: (string | null | undefined)[]): string {
+  const custom = extras.filter((value) => {
+    if (!value?.trim()) return false;
     try {
       document.querySelector(value);
-      custom = `,${value}`;
+      return true;
     } catch {
       // An invalid selector would throw on every click: ignored.
+      return false;
     }
-  }
-  return TRIGGERS.join(",") + custom;
+  });
+  return [...TRIGGERS, ...custom].join(",");
 }
 
-/** Hides the theme's drawer / notification (our drawer replaces them). */
-export function hideThemeDrawers() {
+/** Hides the theme's drawer / notification (our drawer replaces them). Returns the undo. */
+export function hideThemeDrawers(): () => void {
   const style = document.createElement("style");
   style.id = "elx-cart-hide";
   style.textContent = `${THEME_DRAWERS.join(",")}{display:none!important;visibility:hidden!important}`;
   document.head.appendChild(style);
+  return () => style.remove();
 }
 
 /**
@@ -94,7 +95,7 @@ export function closeThemeDrawers() {
 }
 
 /** Page scroll locks a hidden theme drawer left behind (Dawn body class, Horizon html[scroll-lock]). */
-export function releaseThemeLocks() {
+function releaseThemeLocks() {
   if (themeDialogShown()) return;
   document.documentElement.removeAttribute("scroll-lock");
   document.body.classList.remove("overflow-hidden");
@@ -162,7 +163,7 @@ export function watchCartRequests(on: (event: CartEvent) => void) {
         if (this.status < 200 || this.status >= 300) return;
         let body: unknown = null;
         try {
-          body = JSON.parse(this.responseText);
+          body = this.responseType === "json" ? this.response : JSON.parse(this.responseText);
         } catch {
           body = null;
         }
@@ -177,19 +178,26 @@ export function watchCartRequests(on: (event: CartEvent) => void) {
  * stays on the page and sees the drawer. Themes that handle the submit
  * themselves call preventDefault first; those are left alone.
  */
-export function interceptForms(root: string, on: (event: CartEvent) => void) {
+export function interceptForms(root: string, on: (event: CartEvent) => void, active: () => boolean) {
+  const sending = new WeakSet<HTMLFormElement>();
   window.addEventListener("submit", (event) => {
     const form = event.target as HTMLFormElement;
-    if (event.defaultPrevented || !form?.matches?.('form[action*="/cart/add"]')) return;
+    if (!active() || event.defaultPrevented || !form?.matches?.('form[action*="/cart/add"]')) return;
     event.preventDefault();
+    // A double click: one add.
+    if (sending.has(form)) return;
+    sending.add(form);
     const data = new FormData(form);
     window.__elxCartFetch!(`${root.endsWith("/") ? root : `${root}/`}cart/add.js`, { method: "POST", body: data, headers: { Accept: "application/json" } })
       .then(async (response) => {
         if (!response.ok) throw new Error("add failed");
-        const body = await response.json().catch(() => null);
-        on({ kind: "add", variants: body?.items ? body.items.map((item: { variant_id: number }) => item.variant_id) : [body?.variant_id].filter(Boolean) });
+        return response.json().catch(() => null);
       })
-      // Sold out or similar: let the theme's normal post show its error.
-      .catch(() => HTMLFormElement.prototype.submit.call(form));
+      .then(
+        (body) => on({ kind: "add", variants: body?.items ? body.items.map((item: { variant_id: number }) => item.variant_id) : [body?.variant_id].filter(Boolean) }),
+        // Sold out or similar: let the theme's normal post show its error.
+        () => HTMLFormElement.prototype.submit.call(form),
+      )
+      .finally(() => sending.delete(form));
   });
 }

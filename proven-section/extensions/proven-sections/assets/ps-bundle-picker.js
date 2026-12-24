@@ -1,124 +1,14 @@
-(() => {
-  // Loaded once per page, even when several blocks of this type add the script.
-  const loaded = (window.__psLoaded = window.__psLoaded || {});
-  if (loaded["bundle-picker"]) return;
-  loaded["bundle-picker"] = 1;
-  /** The shop's money format (PS.money), as Liquid's money filter shows it. Other market currencies: Intl. */
-  function money(cents, root) {
-    const currency = root.dataset.currency || "USD";
-    const rate = Number(window.Shopify?.currency?.rate || 1);
-    const ctx = { currency, money_format: rate === 1 ? root.dataset.money : "" };
-    if (window.PS?.money) return window.PS.money(cents, ctx);
-    try {
-      return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: "currency", currency }).format(cents / 100);
-    } catch (error) {
-      return (cents / 100).toFixed(2);
-    }
-  }
-
-  function productForm() {
-    if (window.PS?.productForm) return window.PS.productForm();
-    const forms = [...document.querySelectorAll('form[action*="/cart/add"]')].filter((f) => f.querySelector('[name="id"]') && !f.closest(".ps"));
-    return forms.find((f) => f.querySelector('[type="submit"], button:not([type]), [name="add"]')) || forms[0] || null;
-  }
-
-  /** The theme's quantity input: inside the form, or linked with form="…" (Dawn). */
-  function quantityInputs(form) {
-    const inputs = [...form.querySelectorAll('[name="quantity"]')];
-    // getAttribute: form.id would return an <input name="id"> inside the form.
-    const formId = form.getAttribute("id");
-    if (formId) inputs.push(...document.querySelectorAll(`[name="quantity"][form="${CSS.escape(formId)}"]`));
-    if (!inputs.length) {
-      const hidden = document.createElement("input");
-      hidden.type = "hidden";
-      hidden.name = "quantity";
-      hidden.dataset.psBundle = "1";
-      form.appendChild(hidden);
-      inputs.push(hidden);
-    }
-    return inputs;
-  }
-
-  function apply(root) {
-    const checked = root.querySelector("input:checked");
-    const form = productForm();
-    if (!checked || !form) return;
-    quantityInputs(form).forEach((input) => {
-      input.value = checked.value;
-      input.dispatchEvent(new Event("change", { bubbles: true }));
-    });
-  }
-
-  function reprice(root, price) {
-    root.querySelectorAll(".ps-bundle__tier").forEach((tier) => {
-      const qty = Number(tier.dataset.qty);
-      const discount = Number(tier.dataset.discount);
-      const full = price * qty;
-      const total = Math.round((full * (100 - discount)) / 100);
-      const set = (selector, value) => {
-        const el = tier.querySelector(selector);
-        if (el) el.textContent = money(value, root);
-      };
-      set("[data-ps-total]", total);
-      set("[data-ps-full]", full);
-      set("[data-ps-each]", Math.round(total / qty));
-    });
-  }
-
-  function onVariant() {
-    const id = window.PS?.variantId?.() || productForm()?.querySelector('[name="id"]')?.value;
-    document.querySelectorAll("[data-ps-bundle]").forEach((root) => {
-      let prices = {};
-      try {
-        prices = JSON.parse(root.querySelector("[data-ps-bundle-data]")?.textContent || "{}");
-      } catch (error) {}
-      if (id && prices[id]) reprice(root, prices[id]);
-    });
-  }
-
-  function nearBuyButton(root) {
-    const button = [...document.querySelectorAll('form[action*="/cart/add"] [type="submit"], form[action*="/cart/add"] [name="add"]')].find(
-      (el) => !el.closest(".ps"),
-    );
-    if (!button) return false;
-    const a = root.getBoundingClientRect();
-    const b = button.getBoundingClientRect();
-    return Math.abs(a.top - b.top) < 600 && Math.abs(a.left - b.left) < 700;
-  }
-
-  function matchQuantity(root) {
-    const field = [...document.querySelectorAll('[name="quantity"]')].find((el) => !el.closest(".ps"));
-    const qty = String(Number(field?.value) || 1);
-    const match = [...root.querySelectorAll('input[type="radio"]')].find((input) => input.value === qty);
-    if (match) match.checked = true;
-  }
-
-  function init() {
-    document.querySelectorAll("[data-ps-bundle]").forEach((root) => {
-      if (root.dataset.psReady) return;
-      root.dataset.psReady = "1";
-      // One radio group per block, even with several on a page.
-      root.querySelectorAll('input[type="radio"]').forEach((input) => (input.name = `${root.id}-tier`));
-      root.addEventListener("change", (event) => {
-        if (event.target.matches('input[type="radio"]')) apply(root);
-      });
-      // Pre-selecting a bigger tier changes the quantity: only do that where
-      // shoppers can see it, right by the buy button. Elsewhere the picker
-      // starts at the tier matching the quantity already shown.
-      if (nearBuyButton(root) || window.PS_PREVIEW_DATA) apply(root);
-      else matchQuantity(root);
-    });
-    if (document.documentElement.dataset.psBundleBound) return;
-    document.documentElement.dataset.psBundleBound = "1";
-    document.addEventListener("change", (event) => {
-      if (event.target.closest?.(".ps")) return;
-      if (event.target.closest?.('form[action*="/cart/add"], variant-selects, variant-radios, [data-variant-picker]')) setTimeout(onVariant, 80);
-    });
-    document.addEventListener("variant:change", () => setTimeout(onVariant, 80));
-    // Themes that only write ?variant= (history.replaceState).
-    window.PS?.onVariant?.(() => setTimeout(onVariant, 80));
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
-  document.addEventListener("shopify:section:load", init);
-})();
+(()=>{function _(e){const a=[...e.querySelectorAll('[name="quantity"]')],n=e.getAttribute("id");if(n&&a.push(...document.querySelectorAll(`[name="quantity"][form="${CSS.escape(n)}"]`)),!a.length){const t=document.createElement("input");t.type="hidden",t.name="quantity",t.dataset.psBundle="1",e.appendChild(t),a.push(t)}return a}function $(e){const a=[...document.querySelectorAll('form[action*="/cart/add"] [type="submit"], form[action*="/cart/add"] [name="add"]')].find(u=>!u.closest(".ps"));if(!a)return!1;const n=e.getBoundingClientRect(),t=a.getBoundingClientRect();return Math.abs(n.top-t.top)<600&&Math.abs(n.left-t.left)<700}const m=(e,a,n)=>{const t=Math.round((100-n)*e*a/100);return{full:e*a,total:t,each:Math.round(t/a)}};function y(e,{ctx:a},n){const t=c=>{const r=a.product?.variants.find(s=>s.id===c)?.price;r&&e.querySelectorAll(".ps-bundle__tier").forEach(s=>{for(const[l,b]of Object.entries(m(r,Number(s.dataset.qty),Number(s.dataset.discount)))){const i=s.querySelector(`[data-ps-${l}]`);i&&(i.textContent=n.money(b,a))}})},u=()=>{const c=e.querySelector("input:checked"),r=n.productForm();!c||!r||_(r).forEach(s=>{s.value=c.value,s.dispatchEvent(new Event("change",{bubbles:!0}))})};if(e.addEventListener("change",c=>{c.target.matches('input[type="radio"]')&&requestAnimationFrame(()=>setTimeout(u))}),n.preview||$(e))u();else{const c=[...document.querySelectorAll('[name="quantity"]')].find(l=>!l.closest(".ps")),r=String(Number(c?.value)||1),s=[...e.querySelectorAll('input[type="radio"]')].find(l=>l.value===r);s&&(s.checked=!0)}n.onVariantChange(t),n.variantId()!==a.product?.variant&&t(n.variantId())}(window.PSQ=window.PSQ||[]).push(["bundle-picker",{cls:()=>"ps-bundle",html({s:e,id:a,ctx:n},t){const{product:u}=n,c=u?.variants.find(i=>i.id===u.variant)?.price||u?.price||0,r=n.currency?"":' style="visibility:hidden"',s=(i,d,h,o="")=>`<${i}${o} data-ps-${d}${r}>${t.esc(t.money(h,n))}</${i}>`;let l="";for(let i=1;i<=12;i++){const d=Number(e[`qty_${i}`])||0,h=e[`label_${i}`],o=e[`badge_${i}`],p=Number(e[`discount_${i}`])||0;if(!t.has(h)||d<=0)continue;const f=m(c,d,p);l+=`<label class="ps-bundle__tier${t.has(o)?" has-badge":""}" data-qty="${d}" data-discount="${p}">
+            <input class="ps-visually-hidden" type="radio" name="${a}-tier" value="${d}"${i===Number(e.default_tier)?" checked":""}>
+            ${t.has(o)?`<span class="ps-bundle__badge">${o}</span>`:""}
+            <span class="ps-bundle__radio" aria-hidden="true"></span>
+            <span class="ps-bundle__main">
+              <span class="ps-bundle__title"><strong class="ps-bundle__label">${h}</strong>${p>0?`<span class="ps-bundle__save">${String(e.save_text??"").split("{percent}").join(p)}</span>`:""}</span>
+              <span class="ps-bundle__each ps-muted">${s("span","each",f.each)} ${e.each_text??""}</span>
+            </span>
+            <span class="ps-bundle__price">
+              ${s("strong","total",f.total)}
+              ${p>0?s("s","full",f.full,' class="ps-muted"'):""}
+            </span>
+          </label>`}const b='<span class="ps-bundle__rule" aria-hidden="true"></span>';return`${t.has(e.heading)?`<p class="ps-bundle__heading">${b}<span>${e.heading}</span>${b}</p>`:""}
+          <div class="ps-bundle__tiers" role="radiogroup" aria-label="${t.esc(t.or(e.heading,"Quantity"))}">${l}</div>`},mount:y}])})();

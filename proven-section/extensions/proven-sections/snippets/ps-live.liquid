@@ -1,0 +1,201 @@
+{%- comment -%} PS.live(data): what a type's first paint needs and only Liquid knows, separated by [|] (the last one is a dummy so none gets lost; PS.live names the first 5 tokens, a type with more names its own). "off" = nothing to show for this product. HTML-safe {%- endcomment -%}
+{%- case t -%}
+{%- when 'savings-price' -%}{%- comment -%} 0 saving, 1 percent {%- endcomment -%}
+{%- assign c = v.compare_at_price | default: 0 -%}
+{%- if c > v.price -%}{%- assign d = c | minus: v.price -%}{{ d | money_without_trailing_zeros | strip_html }}[|]{{ d | times: 100.0 | divided_by: c | round }}[|].{%- else -%}off{%- endif -%}
+{%- when 'stock-urgency' -%}{%- comment -%} 0 in stock, 1 bar width, 2 state: low, generic or hidden {%- endcomment -%}
+{%- assign q = v.inventory_quantity | default: 0 -%}
+{%- if v == blank -%}off{%- else -%}{{ q }}[|]{{ q | times: 100.0 | divided_by: s.threshold | round | at_least: 8 | at_most: 100 }}[|]{% if v.inventory_management == 'shopify' and q > 0 and q <= s.threshold %}low{% elsif s.fallback == 'generic' %}generic{% else %}hidden{% endif %}[|].{%- endif -%}
+{%- when 'free-shipping-bar' -%}{%- comment -%} 0 still to go, 1 percent, 2 percent rounded, 3 root classes {%- endcomment -%}
+{%- assign g = s.threshold | times: 100 -%}{%- assign d = g | minus: cart.total_price -%}{%- assign p = 100 -%}
+{%- if g > 0 -%}{%- assign p = cart.total_price | times: 100.0 | divided_by: g | at_most: 100 -%}{%- endif -%}
+{{ d | money | strip_html }}[|]{{ p }}[|]{{ p | round }}[|]{% if d <= 0 %}is-unlocked{% endif %}{% if cart.total_price == 0 %} is-empty{% endif %}[|].
+{%- when 'price-per-unit' -%}{%- comment -%} 0 price of one unit of the selected variant, 1 "hidden" when all sizes cost the same, 2 the sizes {%- endcomment -%}
+{%- assign n = 0 -%}{%- if s.count_source != 'fixed' -%}{%- assign n = v.title | plus: 0 -%}{%- endif -%}
+{%- if n < 1 -%}{%- assign n = s.default_count | plus: 0 -%}{%- endif -%}
+{%- if n > 1 and v.price > 0 -%}{{ v.price | times: 1.0 | divided_by: n | round | money | strip_html }}[|]
+{%- if s.show_sizes and one != true -%}
+{%- assign f = s.size_format | default: '{price} / {unit}' | replace: '{unit}', s.unit | escape -%}{%- assign d = 'hidden' -%}{%- assign r = nil -%}
+{%- capture x -%}{%- for y in product.variants -%}
+{%- capture c -%}{%- render 'ps-live', t: t, s: s, v: y, one: true -%}{%- endcapture -%}{%- assign c = c | remove: '<!-- BEGIN app snippet: ps-live -->' | remove: '<!-- END app snippet -->' | split: '[|]' | first -%}
+{%- if c != 'off' -%}{%- assign r = r | default: c -%}{%- if c != r -%}{%- assign d = '' -%}{%- endif -%}{%- assign l = f | replace: '{price}', c -%}<li><span>{{ y.title | escape }}</span><span class="ps-ppu__each">{{ l }}</span></li>{%- endif -%}
+{%- endfor -%}{%- endcapture -%}
+{{ d }}[|]{{ x }}[|]{%- endif -%}.{%- else -%}off{%- endif -%}
+{%- when 'details-accordion' -%}{%- comment -%} 0 product description (HTML) {%- endcomment -%}{%- if s.use_description -%}{{ product.description }}{%- endif -%}[|].
+{%- when 'comparison-table' -%}{{ shop.name | escape }}[|].
+{%- when 'trust-badges' -%}{%- comment -%} 0 payment icons as list items {%- endcomment -%}
+{%- if s.show_payment -%}{%- for y in shop.enabled_payment_types limit: s.max_icons -%}<li class="ps-trust__pay-item">{{ y | payment_type_svg_tag: class: 'ps-pay__icon' }}</li>{%- endfor -%}{%- endif -%}[|].
+{%- when 'feature-callouts' -%}{%- comment -%} 0 product photo, or a drawing (only without an image of its own) {%- endcomment -%}
+{%- if s.image == blank -%}{%- if product.featured_image -%}{{ product.featured_image | image_url: width: 1400 | image_tag: class: 'ps-callouts__img', alt: product.title }}{%- else -%}{{ 'product-1' | placeholder_svg_tag: 'ps-callouts__img ps-callouts__img--placeholder' }}{%- endif -%}{%- endif -%}[|].
+{%- when 'category-cards' -%}{%- comment -%} 6 per card: "" or <!-- (no such collection), url, photo, title, count, "" or --> {%- endcomment -%}
+{%- liquid
+assign j = 0
+for i in (1..12)
+assign k = 'collection_' | append: i
+if s[k] != blank
+assign j = 13
+render 'ps-live', t: 'collection', c: collections[s[k]], i: i
+endif
+endfor
+if j == 0
+for c in collections limit: s.columns
+assign j = forloop.index
+render 'ps-live', t: 'collection', c: c, i: j
+endfor
+endif
+assign j = j | plus: 1
+for i in (j..s.columns)
+render 'ps-live', t: 'collection'
+endfor
+-%}.
+{%- when 'collection' -%}
+{%- assign y = c.featured_image | default: c.image -%}
+{%- if c.title == blank -%}<!--[|][|][|][|][|]-->[|]{%- else -%}[|]{{ c.url }}[|]
+{%- if y != blank -%}{{ y | image_url: width: 600 | image_tag: alt: c.title, class: 'ps-cats__img', loading: 'lazy' }}
+{%- else -%}{%- assign k = i | modulo: 6 | plus: 1 | prepend: 'collection-' -%}{{ k | placeholder_svg_tag: 'ps-cats__img' }}{%- endif -%}
+[|]{{ c.title | escape }}[|]{{ c.products_count }}[|][|]{%- endif -%}
+{%- when 'product-tabs' -%}{%- comment -%} 0 "hidden" for the arrows when the first row fits, then every tab's cards and link {%- endcomment -%}
+{%- assign f = true -%}
+{%- for i in (1..6) -%}
+{%- liquid
+assign k = 'tab_' | append: i
+assign l = k | append: '_label'
+assign k = k | append: '_collection'
+if s[l] == blank
+continue
+endif
+assign c = collections[s[k]]
+assign x = c.products | default: collections.all.products | default: recommendations.products
+if c == blank and i > 1
+assign x = x | reverse
+endif
+assign k = x.size | at_most: s.limit
+if f and k <= s.columns
+echo 'hidden'
+endif
+assign f = false
+-%}
+[|]<ul class="ps-tabs__track">
+{%- for y in x limit: s.limit -%}
+{%- assign r = y.metafields.reviews.rating.value -%}{%- assign k = y.title | escape -%}
+<li><a href="{{ y.url }}">{% if y.featured_image %}<img src="{{ y.featured_image | image_url: width: 600 }}" alt="" loading="lazy" width="600" height="750">{% endif %}
+<span class="ps-tabs__title">{{ k }}</span>
+{% if s.show_rating and r.rating %}<span class="ps-tabs__rating" style="--r: {{ r.rating | divided_by: r.scale_max | times: 100 }}%"><i aria-hidden="true">★★★★★</i>{{ r.rating | round: 1 }}</span>{% endif %}
+<span class="ps-tabs__price">{% if y.compare_at_price > y.price %}<s>{{ y.compare_at_price | money }}</s>{% endif %}<strong>{{ y.price | money }}</strong></span></a>
+{% if s.show_add and y.available %}<button type="button" class="ps-tabs__add" data-id="{{ y.selected_or_first_available_variant.id }}" data-title="{{ k }}" aria-label="{{ s.add_label | strip_html | strip | escape }}: {{ k }}"{% if y.variants.size > 1 %} data-url="{{ y.url }}" aria-expanded="false"{% endif %}>{% if s.add_symbol == nil %}+ {% elsif s.add_symbol != blank %}{{ s.add_symbol }} {% endif %}<span>{{ s.add_label }}</span></button>{% endif %}</li>
+{%- endfor -%}</ul>
+{%- if c.url != blank and s.view_all_label != blank -%}<a class="ps-tabs__all" href="{{ c.url }}">{{ s.view_all_label }}</a>{%- endif -%}
+{%- endfor -%}[|].
+{%- when 'complete-the-look' -%}{%- comment -%} 0 the picked products' cards; without picks one card with {names}, filled in by the script {%- endcomment -%}
+{%- capture x -%}
+{%- liquid
+if s.products == blank
+assign l = s.add_label | default: 'Add' | escape
+render 'ps-live', t: 'pick', s: s, l: l, url: '{url}', img: '{image}', title: '{title}', price: '{price}', was: '{was}', id: '{id}'
+endif
+for e in s.products limit: s.limit
+assign y = all_products[e]
+if y.id == blank or y.id == product.id
+continue
+endif
+assign img = y.featured_image
+if img
+assign img = img | image_url: width: 320
+endif
+assign was = nil
+if y.compare_at_price > y.price
+assign was = y.compare_at_price | money
+endif
+assign id = nil
+if y.available
+assign id = y.selected_or_first_available_variant.id
+endif
+assign k = y.title | escape
+assign c = y.price | money
+render 'ps-live', t: 'pick', s: s, l: s.add_label, url: y.url, img: img, title: k, price: c, was: was, id: id
+endfor
+-%}
+{%- endcapture -%}
+{%- if x == blank -%}off{%- else -%}{{ x }}[|].{%- endif -%}
+{%- when 'pick' -%}
+<li class="ps-ctl__item"><a class="ps-ctl__media" href="{{ url }}" tabindex="-1" aria-hidden="true">{% if img %}<img src="{{ img }}" alt="" loading="lazy" width="160" height="160">{% endif %}</a>
+<span class="ps-ctl__info"><a class="ps-ctl__title" href="{{ url }}">{{ title }}</a>
+<span class="ps-ctl__price"><strong>{{ price }}</strong>{% if was %}<s class="ps-muted">{{ was }}</s>{% endif %}</span></span>
+{% if s.show_add and id %}<button type="button" class="ps-ctl__add" data-variant-id="{{ id }}" aria-label="{{ l | replace: '"', '&quot;' }}: {{ title }}"><span class="ps-ctl__plus" aria-hidden="true">{{ s.add_symbol | default: '+' }}</span><span class="ps-ctl__add-text">{{ l }}</span></button>{% endif %}</li>
+{%- when 'product-spotlight' -%}{%- comment -%} 0 title, 1 url, 2 the photo's src, 3 price, 4 room for the options, 5 description, 6 thumbnails' style {%- endcomment -%}
+{%- assign y = all_products[s.product] -%}
+{%- if y.id == blank -%}off{%- else -%}
+{{ y.title | escape }}[|]{{ y.url }}[|]{% if y.featured_image %}src="{{ y.featured_image | image_url: width: 1000 }}"{% else %}hidden{% endif %}[|]{{ y.selected_or_first_available_variant.price | money }}[|]
+{%- unless y.has_only_default_variant -%}{%- for o in y.options_with_values -%}
+<div class="ps-spot__option"><span class="ps-spot__label">{{ o.name }}</span>{% if s.option_style == 'dropdown' %}<span class="ps-spot__select"></span>{% else %}<div class="ps-spot__values">{% for x in o.values %}<span class="ps-spot__value"><span>{{ x }}</span></span>{% endfor %}</div>{% endif %}</div>
+{%- endfor -%}{%- endunless -%}
+[|]{% if s.show_description %}{{ y.description | replace: '<', ' <' | strip_html | truncate: 218, '…' | escape }}{% endif %}[|]{% if y.images.size < 2 %}display:none{% endif %}[|].
+{%- endif -%}
+{%- when 'empty-cart' -%}{%- comment -%} 0 the page of all products {%- endcomment -%}{%- if cart.item_count > 0 and request.design_mode != true -%}off{%- else -%}{{ routes.root_url | append: '/collections/all' | replace: '//', '/' }}[|].{%- endif -%}
+{%- when 'limited-edition' -%}{%- comment -%} 0-1 around the "limited" label, 2-3 around the "last chance" one ("" or an HTML comment), 4 root class {%- endcomment -%}
+{%- liquid
+assign y = product.tags | join: ',' | downcase | prepend: ',' | append: ','
+assign x = s.last_tags | append: ',|,' | append: s.tags | downcase | split: ','
+assign d = 'last'
+for e in x
+assign k = e | strip
+if k == '|'
+assign d = 'limited'
+elsif k != blank
+assign k = k | prepend: ',' | append: ','
+if y contains k
+assign r = r | default: d
+endif
+endif
+endfor
+-%}
+{%- if r == 'last' -%}<!--[|]-->[|][|][|]ps-ltd--last[|].{%- elsif r -%}[|][|]<!--[|]-->[|][|].{%- else -%}off{%- endif -%}
+{%- when 'purchase-counter' -%}{%- comment -%} 0 the number, rounded down to a step, 1 style that hides it for a sold out variant {%- endcomment -%}
+{%- liquid
+assign d = 'sold:' | split: ','
+if s.mode == 'preorder'
+assign d = 'preorders:,sold:' | split: ','
+endif
+for k in d
+for e in product.tags
+assign x = e | downcase | slice: 0, k.size
+if x == k
+assign x = e | slice: k.size, 20
+assign c = c | default: x
+endif
+endfor
+endfor
+assign c = c | default: s.count | remove: ',' | remove: '.' | remove: ' ' | plus: 0
+assign n = 0
+assign x = s.thresholds | replace: ';', ',' | replace: ' ', ',' | split: ','
+for e in x
+assign k = e | plus: 0
+if k <= c and k > n
+assign n = k
+endif
+endfor
+assign m = s.min_count | plus: 0
+if n == 0 or c < m
+assign n = 'off'
+elsif n > 999 and n < 1000000
+assign d = 100000 | money_without_currency | slice: 1, 1
+assign x = n | modulo: 1000 | plus: 1000 | slice: 1, 3
+assign n = n | divided_by: 1000 | append: d | append: x
+endif
+-%}
+{{ n }}{% if n != 'off' %}[|]{% if s.hide_sold_out != false and s.mode != 'preorder' and v.available == false %}display: none;{% endif %}[|].{% endif %}
+{%- when 'sale-countdown', 'promo-banner' -%}{%- comment -%} Over for 14 hours or more: nothing, until the script decides by the shopper's clock {%- endcomment -%}
+{%- liquid
+if s.hide_after_end or t == 'sale-countdown' and s.mode != 'midnight' and s.ended_text == blank
+assign e = s.end_at | strip
+if e.size < 11
+assign e = e | append: ' 23:59'
+endif
+assign e = e | date: '%s' | plus: 50400
+assign n = 'now' | date: '%s' | plus: 0
+if e > 99999999 and e < n
+echo 'off'
+endif
+endif
+-%}
+{%- endcase -%}

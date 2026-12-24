@@ -19,7 +19,16 @@ module.exports = {
     commonjs: true,
     es6: true,
   },
-  ignorePatterns: ["!**/.server", "!**/.client"],
+  ignorePatterns: [
+    "!**/.server",
+    "!**/.client",
+    // Built files
+    "extensions/proven-sections/assets",
+    "extensions/*/dist",
+  ],
+  rules: {
+    "no-empty": ["error", { allowEmptyCatch: true }],
+  },
 
   // Base config
   extends: ["eslint:recommended"],
@@ -81,6 +90,7 @@ module.exports = {
       files: [
         ".eslintrc.cjs",
         "vite.config.{js,ts}",
+        "scripts/**/*.mjs",
         ".graphqlrc.{js,ts}",
         "shopify.server.{js,ts}",
         "**/*.server.{js,ts}",
@@ -91,6 +101,7 @@ module.exports = {
     },
   ],
   globals: {
-    shopify: "readonly"
+    shopify: "readonly",
+    PS_PREVIEW_DATA: "readonly",
   },
 };

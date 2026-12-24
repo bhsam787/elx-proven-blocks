@@ -135,7 +135,7 @@ function Revenue() {
   const orders = [64, 82, 45, 120, 58];
   return (
     <>
-      <div className="pv-mx-orders" aria-hidden="true">
+      <div className="pv-mx-orders" aria-hidden="true" data-repress>
         {orders.map((value, i) => (
           <button
             type="button"
@@ -300,7 +300,7 @@ export function MetricExplainer() {
           </button>
         ))}
       </div>
-      <div className="pv-mx__panel" role="tabpanel" key={tab}>
+      <div className="pv-mx__panel" role="tabpanel" aria-label={current.label} key={tab}>
         <Panel />
       </div>
       {current.sortable && (

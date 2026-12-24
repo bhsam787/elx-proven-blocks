@@ -554,10 +554,18 @@ export function canAdd(design: CartDesign, type: BlockType, zone: Zone): boolean
 export function duplicateBlock(block: Block): Block {
   const copy = JSON.parse(JSON.stringify(block)) as Block & Record<string, unknown>;
   copy.id = uid();
-  for (const list of ["items", "goals", "children"]) {
-    const value = copy[list];
-    if (Array.isArray(value))
-      for (const item of value) if (item && typeof item === "object" && "id" in item) item.id = uid(list === "children" ? "e" : "i");
-  }
+  const renew = (owner: Record<string, unknown>) => {
+    for (const list of ["items", "goals", "children"]) {
+      const value = owner[list];
+      if (!Array.isArray(value)) continue;
+      for (const item of value) {
+        if (!item || typeof item !== "object" || !("id" in item)) continue;
+        item.id = uid(list === "children" ? "e" : "i");
+        // Layers inside a canvas frame.
+        if (list === "children") renew(item);
+      }
+    }
+  };
+  renew(copy);
   return copy;
 }

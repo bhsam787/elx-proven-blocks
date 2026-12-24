@@ -5,7 +5,7 @@
  * The preview always shows the language being edited, so a change is never invisible.
  */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { PolarisSelect } from "../widgets/SettingsForm";
+import { PolarisSelect } from "../widgets/polaris";
 import { languageName, mainLanguage, PREVIEW_LANGUAGE_MESSAGE, type ShopLanguage } from "../utils/languages";
 
 /** Calls back when a shopper-style click picks a language in a preview's store header. */

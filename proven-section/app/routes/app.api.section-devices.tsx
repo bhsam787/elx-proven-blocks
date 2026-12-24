@@ -1,6 +1,6 @@
 import type { ActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
-import { shopWithWidgets } from "../services/shop-data.server";
+import prisma from "../db.server";
 import { publishWidgets } from "../services/widgets.server";
 import { sectionDevicesOf, setSectionDevices } from "../services/section-devices.server";
 import { cleanDevices, onText } from "../utils/sectionDevices";
@@ -8,7 +8,7 @@ import { cleanDevices, onText } from "../utils/sectionDevices";
 /** Switches a section on or off per device, on the store right away. */
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
+  const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop }, select: { id: true } });
   const form = await request.formData();
   const id = String(form.get("id") ?? "");
   const before = (await sectionDevicesOf(shop.id))[id];

@@ -3,6 +3,7 @@ import {
   ApiVersion,
   AppDistribution,
   shopifyApp,
+  type AdminApiContext,
 } from "@shopify/shopify-app-react-router/server";
 import { PrismaSessionStorage } from "@shopify/shopify-app-session-storage-prisma";
 import prisma from "./db.server";
@@ -13,6 +14,29 @@ import { resyncBundlesAfterAuth } from "./services/bundles.server";
 import { refreshPlan } from "./services/plan.server";
 import { ensurePixel } from "./services/pixel.server";
 import { scopedSessionStorage } from "./services/app-instance.server";
+
+/**
+ * Makes our shop row and puts everything the merchant has live back on the store: a reinstall
+ * starts with an empty app metafield (Shopify deletes it on uninstall). One part failing
+ * doesn't stop the others.
+ */
+async function putBackOnStore(admin: AdminApiContext, shopDomain: string) {
+  await syncShop(shopDomain, admin);
+  const failed = (what: string) => (error: unknown) => console.error(`${what} failed for ${shopDomain}`, error);
+  const shop = await prisma.shop
+    .findUnique({ where: { shop: shopDomain }, select: { id: true, _count: { select: { widgets: true } } } })
+    .catch(failed("Reading the shop"));
+  if (!shop) return;
+  // What does the merchant pay for now? (before anything goes back on the store)
+  await refreshPlan(admin, shopDomain, shop.id, { force: true }).catch(failed("Reading the plan"));
+  if (shop._count.widgets) await publishWidgets(admin, shop.id).catch(failed("Republishing sections"));
+  // The live ELX cart drawer too (proven.cart + its translations).
+  await republishLiveDrawer(admin, shop.id).catch(failed("Republishing the cart drawer"));
+  // Live ELX bundles: proven.bundles + the "ELX Bundles" discount (only if the shop has live bundles).
+  await resyncBundlesAfterAuth(admin, shopDomain, shop.id).catch(failed("Re-syncing bundles"));
+  // Analytics: point the web pixel at this app URL (never throws).
+  await ensurePixel(admin, shopDomain, shop.id);
+}
 
 const shopify = shopifyApp({
   apiKey: process.env.SHOPIFY_API_KEY,
@@ -28,27 +52,16 @@ const shopify = shopifyApp({
     expiringOfflineAccessTokens: true,
   },
   hooks: {
+    /**
+     * Runs on install and reinstall, and also about every hour while the app is used: the access
+     * token expires and is exchanged again. Then the store is already up to date, so the page
+     * doesn't wait for it.
+     */
     afterAuth: async ({ session, admin }) => {
-      await syncShop(session.shop, admin);
-      // A reinstall starts with an empty app metafield (Shopify deletes it on
-      // uninstall): put the merchant's saved sections back on the store.
-      try {
-        const shop = await prisma.shop.findUnique({
-          where: { shop: session.shop },
-          select: { id: true, _count: { select: { widgets: true } } },
-        });
-        // A reinstall: what does the merchant pay for now? (before anything goes back on the store)
-        if (shop) await refreshPlan(admin, session.shop, shop.id, { force: true });
-        if (shop?._count.widgets) await publishWidgets(admin, shop.id);
-        // The live ELX cart drawer too (proven.cart + its translations).
-        if (shop) await republishLiveDrawer(admin, shop.id).catch((error) => console.error(`Republishing the cart drawer failed for ${session.shop}`, error));
-        // Live ELX bundles: proven.bundles + the "ELX Bundles" discount (only if the shop has live bundles).
-        if (shop) await resyncBundlesAfterAuth(admin, session.shop, shop.id).catch((error) => console.error(`Re-syncing bundles failed for ${session.shop}`, error));
-        // Analytics: point the web pixel at this app URL (never throws).
-        if (shop) await ensurePixel(admin, session.shop, shop.id);
-      } catch (error) {
-        console.error(`Republishing sections failed for ${session.shop}`, error);
-      }
+      const known = await prisma.shop.findUnique({ where: { shop: session.shop }, select: { uninstalledAt: true } });
+      const work = putBackOnStore(admin, session.shop);
+      if (!known || known.uninstalledAt) await work;
+      else void work.catch((error) => console.error(`Refreshing the store failed for ${session.shop}`, error));
     },
   },
   ...(process.env.SHOP_CUSTOM_DOMAIN

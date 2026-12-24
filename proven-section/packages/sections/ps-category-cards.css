@@ -1,0 +1,628 @@
+/* Layout follows the width of the place the section is put in, not the
+   screen (a narrow column on desktop gets the compact layout too). */
+.ps-cats {
+  container-type: inline-size;
+}
+.ps-cats__inner {
+  display: grid;
+  gap: 20px;
+  margin-inline: auto;
+}
+.ps-cats[style*="--ps-bg"] .ps-cats__inner {
+  padding: 24px;
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg);
+}
+.ps-cats__head {
+  display: grid;
+  gap: 4px;
+}
+.ps-cats__heading {
+  font-size: clamp(1.4em, 1.1em + 1.2vw, 1.9em);
+}
+/* A picked Text colour beats the theme's own h2 colour. */
+.ps-cats[style*="--ps-text"] .ps-cats__heading {
+  color: var(--ps-text);
+}
+.ps-cats__list {
+  display: grid;
+  grid-template-columns: repeat(var(--ps-cols, 4), minmax(0, 1fr));
+  gap: 16px;
+}
+.ps-cats__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.ps-cats__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--ps-radius);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.ps-cats__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ps-cats__card:hover .ps-cats__img {
+  transform: scale(1.05);
+}
+.ps-cats__label {
+  display: grid;
+  gap: 1px;
+}
+.ps-cats__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.ps-cats__count {
+  color: var(--ps-muted);
+  font-size: 0.82em;
+}
+.ps-cats__go {
+  display: none;
+}
+/* Overlay: the title sits on the photo, over a soft gradient. */
+.ps-cats--overlay .ps-cats__media::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+.ps-cats--overlay .ps-cats__label {
+  position: absolute;
+  right: 54px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 1;
+  color: #fff;
+}
+.ps-cats--overlay .ps-cats__title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 1.1em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+/* Long titles or count labels stay on the dark part of the photo. */
+.ps-cats--overlay .ps-cats__count {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.82);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ps-cats--overlay .ps-cats__go {
+  position: absolute;
+  right: 14px;
+  bottom: 16px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ps-accent);
+  transition: transform 0.25s ease;
+}
+.ps-cats--overlay .ps-cats__go .ps-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--ps-accent-ink);
+}
+.ps-cats--overlay .ps-cats__card:hover .ps-cats__go {
+  transform: translateX(3px);
+}
+/* Tiles: square photo, label below. */
+.ps-cats--tiles .ps-cats__media {
+  aspect-ratio: 1;
+}
+.ps-cats--tiles .ps-cats__count,
+.ps-cats--tiles .ps-cats__card:hover .ps-cats__title {
+  color: var(--ps-accent);
+}
+/* Bubbles: round story circles with a ring. */
+.ps-cats--bubbles .ps-cats__list {
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  justify-items: center;
+}
+.ps-cats--bubbles .ps-cats__card {
+  align-items: center;
+  width: 112px;
+  text-align: center;
+}
+.ps-cats--bubbles .ps-cats__media {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--ps-bg, #fff), 0 0 0 5px var(--ps-accent);
+}
+.ps-cats--bubbles .ps-cats__title {
+  font-size: 0.9em;
+}
+@container (max-width: 749px) {
+  .ps-cats__list,
+  .ps-cats--bubbles .ps-cats__list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 62%;
+    gap: 12px;
+    margin-inline: -12px;
+    padding: 4px 12px 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 12px;
+    scrollbar-width: none;
+  }
+  .ps-cats__list::-webkit-scrollbar {
+    display: none;
+  }
+  .ps-cats__item {
+    scroll-snap-align: start;
+  }
+  .ps-cats--tiles .ps-cats__list {
+    grid-auto-columns: 44%;
+  }
+  .ps-cats--bubbles .ps-cats__list {
+    grid-auto-columns: 84px;
+    justify-items: stretch;
+  }
+  .ps-cats--bubbles .ps-cats__card {
+    width: 84px;
+  }
+  .ps-cats--bubbles .ps-cats__title {
+    font-size: 0.8em;
+  }
+  .ps-cats--bubbles .ps-cats__count {
+    display: none;
+  }
+}
+
+/* Design styles (look): mosaic, index, panels. Classic is the default above.
+   Looks set their own card shape, so they override the "Card style" rules
+   (three classes beat the two of .ps-cats--overlay/tiles/bubbles). */
+.ps-cats--mosaic.ps-cats .ps-cats__card,
+.ps-cats--panels.ps-cats .ps-cats__card {
+  width: auto;
+  align-items: stretch;
+  text-align: start;
+}
+.ps-cats--mosaic.ps-cats .ps-cats__media,
+.ps-cats--panels.ps-cats .ps-cats__media {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  aspect-ratio: auto;
+  border-radius: var(--ps-radius);
+  box-shadow: none;
+}
+.ps-cats--mosaic.ps-cats .ps-cats__media::after,
+.ps-cats--panels.ps-cats .ps-cats__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 38%, rgba(0, 0, 0, 0.62));
+  pointer-events: none;
+}
+.ps-cats--mosaic.ps-cats .ps-cats__label,
+.ps-cats--panels.ps-cats .ps-cats__label {
+  position: absolute;
+  right: 56px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 1;
+  color: #fff;
+}
+.ps-cats--mosaic.ps-cats .ps-cats__title,
+.ps-cats--panels.ps-cats .ps-cats__title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 1.05em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.ps-cats--mosaic.ps-cats .ps-cats__count,
+.ps-cats--panels.ps-cats .ps-cats__count {
+  display: block;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.85);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ps-cats--mosaic.ps-cats .ps-cats__go,
+.ps-cats--panels.ps-cats .ps-cats__go {
+  position: absolute;
+  right: 14px;
+  bottom: 16px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  transition: transform 0.25s ease;
+}
+.ps-cats--mosaic.ps-cats .ps-cats__go .ps-icon,
+.ps-cats--panels.ps-cats .ps-cats__go .ps-icon {
+  width: 15px;
+  height: 15px;
+  color: #111;
+}
+.ps-cats--mosaic.ps-cats .ps-cats__card:hover .ps-cats__go,
+.ps-cats--panels.ps-cats .ps-cats__card:hover .ps-cats__go {
+  transform: translateX(3px);
+}
+
+/* Mosaic: a bento grid; the first collection is a big 2 x 2 tile. */
+.ps-cats--mosaic.ps-cats .ps-cats__list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  grid-auto-columns: auto;
+  grid-auto-rows: clamp(140px, 22cqi, 210px);
+  justify-items: stretch;
+  gap: 14px;
+  margin-inline: 0;
+  padding: 0;
+  overflow: visible;
+}
+.ps-cats--mosaic.ps-cats .ps-cats__item {
+  position: relative;
+  min-width: 0;
+}
+.ps-cats--mosaic.ps-cats .ps-cats__item:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.ps-cats--mosaic.ps-cats .ps-cats__item:first-child .ps-cats__title {
+  font-family: var(--ps-heading-font);
+  font-size: clamp(1.3em, 0.9em + 1.6cqi, 1.9em);
+  letter-spacing: -0.02em;
+}
+.ps-cats--mosaic.ps-cats .ps-cats__item:first-child .ps-cats__label {
+  right: 72px;
+  bottom: 22px;
+  left: 22px;
+}
+.ps-cats--mosaic.ps-cats .ps-cats__item:first-child .ps-cats__go {
+  right: 20px;
+  bottom: 22px;
+  width: 42px;
+  height: 42px;
+  background: var(--ps-accent);
+}
+.ps-cats--mosaic.ps-cats .ps-cats__item:first-child .ps-cats__go .ps-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--ps-accent-ink);
+}
+/* Fewer or more than five tiles: stretch tiles so the grid has no holes. */
+.ps-cats--mosaic .ps-cats__list:has(> :nth-child(2):last-child) > *,
+.ps-cats--mosaic .ps-cats__list:has(> :nth-child(3):last-child) > :not(:first-child),
+.ps-cats--mosaic .ps-cats__list:has(> :nth-child(4):last-child) > :nth-child(2) {
+  grid-column: span 2;
+}
+.ps-cats--mosaic .ps-cats__list:has(> :nth-child(2):last-child) > * {
+  grid-row: span 2;
+}
+.ps-cats--mosaic .ps-cats__list > :only-child,
+.ps-cats--mosaic .ps-cats__list:has(> :nth-child(6):last-child) > :nth-child(6) {
+  grid-column: 1 / -1;
+}
+/* More tiles (up to 12): fill the last row of four. */
+.ps-cats--mosaic .ps-cats__list:has(> :nth-child(4n+6):last-child) > :last-child {
+  grid-column: 1 / -1;
+}
+.ps-cats--mosaic .ps-cats__list:has(> :nth-child(4n+7):last-child) > :nth-last-child(-n+2),
+.ps-cats--mosaic .ps-cats__list:has(> :nth-child(4n+8):last-child) > :last-child {
+  grid-column: span 2;
+}
+@container (max-width: 749px) {
+  .ps-cats--mosaic .ps-cats__list:has(> :nth-child(4n+7):last-child) > :nth-last-child(-n+2) {
+    grid-column: auto;
+  }
+  .ps-cats--mosaic.ps-cats .ps-cats__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(120px, 36cqi, 190px);
+    gap: 10px;
+  }
+  .ps-cats--mosaic .ps-cats__list:has(> :nth-child(4):last-child) > :nth-child(2) {
+    grid-column: auto;
+  }
+  /* An odd number of small tiles: the last one takes the full row. */
+  .ps-cats--mosaic .ps-cats__list:has(> :nth-child(even):last-child) > :last-child:not(:first-child),
+  .ps-cats--mosaic .ps-cats__list:has(> :nth-child(6):last-child) > :nth-child(6) {
+    grid-column: 1 / -1;
+  }
+  .ps-cats--mosaic .ps-cats__list:has(> :nth-child(2):last-child) > * {
+    grid-row: auto;
+  }
+  .ps-cats--mosaic.ps-cats .ps-cats__item:not(:first-child) .ps-cats__label {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+  }
+  .ps-cats--mosaic.ps-cats .ps-cats__item:not(:first-child) .ps-cats__go {
+    display: none;
+  }
+  .ps-cats--mosaic.ps-cats .ps-cats__item:not(:first-child) .ps-cats__title {
+    font-size: 0.95em;
+  }
+}
+
+/* Index: an editorial list; numbered rows with a small photo and an arrow. */
+.ps-cats--index.ps-cats .ps-cats__list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+  justify-items: stretch;
+  gap: 0 36px;
+  margin-inline: 0;
+  padding: 0;
+  overflow: visible;
+  counter-reset: ps-cat;
+}
+.ps-cats--index.ps-cats .ps-cats__item {
+  min-width: 0;
+  border-bottom: 1px solid var(--ps-line);
+  counter-increment: ps-cat;
+}
+.ps-cats--index.ps-cats .ps-cats__card {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  width: auto;
+  padding: 14px 2px;
+  text-align: start;
+}
+.ps-cats--index.ps-cats .ps-cats__card::before {
+  content: counter(ps-cat, decimal-leading-zero);
+  flex: none;
+  width: 2ch;
+  color: var(--ps-accent);
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.ps-cats--index.ps-cats--n-plain.ps-cats .ps-cats__card::before {
+  content: counter(ps-cat);
+}
+.ps-cats--index.ps-cats .ps-cats__card[data-n]::before {
+  content: attr(data-n);
+  width: auto;
+  min-width: 2ch;
+}
+.ps-cats--index.ps-cats--n-none.ps-cats .ps-cats__card:not([data-n])::before {
+  display: none;
+}
+.ps-cats--index.ps-cats .ps-cats__media {
+  flex: none;
+  width: 68px;
+  aspect-ratio: 1;
+  border-radius: min(var(--ps-radius), 34px);
+  box-shadow: none;
+}
+.ps-cats--index.ps-cats .ps-cats__media::after {
+  display: none;
+}
+.ps-cats--index.ps-cats .ps-cats__label {
+  position: static;
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+}
+.ps-cats--index.ps-cats .ps-cats__title {
+  display: block;
+  overflow: visible;
+  font-family: var(--ps-heading-font);
+  font-size: 1.22em;
+  text-shadow: none;
+  transition: transform 0.3s ease;
+}
+.ps-cats--index.ps-cats .ps-cats__count {
+  display: block;
+  overflow: hidden;
+  color: var(--ps-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ps-cats--index.ps-cats .ps-cats__go {
+  position: static;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--ps-line);
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.ps-cats--index.ps-cats .ps-cats__go .ps-icon {
+  width: 16px;
+  height: 16px;
+  color: currentColor;
+}
+.ps-cats--index.ps-cats .ps-cats__card:hover .ps-cats__title {
+  transform: translateX(4px);
+}
+.ps-cats--index.ps-cats .ps-cats__card:hover .ps-cats__go {
+  border-color: var(--ps-accent);
+  background: var(--ps-accent);
+  transform: none;
+}
+.ps-cats--index.ps-cats .ps-cats__card:hover .ps-cats__go .ps-icon {
+  color: var(--ps-accent-ink);
+}
+.ps-cats--index.ps-cats .ps-cats__card:hover .ps-cats__img {
+  transform: scale(1.08);
+}
+@container (max-width: 749px) {
+  .ps-cats--index.ps-cats .ps-cats__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ps-cats--index.ps-cats .ps-cats__card {
+    gap: 12px;
+    padding-block: 12px;
+  }
+  .ps-cats--index.ps-cats .ps-cats__media {
+    width: 56px;
+  }
+  .ps-cats--index.ps-cats .ps-cats__title {
+    font-size: 1.08em;
+  }
+  .ps-cats--index.ps-cats .ps-cats__go {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Panels: tall photo panels in one row; the hovered (or first) one widens. */
+.ps-cats--panels.ps-cats .ps-cats__list {
+  display: flex;
+  gap: 10px;
+  height: clamp(300px, 46cqi, 460px);
+  margin-inline: 0;
+  padding: 0;
+  overflow: visible;
+}
+.ps-cats--panels.ps-cats .ps-cats__item {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ps-cats--panels.ps-cats .ps-cats__item:first-child,
+.ps-cats--panels.ps-cats .ps-cats__list:hover > .ps-cats__item:hover,
+.ps-cats--panels.ps-cats .ps-cats__list > .ps-cats__item:focus-within {
+  flex-grow: 2.6;
+}
+.ps-cats--panels.ps-cats .ps-cats__list:hover > .ps-cats__item:first-child:not(:hover),
+.ps-cats--panels.ps-cats .ps-cats__list:focus-within > .ps-cats__item:first-child:not(:focus-within) {
+  flex-grow: 1;
+}
+.ps-cats--panels.ps-cats .ps-cats__card::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  bottom: 0;
+  left: 16px;
+  z-index: 1;
+  height: 4px;
+  border-radius: 4px 4px 0 0;
+  background: var(--ps-accent);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+.ps-cats--panels.ps-cats .ps-cats__item:first-child .ps-cats__card::after,
+.ps-cats--panels.ps-cats .ps-cats__item:hover .ps-cats__card::after,
+.ps-cats--panels.ps-cats .ps-cats__item:focus-within .ps-cats__card::after {
+  transform: scaleX(1);
+}
+.ps-cats--panels.ps-cats .ps-cats__title {
+  display: block;
+  overflow: hidden;
+  font-family: var(--ps-heading-font);
+  font-size: clamp(1em, 0.8em + 0.8cqi, 1.35em);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ps-cats--panels.ps-cats .ps-cats__label {
+  right: 14px;
+  bottom: 18px;
+  left: 14px;
+}
+.ps-cats--panels.ps-cats .ps-cats__go,
+.ps-cats--panels.ps-cats .ps-cats__count {
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.25s ease;
+}
+.ps-cats--panels.ps-cats .ps-cats__item:first-child .ps-cats__label,
+.ps-cats--panels.ps-cats .ps-cats__item:hover .ps-cats__label,
+.ps-cats--panels.ps-cats .ps-cats__item:focus-within .ps-cats__label {
+  right: 60px;
+}
+.ps-cats--panels.ps-cats .ps-cats__item:first-child :is(.ps-cats__go, .ps-cats__count),
+.ps-cats--panels.ps-cats .ps-cats__item:hover :is(.ps-cats__go, .ps-cats__count),
+.ps-cats--panels.ps-cats .ps-cats__item:focus-within :is(.ps-cats__go, .ps-cats__count) {
+  opacity: 1;
+}
+.ps-cats--panels.ps-cats .ps-cats__list:hover > .ps-cats__item:first-child:not(:hover) .ps-cats__card::after {
+  transform: scaleX(0);
+}
+.ps-cats--panels.ps-cats .ps-cats__list:hover > .ps-cats__item:first-child:not(:hover) .ps-cats__label {
+  right: 14px;
+}
+.ps-cats--panels.ps-cats .ps-cats__list:hover > .ps-cats__item:first-child:not(:hover) :is(.ps-cats__go, .ps-cats__count) {
+  opacity: 0;
+}
+/* Seven or more panels: two rows, so each panel keeps room for its title. */
+@container (min-width: 750px) {
+  .ps-cats--panels.ps-cats .ps-cats__list:has(> :nth-child(7)) {
+    --ps-k: 4;
+    flex-wrap: wrap;
+    height: auto;
+  }
+  .ps-cats--panels.ps-cats .ps-cats__list:has(> :nth-child(9)) {
+    --ps-k: 5;
+  }
+  .ps-cats--panels.ps-cats .ps-cats__list:has(> :nth-child(11)) {
+    --ps-k: 6;
+  }
+  .ps-cats--panels.ps-cats .ps-cats__list:has(> :nth-child(7)) > .ps-cats__item {
+    flex-basis: calc((100% - (var(--ps-k) - 1) * 10px) / var(--ps-k));
+    height: clamp(220px, 30cqi, 340px);
+  }
+}
+/* Narrow places: a stack of wide banners, all labels shown. */
+@container (max-width: 749px) {
+  .ps-cats--panels.ps-cats .ps-cats__list {
+    flex-direction: column;
+    height: auto;
+  }
+  .ps-cats--panels.ps-cats .ps-cats__item,
+  .ps-cats--panels.ps-cats .ps-cats__list > .ps-cats__item {
+    flex: none;
+    height: clamp(96px, 30cqi, 150px);
+  }
+  .ps-cats--panels.ps-cats .ps-cats__media::after {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.08) 75%);
+  }
+  .ps-cats--panels.ps-cats .ps-cats__label,
+  .ps-cats--panels.ps-cats .ps-cats__list .ps-cats__item .ps-cats__label {
+    top: 50%;
+    right: 64px;
+    bottom: auto;
+    left: 18px;
+    transform: translateY(-50%);
+  }
+  .ps-cats--panels.ps-cats .ps-cats__list .ps-cats__item :is(.ps-cats__go, .ps-cats__count) {
+    opacity: 1;
+  }
+  .ps-cats--panels.ps-cats .ps-cats__go {
+    top: 50%;
+    bottom: auto;
+    margin-top: -16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-cats--panels.ps-cats :is(.ps-cats__item, .ps-cats__go, .ps-cats__count),
+  .ps-cats--panels.ps-cats .ps-cats__card::after,
+  .ps-cats--index.ps-cats :is(.ps-cats__title, .ps-cats__go) {
+    transition: none;
+  }
+}

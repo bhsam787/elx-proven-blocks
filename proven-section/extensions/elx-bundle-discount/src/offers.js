@@ -11,14 +11,7 @@
  * A line gets at most one candidate: lines bundles already target (`taken`)
  * and lines an earlier offer took are skipped. Plain loops (QuickJS).
  */
-import { minor } from "./shared";
-
-const money = (cents) => (Math.max(0, cents) / 100).toFixed(2);
-const tail = (gid) => {
-  const s = String(gid || "");
-  const i = s.lastIndexOf("/");
-  return i >= 0 ? s.slice(i + 1) : s;
-};
+import { minor, money, tail } from "./shared";
 
 /** CartLinesDiscountsGenerateRun candidates for the section offers. */
 export function offerCandidates(input, taken) {

@@ -14,7 +14,7 @@ import {
   ruleValues,
   updateContent,
 } from "../services/product-content.server";
-import { cleanTarget, missingTarget, namesOf, pickedIn, rowAllowed, targetReady, withoutPicked, type ContentTarget } from "../widgets/productContent";
+import { cleanTarget, missingTarget, namesOf, pickedIn, rowAllowed, targetReady, withoutPicked, type ContentRow, type ContentTarget } from "../widgets/productContent";
 
 /** Product content tab + row editor: one JSON endpoint, `intent` picks the job. */
 export const action = async ({ request }: ActionFunctionArgs) => {
@@ -54,10 +54,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   };
 
   /** Picked products and collections can be in one row only: leaves out the ones another row has. */
-  const free = async <T extends Exclude<ContentTarget, { kind: "rule" }>>(target: T, exceptRow?: string) => {
-    const taken = pickedIn(await listContent(shop.id, widget!.id), target.kind, exceptRow);
-    return { ...withoutPicked(target, taken), taken };
-  };
+  const droppedFrom = (target: Exclude<ContentTarget, { kind: "rule" }>, rows: ContentRow[], exceptRow?: string) =>
+    withoutPicked(target, pickedIn(rows, target.kind, exceptRow)).dropped;
   const alreadyThere = (target: Exclude<ContentTarget, { kind: "rule" }>, dropped: string[]) =>
     `${namesOf(dropped, target.labels, target.kind === "products" ? "Product" : "Collection")} already ${dropped.length === 1 ? "has a row" : "have rows"} here. Edit that instead.`;
 
@@ -70,7 +68,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       if (!targetReady(target)) return Response.json({ ok: false, error: target ? missingTarget(target) : "Pick products, collections or a rule first." }, { status: 400 });
       if (!rowAllowed(widget!.type, target)) return Response.json({ ok: false, error: "This section shows the same content there." }, { status: 400 });
       if (target.kind !== "rule") {
-        const { dropped } = await free(target);
+        const dropped = droppedFrom(target, await listContent(shop.id, widget!.id));
         if (dropped.length) return Response.json({ ok: false, error: alreadyThere(target, dropped) }, { status: 409 });
       }
       const targets: ContentTarget[] =
@@ -89,12 +87,13 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       if (next && !targetReady(next)) return Response.json({ ok: false, error: missingTarget(next) }, { status: 400 });
       if (next && next.kind !== "rule") {
         // Only newly added ones: a row that already repeats a product can still be edited.
-        const before = (await listContent(shop.id, widget!.id)).find((row) => row.id === body.id)?.target;
+        const rows = await listContent(shop.id, widget!.id);
+        const before = rows.find((row) => row.id === body.id)?.target;
         const own = new Set(before?.kind === "products" ? before.productIds : before?.kind === "collections" ? before.collectionIds : []);
-        const dropped = (await free(next, String(body.id ?? ""))).dropped.filter((id) => !own.has(id));
+        const dropped = droppedFrom(next, rows, String(body.id ?? "")).filter((id) => !own.has(id));
         if (dropped.length) return Response.json({ ok: false, error: alreadyThere(next, dropped) }, { status: 409 });
       }
-      const done = await updateContent(shop.id, widget!.type, String(body.id ?? ""), {
+      const done = await updateContent(shop.id, widget!, String(body.id ?? ""), {
         name: body.name,
         target: body.target,
         content: body.content,

@@ -1,0 +1,244 @@
+.ps-benefits {
+  container-type: inline-size;
+}
+.ps-benefits__box {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+.ps-benefits__box:not(.ps-surface--bordered):not([style*="--ps-bg"]) {
+  padding-inline: 0;
+}
+.ps-benefits__heading {
+  font-size: 1.05em;
+}
+.ps-benefits__list {
+  display: grid;
+  gap: 14px 18px;
+}
+.ps-benefits--grid .ps-benefits__list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* One row: every benefit side by side; swipes sideways when they don't fit. */
+.ps-benefits--classic.ps-benefits--row .ps-benefits__list {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(100px, 1fr);
+  column-gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+@container (max-width: 620px) {
+  .ps-benefits--classic.ps-benefits--row .ps-benefits__item {
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    text-align: center;
+  }
+}
+.ps-benefits__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+}
+.ps-benefits--icon-plain .ps-benefits__item > .ps-icon {
+  margin-top: 1px;
+}
+.ps-benefits__copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  padding-top: 2px;
+}
+.ps-benefits--icon-plain .ps-benefits__copy {
+  padding-top: 0;
+}
+.ps-benefits__title {
+  font-size: 0.92em;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.ps-benefits__text {
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+/* Narrow places (a buy-box column, a phone): one benefit per row. */
+@container (max-width: 400px) {
+  .ps-benefits--grid .ps-benefits__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Every benefit left empty: no empty card. */
+.ps-benefits__box:has(> .ps-benefits__list:empty):not(:has(> .ps-benefits__heading)) {
+  display: none;
+}
+/* Design styles (look): tiles, numbered, panel. Classic is the default above. */
+/* Tiles: each benefit its own card, big icon on top, centered. */
+.ps.ps-benefits--tiles .ps-benefits__box {
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.ps-benefits--tiles .ps-benefits__heading {
+  text-align: center;
+}
+.ps.ps-benefits--tiles .ps-benefits__list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ps-benefits--tiles .ps-benefits__item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.ps-benefits--tiles .ps-benefits__item {
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 12px 16px;
+  border-radius: var(--ps-radius);
+  background: var(--ps-bg, var(--ps-softer));
+  text-align: center;
+}
+.ps-benefits--tiles .ps-surface--bordered .ps-benefits__item {
+  border: 1px solid var(--ps-line);
+}
+.ps-benefits--tiles .ps-benefits__item > .ps-icon-badge {
+  width: 3em;
+  height: 3em;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-benefits--tiles .ps-benefits__item > .ps-icon-badge .ps-icon {
+  color: var(--ps-accent-ink);
+  width: 1.4em;
+  height: 1.4em;
+}
+.ps-benefits--tiles .ps-benefits__item > .ps-icon {
+  width: 2em;
+  height: 2em;
+  margin: 0;
+}
+.ps-benefits--tiles .ps-benefits__copy {
+  gap: 3px;
+  padding: 0;
+}
+@container (min-width: 620px) {
+  .ps.ps-benefits--tiles .ps-benefits__list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .ps-benefits--tiles .ps-benefits__item:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+@container (max-width: 260px) {
+  .ps.ps-benefits--tiles .ps-benefits__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Numbered: big accent numerals instead of icons, hairlines between. */
+.ps.ps-benefits--numbered .ps-benefits__list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 28px;
+  counter-reset: ps-ben;
+}
+.ps-benefits--numbered .ps-benefits__item {
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 0;
+  counter-increment: ps-ben;
+}
+.ps-benefits--numbered .ps-benefits__item:nth-child(n + 2) {
+  border-top: 1px solid var(--ps-line);
+}
+.ps-benefits--numbered .ps-benefits__item::before {
+  content: counter(ps-ben, decimal-leading-zero);
+  flex: none;
+  min-width: 1.35em;
+  color: var(--ps-accent);
+  font-family: var(--ps-heading-font);
+  font-size: 2em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+/* Numbering setting (01 default / 1 / none) and a per-item "Number" text. */
+.ps-benefits--numbered.ps-benefits--n-plain .ps-benefits__item::before {
+  content: counter(ps-ben);
+}
+.ps-benefits--numbered .ps-benefits__item[data-n]::before {
+  content: attr(data-n);
+}
+.ps-benefits--numbered.ps-benefits--n-none .ps-benefits__item:not([data-n])::before {
+  display: none;
+}
+.ps-benefits--numbered .ps-benefits__item > .ps-icon,
+.ps-benefits--numbered .ps-benefits__item > .ps-icon-badge {
+  display: none;
+}
+.ps-benefits--numbered .ps-benefits__copy {
+  padding: 0;
+  gap: 2px;
+}
+.ps-benefits--numbered .ps-benefits__title {
+  font-size: 1em;
+}
+@container (min-width: 560px) {
+  .ps.ps-benefits--numbered .ps-benefits__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ps-benefits--numbered .ps-benefits__item:nth-child(2) {
+    border-top: 0;
+  }
+}
+/* Panel: the heading is a solid accent panel beside (or above) a divided checklist. */
+.ps.ps-benefits--panel .ps-benefits__box {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.ps-benefits--panel .ps-benefits__heading {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 18px 20px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 1.3em;
+}
+.ps-benefits--panel .ps-benefits__box:not(:has(> .ps-benefits__heading)) {
+  border-left: 4px solid var(--ps-accent);
+}
+.ps.ps-benefits--panel .ps-benefits__list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 4px 18px;
+}
+.ps-benefits--panel .ps-benefits__item {
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+.ps-benefits--panel .ps-benefits__item + .ps-benefits__item {
+  border-top: 1px dashed var(--ps-line);
+}
+.ps-benefits--panel .ps-benefits__copy,
+.ps-benefits--panel .ps-benefits__item > .ps-icon {
+  padding: 0;
+  margin: 0;
+}
+@container (min-width: 600px) {
+  .ps-benefits--panel .ps-benefits__box:has(> .ps-benefits__heading) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr);
+  }
+  .ps-benefits--panel .ps-benefits__heading {
+    padding: 24px;
+    font-size: 1.5em;
+  }
+  .ps.ps-benefits--panel .ps-benefits__list {
+    padding: 6px 24px;
+  }
+}

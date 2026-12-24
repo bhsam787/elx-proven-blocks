@@ -1,7 +1,7 @@
 /** Rules & placement: which products, discount rules, schedule, and the product page block. */
 import type { Bundle, BundleRules, BundleTarget } from "../../packages/bundle-core/src/types";
 import { useFieldValue } from "../components/useFieldValue";
-import { PolarisField, PolarisSwitch, Segmented } from "../widgets/SettingsForm";
+import { PolarisField, PolarisSwitch, Segmented } from "../widgets/polaris";
 import { bundleMessage } from "../../packages/bundle-core/src/compile";
 import { ProductList, ProofNote } from "./fields";
 import { pickCollections } from "./lib";

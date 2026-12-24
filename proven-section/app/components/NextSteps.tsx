@@ -17,10 +17,11 @@ export function NextSteps({ plan, action, fields }: {
   const [asked, setAsked] = useState<Finish | null>(null);
   const busy = fetcher.state !== "idle";
   useEffect(() => {
-    if (fetcher.state !== "idle" || !fetcher.data) return;
+    // On the answer itself, not on "idle": by then the ended test has taken these steps off the page.
+    if (!fetcher.data) return;
     modal.current?.hideOverlay();
     shopify.toast.show((fetcher.data.ok ? fetcher.data.message : fetcher.data.error) ?? "Done", fetcher.data.ok ? undefined : { isError: true });
-  }, [fetcher.state, fetcher.data]);
+  }, [fetcher.data]);
   const states = stepStates(plan.steps.map((step) => Boolean(step.done)));
   return (
     <s-section heading="What to do next">

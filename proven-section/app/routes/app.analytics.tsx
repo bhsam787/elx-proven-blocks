@@ -13,7 +13,7 @@ import { boundary } from "@shopify/shopify-app-react-router/server";
 import { runsPixel } from "../services/app-instance.server";
 import { activePlan } from "../services/plan-state.server";
 import { authenticate } from "../shopify.server";
-import { shopWithWidgets } from "../services/shop-data.server";
+import prisma from "../db.server";
 import {
   getAnalyticsSummary,
   rangeFor,
@@ -30,12 +30,13 @@ import { bundleAnalytics } from "../services/bundle-analytics.server";
 import { BundleTests } from "../components/BundleTests";
 import { BundlesDashboard } from "../components/BundleAnalytics";
 import { summarize, type BundleTestInfo } from "../bundles/testResults";
-import { findSection } from "../sections/catalog";
+import { daysRunning, linkKeeping, withoutDays } from "../utils/analytics";
 import { Icon } from "../components/Icon";
 import { MetricExplainer, SORT_EVENT } from "../components/MetricExplainerClassic";
 import { Pager } from "../components/PagerClassic";
 import { ElxBotStage, type ElxBotLine } from "../components/ElxBot";
 import {
+  CLASSIC,
   GLOSSARY,
   Kpi,
   RANGES,
@@ -59,9 +60,7 @@ import {
   type Insight,
   type StoreCompare,
 } from "../components/analytics-ui-classic";
-
-/** Old-main look: scopes p-analytics-classic.css (s-page types have no className). */
-const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
+import { rememberPage } from "../utils/pageMemory";
 
 /**
  * Always-on section performance: no test needed. Every placed section is
@@ -72,7 +71,7 @@ type View = "performance" | "bundles" | "tests";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
+  const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop }, select: { id: true } });
   const { limits } = await activePlan(shop.id);
   const params = new URL(request.url).searchParams;
   const range: Range = rangeFor(params.get("range"), limits.analyticsDays);
@@ -91,17 +90,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
           console.error(`Device numbers failed for ${session.shop}`, error);
           return null;
         });
-  const infos = shop.widgets.map((widget) => {
-    const section = findSection(widget.type);
-    return {
-      id: widget.id,
-      code: widget.code,
-      name: widget.name,
-      type: widget.type,
-      sectionName: section?.name ?? widget.type,
-      icon: section?.icon ?? "layers",
-    };
-  });
   let summary: AnalyticsSummary | null = null;
   let failed = false;
   const bundlesReady = bundleTestsWithMoney(admin, session.shop, shop.id);
@@ -120,17 +108,15 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       : null;
   try {
     summary = await getAnalyticsSummary(shop.id, range, device);
+    summary.widgets = withoutDays(summary.widgets, { series: view === "performance", test: view === "tests" });
   } catch (error) {
     console.error(`Analytics failed for ${session.shop}`, error);
     failed = true;
   }
-  const hasData = !!summary?.hasData;
   return {
     range,
     view,
-    hasData,
     failed,
-    widgetCount: infos.length,
     pixel: summary?.pixel ?? "active",
     // A second dev app never tracks (the main app does), so "set it up" would be wrong there.
     tracksHere: runsPixel(),
@@ -141,6 +127,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     devices: await devicesReady,
   };
 };
+
+export const clientLoader = rememberPage;
 
 /* ---------- Bot ---------- */
 
@@ -205,7 +193,6 @@ export default function Analytics() {
     summary,
     pixel,
     tracksHere,
-    widgetCount,
     bundles,
     bundleNumbers,
     device,
@@ -221,14 +208,7 @@ export default function Analytics() {
     navigation.location?.pathname === "/app/analytics";
   const days = RANGES.find((item) => item.id === range)?.days ?? 30;
 
-  const href = (next: Record<string, string | null>) => {
-    const search = new URLSearchParams(params);
-    Object.entries(next).forEach(([key, value]) =>
-      value === null ? search.delete(key) : search.set(key, value),
-    );
-    const query = search.toString();
-    return `/app/analytics${query ? `?${query}` : ""}`;
-  };
+  const href = (next: Record<string, string | null>) => linkKeeping("/app/analytics", params, ["view", "range", "device"], next);
 
   return (
     <s-page {...CLASSIC} heading="Analytics" inlineSize="large">
@@ -314,7 +294,7 @@ export default function Analytics() {
             <Dashboard
               summary={summary}
               days={days}
-              widgetCount={widgetCount}
+              href={href}
               device={device}
               devices={
                 devices && (
@@ -423,13 +403,13 @@ function EmptyState() {
 function Dashboard({
   summary,
   days,
-  widgetCount,
+  href,
   device,
   devices,
 }: {
   summary: AnalyticsSummary;
   days: number;
-  widgetCount: number;
+  href: (next: Record<string, string | null>) => string;
   device: DeviceFilter;
   devices: ReactNode;
 }) {
@@ -448,6 +428,9 @@ function Dashboard({
   const used = totals.views
     ? Math.min(1, totals.interactions / totals.views)
     : 0;
+  const [params] = useSearchParams();
+  // A section's page opens with the same period and device, and on real numbers like this page.
+  const detailQuery = linkKeeping("", params, ["range", "device"], { example: "0" });
   const insights = insightsOf(
     summary.widgets,
     compare,
@@ -455,12 +438,8 @@ function Dashboard({
     previous.revenue,
     currency,
     days,
+    detailQuery,
   );
-  const [params] = useSearchParams();
-  const testsQuery = new URLSearchParams({
-    ...Object.fromEntries(params),
-    view: "tests",
-  }).toString();
 
   return (
     <>
@@ -587,12 +566,12 @@ function Dashboard({
         widgets={sorted}
         currency={currency}
         unseenConv={compare.unseenConv}
-        widgetCount={widgetCount}
         days={days}
+        detailQuery={detailQuery}
       />
 
       <Link
-        to={`/app/analytics?${testsQuery}`}
+        to={href({ view: "tests" })}
         className="pv-an-cta"
         preventScrollReset
       >
@@ -636,6 +615,9 @@ const TEST_ORDER = {
   off: 4,
 } as const;
 
+/** "+20% more orders"; without a lift (nobody in the hidden group ordered) just "more orders". */
+const moreOrders = (lift: number | null) => (lift === null ? "more orders" : `+${percent(lift)} more orders`);
+
 function testBotLines(
   rows: TestRowData[],
   untested: WidgetStats[],
@@ -675,7 +657,7 @@ function testBotLines(
   ];
   if (winners[0])
     lines.push({
-      text: `${winners[0].widget.name} is a proven winner: +${percent(winners[0].widget.test.lift ?? 0)} more orders!`,
+      text: `${winners[0].widget.name} is a proven winner: ${moreOrders(winners[0].widget.test.lift)}!`,
       pose: "celebrate",
     });
   if (extraOrders >= 1)
@@ -786,10 +768,8 @@ function TestsDashboard({
   );
   const winners = rows.filter((r) => r.status === "winning");
   const early = rows.filter((r) => r.status === "too_early");
-  const avgLift = winners.length
-    ? winners.reduce((sum, r) => sum + (r.widget.test.lift ?? 0), 0) /
-      winners.length
-    : 0;
+  const lifts = winners.flatMap((r) => r.widget.test.lift ?? []);
+  const avgLift = lifts.length ? lifts.reduce((sum, lift) => sum + lift, 0) / lifts.length : null;
   const extraOrders = winners.reduce(
     (sum, { widget: { test } }) =>
       sum +
@@ -818,7 +798,7 @@ function TestsDashboard({
                 <>
                   {winners.length}{" "}
                   {winners.length === 1 ? "section is" : "sections are"} proven
-                  to bring <span>+{percent(avgLift)} more orders</span>
+                  to bring <span>{moreOrders(avgLift)}</span>
                 </>
               ) : rows.length + bundlesOn > 0 ? (
                 <>
@@ -840,7 +820,7 @@ function TestsDashboard({
             {best && (
               <p className="pv-an-hero__share">
                 With <b>{best.name}</b> showing, shoppers bought{" "}
-                <b>+{percent(best.test.lift ?? 0)}</b> more often,{" "}
+                {best.test.lift !== null && <b>+{percent(best.test.lift)}</b>} more often,{" "}
                 {sureLabel(sureOf(best.test.confidence))} sure.
               </p>
             )}
@@ -881,7 +861,7 @@ function TestsDashboard({
                 : "Shows up with your first winner"
             }
             tip="How much more often shoppers bought when a winning section showed, averaged over your winners."
-            value={avgLift}
+            value={avgLift ?? 0}
             format={(n) => (n > 0 ? `+${percent(n)}` : "0%")}
             days={days}
             icon="award"
@@ -969,7 +949,7 @@ function TestsDashboard({
           </div>
           {rows.length > 1 && (
             <div className="pv-seg pv-an-tpick" role="group" aria-label="Which test">
-              <button type="button" className={trendTest === null ? "is-on" : ""} onClick={() => setTrendTest(null)}>
+              <button type="button" className={trendTest === null ? "is-on" : ""} aria-pressed={trendTest === null} onClick={() => setTrendTest(null)}>
                 All tests
               </button>
               {rows.map(({ widget }) => (
@@ -977,6 +957,7 @@ function TestsDashboard({
                   key={widget.code}
                   type="button"
                   className={trendTest === widget.code ? "is-on" : ""}
+                  aria-pressed={trendTest === widget.code}
                   onClick={() => setTrendTest(widget.code)}
                 >
                   {widget.name}
@@ -1027,14 +1008,7 @@ function TestsDashboard({
             {rows.map(({ widget, status, verdict }) => {
               const test = widget.test;
               const hasAnswer = status !== "too_early";
-              const ran = test.startedAt
-                ? Math.max(
-                    1,
-                    Math.round(
-                      (Date.now() - new Date(test.startedAt).getTime()) / 864e5,
-                    ),
-                  )
-                : null;
+              const ran = test.startedAt ? daysRunning(test.startedAt) : null;
               return (
                 <Link
                   key={widget.id}
@@ -1134,7 +1108,7 @@ function Insights({ items }: { items: Insight[] }) {
   return (
     <section className="pv-an-insights" aria-label="Insights">
       {items.map((item) => (
-        <article key={item.title} className={`pv-an-insight is-${item.tone}`}>
+        <article key={`${item.title} ${item.href ?? ""}`} className={`pv-an-insight is-${item.tone}`}>
           <span className="pv-an-insight__icon">
             <Icon name={item.icon} size={16} />
           </span>
@@ -1307,24 +1281,17 @@ function SectionTable({
   widgets,
   currency,
   unseenConv,
-  widgetCount,
   days,
+  detailQuery,
 }: {
   widgets: WidgetStats[];
   currency: string;
   unseenConv: number | null;
-  widgetCount: number;
   days: number;
+  detailQuery: string;
 }) {
   const [sort, setSort] = useState<SortKey>("revenue");
   const [tablePage, setTablePage] = useState(1);
-  // This page shows real numbers, so the detail page opens on them too.
-  const [params] = useSearchParams();
-  // The section's page opens with the same period and device.
-  const detailQuery = `?${new URLSearchParams({
-    example: "0",
-    ...Object.fromEntries([...params].filter(([key]) => key === "range" || key === "device")),
-  })}`;
   useEffect(() => {
     const onSort = (event: Event) => {
       const key = (event as CustomEvent).detail as SortKey;
@@ -1397,14 +1364,8 @@ function SectionTable({
       </div>
       {widgets.length === 0 ? (
         <div className="pv-an-none">
-          <p>
-            {widgetCount === 0
-              ? "You haven't created a section yet."
-              : "None of your sections has been seen by a shopper in this period."}
-          </p>
-          <s-button href={widgetCount === 0 ? "/app/library" : "/app/widgets"}>
-            {widgetCount === 0 ? "Browse sections" : "Open my sections"}
-          </s-button>
+          <p>You haven&apos;t created a section yet.</p>
+          <s-button href="/app/library">Browse sections</s-button>
         </div>
       ) : (
         <div

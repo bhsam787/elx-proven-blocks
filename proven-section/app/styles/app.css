@@ -1,6 +1,6 @@
 /* Proven Section admin: what Polaris can't do (previews, device frames, the hero banners).
    Since 2026-12-12 the admin is Polaris-native; the ELX palette tokens below are only for the
-   hero banners and the logo. Page-specific styles: p-{library,popular,manage,analytics,editor}.css. */
+   hero banners and the logo. Page-specific styles: p-*.css. */
 :root {
   --pv-ink: #0f172a;
   --pv-ink-2: #334155;
@@ -2086,7 +2086,7 @@
   background: var(--pv-cta);
   box-shadow: var(--pv-cta-shadow);
 }
-/* Custom CSS button with its "has CSS" dot. */
+/* Wraps the "Add to theme" button, for its hover and focus events. */
 .pv-addtheme {
   display: inline-flex;
 }
@@ -2100,8 +2100,6 @@
 
 .pv-head__title,
 .pv-intro__title,
-.pv-card__name,
-.pv-plan__amount,
 .pv-proof__number {
   font-family: var(--pv-display);
 }
@@ -2122,11 +2120,6 @@
   font-weight: 720;
   letter-spacing: -0.02em;
 }
-.pv-head__sub {
-  margin: 4px 0 0;
-  color: var(--pv-muted);
-  font-size: 13.5px;
-}
 .pv-home .pv-head__eyebrow {
   display: inline-flex;
   align-items: center;
@@ -2145,8 +2138,7 @@
   letter-spacing: -0.02em;
 }
 .pv-home > .pv-head:not(:first-child),
-.pv-home > s-section,
-.pv-home > .pv-an-home {
+.pv-home > s-section {
   margin-top: 28px;
 }
 .pv-home > .pv-head {

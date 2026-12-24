@@ -1,4 +1,4 @@
-import type { ActionFunctionArgs } from "react-router";
+import type { ActionFunctionArgs, ClientActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
 import { sectionPreview, showcaseContext, storeContext, withPageCollection, withPageProduct, type Stage } from "../services/preview.server";
 import { productsByIds } from "../bundles/products.server";
@@ -45,4 +45,14 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     locale: typeof body.locale === "string" ? body.locale : "",
   });
   return Response.json({ html });
+};
+
+/** A lost connection keeps the last preview: an error thrown here would replace the whole editor. */
+export const clientAction = async ({ serverAction }: ClientActionFunctionArgs) => {
+  try {
+    return await serverAction<typeof action>();
+  } catch (error) {
+    if (error instanceof Response) throw error;
+    return { html: null };
+  }
 };

@@ -44,7 +44,8 @@ function labelFor(selector: string): string {
 
 /** The layers from the section's root down to `clicked`. */
 export function layersOf(clicked: Element): Layer[] {
-  const target = clicked instanceof SVGElement ? (clicked.closest("svg") ?? clicked) : clicked;
+  // No `instanceof`: the preview's elements belong to the iframe's window.
+  const target = clicked.closest("svg") ?? clicked;
   const root = target.closest(".ps");
   if (!root) return [];
   const chain: Element[] = [];

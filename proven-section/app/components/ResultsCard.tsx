@@ -1,4 +1,4 @@
-import { money, num } from "./analytics-ui";
+import { money, num } from "../utils/numbers";
 
 /** The last 30 days, in a few numbers (home page). Null: nothing to show yet. */
 export interface HomeResults {

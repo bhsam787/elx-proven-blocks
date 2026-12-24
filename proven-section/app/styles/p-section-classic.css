@@ -75,21 +75,6 @@
   height: 12px;
 }
 
-.pv-classic .pv-card__ribbons .pv-chip {
-  font-size: 11.5px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-.pv-classic .pv-card__chips .pv-chip {
-  padding: 3px 9px;
-  border: 0;
-  border-radius: 999px;
-  background: #f1f1f1;
-  color: #4a4a4a;
-  font-size: 11px;
-  font-weight: 550;
-}
-
 .pv-classic .pv-stage {
   display: grid;
   gap: 14px;
@@ -475,17 +460,6 @@
 }
 }
 
-.pv-classic .pv-chip__x {
-  margin: 0 -3px 0 2px;
-  padding: 0 3px;
-  border: 0;
-  background: none;
-  color: var(--pv-muted);
-  font-size: 14px;
-  line-height: 1;
-  cursor: pointer;
-}
-
 .pv-classic .pv-stack * {
   box-sizing: border-box;
 }
@@ -507,10 +481,6 @@
 .pv-classic .pv-test__lift.is-neg {
   background: #f1f5f9;
   color: var(--pv-muted);
-}
-
-.pv-classic .pv-home .pv-link {
-  color: #fc4c02;
 }
 
 .pv-classic .pv-seg {
@@ -548,16 +518,6 @@
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1), 0 2px 8px -4px rgba(15, 23, 42, 0.25);
 }
 
-.pv-classic .pv-seg__count {
-  color: #94a3b8;
-  font-size: 11.5px;
-  font-variant-numeric: tabular-nums;
-}
-
-.pv-classic .pv-seg button.is-on .pv-seg__count {
-  color: #fc4c02;
-}
-
 @media (max-width: 640px) {
 .pv-classic .pv-seg {
     flex-wrap: nowrap;
@@ -572,39 +532,6 @@
   max-width: 560px;
 }
 
-.pv-classic .pv-stack.pv-home {
-  gap: 20px;
-  padding-bottom: 72px;
-}
-
-.pv-classic .pv-ed__tools .pv-seg button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.pv-classic .pv-ed__preview .pv-stage__bar {
-  justify-content: flex-start;
-  gap: 8px;
-}
-
-.pv-classic .pv-ed__foot .pv-stage__hint {
-  display: block;
-  margin: 0;
-  text-align: center;
-}
-
-.pv-classic .pv-presets__top .pv-link,
-.pv-classic .pv-groups__tools .pv-link {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
 .pv-classic .pv-link,
 .pv-classic .pv-link:hover {
   color: #303030;
@@ -612,15 +539,6 @@
 
 .pv-classic .pv-link:hover {
   text-decoration: underline;
-}
-
-.pv-classic .pv-seg button.is-on .pv-seg__count {
-  color: #303030;
-}
-
-.pv-classic .pv-plegend__item > span:not(.pv-chip) {
-  font-size: 12.5px;
-  line-height: 1.45;
 }
 
 @keyframes pv-grow {

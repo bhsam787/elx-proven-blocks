@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ThumbFrame } from "../components/ThumbFrame";
 import { DESIGN_KEY } from "./design";
-import type { Settings } from "./registry";
-import { designsFor, type SectionTemplate } from "./templates";
+import type { Settings } from "./settingDefs";
+import type { SectionTemplate } from "./templates";
 
 /** Previews per section type, kept for the session (one request per type). */
 const THUMBS = new Map<string, Promise<Record<string, string | null>>>();
@@ -10,11 +10,12 @@ function loadThumbs(type: string) {
   let pending = THUMBS.get(type);
   if (!pending) {
     pending = fetch(`/app/api/template-thumbs?type=${encodeURIComponent(type)}`)
-      .then((response) => (response.ok ? response.json() : { items: [] }))
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error(`Status ${response.status}`))))
       .then((data: { items: { id: string; html: string | null }[] }) =>
         Object.fromEntries(data.items.map((item) => [item.id, item.html])),
       )
       .catch(() => {
+        // Not kept: the next time the tab opens, it is tried again.
         THUMBS.delete(type);
         return {};
       });
@@ -54,19 +55,19 @@ export function DesignPicker({
   type,
   sectionName,
   settings,
-  defaults,
+  designs,
   onApply,
   onReset,
 }: {
   type: string;
   sectionName: string;
   settings: Settings;
-  defaults: Settings;
+  /** The section's designs, Original first (from the editor's loader: the full list is 79 KB). */
+  designs: SectionTemplate[];
   onApply: (design: SectionTemplate) => void;
   /** "Reset to proven defaults" in the card's header. */
   onReset?: () => void;
 }) {
-  const designs = designsFor(type, defaults);
   const [thumbs, setThumbs] = useState<Record<string, string | null> | null>(null);
   const modal = useRef<HTMLElementTagNameMap["s-modal"]>(null);
 
