@@ -516,6 +516,7 @@
   background: #fff;
 }
 .pvz-part.is-open {
+  scroll-margin-top: var(--pve-top, 108px);
   border-color: #8a8a8a;
 }
 .pvz-part__head {

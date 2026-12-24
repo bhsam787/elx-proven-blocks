@@ -47,7 +47,7 @@ export const findTemplate = (id: string) => cartTemplates().find((template) => t
 
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 
-/** A new drawer's design: a template id, "blank" (the clean default), or "canvas". */
+/** A new drawer's design: a template id, "blank" (only the header, no blocks), or "canvas". */
 export function startDesign(start: string): { design: CartDesign; name: string; template: string | null } {
   const template = findTemplate(start);
   if (template)
@@ -62,7 +62,8 @@ export function startDesign(start: string): { design: CartDesign; name: string; 
     design.body = [...canvasStarter().slice(0, 1), ...design.body.filter((block) => block.type !== "announcement")];
     return { design, name: "Canvas drawer", template: null };
   }
-  return { design, name: "My cart drawer", template: null };
+  // Blank means blank: publishing still asks for cart items and a checkout button.
+  return { design: { ...design, body: [], footer: [], empty: [] }, name: "My cart drawer", template: null };
 }
 
 const isObject = (value: unknown): value is Record<string, unknown> =>

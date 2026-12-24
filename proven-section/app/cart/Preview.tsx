@@ -50,6 +50,7 @@ export function CartPreview({
   cart: cartOverride,
   locale,
   fit = "pane",
+  fill = false,
   lazy = false,
   title,
   highlight = null,
@@ -70,6 +71,8 @@ export function CartPreview({
   locale?: string;
   /** "pane": as wide as the parent, interactive; "card": a gallery thumbnail. */
   fit?: "pane" | "card";
+  /** Take the parent's height too (it must be positioned and have one): the drawer gets shorter, its footer stays in view. */
+  fill?: boolean;
   /** Render only once scrolled near. */
   lazy?: boolean;
   title: string;
@@ -82,6 +85,7 @@ export function CartPreview({
   const host = useRef<HTMLDivElement>(null);
   const handle = useRef<PreviewHandle | null>(null);
   const [width, setWidth] = useState(0);
+  const [room, setRoom] = useState(0);
   const [visible, setVisible] = useState(!lazy);
   // Hidden until it's measured and the drawer is mounted, then it fades in:
   // no tiny first frame, no empty frame before the drawer appears.
@@ -102,9 +106,13 @@ export function CartPreview({
   useIsoLayoutEffect(() => {
     const element = outer.current;
     if (!element) return;
-    const observer = new ResizeObserver(() => setWidth(element.clientWidth));
+    const measure = () => {
+      setWidth(element.clientWidth);
+      setRoom(element.clientHeight);
+    };
+    const observer = new ResizeObserver(measure);
     observer.observe(element);
-    setWidth(element.clientWidth);
+    measure();
     return () => observer.disconnect();
   }, []);
 
@@ -204,19 +212,20 @@ export function CartPreview({
   }, [highlight, selected, design, fit]);
 
   const s = width ? Math.min(1, width / size.width) : 0.3;
+  const height = fill && room ? room / s : size.height;
   const ready = width > 0 && mounted;
   return (
     <div
       ref={outer}
       className={`pvc-frame pvc-frame--${device} pvc-frame--${fit}`}
       // Before it's measured (server render, first paint) the frame already has its final height.
-      style={width ? { height: Math.round(size.height * s) } : { aspectRatio: `${size.width} / ${size.height}`, maxHeight: size.height }}
+      style={fill ? { position: "absolute", inset: 0, width: "auto" } : width ? { height: Math.round(size.height * s) } : { aspectRatio: `${size.width} / ${size.height}`, maxHeight: size.height }}
     >
       <div
         className="pvc-frame__screen"
         style={{
           width: size.width,
-          height: size.height,
+          height,
           left: Math.max(0, (width - size.width * s) / 2),
           transform: `scale(${s})`,
           opacity: ready ? 1 : 0,

@@ -456,10 +456,16 @@ export function DesignPanel({
   const [showLayout, setShowLayout] = useState(false);
   const openRef = useRef<HTMLDivElement>(null);
 
-  // A part picked in the preview scrolls into view here.
+  // A part picked in the preview scrolls into view here: its name under the sticky header (an open part is taller than the window).
   useEffect(() => {
     if (!selected) return;
-    const id = window.setTimeout(() => openRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+    const id = window.setTimeout(() => {
+      const element = openRef.current;
+      if (!element) return;
+      const top = element.getBoundingClientRect().top;
+      const header = parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
+      if (top < header - 1 || top > window.innerHeight * 0.6) element.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
     return () => window.clearTimeout(id);
   }, [selected]);
 

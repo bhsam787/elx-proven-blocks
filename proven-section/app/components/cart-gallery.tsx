@@ -319,7 +319,7 @@ const CHOICES = [
     key: "blank",
     title: "Start blank",
     level: "Flexible",
-    description: "The clean basics: rewards bar, items, totals and checkout. Add the blocks you want, one by one.",
+    description: "An empty drawer with only a header. Add the blocks you want, one by one: cart items, totals, checkout and more.",
     points: ["Build exactly the drawer you have in mind", "Drag and drop blocks into place", "Great when you know what you want"],
     plan: "About 10 minutes",
     action: "Start blank",

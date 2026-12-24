@@ -3,7 +3,8 @@
  * modal (`src` = this route; it is not a nav destination). A large showcase
  * (Desktop | Mobile, Filled | Goal reached | Empty) beside the template's
  * details. ← → flip through the templates; the gallery hears about it
- * (`elx:cart-template-view`) so the modal title and "Use this template" follow.
+ * (`elx:cart-template-view`) so the modal title follows; "Use this template" and
+ * Close are here and tell the gallery too (`-use`, `-close`).
  */
 import { useEffect, useMemo, useState } from "react";
 import type { HeadersFunction, LinksFunction, LoaderFunctionArgs, ShouldRevalidateFunction } from "react-router";
@@ -191,6 +192,7 @@ function Showcase({ item, device, state, currency, moneyFormat }: { item: Templa
       empty={state === "empty"}
       cart={cart}
       fit="pane"
+      fill={device === "desktop"}
       title={`${item.name} cart drawer, ${device === "phone" ? "phone" : "desktop"}`}
     />
   );
@@ -312,6 +314,13 @@ function TemplatePreview() {
               { value: "empty", label: "Empty cart" },
             ]}
           />
+          {/* Our own buttons: the modal's title bar isn't always in view on small screens. */}
+          <div className="pcg-modal__actions">
+            <s-button variant="primary" onClick={() => tellGallery({ type: "elx:cart-template-use", id: item.id })}>
+              Use this template
+            </s-button>
+            <s-button onClick={() => tellGallery({ type: "elx:cart-template-close", id: item.id })}>Close</s-button>
+          </div>
         </div>
       </header>
 
