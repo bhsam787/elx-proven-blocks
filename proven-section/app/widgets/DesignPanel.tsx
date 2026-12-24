@@ -114,6 +114,7 @@ function Row({
   onReset,
   set,
   device,
+  wide = false,
   children,
 }: {
   label: string;
@@ -121,10 +122,12 @@ function Row({
   set?: boolean;
   /** This control edits a desktop-only or mobile-only value. */
   device?: Exclude<DesignScope, "all">;
+  /** Takes the whole row of the two-column grid (user, 2026-12-24: half-width rows left empty space on the right). */
+  wide?: boolean;
   children: ReactNode;
 }) {
   return (
-    <div className={`pvz-row${set ? " is-set" : ""}`}>
+    <div className={`pvz-row${set ? " is-set" : ""}${wide ? " pvz-wide" : ""}`}>
       <RowLabel label={label} set={set} device={device} onReset={onReset} />
       {children}
     </div>
@@ -201,7 +204,7 @@ function ChoiceControl({
   // Not set for this device: the All devices choice shows as pressed (it's what this device gets).
   const shown = set ? String(value) : typeof inherited === "string" ? inherited : undefined;
   return (
-    <Row label={label} set={set} device={device} onReset={() => onChange(undefined)}>
+    <Row label={label} set={set} device={device} wide={options.length > 4} onReset={() => onChange(undefined)}>
       {/* The picked option can't be pressed again (lockSelected.ts); ↺ goes back to Auto. */}
       <Segmented label={label} value={shown} options={options} onValue={(next) => onChange(next)} />
     </Row>
@@ -212,16 +215,18 @@ function SelectControl({
   label,
   value,
   options,
+  wide,
   onChange,
 }: {
   label: string;
   value?: StyleValue;
   options: { value: string; label: string }[];
+  wide?: boolean;
   onChange: (value: string | undefined) => void;
 }) {
   const set = value !== undefined && value !== "";
   return (
-    <Row label={label} set={set} onReset={() => onChange(undefined)}>
+    <Row label={label} set={set} wide={wide} onReset={() => onChange(undefined)}>
       <PolarisSelect
         label={label}
         hideLabel
@@ -306,7 +311,7 @@ function BoxControls({ style, set, kind }: { style: PartStyle; set: Set; kind: P
       <SliderControl label="Corner radius" k="radius" value={style.radius} min={0} max={48} start={0} onChange={(v) => set("radius", v, "Corner radius")} />
       <SliderControl label="Padding top & bottom" k="padY" value={style.padY} min={0} max={80} start={0} onChange={(v) => set("padY", v, "Padding")} />
       <SliderControl label="Padding sides" k="padX" value={style.padX} min={0} max={80} start={0} onChange={(v) => set("padX", v, "Padding")} />
-      <SliderControl label="Gap between items" k="gap" value={style.gap} min={0} max={48} start={0} onChange={(v) => set("gap", v, "Gap")} />
+      <SliderControl label="Gap between items" k="gap" value={style.gap} min={0} max={120} start={0} onChange={(v) => set("gap", v, "Gap")} />
       <SliderControl label="Border width" k="bw" value={style.bw} min={0} max={8} start={0} onChange={(v) => set("bw", v, "Border")} />
       <ChoiceControl
         label="Border style"
@@ -406,6 +411,7 @@ function SectionControls({ style, set, hide }: { style: PartStyle; set: Set; hid
         {!hide.has("mb") && <SliderControl label="Space below" k="mb" value={style.mb} min={0} max={120} start={0} onChange={(v) => set("mb", v, "Space below")} />}
         <SliderControl label="Padding top & bottom" k="padY" value={style.padY} min={0} max={120} start={0} onChange={(v) => set("padY", v, "Section padding")} />
         <SliderControl label="Padding sides" k="padX" value={style.padX} min={0} max={120} start={0} onChange={(v) => set("padX", v, "Section padding")} />
+        <SliderControl label="Space between items" k="itemGap" value={style.itemGap} min={0} max={120} start={16} onChange={(v) => set("itemGap", v, "Space between items")} />
         <SliderControl label="Max width" k="maxw" value={style.maxw} min={240} max={1600} step={10} start={1200} onChange={(v) => set("maxw", v, "Max width")} />
         <ChoiceControl
           label="Position"
@@ -434,7 +440,7 @@ function SectionControls({ style, set, hide }: { style: PartStyle; set: Set; hid
           {!hide.has("hideMobile") && <SwitchControl label="Hide on phones" value={style.hideMobile} onChange={(v) => set("hideMobile", v, "Hidden on phones")} />}
           {!hide.has("hideDesktop") && <SwitchControl label="Hide on desktop" value={style.hideDesktop} onChange={(v) => set("hideDesktop", v, "Hidden on desktop")} />}
         </div>
-        <SelectControl label="Entrance animation" value={style.anim} options={ANIMATIONS.filter((item) => item.value)} onChange={(v) => set("anim", v, "Entrance animation")} />
+        <SelectControl label="Entrance animation" wide value={style.anim} options={ANIMATIONS.filter((item) => item.value)} onChange={(v) => set("anim", v, "Entrance animation")} />
       </Group>
     </>
   );

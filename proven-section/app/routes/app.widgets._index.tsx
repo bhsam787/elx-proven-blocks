@@ -337,7 +337,7 @@ export default function Widgets() {
                               Live
                             </s-badge>
                           ) : (
-                            <s-badge>Not live</s-badge>
+                            <s-badge>Draft</s-badge>
                           )}
                         </s-table-cell>
                         <s-table-cell>
@@ -471,7 +471,7 @@ export default function Widgets() {
                     <s-search-field
                       label="Search your sections"
                       labelAccessibilityVisibility="exclusive"
-                      placeholder="Search by name, section ID, type or tag"
+                      placeholder="Search by name, section ID or type"
                       value={query}
                       ref={searchRef}
                     />
@@ -495,7 +495,7 @@ export default function Widgets() {
                     options={[
                       { value: ANY, label: `Any status (${all})` },
                       { value: "live", label: `Live (${liveCount})` },
-                      { value: "not-live", label: `Not live (${all - liveCount})` },
+                      { value: "not-live", label: `Draft (${all - liveCount})` },
                     ]}
                     onValue={(value) => setFilter("status", value)}
                   />

@@ -69,10 +69,12 @@ export type StyleKey =
   | "text"
   | "muted"
   | "line"
-  | "anim";
+  | "anim"
+  /** Gap in every item list of the section at once (Whole section, user 2026-12-24). */
+  | "itemGap";
 
 /** What can differ per device (desktop or phone): sizes, spacing, alignment. Colors and fonts are shared. */
-export const MOBILE_KEYS = new Set<StyleKey>(["size", "ls", "lh", "align", "padY", "padX", "gap", "radius", "bw", "w", "h", "mt", "mb", "maxw", "place"]);
+export const MOBILE_KEYS = new Set<StyleKey>(["size", "ls", "lh", "align", "padY", "padX", "gap", "radius", "bw", "w", "h", "mt", "mb", "maxw", "place", "itemGap"]);
 const PHONE_MEDIA = "(max-width: 749px)";
 const DESKTOP_MEDIA = "(min-width: 750px)";
 
@@ -359,6 +361,21 @@ function rootDeclarations(style: PartStyle, vars: [StyleKey, string][] = SECTION
   return out;
 }
 
+/** The section's item lists (".ps-x__list", "__grid", "__items"…): what "Space between items" spaces out. */
+const ITEM_LISTS = ["list", "grid", "items", "tiles", "cards", "chips", "steps", "points", "benefits", "slides", "options", "products", "answers", "quotes", "tiers", "row", "rows"];
+/**
+ * One selector per list class, as the class's last word or followed by another class (no :is(): scopeCss splits on
+ * commas). Doubled attribute = the specificity of a part rule, which comes later and so still wins for that part.
+ */
+const ITEM_LIST_SELECTOR = ITEM_LISTS.flatMap((word) => [
+  `:root [class$="__${word}"][class$="__${word}"]`,
+  `:root [class*="__${word} "][class*="__${word} "]`,
+]).join(",");
+const itemGapRule = (value: StyleValue | undefined) => {
+  const gap = num(value);
+  return gap === null ? "" : `${ITEM_LIST_SELECTOR}{gap:${gap}px}`;
+};
+
 const KEYFRAMES = `@keyframes psd-fade{from{opacity:0}}@keyframes psd-up{from{opacity:0;transform:translateY(18px)}}@keyframes psd-zoom{from{opacity:0;transform:scale(.94)}}`;
 
 /** Selector parts must be plain section classes (never anything a merchant typed). */
@@ -391,6 +408,12 @@ export function designCss(
   if (rootDecl.length) rules.push(`:root{${rootDecl.join(";")}}`);
   const phone: string[] = [];
   const desktop: string[] = [];
+  const gapAll = itemGapRule(root.itemGap);
+  if (gapAll) rules.push(gapAll);
+  const gapPhone = itemGapRule(root.m?.itemGap);
+  if (gapPhone) phone.push(gapPhone);
+  const gapDesktop = itemGapRule(root.d?.itemGap);
+  if (gapDesktop) desktop.push(gapDesktop);
   const rootOver = (o: PartStyle["m"]) =>
     o ? rootDeclarations({ ...onlyMobile(o), ...(o.maxw !== undefined ? { place: o.place ?? root.place } : {}) }, vars) : [];
   const rootPhone = rootOver(root.m);

@@ -710,7 +710,7 @@ a{color:inherit}
 .demo-drawer__view{text-align:center;font-size:13px;color:#56525e}
 .demo-toast{position:absolute;left:50%;z-index:40;max-width:min(420px,90%);padding:10px 16px;border-radius:999px;background:#14231b;color:#fff;font-size:13px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);transform:translate(-50%,8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .demo-toast.is-on{opacity:1;transform:translate(-50%,0)}
-.ps-highlight{position:relative;outline:1.5px dashed rgba(252,76,2,.45);outline-offset:6px;border-radius:10px}
+.ps-highlight{position:relative;outline:2px dashed rgba(252,76,2,.9);outline-offset:4px;border-radius:10px}
 .ps-highlight--flush{outline-offset:-2px;border-radius:0}
 .plp--below{margin-top:44px;gap:28px}@media (max-width:749px){.plp--below{margin-top:28px;gap:18px}}
 .pdp__slot{min-width:0}
@@ -1087,7 +1087,7 @@ const PAGE_FOOT = (context) =>
   }</span></div></footer>`;
 
 /** Static previews have no store: answer store URLs with a local 404 (same result for sections, no network request or console error). */
-const STORE_FETCH_STUB = `<script>(()=>{const f=window.fetch;window.fetch=(u,o)=>{const p=new URL(String(u&&u.url||u),location.href).pathname;return /^\\/(products|cart|recommendations|collections|search)\\b/.test(p)?Promise.resolve(new Response("{}",{status:404,headers:{"Content-Type":"application/json"}})):f(u,o)}})()</script>`;
+const STORE_FETCH_STUB = `<script>(()=>{const f=window.fetch;window.fetch=(u,o)=>{const p=new URL(String(u&&u.url||u),location.href).pathname;return /^\\/(products|cart|recommendations|collections|search)\\b/.test(p)?Promise.resolve(new Response("{}",{status:404,headers:{"Content-Type":"application/json"}})):f(u,o)};document.addEventListener("click",e=>{const l=e.target.closest&&e.target.closest("a[href]");if(l&&!e.defaultPrevented)e.preventDefault()})})()</script>`;
 
 /** The cart drawer of the interactive demo (filled by the demo runtime). */
 const CART_DRAWER = `<div class="demo-drawer cart-drawer" id="CartDrawer" hidden><div class="demo-drawer__scrim" data-demo-close></div><aside class="demo-drawer__panel" role="dialog" aria-modal="true" aria-label="Your cart"><div class="demo-drawer__head"><strong>Your cart</strong><button type="button" class="demo-icon" data-demo-close aria-label="Close">✕</button></div><div class="demo-drawer__lines" data-demo-drawer-lines></div><div class="demo-drawer__foot"><div class="cart__total"><span>Subtotal</span><span data-demo-subtotal></span></div><a href="/checkout" class="pdp__atc" data-demo-checkout>Check out</a><a href="/cart" class="demo-drawer__view" data-demo-close>Continue shopping</a></div></aside></div><div class="demo-toast" data-demo-toast role="status" aria-live="polite"></div>`;

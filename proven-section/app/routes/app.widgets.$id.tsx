@@ -28,7 +28,8 @@ import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss, itemNoun, partKind, partLabel, uniqueLabels, type Design, type StyleKey } from "../widgets/design";
 import { cleanPlacement, describeItems, PAGE_TYPES, effectivePlacement, PLACE_KEY, placementOf, type Placement } from "../widgets/placement";
-import { EVERYWHERE, sectionDevicesOf } from "../services/section-devices.server";
+import { EVERYWHERE, sectionDevicesOf, setSectionDevices } from "../services/section-devices.server";
+import { cleanDevices } from "../utils/sectionDevices";
 import { PlacementPanel } from "../widgets/PlacementPanel";
 import { ProductContentPanel } from "../widgets/ProductContentPanel";
 import { contentDefs, contentScopes, fieldName, moveTranslations, restoreTranslations, type FieldMoves } from "../widgets/productContent";
@@ -147,6 +148,8 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     settings?: Settings;
     translations?: Record<string, Settings>;
     customCss?: string;
+    /** Phones / tablets / desktop letters: part of the unsaved changes, applied on Save (user, 2026-12-25). */
+    devices?: string;
   };
   const updated = await updateWidget(shop.id, params.id ?? "", {
     name: body.name,
@@ -155,6 +158,11 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     customCss: typeof body.customCss === "string" ? body.customCss : undefined,
   });
   if (!updated) return { ok: false as const, error: "This section no longer exists." };
+  if (typeof body.devices === "string") {
+    // A device in a running A/B test stays on: the test decides who sees it there.
+    const before = (await sectionDevicesOf(shop.id))[params.id ?? ""];
+    if (before) await setSectionDevices(shop.id, params.id ?? "", cleanDevices(body.devices + before.testing));
+  }
   try {
     await publishWidgets(admin, shop.id);
   } catch (error) {
@@ -265,11 +273,13 @@ export default function WidgetEditor() {
   }, [previewState, states]);
   const [menuGranted, setMenuGranted] = useState(false);
   const [html, setHtml] = useState(preview ?? "");
+  // Device switches are edited like everything else: unsaved until Save, reset by Discard.
+  const [devicesOn, setDevicesOn] = useState(data.devices.on);
   const [saved, setSaved] = useState(() =>
-    JSON.stringify({ name: widget.name, settings: widget.settings, translations: widget.translations }),
+    JSON.stringify({ name: widget.name, settings: widget.settings, translations: widget.translations, devices: data.devices.on }),
   );
 
-  const snapshot = JSON.stringify({ name, settings, translations });
+  const snapshot = JSON.stringify({ name, settings, translations, devices: devicesOn });
 
   // Page picker: the section's own page first, then the other pages it may show on.
   const ownPage = ownPageOf(widget.type, data.stage);
@@ -688,15 +698,16 @@ export default function WidgetEditor() {
   const sent = useRef(snapshot);
   const doSave = () => {
     sent.current = snapshot;
-    save.submit(JSON.stringify({ intent: "save", name, settings, translations }), {
+    save.submit(JSON.stringify({ intent: "save", name, settings, translations, devices: devicesOn }), {
       method: "post",
       encType: "application/json",
     });
   };
   /** Back to the last saved version (⌘Z still brings the settings back). */
   const discard = () => {
-    const last = JSON.parse(saved) as { name: string; settings: Settings; translations: Record<string, Settings> };
+    const last = JSON.parse(saved) as { name: string; settings: Settings; translations: Record<string, Settings>; devices: string };
     setName(last.name);
+    setDevicesOn(last.devices);
     setTranslations(last.translations);
     if (JSON.stringify(settings) !== JSON.stringify(last.settings)) setSettings(() => last.settings);
     setPlacing(null);
@@ -990,7 +1001,13 @@ export default function WidgetEditor() {
                 code={widget.code}
                 themeLinks={data.themeLinks}
                 onMakeLive={draft ? goLive : undefined}
-                deviceSwitches={{ id: widget.id, name: widget.name, ...data.devices }}
+                deviceSwitches={{
+                  name: widget.name,
+                  on: devicesOn,
+                  savedOn: (JSON.parse(saved) as { devices: string }).devices,
+                  testing: data.devices.testing,
+                  onChange: setDevicesOn,
+                }}
                 onChange={(next: Placement, label: string) => {
                   setSettings((current) => {
                     const rest = { ...current };

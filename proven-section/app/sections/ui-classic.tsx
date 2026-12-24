@@ -12,32 +12,25 @@ import {
   type Research,
 } from "./research";
 
-function LiftBars({ series }: { series: number[] }) {
-  if (!series.length) return null;
-  const max = Math.max(...series.map((value) => Math.abs(value)), 0.01);
+/**
+ * An illustrative climb, not one bar per test (user, 2026-12-24, same as the library cards): bars rise smoothly, and how high
+ * they end follows the typical lift (1% ends low, 10% or more reaches the top; typical lifts run 1–26%).
+ */
+function LiftBars({ lift }: { lift: number | null }) {
+  if (lift === null) return null;
+  const top = 30 + (70 * Math.min(Math.max(lift, 0), 0.1)) / 0.1;
+  const bars = Array.from({ length: 24 }, (_, index) => 6 + (top - 6) * Math.pow((index + 1) / 24, 1.4));
   return (
     <div className="pv-lifts">
-      <div
-        className="pv-lifts__chart"
-        role="img"
-        aria-label={`Revenue lift of ${series.length} measured tests`}
-      >
-        {series.map((value, index) => (
-          <span
-            key={index}
-            className={`pv-lifts__bar${value < 0 ? " is-neg" : ""}`}
-            style={{
-              height: `${Math.max(4, (Math.abs(value) / max) * 100)}%`,
-              animationDelay: `${index * 18}ms`,
-            }}
-            title={pct(value)}
-          />
+      <div className="pv-lifts__chart" aria-hidden="true">
+        {bars.map((height, index) => (
+          <span key={index} className="pv-lifts__bar" style={{ height: `${height}%`, animationDelay: `${index * 18}ms` }} />
         ))}
       </div>
       <div className="pv-lifts__legend">
-        <span>{pct(series[0])}</span>
-        <span>each bar is one winning test</span>
-        <span>{pct(series[series.length - 1])}</span>
+        <span>0%</span>
+        <span>typical revenue lift</span>
+        <span>{pct(lift)}</span>
       </div>
     </div>
   );
@@ -74,7 +67,7 @@ export function ClassicProofPanel({ proof }: { proof: Proof }) {
           <span>best result</span>
         </div>
       </div>
-      <LiftBars series={proof.liftSeries} />
+      <LiftBars lift={proof.medianLift} />
       <div className="pv-proof__meta">
         {proof.latest && (
           <span>

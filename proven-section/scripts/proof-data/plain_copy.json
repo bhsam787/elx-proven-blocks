@@ -2090,6 +2090,11 @@
   "title": "Added a \"why this fits your device\" note near Add to cart",
   "hypothesis": "Near Add to cart we explained in one line why the product fits the shopper's device, so they bought without fear of a wrong fit. It won the test."
  },
+ "TON-478": {
+  "title": "Added reassurance points with explainer tooltips to product cards on collection pages",
+  "hypothesis": "We added three short reassurance points to product cards on collection pages, each with a tooltip that explains it, so shoppers could check fit and guarantees at a glance. Revenue per visitor went up.",
+  "alsoFor": ["info-tooltips"]
+ },
  "TON-479": {
   "title": "Added explainer tooltips to the badges on collection pages",
   "hypothesis": "We added short tooltips explaining badges such as compatible, guarantee, delivery and returns, so shoppers understood them without leaving the page. It won the test."

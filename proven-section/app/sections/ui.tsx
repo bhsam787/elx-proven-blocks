@@ -403,15 +403,11 @@ const DESKTOP_SCREEN = { width: 340, height: 197 };
 /** The card's proof tile (design canvas option 1): eyebrow + wins/brands, big typical lift, one bar per winning test with revenue data.
  * Bar heights use a square-root scale so one outlier doesn't flatten the rest. */
 function CardProof({ proof }: { proof: Proof }) {
-  // Only the tests that raised revenue are drawn (user: no bars hanging below a zero line); the lift number still uses every test.
-  const series = proof.liftSeries.filter((value) => value > 0);
-  const max = Math.max(...series, 0.01);
-  // Square-root scale so one outlier doesn't flatten the rest; whole pixels so bars stay crisp.
-  const barHeight = (value: number) => Math.max(3, Math.round(Math.sqrt(value / max) * 40));
-  // At least 12 slots: short grey stubs in front fill a sparse chart (user). They are all the same height, so they read as filler, not tests.
-  const pad = Math.max(0, 12 - series.length);
-  const slots = series.length + pad;
-  const size = slots > 20 ? "xs" : slots > 12 ? "s" : "m";
+  // An illustrative climb, not one bar per test (user, 2026-12-24: show the revenue rising gradually): 12 bars rising
+  // smoothly from 4px. How high it ends follows the typical lift (user: cards must differ): 1% ends at ~15px, 10% or more
+  // at the full 40px (typical lifts run 1–26%). Whole pixels so bars stay crisp.
+  const top = 12 + 28 * Math.min(Math.max(proof.medianLift ?? 0, 0), 0.1) / 0.1;
+  const climb = Array.from({ length: 12 }, (_, index) => Math.round(4 + (top - 4) * Math.pow((index + 1) / 12, 1.4)));
   return (
     <div className="pv-kpi" title={proof.storeWins ? "From winning A/B tests: ours and those of stores using this app" : "From our winning A/B tests"}>
       <div className="pv-kpi__top">
@@ -434,17 +430,10 @@ function CardProof({ proof }: { proof: Proof }) {
             {proof.medianLift !== null ? "typical revenue lift" : proof.wins === 1 ? "A/B test won" : "A/B tests won"}
           </span>
         </div>
-        {series.length > 0 && (
-          <div
-            className={`pv-kpi__bars is-${size}`}
-            role="img"
-            aria-label={`Revenue lift of the ${series.length} ${series.length === 1 ? "test" : "tests"} that raised revenue, from ${pct(series[0])} to ${pct(series[series.length - 1])}`}
-          >
-            {Array.from({ length: pad }, (_, index) => (
-              <span key={`pad-${index}`} className="pv-kpi__bar is-pad" aria-hidden="true" />
-            ))}
-            {series.map((value, index) => (
-              <span key={index} className="pv-kpi__bar" style={{ height: barHeight(value) }} title={pct(value)} />
+        {proof.medianLift !== null && (
+          <div className="pv-kpi__bars is-m" aria-hidden="true">
+            {climb.map((height, index) => (
+              <span key={index} className="pv-kpi__bar" style={{ height }} />
             ))}
           </div>
         )}
