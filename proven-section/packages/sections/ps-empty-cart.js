@@ -67,7 +67,8 @@
   /** Picked products, else a collection's first available ones; previews use samples. */
   async function products({ s, ctx }, PS) {
     const samples = () => (window.PS_PREVIEW_DATA?.recommendations || []).map((item) => ({ ...item, one: true }));
-    if (PS.preview && !window.PS_DEMO) return samples();
+    // Previews answer picked products and collections too (also the static ones).
+    if (PS.preview && !handles(s).length && !s.collection) return samples();
     // Prices in the shopper's currency come from each product's .js.
     const product = (handle) => fetch(`${ctx.routes.products}/${encodeURIComponent(handle)}.js`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     let names = handles(s);
