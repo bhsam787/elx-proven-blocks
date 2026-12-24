@@ -2,6 +2,7 @@ import { testDeviceCode } from "../utils/testDevice";
 import { ALL_ON, cleanDevices } from "../utils/sectionDevices";
 import { sectionDevicesOf, setSectionDevices } from "./section-devices.server";
 import { recordSectionTests } from "./test-results.server";
+import { activePlan, liveWidgetIds } from "./plan-state.server";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import type { Prisma, Widget } from "@prisma/client";
 import prisma from "../db.server";
@@ -350,14 +351,22 @@ async function migrateEuroCopy<
   );
 }
 
-/** Writes every widget to the storefront (app-data metafield). */
+/**
+ * Writes the sections to the storefront (app-data metafield). On the Free plan only the
+ * picked ones; the others are listed as drafts (`x`), so the theme editor can say why the
+ * block is empty.
+ */
 export async function publishWidgets(admin: AdminApiContext, shopId: string) {
-  const [rawWidgets, cssRows, ownerId] = await Promise.all([
+  const [allWidgets, cssRows, ownerId, picked, { limits }] = await Promise.all([
     prisma.widget.findMany({ where: { shopId } }),
     prisma.$queryRaw<{ id: string; customCss: string; testMode: boolean; testSplit: number; testDevice: string; devices: string }[]>`
       SELECT "id", "customCss", "testMode", "testSplit", "testDevice", "devices" FROM "Widget" WHERE "shopId" = ${shopId}`,
     installationId(admin, shopId),
+    liveWidgetIds(shopId),
+    activePlan(shopId),
   ]);
+  const rawWidgets = picked ? allWidgets.filter((widget) => picked.has(widget.id)) : allWidgets;
+  const drafts = Object.fromEntries(allWidgets.filter((widget) => !rawWidgets.includes(widget)).map((widget) => [widget.code, { type: widget.type, x: 1 }]));
   const widgets = await migrateEuroCopy(rawWidgets);
   const cssById = Object.fromEntries(cssRows.map((row) => [row.id, row.customCss ?? ""]));
   const testSplitById = Object.fromEntries(
@@ -374,7 +383,7 @@ export async function publishWidgets(admin: AdminApiContext, shopId: string) {
     testDeviceById,
     Object.fromEntries(cssRows.map((row) => [row.id, cleanDevices(row.devices)])),
   );
-  await setAppMetafield(admin, ownerId, KEY, JSON.stringify({ ...compiled, ...(tz ? { tz } : {}) }));
+  await setAppMetafield(admin, ownerId, KEY, JSON.stringify({ ...compiled, widgets: { ...drafts, ...compiled.widgets }, ...(tz ? { tz } : {}) }));
   // Product content is the section's settings + each product's changes: it follows
   // every save of the section. Hash checks keep unchanged products untouched.
   const { publishProductContent } = await import("./product-content.server");
@@ -386,7 +395,7 @@ export async function publishWidgets(admin: AdminApiContext, shopId: string) {
   const { syncSectionOffers } = await import("./bundles.server");
   const { isOfferType } = await import("./section-offers.server");
   const sources = [...widgets]
-    .filter((w) => isOfferType(w.type) && compiled.widgets[w.code])
+    .filter((w) => limits.offerDiscounts && isOfferType(w.type) && compiled.widgets[w.code])
     .sort((a, b) => +new Date(b.updatedAt) - +new Date(a.updatedAt))
     .map((w) => ({ code: w.code, type: w.type, s: compiled.widgets[w.code].s }));
   await syncSectionOffers(admin, shopId, sources);

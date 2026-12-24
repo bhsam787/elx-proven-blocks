@@ -45,6 +45,12 @@
 .pm-plan {
   height: 100%;
 }
+/* The plan we recommend: an orange rim around the Polaris card. */
+.pm-plan.is-focus {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fcf5f3 0%, #ffffff 70%);
+  box-shadow: 0 0 0 2px #fc4c02, 0 14px 30px -18px rgba(252, 76, 2, 0.45);
+}
 .pm-plan__price {
   display: flex;
   align-items: baseline;
@@ -112,3 +118,24 @@
 .pv-help-anchor {
   scroll-margin-top: 16px;
 }
+
+/* Free plan: the 3 places, the rule, and choosing which section to replace (components/Plan.tsx) */
+.pm-slots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.pm-slot { display: flex; gap: 12px; align-items: flex-start; min-width: 0; padding: 12px; border: 1px solid #e3e3e3; border-radius: 12px; background: #fff; }
+.pm-slot > div { min-width: 0; display: grid; gap: 2px; }
+.pm-slot a, .pm-slot b { overflow-wrap: anywhere; font-weight: 600; color: #303030; }
+.pm-slot small { color: #616161; font-size: 12px; line-height: 1.4; }
+.pm-slot__n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; background: #29845a; color: #fff; }
+.pm-slot.is-empty { border-style: dashed; background: #f7f7f7; }
+.pm-slot.is-empty .pm-slot__n, .pm-slot.is-gone .pm-slot__n { background: #e3e3e3; color: #616161; }
+.pm-rulesbox summary { cursor: pointer; font-weight: 600; color: #303030; }
+.pm-rules { margin: 12px 0 0; padding-inline-start: 20px; display: grid; gap: 8px; color: #616161; line-height: 1.5; }
+.pm-rules b { color: #303030; }
+.pm-pick { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pm-pick label { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid #e3e3e3; border-radius: 12px; cursor: pointer; }
+.pm-pick label:has(input:checked) { border-color: #303030; box-shadow: inset 0 0 0 1px #303030; }
+.pm-pick label.is-locked { cursor: default; background: #f7f7f7; }
+.pm-pick input { margin: 3px 0 0; accent-color: #303030; }
+.pm-pick span { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.pm-pick small { color: #616161; font-size: 12px; }
+.pm-billing { max-width: 340px; }

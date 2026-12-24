@@ -23,6 +23,7 @@ import { Step, Steps, stepStates } from "../components/Steps";
 import { Ago } from "../cart/Ago";
 import { PolarisField } from "../widgets/SettingsForm";
 import { scrollToEl } from "../utils/scroll";
+import { PlanNote } from "../components/Plan";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -478,6 +479,9 @@ export default function CartHome() {
           </div>
         </section>
 
+        <PlanNote allows={(limits) => limits.cartDrawer} heading={(name) => `A live cart drawer starts on ${name}`}>
+          Design and preview your drawer here and save it. To use it on your store instead of your theme&apos;s cart, upgrade.
+        </PlanNote>
         <StatusCard data={data} onTemplates={toTemplates} />
         {data.drawers.length > 0 && (
           <DrawersTable

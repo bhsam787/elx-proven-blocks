@@ -23,6 +23,7 @@ import { clipToPhone, DevicePreview, sectionBox } from "../components/DevicePrev
 import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } from "../components/ElxGuide";
 import { PreviewLanguageNote, PreviewLanguageSelect, usePreviewLanguage } from "../components/PreviewLanguage";
 import { lineFor, lineForSetting } from "../components/guideLine";
+import { PlanNote, isPicked, useMakeLive, usePlan } from "../components/Plan";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss, itemNoun, partKind, partLabel, uniqueLabels, type Design, type StyleKey } from "../widgets/design";
@@ -174,6 +175,11 @@ export default function WidgetEditor() {
   const [params] = useSearchParams();
   const save = useFetcher<typeof action>();
   const render = useFetcher<{ html: string | null }>();
+
+  // Free plan: a section that isn't one of the 3 picks is a draft (saved, not on the store).
+  const plan = usePlan();
+  const draft = !isPicked(plan, widget.id);
+  const makeLive = useMakeLive();
 
   const [name, setName] = useState(widget.name);
   const [settings, setSettingsState] = useState<Settings>(widget.settings);
@@ -653,7 +659,7 @@ export default function WidgetEditor() {
         const then = pendingOpen.current;
         pendingOpen.current = null;
         then();
-      } else shopify.toast.show("Saved. Your store is up to date.");
+      } else shopify.toast.show(draft ? "Saved as a draft. Click “Make it live” to show it on your store." : "Saved. Your store is up to date.");
     } else {
       pendingCss.current = false;
       pendingAb.current = false;
@@ -664,7 +670,9 @@ export default function WidgetEditor() {
   }, [save.state, save.data]);
 
   useEffect(() => {
-    if (params.get("new")) shopify.toast.show("Section created with the defaults that won");
+    if (params.get("new")) shopify.toast.show(draft ? "Draft created. Make it yours, then click “Make it live”." : "Section created with the defaults that won");
+    // Only when it was just created, not when the plan changes later.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params]);
 
   // Leaving with unsaved changes asks first.
@@ -799,6 +807,9 @@ export default function WidgetEditor() {
     [defs, translatable, settings],
   );
 
+  /** Free plan: saves first, so what goes live is what the merchant sees. */
+  const goLive = () => saveThen(() => makeLive.open({ id: widget.id, name: name || "This section" }));
+
   /** Re-read the store and its theme, then re-render the preview ("Refresh from my store"). */
   const refreshPreview = () => renderPreview(true);
 
@@ -828,6 +839,7 @@ export default function WidgetEditor() {
             </div>
             <s-stack direction="inline" gap="small-200" alignItems="center">
               {section?.name && <s-badge>{section.name}</s-badge>}
+              {plan.slots && (draft ? <s-badge tone="info">Draft, not on your store</s-badge> : <s-badge tone="success">1 of your 3 free sections</s-badge>)}
               {proof.wins > 0 && (
                 <Link to={`/app/library/${widget.type}`} className="pve-badgelink">
                   <s-badge tone="success" icon="reward">
@@ -868,7 +880,11 @@ export default function WidgetEditor() {
             <s-button variant="tertiary" icon="external" href={storeUrl} target="_blank" accessibilityLabel="View store: opens your store in a new tab">
               View store
             </s-button>
-            {addUrl && <AddToThemeLink code={widget.code} href={addUrl} />}
+            {draft ? (
+              <s-button onClick={goLive}>Make it live</s-button>
+            ) : (
+              addUrl && <AddToThemeLink code={widget.code} href={addUrl} />
+            )}
             <s-button variant="primary" disabled={!dirty || saving || undefined} loading={saving || undefined} onClick={doSave} accessibilityLabel="Save (⌘S)">
               Save
             </s-button>
@@ -910,7 +926,14 @@ export default function WidgetEditor() {
                 </s-banner>
               </div>
             )}
-            {NEEDS_DISCOUNT.has(widget.type) && data.discountReady === false && (
+            {NEEDS_DISCOUNT.has(widget.type) && !plan.limits.offerDiscounts && (
+              <div style={{ marginBlockEnd: 12 }}>
+                <PlanNote allows={(limits) => limits.offerDiscounts} heading={(name) => `The checkout discount is on ${name}`}>
+                  This section shows the offer, but shoppers pay full price until a discount exists. On your plan, create the matching discount in Shopify yourself (Discounts), or upgrade and the app does it for you.
+                </PlanNote>
+              </div>
+            )}
+            {NEEDS_DISCOUNT.has(widget.type) && plan.limits.offerDiscounts && data.discountReady === false && (
               <div style={{ marginBlockEnd: 12 }}>
                 <s-banner tone="warning" heading="Approve the discounts permission">
                   <s-paragraph>
@@ -919,7 +942,7 @@ export default function WidgetEditor() {
                 </s-banner>
               </div>
             )}
-            {NEEDS_DISCOUNT.has(widget.type) && data.discountReady !== false && (
+            {NEEDS_DISCOUNT.has(widget.type) && plan.limits.offerDiscounts && data.discountReady !== false && (
               <div style={{ marginBlockEnd: 12 }}>
                 <s-banner tone="info" heading="The discount is applied at checkout for you">
                   <s-paragraph>
@@ -966,6 +989,7 @@ export default function WidgetEditor() {
                 madeFor={section?.page}
                 code={widget.code}
                 themeLinks={data.themeLinks}
+                onMakeLive={draft ? goLive : undefined}
                 deviceSwitches={{ id: widget.id, name: widget.name, ...data.devices }}
                 onChange={(next: Placement, label: string) => {
                   setSettings((current) => {
@@ -1234,6 +1258,7 @@ export default function WidgetEditor() {
           Keep editing
         </s-button>
       </s-modal>
+      {makeLive.modal}
       <ui-modal id="css-studio" variant="max">
         <ui-title-bar title="Custom CSS"></ui-title-bar>
       </ui-modal>
@@ -1243,7 +1268,7 @@ export default function WidgetEditor() {
 
 /** Live preview renders (the preview API) don't change this page's data. */
 export const shouldRevalidate: ShouldRevalidateFunction = ({ formAction, json, defaultShouldRevalidate }) => {
-  if (formAction?.startsWith("/app/api/preview")) return false;
+  if (formAction?.startsWith("/app/api/preview") || formAction?.startsWith("/app/api/plan")) return false;
   // A save keeps the editor's own state: nothing to reload.
   if ((json as { intent?: string } | undefined)?.intent === "save") return false;
   return defaultShouldRevalidate;

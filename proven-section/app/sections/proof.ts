@@ -15,7 +15,8 @@ export interface Proof {
   fullWins: number;
   brands: number;
   industries: string[];
-  recentWins: number;
+  /** Start dates of the winning tests (YYYY-MM-DD), newest first; a few tests have no known date. */
+  winDates: string[];
   measured: number;
   medianLift: number | null;
   bestLift: number | null;
@@ -57,7 +58,7 @@ const EMPTY: Proof = {
   fullWins: 0,
   brands: 0,
   industries: [],
-  recentWins: 0,
+  winDates: [],
   measured: 0,
   medianLift: null,
   bestLift: null,
@@ -83,20 +84,30 @@ export function proofFor(id: string): Proof {
 
 export interface LibraryEntry extends SectionDef {
   proof: Proof;
-  /** Ranks "trending": recent wins weigh most, then breadth and lift. */
+  /** Ranks "trending": see `heatOf`. */
   trendScore: number;
   trending: boolean;
+}
+
+/** A win counts half as much every 9 months. */
+const HALF_LIFE_DAYS = 270;
+/**
+ * How much a section is winning lately: every winning test counts, newer ones more. It is
+ * worked out today, not when the data was built, so the order moves as time passes and as
+ * new test results come in.
+ */
+export function heatOf(proof: Pick<Proof, "winDates">, now = new Date()) {
+  return proof.winDates.reduce((sum, date) => sum + 0.5 ** (Math.max(0, now.getTime() - Date.parse(date)) / 864e5 / HALF_LIFE_DAYS), 0);
 }
 
 /** Every proven section with its proof, trending ones flagged (top 4). Popular sections live on their own page. */
 export function libraryEntries(proofOf: (id: string) => Proof = proofFor): LibraryEntry[] {
   const scored = SECTIONS.filter((section) => !isPopular(section) && !isRetired(section.id)).map((section) => {
     const proof = proofOf(section.id);
-    const trendScore =
-      proof.recentWins * 3 + proof.brands * 1.5 + (proof.medianLift ?? 0) * 100;
-    return { ...section, proof, trendScore, trending: false };
+    return { ...section, proof, trendScore: heatOf(proof), trending: false };
   });
-  const top = [...scored]
+  const top = scored
+    .filter((entry) => !isEarlyEvidence(entry.proof))
     .sort((a, b) => b.trendScore - a.trendScore)
     .slice(0, 4)
     .map((entry) => entry.id);

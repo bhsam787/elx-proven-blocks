@@ -5,6 +5,7 @@ import {
   MAX_BODY_BYTES,
   rateLimited,
 } from "../services/analytics-ingest.server";
+import { planSoon } from "../services/plan.server";
 
 /**
  * Public endpoint for the ELX web pixel (extensions/proven-pixel): no admin
@@ -53,6 +54,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   try {
     const result = await ingestEvents(body);
+    if (result.ok) planSoon(String((body as { shop?: unknown }).shop ?? "").toLowerCase());
     return reply(result.status);
   } catch (error) {
     console.error("Analytics events failed", error instanceof Error ? error.message : error);

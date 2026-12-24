@@ -7,6 +7,8 @@ import { rateLimited, recentSupport, submitSupport, supportInbox, validateSuppor
 import { SUPPORT_TOPICS } from "../services/support-topics";
 import { PageHero } from "../components/PageHero";
 import { timeAgo } from "../utils/time";
+import { FREE_SECTIONS } from "../plans";
+import { SWAP_DAYS } from "../utils/freeSlots";
 import { scrollToEl } from "../utils/scroll";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
@@ -99,9 +101,29 @@ const MORE = [
   },
 ];
 
-const FAQ_GROUPS = ["Setting up", "Customizing", "Results and A/B tests", "Cart drawer and bundles"] as const;
+const FAQ_GROUPS = ["Plans", "Setting up", "Customizing", "Results and A/B tests", "Cart drawer and bundles"] as const;
 
 const FAQ: { group: (typeof FAQ_GROUPS)[number]; q: string; a: string }[] = [
+  {
+    group: "Plans",
+    q: `How do the ${FREE_SECTIONS} free sections work?`,
+    a: `On the Free plan any ${FREE_SECTIONS} sections can be live, picked from the whole library, for as long as you like. Open a section and click “Make it live”. For the first 24 hours you can put another section in its place. After that you can swap 1 section every ${SWAP_DAYS} days. Editing a live section never counts as a swap.`,
+  },
+  {
+    group: "Plans",
+    q: "How do I swap one of my free sections?",
+    a: "Open the section you want on your store and click “Make it live”. Choose which live section it replaces. The replaced one goes off your store and stays saved as a draft. My sections shows when your next swap is.",
+  },
+  {
+    group: "Plans",
+    q: "I deleted a free section. Can I add another one?",
+    a: `Its place stays used. In its first 24 hours you can fill it with another section right away; after that, filling it uses your swap (1 every ${SWAP_DAYS} days). On Growth every section can be live.`,
+  },
+  {
+    group: "Plans",
+    q: "How do I upgrade, downgrade or cancel?",
+    a: "Open Pricing and click the button under the plan you want, also to go back to Free. You confirm on Shopify's plan page. Upgrades start right away; a cheaper plan starts when the period you paid for ends. Nothing you made is deleted.",
+  },
   {
     group: "Setting up",
     q: "I added the block but it shows a message instead of my section",

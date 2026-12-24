@@ -19,6 +19,7 @@ import { PageHero } from "../components/PageHero";
 import { useActiveBlocks } from "../components/useActiveBlocks";
 import { EVERYWHERE, sectionDevicesOf, type SectionDevices } from "../services/section-devices.server";
 import { DeviceSwitches } from "../components/DeviceSwitches";
+import { FreeSlotsCard, isPicked, useMakeLive, usePlan } from "../components/Plan";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import type { Settings } from "../widgets/registry";
 import { PLACE_KEY, tagsOf } from "../widgets/placement";
@@ -295,6 +296,9 @@ export default function Widgets() {
   };
   const fetcher = useFetcher<typeof action>();
   const blocks = useActiveBlocks();
+  // Free plan: only the 3 picked sections are on the store, the others are drafts.
+  const plan = usePlan();
+  const makeLive = useMakeLive();
   const [deleting, setDeleting] = useState<(typeof widgets)[number] | null>(null);
   const modal = useRef<HTMLElementTagNameMap["s-modal"]>(null);
 
@@ -356,7 +360,9 @@ export default function Widgets() {
                           </s-stack>
                         </s-table-cell>
                         <s-table-cell>
-                          {views > 0 ? (
+                          {!isPicked(plan, widget.id) ? (
+                            <s-badge>Draft</s-badge>
+                          ) : views > 0 ? (
                             <s-badge tone="success" icon="eye-check-mark">
                               Live
                             </s-badge>
@@ -385,7 +391,11 @@ export default function Widgets() {
                         </s-table-cell>
                         <s-table-cell>
                           <s-stack direction="inline" gap="small-200" alignItems="center" justifyContent="end">
-                            {widget.addUrl && <AddToThemeLink code={widget.code} href={widget.addUrl} />}
+                            {!isPicked(plan, widget.id) ? (
+                              <s-button onClick={() => makeLive.open(widget)}>Make it live</s-button>
+                            ) : (
+                              widget.addUrl && <AddToThemeLink code={widget.code} href={widget.addUrl} />
+                            )}
                             <s-button
                               variant="tertiary"
                               icon="menu-horizontal"
@@ -487,10 +497,13 @@ export default function Widgets() {
                     <strong>The ELX Proven Section block isn&apos;t on your live theme yet.</strong>{" "}
                   </>
                 ))}
-              Every section shows through one theme block, “ELX Proven Section”. Click <strong>Add to theme</strong>: we
+              Every section shows through one theme block, “ELX Proven Section”.{" "}
+              {plan.slots && <>Make a section live first. </>}
+              Click <strong>Add to theme</strong>: we
               copy the section&apos;s ID and open your theme editor with the block added. Paste the ID into the block and
               save. Add the block once per section you want to show.
             </s-banner>
+            <FreeSlotsCard />
             {/* One row like the Library: search | type | status | sort (labels for screen readers only),
                 then the result line with Clear filters. */}
             <s-section accessibilityLabel="Find a section">
@@ -583,6 +596,11 @@ export default function Widgets() {
           ELX Proven Section blocks with the ID {deleting?.code} will show nothing on your store. You can&apos;t undo
           this.
         </s-paragraph>
+        {plan.slots && deleting && isPicked(plan, deleting.id) && (
+          <s-paragraph>
+            It is one of your 3 free sections. Its place stays used after deleting: putting another section there counts as your swap (free in the first 24 hours). To change it, open the other section and click “Make it live” instead.
+          </s-paragraph>
+        )}
         <s-button
           slot="primary-action"
           variant="primary"
@@ -596,6 +614,7 @@ export default function Widgets() {
           Cancel
         </s-button>
       </s-modal>
+      {makeLive.modal}
       <s-modal id="tag-widget" heading={tagging ? `Tags for “${tagging.name}”` : "Tags"} ref={tagModal}>
         <s-stack gap="base">
           <s-paragraph color="subdued">Your own labels to filter and group sections. Shoppers never see them.</s-paragraph>

@@ -2,12 +2,13 @@ import type { ReactNode } from "react";
 import type { HeadersFunction, LoaderFunctionArgs } from "react-router";
 import { isRouteErrorResponse, Link, useLoaderData, useNavigation, useRouteError, useSearchParams } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
+import { activePlan } from "../services/plan-state.server";
 import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import {
   getAnalyticsSummary,
   getBeforeAfter,
-  isRange,
+  rangeFor,
   sampleAnalyticsSummary,
   sampleBeforeAfter,
   type AnalyticsSummary,
@@ -17,8 +18,8 @@ import {
 } from "../services/analytics.server";
 import { sampleDeviceReport } from "../services/analytics.server";
 import { sectionDevices } from "../services/device-stats.server";
-import { deviceFilterOf, type DeviceReport } from "../utils/device";
-import { DeviceCard, DevicePicker } from "../components/DeviceReport";
+import { NO_DEVICES, deviceFilterOf, type DeviceReport } from "../utils/device";
+import { DeviceCard, DevicePicker, RangePicker } from "../components/DeviceReport";
 import { findSection } from "../sections/catalog";
 import { Icon } from "../components/Icon";
 import {
@@ -48,9 +49,9 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const widget = shop.widgets.find((w) => w.id === params.widgetId);
   if (!widget) throw new Response("Section not found", { status: 404 });
   const search = new URL(request.url).searchParams;
-  const raw = search.get("range");
-  const range: Range = isRange(raw) ? raw : "30d";
-  const device = deviceFilterOf(search.get("device"));
+  const { limits } = await activePlan(shop.id);
+  const range: Range = rangeFor(search.get("range"), limits.analyticsDays);
+  const device = limits.deviceReport ? deviceFilterOf(search.get("device")) : "all";
   const section = findSection(widget.type);
   const info = {
     id: widget.id,
@@ -77,7 +78,9 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     beforeAfter = await getBeforeAfter(shop.id, widget.code, device).catch(() => null);
   }
   const stats = summary?.widgets.find((w) => w.id === widget.id) ?? null;
-  const devices: DeviceReport | null = example
+  const devices: DeviceReport | null = !limits.deviceReport
+    ? NO_DEVICES
+    : example
     ? sampleDeviceReport(range, [info])
     : await sectionDevices(shop.id, RANGES.find((item) => item.id === range)?.days ?? 30, widget.code).catch(() => null);
   return {
@@ -129,19 +132,7 @@ export default function SectionAnalytics() {
           </div>
           <div className="pv-an-bar__tools">
           <DevicePicker device={device} href={href} />
-          <nav className="pv-an-range" aria-label="Period">
-            {RANGES.map((item) => (
-              <Link
-                key={item.id}
-                to={href({ range: item.id === "30d" ? null : item.id })}
-                className={item.id === range ? "is-on" : undefined}
-                aria-current={item.id === range ? "true" : undefined}
-                preventScrollReset
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <RangePicker range={range} href={href} />
           </div>
         </div>
 

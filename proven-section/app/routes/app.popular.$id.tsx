@@ -20,11 +20,11 @@ import { researchFor, storeWinsText } from "../sections/research";
 import {
   ClassicLevelChip as LevelChip,
   ClassicResearchPanel as ResearchPanel,
-  ClassicTierChip as TierChip,
 } from "../sections/ui-classic";
 import { DevicePreview } from "../components/DevicePreview";
 import { Icon } from "../components/Icon";
 import { ElxBotTip } from "../components/PageHero";
+import { DraftStep } from "../components/Plan";
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const section = findSection(params.id ?? "");
@@ -119,7 +119,6 @@ export default function PopularSection() {
                   </span>
                   <span className="pv-chip">{pagesText(section)}</span>
                   <span className="pv-chip">{goalLabel(section.goal)}</span>
-                  <TierChip tier={section.tier} />
                 </div>
                 <h2 className="pv-intro__title">{research.hook}</h2>
                 <p className="pv-intro__pitch">{section.pitch}</p>
@@ -265,7 +264,7 @@ export default function PopularSection() {
                 </section>
               )}
               <section className="pv-panel">
-                <h2 className="pv-panel__title">Live in three steps</h2>
+                <h2 className="pv-panel__title">Live in a few steps</h2>
                 <ol className="pv-steps">
                   <li>
                     Click Add to my store: we fill it in with research-minded
@@ -276,6 +275,7 @@ export default function PopularSection() {
                       {step} in the editor, with a live preview
                     </li>
                   ))}
+                  <DraftStep />
                   <li>
                     Click Add to theme: we copy its ID, you paste it into the
                     ELX Proven Section block and save

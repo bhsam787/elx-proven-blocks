@@ -83,7 +83,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
 type Sort = "trending" | "lift" | "wins";
 
-/** The two quick lists that share the bar (V2 design). Free plan / In use still work as ?list= links. */
+/** The two quick lists that share the bar (V2 design). In use still works as a ?list= link. */
 const BAR_LISTS = [
   { id: "trending", label: "Trending", icon: BAR_ICONS.trending },
   { id: "saved", label: "Saved", icon: BAR_ICONS.saved },
@@ -134,13 +134,11 @@ export default function Library() {
     !id ||
     (id === "trending"
       ? entry.trending
-      : id === "free"
-        ? entry.tier === "FREE"
-        : id === "in-use"
-          ? (inUse[entry.id] ?? 0) > 0
-          : id === "saved"
-            ? savedSet.has(entry.id)
-            : true);
+      : id === "in-use"
+        ? (inUse[entry.id] ?? 0) > 0
+        : id === "saved"
+          ? savedSet.has(entry.id)
+          : true);
 
   const terms = useMemo(() => searchTerms(query), [query]);
   const shown = useMemo(() => {

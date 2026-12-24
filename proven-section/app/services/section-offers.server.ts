@@ -3,6 +3,7 @@ import prisma from "../db.server";
 import type { FnOffer } from "../../packages/bundle-core/src/types";
 import type { Settings } from "../widgets/registry";
 import { compileWidgets } from "./widgets.server";
+import { activePlan } from "./plan-state.server";
 
 /**
  * Section offers: store sections that promise money off, priced by the app's
@@ -113,6 +114,7 @@ export async function buildSectionOffers(admin: AdminApiContext, sources: OfferS
 
 /** The published offer widgets of a shop (newest first), compiled like the storefront metafield. */
 export async function offerSourcesOf(shopId: string): Promise<OfferSource[]> {
+  if (!(await activePlan(shopId)).limits.offerDiscounts) return [];
   const widgets = await prisma.widget.findMany({
     where: { shopId, type: { in: [...OFFER_TYPES] } },
     orderBy: { updatedAt: "desc" },

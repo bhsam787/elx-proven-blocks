@@ -37,6 +37,7 @@ import type { StatDay } from "../bundles/stats";
 import { bundlePartClass, bundlePartInfo, bundleStyleCss, withoutStyle } from "../bundles/style";
 import type { DesignPart, DesignScope } from "../widgets/DesignPanel";
 import { scopeCss } from "../../packages/bundle-renderer/src/dom";
+import { PlanNote } from "../components/Plan";
 
 const COLLECTIONS = `#graphql
   query BundleCollections($ids: [ID!]!) { nodes(ids: $ids) { ... on Collection { id title } } }
@@ -726,6 +727,9 @@ export default function BundleEditor() {
 
           <div className="pve-body" ref={body}>
             <div className="pve-settings">
+              <PlanNote allows={(limits) => limits.liveBundles > 0} heading={(name) => `Live bundles start on ${name}`}>
+                Build and preview any bundle here and save it. To sell it on your store with the discount at checkout, upgrade.
+              </PlanNote>
               <EditorTabs
                 label="Editor"
                 value={tab}

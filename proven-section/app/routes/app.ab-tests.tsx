@@ -4,6 +4,7 @@ import type { ActionFunctionArgs, HeadersFunction, LoaderFunctionArgs } from "re
 import { isRouteErrorResponse, Link, useFetcher, useLoaderData, useNavigate, useRouteError, useSearchParams } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
+import { liveWidgetIds, refusal } from "../services/plan-state.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { publishWidgets } from "../services/widgets.server";
 import { EVERYWHERE, sectionDevicesOf, setSectionDevices } from "../services/section-devices.server";
@@ -31,6 +32,7 @@ import {
   verdictOf,
 } from "../components/analytics-ui-classic";
 import { scrollToEl } from "../utils/scroll";
+import { PlanNote } from "../components/Plan";
 
 /** Old-main look: scopes p-analytics-classic.css (s-page types have no className). */
 const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
@@ -86,6 +88,13 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   if (form.get("intent") !== "test" || !shop.widgets.some((widget) => widget.id === id))
     return { ok: false as const, error: "That section wasn't found." };
   const widget = shop.widgets.find((item) => item.id === id)!;
+  if (on && !widget.testMode) {
+    const running = shop.widgets.filter((item) => item.testMode).length;
+    const refused = await refusal(admin, shop.id, running ? "More than one A/B test at a time is" : "A/B tests are", ({ sectionTests }) => sectionTests === null || running < sectionTests);
+    if (refused) return { ok: false as const, error: refused };
+    const live = await liveWidgetIds(shop.id);
+    if (live && !live.has(id)) return { ok: false as const, error: "This section is a draft. Make it live first." };
+  }
   // The result only counts for the tested devices, so only those are switched on or off at the end.
   let devices = EVERYWHERE.on;
   try {
@@ -344,6 +353,10 @@ export default function AbTests() {
             Something went wrong on our side. Reload the page in a minute; your data is safe.
           </s-banner>
         )}
+
+        <PlanNote allows={(limits) => limits.sectionTests !== 0} heading={(name) => `A/B tests start on ${name}`}>
+          Show a section to half your shoppers and hide it from the rest, and see if it really sells more. Tests you ran before keep their results here.
+        </PlanNote>
 
         <BundleTests data={bundles} />
 

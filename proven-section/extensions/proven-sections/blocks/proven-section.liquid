@@ -135,7 +135,7 @@ endcase
 {%- elsif ps_hint -%}
 {%- render 'ps-paste', code: ps_hint -%}
 {%- elsif request.design_mode -%}
-{%- render 'ps-missing', code: ps_code -%}
+{%- render 'ps-missing', code: ps_code, draft: ps_widget.x -%}
 {%- endif -%}
 {% schema %}
 {"name":"ELX Proven Section","target":"section","stylesheet":"ps-base.css","settings":[{"type":"text","id":"widget_id","label":"Section ID","placeholder":"e.g. DLV-4K2P","info":"Paste the section ID from the ELX - Proven Section app (My sections). All settings are edited in the app."}]}

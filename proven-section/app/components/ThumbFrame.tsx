@@ -18,12 +18,16 @@ const PAGE_CSS = "body,body.is-demo{justify-content:flex-start!important}body>ma
  * little to fill the card, so text stays readable. Shoppers' interactions
  * work: tabs, swatches, Add to cart (demo cart), scrolling.
  */
+/** `fit` never draws a section smaller than this share of its normal size (unreadable); taller ones are cut off below. */
+const MIN_FIT = 0.65;
+
 export function ThumbFrame({
   html,
   title,
   width = 420,
   height = 300,
   hug = true,
+  fit = false,
   lazy = true,
   focus = false,
 }: {
@@ -33,6 +37,8 @@ export function ThumbFrame({
   height?: number;
   /** The white box shrinks to the section's height (cards); off: it fills `height` (full preview). */
   hug?: boolean;
+  /** With `hug`: a section taller than `height` is drawn smaller instead of being cut off. */
+  fit?: boolean;
   lazy?: boolean;
   /** Scroll the page so the highlighted section (.ps-highlight) sits in the middle. */
   focus?: boolean;
@@ -90,7 +96,8 @@ export function ThumbFrame({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const box = hug && content ? Math.min(height, Math.ceil(content * scale)) : height;
+  const shown = fit && hug && content ? Math.min(scale, Math.max(scale * MIN_FIT, height / content)) : scale;
+  const box = hug && content ? Math.min(height, Math.ceil(content * shown)) : height;
   return (
     <div className="pv-thumbstage" style={{ height }}>
       <div ref={wrap} className="pv-thumbframe" style={{ height: box }}>
@@ -100,7 +107,7 @@ export function ThumbFrame({
           srcDoc={html}
           loading={lazy ? "lazy" : undefined}
           onLoad={prepare}
-          style={{ width, height: box / scale, transform: `scale(${scale})` }}
+          style={{ width, height: box / shown, transform: `scale(${shown})`, marginInlineStart: shown < scale ? `${((scale - shown) * width) / 2}px` : undefined }}
         />
       </div>
     </div>

@@ -28,8 +28,7 @@ model Session {
   refreshTokenExpires DateTime?
 }
 
-/// FREE: the starter sections. GROWTH: the whole library. SCALE: plus
-/// analytics and testing (coming). Billing isn't wired up yet.
+/// Unused since 2026-12-24: plans live in ShopPlan (per app) and app/plans.ts.
 enum Plan {
   FREE
   GROWTH
@@ -65,6 +64,8 @@ model Shop {
   productContents         ProductContent[]
   productContentPublished ProductContentPublish[]
   testResults             StoreTestResult[]
+  plans                   ShopPlan[]
+  freeSlots               FreeSlot[]
 }
 
 /// A configured section the merchant made in the app. The theme block shows
@@ -426,4 +427,59 @@ model StoreTestResult {
 
   @@unique([shopId, kind, refId, startedAt])
   @@index([kind, isTestStore])
+}
+
+/// The shop's plan in one app (a dev copy of the app on the same store has its own
+/// subscription). Shopify is the source of truth; this is what it said last.
+/// Read and written with raw SQL in plan.server.ts.
+model ShopPlan {
+  id            String    @id @default(cuid())
+  shopId        String
+  shop          Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  /// The app's client id.
+  appKey        String
+  /// free | growth | pro
+  plan          String    @default("free")
+  /// MONTHLY | YEARLY…, as Shopify says it.
+  billingPeriod String?
+  trialEndsAt   DateTime?
+  /// End of the paid period (a waiting downgrade or cancellation starts then).
+  endsAt        DateTime?
+  /// The plan that starts at `endsAt`, when a change is waiting.
+  nextPlan      String?
+  /// Its billing period (yearly → monthly also waits).
+  nextPeriod    String?
+  /// The subscription was cancelled (e.g. by an uninstall): it ends at `endsAt` unless a plan is approved again.
+  cancelled     Boolean   @default(false)
+  checkedAt     DateTime?
+  /// Development stores while billing isn't connected: try the app as this plan.
+  testPlan      String?
+  /// The plan the store was last brought in line with (see settlePlan).
+  settledPlan   String?
+  /// What a move to a smaller plan switched off: { drawer?, bundles? }. Put back when the plan allows it again.
+  pausedByPlan  Json?
+  /// Free plan: when a live section was last swapped (1 per 30 days).
+  lastSwapAt    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now())
+
+  @@unique([shopId, appKey])
+}
+
+/// Free plan: one of the 3 sections that may be live. A slot stays taken when its
+/// section is deleted (widgetId then points nowhere), see app/utils/freeSlots.ts.
+model FreeSlot {
+  id         String   @id @default(cuid())
+  shopId     String
+  shop       Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  appKey     String
+  /// 1, 2 or 3
+  slot       Int
+  widgetId   String
+  widgetName String
+  filledAt   DateTime @default(now())
+  /// Until then the section can be changed without using the monthly swap.
+  graceUntil DateTime
+
+  @@unique([shopId, appKey, slot])
 }

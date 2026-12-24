@@ -26,6 +26,8 @@ export interface DeviceReport {
   /** First day devices were tracked on this store, or null. */
   since: string | null;
 }
+/** Plans without the device report. */
+export const NO_DEVICES: DeviceReport = { rows: [], since: null };
 /** One A/B test group on one device. */
 export interface DeviceGroup {
   visitors: number;

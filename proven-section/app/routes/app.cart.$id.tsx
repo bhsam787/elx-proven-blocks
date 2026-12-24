@@ -32,6 +32,7 @@ import { FilesContext, HighlightContext } from "../cart/fields";
 import { fileScopes } from "../cart/files.server";
 import { EditorTabs } from "../components/EditorTabs";
 import { PolarisField, PolarisSwitch, Segmented } from "../widgets/SettingsForm";
+import { PlanNote } from "../components/Plan";
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -586,6 +587,9 @@ export default function CartEditor() {
 
           <div className="pve-body" ref={body}>
             <div className="pve-settings">
+              <PlanNote allows={(limits) => limits.cartDrawer} heading={(name) => `A live cart drawer starts on ${name}`}>
+                Design and preview your drawer here and save it. To use it on your store instead of your theme&apos;s cart, upgrade.
+              </PlanNote>
               <EditorTabs
                 label="Editor"
                 value={tab}

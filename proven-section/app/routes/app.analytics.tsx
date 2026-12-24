@@ -10,18 +10,20 @@ import {
   useSearchParams,
 } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
+import { runsPixel } from "../services/app-instance.server";
+import { activePlan } from "../services/plan-state.server";
 import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import {
   getAnalyticsSummary,
-  isRange,
+  rangeFor,
   type AnalyticsSummary,
   type Range,
   type WidgetStats,
 } from "../services/analytics.server";
 import { bundleDevices, sectionDevices } from "../services/device-stats.server";
-import { DEVICES, deviceFilterOf, type DeviceFilter, type DeviceReport } from "../utils/device";
-import { DeviceCard, DevicePicker } from "../components/DeviceReport";
+import { DEVICES, NO_DEVICES, deviceFilterOf, type DeviceFilter, type DeviceReport } from "../utils/device";
+import { DeviceCard, DevicePicker, RangePicker } from "../components/DeviceReport";
 import { SURE_ENOUGH, sureLabel, sureOf } from "../services/analytics-stats";
 import { bundleTestsWithMoney } from "../services/bundle-tests.server";
 import { bundleAnalytics } from "../services/bundle-analytics.server";
@@ -71,19 +73,21 @@ type View = "performance" | "bundles" | "tests";
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
   const shop = await shopWithWidgets(session.shop);
+  const { limits } = await activePlan(shop.id);
   const params = new URL(request.url).searchParams;
-  const raw = params.get("range");
-  const range: Range = isRange(raw) ? raw : "30d";
+  const range: Range = rangeFor(params.get("range"), limits.analyticsDays);
   const asked = params.get("view");
   const view: View =
     asked === "tests" || asked === "bundles" ? asked : "performance";
   // Test results always cover the whole test: a winner picked on one device is often luck.
-  const device: DeviceFilter = view === "tests" ? "all" : deviceFilterOf(params.get("device"));
+  const device: DeviceFilter = view === "tests" || !limits.deviceReport ? "all" : deviceFilterOf(params.get("device"));
   const days = RANGES.find((item) => item.id === range)?.days ?? 30;
   const devicesReady: Promise<DeviceReport | null> =
     view === "tests"
       ? Promise.resolve(null)
-      : (view === "bundles" ? bundleDevices(shop.id, days) : sectionDevices(shop.id, days)).catch((error) => {
+      : !limits.deviceReport
+        ? Promise.resolve(NO_DEVICES)
+        : (view === "bundles" ? bundleDevices(shop.id, days) : sectionDevices(shop.id, days)).catch((error) => {
           console.error(`Device numbers failed for ${session.shop}`, error);
           return null;
         });
@@ -128,6 +132,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     failed,
     widgetCount: infos.length,
     pixel: summary?.pixel ?? "active",
+    // A second dev app never tracks (the main app does), so "set it up" would be wrong there.
+    tracksHere: runsPixel(),
     summary,
     bundles: await bundlesReady,
     bundleNumbers: await bundleNumbersReady,
@@ -198,6 +204,7 @@ export default function Analytics() {
     view,
     summary,
     pixel,
+    tracksHere,
     widgetCount,
     bundles,
     bundleNumbers,
@@ -247,22 +254,7 @@ export default function Analytics() {
           </div>
           <div className="pv-an-bar__tools">
             {view !== "tests" && <DevicePicker device={device} href={href} />}
-            <nav className="pv-an-range" aria-label="Period">
-              {RANGES.map((item) => (
-                <Link
-                  key={item.id}
-                  to={href({ range: item.id === "30d" ? null : item.id })}
-                  className={item.id === range ? "is-on" : undefined}
-                  aria-current={item.id === range ? "true" : undefined}
-                  preventScrollReset
-                >
-                  {item.label}
-                </Link>
-              ))}
-              {loading && (
-                <s-spinner size="base" accessibilityLabel="Loading" />
-              )}
-            </nav>
+            <RangePicker range={range} href={href} />
           </div>
         </div>
 
@@ -274,7 +266,12 @@ export default function Analytics() {
             data is safe.
           </s-banner>
         )}
-        {pixel !== "active" && !failed && (
+        {!tracksHere && !failed && (
+          <s-banner tone="info" heading="Dev app: tracking is off here">
+            Only the main app, ELX - Proven Section, counts views and orders on this store, so nothing is counted twice. Merchants never see this note.
+          </s-banner>
+        )}
+        {tracksHere && pixel !== "active" && !failed && (
           <s-banner
             tone="warning"
             heading={

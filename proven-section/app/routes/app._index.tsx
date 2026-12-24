@@ -17,6 +17,7 @@ import { ElxBotStage } from "../components/ElxBot";
 import { useActiveBlocks } from "../components/useActiveBlocks";
 import { ResultsCard, type HomeResults } from "../components/ResultsCard";
 import { getAnalyticsSummary } from "../services/analytics.server";
+import { FreeSlotsCard } from "../components/Plan";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -39,7 +40,10 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     )
     .catch(() => null);
   const entries = proven.libraryEntries();
-  const trending = entries.filter((entry) => entry.trending).slice(0, 3);
+  const trending = entries
+    .filter((entry) => entry.trending)
+    .sort((a, b) => b.trendScore - a.trendScore)
+    .slice(0, 3);
   const thumbs = Object.fromEntries(
     await Promise.all(
       trending.map(async (entry) => [
@@ -285,6 +289,7 @@ export default function Home() {
       <div className="pv-stack pv-home pv-home--body">
 
         {hasWidget && <ResultsCard results={results} />}
+        <FreeSlotsCard />
 
         <s-section heading="Get your first winner live" subheading="Three steps to your first proven section on your store.">
           <s-text slot="supplemental" color="subdued">
@@ -318,7 +323,7 @@ export default function Home() {
           </s-stack>
         </s-section>
 
-        <s-section heading="Winning right now" subheading={`The sections winning most often in ${summary.stores ? "the" : "our"} latest experiments.`}>
+        <s-section heading="Winning right now" subheading={`Ranked by ${summary.stores ? "the" : "our"} newest winning tests. The list changes as new results come in.`}>
           <s-button slot="secondary-actions" href="/app/library">
             See all {sectionCount}
           </s-button>

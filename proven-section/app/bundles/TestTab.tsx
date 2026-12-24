@@ -9,6 +9,7 @@ import { Step, Steps, stepStates } from "../components/Steps";
 import { PolarisField } from "../widgets/SettingsForm";
 import { newId, PATCH_LABEL } from "./lib";
 import type { Change } from "./OfferTab";
+import { PlanNote, usePlan } from "../components/Plan";
 
 const EMPTY: BundleTest = { status: "off", variants: [], holdout: 0 };
 
@@ -80,7 +81,8 @@ export function TestTab({ bundle, change, editing, onEdit, onGo, onRun, busy, pr
   const changed = hasGroups && same.length === 0;
   const splitOk = changed && !over && split >= 10;
   const states = stepStates([hasGroups, changed, splitOk, running]);
-  const ready = splitOk && problems.length === 0;
+  const { limits } = usePlan();
+  const ready = splitOk && problems.length === 0 && limits.bundleTests;
 
   // The numbers live with every other test, on the A/B tests and Analytics pages.
   const resultsSection = (
@@ -122,6 +124,9 @@ export function TestTab({ bundle, change, editing, onEdit, onGo, onRun, busy, pr
 
   return (
     <>
+      <PlanNote allows={(one) => one.bundleTests} heading={(name) => `Bundle A/B tests are on ${name}`}>
+        Set up two versions here now, and start the test once you upgrade.
+      </PlanNote>
       {running && resultsSection}
       <s-section heading="A/B test this offer" subheading="Show two versions to different shoppers. The one that earns more per visitor wins.">
         <Steps label="Set up the A/B test">

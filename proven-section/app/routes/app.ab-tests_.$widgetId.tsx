@@ -29,6 +29,7 @@ import {
   verdictOf,
 } from "../components/analytics-ui-classic";
 import type { action as listAction } from "./app.ab-tests";
+import { PlanNote } from "../components/Plan";
 
 /** Old-main look: scopes p-analytics-classic.css (s-page types have no className). */
 const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
@@ -284,6 +285,9 @@ export default function AbTestDetail() {
                     </p>
                   </s-section>
                 )}
+                <PlanNote allows={(limits) => limits.sectionTests !== 0} heading={(name) => `A/B tests start on ${name}`}>
+                  Show a section to half your shoppers and hide it from the rest, and see if it really sells more. Tests you ran before keep their results here.
+                </PlanNote>
                 <s-section heading="Set up the test">
                   <fetcher.Form method="post" action="/app/ab-tests" className="pv-abd__setup">
                     <input type="hidden" name="intent" value="test" />
