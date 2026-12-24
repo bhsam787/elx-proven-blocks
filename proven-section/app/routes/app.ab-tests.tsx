@@ -5,7 +5,7 @@ import { isRouteErrorResponse, Link, useFetcher, useLoaderData, useNavigate, use
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
 import { liveWidgetIds, refusal } from "../services/plan-state.server";
-import { shopWithWidgets } from "../services/shop-data.server";
+import prisma from "../db.server";
 import { publishWidgets } from "../services/widgets.server";
 import { EVERYWHERE, sectionDevicesOf, setSectionDevices } from "../services/section-devices.server";
 import { devicesAtEnd, devicesAtStart, onText } from "../utils/sectionDevices";
@@ -16,14 +16,15 @@ import { abPreviews, NO_PREVIEW, type AbPreview } from "../services/ab-preview.s
 import {
   getAnalyticsSummary,
   setWidgetTest,
-  type AnalyticsSummary,
   type WidgetStats,
 } from "../services/analytics.server";
 import { Icon } from "../components/Icon";
 import { TEST_DEVICES, deviceWords, testDeviceOf } from "../utils/testDevice";
+import { linkKeeping, withoutDays } from "../utils/analytics";
 import { sectionPlan } from "../utils/nextSteps";
 import { Pager } from "../components/PagerClassic";
 import {
+  CLASSIC,
   MIN_ORDERS,
   MIN_VISITORS,
   dayLabel,
@@ -33,9 +34,7 @@ import {
 } from "../components/analytics-ui-classic";
 import { scrollToEl } from "../utils/scroll";
 import { PlanNote } from "../components/Plan";
-
-/** Old-main look: scopes p-analytics-classic.css (s-page types have no className). */
-const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
+import { rememberPage } from "../utils/pageMemory";
 
 /**
  * A/B tests on the merchant's own store: hide a section from a random share of
@@ -43,33 +42,31 @@ const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
  */
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
-  let summary: AnalyticsSummary | null = null;
-  let failed = false;
-  try {
-    summary = await getAnalyticsSummary(shop.id, "30d");
-  } catch (error) {
-    console.error(`A/B tests failed for ${session.shop}`, error);
-    failed = true;
-  }
+  const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop }, select: { id: true } });
+  const [summary, saved, live, bundles, devices] = await Promise.all([
+    getAnalyticsSummary(shop.id, "30d").catch((error) => {
+      console.error(`A/B tests failed for ${session.shop}`, error);
+      return null;
+    }),
+    prisma.widget.findMany({ where: { shopId: shop.id }, select: { id: true, createdAt: true, updatedAt: true, testStartedAt: true } }),
+    // Running tests get "with / without the section" links to a live-theme page where the section is placed.
+    prisma.widget
+      .findMany({ where: { shopId: shop.id, testMode: true }, select: { id: true, code: true, type: true, settings: true } })
+      .then((running) => abPreviews(admin, session.shop, running)),
+    bundleTestsWithMoney(admin, session.shop, shop.id),
+    sectionDevicesOf(shop.id),
+  ]);
   // Last change per section: created, edited/saved, or a test switched on or off.
   const changedAt = new Map(
-    shop.widgets.map((widget) => {
+    saved.map((widget) => {
       const times = [widget.createdAt, widget.updatedAt, widget.testStartedAt].filter((t): t is Date => !!t);
       return [widget.id, new Date(Math.max(...times.map((t) => t.getTime()))).toISOString()];
     }),
   );
-  const widgets = summary?.widgets ?? [];
-  // Running tests get "with / without the section" links to a live-theme page where the section is placed.
-  const [live, bundles, devices] = await Promise.all([
-    abPreviews(admin, session.shop, shop.widgets.filter((row) => row.testMode)),
-    bundleTestsWithMoney(admin, session.shop, shop.id),
-    sectionDevicesOf(shop.id),
-  ]);
   return {
-    failed,
+    failed: !summary,
     bundles,
-    widgets: widgets.map((widget) => ({
+    widgets: withoutDays(summary?.widgets ?? []).map((widget) => ({
       ...widget,
       changedAt: changedAt.get(widget.id) ?? null,
       on: (devices[widget.id] ?? EVERYWHERE).on,
@@ -78,16 +75,22 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   };
 };
 
+export const clientLoader = rememberPage;
+
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
-  const form = await request.formData();
+  const [shop, form] = await Promise.all([
+    prisma.shop.findUniqueOrThrow({
+      where: { shop: session.shop },
+      select: { id: true, widgets: { select: { id: true, testMode: true, testDevice: true } } },
+    }),
+    request.formData(),
+  ]);
   const id = String(form.get("id") ?? "");
   const on = form.get("on") === "1";
   const split = Number(form.get("split") ?? NaN);
-  if (form.get("intent") !== "test" || !shop.widgets.some((widget) => widget.id === id))
-    return { ok: false as const, error: "That section wasn't found." };
-  const widget = shop.widgets.find((item) => item.id === id)!;
+  const widget = shop.widgets.find((item) => item.id === id);
+  if (form.get("intent") !== "test" || !widget) return { ok: false as const, error: "That section wasn't found." };
   if (on && !widget.testMode) {
     const running = shop.widgets.filter((item) => item.testMode).length;
     const refused = await refusal(admin, shop.id, running ? "More than one A/B test at a time is" : "A/B tests are", ({ sectionTests }) => sectionTests === null || running < sectionTests);
@@ -102,7 +105,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const device = testDeviceOf(form.get("device"));
     if (on && !widget.testMode) devices = devicesAtStart(devices, device);
     else if (!on && widget.testMode) devices = devicesAtEnd(devices, testDeviceOf(widget.testDevice), form.get("keep") === "hide" ? "hide" : "show");
-    await setWidgetTest(shop.id, id, on, Number.isFinite(split) ? split : undefined, device);
+    // Never a new split for a test that is already running (a second click, an old tab): shoppers would change groups.
+    await setWidgetTest(shop.id, id, on, Number.isFinite(split) && !widget.testMode ? split : undefined, device);
     await setSectionDevices(shop.id, id, devices);
   } catch (error) {
     console.error(`Test toggle failed for ${session.shop}`, error);
@@ -171,7 +175,7 @@ function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { change
           <code>{widget.code}</code>
           <span className={`pv-an-verdict is-${verdict.tone}`}>{verdict.label}</span>
           {widget.changedAt && (
-            <span className="pv-an-test__when" title={new Date(widget.changedAt).toLocaleString()}>
+            <span className="pv-an-test__when" title={dayLabel(widget.changedAt)}>
               Updated {timeAgo(widget.changedAt)}
             </span>
           )}
@@ -257,8 +261,6 @@ function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { change
   );
 }
 
-
-
 export default function AbTests() {
   const { failed, widgets, bundles } = useLoaderData<typeof loader>();
   const [params] = useSearchParams();
@@ -276,14 +278,7 @@ export default function AbTests() {
   const page = Math.min(pages, Math.max(1, asked || (focusIndex >= 0 ? Math.floor(focusIndex / PER_PAGE) + 1 : 1)));
   const start = (page - 1) * PER_PAGE;
   const visible = ordered.slice(start, start + PER_PAGE);
-  const hrefFor = (n: number) => {
-    const next = new URLSearchParams(params);
-    next.delete("focus");
-    if (n === 1) next.delete("page");
-    else next.set("page", String(n));
-    const query = next.toString();
-    return `/app/ab-tests${query ? `?${query}` : ""}`;
-  };
+  const hrefFor = (n: number) => linkKeeping("/app/ab-tests", params, [], { page: n === 1 ? null : String(n) });
   const running = widgets.filter((w) => w.test.status !== "off");
   const winning = widgets.filter((w) => statusOf(w.test) === "winning");
   const early = widgets.filter((w) => statusOf(w.test) === "too_early");

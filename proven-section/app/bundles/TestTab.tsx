@@ -6,10 +6,11 @@
 import type { CSSProperties } from "react";
 import type { Bundle, BundleTest } from "../../packages/bundle-core/src/types";
 import { Step, Steps, stepStates } from "../components/Steps";
-import { PolarisField } from "../widgets/SettingsForm";
+import { PolarisField } from "../widgets/polaris";
 import { newId, PATCH_LABEL } from "./lib";
 import type { Change } from "./OfferTab";
 import { PlanNote, usePlan } from "../components/Plan";
+import { dayLabel } from "../utils/numbers";
 
 const EMPTY: BundleTest = { status: "off", variants: [], holdout: 0 };
 
@@ -296,7 +297,7 @@ export function TestTab({ bundle, change, editing, onEdit, onGo, onRun, busy, pr
             title={running ? "Your test is running" : "Start the test"}
             text={
               running
-                ? `Since ${test.startedAt ? new Date(test.startedAt).toLocaleDateString() : "you published"}. Leave the offers as they are until you have a result: changes make it hard to read.`
+                ? `Since ${test.startedAt ? dayLabel(test.startedAt) : "you published"}. Leave the offers as they are until you have a result: changes make it hard to read.`
                 : `${test.status === "ended" ? "The last test has ended and everyone sees the main offer. " : ""}Starting publishes the bundle to your store with your latest changes.`
             }
           >

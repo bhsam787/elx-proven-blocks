@@ -23,8 +23,6 @@ export interface CartFlags {
   pay?: string[];
   /** An express checkout block (prints additional checkout buttons). */
   express: boolean;
-  /** A rewards goal with an auto-added gift. */
-  gift: boolean;
   /** An items block with a low-stock flag (the embed prints inventory for cart lines). */
   stock?: boolean;
 }
@@ -54,7 +52,10 @@ function compileBlock(block: Block): Block {
       if (copy.product) copy.product = product(copy.product);
       break;
     case "rewards":
-      copy.goals = copy.goals.map((goal) => (goal.gift ? { ...goal, gift: product(goal.gift) } : goal));
+      for (const goal of copy.goals) {
+        if (goal.gift) goal.gift = product(goal.gift);
+        if (goal.gifts) goal.gifts = goal.gifts.map(product);
+      }
       break;
     case "canvas": {
       try {
@@ -91,9 +92,6 @@ export function compileCart(design: CartDesign): CompiledCart {
         (block) => block.type === "payments" || (block.type === "canvas" && JSON.stringify(block.children).includes('"type":"payments"')),
       ),
       express: all.some((block) => block.type === "express"),
-      gift: all.some(
-        (block) => block.type === "rewards" && !block.hidden && block.autoAdd && block.goals.some((goal) => goal.reward === "gift" && goal.gift),
-      ),
     },
   };
   if (all.some((block) => block.type === "items" && block.lowStockAt && block.lowStockText)) compiled.f.stock = true;

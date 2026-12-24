@@ -8,7 +8,7 @@ import { loadDrawer, saveDrawerCss } from "../cart/canvas/canvas.server";
 import { storeProducts } from "../services/cart.server";
 import { cartCssVocabulary } from "../cart/css/vocabulary.server";
 import { CartCssPanel, type CartPreviewDevice } from "../cart/css/CartCssPanel";
-import { PolarisSelect } from "../widgets/SettingsForm";
+import { PolarisSelect } from "../widgets/polaris";
 import appStyles from "../styles/app.css?url";
 import studioStyles from "../css/cssEditor.css?url";
 import editorStyles from "../styles/p-editor.css?url";

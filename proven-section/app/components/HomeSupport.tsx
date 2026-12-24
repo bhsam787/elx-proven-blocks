@@ -7,7 +7,7 @@ import { Icon } from "./Icon";
  * The App Store listing's review page. The listing isn't live yet: check the
  * handle once it is published.
  */
-export const REVIEW_URL = "https://apps.shopify.com/elx-proven-section#modal-show=WriteReviewModal";
+const REVIEW_URL = "https://apps.shopify.com/elx-proven-section#modal-show=WriteReviewModal";
 const ECHOLOGYX_URL = "https://echologyx.com";
 // A snooze, not a forever-hide: × hides it for a week, "Leave a review" for 60 days
 // (we can't tell whether the review was actually written).

@@ -1,31 +1,23 @@
-/** Phones / Tablets / Desktop on-off switches of one section. They work right away, without Save. */
-import { useEffect } from "react";
-import { useFetcher } from "react-router";
-import type { action } from "../routes/app.api.section-devices";
+/**
+ * Phones / Tablets / Desktop on-off switches of one section. Controlled: the editor keeps them with the other unsaved
+ * changes and applies them on Save (user, 2026-12-25: they used to apply on the store with the click).
+ */
 import { DEVICES } from "../utils/device";
 import { cleanDevices, deviceLetter, deviceNames, without } from "../utils/sectionDevices";
 import { Icon } from "./Icon";
 
-export function DeviceSwitches({ id, name, on, testing, compact }: {
-  id: string;
+export function DeviceSwitches({ name, on, testing, onChange, compact }: {
   name: string;
   on: string;
   /** Devices in a running A/B test: locked. */
   testing: string;
+  onChange: (on: string) => void;
   /** Icons only (lists). */
   compact?: boolean;
 }) {
-  const fetcher = useFetcher<typeof action>();
-  const busy = fetcher.state !== "idle";
-  const sent = fetcher.formData?.get("devices");
-  const shown = typeof sent === "string" ? cleanDevices(sent + testing) : on;
-  useEffect(() => {
-    if (fetcher.state !== "idle" || !fetcher.data) return;
-    if (fetcher.data.ok) shopify.toast.show(fetcher.data.message);
-    else shopify.toast.show(fetcher.data.error, { isError: true });
-  }, [fetcher.state, fetcher.data]);
+  const shown = cleanDevices(on + testing);
   return (
-    <div className={`pv-dsw${compact ? " is-compact" : ""}`} role="group" aria-label={`Devices ${name} is on`} aria-busy={busy}>
+    <div className={`pv-dsw${compact ? " is-compact" : ""}`} role="group" aria-label={`Devices ${name} is on`}>
       {DEVICES.map((device) => {
         const letter = deviceLetter(device.id);
         const active = shown.includes(letter);
@@ -40,13 +32,8 @@ export function DeviceSwitches({ id, name, on, testing, compact }: {
             aria-label={`${device.label}: ${state}`}
             title={`${device.label}: ${state}`}
             className={`pv-dsw__item${active ? " is-on" : ""}${locked ? " is-locked" : ""}`}
-            disabled={busy || locked}
-            onClick={() =>
-              void fetcher.submit(
-                { id, devices: active ? without(shown, letter) : shown + letter },
-                { method: "post", action: "/app/api/section-devices" },
-              )
-            }
+            disabled={locked}
+            onClick={() => onChange(cleanDevices(active ? without(shown, letter) : shown + letter))}
           >
             <Icon name={device.icon} size={compact ? 15 : 18} />
             {!compact && (
@@ -66,17 +53,27 @@ export function DeviceSwitches({ id, name, on, testing, compact }: {
 }
 
 /** The switches with their explanation (the editor's Placement tab). */
-export function DeviceSwitchCard({ id, name, on, testing }: { id: string; name: string; on: string; testing: string }) {
+export function DeviceSwitchCard({ name, on, savedOn, testing, onChange }: {
+  name: string;
+  on: string;
+  /** What the store uses now (the last save). */
+  savedOn: string;
+  testing: string;
+  onChange: (on: string) => void;
+}) {
+  const changed = cleanDevices(on) !== cleanDevices(savedOn);
   return (
     <s-section heading="Which devices it's on">
       <s-stack gap="base">
-        <DeviceSwitches id={id} name={name} on={on} testing={testing} />
+        <DeviceSwitches name={name} on={on} testing={testing} onChange={onChange} />
         <s-text color="subdued">
           {testing
             ? `An A/B test is running on ${deviceNames(testing)}. End it to switch ${testing.length === 1 ? "that device" : "those devices"} off.`
-            : on
-              ? "Changes work on your store right away. On a device that is off, shoppers don't see the section and it isn't counted."
-              : "It's off everywhere: no shopper sees it, even where the block is on your theme."}
+            : changed
+              ? "Not saved yet: click Save to apply this on your store."
+              : on
+                ? "Click Save after a change to apply it on your store. On a device that is off, shoppers don't see the section and it isn't counted."
+                : "It's off everywhere: no shopper sees it, even where the block is on your theme."}
         </s-text>
       </s-stack>
     </s-section>

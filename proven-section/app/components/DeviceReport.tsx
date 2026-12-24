@@ -63,7 +63,7 @@ const since = (report: DeviceReport, from?: string) =>
     ? `Devices are counted since ${dayLabel(report.since)}. Shoppers from before that are only in “All devices”.`
     : "";
 
-/** `used`: what the second column counts. `from`: first day of the period. */
+/** The picked device can be clicked again to show all devices (`data-repress`, see lockSelected). `used`: what the second column counts. `from`: first day of the period. */
 export function DeviceCard({
   report,
   device,
@@ -101,14 +101,14 @@ export function DeviceCard({
           </span>
           <h3 className="pv-an-h3">
             {comparable
-              ? `Phone shoppers bought ${percent(phone.orders / phone.saw, 1)} of the time, desktop shoppers ${percent(computer.orders / computer.saw, 1)}`
+              ? `Phone shoppers bought ${percent(rate(phone.orders, phone.saw) ?? 0, 1)} of the time, desktop shoppers ${percent(rate(computer.orders, computer.saw) ?? 0, 1)}`
               : "Phones, tablets and desktop side by side"}
           </h3>
           {counted && <p className="pv-an-sub">Click a device to see this whole page for it.</p>}
         </div>
       </div>
       {counted ? (
-        <div className="pv-dev" role="table" aria-label="Results by device">
+        <div className="pv-dev" role="table" aria-label="Results by device" data-repress>
           <div className="pv-dev__row pv-dev__row--head" role="row">
             {["Device", "Saw it", used, "Bought", "Revenue", "Per visitor"].map((label) => (
               <span key={label} role="columnheader">

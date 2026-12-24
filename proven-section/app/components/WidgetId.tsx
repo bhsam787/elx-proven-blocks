@@ -55,10 +55,6 @@ export function CopyCode({ code }: { code: string }) {
   );
 }
 
-/**
- * "Add to theme": copies the widget ID, shows a toast, then opens the theme
- * editor deep link (the link's own navigation, so popup blockers stay quiet).
- */
 let lastPending = { code: "", at: 0 };
 /** Saves the section being added (once per 20 s per code, or forced on click). */
 function markPending(code: string, force = false) {
@@ -70,6 +66,10 @@ function markPending(code: string, force = false) {
   void fetch("/app/api/pending", { method: "POST", body, keepalive: true }).catch(() => {});
 }
 
+/**
+ * "Add to theme": copies the widget ID, shows a toast, then opens the theme
+ * editor deep link (the link's own navigation, so popup blockers stay quiet).
+ */
 export function AddToThemeLink({
   code,
   href,

@@ -32,7 +32,7 @@ function isSelected(el: Element) {
 }
 
 /** The selected option the event landed on, when it must be locked; else null. */
-export function lockedChoice(target: EventTarget | null): Element | null {
+function lockedChoice(target: EventTarget | null): Element | null {
   if (!(target instanceof Element)) return null;
   const el = target.closest(OPTION);
   if (!el || !isSelected(el)) return null;

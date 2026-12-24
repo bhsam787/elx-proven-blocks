@@ -5,7 +5,7 @@ import { authenticate } from "../shopify.server";
 import {
   embedDeepLink,
   getDrawer,
-  listDrawers,
+  otherLiveName,
   publishDrawer,
   renameDrawer,
   saveDraft,
@@ -31,15 +31,20 @@ import { PhoneMock, screenColor } from "../components/cart-gallery";
 import { FilesContext, HighlightContext } from "../cart/fields";
 import { fileScopes } from "../cart/files.server";
 import { EditorTabs } from "../components/EditorTabs";
-import { PolarisField, PolarisSwitch, Segmented } from "../widgets/SettingsForm";
+import { PolarisField, PolarisSwitch, Segmented } from "../widgets/polaris";
 import { PlanNote } from "../components/Plan";
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
   const shopId = await shopIdOf(session.shop);
-  const drawer = await getDrawer(shopId, params.id ?? "");
+  const id = params.id ?? "";
+  const [drawer, liveOther, store, languages] = await Promise.all([
+    getDrawer(shopId, id),
+    otherLiveName(shopId, id),
+    storeProducts(admin, session.shop),
+    shopLanguages(admin),
+  ]);
   if (!drawer) throw new Response("Not found", { status: 404 });
-  const [store, languages, drawers] = await Promise.all([storeProducts(admin, session.shop), shopLanguages(admin), listDrawers(shopId)]);
   return {
     drawer: {
       id: drawer.id,
@@ -50,7 +55,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
       changedSincePublish: changedSincePublish(drawer.draft, drawer.published),
     },
     design: drawer.draft,
-    liveOther: drawers.find((other) => other.isLive && other.id !== drawer.id)?.name ?? null,
+    liveOther,
     store,
     languages,
     enableUrl: embedDeepLink(session.shop, process.env.SHOPIFY_API_KEY || ""),
@@ -271,8 +276,8 @@ export default function CartEditor() {
       shopify.toast.show("This drawer is close to Shopify's 128 KB limit. Remove some blocks, translations or custom CSS.", { isError: true });
   }, [fetcher.data, fetcher.state, showCanvas, showCss]);
 
-  /** The drawer's first canvas section: "Edit canvas" opens the canvas editor there (it shows all of them). */
   const foreign = useMemo(() => foreignTexts(design, currency), [design, currency]);
+  /** The drawer's first canvas section: "Edit canvas" opens the canvas editor there (it shows all of them). */
   const firstCanvas = [...design.body, ...design.footer, ...(design.empty ?? [])].find((block) => block.type === "canvas")?.id;
   const openCanvas = (blockId: string) => {
     popupModal.current?.hideOverlay();

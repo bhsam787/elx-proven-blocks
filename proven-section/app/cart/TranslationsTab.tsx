@@ -7,7 +7,7 @@ import { useContext, useMemo, useState } from "react";
 import type { CartDesign } from "../../packages/cart-core/src/types";
 import { collectTexts, UI_TEXT_PACKS, type TextEntry, type UiTextKey } from "../../packages/cart-core/src/translations";
 import { useFieldValue } from "../components/useFieldValue";
-import { PolarisField, Press } from "../widgets/SettingsForm";
+import { PolarisField, Press } from "../widgets/polaris";
 import { HighlightContext } from "./fields";
 import type { ShopLanguage } from "../utils/languages";
 

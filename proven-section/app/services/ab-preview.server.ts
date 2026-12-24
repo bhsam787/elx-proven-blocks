@@ -17,6 +17,21 @@ export interface AbPreview {
 
 export const NO_PREVIEW: AbPreview = { previewUrl: null, onTheme: null, addUrl: null, themeUrl: null };
 
+/** Handle of a product to open for sections on product pages. */
+async function newestProduct(admin: AdminGraphql, shopDomain: string): Promise<string | null> {
+  try {
+    const response = await admin.graphql(
+      `#graphql
+      query AbPreviewProduct { products(first: 1, sortKey: UPDATED_AT, reverse: true, query: "status:active") { nodes { handle } } }`,
+    );
+    const json = await response.json();
+    return json.data?.products?.nodes?.[0]?.handle ?? null;
+  } catch (error) {
+    console.error(`A/B preview product failed for ${shopDomain}`, error);
+    return null;
+  }
+}
+
 /**
  * "See it live" data for sections in a running test: the live-theme page where each one is
  * placed (its usual template first), or that it isn't on the live theme at all.
@@ -28,20 +43,7 @@ export async function abPreviews(
 ): Promise<Map<string, AbPreview>> {
   const out = new Map<string, AbPreview>();
   if (!rows.length) return out;
-  const placed = await placedSections(admin);
-  let anyProduct: string | null = null;
-  if (rows.some((row) => placed?.get(row.code)?.some((file) => file.startsWith("templates/product")))) {
-    try {
-      const response = await admin.graphql(
-        `#graphql
-        query AbPreviewProduct { products(first: 1, sortKey: UPDATED_AT, reverse: true, query: "status:active") { nodes { handle } } }`,
-      );
-      const json = await response.json();
-      anyProduct = json.data?.products?.nodes?.[0]?.handle ?? null;
-    } catch (error) {
-      console.error(`A/B preview product failed for ${shopDomain}`, error);
-    }
-  }
+  const [placed, anyProduct] = await Promise.all([placedSections(admin), newestProduct(admin, shopDomain)]);
   const apiKey = process.env.SHOPIFY_API_KEY || "";
   for (const row of rows) {
     const section = findSection(row.type);

@@ -87,9 +87,9 @@ test("the median is computed again from every lift, the static way", () => {
   assert.equal(median([3, 1, 2]), 2);
   assert.equal(median([4, 1, 2, 3]), 2.5);
   assert.equal(median([]), null);
-  // The same formula on the static data gives the published numbers.
+  // The same formula on the static data gives the published numbers (they are rounded to 4 digits, and so is each lift here).
   const again = (lifts: number[]) => median(lifts.filter((lift) => lift > 0));
-  assert.ok(Math.abs(again(baseLifts)! - SUMMARY.medianLift) < 1e-9);
+  assert.ok(Math.abs(again(baseLifts)! - SUMMARY.medianLift) <= 0.00011);
   for (const [id, section] of Object.entries(proof.sections)) if (section.medianLift !== null) assert.ok(Math.abs(again(section.liftSeries)! - section.medianLift) <= 0.00011, id);
 });
 

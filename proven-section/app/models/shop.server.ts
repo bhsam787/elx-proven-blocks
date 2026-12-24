@@ -55,8 +55,10 @@ export async function markShopUninstalled(shop: string) {
     prisma.session.deleteMany({ where: ownSessionsWhere(shop) }),
     prisma.shop.updateMany({
       where: { shop },
-      data: { uninstalledAt: new Date(), plan: "FREE" },
+      data: { uninstalledAt: new Date() },
     }),
+    // An uninstall can take the products' metafields with it: write them all again after a reinstall.
+    prisma.$executeRaw`UPDATE "ProductContentPublish" p SET "hash" = '' FROM "Shop" s WHERE s."id" = p."shopId" AND s."shop" = ${shop}`,
   ]);
   forgetShop(shop);
 }

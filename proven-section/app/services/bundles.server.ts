@@ -2,12 +2,14 @@ import { PATCH_LABEL, withVariant } from "../bundles/lib";
 import { testDays, type BundleTestInfo } from "../bundles/testResults";
 import { randomBytes } from "node:crypto";
 import { bakeBundle } from "../bundles/style";
+import { Prisma } from "@prisma/client";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import { bundleStatTable } from "./device-stats.server";
 import { saveBundleResult } from "./test-results.server";
 import type { DeviceFilter } from "../utils/device";
 import prisma from "../db.server";
 import { refusal } from "./plan-state.server";
+import { inTurn } from "./publish-queue.server";
 import type { Bundle, BundleKind, EvalDiscount, EvalLine, FnConfig, FnOffer } from "../../packages/bundle-core/src/types";
 import { buildSectionOffers, OFFER_TYPES, offerSourcesOf, type OfferSource } from "./section-offers.server";
 import {
@@ -20,6 +22,7 @@ import {
   referencedProductIds,
   compileFunction,
   compileFunctionConfig,
+  targetProductIds,
   type CompileEntry,
 } from "../../packages/bundle-core/src/compile";
 import { LIMITS } from "../plans";
@@ -37,8 +40,10 @@ import { evaluate } from "../../packages/bundle-core/src/evaluate";
  *  - ONE automatic app discount "ELX Bundles" per shop, run by the
  *    `elx-bundle-discount` Function, with its config in the discount's
  *    metafield $app:bundles / config (FnConfig). Shopify passes metafields
- *    over 10 kB to no Function, so the lowest-priority bundles are left out of
- *    the discount (with a warning) when the config would be larger.
+ *    over 10 kB to no Function: publishing refuses a bundle that doesn't fit, and
+ *    should the config still grow past it (a collection got more products), the
+ *    lowest-priority bundles leave the discount AND the storefront, so no
+ *    price is shown that checkout doesn't give.
  *  The same discount also prices the section offers (free gift progress,
  *  second-item offer: FnConfig.o, section-offers.server.ts), synced from
  *  syncBundles and, after sections are published, from syncSectionOffers.
@@ -87,16 +92,16 @@ interface RawRow {
   draft: unknown;
   published: unknown;
   publishedAt: Date | null;
-  template: string | null;
+  /** Start date of the published bundle. */
+  startsAt: string | null;
   updatedAt: Date;
 }
 
 /** "scheduled" turns "active" once the start date has passed (no job needed). */
-function effectiveStatus(row: Pick<RawRow, "status" | "published">): Status {
+function effectiveStatus(row: { status: string; startsAt: string | null }): Status {
   const status = asStatus(row.status);
-  if (status !== "scheduled" || !row.published) return status;
-  const startsAt = (row.published as { rules?: { startsAt?: string } }).rules?.startsAt;
-  return startsAt && Date.parse(startsAt) > Date.now() ? "scheduled" : "active";
+  if (status !== "scheduled") return status;
+  return row.startsAt && Date.parse(row.startsAt) > Date.now() ? "scheduled" : "active";
 }
 
 const iso = (d: Date | null) => (d ? new Date(d).toISOString() : null);
@@ -104,20 +109,6 @@ const asStatus = (s: string): Status => (s === "active" || s === "paused" || s =
 const asKind = (k: string): BundleKind => (KINDS.includes(k as BundleKind) ? (k as BundleKind) : "tiers");
 const newId = () => `bn${randomBytes(11).toString("hex")}`;
 const cleanName = (name: unknown) => String(name ?? "").replace(/\s+/g, " ").trim().slice(0, 80);
-
-/** Stable JSON (sorted keys), to compare draft and published. */
-function stable(value: unknown): string {
-  if (Array.isArray(value)) return `[${value.map(stable).join(",")}]`;
-  if (value && typeof value === "object") {
-    const o = value as Record<string, unknown>;
-    return `{${Object.keys(o)
-      .filter((k) => o[k] !== undefined)
-      .sort()
-      .map((k) => `${JSON.stringify(k)}:${stable(o[k])}`)
-      .join(",")}}`;
-  }
-  return JSON.stringify(value);
-}
 
 async function shopIdOf(shopDomain: string): Promise<string | null> {
   const rows = await prisma.$queryRaw<{ id: string }[]>`SELECT "id" FROM "Shop" WHERE "shop" = ${shopDomain} LIMIT 1`;
@@ -153,7 +144,7 @@ async function uniqueName(shopId: string, wanted: string, exceptId?: string) {
 
 async function readRow(shopId: string, id: string): Promise<RawRow | null> {
   const rows = await prisma.$queryRaw<RawRow[]>`
-    SELECT "id", "code", "name", "kind", "status", "draft", "published", "publishedAt", "template", "updatedAt"
+    SELECT "id", "code", "name", "kind", "status", "draft", "published", "publishedAt", "published"->'rules'->>'startsAt' AS "startsAt", "updatedAt"
     FROM "Bundle" WHERE "shopId" = ${shopId} AND "id" = ${id} LIMIT 1`;
   return rows[0] ?? null;
 }
@@ -161,14 +152,18 @@ async function readRow(shopId: string, id: string): Promise<RawRow | null> {
 const emptyCounters = (): Counters => ({ views: 0, selects: 0, adds: 0, orders: 0, revenue: 0, units: 0 });
 
 export async function listBundles(shopId: string): Promise<BundleRow[]> {
-  const rows = await prisma.$queryRaw<RawRow[]>`
-    SELECT "id", "code", "name", "kind", "status", "draft", "published", "publishedAt", "template", "updatedAt"
-    FROM "Bundle" WHERE "shopId" = ${shopId} ORDER BY "updatedAt" DESC`;
-  const stats = await prisma.$queryRaw<{ bundleId: string; views: bigint; adds: bigint; orders: bigint; revenue: bigint }[]>`
-    SELECT s."bundleId", SUM(s."views") AS "views", SUM(s."adds") AS "adds", SUM(s."orders") AS "orders", SUM(s."revenue") AS "revenue"
-    FROM "BundleDailyStat" s JOIN "Bundle" b ON b."id" = s."bundleId"
-    WHERE b."shopId" = ${shopId} AND s."day" >= (CURRENT_DATE - INTERVAL '6 days')
-    GROUP BY s."bundleId"`;
+  const [rows, stats] = await Promise.all([
+    // Draft and published are compared by the database (jsonb ignores key order): they can be large.
+    prisma.$queryRaw<(Omit<RawRow, "draft" | "published"> & { changed: boolean })[]>`
+      SELECT "id", "code", "name", "kind", "status", "publishedAt", "published"->'rules'->>'startsAt' AS "startsAt", "updatedAt",
+        "draft" IS DISTINCT FROM "published" AS "changed"
+      FROM "Bundle" WHERE "shopId" = ${shopId} ORDER BY "updatedAt" DESC`,
+    prisma.$queryRaw<{ bundleId: string; views: bigint; adds: bigint; orders: bigint; revenue: bigint }[]>`
+      SELECT s."bundleId", SUM(s."views") AS "views", SUM(s."adds") AS "adds", SUM(s."orders") AS "orders", SUM(s."revenue") AS "revenue"
+      FROM "BundleDailyStat" s JOIN "Bundle" b ON b."id" = s."bundleId"
+      WHERE b."shopId" = ${shopId} AND s."day" >= (CURRENT_DATE - INTERVAL '6 days')
+      GROUP BY s."bundleId"`,
+  ]);
   const byId = new Map(stats.map((s) => [s.bundleId, s]));
   return rows.map((row) => {
     const s = byId.get(row.id);
@@ -180,7 +175,7 @@ export async function listBundles(shopId: string): Promise<BundleRow[]> {
       status: effectiveStatus(row),
       updatedAt: new Date(row.updatedAt).toISOString(),
       publishedAt: iso(row.publishedAt),
-      changed: !row.published || stable(row.draft) !== stable(row.published),
+      changed: row.changed,
       stats7d: {
         views: Number(s?.views ?? 0),
         adds: Number(s?.adds ?? 0),
@@ -285,9 +280,8 @@ export async function publishBundle(admin: AdminApiContext, shopDomain: string, 
     (await noRoom(admin, shopId, id)) ??
     (bundle.test?.status === "running" ? await refusal(admin, shopId, "Bundle A/B tests are", (limits) => limits.bundleTests) : null);
   if (refused) return { ok: false, error: refused };
-  const fnBytes = JSON.stringify(compileFunction(row.code, bundle)).length;
-  if (fnBytes > FN_MAX_BYTES)
-    return { ok: false, error: "This bundle has too many products for the checkout discount. Use fewer products or a collection." };
+  const tooBig = await noSpace(admin, shopId, row.code, bundle);
+  if (tooBig) return { ok: false, error: tooBig };
   const startsAt = bundle.rules.startsAt ? Date.parse(bundle.rules.startsAt) : 0;
   const status: Status = startsAt > Date.now() ? "scheduled" : "active";
   const json = JSON.stringify(bundle);
@@ -313,6 +307,22 @@ async function noRoom(admin: AdminApiContext, shopId: string, id: string) {
     others ? "Your plan has 1 live bundle: pause the other one first, or upgrade. More live bundles are" : "Your bundle is saved. Live bundles are",
     (limits) => limits.liveBundles > others,
   );
+}
+
+/**
+ * Why the checkout discount can't hold this bundle next to the other live ones, or null.
+ * Past Shopify's 10 kB it would be shown with a price that checkout doesn't give.
+ */
+async function noSpace(admin: AdminApiContext, shopId: string, code: string, bundle: Bundle): Promise<string | null> {
+  const [others, collections] = await Promise.all([
+    liveBundleEntries(admin, shopId, false),
+    resolveCollections(admin, bundle.target.mode === "collections" ? bundle.target.collectionIds : []),
+  ]);
+  const own: CompileEntry = { code, bundle, resolved: resolvedOf(bundle, collections) };
+  if (configBytes([own]) > FN_MAX_BYTES) return "This bundle has too many products for the checkout discount. Use fewer products.";
+  if (configBytes([own, ...others.filter((entry) => entry.code !== code)]) > FN_MAX_BYTES)
+    return "Your live bundles together have too many products for the checkout discount. Pause one, or use fewer products.";
+  return null;
 }
 
 /**
@@ -355,8 +365,8 @@ export async function finishBundleTest(admin: AdminApiContext, shopDomain: strin
   const next = settle(published);
   const problems = checkBundle(next);
   if (problems.length) return { ok: false, error: problems.join(" ") };
-  if (JSON.stringify(compileFunction(row.code, next)).length > FN_MAX_BYTES)
-    return { ok: false, error: "This version has too many products for the checkout discount. Use fewer products or a collection." };
+  const tooBig = await noSpace(admin, shopId, row.code, next);
+  if (tooBig) return { ok: false, error: tooBig };
   await recordBundleTests(shopId, id, next);
   await prisma.$executeRaw`
     UPDATE "Bundle" SET "published" = ${JSON.stringify(next)}::jsonb, "draft" = ${JSON.stringify(settle(cleanBundle(row.draft)))}::jsonb,
@@ -382,6 +392,8 @@ export async function setBundleStatus(
   let next: Status = status;
   if (status === "active") {
     const published = cleanBundle(row.published);
+    const tooBig = await noSpace(admin, shopId, row.code, published);
+    if (tooBig) return { ok: false, error: tooBig };
     const startsAt = published.rules.startsAt ? Date.parse(published.rules.startsAt) : 0;
     if (startsAt > Date.now()) next = "scheduled";
   }
@@ -438,7 +450,7 @@ export async function liveReach(admin: AdminApiContext, shopId: string): Promise
     id,
     code,
     name,
-    ...bundleReach(bundle, bundle.target.mode === "collections" ? bundle.target.collectionIds.flatMap((cid) => collections.get(cid) ?? []) : undefined),
+    ...bundleReach(bundle, resolvedOf(bundle, collections)),
   }));
 }
 
@@ -485,8 +497,9 @@ const COLLECTION_PRODUCTS = `#graphql
   }
 `;
 const FIND_DISCOUNT = `#graphql
-  query ElxBundleDiscount {
-    discountNodes(first: 50, query: "method:automatic") {
+  query ElxBundleDiscount($after: String) {
+    discountNodes(first: 50, after: $after, query: "method:automatic") {
+      pageInfo { hasNextPage endCursor }
       nodes {
         id
         discount {
@@ -544,7 +557,6 @@ function userErrors(errors: GqlErrors | undefined) {
 const gid = (type: string, id: string) => `gid://shopify/${type}/${id}`;
 const tail = (value: string) => value.slice(value.lastIndexOf("/") + 1);
 
-/** collection id -> product ids (one query; first 250 products each). */
 const PRODUCT_HANDLES = `#graphql
   query ElxBundleHandles($ids: [ID!]!) {
     nodes(ids: $ids) { ... on Product { id handle } }
@@ -563,6 +575,7 @@ async function productHandles(admin: AdminApiContext, productIds: string[]): Pro
   return out;
 }
 
+/** collection id -> product ids (one query; first 250 products each). */
 async function resolveCollections(admin: AdminApiContext, collectionIds: string[]): Promise<Map<string, string[]>> {
   const out = new Map<string, string[]>();
   const ids = [...new Set(collectionIds)].slice(0, 100);
@@ -576,18 +589,36 @@ async function resolveCollections(admin: AdminApiContext, collectionIds: string[
   return out;
 }
 
+/** The products of a bundle that targets collections (undefined for other targets). */
+const resolvedOf = (bundle: Bundle, collections: Map<string, string[]>) =>
+  bundle.target.mode === "collections" ? targetProductIds(bundle, bundle.target.collectionIds.flatMap((id) => collections.get(id) ?? [])) : undefined;
+
 interface DiscountNode {
   id: string;
   title: string;
   status: string;
 }
 
+interface DiscountPage {
+  discountNodes: {
+    nodes: { id: string; discount: { __typename: string; title?: string; status?: string; appDiscountType?: { appKey: string } } }[];
+    pageInfo?: { hasNextPage: boolean; endCursor: string | null };
+  };
+}
+
 async function findDiscount(admin: AdminApiContext): Promise<DiscountNode | null> {
-  const data = await gql<{
-    discountNodes: {
-      nodes: { id: string; discount: { __typename: string; title?: string; status?: string; appDiscountType?: { appKey: string } } }[];
-    };
-  }>(admin, FIND_DISCOUNT);
+  let after: string | null = null;
+  // Stores with many automatic discounts: ours may not be on the first page (and must not be created twice).
+  for (let page = 0; page < 10; page++) {
+    const data: DiscountPage = await gql<DiscountPage>(admin, FIND_DISCOUNT, { after });
+    const found = ourDiscount(data);
+    if (found || !data.discountNodes?.pageInfo?.hasNextPage) return found;
+    after = data.discountNodes.pageInfo.endCursor;
+  }
+  return null;
+}
+
+function ourDiscount(data: DiscountPage): DiscountNode | null {
   const apiKey = process.env.SHOPIFY_API_KEY ?? "";
   // Ours: an app discount with our title made by this app (a second dev app on the store has its own).
   // (automaticDiscountNodes leaves app discounts out, so search discountNodes.)
@@ -622,38 +653,46 @@ export interface SyncResult {
  * the discount config, and makes the "ELX Bundles" discount match.
  */
 export async function syncBundles(admin: AdminApiContext, shopDomain: string): Promise<SyncResult & ({ ok: true } | { ok: false; error: string })> {
+  const shopId = await shopIdOf(shopDomain);
+  if (!shopId) return { ok: false, error: "Shop not found.", warnings: [], live: 0 };
+  // One at a time per shop: two at once could create two discounts or leave the older copy on the store.
+  return inTurn(shopId, "bundles", () => syncNow(admin, shopDomain, shopId));
+}
+
+async function syncNow(admin: AdminApiContext, shopDomain: string, shopId: string): Promise<SyncResult & ({ ok: true } | { ok: false; error: string })> {
   const warnings: string[] = [];
   try {
-    const shopId = await shopIdOf(shopDomain);
-    if (!shopId) return { ok: false, error: "Shop not found.", warnings, live: 0 };
-    const entries = await liveBundleEntries(admin, shopId, true);
-
-    // (a) storefront
-    const install = await gql<{ currentAppInstallation: { id: string } }>(admin, INSTALLATION);
-    const ownerId = install.currentAppInstallation.id;
-    if (entries.length) {
-      const store = JSON.stringify(compileAll(entries));
-      const bytes = Buffer.byteLength(store);
-      if (bytes > STORE_MAX_BYTES)
-        return { ok: false, error: `Your live bundles add up to ${Math.ceil(bytes / 1024)} KB, over Shopify's 128 KB limit. Pause some bundles or shorten custom CSS.`, warnings, live: 0 };
-      if (bytes > STORE_WARN_BYTES) warnings.push(`Live bundles use ${Math.ceil(bytes / 1024)} KB of Shopify's 128 KB.`);
-      await setMetafields(admin, [{ ownerId, namespace: NAMESPACE, key: KEY, type: "json", value: store }]);
-    } else {
-      const data = await gql<{ metafieldsDelete: { userErrors: GqlErrors } }>(admin, DELETE_METAFIELDS, {
-        metafields: [{ ownerId, namespace: NAMESPACE, key: KEY }],
-      });
-      userErrors(data.metafieldsDelete?.userErrors);
-    }
-
-    // (b) discount: bundles + section offers (free gift, second item) in one config.
-    const built = await buildSectionOffers(admin, await offerSourcesOf(shopId));
+    // Bundles + section offers (free gift, second item) share one discount config.
+    const [live, built] = await Promise.all([liveBundleEntries(admin, shopId, true), offerSourcesOf(shopId).then((sources) => buildSectionOffers(admin, sources))]);
     warnings.push(...built.warnings);
-    await syncCheckoutDiscount(admin, shopId, entries, built.offers, warnings);
+    const { entries, offers, config } = fitConfig(live, built.offers, warnings);
+    await syncStorefront(admin, entries, warnings);
+    await syncCheckoutDiscount(admin, shopId, entries, offers, config, built.offers);
+    if (warnings.length) console.warn(`Bundles of ${shopDomain}: ${warnings.join(" ")}`);
     return { ok: true, warnings, live: entries.length };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error(`syncBundles failed for ${shopDomain}`, message);
     return { ok: false, error: friendly(message), warnings, live: 0 };
+  }
+}
+
+/** Writes proven.bundles (or removes it when nothing is live). */
+async function syncStorefront(admin: AdminApiContext, entries: CompileEntry[], warnings: string[]) {
+  const install = await gql<{ currentAppInstallation: { id: string } }>(admin, INSTALLATION);
+  const ownerId = install.currentAppInstallation.id;
+  if (entries.length) {
+    const store = JSON.stringify(compileAll(entries));
+    const bytes = Buffer.byteLength(store);
+    if (bytes > STORE_MAX_BYTES)
+      throw new Error(`Your live bundles add up to ${Math.ceil(bytes / 1024)} KB, over Shopify's 128 KB limit. Pause some bundles or shorten custom CSS.`);
+    if (bytes > STORE_WARN_BYTES) warnings.push(`Live bundles use ${Math.ceil(bytes / 1024)} KB of Shopify's 128 KB.`);
+    await setMetafields(admin, [{ ownerId, namespace: NAMESPACE, key: KEY, type: "json", value: store }]);
+  } else {
+    const data = await gql<{ metafieldsDelete: { userErrors: GqlErrors } }>(admin, DELETE_METAFIELDS, {
+      metafields: [{ ownerId, namespace: NAMESPACE, key: KEY }],
+    });
+    userErrors(data.metafieldsDelete?.userErrors);
   }
 }
 
@@ -675,46 +714,44 @@ async function liveBundleEntries(admin: AdminApiContext, shopId: string, withHan
     bundles.flatMap(({ bundle }) => (bundle.target.mode === "collections" ? bundle.target.collectionIds : [])),
   );
   const handles = withHandles ? await productHandles(admin, bundles.flatMap(({ bundle }) => referencedProductIds(bundle))) : {};
-  return bundles.map(({ code, bundle }) => {
-    if (bundle.target.mode !== "collections") return { code, bundle, handles };
-    const resolved = [...new Set(bundle.target.collectionIds.flatMap((id) => collections.get(id) ?? []))];
-    return { code, bundle, resolved, handles };
-  });
+  return bundles.map(({ code, bundle }) => ({ code, bundle, resolved: resolvedOf(bundle, collections), handles }));
 }
 
 /** The offers last written to a shop's discount (skips re-syncing on every section save). */
 const syncedOffers = new Map<string, string>();
 
-/**
- * Writes the discount config (newest bundles first, then the section offers;
- * the oldest bundles, then the last offers, are dropped past 10 kB) and makes
- * the "ELX Bundles" discount match.
- */
-async function syncCheckoutDiscount(admin: AdminApiContext, shopId: string, entries: CompileEntry[], offers: FnOffer[], warnings: string[]) {
-  const fnEntries = [...entries];
-  const fnOffers = [...offers];
-  const make = (): FnConfig => ({ ...compileFunctionConfig(fnEntries), ...(fnOffers.length ? { o: fnOffers } : {}) });
-  let config = make();
-  while (fnEntries.length && JSON.stringify(config).length > FN_MAX_BYTES) {
-    const dropped = fnEntries.pop()!;
-    warnings.push(`${dropped.bundle.name} (${dropped.code}) is left out of the checkout discount: the live bundles' settings are over Shopify's 10 kB limit for discounts.`);
-    config = make();
+const configJson = (entries: CompileEntry[], offers: FnOffer[]) =>
+  JSON.stringify({ ...compileFunctionConfig(entries), ...(offers.length ? { o: offers } : {}) } satisfies FnConfig);
+const configBytes = (entries: CompileEntry[], offers: FnOffer[] = []) => Buffer.byteLength(configJson(entries, offers));
+
+/** The bundles (newest first) and section offers that fit into Shopify's 10 kB: the oldest bundles, then the last offers, are left out. */
+function fitConfig(live: CompileEntry[], built: FnOffer[], warnings: string[]) {
+  const entries = [...live];
+  const offers = [...built];
+  while (entries.length && configBytes(entries, offers) > FN_MAX_BYTES) {
+    const dropped = entries.pop()!;
+    warnings.push(`${dropped.bundle.name} (${dropped.code}) is off the store: the live bundles' settings are over Shopify's 10 kB limit for discounts.`);
   }
-  while (fnOffers.length && JSON.stringify(config).length > FN_MAX_BYTES) {
-    const dropped = fnOffers.pop()!;
+  while (offers.length && configBytes(entries, offers) > FN_MAX_BYTES) {
+    const dropped = offers.pop()!;
     warnings.push(`Section ${dropped.c} is left out of the checkout discount: the settings are over Shopify's 10 kB limit for discounts.`);
-    config = make();
   }
+  return { entries, offers, config: configJson(entries, offers) };
+}
+
+/** Writes the discount config and makes the "ELX Bundles" discount match. `built`: the offers before any was left out. */
+async function syncCheckoutDiscount(admin: AdminApiContext, shopId: string, entries: CompileEntry[], offers: FnOffer[], config: string, built: FnOffer[]) {
   syncedOffers.delete(shopId);
-  await syncDiscount(admin, fnEntries, fnOffers, JSON.stringify(config));
-  syncedOffers.set(shopId, JSON.stringify(offers));
+  await syncDiscount(admin, entries, offers, config);
+  syncedOffers.set(shopId, JSON.stringify(built));
 }
 
 /**
  * After the shop's sections are published (publishWidgets): free gift and
  * second-item offers go into the same discount as the bundles. Only syncs
  * when the offers changed since the last sync (per server run). Never throws:
- * a missing write_discounts permission is logged and returned.
+ * a missing write_discounts permission is logged and returned. Runs inside
+ * the shop's publish turn (publishWidgets), so it doesn't take one itself.
  */
 export async function syncSectionOffers(admin: AdminApiContext, shopId: string, sources: OfferSource[]): Promise<SyncResult> {
   const warnings: string[] = [];
@@ -724,8 +761,11 @@ export async function syncSectionOffers(admin: AdminApiContext, shopId: string, 
     offers = built.offers;
     warnings.push(...built.warnings);
     if (syncedOffers.get(shopId) === JSON.stringify(offers)) return { ok: true, warnings, live: offers.length };
-    const entries = await liveBundleEntries(admin, shopId, false);
-    await syncCheckoutDiscount(admin, shopId, entries, offers, warnings);
+    const live = await liveBundleEntries(admin, shopId, true);
+    const fit = fitConfig(live, offers, warnings);
+    // Bigger or smaller offers can push a bundle out of the discount or let it back in: its price on the page follows.
+    if (live.length) await syncStorefront(admin, fit.entries, warnings);
+    await syncCheckoutDiscount(admin, shopId, fit.entries, fit.offers, fit.config, offers);
     if (warnings.length) console.warn(`Section offers for ${shopId}: ${warnings.join(" ")}`);
     return { ok: true, warnings, live: offers.length };
   } catch (error) {
@@ -761,7 +801,7 @@ async function syncDiscount(admin: AdminApiContext, entries: CompileEntry[], off
   // Section offers combine like a new bundle does: with order and shipping discounts.
   if (offers.length) rules.push(SECTION_OFFER_COMBINES);
   const freeShipping = entries.some(({ bundle }) =>
-    [...(bundle.tiers ?? []), ...(bundle.box?.tiers ?? []), ...(bundle.test?.variants ?? []).flatMap((v) => v.patch.tiers ?? [])].some((t) => t.freeShipping),
+    [bundle, ...(bundle.test?.variants ?? []).map((v) => v.patch)].flatMap((one) => [...(one.tiers ?? []), ...(one.box?.tiers ?? [])]).some((t) => t.freeShipping),
   );
   const input = {
     title: existing?.title ?? DISCOUNT_TITLE,
@@ -847,12 +887,11 @@ export async function bundleStats(
     SELECT s."bundleId", s."day", s."variant", s."views", s."selects", s."adds", s."orders", s."revenue", s."units"
     FROM ${bundleStatTable(opts.device ?? "all")} s JOIN "Bundle" b ON b."id" = s."bundleId"
     WHERE b."shopId" = ${shopId} AND s."day" >= (CURRENT_DATE - ${days - 1}::int)
+      ${opts.bundleIds?.length ? Prisma.sql`AND s."bundleId" = ANY(${opts.bundleIds})` : Prisma.empty}
     ORDER BY s."day" ASC, s."variant" ASC`;
-  const wanted = opts.bundleIds?.length ? new Set(opts.bundleIds) : null;
   const out: Record<string, { daily: DailyRow[]; totals: Counters }> = {};
-  if (wanted) for (const id of wanted) out[id] = { daily: [], totals: emptyCounters() };
+  for (const id of opts.bundleIds ?? []) out[id] = { daily: [], totals: emptyCounters() };
   for (const row of rows) {
-    if (wanted && !wanted.has(row.bundleId)) continue;
     const entry = (out[row.bundleId] ??= { daily: [], totals: emptyCounters() });
     const counters: Counters = {
       views: Number(row.views),
@@ -870,15 +909,14 @@ export async function bundleStats(
 
 /** Every bundle whose published version has (had) an A/B test, running ones first, counted from the test's start. */
 export async function bundleTests(shopId: string, onlyId?: string): Promise<BundleTestInfo[]> {
-  const rows = await prisma.$queryRaw<Pick<RawRow, "id" | "code" | "name" | "status" | "published">[]>`
-    SELECT "id", "code", "name", "status", "published" FROM "Bundle"
-    WHERE "shopId" = ${shopId} AND "published"->'test'->>'status' IN ('running', 'ended')`;
-  const tests = rows
-    .filter((row) => !onlyId || row.id === onlyId)
-    .flatMap((row) => {
-      const test = cleanBundle(row.published).test;
-      return test?.startedAt && (test.variants.length || test.holdout) ? [{ row, test, startedAt: test.startedAt }] : [];
-    });
+  const rows = await prisma.$queryRaw<Pick<RawRow, "id" | "code" | "name" | "status" | "published" | "startsAt">[]>`
+    SELECT "id", "code", "name", "status", "published", "published"->'rules'->>'startsAt' AS "startsAt" FROM "Bundle"
+    WHERE "shopId" = ${shopId} AND "published"->'test'->>'status' IN ('running', 'ended')
+      ${onlyId ? Prisma.sql`AND "id" = ${onlyId}` : Prisma.empty}`;
+  const tests = rows.flatMap((row) => {
+    const test = cleanBundle(row.published).test;
+    return test?.startedAt && (test.variants.length || test.holdout) ? [{ row, test, startedAt: test.startedAt }] : [];
+  });
   if (!tests.length) return [];
   const oldest = Math.min(...tests.map(({ startedAt }) => Date.parse(startedAt)));
   const stats = await bundleStats(shopId, {
@@ -925,13 +963,13 @@ export async function bundleTests(shopId: string, onlyId?: string): Promise<Bund
 /**
  * What a cart gets from this one bundle (dates ignored, so drafts and
  * scheduled bundles can be tried). Amounts in the shop currency.
+ * `resolved`: the products of its collections, when it targets collections.
  */
-export function simulateCart(bundle: Bundle, code: string, lines: EvalLine[]): EvalDiscount[] {
-  const fn = compileFunction(code, cleanBundle(bundle));
+export function simulateCart(bundle: Bundle, code: string, lines: EvalLine[], resolved?: string[]): EvalDiscount[] {
+  const fn = compileFunction(code, cleanBundle(bundle), resolved);
   delete fn.from;
   delete fn.to;
   // The checkout Function sees numeric ids (the tail of the gid), like the compiled config.
-  const tail = (id: string) => String(id).split("/").pop() ?? "";
-  const plain = lines.map((line) => ({ ...line, productId: tail(line.productId), variantId: tail(line.variantId) }));
+  const plain = lines.map((line) => ({ ...line, productId: tail(String(line.productId)), variantId: tail(String(line.variantId)) }));
   return evaluate({ v: 1, b: [fn] }, plain, new Date(), 1);
 }

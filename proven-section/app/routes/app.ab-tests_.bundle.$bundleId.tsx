@@ -14,19 +14,18 @@ import { asTestResult, summarize } from "../bundles/testResults";
 import { Icon } from "../components/Icon";
 import { NextSteps } from "../components/NextSteps";
 import { bundlePlan } from "../utils/nextSteps";
-import { TestTrendChart, dayLabel, num, percent } from "../components/analytics-ui-classic";
-
-/** Old-main look: scopes p-analytics-classic.css (s-page types have no className). */
-const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
+import { CLASSIC, TestTrendChart, dayLabel, num, percent } from "../components/analytics-ui-classic";
 
 /** One bundle A/B test: verdict, every version side by side, day by day. */
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
   const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop }, select: { id: true } });
-  const [tests, pool] = await Promise.all([bundleTests(shop.id, params.bundleId), previewPool(admin, session.shop)]);
-  if (!tests[0]) throw new Response("Test not found", { status: 404 });
-  const devices = await bundleTestDevices(tests[0]).catch(() => null);
-  return { test: tests[0], devices, moneyFormat: pool.moneyFormat, currency: pool.currency };
+  const [{ test, devices }, pool] = await Promise.all([
+    bundleTests(shop.id, params.bundleId).then(async ([test]) => ({ test, devices: test ? await bundleTestDevices(test).catch(() => null) : null })),
+    previewPool(admin, session.shop),
+  ]);
+  if (!test) throw new Response("Test not found", { status: 404 });
+  return { test, devices, moneyFormat: pool.moneyFormat, currency: pool.currency };
 };
 
 /** Ends the test and gives everyone one version ("What to do next"). */

@@ -5,7 +5,8 @@ import { createReadableStreamFromReadable } from "@react-router/node";
 import { isbot } from "isbot";
 import { addDocumentResponseHeaders } from "./shopify.server";
 
-export const streamTimeout = 5000;
+// Slow parts of a page (utils/useSettled) may arrive this long after it.
+export const streamTimeout = 20000;
 
 export default async function handleRequest(
   request,
@@ -44,7 +45,7 @@ export default async function handleRequest(
       },
     );
 
-    // Automatically timeout the React renderer after 6 seconds, which ensures
+    // Automatically timeout the React renderer a second later, which ensures
     // React has enough time to flush down the rejected boundary contents
     setTimeout(abort, streamTimeout + 1000);
   });

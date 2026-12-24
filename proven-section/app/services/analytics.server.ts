@@ -1,17 +1,15 @@
 import { testDeviceOf, type TestDevice } from "../utils/testDevice";
-import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import { Prisma } from "@prisma/client";
 import prisma from "../db.server";
 import { findSection } from "../sections/catalog";
 import { getPixelState, type PixelStatus } from "./pixel.server";
-import { publishWidgets } from "./widgets.server";
 import { recordSectionTests } from "./test-results.server";
 import { testVerdict } from "./analytics-stats";
 import { shopStats, widgetStats as widgetStatTable } from "./device-stats.server";
 import { DEVICES, type DeviceFilter, type DeviceReport } from "../utils/device";
 
 /**
- * Section analytics for the dashboard (contract: ANALYTICS_CONTRACT.md).
+ * Section analytics for the dashboard (see docs/ANALYTICS.md).
  * Counters come from the web pixel through /api/events (no personal data).
  *
  * Everything new is read with SQL rather than the Prisma models, so this
@@ -136,7 +134,7 @@ const RANGE_DAYS: Record<Range, number> = { "7d": 7, "30d": 30, "90d": 90 };
 const DAY_MS = 864e5;
 const FALLBACK_CURRENCY = "USD";
 
-export function isRange(value: unknown): value is Range {
+function isRange(value: unknown): value is Range {
   return value === "7d" || value === "30d" || value === "90d";
 }
 
@@ -180,9 +178,7 @@ function sectionMeta(type: string) {
 
 interface StatRow {
   widgetCode: string;
-  type: string;
   day: Date;
-  variant: string;
   views: number;
   interactions: number;
   addToCarts: number;
@@ -221,8 +217,7 @@ export async function getAnalyticsSummary(shopId: string, range: Range, device: 
       SELECT "id", "code", "name", "type", "testMode", "testSplit", "testDevice", "testStartedAt"
       FROM "Widget" WHERE "shopId" = ${shopId} ORDER BY "createdAt" ASC`,
     prisma.$queryRaw<StatRow[]>`
-      SELECT "widgetCode", "type", "day", "variant", "views", "interactions", "addToCarts",
-             "orders", "revenue"::float8 AS "revenue"
+      SELECT "widgetCode", "day", "views", "interactions", "addToCarts", "orders", "revenue"::float8 AS "revenue"
       FROM ${widgetStatTable(device)} s
       WHERE "shopId" = ${shopId} AND "variant" = 'all' AND "day" >= ${r.prevFrom}::date AND "day" <= ${r.to}::date`,
     prisma.$queryRaw<ShopRow[]>`
@@ -290,12 +285,12 @@ export async function getAnalyticsSummary(shopId: string, range: Range, device: 
     target.views += row.views;
     target.interactions += row.interactions;
     target.addToCarts += row.addToCarts;
+    let entry = perWidget.get(row.widgetCode);
+    if (!entry) {
+      entry = { totals: emptyTotals(currency), previous: emptyTotals(currency), byDay: new Map() };
+      perWidget.set(row.widgetCode, entry);
+    }
     if (!inRange(row.day)) {
-      let entry = perWidget.get(row.widgetCode);
-      if (!entry) {
-        entry = { totals: emptyTotals(currency), previous: emptyTotals(currency), byDay: new Map() };
-        perWidget.set(row.widgetCode, entry);
-      }
       entry.previous.views += row.views;
       entry.previous.interactions += row.interactions;
       entry.previous.addToCarts += row.addToCarts;
@@ -305,11 +300,6 @@ export async function getAnalyticsSummary(shopId: string, range: Range, device: 
     }
     const key = dayKey(row.day);
     viewsByDay.set(key, (viewsByDay.get(key) ?? 0) + row.views);
-    let entry = perWidget.get(row.widgetCode);
-    if (!entry) {
-      entry = { totals: emptyTotals(currency), previous: emptyTotals(currency), byDay: new Map() };
-      perWidget.set(row.widgetCode, entry);
-    }
     entry.totals.views += row.views;
     entry.totals.interactions += row.interactions;
     entry.totals.addToCarts += row.addToCarts;
@@ -460,19 +450,20 @@ const BEFORE_AFTER_MIN_DAYS = 7;
  * promotions move these numbers too (the UI says so).
  */
 export async function getBeforeAfter(shopId: string, code: string, device: DeviceFilter = "all"): Promise<BeforeAfter> {
-  const first = await prisma.$queryRaw<{ day: Date | null }[]>`
-    SELECT MIN("day") AS "day" FROM "WidgetDailyStat"
-    WHERE "shopId" = ${shopId} AND "widgetCode" = ${code} AND "variant" = 'all' AND "views" > 0`;
-  const firstDay = first[0]?.day ?? null;
+  // One row per day with visitors around the first view ("day" is null when there are none).
+  const rows = await prisma.$queryRaw<{ first: Date | null; day: Date | null; visitors: number; orders: number; revenue: number }[]>`
+    SELECT f."first", s."day", s."visitors", s."orders", s."revenue"::float8 AS "revenue"
+    FROM (
+      SELECT MIN("day") AS "first" FROM "WidgetDailyStat"
+      WHERE "shopId" = ${shopId} AND "widgetCode" = ${code} AND "variant" = 'all' AND "views" > 0
+    ) f
+    LEFT JOIN ${shopStats(device)} s ON s."shopId" = ${shopId} AND s."visitors" > 0
+      AND s."day" BETWEEN f."first" - ${BEFORE_AFTER_WINDOW}::int AND f."first" + ${BEFORE_AFTER_WINDOW - 1}::int`;
+  const firstDay = rows[0]?.first ?? null;
   const none = { visitors: 0, orders: 0, revenue: 0 };
   if (!firstDay) {
     return { status: "not_enough", firstSeen: null, beforeDays: 0, afterDays: 0, before: { ...none }, after: { ...none } };
   }
-  const from = new Date(firstDay.getTime() - BEFORE_AFTER_WINDOW * DAY_MS);
-  const to = new Date(firstDay.getTime() + (BEFORE_AFTER_WINDOW - 1) * DAY_MS);
-  const rows = await prisma.$queryRaw<{ day: Date; visitors: number; orders: number; revenue: number }[]>`
-    SELECT "day", "visitors", "orders", "revenue"::float8 AS "revenue" FROM ${shopStats(device)} s
-    WHERE "shopId" = ${shopId} AND "day" >= ${from}::date AND "day" <= ${to}::date AND "visitors" > 0`;
   const today = utcToday().getTime();
   const before = { ...none };
   const after = { ...none };
@@ -480,7 +471,7 @@ export async function getBeforeAfter(shopId: string, code: string, device: Devic
   let afterDays = 0;
   for (const row of rows) {
     // Today is still running: leave it out so a half day doesn't skew "after".
-    if (row.day.getTime() >= today) continue;
+    if (!row.day || row.day.getTime() >= today) continue;
     const side = row.day.getTime() < firstDay.getTime() ? before : after;
     side.visitors += row.visitors;
     side.orders += row.orders;
@@ -525,10 +516,7 @@ export function sampleBeforeAfter(code: string, firstSeen?: string | null): Befo
  * who see the section (clamped 10..90, default: the widget's current split).
  * `device`: which shoppers are in the test (others always see the section, uncounted); set when a test starts.
  * Turning a test on (from off) restarts it: results count from now.
- *
- * Superset of the contract: pass `admin` to republish the storefront metafield
- * right away (the sections need `t` to bucket visitors); otherwise call
- * `publishWidgets(admin, shopId)` yourself after this.
+ * Call `publishWidgets(admin, shopId)` after this: the storefront needs the test to split visitors.
  */
 export async function setWidgetTest(
   shopId: string,
@@ -536,7 +524,6 @@ export async function setWidgetTest(
   on: boolean,
   split?: number,
   device?: TestDevice,
-  admin?: AdminApiContext,
 ): Promise<void> {
   const rows = await prisma.$queryRaw<{ testMode: boolean; testSplit: number }[]>`
     SELECT "testMode", "testSplit" FROM "Widget" WHERE "id" = ${widgetId} AND "shopId" = ${shopId}`;
@@ -547,11 +534,14 @@ export async function setWidgetTest(
   );
   if (on && !current.testMode) {
     // Stats are per day: today's group counts of an earlier test must not leak into the new one.
-    for (const table of [widgetStatTable("all"), Prisma.sql`"WidgetDeviceStat"`])
-      await prisma.$executeRaw`
-      DELETE FROM ${table} s USING "Widget" w
-      WHERE w."id" = ${widgetId} AND w."shopId" = ${shopId} AND s."shopId" = w."shopId" AND s."widgetCode" = w."code"
-        AND s."variant" IN ('show', 'holdout') AND s."day" = (NOW() AT TIME ZONE 'UTC')::date`;
+    await Promise.all(
+      [widgetStatTable("all"), Prisma.sql`"WidgetDeviceStat"`].map(
+        (table) => prisma.$executeRaw`
+          DELETE FROM ${table} s USING "Widget" w
+          WHERE w."id" = ${widgetId} AND w."shopId" = ${shopId} AND s."shopId" = w."shopId" AND s."widgetCode" = w."code"
+            AND s."variant" IN ('show', 'holdout') AND s."day" = (NOW() AT TIME ZONE 'UTC')::date`,
+      ),
+    );
     await prisma.$executeRaw`
       UPDATE "Widget" SET "testMode" = TRUE, "testSplit" = ${nextSplit}, "testDevice" = ${device ?? "all"}, "testStartedAt" = NOW(), "updatedAt" = NOW()
       WHERE "id" = ${widgetId} AND "shopId" = ${shopId}`;
@@ -562,7 +552,6 @@ export async function setWidgetTest(
       UPDATE "Widget" SET "testMode" = ${on}, "testSplit" = ${nextSplit}, "updatedAt" = NOW()
       WHERE "id" = ${widgetId} AND "shopId" = ${shopId}`;
   }
-  if (admin) await publishWidgets(admin, shopId);
 }
 
 /* ------------------------------------------------------------------ */

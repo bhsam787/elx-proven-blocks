@@ -1,0 +1,307 @@
+.ps-delivery__box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+}
+.ps-delivery--inline .ps-delivery__box {
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.ps-delivery__copy {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.ps-delivery__main {
+  font-size: 0.95em;
+  line-height: 1.45;
+}
+.ps-delivery__main strong {
+  font-weight: 650;
+  color: var(--ps-accent);
+}
+.ps-delivery__date {
+  white-space: nowrap;
+}
+.ps-delivery__note {
+  font-size: 0.85em;
+}
+.ps-delivery__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  font-size: 0.78em;
+}
+.ps-delivery__steps li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding-top: 16px;
+}
+.ps-delivery__steps li::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ps-line);
+}
+.ps-delivery__steps li:last-child::before {
+  right: 0;
+}
+.ps-delivery__steps li.is-done::before {
+  background: linear-gradient(90deg, var(--ps-accent), var(--ps-line));
+}
+.ps-delivery__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--ps-accent);
+  border-radius: 50%;
+  background: var(--ps-bg, #fff);
+}
+.ps-delivery__steps li.is-done .ps-delivery__dot {
+  background: var(--ps-accent);
+  box-shadow: 0 0 0 4px var(--ps-soft);
+}
+.ps-delivery__steps span:not(.ps-delivery__dot) {
+  font-weight: 600;
+}
+.ps-delivery__steps small {
+  color: var(--ps-muted);
+  font-size: 1em;
+}
+.ps-delivery--inline .ps-delivery__steps {
+  display: none;
+}
+
+/* Design styles (look): ticket, timeline, chip. Classic is the default above.
+   Each look sets its own box, so the Card/Inline layout only matters for classic. */
+.ps-delivery--ticket,
+.ps-delivery--timeline,
+.ps-delivery--chip {
+  container-type: inline-size;
+}
+.ps-delivery--ticket .ps-delivery__box,
+.ps-delivery--timeline .ps-delivery__box {
+  background: var(--ps-bg, transparent);
+}
+.ps-delivery--ticket .ps-surface--bordered,
+.ps-delivery--timeline .ps-surface--bordered {
+  border: 1px solid var(--ps-line);
+}
+
+/* Ticket: accent stub with notches and a perforated edge, the time as the hero. */
+.ps-delivery--ticket .ps-delivery__box {
+  --ps-stub: 4.6em;
+  display: grid;
+  grid-template-columns: var(--ps-stub) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  -webkit-mask:
+    radial-gradient(circle at var(--ps-stub) 0, #0000 9px, #000 9.5px) top / 100% 51% no-repeat,
+    radial-gradient(circle at var(--ps-stub) 100%, #0000 9px, #000 9.5px) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle at var(--ps-stub) 0, #0000 9px, #000 9.5px) top / 100% 51% no-repeat,
+    radial-gradient(circle at var(--ps-stub) 100%, #0000 9px, #000 9.5px) bottom / 100% 51% no-repeat;
+}
+.ps-delivery--ticket .ps-icon-badge {
+  width: auto;
+  height: auto;
+  min-height: 100%;
+  border-radius: 0;
+  border-right: 2px dashed color-mix(in srgb, var(--ps-accent-ink) 60%, transparent);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-delivery--ticket .ps-icon-badge .ps-icon {
+  width: 1.75em;
+  height: 1.75em;
+}
+.ps-delivery--ticket .ps-delivery__copy {
+  align-content: center;
+  gap: 12px;
+  padding: 16px 18px 16px 20px;
+}
+.ps-delivery--ticket .ps-delivery__main {
+  font-size: 1em;
+  line-height: 1.5;
+}
+.ps-delivery--ticket .ps-delivery__main strong {
+  font-size: 1.3em;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.ps-delivery--ticket .ps-delivery__steps {
+  display: grid;
+  padding-top: 12px;
+  border-top: 1px dashed var(--ps-line);
+}
+.ps-delivery--ticket .ps-delivery__note {
+  font-size: 0.8em;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+@container (max-width: 420px) {
+  .ps-delivery--ticket .ps-delivery__box {
+    --ps-stub: 3.6em;
+  }
+  .ps-delivery--ticket .ps-delivery__copy {
+    padding: 14px 14px 14px 16px;
+  }
+  .ps-delivery--ticket .ps-delivery__main strong {
+    font-size: 1.18em;
+  }
+}
+
+/* Timeline: headline on top, then a vertical ordered > shipped > delivered track with dates. */
+.ps-delivery--timeline .ps-delivery__box {
+  display: grid;
+  grid-template-columns: 2.25em minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+  padding: 16px 18px;
+}
+.ps-delivery--timeline .ps-delivery__copy {
+  display: contents;
+}
+.ps-delivery--timeline .ps-icon-badge {
+  grid-area: 1 / 1;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-delivery--timeline .ps-delivery__main {
+  grid-area: 1 / 2;
+  font-size: 1em;
+  font-weight: 550;
+}
+.ps-delivery--timeline .ps-delivery__steps {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  max-width: 560px;
+  margin: 16px 0 0;
+  font-size: 0.88em;
+}
+.ps-delivery--timeline .ps-delivery__steps li {
+  grid-template-columns: 2.25em minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 14px;
+  padding: 0 0 18px;
+}
+.ps-delivery--timeline .ps-delivery__steps li:last-child {
+  padding-bottom: 0;
+}
+.ps-delivery--timeline .ps-delivery__steps li::before {
+  top: 14px;
+  bottom: 0;
+  left: calc(1.125em - 1px);
+  right: auto;
+  width: 2px;
+  height: auto;
+  background: var(--ps-line);
+}
+.ps-delivery--timeline .ps-delivery__steps li.is-done::before {
+  background: linear-gradient(180deg, var(--ps-accent), var(--ps-line));
+}
+.ps-delivery--timeline .ps-delivery__steps li:last-child::before {
+  display: none;
+}
+.ps-delivery--timeline .ps-delivery__dot {
+  position: static;
+  justify-self: center;
+  width: 12px;
+  height: 12px;
+}
+.ps-delivery--timeline .ps-delivery__steps small {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ps-delivery--timeline .ps-delivery__steps li:last-child span:not(.ps-delivery__dot),
+.ps-delivery--timeline .ps-delivery__steps li:last-child small {
+  color: var(--ps-accent);
+  font-weight: 650;
+}
+.ps-delivery--timeline .ps-delivery__note {
+  grid-column: 1 / -1;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ps-line);
+}
+
+/* Chip: one compact pill, icon dot + message + note, no timeline. */
+.ps-delivery--chip .ps-delivery__box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 16px 5px 5px;
+  border: 0;
+  border-radius: calc(var(--ps-radius) * 3);
+  background: var(--ps-bg, var(--ps-soft));
+}
+.ps-delivery--chip .ps-surface--bordered {
+  border: 1px solid color-mix(in srgb, var(--ps-accent) 24%, transparent);
+}
+.ps-delivery--chip .ps-icon-badge {
+  width: 2em;
+  height: 2em;
+  border-radius: calc(var(--ps-radius) * 3);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.ps-delivery--chip .ps-icon-badge .ps-icon {
+  width: 1em;
+  height: 1em;
+}
+.ps-delivery--chip .ps-delivery__copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+.ps-delivery--chip .ps-delivery__main {
+  font-size: 0.9em;
+  line-height: 1.35;
+}
+.ps-delivery--chip .ps-delivery__steps {
+  display: none;
+}
+.ps-delivery--chip .ps-delivery__note {
+  padding-left: 12px;
+  border-left: 1px solid var(--ps-line);
+  font-size: 0.8em;
+  line-height: 1.35;
+}
+@container (max-width: 520px) {
+  .ps-delivery--chip .ps-delivery__box {
+    padding: 8px 14px 8px 8px;
+    border-radius: min(calc(var(--ps-radius) * 1.5), 22px);
+  }
+  .ps-delivery--chip .ps-delivery__copy {
+    display: grid;
+  }
+  .ps-delivery--chip .ps-delivery__note {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+.ps-delivery--ticket .ps-icon-badge .ps-icon,
+.ps-delivery--timeline .ps-icon-badge .ps-icon,
+.ps-delivery--chip .ps-icon-badge .ps-icon {
+  color: inherit;
+}

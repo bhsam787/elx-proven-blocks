@@ -56,6 +56,15 @@ function fnBxgy(rule: BxgyRule | undefined, fallback: string[]): FnBundle["x"] {
   };
 }
 
+/** The products a set needs (a product listed twice counts as one item with both quantities). */
+function fnItems(items: BundleItem[] | undefined): NonNullable<FnBundle["i"]> {
+  const need: Record<string, number> = {};
+  for (const item of items ?? []) if (!item.optional) need[item.productId] = (need[item.productId] ?? 0) + item.qty;
+  return unique((items ?? []).map((item) => item.productId))
+    .filter((id) => need[id])
+    .map((id) => ({ p: id, n: need[id] }));
+}
+
 /** Product ids of the target (collections: resolved ids). */
 export function targetProductIds(bundle: Bundle, resolved?: string[]): string[] {
   const t = bundle.target;
@@ -120,7 +129,7 @@ export function compileFunction(code: string, bundle: Bundle, resolved?: string[
   if (bundle.kind === "tiers") fn.q = fnTiers(bundle.tiers);
   if (bundle.kind === "box") fn.q = fnTiers(bundle.box?.tiers);
   if (bundle.kind === "set") {
-    fn.i = (bundle.items ?? []).filter((i) => !i.optional).map((i) => ({ p: i.productId, n: i.qty }));
+    fn.i = fnItems(bundle.items);
     fn.d = toFnDeal(setDeal(bundle));
   }
   if (bundle.kind === "bxgy") fn.x = fnBxgy(bundle.bxgy, fn.p);
@@ -132,12 +141,17 @@ export function compileFunction(code: string, bundle: Bundle, resolved?: string[
     const tv: NonNullable<FnBundle["tv"]> = {};
     for (const variant of test.variants) {
       const patch = variant.patch || {};
-      const o: Partial<Pick<FnBundle, "q" | "d" | "x">> = {};
+      // What this version's shoppers see: the main bundle with the changed parts.
+      const own: Bundle = { ...bundle, ...patch, design: bundle.design, copy: bundle.copy };
+      const o: Partial<Pick<FnBundle, "q" | "d" | "x" | "i">> = {};
       if (bundle.kind === "tiers" && patch.tiers) o.q = fnTiers(patch.tiers);
       if (bundle.kind === "box" && patch.box?.tiers) o.q = fnTiers(patch.box.tiers);
-      if (bundle.kind === "set" && (patch.deal || patch.tiers)) o.d = toFnDeal(setDeal(patch));
-      if (bundle.kind === "bxgy" && patch.bxgy) o.x = fnBxgy(patch.bxgy, fn.p);
+      if (bundle.kind === "set" && (patch.deal || patch.tiers)) o.d = toFnDeal(setDeal(own));
+      if (bundle.kind === "set" && patch.items) o.i = fnItems(patch.items);
+      if (bundle.kind === "bxgy" && patch.bxgy) o.x = fnBxgy(patch.bxgy, targetProductIds(bundle, resolved));
       if (Object.keys(o).length) tv[variant.id] = o;
+      // Its own set items, box products or "buy" products count too.
+      if (!anyProduct) fn.p = unique([...fn.p, ...pricedProducts(own, resolved)]);
     }
     if (Object.keys(tv).length) fn.tv = tv;
   }
@@ -147,30 +161,31 @@ export function compileFunction(code: string, bundle: Bundle, resolved?: string[
 /* ------------------------------------------------------------------ */
 /* Storefront payload */
 
-/** Every product a bundle shows besides the page product (items, add-ons, gifts, bxgy, box steps). */
+/** Every product a bundle shows besides the page product (items, add-ons, gifts, bxgy, box steps), also in its running test's versions. */
 export function referencedProductIds(bundle: Bundle): string[] {
-  const ids = [
-    ...(bundle.items ?? []).map((item) => item.productId),
-    ...(bundle.addons ?? []).map((item) => item.productId),
-    ...(bundle.tiers ?? []).map((tier) => tier.gift?.productId ?? ""),
-    ...(bundle.box?.tiers ?? []).map((tier) => tier.gift?.productId ?? ""),
-    ...(bundle.box?.steps ?? []).flatMap((step) => step.productIds),
-    ...(bundle.bxgy?.buy.productIds ?? []),
-    ...(bundle.bxgy?.get.productIds ?? []),
-  ];
-  return unique(ids.filter(Boolean));
+  const versions: Partial<Bundle>[] = [bundle, ...(bundle.test?.status === "running" ? bundle.test.variants.map((v) => v.patch) : [])];
+  return unique(
+    versions.flatMap((one) => [
+      ...(one.items ?? []).map((item) => item.productId),
+      ...(one.addons ?? []).map((item) => item.productId),
+      ...(one.tiers ?? []).map((tier) => tier.gift?.productId ?? ""),
+      ...(one.box?.tiers ?? []).map((tier) => tier.gift?.productId ?? ""),
+      ...(one.box?.steps ?? []).flatMap((step) => step.productIds),
+      ...(one.bxgy?.buy.productIds ?? []),
+      ...(one.bxgy?.get.productIds ?? []),
+    ]),
+  );
 }
 
-export function compileStorefront(code: string, bundle: Bundle, resolvedProducts?: string[], handles?: Record<string, string>): CompiledBundle {
+export function compileStorefront(code: string, bundle: Bundle, handles?: Record<string, string>): CompiledBundle {
   const { test, translations, ...rest } = bundle;
-  const out: CompiledBundle = { ...rest, code };
+  // A collection's products stay out of the page: `byProduct` already says where the bundle shows.
+  const { mode, productIds, collectionIds } = bundle.target;
+  const out: CompiledBundle = { ...rest, target: { mode, productIds, collectionIds }, code };
   if (handles) {
     const own: Record<string, string> = {};
     for (const id of referencedProductIds(bundle)) if (handles[id]) own[id] = handles[id];
     if (Object.keys(own).length) out.handles = own;
-  }
-  if (bundle.target.mode === "collections") {
-    out.target = { ...bundle.target, resolvedProductIds: unique(resolvedProducts ?? bundle.target.resolvedProductIds ?? []) };
   }
   if (translations && Object.keys(translations).length) out.l = translations;
   if (test?.status === "running" && (test.variants.length || test.holdout > 0)) {
@@ -241,7 +256,7 @@ export interface CompileEntry {
 export function compileAll(entries: CompileEntry[]): CompiledBundles {
   const out: CompiledBundles = { v: BUNDLE_SCHEMA, bundles: {}, byProduct: {}, all: [] };
   for (const { code, bundle, resolved, handles } of entries) {
-    out.bundles[code] = compileStorefront(code, bundle, resolved, handles);
+    out.bundles[code] = compileStorefront(code, bundle, handles);
     if (bundle.target.mode === "all") out.all.push(code);
     for (const id of pagesOf(bundle, resolved)) (out.byProduct[id] ??= []).push(code);
   }

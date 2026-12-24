@@ -101,6 +101,7 @@ export function normalizeDesign(input: unknown): CartDesign {
     empty: Array.isArray(input.empty) ? cleanBlocks(input.empty, "empty") : fallback.empty,
   };
   if (isObject(input.footerBox)) design.footerBox = input.footerBox as CartDesign["footerBox"];
+  if (isObject(input.phone)) design.phone = input.phone as CartDesign["phone"];
   if (typeof input.customCss === "string") design.customCss = input.customCss;
   if (isObject(input.translations)) {
     const translations: Record<string, Record<string, string>> = {};
@@ -198,7 +199,6 @@ export function blockName(block: Block): string {
   return block.name || BLOCK_META[block.type]?.label || block.type;
 }
 
-/** A short line under a block's name in the list. */
 /** Why a block shows nothing on the store yet (the editor's preview fills it with samples); null = it's ready. */
 export function emptyReason(block: Block): string | null {
   switch (block.type) {
@@ -218,6 +218,7 @@ export function emptyReason(block: Block): string | null {
   }
 }
 
+/** A short line under a block's name in the list. */
 export function blockSummary(block: Block): string {
   switch (block.type) {
     case "announcement":

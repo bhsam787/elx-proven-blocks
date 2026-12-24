@@ -96,8 +96,10 @@ const HALF_LIFE_DAYS = 270;
  * worked out today, not when the data was built, so the order moves as time passes and as
  * new test results come in.
  */
-export function heatOf(proof: Pick<Proof, "winDates">, now = new Date()) {
-  return proof.winDates.reduce((sum, date) => sum + 0.5 ** (Math.max(0, now.getTime() - Date.parse(date)) / 864e5 / HALF_LIFE_DAYS), 0);
+function heatOf(proof: Pick<Proof, "winDates">) {
+  // Whole days: every score worked out today is the same.
+  const today = Math.floor(Date.now() / 864e5) * 864e5;
+  return proof.winDates.reduce((sum, date) => sum + 0.5 ** (Math.max(0, today - Date.parse(date)) / 864e5 / HALF_LIFE_DAYS), 0);
 }
 
 /** Every proven section with its proof, trending ones flagged (top 4). Popular sections live on their own page. */

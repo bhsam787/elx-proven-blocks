@@ -1,272 +1,9 @@
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { CustomIconTiles, FilePicker, type FileKind } from "./CustomIcon";
 import { Icon, hasIcon } from "../components/Icon";
-import type { SettingDef, Settings } from "./registry";
+import type { SettingDef, Settings } from "./settingDefs";
+import { PolarisField, PolarisSelect, PolarisSwitch, RangeField, RemovableChip, Segmented } from "./polaris";
 import { fieldApplies } from "./showIf";
-
-/* ---------- Polaris fields, wired for React 18 ----------
- * React 18 writes props on custom elements as attributes, and Polaris maps the
- * `value` / `checked` / `pressed` attributes to the *default* value. So the live
- * value is pushed as a property (undo, presets and list moves show up in the
- * field), and the fields' `input` / `change` / `remove` events are listened to
- * natively. A field being typed in keeps its own draft until it loses focus. */
-
-const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
-
-type Live = HTMLElement & Record<string, unknown>;
-
-function usePolaris(props: Record<string, unknown>, events: Record<string, (element: Live) => void> = {}) {
-  const ref = useRef<Live>(null);
-  const handlers = useRef(events);
-  handlers.current = events;
-  const latest = useRef(props);
-  latest.current = props;
-  useIsoLayoutEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const apply = () => {
-      for (const [key, value] of Object.entries(latest.current)) {
-        if (element[key] === value) continue;
-        if (key === "value" && element.matches(":focus-within")) continue;
-        element[key] = value;
-      }
-    };
-    const tag = element.localName;
-    // Before Polaris defines the element, a property would shadow its setter for good: wait for it.
-    if (customElements.get(tag)) apply();
-    else void customElements.whenDefined(tag).then(apply);
-  });
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const off = Object.keys(handlers.current).map((name) => {
-      const listener = () => handlers.current[name]?.(element);
-      element.addEventListener(name, listener);
-      return () => element.removeEventListener(name, listener);
-    });
-    return () => off.forEach((stop) => stop());
-  }, []);
-  return ref;
-}
-
-type FieldKind = "text" | "textarea" | "number" | "color";
-
-/** A Polaris text, text area, number or color field. `onValue` gets the field's string value. */
-export function PolarisField({
-  kind = "text",
-  label,
-  value,
-  onValue,
-  details,
-  placeholder,
-  rows,
-  hideLabel = false,
-  min,
-  max,
-  step,
-  maxLength,
-}: {
-  kind?: FieldKind;
-  label: string;
-  value: string;
-  onValue: (value: string) => void;
-  details?: string;
-  placeholder?: string;
-  rows?: number;
-  hideLabel?: boolean;
-  min?: number;
-  max?: number;
-  step?: number;
-  maxLength?: number;
-}) {
-  const current = useRef(value);
-  current.current = value;
-  const emit = (element: Live) => {
-    const next = String(element.value ?? "");
-    if (next !== current.current) onValue(next);
-  };
-  const ref = usePolaris({ value }, { input: emit, change: emit });
-  const common = {
-    ref: ref as never,
-    label,
-    value,
-    details: details || undefined,
-    placeholder: placeholder || undefined,
-    labelAccessibilityVisibility: hideLabel ? ("exclusive" as const) : undefined,
-  };
-  if (kind === "textarea") return <s-text-area {...common} rows={rows ?? 3} />;
-  if (kind === "number") return <s-number-field {...common} min={min} max={max} step={step} />;
-  if (kind === "color") return <s-color-field {...common} />;
-  return <s-text-field {...common} maxLength={maxLength} autocomplete="off" />;
-}
-
-/** A Polaris select. */
-export function PolarisSelect({
-  label,
-  value,
-  options,
-  onValue,
-  details,
-  hideLabel = false,
-  icon,
-}: {
-  label: string;
-  value: string;
-  options: { value: string; label: string }[];
-  onValue: (value: string) => void;
-  details?: string;
-  hideLabel?: boolean;
-  /** Polaris icon shown inside the select (e.g. "sort"). */
-  icon?: string;
-}) {
-  const current = useRef(value);
-  current.current = value;
-  const emit = (element: Live) => {
-    const next = String(element.value ?? "");
-    if (next !== current.current) onValue(next);
-  };
-  const ref = usePolaris({ value }, { input: emit, change: emit });
-  return (
-    <s-select ref={ref as never} label={label} value={value} details={details || undefined} labelAccessibilityVisibility={hideLabel ? "exclusive" : undefined} icon={icon as never}>
-      {options.map((option) => (
-        <s-option key={option.value} value={option.value}>
-          {option.label}
-        </s-option>
-      ))}
-    </s-select>
-  );
-}
-
-/** A Polaris switch. */
-export function PolarisSwitch({
-  label,
-  checked,
-  onValue,
-  details,
-}: {
-  label: string;
-  checked: boolean;
-  onValue: (checked: boolean) => void;
-  details?: string;
-}) {
-  const current = useRef(checked);
-  current.current = checked;
-  const emit = (element: Live) => {
-    const next = Boolean(element.checked);
-    if (next !== current.current) onValue(next);
-  };
-  const ref = usePolaris({ checked }, { input: emit, change: emit });
-  return <s-switch ref={ref as never} label={label} checked={checked || undefined} details={details || undefined} />;
-}
-
-/** A Polaris press button whose pressed state always follows `pressed`. */
-export function Press({
-  pressed,
-  onPress,
-  icon,
-  accessibilityLabel,
-  disabled,
-  children,
-}: {
-  pressed: boolean;
-  onPress: () => void;
-  icon?: string;
-  accessibilityLabel?: string;
-  disabled?: boolean;
-  children?: ReactNode;
-}) {
-  const ref = usePolaris({ pressed });
-  const latest = useRef(pressed);
-  latest.current = pressed;
-  return (
-    <s-press-button
-      ref={ref as never}
-      pressed={pressed || undefined}
-      icon={icon as never}
-      accessibilityLabel={accessibilityLabel}
-      disabled={disabled || undefined}
-      onClick={() => {
-        onPress();
-        // The button flips itself on click: put it back to what the state says.
-        window.setTimeout(() => {
-          const element = ref.current;
-          if (element && element.pressed !== latest.current) element.pressed = latest.current;
-        }, 0);
-      }}
-    >
-      {children}
-    </s-press-button>
-  );
-}
-
-/** One-of-several choice as Polaris press buttons (a segmented control). */
-export function Segmented({
-  label,
-  value,
-  options,
-  onValue,
-  fill = false,
-  toolbar = false,
-}: {
-  label: string;
-  value: string | undefined;
-  options: {
-    value: string;
-    label?: ReactNode;
-    icon?: string;
-    title?: string;
-  }[];
-  /** A second press on the chosen option gives `undefined` only when the caller allows it (it decides). */
-  onValue: (value: string) => void;
-  fill?: boolean;
-  /** Compact track look for preview toolbars (selected option = raised white chip). */
-  toolbar?: boolean;
-}) {
-  if (toolbar)
-    return (
-      <div className="pv-tseg" role="group" aria-label={label}>
-        {options.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            className="pv-tseg__opt"
-            aria-pressed={value === option.value}
-            title={option.title}
-            aria-label={option.title}
-            onClick={() => onValue(option.value)}
-          >
-            {option.icon && <s-icon type={option.icon as never} />}
-            {option.label}
-          </button>
-        ))}
-      </div>
-    );
-  return (
-    <div className={`pve-seg${fill ? " is-fill" : ""}`} role="group" aria-label={label}>
-      {options.map((option) => (
-        <Press
-          key={option.value}
-          pressed={value === option.value}
-          icon={option.icon}
-          accessibilityLabel={option.title ?? (typeof option.label === "string" ? option.label : option.value)}
-          onPress={() => onValue(option.value)}
-        >
-          {option.label}
-        </Press>
-      ))}
-    </div>
-  );
-}
-
-/** A removable Polaris chip. */
-function RemovableChip({ label, onRemove }: { label: string; onRemove: () => void }) {
-  const ref = usePolaris({}, { remove: () => onRemove() });
-  return (
-    <s-clickable-chip ref={ref as never} removable accessibilityLabel={`Remove ${label}`}>
-      {label}
-    </s-clickable-chip>
-  );
-}
 
 /* ---------- Groups ---------- */
 
@@ -385,12 +122,25 @@ const GROUP_ICON = (title: string) => {
 /** Small controls that sit two to a row when the settings column is wide. */
 const HALF = new Set(["color", "range", "number", "select", "checkbox"]);
 
+/**
+ * A select drawn as an icon grid: every option has an icon, or an icon setting ("icon", "icon_3", "badge_icon"…)
+ * where a few options ("none", "info") have none and show as text tiles. Icon grids take the full row (user,
+ * 2026-12-24: a half-width cell left a big empty space beside them).
+ */
+function isIconGrid(setting: SettingDef) {
+  if (setting.type !== "select") return false;
+  const options = setting.options ?? [];
+  const withIcon = options.filter((option) => hasIcon(option.value)).length;
+  return (options.length > 4 && withIcon === options.length) || (/(^|_)icon(_\d+)?$/.test(setting.id ?? "") && withIcon >= 2);
+}
+const isHalf = (setting: SettingDef) => HALF.has(setting.type) && !isIconGrid(setting);
+
 /** Fields in a grid (two to a row where they're small). */
 export function FieldGrid({ defs, values, onChange }: { defs: SettingDef[]; values: Settings; onChange: (id: string, value: unknown) => void }) {
   return (
     <div className="pve-fields">
       {defs.filter((setting) => fieldApplies(setting, values)).map((setting, index) => (
-        <div key={setting.id ?? `p-${index}`} className={`pve-cell${HALF.has(setting.type) ? " is-half" : ""}`}>
+        <div key={setting.id ?? `p-${index}`} className={`pve-cell${isHalf(setting) ? " is-half" : ""}`}>
           <Field setting={setting} value={setting.id ? values[setting.id] : undefined} onChange={(value) => setting.id && onChange(setting.id, value)} />
         </div>
       ))}
@@ -398,11 +148,11 @@ export function FieldGrid({ defs, values, onChange }: { defs: SettingDef[]; valu
   );
 }
 
-/** "Photo 1…8" as a list: only the used items, add, move, remove. */
 /** "Place on photo": the editor sets a hotspot's x/y by a click on the preview photo. */
 export type PlaceRequest = { x: string; y: string; label: string };
 const PlaceContext = createContext<((request: PlaceRequest) => void) | null>(null);
 
+/** "Photo 1…8" as a list: only the used items, add, move, remove. */
 function ListGroup({
   group,
   values,
@@ -429,7 +179,6 @@ function ListGroup({
   // Closed group = no added empty items any more: the badge falls back to the filled count.
   useEffect(() => () => onShown?.(null), [onShown]);
   const [open, setOpen] = useState<number | null>(used ? null : 0);
-  const [pasting, setPasting] = useState(false);
 
   /** Drag and drop: item `from` lands at `to`, the ones between shift over. */
   const move = (from: number, to: number) => {
@@ -540,9 +289,6 @@ function ListGroup({
           >
             Add {noun.toLowerCase()}
           </s-button>
-          <s-button variant="tertiary" icon="clipboard" onClick={() => setPasting((current) => !current)}>
-            Paste a list
-          </s-button>
           <s-text color="subdued">
             {shown} of {items.length}
           </s-text>
@@ -550,130 +296,12 @@ function ListGroup({
       ) : (
         <s-stack direction="inline" gap="small-200" alignItems="center">
           <s-text color="subdued">That&apos;s the most this section holds ({items.length}).</s-text>
-          <s-button variant="tertiary" icon="clipboard" onClick={() => setPasting((current) => !current)}>
-            Paste a list
-          </s-button>
         </s-stack>
       )}
-      {pasting && (
-        <PasteList
-          noun={noun}
-          items={items}
-          used={used}
-          onApply={(patch, count, label) => {
-            // New text: translations of the text it replaces no longer fit.
-            const changed = Object.keys(patch).filter((id) => patch[id] !== values[id]);
-            onChangeMany(patch, label, Object.fromEntries(changed.map((id) => [id, null])));
-            setExtra(0);
-            setOpen(null);
-            setPasting(false);
-            shopify.toast.show(`${count} ${count === 1 ? noun.toLowerCase() : plural(noun).toLowerCase()} added from your list. Undo with ⌘Z.`);
-          }}
-          onCancel={() => setPasting(false)}
-        />
-      )}
     </div>
   );
 }
 
-/** Fields a pasted line fills, in order: the item's text-like fields. */
-const PASTE_TYPES = new Set(["text", "textarea", "richtext", "inline_richtext", "url"]);
-const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-/**
- * "Paste a list" (re-QA 21 Dec): one item per line, fields separated by "|" or a
- * tab (a copied spreadsheet row). Replaces the list or adds after the last item.
- */
-function PasteList({
-  noun,
-  items,
-  used,
-  onApply,
-  onCancel,
-}: {
-  noun: string;
-  items: Group[];
-  used: number;
-  onApply: (patch: Settings, count: number, label: string) => void;
-  onCancel: () => void;
-}) {
-  const [text, setText] = useState("");
-  const fields = items[0].settings.filter((setting) => setting.id && PASTE_TYPES.has(setting.type));
-  const rows = text
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((line) => line.split(line.includes("\t") ? "\t" : "|").map((part) => part.trim()));
-  const build = (start: number) => {
-    const patch: Settings = {};
-    const fits = rows.slice(0, Math.max(0, items.length - start));
-    fits.forEach((row, offset) => {
-      const item = items[start + offset];
-      const targets = item.settings.filter((setting) => setting.id && PASTE_TYPES.has(setting.type));
-      targets.forEach((setting, index) => {
-        const value = row[index] ?? "";
-        patch[setting.id!] = setting.type === "richtext" && value ? `<p>${escapeHtml(value)}</p>` : value;
-      });
-    });
-    return { patch, count: fits.length };
-  };
-  const replace = () => {
-    const { patch, count } = build(0);
-    // Items after the pasted ones are emptied.
-    for (let i = count; i < items.length; i++) {
-      items[i].settings.forEach((setting) => {
-        if (setting.id) patch[setting.id] = emptyValue(setting);
-      });
-    }
-    onApply(patch, count, `${plural(noun)} pasted`);
-  };
-  const append = () => {
-    const { patch, count } = build(used);
-    onApply(patch, count, `${plural(noun)} pasted`);
-  };
-  const room = items.length - used;
-  const tooMany = rows.length > items.length;
-  return (
-    <div className="pve-paste">
-      <label className="pve-paste__label" htmlFor={`pve-paste-${noun}`}>
-        Paste a list of {plural(noun).toLowerCase()}
-      </label>
-      <s-text color="subdued">
-        One {noun.toLowerCase()} per line. Separate the parts with | (or paste rows from a spreadsheet):{" "}
-        {fields.map((field) => field.label).join(" | ")}
-      </s-text>
-      <textarea
-        id={`pve-paste-${noun}`}
-        className="pve-paste__box"
-        rows={6}
-        value={text}
-        placeholder={fields.map((field) => field.label).join(" | ")}
-        onChange={(event) => setText(event.target.value)}
-      />
-      {rows.length > 0 && (
-        <s-text color={tooMany ? "subdued" : undefined}>
-          {rows.length} {rows.length === 1 ? "line" : "lines"}
-          {tooMany ? `: this section holds ${items.length}, the rest are left out.` : "."}
-        </s-text>
-      )}
-      <s-stack direction="inline" gap="small-200">
-        <s-button variant="primary" disabled={!rows.length || undefined} onClick={replace}>
-          Replace the list
-        </s-button>
-        {used > 0 && room > 0 && (
-          <s-button disabled={!rows.length || undefined} onClick={append}>
-            Add after the last {noun.toLowerCase()}
-          </s-button>
-        )}
-        <s-button variant="tertiary" onClick={onCancel}>
-          Cancel
-        </s-button>
-      </s-stack>
-    </div>
-  );
-}
-
-/** The editor's settings: one Polaris card with a collapsible row per group. */
 /** For list items with a position (x_N / y_N): pick it by clicking the photo in the preview. */
 function PlaceButton({ item, label }: { item: { settings: SettingDef[] }; label: string }) {
   const place = useContext(PlaceContext);
@@ -690,6 +318,7 @@ function PlaceButton({ item, label }: { item: { settings: SettingDef[] }; label:
   );
 }
 
+/** The editor's settings: one Polaris card with a collapsible row per group. */
 export function SettingsForm({
   defs,
   values,
@@ -798,6 +427,7 @@ const plain = (html: unknown) =>
     .replace(/<br\s*\/?>/g, "\n")
     .replace(/<[^>]+>/g, "")
     .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
     .replace(/&amp;/g, "&")
     .trim();
 const toHtml = (text: string) =>
@@ -835,60 +465,6 @@ export function TranslationField({
   );
 }
 
-/** A native range slider with a Polaris-style label row (Polaris has no slider). */
-export function RangeField({
-  label,
-  value,
-  min,
-  max,
-  step = 1,
-  unit = "",
-  display,
-  muted = false,
-  details,
-  onValue,
-  labelExtra,
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step?: number;
-  unit?: string;
-  /** What the value reads as (default: the number and unit). */
-  display?: string;
-  /** The value isn't set yet (the knob shows where it would start). */
-  muted?: boolean;
-  details?: string;
-  onValue: (value: number) => void;
-  labelExtra?: ReactNode;
-}) {
-  const fill = muted ? 0 : ((value - min) / (max - min || 1)) * 100;
-  return (
-    <div className="pve-range">
-      <div className="pve-range__top">
-        <span className="pve-range__label">
-          <s-text>{label}</s-text>
-          {labelExtra}
-        </span>
-        <s-text color={muted ? "subdued" : "base"}>{display ?? `${value}${unit}`}</s-text>
-      </div>
-      <input
-        className="pve-range__input"
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        aria-label={label}
-        style={{ ["--fill" as string]: `${fill}%` }}
-        onChange={(event) => onValue(Number(event.target.value))}
-      />
-      {details && <s-text color="subdued">{details}</s-text>}
-    </div>
-  );
-}
-
 function Field({ setting, value, onChange }: { setting: SettingDef; value: unknown; onChange: (value: unknown) => void }) {
   const label = setting.label ?? "";
   const info = setting.info ?? undefined;
@@ -915,9 +491,7 @@ function Field({ setting, value, onChange }: { setting: SettingDef; value: unkno
       const options = setting.options ?? [];
       // Icon grids: every option has an icon, or an icon setting ("icon", "icon_3", "badge_icon"…)
       // where a few options ("none", "info") have none and show as text tiles. All get Upload / Your files.
-      const withIcon = options.filter((option) => hasIcon(option.value)).length;
-      const icons = (options.length > 4 && withIcon === options.length) || (/(^|_)icon(_\d+)?$/.test(setting.id ?? "") && withIcon >= 2);
-      if (icons) {
+      if (isIconGrid(setting)) {
         return (
           <div className="pve-field">
             <s-text>{label}</s-text>
@@ -1014,11 +588,21 @@ function Field({ setting, value, onChange }: { setting: SettingDef; value: unkno
         <PolarisField
           label={label}
           value={String(value ?? "")}
-          placeholder={setting.type === "url" ? "/collections/all or https://…" : setting.placeholder}
+          placeholder={setting.placeholder}
           details={info}
           onValue={(next) => onChange(next)}
         />
       );
+  }
+}
+
+/** The file's name in a link. A link with a stray "%" (typed by hand) is shown as it is. */
+function fileName(url: string) {
+  const name = url.split("?")[0].split("/").pop() ?? "";
+  try {
+    return decodeURIComponent(name);
+  } catch {
+    return name;
   }
 }
 
@@ -1045,7 +629,7 @@ export function MediaField({
   const [draft, setDraft] = useState("");
   const [linking, setLinking] = useState(false);
   const closePicker = useCallback(() => setPicking(false), []);
-  const name = url ? decodeURIComponent(url.split("?")[0].split("/").pop() ?? "") : "";
+  const name = fileName(url);
   const noun = kind === "video" ? "video" : "image";
   return (
     <div className="pve-field">

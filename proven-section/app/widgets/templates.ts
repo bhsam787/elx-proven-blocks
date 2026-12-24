@@ -1,6 +1,6 @@
 import type { Design } from "./design";
 import { DESIGN_KEY } from "./design";
-import type { Settings } from "./registry";
+import type { Settings } from "./settingDefs";
 
 /**
  * Ready-made designs shown in the section editor: a full look for one section type
@@ -24,7 +24,7 @@ export interface SectionTemplate {
   design?: Design;
 }
 
-export const SECTION_TEMPLATES: SectionTemplate[] = [
+const SECTION_TEMPLATES: SectionTemplate[] = [
   /* Free-shipping bar */
   {
     id: "ship-ring",
@@ -3162,7 +3162,7 @@ export const SECTION_TEMPLATES: SectionTemplate[] = [
   },
 ];
 
-export function templatesFor(type: string) {
+function templatesFor(type: string) {
   return SECTION_TEMPLATES.filter((template) => template.type === type);
 }
 
@@ -3170,7 +3170,7 @@ export function templatesFor(type: string) {
  * The "Original" design: the section's own defaults (the look that won the
  * tests) for every setting the other designs change, and no Design-tab styles.
  */
-export function originalTemplate(
+function originalTemplate(
   type: string,
   defaults: Settings,
 ): SectionTemplate {

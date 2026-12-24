@@ -10,7 +10,8 @@ import { planPageUrl, planView } from "../services/plan-state.server";
 import { refreshPlan } from "../services/plan.server";
 import { PageHero } from "../components/PageHero";
 import { FreeSlotsCard, dateText } from "../components/Plan";
-import { Segmented } from "../widgets/SettingsForm";
+import { Segmented } from "../widgets/polaris";
+import { rememberPage } from "../utils/pageMemory";
 import type { action as planAction } from "./app.api.plan";
 
 /**
@@ -21,10 +22,15 @@ import type { action as planAction } from "./app.api.plan";
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
   const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop }, select: { id: true } });
-  await refreshPlan(admin, session.shop, shop.id, { force: true });
-  const [plan, planUrl, proven] = await Promise.all([planView(shop.id), planPageUrl(admin, shop.id, session.shop).catch(() => null), loadProof()]);
+  const [plan, planUrl, proven] = await Promise.all([
+    refreshPlan(admin, session.shop, shop.id, { force: true }).then(() => planView(shop.id)),
+    planPageUrl(admin, shop.id, session.shop).catch(() => null),
+    loadProof(),
+  ]);
   return { plan, planUrl, total: SECTIONS.filter((section) => !isRetired(section.id)).length, summary: proven.summary };
 };
+
+export const clientLoader = rememberPage;
 
 const TAGLINE: Record<PlanId, string> = {
   free: "Start with any 3 sections, free for good",

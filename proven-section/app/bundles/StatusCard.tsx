@@ -21,6 +21,8 @@ interface Props {
   blockUrl: string;
   /** A product page that shows a bundle. */
   viewUrl: string;
+  /** A new check of the live theme is on its way. */
+  looking: boolean;
 }
 
 function Row({ icon, title, badge, text, children }: { icon: "package" | "discount"; title: string; badge?: ReactNode; text: string; children: ReactNode }) {
@@ -43,9 +45,9 @@ function Row({ icon, title, badge, text, children }: { icon: "package" | "discou
   );
 }
 
-export function BundleStatus({ setup, active, placed, themeName, blockUrl, viewUrl }: Props) {
+export function BundleStatus({ setup, active, placed, themeName, blockUrl, viewUrl, looking }: Props) {
   const revalidator = useRevalidator();
-  const checking = revalidator.state !== "idle";
+  const checking = looking || revalidator.state !== "idle";
   const [asking, setAsking] = useState(false);
   const [opened, setOpened] = useState(false);
   // A failed check says nothing about the permission.

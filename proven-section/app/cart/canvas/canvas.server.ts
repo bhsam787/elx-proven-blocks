@@ -44,28 +44,6 @@ async function writeDraft(id: string, draft: CartDesign) {
   });
 }
 
-/** Puts the edited canvas block back into the draft (same zone, same place). */
-export async function saveCanvasBlock(shopDomain: string, id: string, input: unknown): Promise<{ ok: true; block: CanvasBlock } | { ok: false; error: string }> {
-  let block: CanvasBlock;
-  try {
-    block = cleanCanvasBlock(input);
-  } catch {
-    return { ok: false, error: "This canvas couldn't be read. Reload and try again." };
-  }
-  const drawer = await loadDrawer(shopDomain, id);
-  if (!drawer) return { ok: false, error: "This cart drawer no longer exists." };
-  const found = findCanvas(drawer.draft, block.id);
-  if (!found) return { ok: false, error: "This canvas was removed from the drawer in another tab." };
-  const draft: CartDesign = {
-    ...drawer.draft,
-    [found.zone]: drawer.draft[found.zone].map((candidate) => (candidate.id === block.id ? block : candidate)),
-  };
-  if (JSON.stringify(block).length > 100_000)
-    return { ok: false, error: "This canvas is too large. Remove some layers or images." };
-  await writeDraft(id, draft);
-  return { ok: true, block };
-}
-
 /** Every canvas block of the draft, in drawer order (body, footer, empty cart). */
 export function allCanvases(design: CartDesign): CanvasBlock[] {
   return ZONES.flatMap((zone) => (design[zone] ?? []).filter((block: Block): block is CanvasBlock => block.type === "canvas"));

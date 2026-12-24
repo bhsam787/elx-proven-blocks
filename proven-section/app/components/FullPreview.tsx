@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ThumbFrame } from "./ThumbFrame";
-import { Segmented } from "../widgets/SettingsForm";
+import { Segmented } from "../widgets/polaris";
 
 const DEVICES = [
   { id: "desktop", label: "Desktop", icon: "desktop", width: 1200 },

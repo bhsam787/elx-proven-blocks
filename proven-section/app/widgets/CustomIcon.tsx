@@ -11,7 +11,7 @@ type FileItem = { id: string; url: string; alt: string; name: string; thumb?: st
 export type FileKind = "image" | "video";
 type Page = { files?: FileItem[]; next?: string | null; error?: string };
 
-export const isCustomIcon = (value: unknown): value is string => typeof value === "string" && value.includes("//");
+const isCustomIcon = (value: unknown): value is string => typeof value === "string" && value.includes("//");
 
 /** A small version of a Shopify CDN image for tiles. */
 const thumb = (url: string, width = 96) =>
@@ -94,14 +94,23 @@ export function FilePicker({
     return () => element.removeEventListener("hide", onClose);
   }, [onClose]);
 
+  const asked = useRef(0);
   const load = useCallback(
     async (after: string | null) => {
+      const request = ++asked.current;
       const params = new URLSearchParams({ sort, kind });
       if (query.trim()) params.set("q", query.trim());
       if (after) params.set("after", after);
       const page = (await fetch(`/app/api/files?${params}`)
         .then((response) => response.json())
         .catch(() => ({ error: "Couldn't load your files." }))) as Page;
+      // A slow answer to an older search must not replace a newer one.
+      if (request !== asked.current) return;
+      if (after && page.error) {
+        // "Load more" stays, to try again.
+        shopify.toast.show(page.error, { isError: true });
+        return;
+      }
       setError(page.error ?? "");
       setNext(page.next ?? null);
       setFiles((list) => (after ? [...(list ?? []), ...(page.files ?? [])] : (page.files ?? [])));

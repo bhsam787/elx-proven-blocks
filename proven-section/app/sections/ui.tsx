@@ -1,14 +1,28 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type RefObject } from "react";
 import { Link } from "react-router";
 import { WHAT } from "./what";
 import { splitMatches } from "./search";
 import { goalLabel } from "./catalog";
 import { pagesBadge } from "./pages";
-import { defaultSettings } from "../widgets/registry";
+import type { LibraryCard, PopularCard } from "./cards.server";
+import { CountUp } from "../components/HeroMotion";
 import { ThumbFrame } from "../components/ThumbFrame";
-import { FullPreview } from "../components/FullPreview";
-import { isEarlyEvidence, pct, type LibraryEntry, type Proof } from "./proof";
-import { LEVEL_LABEL, levelNote, storeWinsText, type EvidenceLevel, type PopularEntry, type Research } from "./research";
+import { isEarlyEvidence, pct } from "./proof";
+import { LEVEL_LABEL, levelNote, storeWinsText, type EvidenceLevel } from "./research";
+
+/** Loaded on the first click on "Preview". A file from before a deploy is gone: get the new page then, like the router does. */
+const FullPreview = lazy(() =>
+  import("../components/FullPreview").then(
+    (module) => ({ default: module.FullPreview }),
+    () => {
+      window.location.reload();
+      return new Promise<never>(() => {});
+    },
+  ),
+);
+
+type CardResearch = PopularCard["research"];
+type CardProofData = LibraryCard["proof"];
 
 const LEVEL_ICON = { research: "book-open", insight: "lightbulb", popular: "chart-popular" } as const;
 const LEVEL_TONE = { research: "info", insight: "neutral", popular: "caution" } as const;
@@ -27,7 +41,7 @@ export function LevelChip({ level, won }: { level: EvidenceLevel; won?: boolean 
 const isCount = (stat: string) => /^\d[\d,.]*\+?$/.test(stat);
 
 /** What a popular card leads with: its strongest finding, else the install count, else the hook as a quote. */
-function leadFact(research: Research): { stat: string | null; text: string; source: string | null; usesPopularity: boolean } {
+function leadFact(research: CardResearch): { stat: string | null; text: string; source: string | null; usesPopularity: boolean } {
   const top =
     research.findings.find((finding) => finding.stat && finding.kind !== "Regulation") ??
     research.findings.find((finding) => finding.kind !== "Regulation");
@@ -47,7 +61,7 @@ function leadFact(research: Research): { stat: string | null; text: string; sour
 }
 
 /** The evidence block of a popular section's card (in place of the A/B proof). Same shape for every level so rows line up. */
-function ResearchBlock({ research, storeWins = 0 }: { research: Research; storeWins?: number }) {
+function ResearchBlock({ research, storeWins = 0 }: { research: CardResearch; storeWins?: number }) {
   const fact = leadFact(research);
   const pop = research.popularity;
   let foot: string;
@@ -82,7 +96,7 @@ function ResearchBlock({ research, storeWins = 0 }: { research: Research; storeW
   );
 }
 
-export function TrendingChip() {
+function TrendingChip() {
   return (
     <s-badge tone="caution" icon="chart-histogram-growth">
       Trending
@@ -91,7 +105,7 @@ export function TrendingChip() {
 }
 
 /** Shown when the proof is thin (see isEarlyEvidence): honest, not hidden. */
-export function EarlyEvidenceChip({ proof, short }: { proof: Pick<Proof, "wins" | "brands">; short?: boolean }) {
+function EarlyEvidenceChip({ proof }: { proof: Pick<CardProofData, "wins" | "brands"> }) {
   if (!isEarlyEvidence(proof)) return null;
   const why =
     proof.brands <= 1
@@ -99,12 +113,11 @@ export function EarlyEvidenceChip({ proof, short }: { proof: Pick<Proof, "wins" 
       : `Only ${proof.wins} winning tests so far.`;
   return (
     <span className="pv-badgewrap" title={`${why} Promising, but the evidence is still early.`}>
-      <s-badge tone="warning">{`Early evidence${short ? "" : ` · ${proof.wins} ${proof.wins === 1 ? "test" : "tests"}`}`}</s-badge>
+      <s-badge tone="warning">Early evidence</s-badge>
     </span>
   );
 }
 
-/** A section in the library: live thumbnail, promise and its proof. */
 /** Text with the searched words wrapped in <mark>. */
 export function Highlight({ text, terms }: { text: string; terms?: string[] }) {
   if (!terms?.length) return <>{text}</>;
@@ -123,25 +136,20 @@ export function Highlight({ text, terms }: { text: string; terms?: string[] }) {
   );
 }
 
+/** A section in the library: live thumbnail, promise and its proof. */
 export function SectionCard({
   entry,
-  thumb,
   saved,
   onToggleSave,
   inUse = 0,
-  query = "",
   device = "section",
   terms,
   matchExcerpt = null,
 }: {
-  entry: LibraryEntry | PopularEntry;
-  thumb: string | null;
+  entry: LibraryCard | PopularCard;
   saved?: boolean;
   onToggleSave?: () => void;
-  index?: number;
   inUse?: number;
-  /** Kept on links (e.g. the chosen sample store). */
-  query?: string;
   /**
    * section: the section alone (home). desktop: the whole demo page in a browser
    * window; mobile: in a phone. Both scroll to the highlighted section.
@@ -156,14 +164,14 @@ export function SectionCard({
   const storeWins = "storeWins" in entry ? (entry.storeWins ?? 0) : 0;
   const proof = "proof" in entry ? entry.proof : null;
   const base = research ? "/app/popular" : "/app/library";
-  const href = `${base}/${entry.id}${query}`;
+  const href = `${base}/${entry.id}`;
   const [expanded, setExpanded] = useState(false);
   const [pageHtml, setPageHtml] = useState<string | null>(null);
   const mobile = device === "mobile";
   const page = device !== "section";
   const what = WHAT[entry.id] ?? entry.tagline;
   // Like Chopi: the stage is softly tinted with the section's own accent color.
-  const accent = defaultSettings(entry.id).accent_color;
+  const { accent } = entry;
   const tint = typeof accent === "string" && accent.startsWith("#") ? accent : "#8a8a8a";
   return (
     <article className="pv-card">
@@ -176,7 +184,7 @@ export function SectionCard({
         {page ? (
           <PageThumb key={device} kind={mobile ? "phone" : "desktop"} id={entry.id} title={entry.name} onHtml={setPageHtml} />
         ) : (
-          thumb && <ThumbFrame html={thumb} title={`${entry.name} preview`} width={390} height={STAGE_HEIGHT} fit />
+          <AloneThumb id={entry.id} title={entry.name} onHtml={setPageHtml} />
         )}
         <div className="pv-card__ribbons">
           {research && <LevelChip level={research.level} won={storeWins > 0} />}
@@ -221,13 +229,11 @@ export function SectionCard({
           )}
         </s-stack>
         {research && <ResearchBlock research={research} storeWins={storeWins} />}
-        {proof && (
-          <CardProof proof={proof} />
-        )}
+        {proof && <CardProof proof={proof} />}
         <s-stack direction="inline" gap="small-300">
           <s-badge>{goalLabel(entry.goal)}</s-badge>
           <s-badge>{pagesBadge(entry)}</s-badge>
-          {proof && <EarlyEvidenceChip proof={proof} short />}
+          {proof && <EarlyEvidenceChip proof={proof} />}
         </s-stack>
         <div className="pv-card__actions">
           <s-button variant="primary" inlineSize="fill" href={href}>
@@ -238,32 +244,34 @@ export function SectionCard({
           </s-button>
         </div>
       </div>
-      {expanded && (thumb || pageHtml) && (
-        <FullPreview
-          html={(page && pageHtml) || thumb || ""}
-          initialDevice={mobile ? "phone" : "desktop"}
-          title={entry.name}
-          aside={<span className="pv-fullpreview__what">{what}</span>}
-          footer={
-            <>
-              <span className="pv-fullpreview__proof">
-                {proof ? (
-                  <>
-                    <b>{pct(proof.medianLift)}</b> typical revenue lift · {proof.wins} winning tests · {proof.brands} brands
-                  </>
-                ) : research ? (
-                  <>
-                    <b>{LEVEL_LABEL[research.level]}</b> · {research.popularity.stat} {research.popularity.label}
-                  </>
-                ) : null}
-              </span>
-              <s-button variant="primary" href={href}>
-                {proof ? "See the proof" : "See why it works"}
-              </s-button>
-            </>
-          }
-          onClose={() => setExpanded(false)}
-        />
+      {expanded && pageHtml && (
+        <Suspense fallback={null}>
+          <FullPreview
+            html={pageHtml}
+            initialDevice={mobile ? "phone" : "desktop"}
+            title={entry.name}
+            aside={<span className="pv-fullpreview__what">{what}</span>}
+            footer={
+              <>
+                <span className="pv-fullpreview__proof">
+                  {proof ? (
+                    <>
+                      <b>{pct(proof.medianLift)}</b> typical revenue lift · {proof.wins} winning tests · {proof.brands} brands
+                    </>
+                  ) : research ? (
+                    <>
+                      <b>{LEVEL_LABEL[research.level]}</b> · {research.popularity.stat} {research.popularity.label}
+                    </>
+                  ) : null}
+                </span>
+                <s-button variant="primary" href={href}>
+                  {proof ? "See the proof" : "See why it works"}
+                </s-button>
+              </>
+            }
+            onClose={() => setExpanded(false)}
+          />
+        </Suspense>
       )}
     </article>
   );
@@ -273,34 +281,66 @@ export function SectionCard({
 const STAGE_HEIGHT = 150;
 
 /**
- * The whole demo page in a phone or a browser window, scrolled to the
- * highlighted section. Loads when it comes into view.
- */
-/**
- * Card page previews, kept for the whole session: switching Desktop/Mobile
+ * Card previews, kept for the whole session: switching Desktop/Mobile
  * remounts the cards, and a fetcher's data didn't survive that (cards stayed
- * on the skeleton). One request per section, shared by both views.
+ * on the skeleton). One request per section, shared by both views. Keyed by the request's query.
  */
 const THUMB_HTML = new Map<string, string>();
 const THUMB_LOADING = new Map<string, Promise<string | null>>();
-function loadThumb(id: string): Promise<string | null> {
-  const cached = THUMB_HTML.get(id);
-  if (cached) return Promise.resolve(cached);
-  let pending = THUMB_LOADING.get(id);
+function loadThumb(query: string): Promise<string | null> {
+  let pending = THUMB_LOADING.get(query);
   if (!pending) {
-    pending = fetch(`/app/api/thumb?type=${encodeURIComponent(id)}`)
+    pending = fetch(`/app/api/thumb?${query}`)
       .then((response) => (response.ok ? response.json() : { html: null }))
       .then(({ html }: { html: string | null }) => {
-        if (html) THUMB_HTML.set(id, html);
+        if (html) THUMB_HTML.set(query, html);
         return html;
       })
       .catch(() => null)
-      .finally(() => THUMB_LOADING.delete(id));
-    THUMB_LOADING.set(id, pending);
+      .finally(() => THUMB_LOADING.delete(query));
+    THUMB_LOADING.set(query, pending);
   }
   return pending;
 }
 
+/** A card's preview, loaded when `ref` comes near the screen: the section on its demo page, or alone. */
+function useThumb(ref: RefObject<HTMLElement>, id: string, alone: boolean, onHtml: (html: string) => void) {
+  const query = `type=${encodeURIComponent(id)}${alone ? "&alone=1" : ""}`;
+  const [html, setHtml] = useState<string | null>(() => THUMB_HTML.get(query) ?? null);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || html) return;
+    let alive = true;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // rootMargin is ignored in the admin's cross-origin iframe, so also load cards just below the fold.
+        if (!entry.isIntersecting && entry.boundingClientRect.top > window.innerHeight + 600) return;
+        observer.disconnect();
+        loadThumb(query).then((loaded) => alive && loaded && setHtml(loaded));
+      },
+      { rootMargin: "300px" },
+    );
+    observer.observe(element);
+    return () => {
+      alive = false;
+      observer.disconnect();
+    };
+  }, [ref, query, html]);
+  useEffect(() => {
+    if (html) onHtml(html);
+  }, [html, onHtml]);
+  return html;
+}
+
+/** The section alone (home cards); an empty stage of the same height until it's there. */
+function AloneThumb({ id, title, onHtml }: { id: string; title: string; onHtml: (html: string) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const html = useThumb(ref, id, true, onHtml);
+  if (html) return <ThumbFrame html={html} title={`${title} preview`} width={390} height={STAGE_HEIGHT} lazy={false} fit />;
+  return <div ref={ref} className="pv-thumbstage" style={{ height: STAGE_HEIGHT }} />;
+}
+
+/** The whole demo page in a phone or a browser window, scrolled to the highlighted section. */
 function PageThumb({
   kind,
   id,
@@ -313,7 +353,7 @@ function PageThumb({
   onHtml: (html: string) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [html, setHtml] = useState<string | null>(() => THUMB_HTML.get(id) ?? null);
+  const html = useThumb(ref, id, false, onHtml);
   const phone = kind === "phone";
   // The device grows with the card. Phone: iPhone-shaped, minus padding and bezel.
   // Desktop: the stage width minus its padding, a laptop-like 16:9.3 screen (was 16:11; user: cards too tall).
@@ -335,28 +375,6 @@ function PageThumb({
     observer.observe(stage);
     return () => observer.disconnect();
   }, [phone]);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element || html) return;
-    let alive = true;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        // rootMargin is ignored in the admin's cross-origin iframe, so also load cards just below the fold.
-        if (!entry.isIntersecting && entry.boundingClientRect.top > window.innerHeight + 600) return;
-        observer.disconnect();
-        loadThumb(id).then((loaded) => alive && loaded && setHtml(loaded));
-      },
-      { rootMargin: "300px" },
-    );
-    observer.observe(element);
-    return () => {
-      alive = false;
-      observer.disconnect();
-    };
-  }, [id, html]);
-  useEffect(() => {
-    if (html) onHtml(html);
-  }, [html, onHtml]);
   const frame = html ? (
     <ThumbFrame
       html={html}
@@ -402,16 +420,12 @@ const DESKTOP_SCREEN = { width: 340, height: 197 };
 
 /** The card's proof tile (design canvas option 1): eyebrow + wins/brands, big typical lift, one bar per winning test with revenue data.
  * Bar heights use a square-root scale so one outlier doesn't flatten the rest. */
-function CardProof({ proof }: { proof: Proof }) {
-  // Only the tests that raised revenue are drawn (user: no bars hanging below a zero line); the lift number still uses every test.
-  const series = proof.liftSeries.filter((value) => value > 0);
-  const max = Math.max(...series, 0.01);
-  // Square-root scale so one outlier doesn't flatten the rest; whole pixels so bars stay crisp.
-  const barHeight = (value: number) => Math.max(3, Math.round(Math.sqrt(value / max) * 40));
-  // At least 12 slots: short grey stubs in front fill a sparse chart (user). They are all the same height, so they read as filler, not tests.
-  const pad = Math.max(0, 12 - series.length);
-  const slots = series.length + pad;
-  const size = slots > 20 ? "xs" : slots > 12 ? "s" : "m";
+function CardProof({ proof }: { proof: CardProofData }) {
+  // An illustrative climb, not one bar per test (user, 2026-12-24: show the revenue rising gradually): 12 bars rising
+  // smoothly from 4px. How high it ends follows the typical lift (user: cards must differ): 1% ends at ~15px, 10% or more
+  // at the full 40px (typical lifts run 1–26%). Whole pixels so bars stay crisp.
+  const top = 12 + 28 * Math.min(Math.max(proof.medianLift ?? 0, 0), 0.1) / 0.1;
+  const climb = Array.from({ length: 12 }, (_, index) => Math.round(4 + (top - 4) * Math.pow((index + 1) / 12, 1.4)));
   return (
     <div className="pv-kpi" title={proof.storeWins ? "From winning A/B tests: ours and those of stores using this app" : "From our winning A/B tests"}>
       <div className="pv-kpi__top">
@@ -428,141 +442,20 @@ function CardProof({ proof }: { proof: Proof }) {
       <div className="pv-kpi__main">
         <div className="pv-kpi__figure">
           <b className="pv-kpi__num">
-            {proof.medianLift !== null ? <CountUp value={proof.medianLift} /> : proof.wins}
+            {proof.medianLift !== null ? <CountUp value={proof.medianLift} format={(value) => pct(value)} duration={700} /> : proof.wins}
           </b>
           <span className="pv-kpi__label">
             {proof.medianLift !== null ? "typical revenue lift" : proof.wins === 1 ? "A/B test won" : "A/B tests won"}
           </span>
         </div>
-        {series.length > 0 && (
-          <div
-            className={`pv-kpi__bars is-${size}`}
-            role="img"
-            aria-label={`Revenue lift of the ${series.length} ${series.length === 1 ? "test" : "tests"} that raised revenue, from ${pct(series[0])} to ${pct(series[series.length - 1])}`}
-          >
-            {Array.from({ length: pad }, (_, index) => (
-              <span key={`pad-${index}`} className="pv-kpi__bar is-pad" aria-hidden="true" />
-            ))}
-            {series.map((value, index) => (
-              <span key={index} className="pv-kpi__bar" style={{ height: barHeight(value) }} title={pct(value)} />
+        {proof.medianLift !== null && (
+          <div className="pv-kpi__bars is-m" aria-hidden="true">
+            {climb.map((height, index) => (
+              <span key={index} className="pv-kpi__bar" style={{ height }} />
             ))}
           </div>
         )}
       </div>
     </div>
-  );
-}
-
-/** The lift as a percentage that counts up once, when the card scrolls into view. */
-function CountUp({ value }: { value: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [shown, setShown] = useState(value);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let frame = 0;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      const start = performance.now();
-      const tick = (now: number) => {
-        const t = Math.min(1, (now - start) / 700);
-        setShown(value * (1 - Math.pow(1 - t, 3)));
-        if (t < 1) frame = requestAnimationFrame(tick);
-      };
-      setShown(0);
-      frame = requestAnimationFrame(tick);
-    });
-    observer.observe(element);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [value]);
-  return <span ref={ref}>{pct(shown)}</span>;
-}
-
-
-/** One bar per measured winning test, sorted from lowest to highest lift. */
-function LiftBars({ series }: { series: number[] }) {
-  if (!series.length) return null;
-  const max = Math.max(...series.map((value) => Math.abs(value)), 0.01);
-  return (
-    <s-stack gap="small-300">
-      <div className="pv-liftbars" role="img" aria-label={`Revenue lift of ${series.length} measured tests`}>
-        {series.map((value, index) => (
-          <span
-            key={index}
-            className={`pv-liftbars__bar${value < 0 ? " is-neg" : ""}`}
-            style={{ height: `${Math.max(4, (Math.abs(value) / max) * 100)}%` }}
-            title={pct(value)}
-          />
-        ))}
-      </div>
-      <s-grid gridTemplateColumns="auto 1fr auto" gap="small-200">
-        <s-text color="subdued">{pct(series[0])}</s-text>
-        <s-text color="subdued">
-          <span className="pv-liftbars__note">each bar is one winning test</span>
-        </s-text>
-        <s-text color="subdued">{pct(series[series.length - 1])}</s-text>
-      </s-grid>
-    </s-stack>
-  );
-}
-
-/** The proof card: typical lift, how often it won, where. */
-export function ProofPanel({ proof, slot }: { proof: Proof; slot?: "aside" }) {
-  const facts = [
-    { value: String(proof.wins), label: "Winning tests" },
-    { value: String(proof.brands), label: "Brands" },
-    { value: pct(proof.bestLift), label: "Best result" },
-  ];
-  return (
-    <s-section slot={slot} heading="Proven in real A/B tests">
-      <s-stack gap="base">
-        <s-stack gap="none">
-          <span className="pv-proofnum">{pct(proof.medianLift)}</span>
-          <s-text color="subdued">typical lift in revenue per visitor</s-text>
-        </s-stack>
-        <s-box padding="small-200 base" background="subdued" borderRadius="base">
-          <s-stack gap="small-200">
-            {facts.map((fact, index) => (
-              <s-stack key={fact.label} gap="small-200">
-                {index > 0 && <s-divider />}
-                <s-grid gridTemplateColumns="1fr auto" gap="base">
-                  <s-text color="subdued">{fact.label}</s-text>
-                  <s-text type="strong">{fact.value}</s-text>
-                </s-grid>
-              </s-stack>
-            ))}
-          </s-stack>
-        </s-box>
-        <LiftBars series={proof.liftSeries} />
-        {(proof.latest || Object.keys(proof.pages).length > 0) && (
-          <s-stack gap="small-300">
-            {proof.latest && (
-              <s-stack direction="inline" gap="small-300" alignItems="center">
-                <s-icon type="clock" size="small" color="subdued" />
-                <s-text color="subdued">
-                  Latest win: {new Date(proof.latest).toLocaleDateString("en-US", { month: "short", year: "numeric" })}
-                </s-text>
-              </s-stack>
-            )}
-            {Object.keys(proof.pages).length > 0 && (
-              <s-stack direction="inline" gap="small-300" alignItems="center">
-                <s-icon type="page" size="small" color="subdued" />
-                <s-text color="subdued">Won most on: {Object.keys(proof.pages)[0].toLowerCase()}</s-text>
-              </s-stack>
-            )}
-          </s-stack>
-        )}
-        <s-divider />
-        <s-text color="subdued">
-          Median of the {proof.measured} winning tests with revenue data
-          {proof.medianDays ? `, each run for about ${Math.round(proof.medianDays / 7)} weeks` : ""}. These are tests
-          where this pattern won; results on your store will vary.
-        </s-text>
-      </s-stack>
-    </s-section>
   );
 }

@@ -1,7 +1,7 @@
 /** Run: npx tsx --test packages/bundle-core/test/*.test.ts */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkBundle, cleanBundle, compileAll, compileFunction, compileFunctionConfig, compileStorefront } from "../src/compile";
+import { checkBundle, cleanBundle, compileAll, compileFunction, compileFunctionConfig, compileStorefront, referencedProductIds } from "../src/compile";
 import { defaultBundle } from "../src/defaults";
 import { evaluate } from "../src/evaluate";
 import type { Bundle, BundleKind } from "../src/types";
@@ -116,7 +116,8 @@ test("compileAll: byProduct, all, collections resolved, test only while running"
   assert.deepEqual(out.byProduct["100"], ["BND-A", "BND-C", "BND-S"]);
   assert.deepEqual(out.byProduct["300"], ["BND-C"]);
   assert.deepEqual(out.all, ["BND-ALL"]);
-  assert.deepEqual(out.bundles["BND-C"].target.resolvedProductIds, ["300", "100"]);
+  // The collection's products stay in byProduct, not in every page's payload.
+  assert.equal("resolvedProductIds" in out.bundles["BND-C"].target, false);
   assert.equal(out.bundles["BND-S"].t, undefined);
   assert.equal("test" in out.bundles["BND-S"], false);
   assert.equal(compileStorefront("BND-A", a).code, "BND-A");
@@ -128,6 +129,32 @@ test("compiled config prices the cart like the storefront promises", () => {
   const out = evaluate(config, [{ id: "L", productId: "100", variantId: "1", quantity: 2, unitPrice: 2000, attrs: {} }], new Date());
   assert.deepEqual(out[0].value, { percent: 10 });
   assert.ok(JSON.stringify(config).length < 10_000);
+});
+
+test("compileFunction: a set that lists a product twice needs both quantities", () => {
+  const set = defaultBundle("set");
+  set.items = [
+    { id: "a", productId: "1", qty: 1 },
+    { id: "b", productId: "2", qty: 1 },
+    { id: "c", productId: "1", qty: 2 },
+  ];
+  assert.deepEqual(compileFunction("BND-S", set).i, [{ p: "1", n: 3 }, { p: "2", n: 1 }]);
+});
+
+test("a test version with its own set items: priced, and its products reach the page", () => {
+  const set = defaultBundle("set");
+  set.items = [{ id: "a", productId: "1", qty: 1 }, { id: "b", productId: "2", qty: 1 }];
+  set.deal = { type: "percent", value: 10 };
+  set.test = {
+    status: "running",
+    holdout: 0,
+    variants: [{ id: "B", name: "B", share: 50, patch: { items: [{ id: "a", productId: "1", qty: 1 }, { id: "z", productId: "3", qty: 1 }] } }],
+  };
+  assert.ok(referencedProductIds(set).includes("3"));
+  const config = compileFunctionConfig([{ code: "BND-S", bundle: set }]);
+  const line = (id: string, productId: string) => ({ id, productId, variantId: `v${productId}`, quantity: 1, unitPrice: 1000, attrs: { _elx_b: "BND-S", _elx_v: "B", _elx_g: "g" } });
+  assert.equal(evaluate(config, [line("L1", "1"), line("L3", "3")]).length, 1);
+  assert.equal(evaluate(config, [line("L1", "1"), line("L2", "2")]).length, 0);
 });
 
 test("checkBundle", () => {

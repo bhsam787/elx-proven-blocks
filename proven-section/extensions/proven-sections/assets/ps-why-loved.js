@@ -1,28 +1,8 @@
-// Why It's Loved: the "fold on phones" option. The section is a <details>;
-// it starts closed on phones and is always open (not foldable) on wider screens.
-(() => {
-  // Loaded once per page, even when several blocks of this type add the script.
-  const loaded = (window.__psLoaded = window.__psLoaded || {});
-  if (loaded["why-loved"]) return;
-  loaded["why-loved"] = 1;
-  const phone = window.matchMedia("(max-width: 749px)");
-
-  function init(root = document) {
-    root.querySelectorAll("[data-ps-why]").forEach((fold) => {
-      const summary = fold.querySelector("summary");
-      fold.open = !phone.matches;
-      // Not a control on wide screens: keep it out of the tab order.
-      if (phone.matches) summary.removeAttribute("tabindex");
-      else summary.tabIndex = -1;
-      if (fold.dataset.psReady) return;
-      fold.dataset.psReady = "1";
-      summary.addEventListener("click", (event) => {
-        if (!phone.matches) event.preventDefault();
-      });
-    });
-  }
-
-  init();
-  phone.addEventListener("change", () => init());
-  document.addEventListener("shopify:section:load", (event) => init(event.target));
-})();
+(window.PSQ=window.PSQ||[]).push(["why-loved",{cls:({s})=>`ps-why ps-why--${s.layout} ps-why--${s.ratio} ps-why--${s.align} ps-why--${s.look||"classic"} ps-why--n-${s.numbering}${s.show_border?" ps-why--bordered":""}`,html({s},e){const i=(a,n,h)=>e.has(h)?`<${a} class="${n}">${h}</${a}>`:"",t=i("p","ps-why__eyebrow",s.eyebrow)+i("h2","ps-why__heading ps-heading",s.heading)+i("p","ps-why__sub ps-muted",s.subheading);let d="";for(let a=1;a<=12;a++){const n=s[`title_${a}`],h=s[`image_${a}`],l=s[`marker_${a}`],p=s[`link_${a}`];e.has(n)&&(d+=`<li class="ps-why__item${e.has(h)?"":" ps-why__item--icon"}"${e.has(l)?` data-n="${e.esc(l)}"`:""}>
+          <div class="ps-why__media">${e.has(h)?`<img src="${e.esc(e.sized(h,1200))}" width="800" height="600" alt="" loading="lazy">`:e.icon(s[`icon_${a}`])}</div>
+          <div class="ps-why__copy">
+            <h3 class="ps-why__title ps-heading">${e.has(p)?`<a class="ps-why__a" href="${e.esc(p)}">${n}</a>`:n}</h3>
+            ${i("p","ps-why__text ps-muted",s[`text_${a}`])}
+          </div>
+        </li>`)}const c=`<ul class="ps-why__items">${d}</ul>`;return s.collapse_mobile?`<div class="ps-why__box ps-surface"><details class="ps-why__fold" data-ps-why open>
+          <summary class="ps-why__head"><div>${t}</div><span class="ps-why__chev" aria-hidden="true"></span></summary>${c}</details></div>`:`<div class="ps-why__box ps-surface">${t&&`<div class="ps-why__head">${t}</div>`}${c}</div>`},mount(s){const e=s.querySelector("[data-ps-why]");if(!e)return;const i=window.matchMedia("(max-width: 749px)"),t=e.querySelector("summary"),d=()=>{e.open=!i.matches,i.matches?t.removeAttribute("tabindex"):t.tabIndex=-1};t.addEventListener("click",c=>!i.matches&&c.preventDefault()),i.addEventListener("change",d),d()}}]);

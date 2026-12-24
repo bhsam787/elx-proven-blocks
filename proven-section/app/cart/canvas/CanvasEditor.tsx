@@ -13,8 +13,8 @@ import {
 import { canvasTokenVars, type CanvasRenderContext } from "../../../packages/cart-renderer/src/canvas";
 import { icon } from "../../../packages/cart-renderer/src/icons";
 import { SAMPLE_PAYMENT_ICONS } from "../../../packages/cart-renderer/src/sample";
-import { Segmented } from "../../widgets/SettingsForm";
-import { useHistory } from "./useHistory";
+import { Segmented } from "../../widgets/polaris";
+import { useHistory } from "../useHistory";
 import { CanvasStage, ELEMENT_MIME } from "./CanvasStage";
 import { CanvasPreview } from "./CanvasPreview";
 import { PALETTE, placeElement, searchElements, SIDE_MARGIN, type PaletteElement } from "./elements";
@@ -119,9 +119,11 @@ export function CanvasEditor({ drawerId, drawerName, canvases, startId, design, 
   const [start] = useState(() => startLayout(design, canvases, startId));
   /** All canvases in one undo history; `history` below edits the active one. */
   const all = useHistory<CanvasMap>(start.map);
-  const [activeId, setActiveId] = useState(start.first);
+  const [pickedId, setActiveId] = useState(start.first);
   /** Body order (block ids), with canvas sections added here. */
   const [bodyOrder, setBodyOrder] = useState(start.body);
+  // Undoing "+ Add a canvas section" takes the open canvas away: another one opens.
+  const activeId = pickedId in all.value ? pickedId : (bodyOrder.find((id) => id in all.value) ?? Object.keys(all.value)[0]);
   /** New canvases not in the draft yet: id → the block they go after (null = first). */
   const [added, setAdded] = useState(start.added);
   const [saved, setSaved] = useState<CanvasMap>(start.map);
@@ -209,9 +211,15 @@ export function CanvasEditor({ drawerId, drawerName, canvases, startId, design, 
       }
       // Drawer order, so a new canvas placed after another new one finds it.
       const order = [...bodyOrder, ...Object.keys(all.value).filter((id) => !bodyOrder.includes(id))];
+      // A new canvas left empty isn't saved: one placed after it goes after the block before it.
+      const saveAfter = (id: string) => {
+        let after = added[id];
+        while (after && after in added && !dirtyIds.includes(after)) after = added[after];
+        return after;
+      };
       const items = order
         .filter((id) => dirtyIds.includes(id))
-        .map((id) => (id in added ? { block: all.value[id], isNew: true, after: added[id] } : { block: all.value[id] }));
+        .map((id) => (id in added ? { block: all.value[id], isNew: true, after: saveAfter(id) } : { block: all.value[id] }));
       submitted.current = Object.fromEntries(dirtyIds.map((id) => [id, all.value[id]]));
       fetcher.submit({ items: JSON.stringify(items) }, { method: "post" });
     },

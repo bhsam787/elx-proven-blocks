@@ -2,10 +2,16 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties
 import type { DailyPoint, StoreTotals, TestResult, WidgetMarker, WidgetStats } from "../services/analytics.server";
 import { MIN_ORDERS_TOTAL, MIN_VISITORS_PER_GROUP, sureLabel, sureOf } from "../services/analytics-stats";
 import { createPortal } from "react-dom";
+import { change, dayLabel, money, num, percent } from "../utils/numbers";
 import { Icon } from "./Icon";
 import { CountUp } from "./HeroMotion";
 
 /** Shared pieces of the Analytics and A/B tests pages. */
+
+export { change, dayLabel, money, num, percent };
+
+/** Old-main look: scopes p-analytics-classic.css (s-page types have no className). */
+export const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
 
 export const RANGES = [
   { id: "7d", label: "7 days", days: 7 },
@@ -16,36 +22,6 @@ export const RANGES = [
 /** The holdout test's minimum sample (see the honesty rules). */
 export const MIN_VISITORS = MIN_VISITORS_PER_GROUP;
 export const MIN_ORDERS = MIN_ORDERS_TOTAL;
-
-/* ---------- Formatting ---------- */
-
-export function money(value: number, currency: string, exact = false) {
-  try {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency,
-      maximumFractionDigits: exact ? 2 : 0,
-      minimumFractionDigits: exact ? 2 : 0,
-    }).format(value);
-  } catch {
-    return `${Math.round(value).toLocaleString("en-US")} ${currency}`;
-  }
-}
-export const num = (value: number) => Math.round(value).toLocaleString("en-US");
-export const percent = (value: number, digits = 0) => `${(value * 100).toFixed(digits)}%`;
-export const dayLabel = (day: string, long = false) =>
-  new Date(`${day.slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    ...(long ? { weekday: "short" } : {}),
-    timeZone: "UTC",
-  });
-
-/** Change vs the previous period, or null when there's nothing to compare. */
-export function change(now: number, before: number) {
-  if (!before) return null;
-  return now / before - 1;
-}
 
 /* ---------- Pieces ---------- */
 
@@ -140,6 +116,73 @@ function niceMax(value: number) {
   return unit * power;
 }
 
+/** Room around the plot area of both charts. */
+const LEFT = 52;
+const RIGHT = 20;
+
+/** What the two day charts share: width, day positions, day labels, and the day under the pointer or picked with the arrow keys. */
+function useDayChart(n: number) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(720);
+  const [active, setActive] = useState<number | null>(null);
+  useEffect(() => {
+    const element = wrap.current;
+    if (!element || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => setWidth(Math.max(280, entry.contentRect.width)));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  const inner = width - LEFT - RIGHT;
+  const x = (index: number) => LEFT + (n > 1 ? (index / (n - 1)) * inner : inner / 2);
+  // About one day label per 70 px, on round steps; the last day too when there's room.
+  const fit = Math.max(2, Math.floor(inner / 70));
+  const tickEvery = [1, 2, 5, 7, 10, 15, 30].find((step) => Math.ceil(n / step) <= fit) ?? 30;
+  const lastTick = Math.floor((n - 1) / tickEvery) * tickEvery;
+  const hasLabel = (index: number) => index % tickEvery === 0 || (index === n - 1 && x(index) - x(lastTick) >= 64);
+  const clamp = (index: number) => Math.min(n - 1, Math.max(0, index));
+  return {
+    wrap,
+    width,
+    inner,
+    x,
+    hasLabel,
+    barW: Math.max(2, Math.min(14, (inner / Math.max(1, n)) * 0.6)),
+    /** The range can get shorter while a day is picked. */
+    active: active !== null && active < n ? active : null,
+    svg: {
+      width: "100%",
+      role: "img",
+      tabIndex: 0,
+      className: "pv-an-chart__svg",
+      onPointerMove: (event: PointerEvent<SVGSVGElement>) => {
+        const box = event.currentTarget.getBoundingClientRect();
+        const px = ((event.clientX - box.left) / box.width) * width;
+        setActive(clamp(Math.round(((px - LEFT) / inner) * (n - 1))));
+      },
+      onPointerLeave: () => setActive(null),
+      onFocus: () => setActive((current) => current ?? n - 1),
+      onBlur: () => setActive(null),
+      onKeyDown: (event: KeyboardEvent<SVGSVGElement>) => {
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          const delta = event.key === "ArrowRight" ? 1 : -1;
+          setActive((current) => clamp((current ?? (delta > 0 ? -1 : n)) + delta));
+        } else if (event.key === "Escape") setActive(null);
+      },
+    } as const,
+  };
+}
+
+function DayLabels({ days, x, y, hasLabel }: { days: string[]; x: (index: number) => number; y: number; hasLabel: (index: number) => boolean }) {
+  return days.map((day, index) =>
+    hasLabel(index) ? (
+      <text key={day} x={x(index)} y={y} textAnchor="middle" className="pv-an-chart__tick">
+        {dayLabel(day)}
+      </text>
+    ) : null,
+  );
+}
+
 export function TrendChart({
   series,
   markers,
@@ -153,40 +196,21 @@ export function TrendChart({
   rangeDays: number;
   subject?: string;
 }) {
-  const wrap = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(720);
-  const [active, setActive] = useState<number | null>(null);
-  useEffect(() => {
-    const element = wrap.current;
-    if (!element || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.max(280, entry.contentRect.width)));
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  const left = 52;
-  const right = 20;
+  const n = series.length;
+  const { wrap, width, inner, x, hasLabel, barW, active, svg } = useDayChart(n);
   const revTop = 22;
   const revH = 168;
   const gap = 30;
   const ordTop = revTop + revH + gap;
   const ordH = 58;
   const height = ordTop + ordH + 24;
-  const inner = width - left - right;
-  const n = series.length;
-  const x = (index: number) => left + (n > 1 ? (index / (n - 1)) * inner : inner / 2);
   // Floors keep the axes readable on quiet days (no "$1, $1, $0").
   const revMax = niceMax(Math.max(10, ...series.map((point) => point.revenue)));
   const ordMax = niceMax(Math.max(2, ...series.map((point) => point.orders)));
   const yRev = (value: number) => revTop + revH - (value / revMax) * revH;
   const yOrd = (value: number) => ordTop + ordH - (value / ordMax) * ordH;
   const line = series.map((point, index) => `${x(index).toFixed(1)},${yRev(point.revenue).toFixed(1)}`);
-  const barW = Math.max(2, Math.min(14, (inner / Math.max(1, n)) * 0.6));
-  // About one day label per 70 px, on round steps.
-  const fit = Math.max(2, Math.floor(inner / 70));
-  const tickEvery = [1, 2, 5, 7, 10, 15, 30].find((step) => Math.ceil(n / step) <= fit) ?? 30;
-  const markerAt = new Map(markers.map((marker) => [marker.day, marker]));
-  const byDay = new Map<string, typeof markers>();
+  const byDay = new Map<string, WidgetMarker[]>();
   markers.forEach((marker) => byDay.set(marker.day, [...(byDay.get(marker.day) ?? []), marker]));
 
   const totalRevenue = series.reduce((sum, point) => sum + point.revenue, 0);
@@ -198,20 +222,6 @@ export function TrendChart({
   )} from ${num(totalOrders)} orders.${best && best.revenue > 0 ? ` Best day ${dayLabel(best.day)} with ${money(best.revenue, currency)}.` : ""}${
     markers.length ? ` ${markers.length} section${markers.length === 1 ? "" : "s"} went live in this period.` : ""
   }`;
-
-  const pick = (event: PointerEvent<SVGSVGElement>) => {
-    const box = event.currentTarget.getBoundingClientRect();
-    const px = ((event.clientX - box.left) / box.width) * width;
-    const index = Math.round(((px - left) / inner) * (n - 1));
-    setActive(Math.min(n - 1, Math.max(0, index)));
-  };
-  const keys = (event: KeyboardEvent<SVGSVGElement>) => {
-    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-      event.preventDefault();
-      const delta = event.key === "ArrowRight" ? 1 : -1;
-      setActive((current) => Math.min(n - 1, Math.max(0, (current ?? (delta > 0 ? -1 : n)) + delta)));
-    } else if (event.key === "Escape") setActive(null);
-  };
 
   const point = active !== null ? series[active] : null;
   const tipLeft = active !== null ? (x(active) / width) * 100 : 0;
@@ -232,20 +242,7 @@ export function TrendChart({
           </span>
         )}
       </div>
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        width="100%"
-        height={height}
-        role="img"
-        aria-label={aria}
-        tabIndex={0}
-        className="pv-an-chart__svg"
-        onPointerMove={pick}
-        onPointerLeave={() => setActive(null)}
-        onFocus={() => setActive((current) => current ?? n - 1)}
-        onBlur={() => setActive(null)}
-        onKeyDown={keys}
-      >
+      <svg {...svg} viewBox={`0 0 ${width} ${height}`} height={height} aria-label={aria}>
         <defs>
           <linearGradient id="pv-an-area" x1="0" x2="0" y1="0" y2="1">
             <stop offset="0" stopColor="#fc4c02" stopOpacity="0.26" />
@@ -253,11 +250,11 @@ export function TrendChart({
           </linearGradient>
         </defs>
         {/* Revenue panel */}
-        <text x={left} y={12} className="pv-an-chart__panel">Revenue</text>
+        <text x={LEFT} y={12} className="pv-an-chart__panel">Revenue</text>
         {[0, 0.5, 1].map((t) => (
           <g key={t}>
-            <line x1={left} x2={width - right} y1={yRev(revMax * t)} y2={yRev(revMax * t)} className="pv-an-chart__grid" />
-            <text x={left - 8} y={yRev(revMax * t) + 4} textAnchor="end" className="pv-an-chart__tick">
+            <line x1={LEFT} x2={width - RIGHT} y1={yRev(revMax * t)} y2={yRev(revMax * t)} className="pv-an-chart__grid" />
+            <text x={LEFT - 8} y={yRev(revMax * t) + 4} textAnchor="end" className="pv-an-chart__tick">
               {money(revMax * t, currency)}
             </text>
           </g>
@@ -272,11 +269,11 @@ export function TrendChart({
           </>
         )}
         {/* Orders panel */}
-        <text x={left} y={ordTop - 10} className="pv-an-chart__panel">Orders</text>
+        <text x={LEFT} y={ordTop - 10} className="pv-an-chart__panel">Orders</text>
         {[0, 1].map((t) => (
           <g key={t}>
-            <line x1={left} x2={width - right} y1={yOrd(ordMax * t)} y2={yOrd(ordMax * t)} className="pv-an-chart__grid" />
-            <text x={left - 8} y={yOrd(ordMax * t) + 4} textAnchor="end" className="pv-an-chart__tick">
+            <line x1={LEFT} x2={width - RIGHT} y1={yOrd(ordMax * t)} y2={yOrd(ordMax * t)} className="pv-an-chart__grid" />
+            <text x={LEFT - 8} y={yOrd(ordMax * t) + 4} textAnchor="end" className="pv-an-chart__tick">
               {num(ordMax * t)}
             </text>
           </g>
@@ -309,16 +306,7 @@ export function TrendChart({
           );
         })}
         {/* Day labels */}
-        {series.map((p, index) => {
-          const lastTick = Math.floor((n - 1) / tickEvery) * tickEvery;
-          const show =
-            index % tickEvery === 0 || (index === n - 1 && x(index) - x(lastTick) >= 64);
-          return show ? (
-            <text key={p.day} x={x(index)} y={height - 6} textAnchor="middle" className="pv-an-chart__tick">
-              {dayLabel(p.day)}
-            </text>
-          ) : null;
-        })}
+        <DayLabels days={series.map((p) => p.day)} x={x} y={height - 6} hasLabel={hasLabel} />
         {/* Hover */}
         {point && active !== null && (
           <g className="pv-an-chart__focus" aria-hidden="true">
@@ -327,7 +315,7 @@ export function TrendChart({
           </g>
         )}
         {/* Bigger hit area */}
-        <rect x={left} y={0} width={inner} height={height} fill="transparent" />
+        <rect x={LEFT} y={0} width={inner} height={height} fill="transparent" />
       </svg>
       {point && active !== null && (
         <div
@@ -343,12 +331,11 @@ export function TrendChart({
             <i className="is-ord" /> {num(point.orders)} {point.orders === 1 ? "order" : "orders"}
           </span>
           <span className="pv-an-tip__muted">{num(point.views)} section views</span>
-          {markerAt.has(point.day) &&
-            (byDay.get(point.day) ?? []).map((marker) => (
-              <span key={marker.code} className="pv-an-tip__live">
-                ★ {marker.name} went live
-              </span>
-            ))}
+          {(byDay.get(point.day) ?? []).map((marker) => (
+            <span key={marker.code} className="pv-an-tip__live">
+              ★ {marker.name} went live
+            </span>
+          ))}
         </div>
       )}
       {empty && (
@@ -403,16 +390,8 @@ export function TestTrendChart({ days, tests, who = ["Shown", "Hidden"] }: {
   /** Names of the two groups (a bundle test compares two offers). */
   who?: [string, string];
 }) {
-  const wrap = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(720);
-  const [active, setActive] = useState<number | null>(null);
-  useEffect(() => {
-    const element = wrap.current;
-    if (!element || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.max(280, entry.contentRect.width)));
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+  const n = days.length;
+  const { wrap, width, inner, x, hasLabel, barW, active, svg } = useDayChart(n);
 
   // Carried in from before the range, then day by day.
   const carry = { showV: 0, showO: 0, holdV: 0, holdO: 0 };
@@ -456,17 +435,12 @@ export function TestTrendChart({ days, tests, who = ["Shown", "Hidden"] }: {
     if (day && days.includes(day)) starts.set(day, [...(starts.get(day) ?? []), name]);
   }
 
-  const left = 52;
-  const right = 20;
   const top = 22;
   const rateH = 168;
   const gap = 30;
   const ordTop = top + rateH + gap;
   const ordH = 58;
   const height = ordTop + ordH + 24;
-  const inner = width - left - right;
-  const n = series.length;
-  const x = (index: number) => left + (n > 1 ? (index / (n - 1)) * inner : inner / 2);
   const rates = series.flatMap((p) => [p.show ?? 0, p.hold ?? 0]);
   // A whole number of 2% steps (or 0.5% steps under 2%), so the ticks read cleanly.
   const step = Math.max(...rates) * 1.2 > 0.02 ? 0.02 : 0.005;
@@ -481,27 +455,12 @@ export function TestTrendChart({ days, tests, who = ["Shown", "Hidden"] }: {
   const showLine = pathOf("show");
   const holdLine = pathOf("hold");
   const firstShown = series.findIndex((p) => p.show !== null);
-  const barW = Math.max(2, Math.min(14, (inner / Math.max(1, n)) * 0.6));
-  const fit = Math.max(2, Math.floor(inner / 70));
-  const tickEvery = [1, 2, 5, 7, 10, 15, 30].find((step) => Math.ceil(n / step) <= fit) ?? 30;
   const empty = firstShown < 0;
   const last = series[n - 1];
   const aria = empty
     ? "No test data in this period yet."
     : `Running bought rate, last ${n} days: ${who[0]} ${percent(last.show ?? 0, 1)}, ${who[1]} ${percent(last.hold ?? 0, 1)}.`;
 
-  const pick = (event: PointerEvent<SVGSVGElement>) => {
-    const box = event.currentTarget.getBoundingClientRect();
-    const px = ((event.clientX - box.left) / box.width) * width;
-    setActive(Math.min(n - 1, Math.max(0, Math.round(((px - left) / inner) * (n - 1)))));
-  };
-  const keys = (event: KeyboardEvent<SVGSVGElement>) => {
-    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-      event.preventDefault();
-      const delta = event.key === "ArrowRight" ? 1 : -1;
-      setActive((current) => Math.min(n - 1, Math.max(0, (current ?? (delta > 0 ? -1 : n)) + delta)));
-    } else if (event.key === "Escape") setActive(null);
-  };
   const point = active !== null ? series[active] : null;
   const tipLeft = active !== null ? (x(active) / width) * 100 : 0;
 
@@ -523,31 +482,18 @@ export function TestTrendChart({ days, tests, who = ["Shown", "Hidden"] }: {
           </span>
         )}
       </div>
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        width="100%"
-        height={height}
-        role="img"
-        aria-label={aria}
-        tabIndex={0}
-        className="pv-an-chart__svg"
-        onPointerMove={pick}
-        onPointerLeave={() => setActive(null)}
-        onFocus={() => setActive((current) => current ?? n - 1)}
-        onBlur={() => setActive(null)}
-        onKeyDown={keys}
-      >
+      <svg {...svg} viewBox={`0 0 ${width} ${height}`} height={height} aria-label={aria}>
         <defs>
           <linearGradient id="pv-an-tarea" x1="0" x2="0" y1="0" y2="1">
             <stop offset="0" stopColor="#fc4c02" stopOpacity="0.22" />
             <stop offset="1" stopColor="#fc4c02" stopOpacity="0.02" />
           </linearGradient>
         </defs>
-        <text x={left} y={12} className="pv-an-chart__panel">Bought, running total</text>
+        <text x={LEFT} y={12} className="pv-an-chart__panel">Bought, running total</text>
         {[0, 0.5, 1].map((t) => (
           <g key={t}>
-            <line x1={left} x2={width - right} y1={yRate(rateMax * t)} y2={yRate(rateMax * t)} className="pv-an-chart__grid" />
-            <text x={left - 8} y={yRate(rateMax * t) + 4} textAnchor="end" className="pv-an-chart__tick">
+            <line x1={LEFT} x2={width - RIGHT} y1={yRate(rateMax * t)} y2={yRate(rateMax * t)} className="pv-an-chart__grid" />
+            <text x={LEFT - 8} y={yRate(rateMax * t) + 4} textAnchor="end" className="pv-an-chart__tick">
               {percent(rateMax * t, 1)}
             </text>
           </g>
@@ -560,13 +506,16 @@ export function TestTrendChart({ days, tests, who = ["Shown", "Hidden"] }: {
             />
             <polyline points={holdLine} fill="none" stroke="#64748b" strokeWidth="2" strokeDasharray="5 4" strokeLinejoin="round" strokeLinecap="round" />
             <polyline points={showLine} fill="none" stroke="#fc4c02" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+            {/* One day of data makes no line yet: a dot per group. */}
+            {firstShown === n - 1 && <circle cx={x(n - 1)} cy={yRate(last.show ?? 0)} r={4} fill="#fc4c02" />}
+            {last.hold !== null && !holdLine.includes(" ") && <circle cx={x(n - 1)} cy={yRate(last.hold)} r={4} fill="#64748b" />}
           </>
         )}
-        <text x={left} y={ordTop - 10} className="pv-an-chart__panel">Orders</text>
+        <text x={LEFT} y={ordTop - 10} className="pv-an-chart__panel">Orders</text>
         {[0, 1].map((t) => (
           <g key={t}>
-            <line x1={left} x2={width - right} y1={yOrd(ordMax * t)} y2={yOrd(ordMax * t)} className="pv-an-chart__grid" />
-            <text x={left - 8} y={yOrd(ordMax * t) + 4} textAnchor="end" className="pv-an-chart__tick">
+            <line x1={LEFT} x2={width - RIGHT} y1={yOrd(ordMax * t)} y2={yOrd(ordMax * t)} className="pv-an-chart__grid" />
+            <text x={LEFT - 8} y={yOrd(ordMax * t) + 4} textAnchor="end" className="pv-an-chart__tick">
               {num(ordMax * t)}
             </text>
           </g>
@@ -607,15 +556,7 @@ export function TestTrendChart({ days, tests, who = ["Shown", "Hidden"] }: {
             </g>
           );
         })}
-        {series.map((p, index) => {
-          const lastTick = Math.floor((n - 1) / tickEvery) * tickEvery;
-          const show = index % tickEvery === 0 || (index === n - 1 && x(index) - x(lastTick) >= 64);
-          return show ? (
-            <text key={p.day} x={x(index)} y={height - 6} textAnchor="middle" className="pv-an-chart__tick">
-              {dayLabel(p.day)}
-            </text>
-          ) : null;
-        })}
+        <DayLabels days={days} x={x} y={height - 6} hasLabel={hasLabel} />
         {point && active !== null && (
           <g className="pv-an-chart__focus" aria-hidden="true">
             <line x1={x(active)} x2={x(active)} y1={top} y2={ordTop + ordH} />
@@ -623,7 +564,7 @@ export function TestTrendChart({ days, tests, who = ["Shown", "Hidden"] }: {
             {point.show !== null && <circle cx={x(active)} cy={yRate(point.show)} r={5} />}
           </g>
         )}
-        <rect x={left} y={0} width={inner} height={height} fill="transparent" />
+        <rect x={LEFT} y={0} width={inner} height={height} fill="transparent" />
       </svg>
       {point && active !== null && (
         <div className={`pv-an-tip${tipLeft > 65 ? " is-left" : ""}`} style={{ left: `${tipLeft}%` }} aria-hidden="true">
@@ -643,8 +584,8 @@ export function TestTrendChart({ days, tests, who = ["Shown", "Hidden"] }: {
               </span>
             </>
           )}
-          {(starts.get(point.day) ?? []).map((name) => (
-            <span key={name} className="pv-an-tip__live">
+          {(starts.get(point.day) ?? []).map((name, index) => (
+            <span key={index} className="pv-an-tip__live">
               ★ {name} test started
             </span>
           ))}
@@ -696,20 +637,21 @@ export function statusOf(test: TestResult): TestResult["status"] {
 }
 
 export function verdictOf(test: TestResult): Verdict {
-  const lift = test.lift ?? 0;
+  // No lift: nobody in the hidden group ordered, so there's nothing to divide by.
+  const more = test.lift === null ? "more often" : `${percent(Math.abs(test.lift))} more often`;
   const sure = sureLabel(sureOf(test.confidence));
   switch (statusOf(test)) {
     case "winning":
       return {
         tone: "win",
         label: "Winning",
-        text: `Shoppers who saw it bought ${percent(Math.abs(lift))} more often — ${sure} sure.`,
+        text: `Shoppers who saw it bought ${more} — ${sure} sure.`,
       };
     case "losing":
       return {
         tone: "lose",
         label: "Not helping",
-        text: `Shoppers who saw it bought ${percent(Math.abs(lift))} less often — ${sure} sure.`,
+        text: `Shoppers who saw it bought ${percent(Math.abs(test.lift ?? 0))} less often — ${sure} sure.`,
       };
     case "no_difference":
       return {
@@ -902,7 +844,8 @@ export interface SectionMetrics {
 
 export function metricsOf(widget: WidgetStats, unseenConv: number | null): SectionMetrics {
   const t = widget.totals;
-  const conversion = t.views ? t.orders / t.views : null;
+  // Orders come in up to 7 days after the view, so a short or quiet period can have more orders than shoppers.
+  const conversion = t.views ? Math.min(1, t.orders / t.views) : null;
   return {
     viewers: t.views,
     used: t.views && t.interactions ? Math.min(1, t.interactions / t.views) : null,
@@ -977,6 +920,8 @@ export function insightsOf(
   previousRevenue: number,
   currency: string,
   days: number,
+  /** Keeps the period, the device and "real numbers" on the section's page. */
+  detailQuery: string,
 ): Insight[] {
   const out: Insight[] = [];
   if (compare.times !== null && compare.times >= 1.05)
@@ -1001,7 +946,7 @@ export function insightsOf(
       icon: "trophy",
       title: `${top.name} earns the most`,
       text: `${money(top.totals.revenue, currency)} from ${num(top.totals.orders)} ${top.totals.orders === 1 ? "order" : "orders"} in the last ${days} days.`,
-      href: `/app/analytics/${top.id}`,
+      href: `/app/analytics/${top.id}${detailQuery}`,
       cta: "See details",
     });
   const quiet = widgets.find((w) => {

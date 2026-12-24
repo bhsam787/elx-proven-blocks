@@ -195,26 +195,3 @@ export function describeItems(place: Placement): string {
   if (tags.length) items.push(`tagged ${tags.slice(0, 2).join(", ")}${tags.length > 2 ? ` +${tags.length - 2}` : ""}`);
   return items.join(" or ");
 }
-
-const CATALOG_PAGE: Record<PageKind, string> = {
-  "Product page": "Product pages",
-  Cart: "Cart page",
-  "Any page": "Any page",
-  Sitewide: "Sitewide",
-};
-
-/**
- * The groups a section belongs to in My sections ("Shows on"): its most
- * specific rule (collections, products, product tags), else its page types,
- * else the page the section was made for.
- */
-export function placeGroups(place: Placement, madeFor?: PageKind): string[] {
-  const groups: string[] = [];
-  for (const collection of place.collections ?? []) groups.push(`Collection: ${collection.title}`);
-  if (place.products?.length) groups.push("Selected products");
-  for (const tag of place.productTags ?? []) groups.push(`Product tag: ${tag}`);
-  if (groups.length) return groups;
-  if (place.pages?.length)
-    return place.pages.map((page) => PAGE_TYPES.find((item) => item.value === page)?.label ?? page);
-  return [madeFor ? CATALOG_PAGE[madeFor] : "Any page"];
-}

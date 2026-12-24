@@ -1,35 +1,17 @@
 import { DESIGN_KEY } from "./design";
 import { cleanPlacement, PLACE_KEY } from "./placement";
+import { defaultSettings, registerDefs, type SettingDef, type Settings } from "./settingDefs";
+
+export { defaultSettings, hasText, translatableIds, usableTranslations, type SettingDef, type Settings } from "./settingDefs";
+
 /**
- * Widget types and their settings forms. Each definition is the settings
+ * Every widget type with its settings form. Each definition is the settings
  * list the theme block used to have (Shopify schema format), now edited in
  * the app: app/widgets/defs/<type>.json.
+ *
+ * 580 KB: for the server (loaders, services) only. Browser code uses settingDefs.ts.
  */
-export interface SettingDef {
-  type: string;
-  id?: string;
-  label?: string;
-  content?: string;
-  info?: string;
-  default?: unknown;
-  options?: { value: string; label: string }[];
-  min?: number;
-  max?: number;
-  step?: number;
-  unit?: string;
-  limit?: number;
-  placeholder?: string;
-  /**
-   * Editor only: show this field only when it applies. Each key is another setting id;
-   * the value is what it must be (true/false, one value, or a list of values). The
-   * special key "$text" shows it when any text setting contains that string
-   * (e.g. "{amount}"); "$any": [rule, …] passes when one rule does; the value "$set" means "not blank". All keys must match.
-   */
-  show_if?: Record<string, unknown>;
-}
-
-
-export interface WidgetDef {
+interface WidgetDef {
   name: string;
   settings: SettingDef[];
 }
@@ -45,26 +27,7 @@ export const WIDGET_DEFS: Record<string, WidgetDef> = Object.fromEntries(
     def,
   ]),
 );
-
-export type Settings = Record<string, unknown>;
-
-export function defaultSettings(type: string): Settings {
-  const def = WIDGET_DEFS[type];
-  const settings: Settings = {};
-  for (const setting of def?.settings ?? []) {
-    if (!setting.id) continue;
-    settings[setting.id] =
-      setting.default ??
-      (setting.type === "checkbox"
-        ? false
-        : setting.type === "range"
-          ? setting.min
-          : setting.type === "product_list"
-            ? []
-            : "");
-  }
-  return settings;
-}
+for (const [type, def] of Object.entries(WIDGET_DEFS)) registerDefs(type, def.settings);
 
 /** Only known settings, with defaults for anything missing. */
 export function cleanSettings(type: string, input: Settings): Settings {
@@ -79,47 +42,6 @@ export function cleanSettings(type: string, input: Settings): Settings {
   const place = cleanPlacement(input?.[PLACE_KEY]);
   if (place) base[PLACE_KEY] = place;
   return base;
-}
-
-/** Text fields that hold keys, tags, dates or numbers, not words shoppers read. */
-const TECHNICAL = /(^|_)metafield(_key)?(_\d+)?$|(^|_)tags?(_\d+)?$|_handle$|^(start|end)_(at|date)$|^thresholds$|^url_param$|^phone$/;
-
-/** Text settings merchants can translate. */
-export function translatableIds(type: string): string[] {
-  return (WIDGET_DEFS[type]?.settings ?? [])
-    .filter((setting) =>
-      ["text", "textarea", "richtext", "inline_richtext"].includes(setting.type),
-    )
-    .map((setting) => setting.id!)
-    .filter((id) => id && !TECHNICAL.test(id));
-}
-
-/** Whether a text setting has words in it (rich text: not just empty tags). */
-export const hasText = (value: unknown): value is string =>
-  typeof value === "string" && value.replace(/<[^>]+>/g, "").trim() !== "";
-
-/**
- * The translations that count: filled in, for a translatable field whose main text
- * (in `source`) is filled in too. So a cleared text or a removed list item doesn't
- * live on in the other languages.
- */
-export function usableTranslations(
-  type: string,
-  source: Settings,
-  translations: unknown,
-): Record<string, Record<string, string>> {
-  const ids = translatableIds(type).filter((id) => hasText(source[id]));
-  const out: Record<string, Record<string, string>> = {};
-  for (const [locale, values] of Object.entries((translations ?? {}) as Record<string, Settings | null>)) {
-    if (!/^[a-zA-Z0-9-]{2,12}$/.test(locale) || !values || typeof values !== "object") continue;
-    const kept: Record<string, string> = {};
-    for (const id of ids) {
-      const value = values[id];
-      if (hasText(value)) kept[id] = value;
-    }
-    if (Object.keys(kept).length) out[locale] = kept;
-  }
-  return out;
 }
 
 /** Three-letter code prefixes: what merchants see in widget IDs. */

@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { ShouldRevalidateFunction, ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
+import type { ActionFunctionArgs, ClientActionFunctionArgs, LoaderFunctionArgs, ShouldRevalidateFunction } from "react-router";
 import { Link, useFetcher, useLoaderData, useNavigate, useRevalidator, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
-import { shopWithWidgets } from "../services/shop-data.server";
 import { productOnSale, sectionPreview, stageFor, storeContext, withPickedResources, type Stage } from "../services/preview.server";
 import { listContent } from "../services/product-content.server";
 import { bundleSetupStatus } from "../services/bundles.server";
@@ -16,9 +15,11 @@ import { fitPageTypes } from "../sections/pages";
 import { ownPage as ownPageOf } from "../sections/spots.js";
 import { researchFor } from "../sections/research";
 import { LevelChip } from "../sections/ui";
-import { cleanSettings, defaultSettings, translatableIds, usableTranslations, WIDGET_DEFS, type Settings } from "../widgets/registry";
+import { cleanSettings, translatableIds, WIDGET_DEFS } from "../widgets/registry";
+import { defaultSettings, registerDefs, usableTranslations, type Settings } from "../widgets/settingDefs";
 import { EditorTabs } from "../components/EditorTabs";
-import { FieldGrid, PolarisField, PolarisSelect, Segmented, SettingsForm, styleDefs, TranslationField } from "../widgets/SettingsForm";
+import { PolarisField, PolarisSelect, Segmented } from "../widgets/polaris";
+import { FieldGrid, SettingsForm, styleDefs, TranslationField, type PlaceRequest } from "../widgets/SettingsForm";
 import { clipToPhone, DevicePreview, sectionBox } from "../components/DevicePreview";
 import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } from "../components/ElxGuide";
 import { PreviewLanguageNote, PreviewLanguageSelect, usePreviewLanguage } from "../components/PreviewLanguage";
@@ -29,7 +30,8 @@ import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss, itemNoun, partKind, partLabel, uniqueLabels, type Design, type StyleKey } from "../widgets/design";
 import { exampleNote } from "../widgets/previewExamples";
 import { cleanPlacement, describeItems, PAGE_TYPES, effectivePlacement, PLACE_KEY, placementOf, type Placement } from "../widgets/placement";
-import { EVERYWHERE, sectionDevicesOf } from "../services/section-devices.server";
+import { EVERYWHERE, sectionDevicesOf, setSectionDevices } from "../services/section-devices.server";
+import { cleanDevices } from "../utils/sectionDevices";
 import { PlacementPanel } from "../widgets/PlacementPanel";
 import { ProductContentPanel } from "../widgets/ProductContentPanel";
 import { contentDefs, contentScopes, fieldName, moveTranslations, restoreTranslations, type FieldMoves } from "../widgets/productContent";
@@ -38,11 +40,10 @@ import { DesignPicker } from "../widgets/DesignPicker";
 import { applyTemplate, designsFor } from "../widgets/templates";
 import { ignoredSettings } from "../widgets/ignoredSettings";
 import { defaultPreviewState, previewStatesFor } from "../widgets/previewStates";
-import type { PlaceRequest } from "../widgets/SettingsForm";
 
-/** A section part's class (BEM element), the only selectors the Design tab styles. */
-/** Sections that promise money off: the discount itself is the merchant's to create (no Function yet). */
+/** Sections that promise money off: the app's own discount applies it (needs a permission and the plan). */
 const NEEDS_DISCOUNT = new Set(["free-gift-progress", "second-item-offer"]);
+/** A section part's class (BEM element), the only selectors the Design tab styles. */
 const PART_CLASS = /^ps-[a-z0-9-]+__[a-z0-9-]+$/;
 const partClassOf = (element: Element) => [...element.classList].find((name) => PART_CLASS.test(name));
 const DZ_STYLE = `[data-pv-dz-hover]{outline:2px solid #005bd3!important;outline-offset:2px!important}
@@ -70,21 +71,29 @@ const THEME_TEMPLATES = [
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
-  const widget = await getWidget(shop.id, params.id ?? "");
+  const id = params.id ?? "";
+  const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop }, select: { id: true } });
+  // Everything that needs only the ID, side by side: the editor opens faster.
+  const [widget, cssById, storeCtx, devices, proven] = await Promise.all([
+    getWidget(shop.id, id),
+    customCssOf([id]),
+    // Previews use the merchant's own store: their products, photos, collections and name
+    // (the demo store only when the store has no products with photos yet).
+    storeContext(admin, session.shop, { freshTheme: true }),
+    sectionDevicesOf(shop.id),
+    loadProof(),
+  ]);
   if (!widget) throw new Response("Not found", { status: 404 });
   const section = findSection(widget.type);
   const settings = cleanSettings(widget.type, widget.settings as Settings);
-  const customCss = (await customCssOf([widget.id]))[widget.id] ?? "";
-  // Previews use the merchant's own store: their products, photos, collections and name
-  // (the demo store only when the store has no products with photos yet).
-  const context = await withPickedResources(admin, session.shop, await storeContext(admin, session.shop, { freshTheme: true }), widget.type, settings);
-  const [contentRows, discountSetup, devices, proven] = await Promise.all([
+  const customCss = cssById[widget.id] ?? "";
+  // Products and collections picked in the settings, read from the store for the preview.
+  const context = await withPickedResources(admin, session.shop, storeCtx, widget.type, settings);
+  const [contentRows, discountSetup, preview] = await Promise.all([
     listContent(shop.id, widget.id, widget.type).catch(() => []),
     // Free gift / second item: the app's own discount applies the saving (needs write_discounts).
-    NEEDS_DISCOUNT.has(widget.type) ? bundleSetupStatus(admin, session.shop).catch(() => null) : Promise.resolve(null),
-    sectionDevicesOf(shop.id),
-    loadProof(),
+    NEEDS_DISCOUNT.has(widget.type) ? bundleSetupStatus(admin, session.shop).catch(() => null) : null,
+    sectionPreview(widget.type, context, { settings: withoutDesign(settings), css: scopeCss(customCss, "PREVIEW"), interactive: true, locale: "" }),
   ]);
   return {
     widget: {
@@ -102,6 +111,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     proof: (({ wins, medianLift }) => ({ wins, medianLift }))(proven.proofFor(widget.type)),
     level: researchFor(widget.type)?.level ?? null,
     defs: WIDGET_DEFS[widget.type]?.settings ?? [],
+    designs: designsFor(widget.type, defaultSettings(widget.type)),
     translatable: translatableIds(widget.type),
     languages: context.languages,
     devices: devices[widget.id] ?? EVERYWHERE,
@@ -115,7 +125,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     /** Why the live theme couldn't be read (the preview then has a plain look). */
     themeError: themeReadError(session.shop),
     stage: stageFor(widget.type),
-    preview: await sectionPreview(widget.type, context, { settings: withoutDesign(settings), css: scopeCss(customCss, "PREVIEW"), interactive: true, locale: "" }),
+    preview,
     addUrl: section ? addToThemeUrl(session.shop, process.env.SHOPIFY_API_KEY || "", section) : null,
     // One-click "Add to …" per page template (Placement tab). Header sections sit in
     // the header group, on every page: their one link is the usual Add to theme.
@@ -135,7 +145,6 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
             ),
           })),
     storeUrl: `https://${session.shop}${section?.template === "cart" ? "/cart" : section?.template === "product" ? "/collections/all" : "/"}`,
-    otherOfType: shop.widgets.filter((item) => item.type === widget.type && item.id !== widget.id).length,
   };
 };
 
@@ -148,6 +157,8 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     settings?: Settings;
     translations?: Record<string, Settings>;
     customCss?: string;
+    /** Phones / tablets / desktop letters: part of the unsaved changes, applied on Save (user, 2026-12-25). */
+    devices?: string;
   };
   const updated = await updateWidget(shop.id, params.id ?? "", {
     name: body.name,
@@ -156,6 +167,11 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
     customCss: typeof body.customCss === "string" ? body.customCss : undefined,
   });
   if (!updated) return { ok: false as const, error: "This section no longer exists." };
+  if (typeof body.devices === "string") {
+    // A device in a running A/B test stays on: the test decides who sees it there.
+    const before = (await sectionDevicesOf(shop.id))[params.id ?? ""];
+    if (before) await setSectionDevices(shop.id, params.id ?? "", cleanDevices(body.devices + before.testing));
+  }
   try {
     await publishWidgets(admin, shop.id);
   } catch (error) {
@@ -165,16 +181,27 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
   return { ok: true as const, intent: body.intent };
 };
 
+/** A lost connection becomes a message: an error thrown here would replace the editor and lose the edits. */
+export const clientAction = async ({ serverAction }: ClientActionFunctionArgs) => {
+  try {
+    return await serverAction<typeof action>();
+  } catch (error) {
+    if (error instanceof Response) throw error;
+    return { ok: false as const, error: "Couldn't save. Check your connection and try again." };
+  }
+};
+
 const SPLIT_KEY = "elx:editor-split";
 const SPLIT_DEFAULT = 46;
 const clampSplit = (value: number) => Math.max(30, Math.min(66, value));
 
 export default function WidgetEditor() {
   const data = useLoaderData<typeof loader>();
-  const { widget, section, defs, preview, addUrl, languages, translatable, proof, level, storeUrl } = data;
+  const { widget, section, defs, designs, preview, addUrl, languages, translatable, proof, level, storeUrl } = data;
+  registerDefs(widget.type, defs);
   const revalidator = useRevalidator();
   const [params] = useSearchParams();
-  const save = useFetcher<typeof action>();
+  const save = useFetcher<typeof clientAction>();
   const render = useFetcher<{ html: string | null }>();
 
   // Free plan: a section that isn't one of the 3 picks is a draft (saved, not on the store).
@@ -194,22 +221,26 @@ export default function WidgetEditor() {
     lastKey: null,
     at: 0,
   });
+  // The newest settings, also between two edits of the same render (history steps are taken from it).
+  const latest = useRef(settings);
+  const show = (next: Settings) => {
+    latest.current = next;
+    setSettingsState(next);
+  };
   const setSettings = (update: (current: Settings) => Settings, key: string | null = null) => {
-    setSettingsState((current) => {
-      const next = update(current);
-      const h = history.current;
-      const sameField = key !== null && key === h.lastKey && Date.now() - h.at < 1200;
-      if (!sameField) h.past = [...h.past.slice(-49), current];
-      h.future = [];
-      h.lastKey = key;
-      h.at = Date.now();
-      return next;
-    });
+    const current = latest.current;
+    const h = history.current;
+    const sameField = key !== null && key === h.lastKey && Date.now() - h.at < 1200;
+    if (!sameField) h.past = [...h.past.slice(-49), current];
+    h.future = [];
+    h.lastKey = key;
+    h.at = Date.now();
+    show(update(current));
   };
   // Moving or removing a list item takes its translations along; undo and redo bring them back.
   const listMoves = useRef(new WeakMap<Settings, { ids: string[]; before: Record<string, Settings>; after: Record<string, Settings> }>());
   const moveItems = (patch: Settings, moves: FieldMoves) => {
-    const next = { ...settings, ...patch };
+    const next = { ...latest.current, ...patch };
     const after = moveTranslations(translations, moves);
     listMoves.current.set(next, { ids: Object.keys(moves), before: translations, after });
     setSettings(() => next);
@@ -219,13 +250,11 @@ export default function WidgetEditor() {
     const h = history.current;
     const previous = h.past.pop();
     if (!previous) return;
-    const moved = listMoves.current.get(settings);
+    const moved = listMoves.current.get(latest.current);
     if (moved) setTranslations((current) => restoreTranslations(current, moved.before, moved.ids));
-    setSettingsState((current) => {
-      h.future.push(current);
-      h.lastKey = null;
-      return previous;
-    });
+    h.future.push(latest.current);
+    h.lastKey = null;
+    show(previous);
     setGuideLine(lineFor("Undone", "History", "think"));
   };
   const redo = () => {
@@ -234,11 +263,9 @@ export default function WidgetEditor() {
     if (!next) return;
     const moved = listMoves.current.get(next);
     if (moved) setTranslations((current) => restoreTranslations(current, moved.after, moved.ids));
-    setSettingsState((current) => {
-      h.past.push(current);
-      h.lastKey = null;
-      return next;
-    });
+    h.past.push(latest.current);
+    h.lastKey = null;
+    show(next);
     setGuideLine(lineFor("Redone", "History", "point"));
   };
   const [translations, setTranslations] = useState<Record<string, Settings>>(widget.translations);
@@ -254,7 +281,6 @@ export default function WidgetEditor() {
   const [locale, setLocale] = useState(locales[0]?.locale ?? "");
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const [stage, setStage] = useState<Stage>(data.stage);
-  const source = "store";
   // Page picker: preview on another page type ("" = the section's own page).
   const [previewPage, setPreviewPage] = useState("");
   // "Show:" a moment the shopper only sees after acting (goal reached, code copied…).
@@ -265,11 +291,13 @@ export default function WidgetEditor() {
     if (previewState && !states.some((item) => item.value === previewState)) setPreviewState("");
   }, [previewState, states]);
   const [html, setHtml] = useState(preview ?? "");
+  // Device switches are edited like everything else: unsaved until Save, reset by Discard.
+  const [devicesOn, setDevicesOn] = useState(data.devices.on);
   const [saved, setSaved] = useState(() =>
-    JSON.stringify({ name: widget.name, settings: widget.settings, translations: widget.translations }),
+    JSON.stringify({ name: widget.name, settings: widget.settings, translations: widget.translations, devices: data.devices.on }),
   );
 
-  const snapshot = JSON.stringify({ name, settings, translations });
+  const snapshot = JSON.stringify({ name, settings, translations, devices: devicesOn });
 
   // Page picker: the section's own page first, then the other pages it may show on.
   const ownPage = ownPageOf(widget.type, data.stage);
@@ -333,9 +361,11 @@ export default function WidgetEditor() {
       setDragging(false);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", stop);
+      window.removeEventListener("pointercancel", stop);
     };
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", stop);
+    window.addEventListener("pointercancel", stop);
   };
   useEffect(() => {
     const element = header.current;
@@ -370,7 +400,7 @@ export default function WidgetEditor() {
   // Re-render the preview shortly after the merchant stops typing.
   const renderPreview = (refresh = false) =>
     render.submit(
-      JSON.stringify({ type: widget.type, settings: shownContent, stage, source, css: customCss, page: stage === "bare" ? "" : previewPage, state: previewState, locale: previewLang.shown, refresh }),
+      JSON.stringify({ type: widget.type, settings: shownContent, stage, source: "store", css: customCss, page: stage === "bare" ? "" : previewPage, state: previewState, locale: previewLang.shown, refresh }),
       { method: "post", action: "/app/api/preview", encType: "application/json" },
     );
   const first = useRef(true);
@@ -381,7 +411,7 @@ export default function WidgetEditor() {
     const timer = setTimeout(() => renderPreview(), 220);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shownKey, previewLang.shown, stage, source, customCss, previewPage, previewState]);
+  }, [shownKey, previewLang.shown, stage, customCss, previewPage, previewState]);
   useEffect(() => {
     if (render.data?.html) setHtml(render.data.html);
   }, [render.data]);
@@ -519,7 +549,6 @@ export default function WidgetEditor() {
     mark("data-pv-dz-sel", tab === "design" && selected && selected !== ":root" ? selected : null);
     if (!on) mark("data-pv-dz-hover", hover);
   };
-  /** The section's parts, in page order, from the shown preview. */
   // "Place on photo": the next click on the preview photo sets a hotspot's x/y (in % of the photo box).
   const [placing, setPlacing] = useState<PlaceRequest | null>(null);
   useEffect(() => {
@@ -575,6 +604,7 @@ export default function WidgetEditor() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [placing]);
 
+  /** The section's parts, in page order, from the shown preview. */
   const readParts = () => {
     const frame = stageBox.current?.querySelector<HTMLIFrameElement>(".pv-devices__layer.is-on iframe[data-active]");
     const root = frame?.contentDocument?.querySelector("[data-ps-widget]");
@@ -688,15 +718,16 @@ export default function WidgetEditor() {
   const sent = useRef(snapshot);
   const doSave = () => {
     sent.current = snapshot;
-    save.submit(JSON.stringify({ intent: "save", name, settings, translations }), {
+    save.submit(JSON.stringify({ intent: "save", name, settings, translations, devices: devicesOn }), {
       method: "post",
       encType: "application/json",
     });
   };
   /** Back to the last saved version (⌘Z still brings the settings back). */
   const discard = () => {
-    const last = JSON.parse(saved) as { name: string; settings: Settings; translations: Record<string, Settings> };
+    const last = JSON.parse(saved) as { name: string; settings: Settings; translations: Record<string, Settings>; devices: string };
     setName(last.name);
+    setDevicesOn(last.devices);
     setTranslations(last.translations);
     if (JSON.stringify(settings) !== JSON.stringify(last.settings)) setSettings(() => last.settings);
     setPlacing(null);
@@ -762,6 +793,7 @@ export default function WidgetEditor() {
       if (event.origin !== window.location.origin) return;
       if (event.data?.type === "elx:css-done") void modal?.hide?.();
     };
+    // Loads the CSS the studio saved; the preview renders again with it.
     const onHide = () => revalidator.revalidate();
     window.addEventListener("message", onDone);
     modal?.addEventListener("hide", onHide);
@@ -770,18 +802,8 @@ export default function WidgetEditor() {
       modal?.removeEventListener("hide", onHide);
     };
   }, [revalidator]);
-  // After the studio saved, show its CSS in the preview.
-  const firstCss = useRef(true);
-  useEffect(() => {
-    if (firstCss.current) {
-      firstCss.current = false;
-      return;
-    }
-    renderPreview();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [widget.customCss]);
-
-  // ⌘Z / ⇧⌘Z undo and redo (not while typing in a field: the field undoes itself), ⌘S saves.
+  // ⌘Z / ⇧⌘Z undo and redo, ⌘S saves. Plain inputs undo themselves; in Polaris fields (shadow DOM: the target is
+  // the field, not its input) the editor's undo takes the typing back, which is one step.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (!(event.metaKey || event.ctrlKey)) return;
@@ -990,7 +1012,13 @@ export default function WidgetEditor() {
                 code={widget.code}
                 themeLinks={data.themeLinks}
                 onMakeLive={draft ? goLive : undefined}
-                deviceSwitches={{ id: widget.id, name: widget.name, ...data.devices }}
+                deviceSwitches={{
+                  name: widget.name,
+                  on: devicesOn,
+                  savedOn: (JSON.parse(saved) as { devices: string }).devices,
+                  testing: data.devices.testing,
+                  onChange: setDevicesOn,
+                }}
                 onChange={(next: Placement, label: string) => {
                   setSettings((current) => {
                     const rest = { ...current };
@@ -1007,7 +1035,7 @@ export default function WidgetEditor() {
                 <DesignPicker
                   type={widget.type}
                   sectionName={section?.name ?? widget.name}
-                  defaults={defaultSettings(widget.type)}
+                  designs={designs}
                   settings={settings}
                   onApply={(template) => {
                     setSettings((current) => applyTemplate(current, template));
@@ -1015,7 +1043,7 @@ export default function WidgetEditor() {
                   }}
                   onReset={resetToDefaults}
                 />
-                {!designsFor(widget.type, defaultSettings(widget.type)).length && (
+                {!designs.length && (
                   // Sections without designs (Bundle picker) still get the reset.
                   <s-section heading="Proven defaults">
                     <s-button slot="secondary-actions" variant="tertiary" onClick={resetToDefaults}>

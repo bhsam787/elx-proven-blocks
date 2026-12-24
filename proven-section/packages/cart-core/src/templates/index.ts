@@ -6,8 +6,8 @@
  * - group "proven": six layouts that each rebuild one winning A/B variant's
  *   UX pattern from our own cart tests, in neutral styling.
  *
- * `proven` lines name the industry and the lift only (never a client). Use
- * `cartTemplate(id)` to get a fresh deep copy before editing.
+ * `proven` lines name the industry and the lift only (never a client).
+ * Copy a design before editing it (startDesign in app/cart/design.ts does).
  */
 import type { CartDesign } from "../types";
 import { atelier } from "./atelier";
@@ -233,9 +233,3 @@ export const CART_TEMPLATES: CartTemplate[] = [
     design: addedPopup,
   },
 ];
-
-/** A fresh deep copy of a template's design (never edit the shared object). */
-export function cartTemplate(id: string): CartDesign | null {
-  const found = CART_TEMPLATES.find((template) => template.id === id);
-  return found ? (JSON.parse(JSON.stringify(found.design)) as CartDesign) : null;
-}

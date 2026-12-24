@@ -10,9 +10,9 @@ import type { Cart, CartDesign, CartLine, RewardsBlock } from "../../cart-core/s
 import { numericId } from "../../cart-core/src/compile";
 import { chargedGifts } from "../../bundle-core/src/gifts";
 import { forDevice } from "../../cart-core/src/phone";
-import { attachCanvas } from "./canvas";
+import { attachCanvas, formatTime } from "./canvas";
 import type { RenderContext } from "./context";
-import { clock, GIFT_PROP, giftOf, giftTiers, goalGifts, renderAdded, renderDrawer, renderPanel } from "./render";
+import { GIFT_PROP, giftOf, giftTiers, goalGifts, renderAdded, renderDrawer, renderPanel } from "./render";
 
 export interface AddItem {
   id: number;
@@ -47,6 +47,8 @@ export interface DrawerOptions {
   ops: CartOps;
   /** Admin preview: always open, no scroll lock, no navigation. */
   preview?: boolean;
+  /** Adds product data (compare-at prices, selling plans) to a cart before it's shown. */
+  enrich?(cart: Cart): Cart;
   onClose?(): void;
   /** Cart changed by the drawer (theme sync). */
   onCart?(cart: Cart): void;
@@ -59,7 +61,6 @@ export interface DrawerOptions {
 export interface DrawerController {
   readonly root: HTMLElement;
   readonly cart: Cart;
-  readonly design: CartDesign;
   readonly ctx: RenderContext;
   isOpen(): boolean;
   /**
@@ -69,8 +70,7 @@ export interface DrawerController {
   open(trigger?: HTMLElement | null, options?: { added?: number[] }): void;
   close(): void;
   setCart(cart: Cart): void;
-  setDesign(design: CartDesign): void;
-  /** Re-renders the panel (after ctx changes: products, device…). */
+  /** Re-renders the panel (after ctx or product data changes: products, device…). */
   render(): void;
   /** Shows the "Added to cart" pop-up for these variant ids (null: back to the drawer). Previews use it. */
   setPopup(variantIds: number[] | null): void;
@@ -80,6 +80,8 @@ export interface DrawerController {
 }
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+/** What tells a control apart from the others, to find it again after a render. */
+const FOCUS_ATTRS = ["data-elx-action", "data-key", "data-variant", "data-elx-variant", "data-source", "data-target", "data-dir", "data-code", "data-elx-code", "data-elx-handle"];
 const DECLINED_KEY = "elx-cart-declined";
 const RESERVE_KEY = "elx-cart-reserve";
 const ADDON_KEY = "elx-cart-addon:";
@@ -124,9 +126,23 @@ function withQuantity(cart: Cart, key: string, quantity: number): Cart {
 }
 
 export function attachDrawer(options: DrawerOptions): DrawerController {
-  const { mount, ops, preview } = options;
-  let design = options.design;
-  let cart = options.cart;
+  const { mount, ops, preview, design } = options;
+  /** The cart as the store last answered. `cart` is what the drawer shows: with the changes still on their way. */
+  let server = options.cart;
+  /** The cart was empty on this page: only such a new cart gets pre-checked add-ons, never one the shopper already filled. */
+  let newCart = !options.cart.item_count;
+  /** Line key → the quantity asked for, until the store answers. */
+  const wanted = new Map<string, number>();
+  /** The order note as typed, until the store has it (`sentNote`: the text on its way). */
+  let noteDraft: string | null = null;
+  let sentNote: string | null = null;
+  const shown = () => {
+    let next = options.enrich?.(server) ?? server;
+    if (noteDraft !== null) next = { ...next, note: noteDraft };
+    wanted.forEach((quantity, key) => (next = withQuantity(next, key, quantity)));
+    return next;
+  };
+  let cart = shown();
   const ctx = options.ctx;
   const state = (ctx.state ??= {});
   let opened = Boolean(preview);
@@ -134,7 +150,6 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
   let pageOverflow = "";
   let queue: Promise<unknown> = Promise.resolve();
   let noteTimer = 0;
-  let pendingNote: string | null = null;
   let syncing = false;
   let tickCount = 0;
   let popup: number[] | null = null;
@@ -156,6 +171,8 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
   const root = mount.querySelector<HTMLElement>(".elx")!;
   const panel = () => root.querySelector<HTMLElement>(".elx-panel")!;
   const drawer = () => root.querySelector<HTMLElement>(".elx-drawer")!;
+  /** The dialog on screen: the "Added" pop-up, else the drawer. */
+  const dialog = () => (popup && root.querySelector<HTMLElement>(".elx-added")) || drawer();
   const live = () => root.querySelector<HTMLElement>("[data-elx-live]");
   if (preview) root.classList.add("elx--preview", "is-open");
 
@@ -172,14 +189,12 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
   /** Re-renders the panel, keeping focus, scroll and carousel positions. */
   function render() {
     const focused = active() as HTMLElement | null;
-    let focusKey: string | null = null;
-    if (focused && root.contains(focused)) {
-      focusKey = focused.id
-        ? `#${focused.id}`
-        : focused.dataset.elxAction
-          ? `[data-elx-action="${focused.dataset.elxAction}"]${focused.dataset.key ? `[data-key="${CSS.escape(focused.dataset.key)}"]` : ""}${focused.dataset.variant ? `[data-variant="${focused.dataset.variant}"]` : ""}`
-          : null;
-    }
+    const held = Boolean(focused && root.contains(focused));
+    const focusKey = !held
+      ? ""
+      : focused!.id
+        ? `#${CSS.escape(focused!.id)}`
+        : FOCUS_ATTRS.filter((name) => focused!.hasAttribute(name)).map((name) => `[${name}="${CSS.escape(focused!.getAttribute(name)!)}"]`).join("");
     const caret = focused instanceof HTMLInputElement || focused instanceof HTMLTextAreaElement ? [focused.selectionStart, focused.selectionEnd] : null;
     const body = root.querySelector<HTMLElement>(".elx-body");
     const scrollTop = body?.scrollTop ?? 0;
@@ -195,6 +210,7 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
       const slot = root.querySelector<HTMLElement>("[data-elx-added]");
       if (slot) slot.innerHTML = renderAdded(design, cart, ctx, popup);
     }
+    canvas.tick();
     rollTotals();
     const nextBody = root.querySelector<HTMLElement>(".elx-body");
     if (nextBody) nextBody.scrollTop = scrollTop;
@@ -202,15 +218,10 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
       if (scrollers[el.dataset.elxScroller!] !== undefined) el.scrollLeft = scrollers[el.dataset.elxScroller!];
     });
     updateArrows();
-    if (focusKey && opened) {
-      let target: HTMLElement | null = null;
-      try {
-        target = root.querySelector<HTMLElement>(focusKey);
-      } catch {
-        target = null;
-      }
+    if (held && opened && !focused!.isConnected) {
+      const target = focusKey ? root.querySelector<HTMLElement>(focusKey) : null;
       // The control is gone (line removed): keep focus inside the dialog.
-      (target && !(target as HTMLButtonElement).disabled ? target : drawer()).focus({ preventScroll: true });
+      (target && !(target as HTMLButtonElement).disabled ? target : dialog()).focus({ preventScroll: true });
       if (caret && (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) {
         try {
           target.setSelectionRange(caret[0], caret[1]);
@@ -227,17 +238,17 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
     const to = cart.total_price;
     lastTotal = to;
     if (!design.behavior.animateTotal || from === to || reducedMotion()) return;
-    const slots = [...root.querySelectorAll<HTMLElement>("[data-elx-total]")];
-    if (!slots.length) return;
+    // Read again on each step: the panel may be rendered anew meanwhile.
+    const show = (value: number) =>
+      root.querySelectorAll<HTMLElement>(`[data-elx-total="${to}"]`).forEach((slot) => (slot.textContent = ctx.money(value)));
     const start = performance.now();
     const step = (now: number) => {
       const p = Math.min(1, (now - start) / 450);
       const eased = 1 - Math.pow(1 - p, 3);
-      const value = Math.round(from + (to - from) * eased);
-      for (const slot of slots) if (slot.isConnected && Number(slot.dataset.elxTotal) === to) slot.textContent = ctx.money(value);
+      show(Math.round(from + (to - from) * eased));
       if (p < 1) requestAnimationFrame(step);
     };
-    for (const slot of slots) slot.textContent = ctx.money(from);
+    show(from);
     requestAnimationFrame(step);
   }
 
@@ -252,16 +263,18 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
   }
 
   function setCart(next: Cart, fromDrawer = false) {
-    cart = next;
+    server = next;
+    if (!next.item_count) newCart = true;
+    cart = shown();
     render();
     if (fromDrawer) options.onCart?.(next);
     void syncRewards();
     addDefaultAddons();
   }
 
-  /** Runs cart writes one at a time. */
-  function run<T>(task: () => Promise<T>): Promise<T> {
-    const next = queue.then(task, task);
+  /** Runs cart writes one at a time; `server` holds the last answer when the next one starts. */
+  function run(task: () => Promise<Cart>): Promise<Cart> {
+    const next = queue.then(task).then((answer) => (server = answer));
     queue = next.catch(() => undefined);
     return next;
   }
@@ -270,16 +283,22 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
 
   async function changeLine(key: string, quantity: number) {
     delete state.giftGone;
-    const before = cart;
     const line = cart.items.find((item) => item.key === key);
     if (!line) return;
     state.busy = { ...state.busy, [key]: true };
     delete state.lineErrors?.[key];
-    cart = withQuantity(cart, key, quantity);
+    wanted.set(key, quantity);
+    cart = shown();
     render();
+    // A newer change of the same line (removed meanwhile) keeps showing.
+    const settled = () => {
+      if (wanted.get(key) !== quantity) return;
+      wanted.delete(key);
+      delete state.busy?.[key];
+    };
     try {
       const next = await run(() => ops.change(key, quantity));
-      delete state.busy[key];
+      settled();
       const after = next.items.find((item) => item.key === key);
       if (quantity > 0 && after && after.quantity < quantity)
         state.lineErrors = { ...state.lineErrors, [key]: ctx.ui("limit").replace("{count}", String(after.quantity)) };
@@ -288,18 +307,24 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
       setCart(next, true);
       announce(ctx.ui("updated"));
     } catch (error) {
-      delete state.busy[key];
-      cart = before;
+      settled();
       state.lineErrors = { ...state.lineErrors, [key]: errorText(error) };
-      render();
+      // Back to the store's cart; other lines keep their own changes.
+      setCart(server);
     }
   }
 
-  async function addItems(items: AddItem[], busyKey: string, event?: string, detail?: Record<string, unknown>) {
+  /** `swap`: the gift lines of this goal or gift block are taken out first (one gift each). */
+  async function addItems(items: AddItem[], busyKey: string, event?: string, detail?: Record<string, unknown>, swap?: string) {
     state.busy = { ...state.busy, [busyKey]: true };
     render();
     try {
-      const next = await run(() => ops.add(items));
+      const next = await run(async () => {
+        for (const line of swap ? server.items.filter((item) => item.properties?.[GIFT_PROP] === swap) : [])
+          // Can't be taken out: the add still runs.
+          server = await ops.change(line.key, 0).catch(() => server);
+        return ops.add(items);
+      });
       delete state.busy[busyKey];
       for (const item of items) state.added = { ...state.added, [item.id]: true };
       setCart(next, true);
@@ -311,6 +336,7 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
       }, 2200);
     } catch (error) {
       delete state.busy[busyKey];
+      cart = shown();
       render();
       announce(errorText(error));
     }
@@ -346,29 +372,36 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
    * adding or removing them never flips a tier (no loops).
    */
   async function syncRewards() {
-    if (syncing) return;
+    // Quantity changes on their way: checked again when the last one is answered.
+    if (syncing || wanted.size) return;
     const block = rewardsBlock();
     if (!block && (preview || !chargedGifts(cart.items).length)) return;
     syncing = true;
+    let changed = false;
+    const write = async (task: () => Promise<Cart>) => {
+      await run(task);
+      changed = true;
+      cart = shown();
+      options.onCart?.(server);
+    };
     try {
       // A bundle's free gift whose offer is no longer complete: never charge for it.
       for (let round = 0; !preview && round < 6; round++) {
         const [gift] = chargedGifts(cart.items);
-        if (!gift) break;
-        cart = await run(() => ops.change(gift.line.key, gift.keep));
+        if (!gift || wanted.size) break;
+        await write(() => ops.change(gift.line.key, gift.keep));
         if (!gift.keep) state.giftGone = gift.line.product_title;
-        options.onCart?.(cart);
-        if (state.giftGone) announce(ctx.ui("giftGone").replace("{title}", state.giftGone));
+        const title = state.giftGone;
+        if (title) announce(ctx.ui("giftGone").replace("{title}", () => title));
       }
       if (!block) return;
       const ids = new Set(block.goals.map((goal) => goal.id));
-      for (let round = 0; round < 6; round++) {
+      for (let round = 0; round < 6 && !wanted.size; round++) {
         const tiers = giftTiers(block, cart, ctx);
         const keep = new Set(tiers.map((tier) => tier.id));
         const stale = cart.items.find((line) => ids.has(giftOf(line)) && !keep.has(giftOf(line)));
         if (stale) {
-          cart = await run(() => ops.change(stale.key, 0));
-          options.onCart?.(cart);
+          await write(() => ops.change(stale.key, 0));
           continue;
         }
         if (!block.autoAdd) break;
@@ -387,14 +420,14 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
               break;
             }
           }
-          if (!variant) continue;
+          const id = variant;
+          if (!id) continue;
           try {
-            cart = await run(() => ops.add([{ id: variant, quantity: 1, properties: { [GIFT_PROP]: tier.id } }]));
-            options.onCart?.(cart);
+            await write(() => ops.add([{ id, quantity: 1, properties: { [GIFT_PROP]: tier.id } }]));
             options.onEvent?.("gift_add", { variant, goal: tier.id, auto: true });
             added = true;
           } catch {
-            failedGifts.add(variant);
+            failedGifts.add(id);
           }
           break;
         }
@@ -404,31 +437,33 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
       // Network or stock trouble: leave the cart as it is.
     } finally {
       syncing = false;
-      render();
+      if (changed) render();
     }
   }
 
-  /** Add-ons the merchant pre-checked: added once per cart (unchecking sticks). */
+  /** Add-ons the merchant pre-checked: added once to a new cart (unchecking sticks), when their product is loaded and shown. */
   function addDefaultAddons() {
-    if (preview || !cart.item_count) return;
+    if (preview || !newCart || !cart.item_count) return;
     for (const block of [...design.body, ...design.footer]) {
       if (block.type !== "addon" || !block.defaultOn) continue;
-      const key = ADDON_KEY + block.id + (cart.token ?? "");
-      if (session(key)) continue;
-      session(key, "1");
       const product = ctx.addons[block.id];
-      const variant = product?.variants.find((item) => item.id === numericId(block.product?.variantId)) ?? product?.variants.find((item) => item.available);
+      if (!product || !root.querySelector(`[data-elx-block="${CSS.escape(block.id)}"]`)) continue;
+      const key = ADDON_KEY + block.id + (cart.token ?? "");
+      // No storage: never added, or an unchecked one would come back.
+      if (local(key) || !local(key, "1")) continue;
+      const variant = product.variants.find((item) => item.id === numericId(block.product?.variantId)) ?? product.variants.find((item) => item.available);
       if (variant && !cart.items.some((line) => line.variant_id === variant.id)) void addItems([{ id: variant.id, quantity: 1 }], `v${variant.id}`);
     }
   }
+
+  const activeCodes = (from: Cart) => (from.discount_codes ?? []).filter((item) => item.applicable).map((item) => item.code);
 
   async function applyCode(raw: string) {
     const code = raw.trim();
     const block = [...design.body, ...design.footer].find((item) => item.type === "discount");
     const blockId = block?.id ?? "discount";
     if (!code) return;
-    const existing = (cart.discount_codes ?? []).filter((item) => item.applicable).map((item) => item.code);
-    if (existing.some((item) => item.toLowerCase() === code.toLowerCase())) {
+    if (activeCodes(cart).some((item) => item.toLowerCase() === code.toLowerCase())) {
       state.discountValue = "";
       render();
       return;
@@ -437,10 +472,16 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
     state.discountError = "";
     render();
     try {
-      let next = await run(() => ops.setDiscounts([...existing, code]));
-      const found = (next.discount_codes ?? []).find((item) => item.code.toLowerCase() === code.toLowerCase());
-      if (!found?.applicable) {
-        if (found) next = await run(() => ops.setDiscounts(existing));
+      let applied = false;
+      const next = await run(async () => {
+        // Read when it's this code's turn: another code may have been added just before.
+        const existing = activeCodes(server);
+        const answer = await ops.setDiscounts([...existing, code]);
+        const found = (answer.discount_codes ?? []).find((item) => item.code.toLowerCase() === code.toLowerCase());
+        applied = Boolean(found?.applicable);
+        return found && !applied ? ops.setDiscounts(existing) : answer;
+      });
+      if (!applied) {
         state.discountError = block?.type === "discount" ? block.errorText : ctx.ui("error");
       } else {
         state.discountValue = "";
@@ -457,9 +498,8 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
   }
 
   async function removeCode(code: string) {
-    const rest = (cart.discount_codes ?? []).filter((item) => item.applicable && item.code !== code).map((item) => item.code);
     try {
-      setCart(await run(() => ops.setDiscounts(rest)), true);
+      setCart(await run(() => ops.setDiscounts(activeCodes(server).filter((item) => item !== code))), true);
       announce(ctx.ui("updated"));
     } catch (error) {
       announce(errorText(error));
@@ -469,13 +509,21 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
   function saveNote(now = false) {
     clearTimeout(noteTimer);
     const write = () => {
-      if (pendingNote === null) return Promise.resolve();
-      const note = pendingNote;
-      pendingNote = null;
-      return run(() => ops.setNote(note)).then((next) => {
-        cart = { ...cart, note: next.note };
-        options.onCart?.(next);
-      }, () => undefined);
+      const note = noteDraft;
+      if (note === null || note === sentNote) return Promise.resolve();
+      sentNote = note;
+      return run(() => ops.setNote(note)).then(
+        (next) => {
+          if (noteDraft === note) noteDraft = null;
+          if (sentNote === note) sentNote = null;
+          cart = { ...cart, note: noteDraft ?? next.note };
+          options.onCart?.(next);
+        },
+        // Not saved: the text stays, and goes again with the next blur, close or checkout.
+        () => {
+          if (sentNote === note) sentNote = null;
+        },
+      );
     };
     if (now) return write();
     noteTimer = window.setTimeout(write, 700);
@@ -532,19 +580,8 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
       case "gift": {
         const variant = Number(el.dataset.variant);
         const source = el.dataset.source ?? "";
-        if (!variant) break;
-        void (async () => {
-          if (el.dataset.single === "1") {
-            for (const line of cart.items.filter((item) => item.properties?.[GIFT_PROP] === source)) {
-              try {
-                cart = await run(() => ops.change(line.key, 0));
-              } catch {
-                // Keep going: the add below still runs.
-              }
-            }
-          }
-          await addItems([{ id: variant, quantity: 1, properties: { [GIFT_PROP]: source } }], `v${variant}`, "gift_add", { variant });
-        })();
+        if (variant)
+          void addItems([{ id: variant, quantity: 1, properties: { [GIFT_PROP]: source } }], `v${variant}`, "gift_add", { variant }, el.dataset.single === "1" ? source : undefined);
         break;
       }
       case "addon":
@@ -632,7 +669,8 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
   const onInput = (event: Event) => {
     const el = event.target as HTMLElement;
     if (el instanceof HTMLTextAreaElement && el.hasAttribute("data-elx-note")) {
-      pendingNote = el.value;
+      noteDraft = el.value;
+      cart = { ...cart, note: noteDraft };
       if (!preview) void saveNote();
     } else if (el instanceof HTMLInputElement && el.closest("[data-elx-form=discount]")) {
       state.discountValue = el.value;
@@ -663,13 +701,13 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
       return;
     }
     if (event.key !== "Tab") return;
-    const scope = root.querySelector<HTMLElement>(state.popover ? ".elx-pop" : popup ? ".elx-added" : ".elx-drawer")!;
+    const scope = root.querySelector<HTMLElement>(state.popover ? ".elx-pop" : popup ? ".elx-added" : ".elx-drawer") ?? drawer();
     const items = [...scope.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.offsetParent !== null || el === active());
     if (!items.length) return;
     const first = items[0];
     const last = items[items.length - 1];
     const current = active();
-    if (event.shiftKey && (current === first || current === drawer())) {
+    if (event.shiftKey && (current === first || current === scope || current === drawer())) {
       event.preventDefault();
       last.focus();
     } else if (!event.shiftKey && current === last) {
@@ -691,7 +729,7 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
   root.addEventListener("keydown", onKey);
   root.addEventListener("focusout", onFocusOut);
   root.addEventListener("scroll", onScroll, true);
-  const detachCanvas = attachCanvas(root, {
+  const canvas = attachCanvas(root, {
     // Admin previews: canvas links never navigate.
     preventLinks: Boolean(preview),
     close: () => !preview && close(),
@@ -722,10 +760,10 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
       });
     });
     let ended = false;
-    root.querySelectorAll<HTMLElement>("[data-elx-time]").forEach((slot) => {
+    root.querySelectorAll<HTMLElement>(".elx-time").forEach((slot) => {
       const left = Number(slot.dataset.elxTime) - now;
       if (left <= 0) ended = true;
-      else slot.textContent = clock(left);
+      else slot.textContent = formatTime(left);
     });
     if (ended) {
       state.now = now;
@@ -740,7 +778,7 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
     root.classList.remove("is-popup");
     const slot = root.querySelector<HTMLElement>("[data-elx-added]");
     if (slot) slot.innerHTML = "";
-    drawer().focus({ preventScroll: true });
+    if (!preview) drawer().focus({ preventScroll: true });
   }
 
   function open(from?: HTMLElement | null, openOptions?: { added?: number[] }) {
@@ -764,8 +802,9 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
     // Two frames, so the opening transition runs after the first paint.
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
+        if (!opened) return;
         root.classList.add("is-open");
-        (popup ? root.querySelector<HTMLElement>(".elx-added") ?? drawer() : drawer()).focus({ preventScroll: true });
+        dialog().focus({ preventScroll: true });
       }),
     );
     options.onEvent?.(popup ? "open_popup" : "open");
@@ -801,23 +840,17 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
     get cart() {
       return cart;
     },
-    get design() {
-      return design;
-    },
     ctx,
     isOpen: () => opened,
     open,
     close,
     setCart: (next) => setCart(next),
-    setDesign(next) {
-      design = next;
-      render();
-      void syncRewards();
-    },
-    // Called after product data loads: gifts may become auto-addable.
+    // Called after product data loads: gifts and pre-checked add-ons may become addable.
     render() {
+      cart = shown();
       render();
       void syncRewards();
+      addDefaultAddons();
     },
     applyCode: (code) => applyCode(code),
     setPopup(ids) {
@@ -829,7 +862,7 @@ export function attachDrawer(options: DrawerOptions): DrawerController {
     destroy() {
       clearInterval(timer);
       clearTimeout(noteTimer);
-      detachCanvas();
+      canvas.detach();
       root.removeEventListener("click", onClick);
       root.removeEventListener("change", onChange);
       root.removeEventListener("input", onInput);

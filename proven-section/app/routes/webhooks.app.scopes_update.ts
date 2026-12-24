@@ -8,7 +8,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   console.log(`Received ${topic} webhook for ${shop}`);
 
-  const current = payload.current as string[];
+  const current = (payload.current ?? []) as string[];
 
   if (session) {
     // updateMany: the session may already be gone (uninstalled), and a

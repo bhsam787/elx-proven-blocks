@@ -42,9 +42,8 @@ for (const { handle } of blocks) {
     const hidden = block ? !(await block.isVisible()) : false;
     if (hidden) errors.push("section is hidden");
     const target = block && !hidden ? block : page;
-    const tag = "";
-    await target.screenshot({ path: path.join(out, `${handle}${tag}-${label}.png`) });
-    await page.screenshot({ path: path.join(out, `${handle}${tag}-${label}-page.png`), fullPage: true });
+    await target.screenshot({ path: path.join(out, `${handle}-${label}.png`) });
+    await page.screenshot({ path: path.join(out, `${handle}-${label}-page.png`), fullPage: true });
     const issues = [...errors, ...(overflow > 1 ? [`horizontal overflow ${overflow}px`] : []), ...(block ? [] : ["no .ps root"])];
     if (issues.length) problems += 1;
     console.log(`${issues.length ? "✗" : "✓"} ${handle} ${label}${issues.length ? ": " + issues.join(" | ") : ""}`);

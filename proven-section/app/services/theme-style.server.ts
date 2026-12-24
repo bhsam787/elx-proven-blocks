@@ -84,7 +84,7 @@ const first = (settings: Json | undefined, keys: string[]) => {
 };
 
 /** A colour the preview can use (hex, rgb… but no blank or gradient). */
-const color = (value: string | undefined) => (value && /^(#|rgb|hsl)/i.test(value) ? value : undefined);
+const color = (value: string | undefined) => (value && /^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([^(){}<>;]*\))$/i.test(value) ? value : undefined);
 
 const UPPER = new Set(["dm", "ibm", "pt", "eb", "im", "ui", "jp", "kr", "sc", "tc"]);
 

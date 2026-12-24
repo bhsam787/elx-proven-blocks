@@ -69,7 +69,7 @@ model Shop {
 }
 
 /// A configured section the merchant made in the app. The theme block shows
-/// it by `code` (blank block setting: the shop's default widget of its type).
+/// it by `code` (a blank block setting shows nothing).
 /// Saving rewrites the storefront metafield with every widget.
 model Widget {
   id              String           @id @default(cuid())
@@ -85,7 +85,7 @@ model Widget {
   translations    Json             @default("{}")
   /// The merchant's own CSS for this widget (scoped to it on the storefront).
   customCss       String           @default("")
-  /// Shown by blocks that have no widget ID set.
+  /// Unused: blocks without a section ID show nothing.
   isDefault       Boolean          @default(false)
   /// On-store A/B holdout test: when on, `testSplit`% of visitors see it.
   testMode        Boolean          @default(false)
@@ -431,7 +431,7 @@ model StoreTestResult {
 
 /// The shop's plan in one app (a dev copy of the app on the same store has its own
 /// subscription). Shopify is the source of truth; this is what it said last.
-/// Read and written with raw SQL in plan.server.ts.
+/// Read and written with raw SQL in plan-state.server.ts and plan.server.ts.
 model ShopPlan {
   id            String    @id @default(cuid())
   shopId        String
@@ -454,7 +454,7 @@ model ShopPlan {
   checkedAt     DateTime?
   /// Development stores while billing isn't connected: try the app as this plan.
   testPlan      String?
-  /// The plan the store was last brought in line with (see settlePlan).
+  /// The plan the store was last brought in line with (see `settle`).
   settledPlan   String?
   /// What a move to a smaller plan switched off: { drawer?, bundles? }. Put back when the plan allows it again.
   pausedByPlan  Json?

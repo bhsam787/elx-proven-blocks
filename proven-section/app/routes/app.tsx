@@ -12,11 +12,11 @@ import { ensureShop } from "../models/shop.server";
 import { refreshPlan } from "../services/plan.server";
 import { planView } from "../services/plan-state.server";
 import { refreshPublishedOnce } from "../services/widgets.server";
+import { PageMemory } from "../components/PageMemory";
 import appStyles from "../styles/app.css?url";
 import elxBotStyles from "../components/elx-bot.css?url";
 import libraryStyles from "../styles/p-library.css?url";
 import sectionClassicStyles from "../styles/p-section-classic.css?url";
-import popularStyles from "../styles/p-popular.css?url";
 import manageStyles from "../styles/p-manage.css?url";
 import analyticsStyles from "../styles/p-analytics.css?url";
 import analyticsClassicStyles from "../styles/p-analytics-classic.css?url";
@@ -31,7 +31,7 @@ export const links: LinksFunction = () => [
   // ELX, the helper bot: on the home hero and, later, beside previews.
   { rel: "stylesheet", href: elxBotStyles },
   // Polaris restructure: one file per page group, loaded after app.css so they win.
-  ...[libraryStyles, sectionClassicStyles, popularStyles, manageStyles, analyticsStyles, analyticsClassicStyles, editorStyles, cartStyles, cartGalleryStyles, cartChopiStyles, bundleStyles].map((href) => ({ rel: "stylesheet", href })),
+  ...[libraryStyles, sectionClassicStyles, manageStyles, analyticsStyles, analyticsClassicStyles, editorStyles, cartStyles, cartGalleryStyles, cartChopiStyles, bundleStyles].map((href) => ({ rel: "stylesheet", href })),
 ];
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
@@ -69,6 +69,7 @@ export default function App() {
         <s-link href="/app/pricing">Pricing</s-link>
         <s-link href="/app/help">Help</s-link>
       </s-app-nav>
+      <PageMemory />
       <Outlet />
     </AppProvider>
   );

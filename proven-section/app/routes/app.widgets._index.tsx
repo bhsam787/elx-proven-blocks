@@ -3,7 +3,7 @@ import { timeAgo } from "../utils/time";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { Link, useFetcher, useLoaderData, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
-import { shopWithWidgets } from "../services/shop-data.server";
+import prisma from "../db.server";
 import { sectionPreview, storeContext, thumbStage } from "../services/preview.server";
 import {
   deleteWidget,
@@ -15,14 +15,17 @@ import { Pager } from "../components/Pager";
 import { PreviewFrame } from "../components/PreviewFrame";
 import { PageHero } from "../components/PageHero";
 import { useActiveBlocks } from "../components/useActiveBlocks";
+import { liveWidgetIds } from "../services/plan-state.server";
 import { FreeSlotsCard, isPicked, useMakeLive, usePlan } from "../components/Plan";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
-import type { Settings } from "../widgets/registry";
+import type { Settings } from "../widgets/settingDefs";
 import { tagsOf } from "../widgets/placement";
 import { Highlight } from "../sections/ui";
-import { PolarisSelect } from "../widgets/SettingsForm";
+import { PolarisSelect } from "../widgets/polaris";
 import { useFieldValue } from "../components/useFieldValue";
 import { getAnalyticsSummary } from "../services/analytics.server";
+import { filtersInBrowser, rememberPage } from "../utils/pageMemory";
+import { useSettled } from "../utils/useSettled";
 
 const PER_PAGE = 10;
 /** Filter value for "every section" (Polaris selects can't hold an empty value). */
@@ -55,6 +58,8 @@ type Item = {
   updatedAt: string;
   addUrl: string | null;
   stats: { views: number; orders: number } | null;
+  /** live = one of the free plan's 3 sections; on paid plans: shoppers saw it in the last 30 days. */
+  status: "live" | "draft";
 };
 
 function parseFilters(params: URLSearchParams): Filters & { page: number } {
@@ -63,8 +68,8 @@ function parseFilters(params: URLSearchParams): Filters & { page: number } {
   return {
     q: (params.get("q") ?? "").trim(),
     type: params.get("type") || ANY,
-    // "unseen" = old links for "Not live"
-    status: status === "live" ? "live" : status === "not-live" || status === "unseen" ? "not-live" : ANY,
+    // "not-live" and "unseen": old links for "Draft"
+    status: status === "live" ? status : status === "draft" || status === "not-live" || status === "unseen" ? "draft" : ANY,
     sort: SORTS.some((item) => item.value === sort) ? (sort as Sort) : "edited",
     page: Math.max(1, Math.floor(Number(params.get("page")) || 1)),
   };
@@ -78,7 +83,7 @@ function findRows(items: Item[], filters: Filters, askedPage: number) {
   const words = filters.q.toLowerCase().split(/\s+/).filter(Boolean);
   const matching = items.filter((item) => {
     if (filters.type !== ANY && item.type !== filters.type) return false;
-    if (filters.status !== ANY && (filters.status === "live") !== (item.stats?.views ?? 0) > 0) return false;
+    if (filters.status !== ANY && item.status !== filters.status) return false;
     if (!words.length) return true;
     const haystack = [item.name, item.code, item.typeName, ...item.tags].join(" ").toLowerCase();
     return words.every((word) => haystack.includes(word));
@@ -106,31 +111,40 @@ function findRows(items: Item[], filters: Filters, askedPage: number) {
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
   const page = Math.min(pages, askedPage);
   const start = (page - 1) * PER_PAGE;
-  return { rows: matching.slice(start, start + PER_PAGE), matched: matching.length, total, pages, page, start, words };
+  return { rows: matching.slice(start, start + PER_PAGE), total, pages, page, start, words };
 }
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
+  // Thumbnails show the merchant's store and live theme, like the editor: slow to read, so the list doesn't wait.
+  const context = storeContext(admin, session.shop, { freshTheme: true });
+  void context.catch(() => null);
+  const [{ id: shopId }, widgets] = await Promise.all([
+    prisma.shop.findUniqueOrThrow({ where: { shop: session.shop }, select: { id: true } }),
+    prisma.widget.findMany({
+      where: { shop: { shop: session.shop } },
+      select: { id: true, code: true, name: true, type: true, settings: true, createdAt: true, updatedAt: true },
+      orderBy: { updatedAt: "desc" },
+    }),
+  ]);
   const { page, ...filters } = parseFilters(new URL(request.url).searchParams);
 
-  // Thumbnails show the merchant's store and live theme, like the editor. Views and orders per
-  // widget, last 30 days (none before real data): for the Status filter and sorting.
-  const [context, stats] = await Promise.all([
-    storeContext(admin, session.shop, { freshTheme: true }),
-    getAnalyticsSummary(shop.id, "30d")
+  // Views and orders per widget, last 30 days (none before real data): for the Status filter and sorting.
+  const [stats, allowed] = await Promise.all([
+    getAnalyticsSummary(shopId, "30d")
       .then((summary) =>
         summary.hasData
           ? Object.fromEntries(summary.widgets.map((w) => [w.id, { views: w.totals.views, orders: w.totals.orders }]))
           : {},
       )
       .catch(() => ({}) as Record<string, { views: number; orders: number }>),
+    liveWidgetIds(shopId),
   ]);
   const statsOf = (id: string) => (stats as Record<string, { views: number; orders: number }>)[id] ?? null;
   const apiKey = process.env.SHOPIFY_API_KEY || "";
 
   // Every section, light (no thumbnails): the browser searches, filters, sorts and pages them.
-  const items: Item[] = shop.widgets.map((widget) => {
+  const items: Item[] = widgets.map((widget) => {
     const section = findSection(widget.type);
     return {
       id: widget.id,
@@ -143,6 +157,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       updatedAt: widget.updatedAt.toISOString(),
       addUrl: section ? addToThemeUrl(session.shop, apiKey, section) : null,
       stats: statsOf(widget.id),
+      status: (allowed ? allowed.has(widget.id) : (statsOf(widget.id)?.views ?? 0) > 0) ? "live" : "draft",
     };
   });
   const typeCounts = items.reduce<Record<string, { name: string; count: number }>>((all, item) => {
@@ -154,45 +169,38 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     .sort((a, b) => a.name.localeCompare(b.name));
 
   // Thumbnails for the page the merchant opened; other rows load theirs when shown.
-  const byId = new Map(shop.widgets.map((widget) => [widget.id, widget]));
+  const byId = new Map(widgets.map((widget) => [widget.id, widget]));
   const first = findRows(items, filters, page).rows;
-  const thumbs = Object.fromEntries(
-    await Promise.all(
-      first.map(async (row) => {
-        const widget = byId.get(row.id)!;
-        const html = await sectionPreview(widget.type, context, {
-          stage: thumbStage(),
-          highlight: false,
-          settings: widget.settings as Settings,
-        });
-        return [`${row.id}:${row.updatedAt}`, html] as const;
-      }),
-    ),
-  );
+  const thumbs: Promise<Record<string, string | null>> = Promise.all(
+    first.map(async (row) => {
+      const widget = byId.get(row.id)!;
+      const html = await sectionPreview(widget.type, await context, {
+        stage: thumbStage(),
+        highlight: false,
+        settings: widget.settings as Settings,
+      });
+      return [`${row.id}:${row.updatedAt}`, html] as const;
+    }),
+  ).then(Object.fromEntries, (error) => {
+    console.error(`Thumbnails failed for ${session.shop}`, error);
+    return {};
+  });
   return {
     items,
     thumbs,
+    withThumb: first.map((row) => row.id),
     types,
-    liveCount: items.filter((item) => (item.stats?.views ?? 0) > 0).length,
   };
 };
 
+export const clientLoader = rememberPage;
+
 /** Search, filters, sort and pages change only the URL: they never reload the page data. */
-export const shouldRevalidate = ({
-  formMethod,
-  currentUrl,
-  nextUrl,
-  defaultShouldRevalidate,
-}: {
-  formMethod?: string;
-  currentUrl: URL;
-  nextUrl: URL;
-  defaultShouldRevalidate: boolean;
-}) => (!formMethod && currentUrl.pathname === nextUrl.pathname ? false : defaultShouldRevalidate);
+export const shouldRevalidate = filtersInBrowser;
 
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
+  const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop }, select: { id: true } });
   const form = await request.formData();
   const id = String(form.get("id") ?? "");
   const intent = form.get("intent");
@@ -207,12 +215,13 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   }
   return {
     ok: true as const,
-    message: intent === "delete" ? "Section deleted" : intent === "duplicate" ? "Section duplicated" : "Default updated",
+    message: intent === "delete" ? "Section deleted" : "Section duplicated",
   };
 };
 
 export default function Widgets() {
-  const { items, thumbs, types, liveCount } = useLoaderData<typeof loader>();
+  const { items, thumbs: loadingThumbs, withThumb, types } = useLoaderData<typeof loader>();
+  const { value: thumbs } = useSettled(loadingThumbs);
   const [params, setParams] = useSearchParams();
   type FilterKey = "q" | "type" | "status" | "sort";
   const DEFAULTS: Record<FilterKey, string> = { q: "", type: ANY, status: ANY, sort: "edited" };
@@ -257,8 +266,9 @@ export default function Widgets() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [items, filters.q, filters.type, filters.status, filters.sort, askedPage],
   );
-  const { rows: widgets, page, pages, total, matched, start, words } = found;
+  const { rows: widgets, page, pages, total, start, words } = found;
   const all = items.length;
+  const liveCount = items.filter((item) => item.status === "live").length;
   const filtered = filters.q !== "" || filters.type !== ANY || filters.status !== ANY;
   const changed = filtered || filters.sort !== "edited";
   const clearAll = () => {
@@ -300,13 +310,12 @@ export default function Widgets() {
                 <s-table-body>
                   {rows.map((widget, index) => {
                     const menuId = `more-${widget.id}-${index}`;
-                    const views = widget.stats?.views ?? 0;
                     return (
                       <s-table-row key={widget.id}>
                         <s-table-cell>
                           <s-stack direction="inline" gap="base" alignItems="center">
                             <Link to={`/app/widgets/${widget.id}`} className="pm-thumb" aria-label={`Edit ${widget.name}`}>
-                              <RowThumb id={widget.id} version={widget.updatedAt} initial={thumbs[`${widget.id}:${widget.updatedAt}`]} />
+                              <RowThumb id={widget.id} version={widget.updatedAt} initial={thumbs?.[`${widget.id}:${widget.updatedAt}`]} coming={!thumbs && withThumb.includes(widget.id)} />
                             </Link>
                             <s-stack gap="small-500">
                               <s-link href={`/app/widgets/${widget.id}`}>
@@ -330,14 +339,12 @@ export default function Widgets() {
                           </s-stack>
                         </s-table-cell>
                         <s-table-cell>
-                          {!isPicked(plan, widget.id) ? (
-                            <s-badge>Draft</s-badge>
-                          ) : views > 0 ? (
+                          {widget.status === "live" ? (
                             <s-badge tone="success" icon="eye-check-mark">
                               Live
                             </s-badge>
                           ) : (
-                            <s-badge>Not live</s-badge>
+                            <s-badge>Draft</s-badge>
                           )}
                         </s-table-cell>
                         <s-table-cell>
@@ -471,7 +478,7 @@ export default function Widgets() {
                     <s-search-field
                       label="Search your sections"
                       labelAccessibilityVisibility="exclusive"
-                      placeholder="Search by name, section ID, type or tag"
+                      placeholder="Search by name, section ID or type"
                       value={query}
                       ref={searchRef}
                     />
@@ -495,7 +502,7 @@ export default function Widgets() {
                     options={[
                       { value: ANY, label: `Any status (${all})` },
                       { value: "live", label: `Live (${liveCount})` },
-                      { value: "not-live", label: `Not live (${all - liveCount})` },
+                      { value: "draft", label: `Draft (${all - liveCount})` },
                     ]}
                     onValue={(value) => setFilter("status", value)}
                   />
@@ -512,7 +519,7 @@ export default function Widgets() {
                   <s-text color="subdued">
                     {filtered ? (
                       <>
-                        Showing <s-text type="strong">{matched}</s-text> of {all} {all === 1 ? "section" : "sections"}
+                        Showing <s-text type="strong">{total}</s-text> of {all} {all === 1 ? "section" : "sections"}
                       </>
                     ) : (
                       <>
@@ -592,7 +599,7 @@ function pageHref(filters: Filters, page: number) {
 const THUMBS = new Map<string, string>();
 
 /** A row's thumbnail: from the page data when it came with it, else fetched once when shown. */
-function RowThumb({ id, version, initial }: { id: string; version: string; initial?: string | null }) {
+function RowThumb({ id, version, initial, coming }: { id: string; version: string; initial?: string | null; coming: boolean }) {
   const key = `${id}:${version}`;
   if (initial && !THUMBS.has(key)) THUMBS.set(key, initial);
   const [html, setHtml] = useState(() => THUMBS.get(key) ?? null);
@@ -603,6 +610,7 @@ function RowThumb({ id, version, initial }: { id: string; version: string; initi
       return;
     }
     setHtml(null);
+    if (coming) return;
     let live = true;
     fetch(`/app/api/widget-thumb?id=${encodeURIComponent(id)}`)
       .then((response) => (response.ok ? response.json() : { html: null }))
@@ -615,6 +623,6 @@ function RowThumb({ id, version, initial }: { id: string; version: string; initi
     return () => {
       live = false;
     };
-  }, [id, key]);
+  }, [id, key, coming]);
   return html ? <PreviewFrame html={html} width={560} className="pm-thumb__frame" /> : <span className="pm-thumb__wait" aria-hidden="true" />;
 }

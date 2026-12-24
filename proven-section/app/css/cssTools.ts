@@ -12,10 +12,14 @@ export interface CssProblem {
   message: string;
 }
 
+/** An unquoted link, e.g. url(data:image/png;base64,…): its ";" doesn't end the declaration. */
+const BARE_URL = /url\(\s*[^"'\s)][^)]*\)/gi;
+
 /** Comments and strings blanked out (same length), so offsets stay true. */
 function mask(text: string): string {
   return text
     .replace(/\/\*[\s\S]*?(\*\/|$)/g, (match) => " ".repeat(match.length))
+    .replace(BARE_URL, (match) => match.replace(/[;{}]/g, "_"))
     .replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g, (match) =>
       match.length > 2
         ? match[0] + " ".repeat(match.length - 2) + match[match.length - 1]
@@ -139,8 +143,10 @@ export function formatCss(text: string): string {
   let depth = 0;
   let line = "";
   const indent = () => "  ".repeat(depth);
+  /** One space between words; strings keep theirs. */
+  const tidy = (part: string) => part.replace(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\s+/g, (_, string?: string) => string ?? " ").trim();
   const flush = () => {
-    const trimmed = line.replace(/\s+/g, " ").trim();
+    const trimmed = tidy(line);
     if (trimmed) out += `${indent()}${trimmed}\n`;
     line = "";
   };
@@ -168,8 +174,17 @@ export function formatCss(text: string): string {
       index = stop;
       continue;
     }
+    if (char === "(" && /url$/i.test(line)) {
+      BARE_URL.lastIndex = index - 3;
+      const link = BARE_URL.exec(text);
+      if (link?.index === index - 3) {
+        line += link[0].slice(3);
+        index = BARE_URL.lastIndex - 1;
+        continue;
+      }
+    }
     if (char === "{") {
-      line = `${line.replace(/\s+/g, " ").trim()} {`;
+      line = `${tidy(line)} {`;
       flush();
       depth++;
     } else if (char === "}") {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ShouldRevalidateFunction, ActionFunctionArgs, HeadersFunction, LinksFunction, LoaderFunctionArgs } from "react-router";
+import type { ActionFunctionArgs, ClientActionFunctionArgs, HeadersFunction, LinksFunction, LoaderFunctionArgs, ShouldRevalidateFunction } from "react-router";
 import { useFetcher, useLoaderData, useRouteError } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { AppProvider } from "@shopify/shopify-app-react-router/react";
@@ -16,7 +16,7 @@ import { CUSTOM_CSS_MAX } from "../css/cssTools";
 import appStyles from "../styles/app.css?url";
 import studioStyles from "../css/cssEditor.css?url";
 import editorStyles from "../styles/p-editor.css?url";
-import { PolarisSelect } from "../widgets/SettingsForm";
+import { PolarisSelect } from "../widgets/polaris";
 
 /**
  * Full-screen custom CSS studio for one section (like Chopi's): opened by the
@@ -31,11 +31,12 @@ export const links: LinksFunction = () => [
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
-  // One lookup for the widget (scoped to this shop) and its CSS, side by side: the studio opens faster.
+  // The widget (scoped to this shop), its CSS and the store, side by side: the studio opens faster.
   const id = params.widgetId ?? "";
-  const [widget, cssById] = await Promise.all([
+  const [widget, cssById, context] = await Promise.all([
     prisma.widget.findFirst({ where: { id, shop: { shop: session.shop } } }),
     customCssOf([id]),
+    storeContext(admin, session.shop),
   ]);
   if (!widget) throw new Response("Section not found", { status: 404 });
   const settings = cleanSettings(widget.type, widget.settings as Settings);
@@ -50,7 +51,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     translations: usableTranslations(widget.type, settings, widget.translations),
     vocabulary,
     preview:
-      (await sectionPreview(widget.type, await storeContext(admin, session.shop), {
+      (await sectionPreview(widget.type, context, {
         settings,
         // On a real page, like the store (picking still only takes the section's parts).
         interactive: true,
@@ -77,6 +78,16 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
   return { ok: true };
 };
 
+/** A lost connection becomes a message: an error thrown here would replace the studio and lose the CSS. */
+export const clientAction = async ({ serverAction }: ClientActionFunctionArgs) => {
+  try {
+    return await serverAction<typeof action>();
+  } catch (error) {
+    if (error instanceof Response) throw error;
+    return { ok: false, error: "Couldn't save. Check your connection and try again." };
+  }
+};
+
 /** Tells the section editor (which opened this page in a modal) to close it and reload. */
 function notifyDone() {
   const message = { type: "elx:css-done" };
@@ -86,7 +97,7 @@ function notifyDone() {
 
 function CssStudio() {
   const data = useLoaderData<typeof loader>();
-  const fetcher = useFetcher<typeof action>();
+  const fetcher = useFetcher<typeof clientAction>();
   const [css, setCss] = useState(data.widget.customCss);
   const [saved, setSaved] = useState(data.widget.customCss);
   // A phone by default (Chopi's studio); bigger screens are in the list too.

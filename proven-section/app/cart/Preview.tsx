@@ -102,6 +102,8 @@ export function CartPreview({
   );
   const latest = useRef({ design, device, selecting, selected });
   latest.current = { design, device, selecting, selected };
+  /** The design and device the mounted preview shows. */
+  const drawn = useRef<{ design: CartDesign; device: PreviewDevice } | null>(null);
 
   useIsoLayoutEffect(() => {
     const element = outer.current;
@@ -141,6 +143,7 @@ export function CartPreview({
       shell: false,
     });
     handle.current = mounted;
+    drawn.current = { design: now.design, device: now.device };
     if (now.selected) mounted.select(now.selected);
     setMounted(true);
     return () => {
@@ -150,11 +153,16 @@ export function CartPreview({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible, cards, cart, format, locale, currency, fit]);
 
+  // Right after a mount these are already drawn.
   useEffect(() => {
-    handle.current?.update(design);
+    if (!handle.current || !drawn.current || drawn.current.design === design) return;
+    drawn.current.design = design;
+    handle.current.update(design);
   }, [design]);
   useEffect(() => {
-    handle.current?.setDevice(device);
+    if (!handle.current || !drawn.current || drawn.current.device === device) return;
+    drawn.current.device = device;
+    handle.current.setDevice(device);
   }, [device]);
   useEffect(() => {
     handle.current?.setSelectMode(selecting);

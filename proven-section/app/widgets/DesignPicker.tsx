@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ThumbFrame } from "../components/ThumbFrame";
 import { DESIGN_KEY } from "./design";
-import type { Settings } from "./registry";
-import { designsFor, type SectionTemplate } from "./templates";
+import type { Settings } from "./settingDefs";
+import type { SectionTemplate } from "./templates";
 
 /** Previews per section type, kept for the session (one request per type). */
 const THUMBS = new Map<string, Promise<Record<string, string | null>>>();
@@ -10,11 +10,12 @@ function loadThumbs(type: string) {
   let pending = THUMBS.get(type);
   if (!pending) {
     pending = fetch(`/app/api/template-thumbs?type=${encodeURIComponent(type)}`)
-      .then((response) => (response.ok ? response.json() : { items: [] }))
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error(`Status ${response.status}`))))
       .then((data: { items: { id: string; html: string | null }[] }) =>
         Object.fromEntries(data.items.map((item) => [item.id, item.html])),
       )
       .catch(() => {
+        // Not kept: the next time the tab opens, it is tried again.
         THUMBS.delete(type);
         return {};
       });
@@ -54,21 +55,29 @@ export function DesignPicker({
   type,
   sectionName,
   settings,
-  defaults,
+  designs,
   onApply,
   onReset,
 }: {
   type: string;
   sectionName: string;
   settings: Settings;
-  defaults: Settings;
+  /** The section's designs, Original first (from the editor's loader: the full list is 79 KB). */
+  designs: SectionTemplate[];
   onApply: (design: SectionTemplate) => void;
   /** "Reset to proven defaults" in the card's header. */
   onReset?: () => void;
 }) {
-  const designs = designsFor(type, defaults);
   const [thumbs, setThumbs] = useState<Record<string, string | null> | null>(null);
   const modal = useRef<HTMLElementTagNameMap["s-modal"]>(null);
+  // The card clicked in the pop-up: it gets the border, but only "Use this layout" applies it and closes (user, 2026-12-25).
+  const [picked, setPicked] = useState<string | null>(null);
+  useEffect(() => {
+    const element = modal.current as unknown as HTMLElement | null;
+    const reset = () => setPicked(null);
+    element?.addEventListener("hide", reset);
+    return () => element?.removeEventListener("hide", reset);
+  }, []);
 
   useEffect(() => {
     if (!designs.length) return;
@@ -85,6 +94,7 @@ export function DesignPicker({
 
   const apply = (design: SectionTemplate, fromModal = false) => {
     onApply(design);
+    setPicked(null);
     if (fromModal) modal.current?.hideOverlay();
     shopify.toast.show(`${design.name} layout applied. Undo with ⌘Z.`);
   };
@@ -136,7 +146,13 @@ export function DesignPicker({
           {designs.map((design) => {
             const isCurrent = current === design.id;
             return (
-              <article key={design.id} className={`pve-dcard${isCurrent ? " is-current" : ""}`}>
+              // Clicking a card selects it (the border follows the click); "Use this layout" applies it and closes.
+              // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
+              <article
+                key={design.id}
+                className={`pve-dcard${(picked ?? current) === design.id ? " is-current" : ""}`}
+                onClick={() => setPicked(design.id)}
+              >
                 <div className="pve-dcard__stage">
                   <Preview html={thumbs?.[design.id]} loaded={!!thumbs} name={design.name} height={230} />
                 </div>
@@ -151,7 +167,10 @@ export function DesignPicker({
                   <s-button
                     variant={isCurrent ? "secondary" : "primary"}
                     disabled={isCurrent || undefined}
-                    onClick={() => apply(design, true)}
+                    onClick={(event: Event) => {
+                      event.stopPropagation();
+                      apply(design, true);
+                    }}
                   >
                     {isCurrent ? "In use" : "Use this layout"}
                   </s-button>

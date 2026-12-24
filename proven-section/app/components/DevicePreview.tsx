@@ -50,13 +50,11 @@ export function DevicePreview({
   device,
   title,
   live = false,
-  url = "your-store.com",
 }: {
   html: string;
   device: Device;
   title: string;
   live?: boolean;
-  url?: string;
 }) {
   const desktop = useRef<HTMLDivElement>(null);
   const mobile = useRef<HTMLDivElement>(null);
@@ -177,7 +175,7 @@ export function DevicePreview({
               <i />
               <i />
             </span>
-            <span className="pv-browser__url">{url}</span>
+            <span className="pv-browser__url">your-store.com</span>
           </div>
           <PreviewFrame
             html={html}

@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
-import type { LoaderFunctionArgs } from "react-router";
+import type { LoaderFunctionArgs, ShouldRevalidateFunction } from "react-router";
 import { useLoaderData, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
 import { loadProof } from "../services/store-proof.server";
-import { STORE_LABEL, type ListedTest } from "../sections/storeProof";
+import { STORE_LABEL } from "../sections/storeProof";
 import { SECTIONS, isPopular } from "../sections/catalog";
 import { pct } from "../sections/proof";
 import { PageHero } from "../components/PageHero";
@@ -11,11 +11,15 @@ import { Pager } from "../components/Pager";
 import { ALL, useFieldValue } from "../components/useFieldValue";
 import { scrollToEl } from "../utils/scroll";
 
+/** The section filter lives in the URL, but the loader ignores it: no need to load all tests again. */
+export const shouldRevalidate: ShouldRevalidateFunction = ({ currentUrl, nextUrl, defaultShouldRevalidate }) =>
+  currentUrl.pathname === nextUrl.pathname ? false : defaultShouldRevalidate;
+
 /** Every winning test behind the library, anonymized: search and filter. */
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   await authenticate.admin(request);
   const proven = await loadProof();
-  const tests: ListedTest[] = proven.tests;
+  const { tests } = proven;
   // Popular sections have no tests of ours: listed once a store has won with one.
   const tested = new Set(proven.summary.stores ? tests.flatMap((test) => test.s) : []);
   return {
@@ -29,7 +33,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 };
 
 const PAGE_SIZE = 20;
-
 
 export default function Tests() {
   const { tests: all, sections, summary } = useLoaderData<typeof loader>();

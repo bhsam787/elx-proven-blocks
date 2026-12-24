@@ -126,6 +126,25 @@ export function price(units: { id?: string; price: number; compare?: number | nu
   return { subtotal, total, compare: Math.max(subtotal, compareAt), saved, percent: savingPercent(deal, saved, subtotal), units: units.length };
 }
 
+/**
+ * Price of a box with these sizes, worked out like the Function: a % covers every item; an amount off
+ * or a fixed price covers full boxes (dearest items first), and the items left over fall to a smaller size.
+ */
+export function packPrice(units: Variant[], tiers: Tier[], m: MoneyCtx, useCompare = true): Price {
+  const top = tiers.reduce<Tier | undefined>((best, tier) => (tier.qty <= units.length && tier.qty > (best?.qty ?? 0) ? tier : best), undefined);
+  const deal = presentDeal(top?.deal, m.rate);
+  const plain = price(units, deal?.type === "percent" ? deal : undefined, m, useCompare);
+  if (!top || !deal || (deal.type !== "amount" && deal.type !== "price")) return plain;
+  const boxes = Math.floor(units.length / top.qty);
+  const sorted = [...units].sort((a, b) => b.price - a.price);
+  const full = sorted.slice(0, boxes * top.qty).reduce((sum, unit) => sum + unit.price, 0);
+  const paid = applyDeal({ type: deal.type, value: deal.value * boxes }, full);
+  const rest = packPrice(sorted.slice(boxes * top.qty), tiers, m, useCompare);
+  const total = paid + rest.total;
+  const saved = plain.subtotal - total;
+  return { ...plain, total, saved, percent: savingPercent(undefined, saved, plain.subtotal) };
+}
+
 /** "7.5" or "7,5", following the store's money format. */
 export function percentText(value: number, format: string): string {
   const mark = STYLES[format.match(/\{\{\s*(\w+)\s*\}\}/)?.[1] || ""]?.[2] || ".";
@@ -200,5 +219,3 @@ export function defaultVariant(product: Product | undefined, item?: Pick<BundleI
   const list = itemVariants(product, item);
   return list.find((v) => String(v.id) === String(product?.selected)) || list.find((v) => v.available) || list[0];
 }
-
-export const hasChoice = (list: Variant[]) => list.length > 1;

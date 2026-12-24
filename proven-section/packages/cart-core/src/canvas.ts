@@ -348,7 +348,8 @@ export function applyCanvasTranslations(block: CanvasBlock, map: Record<string, 
     let next = element;
     for (const field of fields) {
       const value = map[`${block.id}.children.${element.id}.${field}`];
-      if (typeof value === "string" && value.trim()) next = { ...next, [field]: value } as CanvasElement;
+      const original = (element as unknown as Record<string, unknown>)[field];
+      if (value?.trim() && typeof original === "string" && original.trim()) next = { ...next, [field]: value } as CanvasElement;
     }
     if (next.type === "shape" && next.children) next = { ...next, children: next.children.map(translate) };
     return next;

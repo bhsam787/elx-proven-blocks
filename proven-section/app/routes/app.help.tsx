@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { useFetcher, useLoaderData, useLocation } from "react-router";
 import { authenticate } from "../shopify.server";
-import { shopWithWidgets } from "../services/shop-data.server";
+import { shopOverview } from "../services/shop-overview.server";
 import { rateLimited, recentSupport, submitSupport, supportInbox, validateSupport } from "../services/support.server";
 import { SUPPORT_TOPICS } from "../services/support-topics";
 import { PageHero } from "../components/PageHero";
@@ -10,6 +10,7 @@ import { timeAgo } from "../utils/time";
 import { FREE_SECTIONS } from "../plans";
 import { SWAP_DAYS } from "../utils/freeSlots";
 import { scrollToEl } from "../utils/scroll";
+import { rememberPage } from "../utils/pageMemory";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -24,9 +25,10 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       return { email: "", shopName: "" }; // Leave it blank: the merchant types it.
     }
   };
-  const [shop, { email, shopName }] = await Promise.all([shopWithWidgets(session.shop), contact()]);
+  const overview = shopOverview(session.shop);
+  const [shop, recent, { email, shopName }] = await Promise.all([overview, overview.then(({ id }) => recentSupport(id)), contact()]);
   return {
-    recent: await recentSupport(shop.id),
+    recent,
     email,
     shopName,
     inbox: supportInbox(),
@@ -34,10 +36,11 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   };
 };
 
+export const clientLoader = rememberPage;
+
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
-  const form = await request.formData();
+  const [shop, form] = await Promise.all([shopOverview(session.shop), request.formData()]);
   const field = (key: string) => String(form.get(key) ?? "").trim();
   const input = {
     shop: session.shop,

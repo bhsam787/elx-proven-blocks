@@ -130,6 +130,15 @@ function expressButtons(host: HTMLElement): boolean {
   return true;
 }
 
+/** A cookie value; one that isn't valid URL encoding is read as it is. */
+function decoded(value = ""): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 function publish(name: string, detail?: Record<string, unknown>) {
   try {
     (
@@ -195,7 +204,7 @@ const app: CartApp = {
     )?.[1];
     const linkCode = (
       new URLSearchParams(location.search).get("discount") ||
-      (cookieCode ? decodeURIComponent(cookieCode) : "")
+      decoded(cookieCode)
     ).trim();
     let pendingCode = "";
     let linkApply: Promise<void> | null = null;
@@ -292,15 +301,16 @@ const app: CartApp = {
     }
 
     let recsFor = "";
-    async function loadProducts(cart: Cart, force = false) {
+    async function loadProducts(cart: Cart) {
       const firstProduct = cart.items[0]?.product_id ?? 0;
       const key = String(firstProduct);
-      if (!force && key === recsFor) return false;
+      if (key === recsFor) return false;
       recsFor = key;
       const products: Record<string, CardProduct[]> = {};
       const addons: Record<string, CardProduct | undefined> = {};
       await Promise.all(
-        allBlocks(design).map(async (block) => {
+        // An empty cart only shows the empty blocks: the others load with the first item.
+        (firstProduct ? allBlocks(design) : design.empty).map(async (block) => {
           // One failing request (rate limit, missing product) leaves only its own block empty.
           try {
             if (block.type === "upsell") {
@@ -343,8 +353,10 @@ const app: CartApp = {
           }
         }),
       );
-      ctx.products = products;
-      ctx.addons = addons;
+      // The cart changed meanwhile: a newer request fills the blocks.
+      if (key !== recsFor) return false;
+      ctx.products = { ...ctx.products, ...products };
+      ctx.addons = { ...ctx.addons, ...addons };
       return true;
     }
 
@@ -368,14 +380,14 @@ const app: CartApp = {
         loadLineData(cart),
         loadProducts(cart),
       ]);
-      if (lines) controller.setCart(enrich(controller.cart));
-      else if (products) controller.render();
+      if (lines || products) controller.render();
     }
 
     const controller: DrawerController = attachDrawer({
       mount,
       design,
-      cart: enrich(data.cart),
+      cart: data.cart,
+      enrich,
       ctx,
       ops: api,
       onCart,
@@ -394,19 +406,27 @@ const app: CartApp = {
     });
 
     // Fresh cart first (shown at once), then product data for lines and upsells.
+    let refreshes = 0;
     const refresh = async (onFresh?: () => void) => {
+      const own = ++refreshes;
       try {
         if (linkApply) await linkApply;
-        const seen = writes;
-        const cart = await api.get();
-        if (seen === writes) controller.setCart(enrich(cart));
+        let cart: Cart;
+        let seen: number;
+        let tries = 0;
+        // A drawer change was answered meanwhile: this read may be older, read again.
+        do {
+          seen = writes;
+          cart = await api.get();
+        } while (seen !== writes && ++tries < 3);
+        // Of several refreshes at once, the newest one counts.
+        if (seen === writes && own === refreshes) controller.setCart(cart);
         onFresh?.();
         const [lines, products] = await Promise.all([
           loadLineData(cart),
           loadProducts(cart),
         ]).catch(() => [false, false]);
-        if (lines) controller.setCart(enrich(controller.cart));
-        else if (products) controller.render();
+        if (lines || products) controller.render();
         await applyLinkCode(cart);
       } catch (error) {
         console.warn("[elx-cart] refresh failed", error);

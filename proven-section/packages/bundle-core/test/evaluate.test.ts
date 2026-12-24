@@ -241,6 +241,12 @@ test("bxgy: buy one product, get a different one (gift product) at 50%", () => {
   assert.deepEqual(evaluate(cfg(b), [line("L9", "9", 2, 1000)], NOW), []);
 });
 
+test("bxgy: the item marked as the gift is the free one, also when it costs more", () => {
+  const b: FnBundle = { ...BXGY, x: { bp: ["1"], bn: 1, gp: ["1", "9"], gn: 1, d: { t: "p", v: 100 }, r: false } };
+  const lines = [line("L1", "1", 1, 1000), line("L9", "9", 1, 3000, { _elx_b: BXGY.c, _elx_gift: "1" })];
+  assert.deepEqual(unitsPerLine(evaluate(cfg(b), lines, NOW)), new Map([["L9", 1]]));
+});
+
 test("overlapping bundles on the same line: each unit once, best wins", () => {
   const big: FnBundle = { ...TIERS, c: "BND-BIG", q: [{ n: 2, d: { t: "p", v: 25 } }] };
   const lines = [line("L1", "100", 3, 2000)];

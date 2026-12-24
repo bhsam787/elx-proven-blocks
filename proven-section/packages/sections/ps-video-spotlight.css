@@ -1,0 +1,461 @@
+/* Layout follows the width of the place the section is put in, not the
+   screen (a narrow column on desktop gets the compact layout too). */
+.ps-video {
+  container-type: inline-size;
+}
+.ps-video__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  max-width: var(--ps-max, none);
+  margin-inline: auto;
+}
+.ps-video--portrait .ps-video__inner,
+.ps-video--square .ps-video__inner {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+}
+.ps-video__inner--filled {
+  padding: clamp(18px, 3vw, 36px);
+}
+.ps-video--right .ps-video__media {
+  order: 2;
+}
+.ps-video__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--ps-radius);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  box-shadow: 0 24px 50px -32px rgba(0, 0, 0, 0.55);
+}
+.ps-video--portrait .ps-video__media {
+  aspect-ratio: 4 / 5;
+}
+.ps-video--square .ps-video__media {
+  aspect-ratio: 1;
+}
+.ps-video__media > :is(video, iframe, img),
+.ps-video__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  border: 0;
+  object-fit: cover;
+}
+.ps-video__poster--blank {
+  display: block;
+  background:
+    radial-gradient(60% 50% at 30% 25%, color-mix(in srgb, var(--ps-accent) 30%, transparent), transparent 70%),
+    radial-gradient(50% 45% at 80% 80%, color-mix(in srgb, var(--ps-accent) 22%, transparent), transparent 70%),
+    linear-gradient(160deg, color-mix(in srgb, var(--ps-accent) 14%, #f4f2ee), color-mix(in srgb, var(--ps-accent) 32%, #d9d4cc));
+}
+.ps-video__poster--blank::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.ps-video__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111;
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.4);
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s ease;
+}
+button.ps-video__play {
+  cursor: pointer;
+}
+.ps-video__play::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  animation: ps-video-pulse 2.2s ease-out infinite;
+}
+.ps-video__play svg {
+  width: 26px;
+  height: 26px;
+  margin-left: 3px;
+  fill: currentColor;
+}
+button.ps-video__play:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+@keyframes ps-video-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+.ps-video__copy {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  max-width: 500px;
+}
+.ps-video__eyebrow {
+  color: var(--ps-accent);
+  font-size: 0.78em;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ps-video__heading {
+  font-size: clamp(1.5em, 1.1em + 1.6vw, 2.2em);
+}
+.ps-video__text {
+  font-size: 0.98em;
+  line-height: 1.65;
+}
+.ps-video__text p + p {
+  margin-top: 0.6em;
+}
+.ps-video__points {
+  display: grid;
+  gap: 10px;
+  margin-top: 2px;
+}
+.ps-video__points li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.94em;
+  font-weight: 550;
+}
+.ps-video__points .ps-icon-badge {
+  width: 1.75em;
+  height: 1.75em;
+}
+.ps-video__points .ps-icon {
+  width: 0.95em;
+  height: 0.95em;
+  stroke-width: 2.4;
+}
+.ps-video__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 0.93em;
+  font-weight: 650;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.ps-video__button .ps-icon {
+  width: 1em;
+  height: 1em;
+  color: currentColor;
+}
+.ps-video__button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -12px var(--ps-accent);
+}
+@container (max-width: 749px) {
+  .ps-video__inner,
+  .ps-video--portrait .ps-video__inner,
+  .ps-video--square .ps-video__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ps-video--right .ps-video__media {
+    order: 0;
+  }
+  .ps-video--portrait .ps-video__media {
+    aspect-ratio: 4 / 4.4;
+  }
+  .ps-video__play {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* Design styles (look) */
+/* Text on video: one full-bleed frame, copy over a dark scrim */
+.ps-video--overlay .ps-video__inner,
+.ps-video--portrait.ps-video--overlay .ps-video__inner,
+.ps-video--square.ps-video--overlay .ps-video__inner {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 0;
+}
+.ps-video--overlay .ps-video__media,
+.ps-video--overlay .ps-video__copy,
+.ps-video--overlay .ps-video__inner::before {
+  grid-area: 1 / 1;
+}
+/* The frame keeps its shape via ::before and grows (never widens) when long copy needs room. */
+.ps-video--overlay .ps-video__inner::before {
+  content: "";
+  aspect-ratio: 16 / 9;
+}
+.ps-video--overlay .ps-video__media {
+  align-self: stretch;
+  order: 0;
+  aspect-ratio: auto;
+}
+.ps-video--overlay .ps-video__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.8));
+  pointer-events: none;
+}
+.ps-video--overlay .ps-video__copy {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  padding: clamp(20px, 5cqi, 44px);
+  color: #fff;
+  pointer-events: none;
+}
+.ps-video--overlay .ps-video__copy a {
+  pointer-events: auto;
+}
+.ps-video--overlay .ps-video__eyebrow {
+  justify-self: start;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 0.7em;
+}
+.ps-video--overlay .ps-video__heading,
+.ps-video--overlay .ps-video__text {
+  color: #fff;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+.ps-video--overlay .ps-video__points .ps-icon-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+.ps-video--overlay .ps-video__points .ps-icon {
+  color: #fff;
+}
+.ps-video--overlay .ps-video__play {
+  top: clamp(16px, 4cqi, 28px);
+  right: clamp(16px, 4cqi, 28px);
+  left: auto;
+  z-index: 2;
+  width: 58px;
+  height: 58px;
+  transform: none;
+}
+.ps-video--overlay button.ps-video__play:hover {
+  transform: scale(1.06);
+}
+.ps-video--overlay .ps-video__play svg {
+  width: 22px;
+  height: 22px;
+}
+/* Centered cinema: centered title, wide frame, points in a row below */
+.ps-video--cinema .ps-video__inner,
+.ps-video--portrait.ps-video--cinema .ps-video__inner,
+.ps-video--square.ps-video--cinema .ps-video__inner {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.ps-video--cinema .ps-video__copy {
+  display: contents;
+}
+.ps-video--cinema .ps-video__eyebrow { order: 1; }
+.ps-video--cinema .ps-video__heading { order: 2; max-width: 22em; }
+.ps-video--cinema .ps-video__text { order: 3; max-width: 36em; }
+.ps-video--cinema .ps-video__media {
+  order: 4;
+  width: 100%;
+  max-width: 960px;
+  margin-top: 10px;
+  aspect-ratio: 16 / 9;
+}
+.ps-video--cinema .ps-video__points {
+  order: 5;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 960px;
+  margin-top: 6px;
+}
+/* Five or more points: up to four per row, a short last row centred. */
+@container (min-width: 750px) {
+  .ps-video--cinema .ps-video__points:has(> :nth-child(5)) {
+    --ps-c: 4;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .ps-video--cinema .ps-video__points:has(> :is(:nth-child(5), :nth-child(6), :nth-child(9)):last-child) {
+    --ps-c: 3;
+  }
+  .ps-video--cinema .ps-video__points:has(> :nth-child(5)) > li {
+    box-sizing: border-box;
+    flex: 0 0 calc((100% - (var(--ps-c) - 1) * 10px) / var(--ps-c));
+  }
+}
+.ps-video--cinema .ps-video__points:empty {
+  display: none;
+}
+.ps-video--cinema .ps-video__points li {
+  flex-direction: column;
+  justify-content: start;
+  gap: 8px;
+  padding: 14px 12px;
+  border-top: 2px solid var(--ps-accent);
+  background: var(--ps-softer);
+  border-radius: 0 0 var(--ps-radius) var(--ps-radius);
+  font-size: 0.9em;
+}
+.ps-video--cinema .ps-video__button {
+  order: 6;
+}
+/* Phone reel: a tall phone-framed clip breaking out of a tinted panel */
+.ps-video--reel .ps-video__inner,
+.ps-video--portrait.ps-video--reel .ps-video__inner,
+.ps-video--square.ps-video--reel .ps-video__inner {
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  margin-block: 30px;
+  padding: 0 clamp(20px, 5cqi, 56px);
+  border-radius: calc(var(--ps-radius) + 6px);
+  background: color-mix(in srgb, var(--ps-accent) 9%, var(--ps-bg, #fff));
+}
+.ps-video--right.ps-video--reel .ps-video__inner,
+.ps-video--right.ps-video--portrait.ps-video--reel .ps-video__inner,
+.ps-video--right.ps-video--square.ps-video--reel .ps-video__inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 250px);
+}
+.ps-video--reel .ps-video__media {
+  margin-block: -30px;
+  aspect-ratio: 9 / 16;
+  border: 6px solid color-mix(in srgb, var(--ps-text, #111) 92%, #000);
+  border-radius: calc(var(--ps-radius) + 12px);
+  box-shadow: 0 28px 50px -24px rgba(0, 0, 0, 0.55);
+}
+.ps-video--reel .ps-video__copy {
+  padding-block: 30px;
+}
+.ps-video--reel .ps-video__points {
+  counter-reset: ps-reel;
+}
+.ps-video--reel .ps-video__points li {
+  counter-increment: ps-reel;
+}
+.ps-video--reel .ps-video__points .ps-icon-badge {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 0.8em;
+  font-weight: 700;
+}
+.ps-video--reel .ps-video__points .ps-icon-badge::before {
+  content: counter(ps-reel);
+}
+.ps-video--reel .ps-video__points .ps-icon {
+  display: none;
+}
+.ps-video--reel .ps-video__play {
+  width: 56px;
+  height: 56px;
+}
+@container (max-width: 749px) {
+  .ps-video--overlay .ps-video__inner::before {
+    aspect-ratio: 4 / 5;
+  }
+  .ps-video--cinema .ps-video__points li {
+    flex-direction: row;
+    text-align: start;
+  }
+  .ps-video--reel .ps-video__inner,
+  .ps-video--portrait.ps-video--reel .ps-video__inner,
+  .ps-video--square.ps-video--reel .ps-video__inner,
+  .ps-video--right.ps-video--reel .ps-video__inner,
+  .ps-video--right.ps-video--portrait.ps-video--reel .ps-video__inner,
+  .ps-video--right.ps-video--square.ps-video--reel .ps-video__inner {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0;
+    margin-top: 0;
+    padding-top: 22px;
+  }
+  .ps-video--reel .ps-video__media {
+    width: min(62%, 240px);
+    margin-block: 0;
+  }
+  .ps-video--reel .ps-video__copy {
+    justify-self: stretch;
+    padding-block: 22px 26px;
+  }
+}
+/* Video shape inside the designs (landscape = the design's own frame). */
+.ps-video--portrait.ps-video--overlay .ps-video__inner {
+  max-width: min(var(--ps-max, 100%), 560px);
+}
+.ps-video--square.ps-video--overlay .ps-video__inner {
+  max-width: min(var(--ps-max, 100%), 720px);
+}
+.ps-video--portrait.ps-video--overlay .ps-video__inner::before {
+  aspect-ratio: 4 / 5;
+}
+.ps-video--square.ps-video--overlay .ps-video__inner::before {
+  aspect-ratio: 1;
+}
+.ps-video--portrait.ps-video--cinema .ps-video__media {
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+}
+.ps-video--square.ps-video--cinema .ps-video__media {
+  max-width: 560px;
+  aspect-ratio: 1;
+}
+/* No video, link or cover image on the storefront: copy only, full width. */
+.ps-video.ps-video--nomedia .ps-video__inner {
+  grid-template-columns: minmax(0, 1fr);
+  margin-block: 0;
+  padding-block: clamp(18px, 3vw, 30px);
+}
+.ps-video--nomedia .ps-video__inner::before {
+  content: none;
+}
+.ps-video--nomedia.ps-video--overlay .ps-video__copy,
+.ps-video--nomedia.ps-video--overlay :is(.ps-video__heading, .ps-video__text) {
+  color: inherit;
+  text-shadow: none;
+}
+.ps-video--nomedia.ps-video--overlay .ps-video__points :is(.ps-icon-badge, .ps-icon) {
+  background: var(--ps-soft);
+  color: var(--ps-accent);
+}
+/* "No icon" bullets (outside the numbered Reel look). */
+.ps-video:not(.ps-video--reel) .ps-video__points .ps-icon-badge:empty,
+.ps-video--n-icon .ps-video__points .ps-icon-badge:empty {
+  display: none;
+}
+/* Reel look with "Bullet markers: Bullet icon". */
+.ps-video--reel.ps-video--n-icon .ps-video__points .ps-icon-badge::before {
+  content: none;
+}
+.ps-video--reel.ps-video--n-icon .ps-video__points .ps-icon {
+  display: block;
+  color: inherit;
+}

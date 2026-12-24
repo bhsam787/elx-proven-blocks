@@ -1,66 +1,9 @@
-(() => {
-  // Loaded once per page, even when several blocks of this type add the script.
-  const loaded = (window.__psLoaded = window.__psLoaded || {});
-  if (loaded["stock-urgency"]) return;
-  loaded["stock-urgency"] = 1;
-  const escape = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-
-  function variantId() {
-    if (window.PS?.variantId) return window.PS.variantId();
-    const url = new URL(window.location.href).searchParams.get("variant");
-    const input = document.querySelector('form[action*="/cart/add"] [name="id"]');
-    return (input && input.value) || url || null;
-  }
-
-  function update(root) {
-    let data = {};
-    try {
-      data = JSON.parse(root.querySelector("[data-ps-stock-data]")?.textContent || "{}");
-    } catch (error) {
-      return;
-    }
-    const threshold = Number(root.dataset.threshold || 10);
-    const id = variantId();
-    let variant = id && data[id];
-    // Editor preview "Show:": low stock, or plenty in stock (the generic line, or nothing).
-    const state = window.PS_PREVIEW_DATA && window.PS_PREVIEW_STATE;
-    if (state === "low") variant = { t: true, q: Math.max(1, Math.min(3, threshold)) };
-    if (state === "plenty") variant = { t: true, q: threshold + 20 };
-    if (!variant) return;
-    const low = variant.t && variant.q > 0 && variant.q <= threshold;
-    root.dataset.state = low ? "low" : root.dataset.fallback === "generic" ? "generic" : "hidden";
-    // Preview of "plenty" with the nudge hidden: a note instead of a blank frame.
-    if (state === "plenty" && root.dataset.state === "hidden") {
-      root.dataset.state = "generic";
-      const line = root.querySelector(".ps-stock__generic span");
-      if (line) line.textContent = "(Hidden while stock isn't low. Pick a general line under “When stock is higher” to show one.)";
-    }
-    if (!low) return;
-    const text = root.querySelector(".ps-stock__low");
-    if (text?.dataset.template) {
-      text.innerHTML = escape(text.dataset.template).split("{count}").join(`<strong data-ps-stock-count>${variant.q}</strong>`);
-    }
-    const bar = root.querySelector(".ps-stock__bar span");
-    if (bar) bar.style.width = `${Math.min(100, Math.max(8, Math.round((variant.q / threshold) * 100)))}%`;
-  }
-
-  const updateAll = () => document.querySelectorAll("[data-ps-stock]").forEach(update);
-  // Themes update the variant input right after the picker changes.
-  const later = () => setTimeout(updateAll, 80);
-
-  function init() {
-    updateAll();
-    if (document.documentElement.dataset.psStockBound) return;
-    document.documentElement.dataset.psStockBound = "1";
-    document.addEventListener("change", (event) => {
-      if (event.target.closest?.('form[action*="/cart/add"], variant-selects, variant-radios, [data-variant-picker]')) later();
-    });
-    document.addEventListener("variant:change", later);
-    window.addEventListener("popstate", later);
-    // Themes that only write ?variant= (history.replaceState).
-    window.PS?.onVariant?.(later);
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
-  document.addEventListener("shopify:section:load", init);
-})();
+(()=>{const c=(s,t,e)=>e.or(s,t)==="none"?"":e.icon(e.or(s,t)),i=(s,t,e)=>e.esc(s).split("{count}").join(`<strong data-ps-stock-count>${t}</strong>`),p=s=>s.fallback==="generic"?"generic":"hidden";(window.PSQ=window.PSQ||[]).push(["stock-urgency",{cls:({s},t)=>`ps-stock ps-stock--${s.layout} ps-stock--${t.or(s.look,"classic")}`,attrs:(s,t)=>({"data-threshold":s.s.threshold,"data-fallback":s.s.fallback,"data-state":t.live(s)[2]||p(s.s)}),html(s,t){const{s:e}=s,[o=0,n=8]=t.live(s);return`<div class="ps-stock__box ps-surface${e.show_border?" ps-surface--bordered":""}">
+          <p class="ps-stock__line" role="status">
+            ${e.show_dot?'<span class="ps-stock__dot" aria-hidden="true"></span>':""}
+            <span class="ps-stock__low" data-template="${t.esc(e.message)}">${i(e.message,o,t)}</span>
+            <span class="ps-stock__generic">${c(e.generic_icon,"fire",t)}<span>${e.generic_message??""}</span></span>
+          </p>
+          ${e.show_bar?`<div class="ps-stock__bar" aria-hidden="true"><span style="width: ${n}%"></span></div>`:""}
+          ${e.show_reserve_note&&t.has(e.reserve_note)?`<p class="ps-stock__note ps-muted">${c(e.note_icon,"clock",t)}<span>${e.reserve_note}</span></p>`:""}
+        </div>`},mount(s,{s:t,ctx:e},o){const n=Number(t.threshold||10),r=([a,_])=>{const l=_&&a>0&&a<=n;if(s.dataset.state=l?"low":p(t),!l)return;s.querySelector(".ps-stock__low").innerHTML=i(t.message,a,o);const h=s.querySelector(".ps-stock__bar span");h&&(h.style.width=`${Math.min(100,Math.max(8,Math.round(a/n*100)))}%`)};if(o.previewState==="low")return r([Math.max(1,Math.min(3,n)),!0]);if(o.previewState==="plenty"){if(r([n+20,!0]),s.dataset.state!=="hidden")return;s.dataset.state="generic",s.querySelector(".ps-stock__generic span").textContent="(Hidden while stock isn't low. Pick a general line under \u201CWhen stock is higher\u201D to show one.)";return}const d=a=>e.stock?.[a]&&r(e.stock[a]);o.onVariantChange(d),o.variantId()!==e.product?.variant&&d(o.variantId())}}])})();

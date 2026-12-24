@@ -116,9 +116,9 @@ export function CanvasStage({
   const height = Math.max(24, block.height);
 
   const entries = useMemo(() => flattenLayers(block), [block]);
-  // Locked layers (and everything in a locked frame) can't be picked on the canvas.
+  // Locked and hidden layers (and everything inside them) can't be picked on the canvas.
   const pickable = useMemo(() => {
-    const locked = new Set(entries.filter((entry) => entry.element.locked).map((entry) => entry.element.id));
+    const locked = new Set(entries.filter((entry) => entry.element.locked || entry.element.hidden).map((entry) => entry.element.id));
     return entries.filter((entry) => !locked.has(entry.element.id) && !entry.ancestors.some((id) => locked.has(id)));
   }, [entries]);
   const entryOf = (id: string | null) => (id ? entries.find((entry) => entry.element.id === id) : undefined);

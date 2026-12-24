@@ -4,7 +4,7 @@ import { isRouteErrorResponse, Link, useLoaderData, useNavigation, useRouteError
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { activePlan } from "../services/plan-state.server";
 import { authenticate } from "../shopify.server";
-import { shopWithWidgets } from "../services/shop-data.server";
+import prisma from "../db.server";
 import {
   getAnalyticsSummary,
   getBeforeAfter,
@@ -14,15 +14,17 @@ import {
   type AnalyticsSummary,
   type BeforeAfter,
   type Range,
+  sampleDeviceReport,
   type WidgetStats,
 } from "../services/analytics.server";
-import { sampleDeviceReport } from "../services/analytics.server";
 import { sectionDevices } from "../services/device-stats.server";
 import { NO_DEVICES, deviceFilterOf, type DeviceReport } from "../utils/device";
 import { DeviceCard, DevicePicker, RangePicker } from "../components/DeviceReport";
 import { findSection } from "../sections/catalog";
+import { linkKeeping } from "../utils/analytics";
 import { Icon } from "../components/Icon";
 import {
+  CLASSIC,
   GLOSSARY,
   Kpi,
   RANGES,
@@ -39,17 +41,16 @@ import {
   verdictOf,
 } from "../components/analytics-ui-classic";
 
-/** Old-main look: scopes p-analytics-classic.css (s-page types have no className). */
-const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
-
 /** One section's full story: funnel, daily chart, before vs after. */
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
-  const widget = shop.widgets.find((w) => w.id === params.widgetId);
+  const widget = await prisma.widget.findFirst({
+    where: { id: params.widgetId ?? "", shop: { shop: session.shop } },
+    select: { id: true, shopId: true, code: true, name: true, type: true },
+  });
   if (!widget) throw new Response("Section not found", { status: 404 });
   const search = new URL(request.url).searchParams;
-  const { limits } = await activePlan(shop.id);
+  const { limits } = await activePlan(widget.shopId);
   const range: Range = rangeFor(search.get("range"), limits.analyticsDays);
   const device = limits.deviceReport ? deviceFilterOf(search.get("device")) : "all";
   const section = findSection(widget.type);
@@ -62,33 +63,34 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     icon: section?.icon ?? "layers",
   };
 
-  let summary: AnalyticsSummary | null = null;
-  try {
-    summary = await getAnalyticsSummary(shop.id, range, device);
-  } catch (error) {
-    console.error(`Section analytics failed for ${session.shop}`, error);
-  }
   // Example data is on by default (for now); ?example=0 shows the real numbers.
   const example = search.get("example") !== "0";
-  let beforeAfter: BeforeAfter | null = null;
+  let summary: AnalyticsSummary | null;
+  let beforeAfter: BeforeAfter | null;
+  let devices: DeviceReport | null = NO_DEVICES;
   if (example) {
     summary = sampleAnalyticsSummary(range, [info], device);
     beforeAfter = sampleBeforeAfter(widget.code, summary.widgets[0]?.firstSeen);
-  } else if (summary) {
-    beforeAfter = await getBeforeAfter(shop.id, widget.code, device).catch(() => null);
+    if (limits.deviceReport) devices = sampleDeviceReport(range, [info]);
+  } else {
+    const days = RANGES.find((item) => item.id === range)?.days ?? 30;
+    [summary, beforeAfter, devices] = await Promise.all([
+      getAnalyticsSummary(widget.shopId, range, device).catch((error) => {
+        console.error(`Section analytics failed for ${session.shop}`, error);
+        return null;
+      }),
+      getBeforeAfter(widget.shopId, widget.code, device).catch(() => null),
+      limits.deviceReport ? sectionDevices(widget.shopId, days, widget.code).catch(() => null) : NO_DEVICES,
+    ]);
   }
   const stats = summary?.widgets.find((w) => w.id === widget.id) ?? null;
-  const devices: DeviceReport | null = !limits.deviceReport
-    ? NO_DEVICES
-    : example
-    ? sampleDeviceReport(range, [info])
-    : await sectionDevices(shop.id, RANGES.find((item) => item.id === range)?.days ?? 30, widget.code).catch(() => null);
   return {
     range,
     example,
     info,
     stats,
-    summary,
+    // Only what the page shows: not the other sections' numbers.
+    summary: summary && { currency: summary.currency, store: summary.store, from: summary.from },
     beforeAfter,
     device,
     devices,
@@ -102,12 +104,7 @@ export default function SectionAnalytics() {
   const [params] = useSearchParams();
   const loading = navigation.state === "loading";
   const days = RANGES.find((item) => item.id === range)?.days ?? 30;
-  const href = (next: Record<string, string | null>) => {
-    const search = new URLSearchParams(params);
-    Object.entries(next).forEach(([key, value]) => (value === null ? search.delete(key) : search.set(key, value)));
-    const query = search.toString();
-    return `/app/analytics/${info.id}${query ? `?${query}` : ""}`;
-  };
+  const href = (next: Record<string, string | null>) => linkKeeping(`/app/analytics/${info.id}`, params, ["range", "device", "example"], next);
 
   return (
     <s-page {...CLASSIC} heading={info.name} inlineSize="large">
@@ -131,8 +128,8 @@ export default function SectionAnalytics() {
             </div>
           </div>
           <div className="pv-an-bar__tools">
-          <DevicePicker device={device} href={href} />
-          <RangePicker range={range} href={href} />
+            <DevicePicker device={device} href={href} />
+            <RangePicker range={range} href={href} />
           </div>
         </div>
 
@@ -176,7 +173,7 @@ function Detail({
   devices,
 }: {
   stats: WidgetStats;
-  summary: AnalyticsSummary;
+  summary: Pick<AnalyticsSummary, "currency" | "store">;
   beforeAfter: BeforeAfter | null;
   days: number;
   isTop: boolean;
@@ -223,7 +220,7 @@ function Detail({
           hint={m.times !== null ? `${timesLabel(m.times)} as often as shoppers without ELX` : "Share of viewers who ordered"}
           tip={GLOSSARY.conversion}
           value={(m.conversion ?? 0) * 100}
-          previous={p.views ? (p.orders / p.views) * 100 : 0}
+          previous={p.views ? Math.min(1, p.orders / p.views) * 100 : 0}
           format={(n) => `${n.toFixed(1)}%`}
           days={days}
           icon="cart"
@@ -310,7 +307,8 @@ function Funnel({ stats }: { stats: WidgetStats }) {
       </h3>
       <ol>
         {steps.map((step, index) => {
-          const share = step.value / top;
+          // Orders and adds can belong to a view from before the period.
+          const share = Math.min(1, step.value / top);
           return (
             <li key={step.label}>
               <span className="pv-an-funnel__label">

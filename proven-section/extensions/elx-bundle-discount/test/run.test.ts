@@ -60,6 +60,15 @@ test("realistic cart: every line discounted at most once", () => {
   assert.ok(seen.size > 3);
 });
 
+test("a fixed amount reaches checkout to the cent", () => {
+  const input = fixture("mixed");
+  input.cart.lines = input.cart.lines.slice(2);
+  input.cart.lines[0].cost.amountPerQuantity.amount = "33.33";
+  const out = cartLinesDiscountsGenerateRun(input);
+  // 2 × (33.33 + 20.00) for 2 × 40.00.
+  assert.deepEqual(out.operations[0].productDiscountsAdd.candidates[0].value, { fixedAmount: { amount: "26.66", appliesToEachItem: false } });
+});
+
 /* Section offers (free gift progress, second-item offer): FnConfig.o. */
 type Candidate = { message: string; targets: { cartLine: { id: string; quantity: number } }[]; value: unknown };
 const candidatesOf = (input: unknown): Candidate[] =>

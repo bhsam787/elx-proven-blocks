@@ -8,3 +8,12 @@ node_modules/
 
 # Office lock files
 ~$*
+
+# Test leftovers: screenshots, temporary check scripts, reports
+/*.png
+/proven-section/*.png
+/proven-section/*.html
+/proven-section/app/zz-*
+*.trace.zip
+test-results/
+playwright-report/

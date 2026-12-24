@@ -25,39 +25,54 @@ import { BundleStatus } from "../bundles/StatusCard";
 import { bundleBlockPlacement } from "../services/theme-placement.server";
 import { ElxBot } from "../components/ElxBot";
 import { Ago } from "../cart/Ago";
-import { Segmented } from "../widgets/SettingsForm";
+import { Segmented } from "../widgets/polaris";
 import { scrollToEl } from "../utils/scroll";
 import { PlanNote } from "../components/Plan";
+import { rememberPage } from "../utils/pageMemory";
+import { useSettled } from "../utils/useSettled";
+import { StatusWait } from "../components/StatusWait";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
   const shopId = await shopIdOf(session.shop);
-  const [bundles, setup, pool, reach, placement] = await Promise.all([
+  const reaching = liveReach(admin, shopId).catch((error) => {
+    console.error(`Bundle overlaps failed for ${session.shop}`, error);
+    return [];
+  });
+  const placing = bundleBlockPlacement(admin);
+  // What Shopify has to tell us (discount, live theme, overlaps) is slow: the page doesn't wait for it.
+  const status = Promise.all([
+    bundleSetupStatus(admin, session.shop).catch(() => ({ scope: false, discount: "error" as const, message: "Couldn't check the discount." })),
+    placing,
+    // Needs the two reads above, not the slower rest.
+    Promise.all([reaching, placing]).then(([live, block]) =>
+      block.placed === false ? null : productPageUrl(admin, session.shop, live.flatMap((one) => one.pages), block.file),
+    ),
+  ])
+    .then(([setup, placement, productUrl]) => ({ setup, placement, viewUrl: productUrl || `https://${session.shop}/collections/all` }))
+    .catch((error) => {
+      console.error(`Bundle status failed for ${session.shop}`, error);
+      return null;
+    });
+  const [bundles, pool] = await Promise.all([
     listBundles(shopId).catch((error) => {
       console.error(`Bundles list failed for ${session.shop}`, error);
       return null;
     }),
-    bundleSetupStatus(admin, session.shop).catch(() => ({ scope: false, discount: "error" as const, message: "Couldn't check the discount." })),
     previewPool(admin, session.shop),
-    liveReach(admin, shopId).catch((error) => {
-      console.error(`Bundle overlaps failed for ${session.shop}`, error);
-      return [];
-    }),
-    bundleBlockPlacement(admin),
   ]);
   return {
     bundles,
-    overlaps: overlapsOf(reach),
-    placement,
-    viewUrl:
-      (placement.placed !== false && (await productPageUrl(admin, session.shop, reach.flatMap((one) => one.pages), placement.file))) || `https://${session.shop}/collections/all`,
-    setup,
+    status,
+    overlaps: reaching.then(overlapsOf),
     pool,
     templates: bundleTemplates(),
     blockUrl: blockDeepLink(session.shop, process.env.SHOPIFY_API_KEY || ""),
     shop: session.shop,
   };
 };
+
+export const clientLoader = rememberPage;
 
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -125,7 +140,7 @@ function Sparkle({ className }: { className: string }) {
 
 function BundlesTable({ rows, overlaps, currency, moneyFormat, onAction, onDelete }: {
   rows: Row[];
-  overlaps: Data["overlaps"];
+  overlaps: Awaited<Data["overlaps"]>;
   currency: string;
   moneyFormat: string;
   onAction: (intent: string, id: string) => void;
@@ -339,6 +354,9 @@ function TemplateCard({ template, data, busy, disabled, onPreview, onUse }: {
 
 export default function BundlesHome() {
   const data = useLoaderData<typeof loader>();
+  const { value: status, pending: checking } = useSettled(data.status);
+  const { value: overlaps } = useSettled(data.overlaps);
+  const active = data.bundles?.filter((row) => row.status === "active").length ?? 0;
   const fetcher = useFetcher<typeof action>();
   const create = useFetcher<typeof action>();
   const navigation = useNavigation();
@@ -423,18 +441,20 @@ export default function BundlesHome() {
         </section>
 
         <PlanNote allows={(limits) => limits.liveBundles > 0} heading={(name) => `Live bundles start on ${name}`}>
-            Build and preview any bundle here and save it. To sell it on your store with the discount at checkout, upgrade.
-          </PlanNote>
-        {data.bundles && (
+          Build and preview any bundle here and save it. To sell it on your store with the discount at checkout, upgrade.
+        </PlanNote>
+        {status && (
           <BundleStatus
-            setup={data.setup}
-            active={data.bundles.filter((row) => row.status === "active").length}
-            placed={data.placement.placed}
-            themeName={data.placement.themeName}
+            setup={status.setup}
+            active={active}
+            placed={status.placement.placed}
+            themeName={status.placement.themeName}
             blockUrl={data.blockUrl}
-            viewUrl={data.viewUrl}
+            viewUrl={status.viewUrl}
+            looking={checking}
           />
         )}
+        {active > 0 && status === undefined && <StatusWait icon="package" />}
 
         {data.bundles === null ? (
           <s-banner tone="warning" heading="Your bundles couldn't load">
@@ -443,8 +463,8 @@ export default function BundlesHome() {
         ) : (
           data.bundles.length > 0 && (
             <BundlesTable
-            overlaps={data.overlaps}
               rows={data.bundles}
+              overlaps={overlaps ?? {}}
               currency={data.pool.currency}
               moneyFormat={data.pool.moneyFormat}
               onAction={act}
@@ -471,7 +491,7 @@ export default function BundlesHome() {
                     type="button"
                     className="chm-filter"
                     aria-pressed={filter === item.key}
-                    onClick={() => setFilter((now) => (now === item.key && item.key !== "all" ? "all" : item.key))}
+                    onClick={() => setFilter(item.key)}
                   >
                     {item.label}
                     <span className="chm-filter__count">{item.count}</span>

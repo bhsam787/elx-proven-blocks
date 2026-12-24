@@ -23,10 +23,10 @@ export function AnalyticsTab({ bundleId, stats, failed, format, published }: {
           <s-text color="subdued">Loading…</s-text>
         ) : (
           <KpiGrid columns={4}>
-            <Kpi label="Views" hint="Shoppers who saw it" value={totals.views} format={count} days={GLANCE_DAYS} />
-            <Kpi label="Added to cart" hint="Shoppers who added it" value={totals.adds} format={count} days={GLANCE_DAYS} />
-            <Kpi label="Orders" hint="With the bundle in them" value={totals.orders} format={count} days={GLANCE_DAYS} />
-            <Kpi label="Revenue" hint="Paid for the bundle" value={totals.revenue} format={format} days={GLANCE_DAYS} />
+            <Kpi label="Views" hint="Shoppers who saw it" value={totals.views} format={count} />
+            <Kpi label="Added to cart" hint="Shoppers who added it" value={totals.adds} format={count} />
+            <Kpi label="Orders" hint="With the bundle in them" value={totals.orders} format={count} />
+            <Kpi label="Revenue" hint="Paid for the bundle" value={totals.revenue} format={format} />
           </KpiGrid>
         )}
         <s-paragraph color="subdued">The shopper journey, daily chart and other periods are in Analytics, next to your other bundles.</s-paragraph>

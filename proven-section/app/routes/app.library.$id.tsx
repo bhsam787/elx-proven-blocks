@@ -1,17 +1,10 @@
 /* Single section page: the classic (pre-Polaris) layout from the `old-main` branch, restored 2026-12-19 at the user's request. */
 import { useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
-import {
-  Form,
-  Link,
-  redirect,
-  useLoaderData,
-  useNavigation,
-} from "react-router";
+import { Link, redirect, useLoaderData } from "react-router";
 import { authenticate } from "../shopify.server";
-import { shopWithWidgets } from "../services/shop-data.server";
 import { sectionPreview, showcaseContext } from "../services/preview.server";
-import { createWidget, publishWidgets } from "../services/widgets.server";
+import { addSection } from "../sections/actions.server";
 import { findSection, goalLabel, isPopular, isRetired } from "../sections/catalog";
 import { pagesText } from "../sections/pages";
 import {
@@ -20,6 +13,7 @@ import {
 } from "../sections/proof";
 import { loadProof } from "../services/store-proof.server";
 import {
+  AddToMyStore,
   ClassicEarlyEvidenceChip as EarlyEvidenceChip,
   ClassicProofPanel as ProofPanel,
   ClassicTrendingChip as TrendingChip,
@@ -32,12 +26,12 @@ import { DraftStep } from "../components/Plan";
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const section = findSection(params.id ?? "");
   if (!section) throw new Response("Not found", { status: 404 });
-  if (isPopular(section)) throw redirect(`/app/popular/${section.id}`);
+  // Shopify's redirect keeps the embed parameters: with a plain one, opening such a link directly lost the login.
+  const { redirect: go } = await authenticate.admin(request);
+  if (isPopular(section)) throw go(`/app/popular/${section.id}`);
   // Retired (Bundle picker): Bundles replaces it, so its old page goes there.
-  if (isRetired(section.id)) throw redirect("/app/bundles");
-  const { session } = await authenticate.admin(request);
-  const [shop, proven] = await Promise.all([shopWithWidgets(session.shop), loadProof()]);
-  const context = showcaseContext();
+  if (isRetired(section.id)) throw go("/app/bundles");
+  const proven = await loadProof();
   const entries = proven.libraryEntries();
   const entry = entries.find((item) => item.id === section.id)!;
   const related = entries
@@ -53,14 +47,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     section,
     trending: entry.trending,
     proof: entry.proof,
-    preview: await sectionPreview(section.id, context, { interactive: true }),
-    widgets: shop.widgets
-      .filter((widget) => widget.type === section.id)
-      .map((widget) => ({
-        id: widget.id,
-        name: widget.name,
-        code: widget.code,
-      })),
+    preview: await sectionPreview(section.id, showcaseContext(), { interactive: true }),
     related,
   };
 };
@@ -70,23 +57,12 @@ export const action = async ({ request, params }: ActionFunctionArgs) => {
   if (!section) throw new Response("Not found", { status: 404 });
   if (isRetired(section.id)) throw redirect("/app/bundles");
   const { admin, session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
-  const widget = await createWidget(shop.id, section.id);
-  try {
-    await publishWidgets(admin, shop.id);
-  } catch (error) {
-    // The editor saves again; the widget itself is safe in the database.
-    console.error(`Publish after create failed for ${session.shop}`, error);
-  }
-  return redirect(`/app/widgets/${widget.id}?new=1`);
+  return redirect(await addSection(admin, session.shop, section.id));
 };
 
 export default function SectionDetail() {
   const { section, trending, proof, preview, related } =
     useLoaderData<typeof loader>();
-  const navigation = useNavigation();
-  const creating =
-    navigation.state !== "idle" && navigation.formMethod === "POST";
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const early = isEarlyEvidence(proof);
 
@@ -112,20 +88,7 @@ export default function SectionDetail() {
                 <h2 className="pv-intro__title">{section.tagline}</h2>
                 <p className="pv-intro__pitch">{section.pitch}</p>
                 <div className="pv-hero__actions">
-                  <Form method="post">
-                    <s-button
-                      variant="primary"
-                      icon="wand"
-                      loading={creating || undefined}
-                      onClick={(event) =>
-                        (event.currentTarget as HTMLElement)
-                          .closest("form")
-                          ?.requestSubmit()
-                      }
-                    >
-                      Add to my store
-                    </s-button>
-                  </Form>
+                  <AddToMyStore />
                 </div>
                 <div className="pv-intro__bot">
                   <ElxBotTip
@@ -175,6 +138,7 @@ export default function SectionDetail() {
                     <button
                       type="button"
                       className={device === "desktop" ? "is-on" : ""}
+                      aria-pressed={device === "desktop"}
                       onClick={() => setDevice("desktop")}
                     >
                       <Icon name="desktop" size={15} /> Desktop
@@ -182,6 +146,7 @@ export default function SectionDetail() {
                     <button
                       type="button"
                       className={device === "mobile" ? "is-on" : ""}
+                      aria-pressed={device === "mobile"}
                       onClick={() => setDevice("mobile")}
                     >
                       <Icon name="phone" size={15} /> Mobile
@@ -283,20 +248,7 @@ export default function SectionDetail() {
                     ELX Proven Section block and save
                   </li>
                 </ol>
-                <Form method="post">
-                  <s-button
-                    variant="primary"
-                    inlineSize="fill"
-                    loading={creating || undefined}
-                    onClick={(event) =>
-                      (event.currentTarget as HTMLElement)
-                        .closest("form")
-                        ?.requestSubmit()
-                    }
-                  >
-                    Add to my store
-                  </s-button>
-                </Form>
+                <AddToMyStore fill />
               </section>
               {proof.industries.length > 0 && (
                 <section className="pv-panel">

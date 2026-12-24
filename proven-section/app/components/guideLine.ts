@@ -1,4 +1,4 @@
-import type { SettingDef, Settings } from "../widgets/registry";
+import type { SettingDef } from "../widgets/settingDefs";
 import type { GuideLine, GuideValue } from "./ElxGuide";
 
 const COLOR = /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
@@ -70,5 +70,3 @@ export function lineForSetting(
 export function lineFor(text: string, caption?: string, pose: GuideLine["pose"] = "celebrate"): GuideLine {
   return { id: nextId++, text, caption, pose };
 }
-
-export type { Settings };

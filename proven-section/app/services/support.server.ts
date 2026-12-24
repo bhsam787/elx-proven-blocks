@@ -16,9 +16,6 @@ import nodemailer from "nodemailer";
 import prisma from "../db.server";
 import { SUPPORT_TOPICS } from "./support-topics";
 
-export { SUPPORT_TOPICS };
-
-
 export interface SupportInput {
   shop: string;
   shopId: string;

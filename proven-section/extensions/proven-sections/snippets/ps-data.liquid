@@ -1,0 +1,18 @@
+{%- comment -%} Extra data in ctx for the few types that need it (JSON, starts with a comma) {%- endcomment -%}
+{%- case t -%}
+{%- when 'stock-urgency' -%}{%- comment -%} { variant id: [in stock, tracked] }. Only here: it makes stock numbers public {%- endcomment -%}
+,"stock":{ {%- for v in product.variants -%}{%- unless forloop.first -%},{%- endunless -%}"{{ v.id }}":[{{ v.inventory_quantity | default: 0 }},{% if v.inventory_management == 'shopify' %}true{% else %}false{% endif %}]{%- endfor -%} }
+{%- when 'sticky-atc' -%}
+,"only_default":{{ product.has_only_default_variant | json }},"thumb":{% if product.featured_image %}{{ product.featured_image | image_url: width: 120 | json }}{% else %}null{% endif %}
+{%- when 'product-spotlight' -%}{%- comment -%} The picked product, as /products/<handle>.js has it {%- endcomment -%}
+{%- assign y = all_products[s.product] -%}
+{%- if y.id -%}
+,"pick":{"title":{{ y.title | json }},"url":{{ y.url | json }},"description":{{ y.description | replace: '<', ' <' | strip_html | truncate: 400 | json }},"options":{{ y.options | json }},"images":[
+{%- for i in y.images -%}{%- unless forloop.first -%},{%- endunless -%}{{ i | image_url: width: 1000 | json }}{%- endfor -%}
+],"variants":[
+{%- for v in y.variants -%}{%- unless forloop.first -%},{%- endunless -%}
+{"id":{{ v.id }},"price":{{ v.price | json }},"compare_at_price":{{ v.compare_at_price | json }},"available":{{ v.available | json }},"option1":{{ v.option1 | json }},"option2":{{ v.option2 | json }},"option3":{{ v.option3 | json }},"featured_image":{% if v.featured_image %}{{ v.featured_image | image_url: width: 1000 | json }}{% else %}null{% endif %} }
+{%- endfor -%}
+]}
+{%- endif -%}
+{%- endcase -%}

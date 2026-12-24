@@ -135,13 +135,13 @@ export interface BundleRules {
   endsAt?: string;
 }
 
-/** The look of the widget. Blank = theme-like default. */
 /** Per-part styles: values are plain strings, numbers or booleans (see app/widgets/design.ts). */
 export interface BundleStyle {
   root?: Record<string, unknown>;
   parts?: Record<string, Record<string, unknown>>;
 }
 
+/** The look of the widget. Blank = theme-like default. */
 export interface BundleDesign {
   layout: "cards" | "list" | "grid" | "compact";
   accent?: string;
@@ -294,8 +294,8 @@ export interface FnBundle {
   /** ISO dates. */
   from?: string;
   to?: string;
-  /** Test variants: variant id -> overrides of q / d / x. */
-  tv?: Record<string, Partial<Pick<FnBundle, "q" | "d" | "x">>>;
+  /** Test variants: variant id -> overrides of q / d / x / i. */
+  tv?: Record<string, Partial<Pick<FnBundle, "q" | "d" | "x" | "i">>>;
   /** Discount message at checkout ("Bundle · Duo −20%"). */
   m: string;
 }

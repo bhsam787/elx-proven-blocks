@@ -339,7 +339,7 @@
 }
 
 /* Layout picker: a live, scaled-down preview of this bundle in each layout
-   (like the section editor's Layout card); the drawn pictures are the fallback. */
+   (like the section editor's Layout card). */
 .pvb-layouts {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
@@ -360,12 +360,6 @@
 }
 .pvb-layout:hover {
   border-color: #b5b5b5;
-}
-.pvb-layout > svg {
-  justify-self: center;
-  width: 80px;
-  height: 48px;
-  margin: 12px 0 0;
 }
 .pvb-layout[aria-checked="true"] {
   border-color: #303030;
@@ -580,10 +574,6 @@
   padding: 12px;
   background: #fff;
 }
-
-/* Funnel. */
-/* Cart simulator. */
-
 
 /* Bundle CSS studio: the product page with the bundle, beside the code. */
 .pvb-css {

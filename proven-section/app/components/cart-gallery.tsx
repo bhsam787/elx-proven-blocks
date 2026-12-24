@@ -78,15 +78,6 @@ export function headlineProof(item: Pick<TemplateItem, "proven">) {
   return proof.industry ? `${proof.lift} · ${proof.industry}` : proof.lift;
 }
 
-/** First sentence of the tagline, kept short. */
-export function oneLine(tagline: string, max = 46) {
-  const first = tagline.split(/(?<=[.!?])\s|:\s/)[0].replace(/[.:]$/, "");
-  if (first.length <= max) return first;
-  const cut = first.slice(0, max);
-  const clause = cut.lastIndexOf(", ");
-  return clause > 12 ? cut.slice(0, clause) : `${cut.replace(/[\s,]+\S*$/, "")}…`;
-}
-
 export const firstVertical = (vertical: string) => vertical.split(/\s*[·(]\s*/)[0].trim();
 
 // ---------------------------------------------------------------------------

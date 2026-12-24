@@ -1,0 +1,411 @@
+/* Spec Meters: labelled 5-step scales (segments, slider, dots or drops) and
+   key-fact chips. Rows stack on narrow columns. */
+.ps-mtr {
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.ps-mtr__wrap {
+  display: grid;
+  gap: 14px;
+}
+.ps-mtr__wrap.ps-surface--bordered,
+.ps-mtr[style*="--ps-bg"] .ps-mtr__wrap {
+  padding: 16px 18px;
+}
+.ps-mtr__heading {
+  font-size: 1.05em;
+}
+.ps-mtr__list {
+  display: grid;
+  gap: 14px;
+  max-width: 640px;
+}
+/* Dots and drops keep their own size: no end labels under them. */
+.ps-mtr--dots .ps-mtr__ends,
+.ps-mtr--drops .ps-mtr__ends {
+  display: none;
+}
+.ps-mtr__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label word"
+    "scale scale"
+    "ends ends";
+  align-items: center;
+  gap: 6px 14px;
+}
+.ps-mtr__label {
+  grid-area: label;
+  min-width: 0;
+  font-size: 0.92em;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.ps-mtr__word {
+  grid-area: word;
+  color: var(--ps-accent);
+  font-size: 0.86em;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: right;
+}
+.ps-mtr__scale {
+  grid-area: scale;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.ps-mtr__ends {
+  grid-area: ends;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ps-muted);
+  font-size: 0.76em;
+  line-height: 1.3;
+}
+@container (min-width: 460px) {
+  :is(.ps-mtr--dots, .ps-mtr--drops) .ps-mtr__row {
+    grid-template-columns: minmax(6em, 9em) max-content minmax(0, 1fr);
+  }
+  .ps-mtr__row {
+    grid-template-columns: minmax(6em, 9em) minmax(0, 1fr) minmax(5em, 8em);
+    grid-template-areas:
+      "label scale word"
+      ". ends .";
+    row-gap: 4px;
+  }
+  .ps-mtr__word {
+    text-align: left;
+  }
+}
+
+/* Segments */
+.ps-mtr__cell {
+  display: block;
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.ps-mtr__cell.is-on {
+  background: var(--ps-accent);
+}
+
+/* Dots */
+.ps-mtr--dots .ps-mtr__scale {
+  gap: 7px;
+}
+.ps-mtr--dots .ps-mtr__cell {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid color-mix(in srgb, currentColor 18%, transparent);
+  background: none;
+}
+.ps-mtr--dots .ps-mtr__cell.is-on {
+  border-color: var(--ps-accent);
+  background: var(--ps-accent);
+}
+
+/* Drops */
+.ps-mtr--drops .ps-mtr__scale {
+  gap: 3px;
+}
+.ps-mtr--drops .ps-mtr__cell {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+  background: none;
+}
+.ps-mtr--drops .ps-mtr__cell svg {
+  width: 100%;
+  height: 100%;
+  fill: color-mix(in srgb, currentColor 12%, transparent);
+}
+.ps-mtr--drops .ps-mtr__cell.is-on svg {
+  fill: var(--ps-accent);
+}
+
+/* Slider with a marker */
+.ps-mtr__track {
+  position: relative;
+  display: block;
+  flex: 1;
+  height: 6px;
+  margin: 6px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.ps-mtr__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ps-accent) 35%, transparent), var(--ps-accent));
+}
+.ps-mtr__thumb {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--ps-bg, #fff);
+  border-radius: 50%;
+  background: var(--ps-accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ps-accent) 40%, transparent), 0 2px 6px rgba(0, 0, 0, 0.18);
+  transform: translate(-50%, -50%);
+}
+.ps-mtr--slider .ps-mtr__ends {
+  padding-inline: 0;
+}
+
+/* Key facts */
+.ps-mtr__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ps-mtr__list + .ps-mtr__facts {
+  padding-top: 12px;
+  border-top: 1px solid var(--ps-line);
+}
+.ps-mtr__fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ps-soft);
+  font-size: 0.85em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.ps-mtr__fact::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ps-accent);
+}
+
+/* Compact: under the title or price. */
+.ps-mtr--compact .ps-mtr__wrap {
+  gap: 10px;
+}
+.ps-mtr--compact .ps-mtr__list {
+  gap: 8px;
+}
+.ps-mtr--compact .ps-mtr__row {
+  grid-template-columns: auto minmax(0, 180px) minmax(0, 1fr);
+  grid-template-areas: "label scale word";
+  gap: 4px 12px;
+}
+.ps-mtr--compact .ps-mtr__ends {
+  display: none;
+}
+.ps-mtr--compact .ps-mtr__word {
+  text-align: left;
+}
+.ps-mtr--compact .ps-mtr__label {
+  min-width: 5.5em;
+  font-size: 0.86em;
+}
+.ps-mtr--compact .ps-mtr__scale {
+  max-width: 180px;
+}
+.ps-mtr--compact .ps-mtr__cell {
+  height: 6px;
+}
+.ps-mtr--compact.ps-mtr--dots .ps-mtr__cell {
+  width: 11px;
+  height: 11px;
+}
+.ps-mtr--compact.ps-mtr--drops .ps-mtr__cell {
+  width: 16px;
+  height: 16px;
+}
+.ps-mtr--compact .ps-mtr__fact {
+  padding: 4px 10px;
+  font-size: 0.8em;
+}
+.ps-mtr--compact:is(.ps-mtr--dots, .ps-mtr--drops) .ps-mtr__row {
+  grid-template-columns: auto max-content minmax(0, 1fr);
+}
+
+/* Design styles (look) */
+.ps-js.ps-mtr:where(.ps-look--cards, .ps-look--gauge, .ps-look--bars) .ps-mtr__list {
+  max-width: none;
+}
+/* Gauge and bars draw the level themselves: read it from the cells or the slider fill. */
+.ps-js.ps-mtr:where(.ps-look--gauge, .ps-look--bars) .ps-mtr__row:has(.ps-mtr__cell:nth-child(1).is-on, .ps-mtr__fill[style*="width:0%"]) {
+  --ps-mtr-v: 1;
+}
+.ps-js.ps-mtr:where(.ps-look--gauge, .ps-look--bars) .ps-mtr__row:has(.ps-mtr__cell:nth-child(2).is-on, .ps-mtr__fill[style*="width:25%"]) {
+  --ps-mtr-v: 2;
+}
+.ps-js.ps-mtr:where(.ps-look--gauge, .ps-look--bars) .ps-mtr__row:has(.ps-mtr__cell:nth-child(3).is-on, .ps-mtr__fill[style*="width:50%"]) {
+  --ps-mtr-v: 3;
+}
+.ps-js.ps-mtr:where(.ps-look--gauge, .ps-look--bars) .ps-mtr__row:has(.ps-mtr__cell:nth-child(4).is-on, .ps-mtr__fill[style*="width:75%"]) {
+  --ps-mtr-v: 4;
+}
+.ps-js.ps-mtr:where(.ps-look--gauge, .ps-look--bars) .ps-mtr__row:has(.ps-mtr__cell:nth-child(5).is-on, .ps-mtr__fill[style*="width:100%"]) {
+  --ps-mtr-v: 5;
+}
+.ps-js.ps-mtr:where(.ps-look--gauge, .ps-look--bars) .ps-mtr__scale > * {
+  display: none;
+}
+
+/* Meter cards: one tile per meter, the level word big, the scale under it. */
+.ps-js.ps-mtr.ps-look--cards .ps-mtr__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ps-js.ps-mtr.ps-look--cards .ps-mtr__row {
+  flex: 1 1 160px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "label" "word" "scale" "ends";
+  align-content: start;
+  gap: 4px;
+  padding: 16px 16px 14px;
+  border-radius: var(--ps-radius);
+  background: var(--ps-soft);
+}
+.ps-js.ps-mtr.ps-look--cards .ps-mtr__label {
+  min-width: 0;
+  color: var(--ps-muted);
+  font-size: 0.76em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ps-js.ps-mtr.ps-look--cards .ps-mtr__word {
+  font-family: var(--ps-heading-font);
+  font-size: 1.25em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+.ps-js.ps-mtr.ps-look--cards .ps-mtr__scale {
+  max-width: none;
+  margin-top: 8px;
+}
+.ps-js.ps-mtr.ps-look--cards .ps-mtr__track {
+  margin-inline: 0;
+}
+
+/* Half gauges: each meter is a segmented half-dial with its ends at the tips. */
+.ps-js.ps-mtr.ps-look--gauge .ps-mtr__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 22px 14px;
+}
+.ps-js.ps-mtr.ps-look--gauge .ps-mtr__row {
+  flex: 0 1 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  text-align: center;
+}
+.ps-js.ps-mtr.ps-look--gauge .ps-mtr__scale {
+  order: 0;
+  flex: none;
+  width: 124px;
+  max-width: none;
+  height: 62px;
+  background: conic-gradient(from -90deg at 50% 100%, var(--ps-accent) 0 calc(var(--ps-mtr-v, 0) * 36deg), color-mix(in srgb, currentColor 13%, transparent) 0 180deg, transparent 0);
+  -webkit-mask: radial-gradient(circle at 50% 100%, transparent 40px, #000 41px 61px, transparent 62px), repeating-conic-gradient(from -88.5deg at 50% 100%, #000 0 33deg, transparent 0 36deg);
+  -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle at 50% 100%, transparent 40px, #000 41px 61px, transparent 62px), repeating-conic-gradient(from -88.5deg at 50% 100%, #000 0 33deg, transparent 0 36deg);
+  mask-composite: intersect;
+}
+.ps-js.ps-mtr.ps-look--gauge .ps-mtr__ends {
+  display: flex;
+  order: 1;
+  width: 150px;
+  max-width: 100%;
+  margin-top: -2px;
+  font-size: 0.72em;
+}
+.ps-js.ps-mtr.ps-look--gauge .ps-mtr__label {
+  order: 2;
+  margin-top: 6px;
+  font-size: 0.95em;
+}
+.ps-js.ps-mtr.ps-look--gauge .ps-mtr__word {
+  order: 3;
+  text-align: center;
+}
+
+/* Level bars: meters stand side by side as rising five-step columns. */
+.ps-js.ps-mtr.ps-look--bars .ps-mtr__list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 84px), 1fr));
+  align-items: end;
+  gap: 18px 12px;
+}
+.ps-js.ps-mtr.ps-look--bars .ps-mtr__row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  text-align: center;
+}
+.ps-js.ps-mtr.ps-look--bars .ps-mtr__word {
+  order: 0;
+  text-align: center;
+}
+.ps-js.ps-mtr.ps-look--bars .ps-mtr__scale {
+  order: 1;
+  flex: none;
+  width: min(56px, 100%);
+  max-width: none;
+  height: 112px;
+  background: linear-gradient(to top, var(--ps-accent) 0 calc(var(--ps-mtr-v, 0) * 20%), color-mix(in srgb, currentColor 11%, transparent) 0);
+  -webkit-mask: repeating-linear-gradient(to top, #000 0 calc(20% - 4px), transparent 0 20%);
+  mask: repeating-linear-gradient(to top, #000 0 calc(20% - 4px), transparent 0 20%);
+  border-radius: 6px;
+}
+.ps-js.ps-mtr.ps-look--bars .ps-mtr__ends {
+  display: none;
+}
+.ps-js.ps-mtr.ps-look--bars .ps-mtr__label {
+  order: 2;
+  width: 100%;
+  padding-top: 8px;
+  border-top: 2px solid var(--ps-line);
+}
+.ps-js.ps-mtr.ps-mtr--compact.ps-look--bars .ps-mtr__scale {
+  height: 80px;
+}
+.ps-js.ps-mtr.ps-mtr--compact.ps-look--gauge .ps-mtr__scale {
+  transform: scale(0.85);
+  margin-block: -4px;
+}
+/* Level bars with 7+ meters: even rows of 4 (6 on wide columns) instead of 5 + orphans. */
+@container (min-width: 400px) {
+  .ps-js.ps-mtr.ps-look--bars .ps-mtr__list:has(> :nth-child(7)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container (min-width: 760px) {
+  .ps-js.ps-mtr.ps-look--bars .ps-mtr__list:has(> :nth-child(7)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.ps-mtr--drops .ps-mtr__cell .ps-icon--img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.25;
+}
+.ps-mtr--drops .ps-mtr__cell.is-on .ps-icon--img {
+  opacity: 1;
+}

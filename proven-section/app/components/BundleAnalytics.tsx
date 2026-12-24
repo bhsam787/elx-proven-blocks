@@ -297,7 +297,7 @@ function BundleTable({ bundles, currency, days, range, device }: { bundles: Bund
           );
         })}
         {!seen.length && <p className="pv-ap__empty">No shopper has seen a bundle in this period yet.</p>}
-        {pages > 1 && <Pager page={current} pages={pages} total={seen.length} start={start} shown={shown.length} onPage={setPage} />}
+        {pages > 1 && <Pager page={current} pages={pages} total={seen.length} start={start} shown={shown.length} onPage={setPage} noun="bundles" />}
         {unseen.length > 0 && (
           <details className="pv-ap-unseen">
             <summary>

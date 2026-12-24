@@ -1,7 +1,5 @@
-import { bundleDiscounts, hasClass, minor } from "./shared";
+import { bundleDiscounts, hasClass, minor, money } from "./shared";
 import { offerCandidates } from "./offers";
-
-const money = (cents) => (Math.max(0, cents) / 100).toFixed(2);
 
 /**
  * Product discounts. The engine gives each unit at most one bundle; a line
@@ -35,17 +33,19 @@ export function cartLinesDiscountsGenerateRun(input) {
     let subtotal = 0;
     for (let t = 0; t < targets.length; t++) subtotal += targets[t].quantity * (price[targets[t].lineId] || 0);
     const own = [];
-    let ownSaving = 0;
+    // A fixed amount is spread by Shopify: only the parts of shared lines are worked out here, so no cent is lost.
+    let ownSaving = percent < 0 ? disc.value.amount : 0;
     for (let t = 0; t < targets.length; t++) {
       const target = targets[t];
-      const sub = target.quantity * (price[target.lineId] || 0);
-      const saving =
-        percent >= 0 ? Math.round((sub * percent) / 100) : subtotal > 0 ? Math.round((disc.value.amount * sub) / subtotal) : 0;
       if (uses[target.lineId] === 1) {
         own.push({ cartLine: { id: target.lineId, quantity: target.quantity } });
-        ownSaving += saving;
         continue;
       }
+      const sub = target.quantity * (price[target.lineId] || 0);
+      // Percent: rounded down, like Shopify does for a line of its own.
+      const saving =
+        percent >= 0 ? Math.floor((sub * percent) / 100 + 1e-6) : subtotal > 0 ? Math.round((disc.value.amount * sub) / subtotal) : 0;
+      ownSaving -= saving;
       let e = shared[target.lineId];
       if (!e) {
         e = shared[target.lineId] = { saving: 0, best: -1, message: disc.message, quantity: 0 };

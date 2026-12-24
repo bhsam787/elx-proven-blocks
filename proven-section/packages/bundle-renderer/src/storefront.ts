@@ -190,7 +190,7 @@ function mount(el: HTMLElement) {
       })
     : null;
   const rate = Number(win().Shopify?.currency?.rate) || 1;
-  widget = new BundleWidget(host, view, page, products, {
+  const mounted = new BundleWidget(host, view, page, products, {
     preview: false,
     money: { format: data.mf || "${{amount}}", rate },
     tx: texts(data.tx),
@@ -198,25 +198,29 @@ function mount(el: HTMLElement) {
     preselect: !form || near,
     theme,
     far: Boolean(form) && !near,
-    add: (items) => addToCart(items),
+    add: addToCart,
     load: (ids) => loadProducts(handlesOf(b), ids),
-    inCart: (c, ids) => cartUnits(c, ids),
-    track: (type, extra) => track(type, extra),
+    inCart: cartUnits,
+    track,
   });
+  widget = mounted;
   done();
-  if (!host.childElementCount) {
-    el.hidden = true;
-    return;
-  }
-  if (form && view.kind !== "tiers") widget.setQty(formQty(form));
-  // Theme editor only: the block belongs next to the theme's button.
-  if (editor && form && !near && widget.usesTheme()) {
-    const tip = document.createElement("p");
-    tip.className = "elx-bd__sub";
-    tip.textContent = texts(data.tx).move_block;
-    el.appendChild(tip);
-  }
-  watchView(el, () => track("view"));
+  const show = () => {
+    el.hidden = false;
+    if (form && view.kind !== "tiers") mounted.setQty(formQty(form));
+    // Theme editor only: the block belongs next to the theme's button.
+    if (editor && form && !near && mounted.usesTheme()) {
+      const tip = document.createElement("p");
+      tip.className = "elx-bd__sub";
+      tip.textContent = texts(data.tx).move_block;
+      el.appendChild(tip);
+    }
+    watchView(el, () => track("view"));
+  };
+  if (host.childElementCount) return show();
+  // Nothing to show yet: its products may still be loading.
+  el.hidden = true;
+  void mounted.ready.then(() => host.childElementCount && show());
 }
 
 function start() {

@@ -6,12 +6,7 @@ import type {
   Bundle,
   BundleDesign,
 } from "../../packages/bundle-core/src/types";
-import {
-  PolarisField,
-  PolarisSelect,
-  PolarisSwitch,
-  Segmented,
-} from "../widgets/SettingsForm";
+import { PolarisField, PolarisSelect, PolarisSwitch, Segmented } from "../widgets/polaris";
 import { ProofNote } from "./fields";
 import { PROOF } from "./lib";
 import type { Change } from "./OfferTab";
@@ -20,165 +15,26 @@ const LAYOUTS: {
   value: BundleDesign["layout"];
   label: string;
   text: string;
-  picture: React.ReactNode;
 }[] = [
   {
     value: "cards",
     label: "Cards",
     text: "Roomy cards, bigger photos",
-    picture: (
-      <svg viewBox="0 0 80 48" aria-hidden="true">
-        <rect
-          x="4"
-          y="8"
-          width="22"
-          height="32"
-          rx="4"
-          fill="#fff"
-          stroke="#c9c9c9"
-        />
-        <rect
-          x="29"
-          y="8"
-          width="22"
-          height="32"
-          rx="4"
-          fill="#f1f6fe"
-          stroke="#2c8ae8"
-          strokeWidth="1.6"
-        />
-        <rect
-          x="54"
-          y="8"
-          width="22"
-          height="32"
-          rx="4"
-          fill="#fff"
-          stroke="#c9c9c9"
-        />
-        <rect x="33" y="28" width="14" height="4" rx="2" fill="#2c8ae8" />
-      </svg>
-    ),
   },
   {
     value: "list",
     label: "List",
     text: "Slim rows, one per pack",
-    picture: (
-      <svg viewBox="0 0 80 48" aria-hidden="true">
-        <rect
-          x="6"
-          y="4"
-          width="68"
-          height="12"
-          rx="3"
-          fill="#fff"
-          stroke="#c9c9c9"
-        />
-        <rect
-          x="6"
-          y="18"
-          width="68"
-          height="12"
-          rx="3"
-          fill="#f1f6fe"
-          stroke="#2c8ae8"
-          strokeWidth="1.6"
-        />
-        <rect
-          x="6"
-          y="32"
-          width="68"
-          height="12"
-          rx="3"
-          fill="#fff"
-          stroke="#c9c9c9"
-        />
-        <circle cx="13" cy="24" r="2.6" fill="#2c8ae8" />
-      </svg>
-    ),
   },
   {
     value: "grid",
     label: "Grid",
     text: "Tiles side by side",
-    picture: (
-      <svg viewBox="0 0 80 48" aria-hidden="true">
-        <rect
-          x="10"
-          y="3"
-          width="28"
-          height="19"
-          rx="3"
-          fill="#fff"
-          stroke="#c9c9c9"
-        />
-        <rect
-          x="42"
-          y="3"
-          width="28"
-          height="19"
-          rx="3"
-          fill="#f1f6fe"
-          stroke="#2c8ae8"
-          strokeWidth="1.6"
-        />
-        <rect
-          x="10"
-          y="26"
-          width="28"
-          height="19"
-          rx="3"
-          fill="#fff"
-          stroke="#c9c9c9"
-        />
-        <rect
-          x="42"
-          y="26"
-          width="28"
-          height="19"
-          rx="3"
-          fill="#fff"
-          stroke="#c9c9c9"
-        />
-      </svg>
-    ),
   },
   {
     value: "compact",
     label: "Compact",
     text: "Small buttons in a row",
-    picture: (
-      <svg viewBox="0 0 80 48" aria-hidden="true">
-        {[8, 20, 32].map((y, index) => (
-          <g key={y}>
-            <circle
-              cx="12"
-              cy={y + 3}
-              r="3"
-              fill={index === 1 ? "#2c8ae8" : "#fff"}
-              stroke={index === 1 ? "#2c8ae8" : "#c9c9c9"}
-            />
-            <rect
-              x="20"
-              y={y + 1}
-              width="36"
-              height="4"
-              rx="2"
-              fill="#c9c9c9"
-            />
-            <rect
-              x="60"
-              y={y + 1}
-              width="14"
-              height="4"
-              rx="2"
-              fill="#303030"
-            />
-          </g>
-        ))}
-      </svg>
-    ),
   },
 ];
 
@@ -245,8 +101,8 @@ export function DesignTab({
   onHoverPart: (selector: string | null) => void;
   device: "desktop" | "phone";
   onDevice: (device: "desktop" | "phone") => void;
-  /** A sample bundle in one layout, for the layout tiles (else the drawn pictures). */
-  thumb?: (layout: BundleDesign["layout"]) => ReactNode;
+  /** A sample bundle in one layout, for the layout tiles. */
+  thumb: (layout: BundleDesign["layout"]) => ReactNode;
 }) {
   const design = bundle.design;
   const set = (patch: Partial<BundleDesign>, key: string) =>
@@ -268,13 +124,9 @@ export function DesignTab({
                 className="pvb-layout"
                 onClick={() => set({ layout: layout.value }, "layout")}
               >
-                {thumb ? (
-                  <span className="pvb-layout__stage" aria-hidden="true">
-                    <span className="pvb-layout__shot">{thumb(layout.value)}</span>
-                  </span>
-                ) : (
-                  layout.picture
-                )}
+                <span className="pvb-layout__stage" aria-hidden="true">
+                  <span className="pvb-layout__shot">{thumb(layout.value)}</span>
+                </span>
                 <span className="pvb-layout__info">
                   <span className="pvb-layout__name">{layout.label}</span>
                   <span className="pvb-layout__text">{layout.text}</span>

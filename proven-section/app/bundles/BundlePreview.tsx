@@ -66,15 +66,14 @@ export function BundlePreview({
     return () => observer.disconnect();
   }, [visible]);
 
-  const pool = catalog.length ? catalog : [];
-  const filled = fillForPreview(bundle, pool);
+  const filled = fillForPreview(bundle, catalog);
   const compiled = compileForPreview(filled, code, locale);
-  const pageId = productId || bundle.target.productIds[0] || pool[0]?.id;
-  const page = pool.find((product) => product.id === pageId) ?? pool[0];
+  const pageId = productId || bundle.target.productIds[0];
+  const page = catalog.find((product) => product.id === pageId) ?? catalog[0];
   const options: BundlePreviewOptions | null = page
     ? {
         product: toPreviewProduct(page),
-        products: Object.fromEntries(pool.map((product) => [product.id, toPreviewProduct(product)])),
+        products: Object.fromEntries(catalog.map((product) => [product.id, toPreviewProduct(product)])),
         device,
         moneyFormat,
         currency,

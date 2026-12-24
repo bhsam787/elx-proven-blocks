@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { pickCollections, pickProducts } from "../bundles/lib";
 import { timeAgo } from "../utils/time";
 import { Pager } from "../components/Pager";
-import { PolarisField, PolarisSelect, Segmented } from "./SettingsForm";
-import type { SettingDef } from "./registry";
+import { PolarisField, PolarisSelect, Segmented } from "./polaris";
+import type { SettingDef } from "./settingDefs";
 import {
   fieldName,
   namesOf,
@@ -18,16 +18,20 @@ import {
   type ContentTarget,
 } from "./productContent";
 
-/** Calls the Product content endpoint (app/routes/app.api.product-content.tsx). */
+/** Calls the Product content endpoint (app/routes/app.api.product-content.tsx). Never throws: a lost connection is `ok: false`. */
 export async function contentApi<T = Record<string, unknown>>(
   body: Record<string, unknown>,
-): Promise<T & { ok: boolean; error?: string; publishError?: string }> {
-  const response = await fetch("/app/api/product-content", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  return response.json();
+): Promise<Partial<T> & { ok: boolean; error?: string; publishError?: string }> {
+  try {
+    const response = await fetch("/app/api/product-content", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    return await response.json();
+  } catch {
+    return { ok: false, error: "Couldn't reach the app. Check your connection and try again." } as Partial<T> & { ok: boolean; error: string };
+  }
 }
 
 const MODAL_ID = "product-content-editor";
@@ -88,7 +92,8 @@ export function ProductContentPanel({
       intent: "list",
       widgetId,
     });
-    if (result.ok) setRows(result.rows);
+    if (result.ok && result.rows) setRows(result.rows);
+    else shopify.toast.show(result.error ?? "Couldn't load the list.", { isError: true });
   }, [widgetId]);
   useEffect(() => {
     void load();
@@ -200,22 +205,6 @@ export function ProductContentPanel({
     const collections = await pickCollections([]);
     if (collections?.length) addPicked("collections", collections);
   };
-  const act = async (
-    intent: "delete",
-    id: string,
-    done: string,
-  ) => {
-    setBusy(true);
-    const result = await contentApi<{ rows: ContentRow[] }>({
-      intent,
-      widgetId,
-      id,
-    });
-    setBusy(false);
-    if (result.ok) setRows(result.rows);
-    toastResult(result, done);
-  };
-
   /** A copy opens as a new row too. For a picked row it is for other products (or collections): asks which. */
   const copyTo = async (row: ContentRow) => {
     if (row.target.kind === "rule") return draft("rule", [], { from: row.id });
@@ -234,7 +223,11 @@ export function ProductContentPanel({
   const deleteModal = useRef<HTMLElementTagNameMap["s-modal"]>(null);
   const remove = async () => {
     if (!deleting) return;
-    await act("delete", deleting.id, "Deleted: those pages show the section's own content again");
+    setBusy(true);
+    const result = await contentApi<{ rows: ContentRow[] }>({ intent: "delete", widgetId, id: deleting.id });
+    setBusy(false);
+    if (result.ok && result.rows) setRows(result.rows);
+    toastResult(result, "Deleted: those pages show the section's own content again");
     deleteModal.current?.hideOverlay();
   };
 
@@ -312,7 +305,7 @@ export function ProductContentPanel({
       ids: order,
     });
     setBusy(false);
-    if (result.ok) setRows(result.rows);
+    if (result.ok && result.rows) setRows(result.rows);
     toastResult(result, "Order saved");
   };
 
@@ -324,11 +317,11 @@ export function ProductContentPanel({
       widgetId,
       productId: products[0].id,
     });
-    if (result.ok) setCheck(result.result);
+    if (result.ok && result.result) setCheck(result.result);
+    else shopify.toast.show(result.error ?? "Something went wrong.", { isError: true });
   };
 
   const changes = (row: ContentRow) => Object.keys(row.content);
-  const modalTitle = useRef("Custom data");
   const where = scopes.product && scopes.collection ? "product or collection" : scopes.product ? "product" : "collection";
 
   return (
@@ -703,7 +696,7 @@ export function ProductContentPanel({
       </s-modal>
 
       <ui-modal id={MODAL_ID} variant="max">
-        <ui-title-bar title={modalTitle.current}></ui-title-bar>
+        <ui-title-bar title="Custom data"></ui-title-bar>
       </ui-modal>
     </div>
   );

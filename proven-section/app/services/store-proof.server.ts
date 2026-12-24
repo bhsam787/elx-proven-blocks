@@ -11,7 +11,7 @@ import { FULL_WEEK } from "../utils/nextSteps";
  * terms (6.2) limit what merchant data may be used for beyond serving that merchant, so
  * turning it on is a legal decision, not a technical one. Off = no cross-store query at all.
  */
-export const storeProofOn = () => process.env.STORE_PROOF === "1";
+const storeProofOn = () => process.env.STORE_PROOF === "1";
 
 export interface ProofSet {
   summary: Summary;

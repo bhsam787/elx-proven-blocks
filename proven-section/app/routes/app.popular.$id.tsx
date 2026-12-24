@@ -1,23 +1,17 @@
 /* Popular section page: the old-main layout, restored 2026-12-19 at the user's request, with today's CTAs (one "Add to my store"). */
 import { useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
-import {
-  Form,
-  Link,
-  redirect,
-  useLoaderData,
-  useNavigation,
-} from "react-router";
+import { Link, redirect, useLoaderData } from "react-router";
 import { authenticate } from "../shopify.server";
-import { shopWithWidgets } from "../services/shop-data.server";
 import { sectionPreview, showcaseContext } from "../services/preview.server";
-import { createWidget, publishWidgets } from "../services/widgets.server";
+import { addSection } from "../sections/actions.server";
 import { findSection, goalLabel, isPopular } from "../sections/catalog";
 import { pagesText } from "../sections/pages";
 import { pct } from "../sections/proof";
 import { loadProof } from "../services/store-proof.server";
 import { researchFor, storeWinsText } from "../sections/research";
 import {
+  AddToMyStore,
   ClassicLevelChip as LevelChip,
   ClassicResearchPanel as ResearchPanel,
 } from "../sections/ui-classic";
@@ -28,11 +22,13 @@ import { DraftStep } from "../components/Plan";
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const section = findSection(params.id ?? "");
-  const research = section ? researchFor(section.id) : null;
-  if (!section || !research) throw new Response("Not found", { status: 404 });
-  if (!isPopular(section)) throw redirect(`/app/library/${section.id}`);
-  const { session } = await authenticate.admin(request);
-  const [shop, proven] = await Promise.all([shopWithWidgets(session.shop), loadProof()]);
+  if (!section) throw new Response("Not found", { status: 404 });
+  // Shopify's redirect keeps the embed parameters (see app.library.$id).
+  const { redirect: go } = await authenticate.admin(request);
+  if (!isPopular(section)) throw go(`/app/library/${section.id}`);
+  const research = researchFor(section.id);
+  if (!research) throw new Response("Not found", { status: 404 });
+  const proven = await loadProof();
   const relatedSection = research.related
     ? findSection(research.related.id)
     : undefined;
@@ -44,9 +40,6 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     preview: await sectionPreview(section.id, showcaseContext(), {
       interactive: true,
     }),
-    widgets: shop.widgets
-      .filter((widget) => widget.type === section.id)
-      .map((widget) => ({ id: widget.id, name: widget.name })),
     related:
       relatedSection && relatedProof && research.related
         ? {
@@ -62,39 +55,10 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
 
 export const action = async ({ request, params }: ActionFunctionArgs) => {
   const section = findSection(params.id ?? "");
-  if (!section) throw new Response("Not found", { status: 404 });
+  if (!section || !isPopular(section)) throw new Response("Not found", { status: 404 });
   const { admin, session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
-  const widget = await createWidget(shop.id, section.id);
-  try {
-    await publishWidgets(admin, shop.id);
-  } catch (error) {
-    // The editor saves again; the widget itself is safe in the database.
-    console.error(`Publish after create failed for ${session.shop}`, error);
-  }
-  return redirect(`/app/widgets/${widget.id}?new=1`);
+  return redirect(await addSection(admin, session.shop, section.id));
 };
-
-function CreateButton({ label, fill }: { label: string; fill?: boolean }) {
-  const navigation = useNavigation();
-  const creating =
-    navigation.state !== "idle" && navigation.formMethod === "POST";
-  return (
-    <Form method="post">
-      <s-button
-        variant="primary"
-        icon={fill ? undefined : "wand"}
-        inlineSize={fill ? "fill" : undefined}
-        loading={creating || undefined}
-        onClick={(event) =>
-          (event.currentTarget as HTMLElement).closest("form")?.requestSubmit()
-        }
-      >
-        {label}
-      </s-button>
-    </Form>
-  );
-}
 
 export default function PopularSection() {
   const { section, research, storeWins, preview, related } =
@@ -123,7 +87,7 @@ export default function PopularSection() {
                 <h2 className="pv-intro__title">{research.hook}</h2>
                 <p className="pv-intro__pitch">{section.pitch}</p>
                 <div className="pv-hero__actions">
-                  <CreateButton label="Add to my store" />
+                  <AddToMyStore />
                 </div>
                 <div className="pv-intro__bot">
                   <ElxBotTip
@@ -177,6 +141,7 @@ export default function PopularSection() {
                     <button
                       type="button"
                       className={device === "desktop" ? "is-on" : ""}
+                      aria-pressed={device === "desktop"}
                       onClick={() => setDevice("desktop")}
                     >
                       <Icon name="desktop" size={15} /> Desktop
@@ -184,6 +149,7 @@ export default function PopularSection() {
                     <button
                       type="button"
                       className={device === "mobile" ? "is-on" : ""}
+                      aria-pressed={device === "mobile"}
                       onClick={() => setDevice("mobile")}
                     >
                       <Icon name="phone" size={15} /> Mobile
@@ -281,7 +247,7 @@ export default function PopularSection() {
                     ELX Proven Section block and save
                   </li>
                 </ol>
-                <CreateButton label="Add to my store" fill />
+                <AddToMyStore fill />
               </section>
             </aside>
           </div>

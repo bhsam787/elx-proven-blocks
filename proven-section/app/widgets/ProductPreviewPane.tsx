@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DevicePreview, type Device } from "../components/DevicePreview";
-import { PolarisSelect, Segmented } from "./SettingsForm";
+import { PolarisSelect, Segmented } from "./polaris";
 
 /**
  * Product content row editor: the product page in a browser window or phone that

@@ -361,8 +361,16 @@
     const link = target.closest?.("a[href]");
     if (link && !event.defaultPrevented) {
       const href = link.getAttribute("href") || "";
-      if (href.startsWith("#") || href.startsWith("javascript:")) return;
+      if (href.startsWith("javascript:")) return;
       event.preventDefault();
+      // "#…" links: the preview has <base href="/">, so the browser would load the app's own page in the frame
+      // (and a fragment jump can scroll the admin around it). Scroll this page by hand instead, never navigate.
+      if (href.startsWith("#")) {
+        const id = decodeURIComponent(href.slice(1));
+        const spot = id ? doc.getElementById(id) : null;
+        if (spot) window.scrollTo({ top: spot.getBoundingClientRect().top + window.scrollY - 12, behavior: "smooth" });
+        return;
+      }
       toast("Demo store: links stay on this page.", link);
     }
   });

@@ -10,13 +10,15 @@ import { sectionPreview, storeContext, withPageCollection, withPageProduct } fro
 import { getContent, listContent, pickedTitles, resolveTarget } from "../services/product-content.server";
 import { productsByIds } from "../bundles/products.server";
 import { pickCollections, pickProducts } from "../bundles/lib";
-import { cleanSettings, usableTranslations, type Settings } from "../widgets/registry";
+import { cleanSettings } from "../widgets/registry";
+import { registerDefs, usableTranslations, type Settings } from "../widgets/settingDefs";
 import { DESIGN_KEY, designCss } from "../widgets/design";
 import { PLACE_KEY } from "../widgets/placement";
 import { ignoredSettings } from "../widgets/ignoredSettings";
 import { findSection } from "../sections/catalog";
 import { scopeCss } from "../css/scope";
-import { PolarisSelect, Segmented, SettingsForm, TranslationField } from "../widgets/SettingsForm";
+import { PolarisSelect, Segmented } from "../widgets/polaris";
+import { SettingsForm, TranslationField } from "../widgets/SettingsForm";
 import { EditorTabs } from "../components/EditorTabs";
 import { SearchSelect } from "../widgets/SearchSelect";
 import { PreviewLanguageNote, PreviewLanguageSelect, usePreviewLanguage } from "../components/PreviewLanguage";
@@ -100,11 +102,14 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   delete base[PLACE_KEY];
   const css = [designCss(design), cssById[widget.id] ?? ""].filter(Boolean).join("\n");
   // The products this row covers (a rule: the first matches), for the preview picker.
-  const resolved = await resolveTarget(admin, cleanTarget(row.target) ?? row.target).catch(() => ({ ids: [] as string[], capped: false }));
+  const [resolved, context, rows] = await Promise.all([
+    resolveTarget(admin, cleanTarget(row.target) ?? row.target).catch(() => ({ ids: [] as string[], capped: false })),
+    storeContext(admin, session.shop),
+    listContent(shop.id, widget.id),
+  ]);
   const collections = row.target.kind === "collections" ? row.target : null;
   const products = collections ? [] : await productsByIds(admin, resolved.ids.slice(0, 30));
   const samples: Sample[] = collections ? samplesOf(collections) : products.map(({ id, title, image }) => ({ id, title, image }));
-  const [context, rows] = await Promise.all([storeContext(admin, session.shop), listContent(shop.id, widget.id)]);
   const first = products[0];
   return {
     apiKey: process.env.SHOPIFY_API_KEY || "",
@@ -155,6 +160,7 @@ const done = (message?: string, isError = false) => {
 function RowEditor() {
   const data = useLoaderData<typeof loader>();
   const { widget, base, defs, languages } = data;
+  registerDefs(widget.type, defs);
   const locales = useMemo(() => languages.filter((language) => !language.primary), [languages]);
   const [target, setTarget] = useState<ContentTarget>(data.row.target);
   const [content, setContent] = useState<Settings>(data.row.content);
@@ -178,11 +184,16 @@ function RowEditor() {
       return;
     }
     setMatch((current) => ({ ...current, loading: true }));
+    // An older count can answer after a newer one: only the latest is shown.
+    let live = true;
     const timer = window.setTimeout(async () => {
       const result = await contentApi<{ count: number; capped: boolean; sample: Sample[] }>({ intent: "count", target });
-      setMatch({ count: result.count ?? 0, capped: Boolean(result.capped), samples: result.sample ?? [], loading: false });
+      if (live) setMatch({ count: result.count ?? 0, capped: Boolean(result.capped), samples: result.sample ?? [], loading: false });
     }, 450);
-    return () => window.clearTimeout(timer);
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+    };
   }, [target]);
 
   const [values, setValues] = useState<{ type: string[]; vendor: string[]; tag: string[] } | null>(null);
@@ -323,7 +334,7 @@ function RowEditor() {
         rowId
           ? { intent: "update", widgetId: widget.id, id: rowId, target, content, translations }
           : { intent: "create", widgetId: widget.id, target, content, translations, each: data.each },
-      ).catch(() => ({ ok: false, error: "Couldn't save. Check your connection and try again." }) as Awaited<ReturnType<typeof contentApi<{ ids?: string[] }>>>);
+      );
       busy.current = false;
       setSaving(false);
       if (!result.ok) return shopify.toast.show(result.error ?? "Couldn't save.", { isError: true });

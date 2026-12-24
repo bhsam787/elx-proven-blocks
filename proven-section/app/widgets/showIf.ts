@@ -1,4 +1,4 @@
-import type { SettingDef } from "./registry";
+import type { SettingDef } from "./settingDefs";
 
 /** Whether a field with `show_if` applies to these settings (editor only). */
 export function fieldApplies(def: SettingDef, values: Record<string, unknown>): boolean {

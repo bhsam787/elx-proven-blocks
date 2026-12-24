@@ -1,12 +1,40 @@
-{%- comment -%} Mount for a JS section type: ps-core.js reads the JSON and calls the renderer from ps-TYPE.js {%- endcomment -%}
+{%- comment -%} One section: the HTML the app prepared (h = the root's attributes, ">" and the markup; its tokens are filled in here: [[id]] the block, [[0]].. ps-live, [[$123]] money), then the data ps-core.js needs. No h: an empty mount that ps-core.js draws. Shopify puts comments around every rendered snippet: they are removed here and in ps-core.js. See docs/SECTION_CONTRACT.md {%- endcomment -%}
 {%- liquid
 assign v = product.selected_or_first_available_variant
 if product.featured_image
 assign img = product.featured_image | image_url: width: 800
 endif
+capture x
+render 'ps-live', t: t, s: s, product: product, v: v
+endcapture
+assign x = x | remove: '<!-- BEGIN app snippet: ps-live -->' | remove: '<!-- END app snippet -->' | strip
+if x == 'off'
+assign h = nil
+assign x = ''
+endif
+assign x = x | split: '[|]'
+assign h = h | replace: '[[id]]', block.id
+for y in x
+assign k = '[[' | append: forloop.index0 | append: ']]'
+assign h = h | replace: k, y
+endfor
 -%}
-<div class="ps ps-js{% if s.look != blank %} ps-look--{{ s.look }}{% endif %}" id="ps-{{ block.id }}" data-ps-type="{{ t }}" data-ps-widget="{{ ps_code }}" data-ps-js="{{ 'ps-' | append: t | append: '.js' | asset_url }}" {{ block.shopify_attributes }}>
-<script type="application/json" data-ps-data>{"type":{{ t | json }},"code":{{ ps_code | json }},"block":{{ block.id | json }},"s":{{ s | json }},"ctx":{"currency":{{ cart.currency.iso_code | default: shop.currency | json }},"money_format":{{ shop.money_format | json }},"tz":{{ app.metafields.proven.widgets.value.tz | json }},"locale":{{ request.locale.iso_code | json }},"page":{{ request.page_type | json }},"design":{{ request.design_mode | json }},"routes":{"root":{{ routes.root_url | json }},"cart":{{ routes.cart_url | json }},"cart_add":{{ routes.cart_add_url | json }},"recommendations":{{ routes.product_recommendations_url | json }} },"template":{{ template.name | json }},"template_suffix":{{ template.suffix | json }},"cart":{"item_count":{{ cart.item_count | json }},"total_price":{{ cart.total_price | json }},"total_discount":{{ cart.total_discount | json }}
+{%- if h == blank -%}
+{%- capture k -%}class="ps ps-js{% if s.look != blank %} ps-look--{{ s.look }}{% endif %}"{%- endcapture -%}
+{%- else -%}
+{%- assign y = h | split: '[[$' -%}
+{%- capture h -%}
+{%- for k in y -%}
+{%- if forloop.first -%}{{ k }}{%- else -%}{%- assign m = k | split: ']]' | first -%}{{ m | plus: 0 | money | strip_html }}{{ k | remove_first: m | remove_first: ']]' }}{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign k = h | split: '>' | first -%}
+{%- assign h = h | remove_first: k | remove_first: '>' -%}
+{%- endif -%}
+<div id="ps-{{ block.id }}" data-ps-type="{{ t }}" data-ps-widget="{{ ps_code }}" data-ps-js="{{ 'ps-' | append: t | append: '.js' | asset_url }}" {{ block.shopify_attributes }} {{ k }}>
+{{- h -}}
+{%- unless k contains 'data-ps-ok="done"' -%}
+<script type="application/json" data-ps-data>{"type":{{ t | json }},"code":{{ ps_code | json }},"block":{{ block.id | json }},"live":{{ x | json }},"s":{{ s | json }},"ctx":{"currency":{{ cart.currency.iso_code | default: shop.currency | json }},"money":{{ 123456 | money | json }},"tz":{{ tz | json }},"locale":{{ request.locale.iso_code | json }},"page":{{ request.page_type | json }},"design":{{ request.design_mode | json }},"routes":{"root":{{ routes.root_url | json }},"cart":{{ routes.cart_url | json }},"cart_add":{{ routes.cart_add_url | json }},"recommendations":{{ routes.product_recommendations_url | json }} },"template":{{ template.name | json }},"template_suffix":{{ template.suffix | json }},"cart":{"item_count":{{ cart.item_count | json }},"total_price":{{ cart.total_price | json }},"total_discount":{{ cart.total_discount | json }}
 {%- if request.page_type == 'cart' -%},"items":[
 {%- for x in cart.items -%}
 {%- unless forloop.first -%},{%- endunless -%}
@@ -25,5 +53,6 @@ endif
 {%- unless forloop.first -%},{%- endunless -%}
 {"id":{{ x.id | json }},"title":{{ x.title | json }},"price":{{ x.price | json }},"compare_at_price":{{ x.compare_at_price | json }},"available":{{ x.available | json }},"option1":{{ x.option1 | json }},"option2":{{ x.option2 | json }},"option3":{{ x.option3 | json }} }
 {%- endfor -%}
-]}{%- endif -%} } }</script>
+]}{%- endif -%} {%- render 'ps-data', t: t, s: s, product: product -%} } }</script>
+{%- endunless -%}
 </div>

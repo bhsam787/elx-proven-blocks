@@ -16,7 +16,7 @@ section JS (ps-core.js)
 
 ## 1. What sections publish (ps-core.js, implemented)
 
-Everything is central: `blocks/proven-section.liquid` + `assets/ps-core.js`
+Everything is central: `blocks/proven-section.liquid` + `packages/sections/ps-core.js`
 (loaded for **every** type, Liquid and JS). Events go out only through
 `PS.track(data, action)`:
 
@@ -38,8 +38,8 @@ fields are sent (a third `extra` argument is ignored).
 
 | Action | Who sends it | Rule |
 |---|---|---|
-| `view` | ps-core, for every type | The block root is **≥ 50% inside the viewport for 1 continuous second** (checked every 200 ms while any section is still unseen; the timer restarts when it drops below 50% or the tab is hidden). If the root has no size (fixed bars, overlay types), its first descendant with a size is measured, and layers from `PS.portal` count too. A root that stays empty (0×0) never counts. Once per page per code. |
-| `interact` | ps-core for the **Liquid types**: a `click` or `change` (capture phase) on `a, button, summary, input, select, textarea, label, [role=button], [role=tab]` inside the root. **JS types** call `PS.track(data, "interact")` themselves (ps-core skips its detector for `.ps-js` roots and portals). | Once per page per code. |
+| `view` | ps-core, for every type | The block root is **≥ 50% inside the viewport for 1 continuous second** (checked every 200 ms while a section is being timed, else once a second; for a section taller than the screen, filling half the screen counts; the timer restarts when it drops below 50% or the tab is hidden). If the root has no size (fixed bars, overlay types), its first descendant with a size is measured, and layers from `PS.portal` count too. A root that stays empty (0×0) never counts. Once per page per code. |
+| `interact` | ps-core: a `click` or `change` (capture phase) on `a, button, summary, input, select, textarea, label, [role=button], [role=tab]` inside the root. Types with `interact: false` call `PS.track(data, "interact")` themselves; clicks in a `PS.portal` layer are always theirs to report. | Once per page per code. |
 | `add_to_cart` | The type: `PS.track(data, "add_to_cart")` after its own add (`PS.addToCart`) or from `PS.onAddToCart` while the section was viewed (sticky ATC, bundle picker). | Each time. |
 | `holdout_view` | ps-core, holdout visitors only, same 50% / 1 s rule on a zero-height sentinel at the block's spot. | Once per page per code. |
 
@@ -48,7 +48,7 @@ Never put personal data in the payload (no emails, names, ids, cart contents).
 ## 2. Holdout test (A/B), as implemented
 
 A widget in a test carries `t` in the storefront metafield
-(`app.metafields.proven.widgets.value.widgets[CODE].t`) = the % of visitors who
+(`app.metafields.proven.w_CODE.value.t`) = the % of visitors who
 **see** it. No `t`: no test, no `variant`.
 
 The block prints, **before** its markup and never in the theme editor, a tiny
@@ -98,7 +98,7 @@ app counts results only from `testStartedAt`.
     per day on their first section view. These feed `ShopDailyStat.visitors`
     and `seenVisitors`, so the dashboard can compare shoppers who saw a section
     with shoppers who didn't.
-- Batches events (800 ms, max 20; `add_to_cart` and orders go at once) to
+- Batches events (800 ms, max 20; `interact`, `add_to_cart` and orders go at once: the shopper may leave the page) to
   `POST {endpoint}/api/events`, `Content-Type: text/plain`, `keepalive`.
 - On `checkout_completed` it sends the order: `{ id: order.id (or checkout
   token), total: totalPrice.amount, currency, shopCurrency, codesSeen, codesHeld }`.
@@ -149,7 +149,6 @@ two-proportion z-test, P(show beats holdout). "Too early to tell" until each
 group has 100 visitors and both together 10 orders; then **winning** (≥ 0.95 and
 show converts better), **losing** (≤ 0.05), else **no difference**.
 
-
 ## 7. The two admin pages
 
 **Analytics (`/app/analytics`, always on, no test needed).** Every placed
@@ -161,7 +160,7 @@ section is tracked automatically.
   conversion (orders ÷ visitors), average order value, revenue per visitor.
   Not-seen = store totals minus seen totals.
 - **Insights**: 2–4 plain-English tips (`insightsOf` in
-  `app/components/analytics-ui.tsx`).
+  `app/components/analytics-ui-classic.tsx`).
 - **By section** table, sortable: Saw it (views, unique per shopper/day), Used
   it (interactions ÷ views), Bought (orders ÷ views), Revenue, Per visitor,
   avg order, "vs no ELX" (section conversion ÷ not-seen conversion, only from
@@ -175,12 +174,13 @@ section is tracked automatically.
   on each side (today excluded).
 - Copy rule: comparisons are "shoppers who saw it vs didn't", a link not proof;
   every page links to the A/B tests page for proof. Glossary tooltips (`Tip`,
-  `GLOSSARY`) explain every metric. `?example=1` forces labelled example data.
+  `GLOSSARY`) explain every metric. Only the section detail page has example data
+  (on by default, labelled; `?example=0` shows the real numbers).
 
 **A/B tests (`/app/ab-tests`).** Start/stop the holdout test per section with a
 split (show to 50/70/90%), live verdict in words, progress until the minimum
 sample. `?focus=<widgetId>` highlights one section (links from Analytics).
-`?example=1` shows labelled example results.
+Always real numbers.
 
 ## 8. ELX Bundles (pixel event `elx_bundle`)
 

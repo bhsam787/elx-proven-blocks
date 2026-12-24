@@ -20,7 +20,8 @@
  * - Fixed amounts / exact prices in the config are shop-currency minor units;
  *   `rate` converts them to the cart's presentment currency.
  * - Units are taken most expensive first for fixed / price deals and "buy"
- *   sides; bxgy "get" units are the cheapest (like Shopify's native BXGY).
+ *   sides; bxgy "get" units are the gift-flagged ones, then the cheapest
+ *   (like Shopify's native BXGY).
  */
 import type { EvalDiscount, EvalLine, FnBundle, FnConfig, FnDeal } from "./types";
 
@@ -47,11 +48,15 @@ interface Live {
   q: Tier[];
   d?: FnDeal;
   x?: Bxgy;
-  index: number;
   /** Line numbers this bundle can use (eligible, plus bxgy get-side lines). */
   idx: number[];
   /** ok[i]: line i counts as a bought unit (eligible, not a gift). */
   ok: boolean[];
+  /** Set items that must all be there (the test variant's own ones when it changed them). */
+  items?: FnBundle["i"];
+  /** bxgy: lines whose product is on the buy / get list; undefined = no list, any product. */
+  buys?: boolean[];
+  gets?: boolean[];
   segs: Segment[];
   saving: number;
   dirty: boolean;
@@ -90,10 +95,15 @@ function inDates(b: FnBundle, now: number) {
   return true;
 }
 
-function has(list: string[] | undefined, id: string) {
-  if (!list) return false;
-  for (let i = 0; i < list.length; i++) if (list[i] === id) return true;
-  return false;
+/** Lines of these products (walked once per bundle: a list can hold 250 ids). */
+function linesOf(ids: string[] | undefined): boolean[] | undefined {
+  if (!ids || !ids.length) return undefined;
+  const out: boolean[] = [];
+  for (let k = 0; k < ids.length; k++) {
+    const list = BY_PRODUCT[ids[k]];
+    if (list) for (let j = 0; j < list.length; j++) out[list[j]] = true;
+  }
+  return out;
 }
 
 /** Ascending by n (insertion sort: tiny lists). */
@@ -232,7 +242,7 @@ function pools(lv: Live, free: number[], grouped: boolean): Unit[][] {
 }
 
 function setSegments(lv: Live, pool: Unit[], rate: number, out: Segment[]) {
-  const items = lv.b.i;
+  const items = lv.items;
   if (!items || !items.length) return;
   // Complete sets in this pool.
   let sets = MAX_GROUPS;
@@ -259,36 +269,32 @@ function setSegments(lv: Live, pool: Unit[], rate: number, out: Segment[]) {
 function bxgySegments(lv: Live, free: number[], rate: number, out: Segment[]) {
   const x = lv.x;
   if (!x) return;
-  const b = lv.b;
   const bn = x.bn > 0 ? x.bn : 1;
   const gn = x.gn > 0 ? x.gn : 1;
-  const buyIds = x.bp && x.bp.length ? x.bp : null;
-  const getIds = x.gp && x.gp.length ? x.gp : buyIds;
   // Candidates: free units of the bundle's lines; gift-flagged lines only on the get side.
   const buy: Unit[] = [];
   const buyGetToo: Unit[] = [];
+  const gifts: Unit[] = [];
   const get: Unit[] = [];
   const left: number[] = [];
   for (let k = 0; k < lv.idx.length; k++) {
     const i = lv.idx[k];
     const qty = free[i];
     if (qty <= 0) continue;
-    const line = L[i];
-    if (b.w && line.attrs[ATTR_B] !== b.c) continue;
     left[i] = qty;
-    const gift = isGift(line);
-    const canBuy = lv.ok[i] && (!buyIds || has(buyIds, line.productId));
-    const canGet = getIds ? has(getIds, line.productId) : !gift;
+    const canBuy = lv.ok[i] && (!lv.buys || lv.buys[i]);
+    const canGet = lv.gets ? lv.gets[i] : !GIFT[i];
     if (canBuy && canGet) buyGetToo.push({ i, qty });
     else if (canBuy) buy.push({ i, qty });
-    if (canGet) get.push({ i, qty });
+    if (canGet) (GIFT[i] ? gifts : get).push({ i, qty });
   }
   // Buy units that can't be "get" units go first, so gets stay available.
   const buyOrder = byPriceDesc(buy);
   const both = byPriceDesc(buyGetToo);
   for (let k = 0; k < both.length; k++) buyOrder.push(both[k]);
+  // The item the shopper was promised for free first (it may cost more than a bought one), then the cheapest.
+  const getOrder = gifts;
   const desc = byPriceDesc(get);
-  const getOrder: Unit[] = [];
   for (let k = desc.length - 1; k >= 0; k--) getOrder.push(desc[k]);
 
   const got: number[] = [];
@@ -388,10 +394,10 @@ let GIFT: boolean[] = [];
 /** bundle code -> test variant of the first line carrying it. */
 let VARIANT: Record<string, string> = {};
 
-function liveConfig(b: FnBundle, index: number): Live | null {
+function liveConfig(b: FnBundle): Live | null {
   const variant = b.tv ? VARIANT[b.c] : "";
   const o = (variant && b.tv && b.tv[variant]) || {};
-  const x = o.x || b.x;
+  const x = b.k === "bxgy" ? o.x || b.x : undefined;
   const idx: number[] = [];
   const ok: boolean[] = [];
   const seen: boolean[] = [];
@@ -417,7 +423,7 @@ function liveConfig(b: FnBundle, index: number): Live | null {
     }
   }
   if (!any) return null;
-  if (b.k === "bxgy" && x && x.gp) {
+  if (x && x.gp) {
     for (let k = 0; k < x.gp.length; k++) {
       const list = BY_PRODUCT[x.gp[k]];
       if (list) for (let j = 0; j < list.length; j++) add(list[j], false);
@@ -425,7 +431,9 @@ function liveConfig(b: FnBundle, index: number): Live | null {
   }
   // Cart order (pools and targets follow it).
   idx.sort((m, n) => m - n);
-  return { b, q: sortTiers(o.q || b.q), d: o.d || b.d, x, index, idx, ok, segs: [], saving: 0, dirty: true };
+  const buys = x && linesOf(x.bp);
+  const gets = x && (linesOf(x.gp) || buys);
+  return { b, q: sortTiers(o.q || b.q), d: o.d || b.d, x, items: o.i || b.i, buys, gets, idx, ok, segs: [], saving: 0, dirty: true };
 }
 
 /**
@@ -465,7 +473,7 @@ export function evaluate(config: FnConfig, lines: EvalLine[], now: Date = new Da
     const b = config.b[k];
     if (!b || !b.c || !inDates(b, t)) continue;
     if (live.length >= MAX_LIVE_BUNDLES) break;
-    const lv = liveConfig(b, k);
+    const lv = liveConfig(b);
     if (lv) {
       live.push(lv);
       byCode[b.c] = b;
@@ -477,7 +485,7 @@ export function evaluate(config: FnConfig, lines: EvalLine[], now: Date = new Da
   const free: number[] = [];
   for (let i = 0; i < L.length; i++) {
     const line = L[i];
-    if (!isGift(line)) free[i] = line.quantity;
+    if (!GIFT[i]) free[i] = line.quantity;
     else {
       const b = byCode[line.attrs[ATTR_B] || ""];
       free[i] = b && b.k === "bxgy" ? line.quantity : 0;
@@ -557,7 +565,7 @@ export function evaluate(config: FnConfig, lines: EvalLine[], now: Date = new Da
   // Gift lines: 100% off while their tier is met (one unit per qualifying pool).
   for (let i = 0; i < L.length; i++) {
     const line = L[i];
-    if (!isGift(line)) continue;
+    if (!GIFT[i]) continue;
     const code = line.attrs[ATTR_B] || "";
     const key = code + "|" + line.variantId;
     const left = gifts[key] || 0;

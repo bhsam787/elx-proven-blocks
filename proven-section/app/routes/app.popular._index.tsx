@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
-import type { ActionFunctionArgs, LoaderFunctionArgs, ShouldRevalidateFunction } from "react-router";
+import { useMemo, useState } from "react";
+import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { useLoaderData, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
-import prisma from "../db.server";
-import { shopWithWidgets } from "../services/shop-data.server";
+import { shopOverview } from "../services/shop-overview.server";
 import {
   LEVEL_LABEL,
   LEVEL_NOTE,
@@ -14,7 +13,10 @@ import { GOALS, goalLabel } from "../sections/catalog";
 import { FIT_PAGES, fitPageParam, pagesOf } from "../sections/pages";
 import { loadProof } from "../services/store-proof.server";
 import { matchSection, searchTerms, sectionSearchFields } from "../sections/search";
+import { saveSection } from "../sections/actions.server";
+import { popularCard } from "../sections/cards.server";
 import { LevelChip, SectionCard } from "../sections/ui";
+import { useCardView } from "../sections/useCardView";
 import { useSavedSections } from "../sections/useSaved";
 import {
   BAR_ICONS,
@@ -24,58 +26,31 @@ import {
 } from "../components/SegmentBar";
 import { SearchField, SelectField } from "../sections/popular-ui";
 import { PageHero } from "../components/PageHero";
+import { filtersInBrowser, rememberPage } from "../utils/pageMemory";
 
 /** Filters live in the URL but the loader ignores them: a filter change needs no server round trip. */
-export const shouldRevalidate: ShouldRevalidateFunction = ({ currentUrl, nextUrl, formMethod, defaultShouldRevalidate }) =>
-  !formMethod && currentUrl.pathname === nextUrl.pathname ? false : defaultShouldRevalidate;
+export const shouldRevalidate = filtersInBrowser;
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
-  const [shop, proven] = await Promise.all([shopWithWidgets(session.shop), loadProof()]);
-  const entries = popularEntries().map((entry) => ({ ...entry, storeWins: proven.proofFor(entry.id).storeWins }));
-  const inUse: Record<string, number> = {};
-  for (const widget of shop.widgets)
-    inUse[widget.type] = (inUse[widget.type] ?? 0) + 1;
+  const [shop, proven] = await Promise.all([shopOverview(session.shop), loadProof()]);
+  const entries = popularEntries().map((entry) => popularCard({ ...entry, storeWins: proven.proofFor(entry.id).storeWins }));
   const ids = new Set(entries.map((entry) => entry.id));
   return {
     entries,
-    inUse,
-    saved: shop.saved.map((row) => row.sectionId).filter((id) => ids.has(id)),
+    inUse: shop.inUse,
+    saved: shop.saved.filter((id) => ids.has(id)),
     winningTests: proven.summary.winningTests,
     stores: proven.summary.stores,
   };
 };
 
+export const clientLoader = rememberPage;
+
 // Same as the library: the heart saves a section for later.
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { session } = await authenticate.admin(request);
-  const form = await request.formData();
-  const sectionId = String(form.get("sectionId") ?? "");
-  const shop = await prisma.shop.findUniqueOrThrow({
-    where: { shop: session.shop },
-  });
-  if (form.get("intent") === "toggle-save" && sectionId) {
-    // "save" = the state the merchant wants (1/0), so repeated or crossed requests can't flip it twice.
-    // Without it (old clients): toggle.
-    const want = form.get("save");
-    const key = { shopId_sectionId: { shopId: shop.id, sectionId } };
-    const on =
-      want === "1" || want === "0"
-        ? want === "1"
-        : !(await prisma.savedSection.findUnique({ where: key }));
-    if (on)
-      await prisma.savedSection.upsert({
-        where: key,
-        create: { shopId: shop.id, sectionId },
-        update: {},
-      });
-    else
-      await prisma.savedSection.deleteMany({
-        where: { shopId: shop.id, sectionId },
-      });
-    return { ok: true, saved: on };
-  }
-  return { ok: false };
+  return saveSection(session.shop, await request.formData());
 };
 
 type Sort = "popular" | "evidence";
@@ -97,24 +72,7 @@ export default function PopularSections() {
     useLoaderData<typeof loader>();
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState("");
-  // Desktop / Mobile previews, shared with the library (one remembered choice).
-  const [view, setView] = useState<"desktop" | "mobile">("desktop");
-  useEffect(() => {
-    try {
-      if (localStorage.getItem("elx:library-view") === "mobile")
-        setView("mobile");
-    } catch {
-      /* storage blocked: keep desktop */
-    }
-  }, []);
-  const chooseView = (next: "desktop" | "mobile") => {
-    setView(next);
-    try {
-      localStorage.setItem("elx:library-view", next);
-    } catch {
-      /* storage blocked */
-    }
-  };
+  const [view, chooseView] = useCardView();
   const goal = params.get("goal");
   const page = fitPageParam(params.get("page"));
   const level = params.get("level") as EvidenceLevel | null;
@@ -124,17 +82,9 @@ export default function PopularSections() {
   // The heart flips at once; the server catches up (BUG-005).
   const { savedSet, toggle: toggleSave } = useSavedSections(saved);
 
-  /** Sets a filter to exactly this value (selects), unlike `set`, which toggles. */
-  const setOnly = (key: string, value: string | null) => {
-    const next = new URLSearchParams(params);
-    if (value === null) next.delete(key);
-    else next.set(key, value);
-    setParams(next, { replace: true, preventScrollReset: true });
-  };
-
   const set = (key: string, value: string | null) => {
     const next = new URLSearchParams(params);
-    if (value === null || next.get(key) === value) next.delete(key);
+    if (value === null) next.delete(key);
     else next.set(key, value);
     setParams(next, { replace: true, preventScrollReset: true });
   };
@@ -161,8 +111,8 @@ export default function PopularSections() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [entries, goal, page, level, onlySaved, terms, sort, savedSet]);
 
-  const countBy = (key: "goal" | "page", value: string) =>
-    entries.filter((entry) => entry[key] === value).length;
+  const countGoal = (value: string) =>
+    entries.filter((entry) => entry.goal === value).length;
   const countLevel = (value: EvidenceLevel) =>
     entries.filter((entry) => entry.research.level === value).length;
 
@@ -183,12 +133,12 @@ export default function PopularSections() {
       active: !goal && !onlySaved,
       onPick: () => browse("goal", null),
     },
-    ...GOALS.filter((item) => countBy("goal", item) > 0).map((item) => {
+    ...GOALS.filter((item) => countGoal(item) > 0).map((item) => {
       const look = GOAL_LOOK[item] ?? GOAL_LOOK.all;
       return {
         key: `goal:${item}`,
         label: goalLabel(item),
-        count: countBy("goal", item),
+        count: countGoal(item),
         color: look.color,
         path: look.icon,
         active: goal === item,
@@ -259,7 +209,7 @@ export default function PopularSections() {
               {LEVELS.map((item) => (
                 <s-clickable
                   key={item}
-                  onClick={() => set("level", item)}
+                  onClick={() => set("level", level === item ? null : item)}
                   border="base"
                   borderRadius="base"
                   padding="base"
@@ -312,7 +262,7 @@ export default function PopularSections() {
                 <SelectField
                   label="Page"
                   value={page ?? ""}
-                  onValue={(value) => setOnly("page", value || null)}
+                  onValue={(value) => set("page", value || null)}
                   options={[
                     { value: "", label: `All pages (${entries.length})` },
                     ...FIT_PAGES.map((item) => ({
@@ -332,7 +282,7 @@ export default function PopularSections() {
                 <SelectField
                   label="Evidence"
                   value={level ?? ""}
-                  onValue={(value) => setOnly("level", value || null)}
+                  onValue={(value) => set("level", value || null)}
                   options={[
                     { value: "", label: "All evidence" },
                     ...LEVELS.map((item) => ({
@@ -345,7 +295,7 @@ export default function PopularSections() {
                   label="Sort"
                   value={sort}
                   onValue={(value) =>
-                    setOnly("sort", value === "popular" ? null : value)
+                    set("sort", value === "popular" ? null : value)
                   }
                   options={[
                     { value: "popular", label: "Sort: Most popular" },
@@ -408,13 +358,11 @@ export default function PopularSections() {
           <div
             className={`pv-grid${view === "desktop" ? " pv-grid--desk" : ""}`}
           >
-            {shown.map((entry, index) => (
+            {shown.map((entry) => (
               <SectionCard
                 key={entry.id}
                 entry={entry}
-                thumb={null}
-                index={index}
-                inUse={inUse[entry.id] ?? 0}
+                inUse={inUse[entry.id]}
                 device={view}
                 terms={terms}
                 matchExcerpt={matchSection(sectionSearchFields(entry), terms)?.excerpt ?? null}

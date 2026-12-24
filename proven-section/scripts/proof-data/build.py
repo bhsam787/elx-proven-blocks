@@ -168,6 +168,10 @@ ARPU_COLUMN = {
     "TonerPartner": 16, "SVD": 13, "Luamaya": 7, "Jumbo": 15, "Bluebrixx": 17,
     "Seeberger": 15, "Onuia": 15, "OceansApart": 29, "Feelgrounds": 16,
 }
+# Tabs without a control/variation ARPU pair: the revenue-per-visitor uplift sits next to the conversion and
+# order-value uplifts (ARPU = CR x AOV), which is how the column is recognised and checked (2026-12-24).
+# Newshades: total ARPU uplift; Vetevo: only its newer rows have it (the older ones are conversion rate only).
+UPLIFT_COLUMN = {"Newshades": 31, "Vetevo": 46}
 ID_RE = re.compile(r"\b([A-Z][A-Z0-9]{1,4})[-_ ]?(\d{1,4})\b")
 
 
@@ -196,6 +200,10 @@ def arpu_lifts(workbook):
             if not any(row):
                 continue
             key = test_key(" ".join(str(cell) for cell in row[:4] if cell))
+            # These tabs start with the test name, which can name another test ("Follow-Up VET-386");
+            # the "KEY | name" cell is the reliable one.
+            if tab in UPLIFT_COLUMN and len(row) > 1 and re.match(r"^\s*[A-Z][A-Z0-9]{1,4}-\d+\s*\|", str(row[1] or "")):
+                key = test_key(row[1])
             if not key:
                 continue
             lift = None
@@ -204,6 +212,11 @@ def arpu_lifts(workbook):
                 a, b, c = (num(cell) for cell in row[col:col + 3])
                 if a and b and c is not None and abs((b / a - 1) - c) < 0.003:
                     lift = c
+            elif tab in UPLIFT_COLUMN:
+                col = UPLIFT_COLUMN[tab]
+                a, b, c = (num(cell) for cell in row[col:col + 3])
+                if a is not None and b and c and abs((1 + b) * (1 + c) - 1 - a) < 0.0015:
+                    lift = a
             elif tab == "AG1":
                 lift = num(row[3])
             elif tab == "Blackroll" and row[5]:

@@ -130,14 +130,6 @@
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
-.pcg-modal__name {
-  margin: 0 4px 0 10px;
-  overflow: hidden;
-  font-size: 14px;
-  font-weight: 650;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 .pcg-modal__controls {
   display: flex;
   flex-wrap: wrap;

@@ -21,14 +21,21 @@ import { FEATURE_LABELS, StartChoices, TemplateCard, templateFeatures, type Feat
 import { ElxBot } from "../components/ElxBot";
 import { Step, Steps, stepStates } from "../components/Steps";
 import { Ago } from "../cart/Ago";
-import { PolarisField } from "../widgets/SettingsForm";
+import { PolarisField } from "../widgets/polaris";
 import { scrollToEl } from "../utils/scroll";
 import { PlanNote } from "../components/Plan";
+import { rememberPage } from "../utils/pageMemory";
+import { useSettled } from "../utils/useSettled";
+import { StatusWait } from "../components/StatusWait";
+
+type EmbedStatus = Awaited<ReturnType<typeof embedStatus>>;
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
   const shopId = await shopIdOf(session.shop);
-  const [drawers, status, store] = await Promise.all([listDrawers(shopId), embedStatus(admin), storeProducts(admin, session.shop)]);
+  // The live theme is slow to read: the page doesn't wait for it.
+  const status: Promise<EmbedStatus> = embedStatus(admin).catch(() => ({ enabled: null, themeName: null }));
+  const [drawers, store] = await Promise.all([listDrawers(shopId), storeProducts(admin, session.shop)]);
   const templates = cartTemplates().map((template) => ({
     id: template.id,
     name: template.name,
@@ -57,6 +64,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     currency: store.currency || "USD",
   };
 };
+
+export const clientLoader = rememberPage;
 
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -151,12 +160,13 @@ function EmbedPicture() {
 }
 
 /** Until the drawer shows on the store: what's left to do, one step at a time. */
-function GoLiveCard({ data, onTemplates }: { data: Data; onTemplates: () => void }) {
+function GoLiveCard({ data, status, looking, onTemplates }: { data: Data; status: EmbedStatus; looking: boolean; onTemplates: () => void }) {
   const live = data.drawers.find((drawer) => drawer.isLive);
   const draft = data.drawers[0];
-  const on = data.status.enabled === true;
-  const unknown = data.status.enabled === null;
+  const on = status.enabled === true;
+  const unknown = status.enabled === null;
   const revalidator = useRevalidator();
+  const checking = looking || revalidator.state !== "idle";
   const [opened, setOpened] = useState(false);
   const [checked, setChecked] = useState(false);
   const check = () => {
@@ -173,7 +183,7 @@ function GoLiveCard({ data, onTemplates }: { data: Data; onTemplates: () => void
     return () => document.removeEventListener("visibilitychange", onShow);
   }, [opened, on, revalidator]);
   const states = stepStates([Boolean(live), on || opened, on]);
-  const theme = data.status.themeName ? `“${data.status.themeName}”` : "your live theme";
+  const theme = status.themeName ? `“${status.themeName}”` : "your live theme";
   return (
     <s-section heading="Put your cart drawer on your store" subheading="Three steps, about two minutes. Until then shoppers see your theme's own cart.">
       <div className="pvc-golive">
@@ -222,10 +232,10 @@ function GoLiveCard({ data, onTemplates }: { data: Data; onTemplates: () => void
           >
             {!on && (
               <s-stack direction="inline" gap="small-200" alignItems="center">
-                <s-button icon="refresh" variant={states[2] === "now" ? "primary" : "secondary"} loading={revalidator.state !== "idle" || undefined} onClick={check}>
+                <s-button icon="refresh" variant={states[2] === "now" ? "primary" : "secondary"} loading={checking || undefined} onClick={check}>
                   I saved it, check now
                 </s-button>
-                {checked && revalidator.state === "idle" && (
+                {checked && !checking && (
                   <s-text color="subdued">{unknown ? "We can't read your theme right now. Open your store to see if the drawer shows." : "Still off. Did you press Save?"}</s-text>
                 )}
               </s-stack>
@@ -241,8 +251,10 @@ function GoLiveCard({ data, onTemplates }: { data: Data; onTemplates: () => void
 /** The setup steps until the drawer shows on the store, then one line about the live drawer. */
 function StatusCard({ data, onTemplates }: { data: Data; onTemplates: () => void }) {
   const live = data.drawers.find((drawer) => drawer.isLive);
-  const enabled = data.status.enabled;
-  if (!live || enabled !== true) return <GoLiveCard data={data} onTemplates={onTemplates} />;
+  const { value: status, pending } = useSettled<EmbedStatus>(data.status);
+  if (live && !status) return <StatusWait icon="cart" />;
+  if (!live || status?.enabled !== true)
+    return <GoLiveCard data={data} status={status ?? { enabled: null, themeName: null }} looking={pending} onTemplates={onTemplates} />;
   return (
     <s-section accessibilityLabel="Your live cart drawer">
       <div className="pvc-live">
@@ -257,7 +269,7 @@ function StatusCard({ data, onTemplates }: { data: Data; onTemplates: () => void
           <s-paragraph color="subdued">
             {live.changed
               ? "Shoppers still see the version you published last. Open the drawer and press Publish to update it."
-              : `Shoppers see it instead of the cart in ${data.status.themeName ?? "your theme"}`}
+              : `Shoppers see it instead of the cart in ${status.themeName ?? "your theme"}`}
             {!live.changed && live.publishedAt && <Ago iso={live.publishedAt} prefix=" · Published " />}
           </s-paragraph>
         </div>
