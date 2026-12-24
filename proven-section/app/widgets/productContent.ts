@@ -303,6 +303,8 @@ export function targetMatches(target: ContentTarget, product: ProductFacts): boo
     : target.rules.some((rule) => ruleMatches(rule, product));
 }
 
+export * from "./pickedRows";
+
 /** Cleans a target from the client. */
 export function cleanTarget(input: unknown): ContentTarget | null {
   const value = input as Partial<ContentTarget> | null;

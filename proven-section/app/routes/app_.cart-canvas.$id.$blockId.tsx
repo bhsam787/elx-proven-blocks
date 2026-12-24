@@ -76,7 +76,11 @@ export default function CartCanvasRoute() {
               <s-banner tone="critical">This canvas is no longer in the drawer. It may have been removed in another tab.</s-banner>
               <s-button
                 variant="primary"
-                onClick={() => window.parent?.postMessage({ type: "elx:cart-canvas-done", drawerId: data.drawer.id, blocks: [] }, window.location.origin)}
+                onClick={() => {
+                  const message = { type: "elx:cart-canvas-done", drawerId: data.drawer.id, blocks: [] };
+                  window.opener?.postMessage(message, window.location.origin);
+                  if (window.parent !== window) window.parent.postMessage(message, window.location.origin);
+                }}
               >
                 Close the editor
               </s-button>

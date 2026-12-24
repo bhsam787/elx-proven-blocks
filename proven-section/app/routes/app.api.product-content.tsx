@@ -7,7 +7,6 @@ import {
   checkProduct,
   createContent,
   deleteContent,
-  duplicateContent,
   listContent,
   reorderContent,
   republishProductContent,
@@ -15,14 +14,14 @@ import {
   ruleValues,
   updateContent,
 } from "../services/product-content.server";
-import { cleanTarget, rowAllowed } from "../widgets/productContent";
+import { cleanTarget, missingTarget, namesOf, pickedIn, rowAllowed, targetReady, withoutPicked, type ContentTarget } from "../widgets/productContent";
 
 /** Product content tab + row editor: one JSON endpoint, `intent` picks the job. */
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
   const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop }, select: { id: true } });
   const body = (await request.json()) as {
-    intent: "list" | "create" | "update" | "delete" | "duplicate" | "reorder" | "check" | "count" | "values";
+    intent: "list" | "create" | "update" | "delete" | "reorder" | "check" | "count" | "values";
     widgetId?: string;
     id?: string;
     ids?: string[];
@@ -54,25 +53,47 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     }
   };
 
+  /** Picked products and collections can be in one row only: leaves out the ones another row has. */
+  const free = async <T extends Exclude<ContentTarget, { kind: "rule" }>>(target: T, exceptRow?: string) => {
+    const taken = pickedIn(await listContent(shop.id, widget!.id), target.kind, exceptRow);
+    return { ...withoutPicked(target, taken), taken };
+  };
+  const alreadyThere = (target: Exclude<ContentTarget, { kind: "rule" }>, dropped: string[]) =>
+    `${namesOf(dropped, target.labels, target.kind === "products" ? "Product" : "Collection")} already ${dropped.length === 1 ? "has a row" : "have rows"} here. Edit that instead.`;
+
   switch (body.intent) {
     case "list":
       return Response.json({ ok: true, rows: await listContent(shop.id, widget!.id, widget!.type) });
     case "create": {
+      // Sent by the row editor's first Save: opening the editor stores nothing.
       const target = cleanTarget(body.target);
-      if (!target) return Response.json({ ok: false, error: "Pick products, collections or a rule first." }, { status: 400 });
+      if (!targetReady(target)) return Response.json({ ok: false, error: target ? missingTarget(target) : "Pick products, collections or a rule first." }, { status: 400 });
       if (!rowAllowed(widget!.type, target)) return Response.json({ ok: false, error: "This section shows the same content there." }, { status: 400 });
+      if (target.kind !== "rule") {
+        const { dropped } = await free(target);
+        if (dropped.length) return Response.json({ ok: false, error: alreadyThere(target, dropped) }, { status: 409 });
+      }
+      const targets: ContentTarget[] =
+        !body.each || target.kind === "rule"
+          ? [target]
+          : target.kind === "products"
+            ? target.productIds.map((id) => ({ kind: "products", productIds: [id], labels: { [id]: target.labels?.[id] ?? "" } }))
+            : target.collectionIds.map((id) => ({ kind: "collections", collectionIds: [id], labels: { [id]: target.labels?.[id] ?? "" } }));
       const ids: string[] = [];
-      if (body.each && target.kind === "products") {
-        for (const productId of target.productIds.slice(0, 50))
-          ids.push(await createContent(shop.id, widget!, { target: { kind: "products", productIds: [productId], labels: { [productId]: target.labels?.[productId] ?? "" } } }));
-      } else if (body.each && target.kind === "collections") {
-        for (const id of target.collectionIds.slice(0, 50))
-          ids.push(await createContent(shop.id, widget!, { target: { kind: "collections", collectionIds: [id], labels: { [id]: target.labels?.[id] ?? "" } } }));
-      } else ids.push(await createContent(shop.id, widget!, { target, name: body.name }));
-      // New rows have no changes yet: nothing reaches the store until they're edited.
-      return Response.json({ ok: true, ids, rows: await listContent(shop.id, widget!.id, widget!.type) });
+      const add = (item: ContentTarget) => createContent(shop.id, widget!, { target: item, name: body.name, content: body.content, translations: body.translations });
+      for (let i = 0; i < targets.length; i += 10) ids.push(...(await Promise.all(targets.slice(i, i + 10).map(add))));
+      return Response.json({ ok: true, ids, ...(await publish()) });
     }
     case "update": {
+      const next = cleanTarget(body.target);
+      if (next && !targetReady(next)) return Response.json({ ok: false, error: missingTarget(next) }, { status: 400 });
+      if (next && next.kind !== "rule") {
+        // Only newly added ones: a row that already repeats a product can still be edited.
+        const before = (await listContent(shop.id, widget!.id)).find((row) => row.id === body.id)?.target;
+        const own = new Set(before?.kind === "products" ? before.productIds : before?.kind === "collections" ? before.collectionIds : []);
+        const dropped = (await free(next, String(body.id ?? ""))).dropped.filter((id) => !own.has(id));
+        if (dropped.length) return Response.json({ ok: false, error: alreadyThere(next, dropped) }, { status: 409 });
+      }
       const done = await updateContent(shop.id, widget!.type, String(body.id ?? ""), {
         name: body.name,
         target: body.target,
@@ -84,9 +105,6 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     }
     case "delete":
       await deleteContent(shop.id, String(body.id ?? ""));
-      return Response.json({ ok: true, rows: await listContent(shop.id, widget!.id, widget!.type), ...(await publish()) });
-    case "duplicate":
-      await duplicateContent(shop.id, String(body.id ?? ""), widget!.type);
       return Response.json({ ok: true, rows: await listContent(shop.id, widget!.id, widget!.type), ...(await publish()) });
     case "reorder":
       await reorderContent(shop.id, widget!.id, (body.ids ?? []).map(String));
