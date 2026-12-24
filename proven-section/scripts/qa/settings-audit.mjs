@@ -58,8 +58,18 @@ const SIGNATURE = () => {
   return { rows, clip, html: roots.map((r) => r.outerHTML).join("") };
 };
 
-async function render(page, handle, settings) {
-  const html = await previewDocument(handle, { settings, stage: stages[handle] ?? "bare", assetBase, context: sampleContext(), interactive: false });
+// Preview states (Guide opened, Goal reached…) from app/widgets/previewStates.ts, as JSON
+// (scripts/qa/out/preview-states.json): an option that changes nothing in the default
+// state is re-checked in each of them, like a merchant would with the "Show:" select.
+const statesFile = path.join(here, "out", "preview-states.json");
+const STATES = fs.existsSync(statesFile) ? JSON.parse(fs.readFileSync(statesFile, "utf8")) : {};
+// Blank must-have values the editor fills for its preview (app/widgets/previewExamples.ts).
+const EXAMPLES = { "promo-code-box": { code: "WELCOME10" } };
+
+async function render(page, handle, settings, state = "") {
+  const filled = { ...settings };
+  for (const [key, value] of Object.entries(EXAMPLES[handle] ?? {})) if (!String(filled[key] ?? "").trim()) filled[key] = value;
+  const html = await previewDocument(handle, { settings: filled, stage: stages[handle] ?? "bare", assetBase, context: sampleContext(), interactive: false, state });
   const file = path.join(out, `${handle}-${process.pid}-${page._wid}.html`);
   fs.writeFileSync(file, html);
   await page.goto(`file:///${file.replace(/\\/g, "/")}`, { waitUntil: "load" });
@@ -103,6 +113,17 @@ const same = (base, again, v) => {
   return true;
 };
 
+/** Whether the change shows in one of the section's preview states. */
+async function worksInAState(page, handle, settings, v) {
+  for (const state of STATES[handle] ?? []) {
+    const sbase = await render(page, handle, settings, state);
+    const sagain = await render(page, handle, settings, state);
+    const sig = await render(page, handle, { ...settings, [v.s.id]: v.value }, state);
+    if (!same(sbase, sagain, sig)) return true;
+  }
+  return false;
+}
+
 async function auditType(page, handle) {
   const { defs } = readBlock(handle);
   const report = { handle, name: defs.name, unstable: 0, dead: [], lookDead: [], textHidden: [], errors: [] };
@@ -120,7 +141,7 @@ async function auditType(page, handle) {
     if (v.kind === "text") {
       const needle = v.s.type === "url" ? `${MARK.toLowerCase()}.example` : MARK;
       if (!sig.html.includes(needle)) report.textHidden.push({ id: v.s.id, label: v.s.label });
-    } else if (same(base, again, sig)) report.dead.push({ id: v.s.id, label: v.s.label, kind: v.kind, value: v.label ?? v.value });
+    } else if (same(base, again, sig) && !(await worksInAState(page, handle, {}, v))) report.dead.push({ id: v.s.id, label: v.s.label, kind: v.kind, value: v.label ?? v.value });
   }
   for (const look of looks) {
     const lbase = await render(page, handle, { look });
@@ -128,7 +149,7 @@ async function auditType(page, handle) {
     for (const v of variants(defs).filter((x) => x.kind === "option" || x.kind === "toggle")) {
       if (v.s.id === "look") continue;
       const sig = await render(page, handle, { look, [v.s.id]: v.value });
-      if (same(lbase, lagain, sig)) report.lookDead.push({ look, id: v.s.id, label: v.s.label, value: v.label ?? v.value });
+      if (same(lbase, lagain, sig) && !(await worksInAState(page, handle, { look }, v))) report.lookDead.push({ look, id: v.s.id, label: v.s.label, value: v.label ?? v.value });
     }
   }
   report.errors.push(...new Set(errors));
