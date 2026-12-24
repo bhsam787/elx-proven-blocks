@@ -2,12 +2,7 @@
 import type { Bundle, BundleCopy, Tier } from "../../packages/bundle-core/src/types";
 import { PolarisField, PolarisSelect } from "../widgets/SettingsForm";
 import type { Change } from "./OfferTab";
-
-export interface ShopLanguage {
-  locale: string;
-  name: string;
-  primary: boolean;
-}
+import type { ShopLanguage } from "../utils/languages";
 
 const COPY_FIELDS: { key: keyof BundleCopy; label: string }[] = [
   { key: "heading", label: "Heading" },

@@ -25,6 +25,8 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     product?: string;
     /** Custom data: preview a collection page with this title. */
     collection?: string;
+    /** The preview's language; "" = the main one. The settings come already translated. */
+    locale?: string;
   };
   const type = String(body.type ?? "");
   if (!WIDGET_DEFS[type]) return Response.json({ html: null }, { status: 400 });
@@ -40,6 +42,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     css: scopeCss(String(body.css ?? ""), "PREVIEW"),
     interactive: true,
     state: typeof body.state === "string" ? body.state.slice(0, 40) : undefined,
+    locale: typeof body.locale === "string" ? body.locale : "",
   });
   return Response.json({ html });
 };

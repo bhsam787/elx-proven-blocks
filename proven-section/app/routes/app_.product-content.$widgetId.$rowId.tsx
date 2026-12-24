@@ -8,7 +8,6 @@ import prisma from "../db.server";
 import { customCssOf } from "../services/widgets.server";
 import { sectionPreview, storeContext, withPageCollection, withPageProduct } from "../services/preview.server";
 import { getContent, listContent, pickedTitles, resolveTarget } from "../services/product-content.server";
-import { otherLocales } from "../services/locales.server";
 import { productsByIds } from "../bundles/products.server";
 import { pickCollections, pickProducts } from "../bundles/lib";
 import { cleanSettings, usableTranslations, type Settings } from "../widgets/registry";
@@ -19,6 +18,7 @@ import { findSection } from "../sections/catalog";
 import { scopeCss } from "../css/scope";
 import { PolarisSelect, Segmented, SettingsForm, TranslationField } from "../widgets/SettingsForm";
 import { SearchSelect } from "../widgets/SearchSelect";
+import { PreviewLanguageNote, PreviewLanguageSelect, usePreviewLanguage } from "../components/PreviewLanguage";
 import { ProductPreviewPane } from "../widgets/ProductPreviewPane";
 import { contentApi } from "../widgets/ProductContentPanel";
 import {
@@ -103,7 +103,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const collections = row.target.kind === "collections" ? row.target : null;
   const products = collections ? [] : await productsByIds(admin, resolved.ids.slice(0, 30));
   const samples: Sample[] = collections ? samplesOf(collections) : products.map(({ id, title, image }) => ({ id, title, image }));
-  const [context, locales, rows] = await Promise.all([storeContext(admin, session.shop), otherLocales(admin), listContent(shop.id, widget.id)]);
+  const [context, rows] = await Promise.all([storeContext(admin, session.shop), listContent(shop.id, widget.id)]);
   const first = products[0];
   return {
     apiKey: process.env.SHOPIFY_API_KEY || "",
@@ -112,7 +112,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     base,
     /** The section's own translations. */
     translations: usableTranslations(widget.type, base, widget.translations),
-    locales,
+    languages: context.languages,
     css,
     row,
     /** One row per picked product (or collection) on save. */
@@ -130,6 +130,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
         page: collections ? "collection" : "product",
         css: scopeCss(css, "PREVIEW"),
         interactive: true,
+        locale: "",
       })) ?? "",
   };
 };
@@ -152,7 +153,8 @@ const done = (message?: string, isError = false) => {
 
 function RowEditor() {
   const data = useLoaderData<typeof loader>();
-  const { widget, base, defs, locales } = data;
+  const { widget, base, defs, languages } = data;
+  const locales = useMemo(() => languages.filter((language) => !language.primary), [languages]);
   const [target, setTarget] = useState<ContentTarget>(data.row.target);
   const [content, setContent] = useState<Settings>(data.row.content);
   const [allTranslations, setTranslations] = useState<Record<string, Settings>>(data.row.translations);
@@ -250,18 +252,26 @@ function RowEditor() {
   const [view, setView] = useState<"content" | "translate">("content");
   const [locale, setLocale] = useState(locales[0]?.locale ?? "");
   const translating = view === "translate" && Boolean(locale);
+  const edited = useMemo(() => ({ content, translations }), [content, translations]);
+  const { shown: lang, pick: pickLanguage } = usePreviewLanguage({
+    languages,
+    editing: translating ? "translation" : "main",
+    locale,
+    onLocale: setLocale,
+    edited,
+  });
   const textIds = useMemo(() => rowTextIds(widget.type, content), [widget.type, content]);
-  // The preview follows: the main language, or the language being translated.
+  // The preview follows: the main language, the one being translated or the one picked in the preview.
   const shown = useMemo(
     () =>
-      translating
+      lang
         ? rowSettings(
-            { type: widget.type, s: base, l: { [locale]: { ...base, ...data.translations[locale] } } },
+            { type: widget.type, s: base, l: { [lang]: { ...base, ...data.translations[lang] } } },
             { content, translations },
-            locale,
+            lang,
           )
         : valuesNow,
-    [translating, widget.type, base, locale, data.translations, content, translations, valuesNow],
+    [widget.type, base, lang, data.translations, content, translations, valuesNow],
   );
 
   /* --------------------------------------------------------- preview */
@@ -284,7 +294,7 @@ function RowEditor() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           signal: controller.signal,
-          body: JSON.stringify({ type: widget.type, settings: shown, source: "store", css: data.css, ...(isCollections ? { page: "collection", collection: match.samples.find((sample) => sample.id === productId)?.title ?? "Collection" } : { page: "product", product: productId }) }),
+          body: JSON.stringify({ type: widget.type, settings: shown, source: "store", css: data.css, locale: lang, ...(isCollections ? { page: "collection", collection: match.samples.find((sample) => sample.id === productId)?.title ?? "Collection" } : { page: "product", product: productId }) }),
         });
         const result = (await response.json()) as { html: string | null };
         if (result.html) setHtml(result.html);
@@ -297,7 +307,7 @@ function RowEditor() {
       controller.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shown, productId, widget.type, data.css]);
+  }, [shown, lang, productId, widget.type, data.css]);
 
   /* ------------------------------------------------------------ save */
   const busy = useRef(false);
@@ -485,7 +495,7 @@ function RowEditor() {
                   label="Language"
                   value={locale}
                   options={locales.map((item) => ({ value: item.locale, label: item.name }))}
-                  details="Blank fields show your main-language text. The preview shows this language."
+                  details="The preview shows this language while you type. Blank fields show your main-language text."
                   onValue={setLocale}
                 />
                 {textIds.map((id) => (
@@ -541,6 +551,17 @@ function RowEditor() {
           products={match.samples}
           productId={productId}
           onProduct={setProductId}
+          language={<PreviewLanguageSelect languages={languages} shown={lang} onPick={pickLanguage} />}
+          note={
+            <PreviewLanguageNote
+              languages={languages}
+              shown={lang}
+              done={textIds.filter((id) => String(translations[lang]?.[id] ?? "").trim()).length}
+              total={textIds.length}
+              thing="section"
+              action={!translating && <s-button onClick={() => setView("translate")}>Translate texts</s-button>}
+            />
+          }
         />
       </div>
     </div>

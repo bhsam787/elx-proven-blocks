@@ -432,23 +432,3 @@ export async function storeProducts(admin: AdminApiContext, shop: string) {
   productCache.set(shop, { at: Date.now(), value });
   return value;
 }
-
-const LOCALES = `#graphql
-  query CartLocales { shopLocales { locale name primary published } }
-`;
-
-export interface ShopLanguage {
-  locale: string;
-  name: string;
-  primary: boolean;
-}
-
-export async function shopLanguages(admin: AdminApiContext): Promise<ShopLanguage[]> {
-  try {
-    const response = await admin.graphql(LOCALES);
-    const { data } = await response.json();
-    return ((data?.shopLocales ?? []) as ShopLanguage[]).map(({ locale, name, primary }) => ({ locale, name, primary }));
-  } catch {
-    return [];
-  }
-}

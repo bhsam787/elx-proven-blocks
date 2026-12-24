@@ -502,8 +502,8 @@ export default function BundlesHome() {
                   value={previewDevice}
                   onValue={(next) => setPreviewDevice(next as "desktop" | "phone")}
                   options={[
-                    { value: "desktop", icon: "desktop", title: "Desktop", label: <span className="pve-lbl">Desktop</span> },
-                    { value: "phone", icon: "mobile", title: "Phone", label: <span className="pve-lbl">Phone</span> },
+                    { value: "desktop", icon: "desktop", title: "Desktop", label: "Desktop" },
+                    { value: "phone", icon: "mobile", title: "Phone", label: "Phone" },
                   ]}
                 />
                 <s-stack direction="inline" gap="small-200">

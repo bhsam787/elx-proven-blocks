@@ -55,7 +55,7 @@ export function StorePagePreview({
     // Box and set previews fill sample products from the pool: send what the bundle now uses.
     const products = pool.filter((product) => wanted.has(product.id) && product.id !== page?.id).slice(0, 60);
     return page
-      ? JSON.stringify({ bundle: compileForPreview(filled, code, locale), product: asPage(page), products: products.map(asPage), moneyFormat, currency })
+      ? JSON.stringify({ bundle: compileForPreview(filled, code, locale), product: asPage(page), products: products.map(asPage), moneyFormat, currency, locale })
       : "";
   }, [bundle, pool, productId, code, locale, moneyFormat, currency]);
 

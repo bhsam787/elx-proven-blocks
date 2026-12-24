@@ -1,3 +1,4 @@
+import { shopLanguages } from "./locales.server";
 import { readThemeStyle, type ThemeStyle } from "./theme-style.server";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss } from "../widgets/design";
@@ -83,8 +84,8 @@ export async function storeContext(
   const hit = cache.get(shop);
   if (!refresh && hit && Date.now() - hit.at < TTL) {
     if (!freshTheme) return hit.context;
-    const theme = await readThemeStyle(admin, shop);
-    const context = { ...hit.context, theme: theme ?? undefined } as Context;
+    const [theme, languages] = await Promise.all([readThemeStyle(admin, shop), shopLanguages(admin)]);
+    const context = { ...hit.context, theme: theme ?? undefined, languages } as Context;
     cache.set(shop, { at: hit.at, context });
     return context;
   }
@@ -92,7 +93,7 @@ export async function storeContext(
   let context = sampleContext();
   // The live theme's look (fonts, colours, width), read beside the products; a product
   // failure doesn't lose the theme.
-  const themeRead = readThemeStyle(admin, shop);
+  const themeRead = Promise.all([readThemeStyle(admin, shop), shopLanguages(admin)]);
   try {
     const response = await admin.graphql(STORE_QUERY);
     const { data } = (await response.json()) as { data?: StoreData };
@@ -103,7 +104,8 @@ export async function storeContext(
     const detail = (error as { body?: { errors?: unknown }; message?: string });
     errors.set(shop, JSON.stringify(detail.body?.errors ?? detail.message ?? String(error)).slice(0, 600));
   }
-  const theme = await themeRead;
+  const [theme, languages] = await themeRead;
+  context.languages = languages;
   if (theme) (context as Context & { theme?: ThemeStyle }).theme = theme;
   cache.set(shop, { at: Date.now(), context });
   return context;
@@ -293,6 +295,7 @@ export async function sectionPreview(
     thumb = false,
     page,
     state,
+    locale,
   }: {
     highlight?: boolean;
     stage?: Stage;
@@ -304,6 +307,8 @@ export async function sectionPreview(
     page?: string;
     /** A moment the shopper only sees after acting (app/widgets/previewStates.ts). */
     state?: string;
+    /** Language the page is in ("" = the main one). Given: the header's language switcher works (utils/languages.ts). */
+    locale?: string;
   } = {},
 ) {
   try {
@@ -318,6 +323,7 @@ export async function sectionPreview(
       interactive,
       thumb,
       state,
+      locale,
     });
     return html;
   } catch (error) {

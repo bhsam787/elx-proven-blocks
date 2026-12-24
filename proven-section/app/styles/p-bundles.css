@@ -194,25 +194,6 @@
   background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
-.pvb-pick {
-  margin-left: auto;
-}
-/* The preview bar stays on one row: a narrow pane turns Desktop/Mobile and Preview/Select into icons (they have titles). */
-.pvb-bar {
-  container: pvb-bar / inline-size;
-}
-@container pvb-bar (max-width: 780px) {
-  .pve-lbl {
-    display: none;
-  }
-}
-/* Too narrow even for that: the product gets its own row, lined up with the switches. */
-@container pvb-bar (max-width: 565px) {
-  .pvb-pick {
-    flex-basis: 100%;
-    margin-left: 0;
-  }
-}
 .pvb-grid2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));

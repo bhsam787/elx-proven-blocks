@@ -9,12 +9,7 @@ import { collectTexts, UI_TEXT_PACKS, type TextEntry, type UiTextKey } from "../
 import { useFieldValue } from "../components/useFieldValue";
 import { PolarisField, Press } from "../widgets/SettingsForm";
 import { HighlightContext } from "./fields";
-
-export interface ShopLanguage {
-  locale: string;
-  name: string;
-  primary: boolean;
-}
+import type { ShopLanguage } from "../utils/languages";
 
 const GROUP_LABEL: Record<TextEntry["group"], string> = {
   header: "Header",

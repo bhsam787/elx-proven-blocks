@@ -41,6 +41,8 @@ export interface BundlePreviewOptions {
   variant?: string;
   /** Interactive (pick tiers, variants, box items); add-to-cart is simulated. */
   interactive?: boolean;
+  /** The widget's built-in words in the shown language (English when left out). */
+  words?: Record<string, string>;
   /** Outline a part (tier id, item id, "heading"…) the editor is changing. */
   highlight?: string | null;
 }
@@ -96,7 +98,7 @@ export function mountBundlePreview(host: HTMLElement, bundle: CompiledBundle, op
   const env = (): Env => ({
     preview: true,
     money: { format: opts.moneyFormat || "${{amount}}", rate: 1 },
-    tx: texts(),
+    tx: texts(opts.words),
     variant: opts.variant || "main",
     preselect: true,
     theme: null,

@@ -7,7 +7,8 @@ import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { customCssOf, publishWidgets, updateWidget } from "../services/widgets.server";
 import { sectionPreview, storeContext } from "../services/preview.server";
-import { cleanSettings, type Settings } from "../widgets/registry";
+import { cleanSettings, usableTranslations, type Settings } from "../widgets/registry";
+import { usePreviewLanguageClicks } from "../components/PreviewLanguage";
 import { findSection } from "../sections/catalog";
 import { CustomCssPanel, DEFAULT_DEVICE, PREVIEW_DEVICES, deviceLabel, type PreviewDevice } from "../css/CustomCssPanel";
 import { cssVocabulary } from "../css/vocabulary.server";
@@ -45,12 +46,15 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     widget: { id: widget.id, code: widget.code, name: widget.name, type: widget.type, customCss },
     typeName: findSection(widget.type)?.name ?? widget.type,
     settings,
+    /** Usable translations: the preview header's language switcher shows them. */
+    translations: usableTranslations(widget.type, settings, widget.translations),
     vocabulary,
     preview:
       (await sectionPreview(widget.type, await storeContext(admin, session.shop), {
         settings,
         // On a real page, like the store (picking still only takes the section's parts).
         interactive: true,
+        locale: "",
       })) ?? "",
   };
 };
@@ -90,6 +94,13 @@ function CssStudio() {
   const [closing, setClosing] = useState(false);
   const dirty = css !== saved;
   const busy = fetcher.state !== "idle";
+
+  // The language switcher in the preview's store header.
+  const translated = useFetcher<{ html: string | null }>();
+  usePreviewLanguageClicks((locale) => {
+    const settings = { ...data.settings, ...data.translations[locale] } as Settings;
+    translated.submit(JSON.stringify({ type: data.widget.type, settings, source: "store", locale }), { method: "post", action: "/app/api/preview", encType: "application/json" });
+  });
 
   // What was sent: typing goes on during the save, and only this is saved.
   const submitted = useRef(css);
@@ -165,7 +176,7 @@ function CssStudio() {
           value={css}
           vocabulary={data.vocabulary}
           root={data.vocabulary.root}
-          previewHtml={data.preview}
+          previewHtml={translated.data?.html ?? data.preview}
           device={device}
           onChange={setCss}
         />

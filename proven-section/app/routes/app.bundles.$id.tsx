@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs, ShouldRevalidateFunction } from "react-router";
 import { useFetcher, useLoaderData, useRevalidator, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
-import { shopIdOf, shopLanguages } from "../services/cart.server";
+import { shopIdOf } from "../services/cart.server";
+import { shopLanguages } from "../services/locales.server";
 import { bundleStats, collectionProducts, getBundle, liveReach, publishBundle, saveBundleDraft, setBundleStatus, simulateCart } from "../services/bundles.server";
 import type { Bundle, EvalLine } from "../../packages/bundle-core/src/types";
 import { bundleReach, checkBundle, sharedProducts } from "../../packages/bundle-core/src/compile";
@@ -15,6 +16,7 @@ import { CatalogContext, type Catalog } from "../bundles/fields";
 import { KIND_INFO, PATCH_KEYS, formatMoney, pickProducts, provenHeadline, referencedIds, withVariant, type CatalogProduct } from "../bundles/lib";
 import { blockDeepLink } from "../bundles/links";
 import { previewPool, productsByIds } from "../bundles/products.server";
+import { BUNDLE_WORDS } from "../bundles/words.server";
 import { OfferTab } from "../bundles/OfferTab";
 import { DesignTab } from "../bundles/DesignTab";
 import { RulesTab } from "../bundles/RulesTab";
@@ -25,6 +27,7 @@ import { CartSimulator, type SimResult } from "../bundles/CartSimulator";
 import { clipToPhone } from "../components/DevicePreview";
 import { StorePagePreview } from "../bundles/StorePagePreview";
 import { bundleLine } from "../bundles/guide";
+import { PreviewLanguageNote, PreviewLanguageSelect, usePreviewLanguage } from "../components/PreviewLanguage";
 import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } from "../components/ElxGuide";
 import { CopyCode } from "../components/WidgetId";
 import { defaultBundle } from "../../packages/bundle-core/src/defaults";
@@ -71,6 +74,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     pool,
     refs,
     languages,
+    words: BUNDLE_WORDS,
     others,
     inCollections,
     collections,
@@ -370,7 +374,14 @@ export default function BundleEditor() {
   const targetProducts = bundle.target.productIds.map((id) => byId[id]).filter(Boolean) as CatalogProduct[];
   const shownProduct = previewProduct && byId[previewProduct] ? previewProduct : (targetProducts[0]?.id ?? data.pool.products[0]?.id ?? "");
   const shownTitle = byId[shownProduct]?.title ?? "";
-  const previewLocale = tab === "translations" && trLocale ? trLocale : undefined;
+  const previewLang = usePreviewLanguage({
+    languages: data.languages,
+    editing: tab === "translations" ? "translation" : tab === "offer" ? "main" : null,
+    locale: trLocale,
+    onLocale: setTrLocale,
+    edited: bundle,
+  });
+  const previewLocale = previewLang.shown || undefined;
   const test = testOf(bundle);
   // The Design tab's per-part styles are painted live into the preview (no re-render), so previews get the bundle without them.
   const plain = useMemo(() => withoutStyle(view), [view]);
@@ -384,6 +395,7 @@ export default function BundleEditor() {
       moneyFormat={data.pool.moneyFormat}
       currency={currency}
       locale={previewLocale}
+      words={previewLocale ? data.words[previewLocale.split("-")[0].toLowerCase()] : undefined}
       interactive
       highlight={focusPart}
       label={`${bundle.name} preview`}
@@ -850,15 +862,15 @@ export default function BundleEditor() {
             </div>
 
             <section className="pve-preview" aria-label="Live preview">
-              <div className="pve-preview__bar pvb-bar">
+              <div className="pve-preview__bar">
                 <Segmented
                   toolbar
                   label="Preview size"
                   value={device}
                   onValue={(next) => setDevice(next as Device)}
                   options={[
-                    { value: "desktop", icon: "desktop", title: "Desktop", label: <span className="pve-lbl">Desktop</span> },
-                    { value: "phone", icon: "mobile", title: "Mobile", label: <span className="pve-lbl">Mobile</span> },
+                    { value: "desktop", icon: "desktop", title: "Desktop", label: "Desktop" },
+                    { value: "phone", icon: "mobile", title: "Mobile", label: "Mobile" },
                   ]}
                 />
                 <Segmented
@@ -877,27 +889,37 @@ export default function BundleEditor() {
                   value={picking ? "select" : "preview"}
                   onValue={(next) => setPicking(next === "select")}
                   options={[
-                    { value: "preview", icon: "view", title: "Preview: use it like a shopper", label: <span className="pve-lbl">Preview</span> },
-                    { value: "select", icon: "cursor", title: "Select: click any part of the bundle to style it", label: <span className="pve-lbl">Select</span> },
+                    { value: "preview", icon: "view", title: "Preview: use it like a shopper", label: "Preview" },
+                    { value: "select", icon: "cursor", title: "Select: click any part of the bundle to style it", label: "Select" },
                   ]}
                 />
-                <span className="pvb-pick" title={shownTitle || undefined}>
-                  {/* Shopify's own product picker: any product in the store can be the preview's product page. */}
-                  <s-button
-                    icon="product"
-                    accessibilityLabel={`Preview product: ${shownTitle}. Choose another product`}
-                    onClick={async () => {
-                      const picked = await pickProducts([], false);
-                      const product = picked?.[0];
-                      if (!product) return;
-                      catalog.add([product]);
-                      setPreviewProduct(product.id);
-                    }}
-                  >
-                    {shownTitle.length > 19 ? `${shownTitle.slice(0, 18).trimEnd()}…` : shownTitle || "Choose a product"}
-                  </s-button>
-                </span>
+                <div className="pve-preview__what">
+                  <PreviewLanguageSelect languages={data.languages} shown={previewLang.shown} onPick={previewLang.pick} />
+                  <span title={shownTitle || undefined}>
+                    {/* Shopify's own product picker: any product in the store can be the preview's product page. */}
+                    <s-button
+                      icon="product"
+                      accessibilityLabel={`Preview product: ${shownTitle}. Choose another product`}
+                      onClick={async () => {
+                        const picked = await pickProducts([], false);
+                        const product = picked?.[0];
+                        if (!product) return;
+                        catalog.add([product]);
+                        setPreviewProduct(product.id);
+                      }}
+                    >
+                      {shownTitle.length > 19 ? `${shownTitle.slice(0, 18).trimEnd()}…` : shownTitle || "Choose a product"}
+                    </s-button>
+                  </span>
+                </div>
               </div>
+              <PreviewLanguageNote
+                languages={data.languages}
+                shown={previewLang.shown}
+                thing="bundle"
+                page={stage === "page"}
+                action={tab !== "translations" && <s-button onClick={() => setTab("translations")}>Translate texts</s-button>}
+              />
               <div className="pve-preview__view" ref={paneRef}>
                 <div className="pv-eguide-wrap" ref={stageRef}>
                   {stage === "page" ? (
@@ -927,9 +949,7 @@ export default function BundleEditor() {
                 <s-text color="subdued">
                   {editing !== "main"
                     ? `Showing ${test.variants.find((variant) => variant.id === editing)?.name ?? "the variant"}.`
-                    : previewLocale
-                      ? `Preview in ${data.languages.find((language) => language.locale === previewLocale)?.name ?? previewLocale}.`
-                      : data.pool.isSample
+                    : data.pool.isSample
                         ? "Sample products: your store has none yet."
                         : stage === "page"
                           ? "Your store's look and this product. Click it like a shopper: the cart here is a preview cart. Best placement: right above the Add to cart button."

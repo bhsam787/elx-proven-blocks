@@ -1,17 +1,16 @@
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
+import type { ShopLanguage } from "../utils/languages";
 
 const LOCALES_QUERY = `#graphql
   query Locales { shopLocales { locale name primary published } }
 `;
 
-/** The store's languages besides its main one (none when they can't be read). */
-export async function otherLocales(admin: AdminApiContext): Promise<{ locale: string; name: string }[]> {
+/** The store's languages, main one included (none when they can't be read). */
+export async function shopLanguages(admin: AdminApiContext): Promise<ShopLanguage[]> {
   try {
     const response = await admin.graphql(LOCALES_QUERY);
     const { data } = await response.json();
-    return ((data?.shopLocales ?? []) as { locale: string; name: string; primary: boolean }[])
-      .filter((item) => !item.primary)
-      .map(({ locale, name }) => ({ locale, name }));
+    return ((data?.shopLocales ?? []) as ShopLanguage[]).map(({ locale, name, primary }) => ({ locale, name, primary }));
   } catch {
     // No locales scope yet (needs the app's updated access).
     return [];

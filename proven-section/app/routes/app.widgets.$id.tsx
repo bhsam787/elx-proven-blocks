@@ -1,11 +1,10 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ShouldRevalidateFunction, ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { Link, useFetcher, useLoaderData, useNavigate, useRevalidator, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { sectionPreview, stageFor, storeContext, type Stage } from "../services/preview.server";
-import { otherLocales } from "../services/locales.server";
 import { listContent } from "../services/product-content.server";
 import { bundleSetupStatus } from "../services/bundles.server";
 import { themeReadError } from "../services/theme-style.server";
@@ -17,10 +16,11 @@ import { fitPageTypes } from "../sections/pages";
 import { ownPage as ownPageOf } from "../sections/spots.js";
 import { researchFor } from "../sections/research";
 import { LevelChip } from "../sections/ui";
-import { cleanSettings, defaultSettings, translatableIds, WIDGET_DEFS, type Settings } from "../widgets/registry";
+import { cleanSettings, defaultSettings, translatableIds, usableTranslations, WIDGET_DEFS, type Settings } from "../widgets/registry";
 import { FieldGrid, PolarisField, PolarisSelect, Segmented, SettingsForm, styleDefs, TranslationField } from "../widgets/SettingsForm";
 import { clipToPhone, DevicePreview, sectionBox } from "../components/DevicePreview";
 import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } from "../components/ElxGuide";
+import { PreviewLanguageNote, PreviewLanguageSelect, usePreviewLanguage } from "../components/PreviewLanguage";
 import { lineFor, lineForSetting } from "../components/guideLine";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import { scopeCss } from "../css/scope";
@@ -76,8 +76,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   // Previews use the merchant's own store: their products, photos, collections and name
   // (the demo store only when the store has no products with photos yet).
   const context = await storeContext(admin, session.shop, { freshTheme: true });
-  const [locales, contentRows, discountSetup, devices, proven] = await Promise.all([
-    otherLocales(admin),
+  const [contentRows, discountSetup, devices, proven] = await Promise.all([
     listContent(shop.id, widget.id, widget.type).catch(() => []),
     // Free gift / second item: the app's own discount applies the saving (needs write_discounts).
     NEEDS_DISCOUNT.has(widget.type) ? bundleSetupStatus(admin, session.shop).catch(() => null) : Promise.resolve(null),
@@ -101,7 +100,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     level: researchFor(widget.type)?.level ?? null,
     defs: WIDGET_DEFS[widget.type]?.settings ?? [],
     translatable: translatableIds(widget.type),
-    locales,
+    languages: context.languages,
     devices: devices[widget.id] ?? EVERYWHERE,
     /** Custom data rows: their texts are translated in the row. */
     contentRows: contentRows.length,
@@ -113,7 +112,7 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     /** Why the live theme couldn't be read (the preview then has a plain look). */
     themeError: themeReadError(session.shop),
     stage: stageFor(widget.type),
-    preview: await sectionPreview(widget.type, context, { settings: withoutDesign(settings), css: scopeCss(customCss, "PREVIEW"), interactive: true }),
+    preview: await sectionPreview(widget.type, context, { settings: withoutDesign(settings), css: scopeCss(customCss, "PREVIEW"), interactive: true, locale: "" }),
     addUrl: section ? addToThemeUrl(session.shop, process.env.SHOPIFY_API_KEY || "", section) : null,
     // One-click "Add to …" per page template (Placement tab). Header sections sit in
     // the header group, on every page: their one link is the usual Add to theme.
@@ -169,7 +168,7 @@ const clampSplit = (value: number) => Math.max(30, Math.min(66, value));
 
 export default function WidgetEditor() {
   const data = useLoaderData<typeof loader>();
-  const { widget, section, defs, preview, addUrl, locales, translatable, proof, level, storeUrl } = data;
+  const { widget, section, defs, preview, addUrl, languages, translatable, proof, level, storeUrl } = data;
   const revalidator = useRevalidator();
   const [params] = useSearchParams();
   const save = useFetcher<typeof action>();
@@ -241,6 +240,7 @@ export default function WidgetEditor() {
   );
   // Edited in the CSS studio (its own page in a max modal), saved there.
   const customCss = widget.customCss;
+  const locales = useMemo(() => languages.filter((language) => !language.primary), [languages]);
   const [locale, setLocale] = useState(locales[0]?.locale ?? "");
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const [stage, setStage] = useState<Stage>(data.stage);
@@ -255,10 +255,6 @@ export default function WidgetEditor() {
     if (previewState && !states.some((item) => item.value === previewState)) setPreviewState("");
   }, [previewState, states]);
   const [menuGranted, setMenuGranted] = useState(false);
-  // Preview bar on one line: labels stay while they fit; when the bar would overflow, the
-  // Desktop/Mobile words go first (data-compact 1), then Preview/Select (2, which may wrap).
-  const [previewBar, setPreviewBar] = useState<HTMLDivElement | null>(null);
-  const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
   const [html, setHtml] = useState(preview ?? "");
   const [saved, setSaved] = useState(() =>
     JSON.stringify({ name: widget.name, settings: widget.settings, translations: widget.translations }),
@@ -292,20 +288,6 @@ export default function WidgetEditor() {
           : [{ value: item.value, label: item.label }],
     ),
   ];
-  useBrowserLayoutEffect(() => {
-    const bar = previewBar;
-    if (!bar) return;
-    const fit = () => {
-      for (const level of ["0", "1", "2"]) {
-        bar.dataset.compact = level;
-        if (bar.scrollWidth <= bar.clientWidth + 1) return;
-      }
-    };
-    fit();
-    const observer = new ResizeObserver(fit);
-    observer.observe(bar);
-    return () => observer.disconnect();
-  }, [previewBar, states.length, stage, previewPages.length, menuGranted, data.menuFromTheme]);
   const dirty = snapshot !== saved;
   const saving = save.state !== "idle";
 
@@ -359,23 +341,38 @@ export default function WidgetEditor() {
   const contentKey = JSON.stringify(content);
   const design = (settings[DESIGN_KEY] ?? {}) as Design;
 
+  // The language the preview shows: the one being edited, or the one picked in the preview.
+  const editKey = `${contentKey}${JSON.stringify(translations)}`;
+  const previewLang = usePreviewLanguage({
+    languages,
+    editing: tab === "translate" ? "translation" : tab === "content" ? "main" : null,
+    locale,
+    onLocale: setLocale,
+    edited: editKey,
+  });
+  const translated = useMemo(
+    () => (previewLang.shown ? (usableTranslations(widget.type, content, { [previewLang.shown]: translations[previewLang.shown] })[previewLang.shown] ?? {}) : null),
+    [previewLang.shown, widget.type, content, translations],
+  );
+  // Like the store: the section's settings with this language's texts on top.
+  const shownContent = translated ? { ...content, ...translated } : content;
+  const shownKey = JSON.stringify(shownContent);
+
   // Re-render the preview shortly after the merchant stops typing.
+  const renderPreview = (refresh = false) =>
+    render.submit(
+      JSON.stringify({ type: widget.type, settings: shownContent, stage, source, css: customCss, page: stage === "bare" ? "" : previewPage, state: previewState, locale: previewLang.shown, refresh }),
+      { method: "post", action: "/app/api/preview", encType: "application/json" },
+    );
   const first = useRef(true);
   useEffect(() => {
-    if (first.current && stage === data.stage && !previewPage && !previewState) {
-      first.current = false;
-      return;
-    }
-    const timer = setTimeout(() => {
-      render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: customCss, page: stage === "bare" ? "" : previewPage, state: previewState }), {
-        method: "post",
-        action: "/app/api/preview",
-        encType: "application/json",
-      });
-    }, 220);
+    const opening = first.current && stage === data.stage && !previewPage && !previewState && !previewLang.shown;
+    first.current = false;
+    if (opening) return;
+    const timer = setTimeout(() => renderPreview(), 220);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [contentKey, stage, source, customCss, previewPage, previewState]);
+  }, [shownKey, previewLang.shown, stage, source, customCss, previewPage, previewState]);
   useEffect(() => {
     if (render.data?.html) setHtml(render.data.html);
   }, [render.data]);
@@ -769,11 +766,7 @@ export default function WidgetEditor() {
       firstCss.current = false;
       return;
     }
-    render.submit(JSON.stringify({ type: widget.type, settings: content, stage, source, css: widget.customCss, page: stage === "bare" ? "" : previewPage, state: previewState }), {
-      method: "post",
-      action: "/app/api/preview",
-      encType: "application/json",
-    });
+    renderPreview();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [widget.customCss]);
 
@@ -804,11 +797,7 @@ export default function WidgetEditor() {
   );
 
   /** Re-read the store and its theme, then re-render the preview ("Refresh from my store"). */
-  const refreshPreview = () =>
-    render.submit(
-      JSON.stringify({ type: widget.type, settings: content, stage, source, css: customCss, page: stage === "bare" ? "" : previewPage, state: previewState, refresh: true }),
-      { method: "post", action: "/app/api/preview", encType: "application/json" },
-    );
+  const refreshPreview = () => renderPreview(true);
 
   /** Back to the settings that won the tests (keeps the Design tab's styles and the placement). */
   const resetToDefaults = () => {
@@ -1039,7 +1028,7 @@ export default function WidgetEditor() {
                     label="Language"
                     value={locale}
                     options={locales.map((item) => ({ value: item.locale, label: item.name }))}
-                    details="Blank fields show your main-language text."
+                    details="The preview shows this language while you type. Blank fields show your main-language text."
                     onValue={setLocale}
                   />
                   {translatableDefs.map((def) => (
@@ -1086,15 +1075,15 @@ export default function WidgetEditor() {
           </div>
 
           <section className="pve-preview" aria-label="Live preview">
-            <div className="pve-preview__bar" ref={setPreviewBar}>
+            <div className="pve-preview__bar">
               <Segmented
                 toolbar
                 label="Preview size"
                 value={device}
                 onValue={(next) => setDevice(next as typeof device)}
                 options={[
-                  { value: "desktop", icon: "desktop", title: "Desktop", label: <span className="pve-lbl pve-lbl--1">Desktop</span> },
-                  { value: "mobile", icon: "mobile", title: "Mobile", label: <span className="pve-lbl pve-lbl--1">Mobile</span> },
+                  { value: "desktop", icon: "desktop", title: "Desktop", label: "Desktop" },
+                  { value: "mobile", icon: "mobile", title: "Mobile", label: "Mobile" },
                 ]}
               />
               <Segmented
@@ -1106,21 +1095,10 @@ export default function WidgetEditor() {
                   if (next === "select") setTab("design");
                 }}
                 options={[
-                  { value: "preview", icon: "view", title: "Preview: use it like a shopper", label: <span className="pve-lbl pve-lbl--2">Preview</span> },
-                  { value: "select", icon: "cursor", title: "Select: click any part of the section to style it", label: <span className="pve-lbl pve-lbl--2">Select</span> },
+                  { value: "preview", icon: "view", title: "Preview: use it like a shopper", label: "Preview" },
+                  { value: "select", icon: "cursor", title: "Select: click any part of the section to style it", label: "Select" },
                 ]}
               />
-              {states.length > 0 && (
-                <div className="pve-preview__source">
-                  <PolarisSelect
-                    label="Show"
-                    hideLabel
-                    value={previewState || "normal"}
-                    options={[{ value: "normal", label: "Show: first view" }, ...states.map((item) => ({ value: item.value, label: `Show: ${item.label}` }))]}
-                    onValue={(next) => setPreviewState(next === "normal" ? "" : next)}
-                  />
-                </div>
-              )}
               <Segmented
                 toolbar
                 label="Preview context"
@@ -1131,17 +1109,31 @@ export default function WidgetEditor() {
                   { value: "bare", label: "Section only" },
                 ]}
               />
-              {stage !== "bare" && data.stage !== "header" && previewPages.length > 1 && (
-                <div className="pve-preview__source">
-                  <PolarisSelect
-                    label="Preview on page"
-                    hideLabel
-                    value={previewPage || "own"}
-                    options={previewPages}
-                    onValue={(next) => setPreviewPage(next === "own" ? "" : next)}
-                  />
-                </div>
-              )}
+              <div className="pve-preview__what">
+                {states.length > 0 && (
+                  <div className="pve-preview__source">
+                    <PolarisSelect
+                      label="Show"
+                      hideLabel
+                      value={previewState || "normal"}
+                      options={[{ value: "normal", label: "Show: first view" }, ...states.map((item) => ({ value: item.value, label: `Show: ${item.label}` }))]}
+                      onValue={(next) => setPreviewState(next === "normal" ? "" : next)}
+                    />
+                  </div>
+                )}
+                {stage !== "bare" && data.stage !== "header" && previewPages.length > 1 && (
+                  <div className="pve-preview__source">
+                    <PolarisSelect
+                      label="Preview on page"
+                      hideLabel
+                      value={previewPage || "own"}
+                      options={previewPages}
+                      onValue={(next) => setPreviewPage(next === "own" ? "" : next)}
+                    />
+                  </div>
+                )}
+                <PreviewLanguageSelect languages={languages} shown={previewLang.shown} onPick={previewLang.pick} />
+              </div>
               <div className="pve-preview__end">
                 {!data.menuFromTheme && !menuGranted && (
                   <s-button
@@ -1174,6 +1166,15 @@ export default function WidgetEditor() {
                 <s-tooltip id="pve-refresh-tip">Refresh from my store (products and theme)</s-tooltip>
               </div>
             </div>
+            <PreviewLanguageNote
+              languages={languages}
+              shown={previewLang.shown}
+              done={Object.keys(translated ?? {}).length}
+              total={translatableDefs.length}
+              thing="section"
+              page={stage !== "bare"}
+              action={tab !== "translate" && <s-button onClick={() => setTab("translate")}>Translate texts</s-button>}
+            />
             {(() => {
               // The preview ignores product/collection/tag rules (it would often show nothing): say so.
               const only = describeItems(placementOf(settings));
