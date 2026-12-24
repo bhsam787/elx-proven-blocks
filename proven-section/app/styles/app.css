@@ -2441,3 +2441,26 @@
 .pv-step.is-todo .pv-step__title { color: #616161; }
 .pv-step__text { max-width: 62ch; margin: 2px 0 0; color: #616161; font-size: 13px; line-height: 1.5; }
 .pv-step__body { display: grid; gap: 10px; margin-top: 12px; }
+
+/* Per-device on/off switches of a section (components/DeviceSwitches.tsx) */
+.pv-dsw { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.pv-dsw__item { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px; border: 1px solid #e3e3e3; border-radius: 10px; background: #f7f7f7; color: #616161; font: inherit; text-align: left; cursor: pointer; }
+.pv-dsw__item:hover:not(:disabled) { border-color: #b5b5b5; }
+.pv-dsw__item:focus-visible { outline: 2px solid #005bd3; outline-offset: 2px; }
+.pv-dsw__item:disabled { cursor: default; }
+.pv-dsw[aria-busy="true"] { opacity: .6; }
+.pv-dsw__item.is-on { background: #fff; color: #303030; }
+.pv-dsw__item > span { flex: 1; min-width: 0; display: grid; }
+.pv-dsw__item b { font-size: 13px; font-weight: 600; }
+.pv-dsw__item small { font-size: 12px; color: #616161; }
+.pv-dsw__item > i { flex: none; position: relative; width: 32px; height: 18px; border-radius: 9px; background: #8a8a8a; transition: background .15s; }
+.pv-dsw__item > i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.pv-dsw__item.is-on > i { background: #29845a; }
+.pv-dsw__item.is-on > i::after { transform: translateX(14px); }
+.pv-dsw__item.is-locked > i { opacity: .5; }
+.pv-dsw.is-compact { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: #f1f1f1; }
+.pv-dsw.is-compact .pv-dsw__item { justify-content: center; width: 28px; height: 26px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #8a8a8a; }
+.pv-dsw.is-compact .pv-dsw__item.is-on { background: #fff; color: #29845a; box-shadow: 0 1px 2px rgba(0, 0, 0, .14); }
+.pv-dsw.is-compact .pv-dsw__item.is-locked { color: #2c6ecb; }
+@media (prefers-reduced-motion: reduce) { .pv-dsw__item > i, .pv-dsw__item > i::after { transition: none; } }
+@media (max-width: 520px) { .pv-dsw:not(.is-compact) { grid-template-columns: 1fr; } }

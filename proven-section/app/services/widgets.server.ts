@@ -1,3 +1,7 @@
+import { testDeviceCode } from "../utils/testDevice";
+import { ALL_ON, cleanDevices } from "../utils/sectionDevices";
+import { sectionDevicesOf, setSectionDevices } from "./section-devices.server";
+import { recordSectionTests } from "./test-results.server";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import type { Prisma, Widget } from "@prisma/client";
 import prisma from "../db.server";
@@ -148,18 +152,23 @@ export async function updateWidget(
 export async function deleteWidget(shopId: string, id: string) {
   const widget = await getWidget(shopId, id);
   if (!widget) return;
+  // A running test ends with its section: keep the result.
+  await recordSectionTests(shopId, widget.id);
   await prisma.widget.delete({ where: { id: widget.id } });
 }
 
 export async function duplicateWidget(shopId: string, id: string) {
   const widget = await getWidget(shopId, id);
   if (!widget) return null;
-  return createWidget(shopId, widget.type, {
+  const copy = await createWidget(shopId, widget.type, {
     name: `${widget.name} (copy)`,
     settings: widget.settings as Settings,
     translations: widget.translations,
     customCss: (await customCssOf([widget.id]))[widget.id] ?? "",
   });
+  const devices = (await sectionDevicesOf(shopId))[widget.id]?.on ?? ALL_ON;
+  if (devices !== ALL_ON) await setSectionDevices(shopId, copy.id, devices);
+  return copy;
 }
 
 /**
@@ -171,10 +180,14 @@ export function compileWidgets(
   cssById: Record<string, string> = {},
   /** Widgets in an on-store A/B test: id -> % of visitors who see it (`t`). */
   testSplitById: Record<string, number> = {},
+  /** Tests on some devices only: id -> their letters, e.g. "m" or "td" (`d`). */
+  testDeviceById: Record<string, string> = {},
+  /** Devices each section is on: id -> letters (`o`, only when it is off somewhere; "-" = off everywhere). */
+  devicesById: Record<string, string> = {},
 ) {
   const compiled: Record<
     string,
-    { type: string; s: Settings; l?: Record<string, Settings>; css?: string; t?: number; r?: ReturnType<typeof storefrontRule> }
+    { type: string; s: Settings; l?: Record<string, Settings>; css?: string; t?: number; d?: string; o?: string; r?: ReturnType<typeof storefrontRule> }
   > = {};
   for (const widget of widgets) {
     const { [DESIGN_KEY]: design, [PLACE_KEY]: place, ...settings } = cleanSettings(widget.type, widget.settings as Settings);
@@ -191,6 +204,8 @@ export function compileWidgets(
       ...(css ? { css } : {}),
       ...(Object.keys(locales).length ? { l: locales } : {}),
       ...(testSplitById[widget.id] ? { t: testSplitById[widget.id] } : {}),
+      ...(testSplitById[widget.id] && testDeviceById[widget.id] ? { d: testDeviceById[widget.id] } : {}),
+      ...((devicesById[widget.id] ?? ALL_ON) !== ALL_ON ? { o: devicesById[widget.id] || "-" } : {}),
       ...(rule ? { r: rule } : {}),
     };
   }
@@ -339,8 +354,8 @@ async function migrateEuroCopy<
 export async function publishWidgets(admin: AdminApiContext, shopId: string) {
   const [rawWidgets, cssRows, ownerId] = await Promise.all([
     prisma.widget.findMany({ where: { shopId } }),
-    prisma.$queryRaw<{ id: string; customCss: string; testMode: boolean; testSplit: number }[]>`
-      SELECT "id", "customCss", "testMode", "testSplit" FROM "Widget" WHERE "shopId" = ${shopId}`,
+    prisma.$queryRaw<{ id: string; customCss: string; testMode: boolean; testSplit: number; testDevice: string; devices: string }[]>`
+      SELECT "id", "customCss", "testMode", "testSplit", "testDevice", "devices" FROM "Widget" WHERE "shopId" = ${shopId}`,
     installationId(admin, shopId),
   ]);
   const widgets = await migrateEuroCopy(rawWidgets);
@@ -348,8 +363,17 @@ export async function publishWidgets(admin: AdminApiContext, shopId: string) {
   const testSplitById = Object.fromEntries(
     cssRows.filter((row) => row.testMode).map((row) => [row.id, row.testSplit || 50]),
   );
+  const testDeviceById = Object.fromEntries(
+    cssRows.map((row) => [row.id, testDeviceCode(row.testDevice)]),
+  );
   const tz = shopTimezones.get(shopId);
-  const compiled = compileWidgets(widgets, cssById, testSplitById);
+  const compiled = compileWidgets(
+    widgets,
+    cssById,
+    testSplitById,
+    testDeviceById,
+    Object.fromEntries(cssRows.map((row) => [row.id, cleanDevices(row.devices)])),
+  );
   await setAppMetafield(admin, ownerId, KEY, JSON.stringify({ ...compiled, ...(tz ? { tz } : {}) }));
   // Product content is the section's settings + each product's changes: it follows
   // every save of the section. Hash checks keep unchanged products untouched.

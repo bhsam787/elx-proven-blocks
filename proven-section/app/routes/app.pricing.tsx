@@ -3,7 +3,7 @@ import { useLoaderData } from "react-router";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { SECTIONS, isRetired } from "../sections/catalog";
-import { SUMMARY } from "../sections/proof";
+import { loadProof } from "../services/store-proof.server";
 import { PageHero } from "../components/PageHero";
 
 /**
@@ -12,12 +12,12 @@ import { PageHero } from "../components/PageHero";
  */
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
-  const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop } });
+  const [shop, proven] = await Promise.all([prisma.shop.findUniqueOrThrow({ where: { shop: session.shop } }), loadProof()]);
   return {
     plan: shop.plan,
     freeSections: SECTIONS.filter((section) => section.tier === "FREE" && !isRetired(section.id)).map((section) => section.name),
     total: SECTIONS.filter((section) => !isRetired(section.id)).length,
-    summary: SUMMARY,
+    summary: proven.summary,
   };
 };
 
@@ -33,6 +33,9 @@ interface PlanCard {
   featured?: boolean;
 }
 
+/** With wins from stores using the app in the numbers (they are called on orders, not revenue). */
+const PROVEN_WITH_STORES =
+  "Every section in the library is a pattern that won a controlled A/B test on a live online store: the version with it sold more than the version without. Most tests are our own, the rest come from stores using this app. The library shows how many tests each one won and by how much.";
 const QUESTIONS = [
   {
     q: "What does “proven” mean here?",
@@ -200,11 +203,11 @@ export default function Pricing() {
 
         <s-section heading="Questions, answered">
           <div className="pm-faq">
-            {QUESTIONS.map(({ q, a }) => (
+            {QUESTIONS.map(({ q, a }, index) => (
               <details key={q}>
                 <summary>{q}</summary>
                 <div>
-                  <s-paragraph>{a}</s-paragraph>
+                  <s-paragraph>{index === 0 && summary.stores ? PROVEN_WITH_STORES : a}</s-paragraph>
                 </div>
               </details>
             ))}

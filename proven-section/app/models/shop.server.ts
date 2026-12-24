@@ -2,7 +2,9 @@ import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import prisma from "../db.server";
 import { ensurePixelSoon } from "../services/pixel.server";
 import { forgetShop } from "../services/analytics-ingest.server";
-import { ownSessionsWhere } from "../services/app-instance.server";
+import { isMainApp, ownSessionsWhere } from "../services/app-instance.server";
+import { recordSectionTests } from "../services/test-results.server";
+import { recordBundleTests } from "../services/bundles.server";
 
 const SHOP_SYNC_QUERY = `#graphql
   query ShopSync {
@@ -43,6 +45,12 @@ export async function ensureShop(shop: string, admin: AdminApiContext) {
 
 /** Called from `app/uninstalled`: sessions go now, data on `shop/redact`. */
 export async function markShopUninstalled(shop: string) {
+  // A second dev app shares this shop's data with the live app: only its own sessions go.
+  if (!isMainApp) return void (await prisma.session.deleteMany({ where: ownSessionsWhere(shop) }));
+  // Running tests end with the uninstall (only the first webhook: a repeat would move their end date).
+  // Never throws; `shop/redact` deletes the results with the shop.
+  const row = await prisma.shop.findUnique({ where: { shop }, select: { id: true, uninstalledAt: true } }).catch(() => null);
+  if (row && !row.uninstalledAt) await Promise.all([recordSectionTests(row.id), recordBundleTests(row.id)]);
   await prisma.$transaction([
     prisma.session.deleteMany({ where: ownSessionsWhere(shop) }),
     prisma.shop.updateMany({
@@ -55,6 +63,7 @@ export async function markShopUninstalled(shop: string) {
 
 /** Called from `shop/redact`: removes everything we store for the shop. */
 export async function deleteShopData(shop: string) {
+  if (!isMainApp) return void (await prisma.session.deleteMany({ where: ownSessionsWhere(shop) }));
   await prisma.$transaction([
     prisma.session.deleteMany({ where: ownSessionsWhere(shop) }),
     prisma.shop.deleteMany({ where: { shop } }),

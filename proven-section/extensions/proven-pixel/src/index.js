@@ -21,6 +21,10 @@ import { register } from "@shopify/web-pixels-extension";
  * the checkout's line item properties (`_elx_b`, `_elx_v`); when a checkout
  * doesn't expose them, from the bundles this visitor added in the last 7 days
  * (their added value and units: an estimate).
+ *
+ * Every batch says which device it comes from ("mobile" | "tablet" | "desktop").
+ * The storefront scripts know best (they can ask for a touch screen) and send it
+ * with their events; it's remembered. Until then: screen size and browser name.
  */
 const KEY = "elx_ps_seen";
 const TTL = 7 * 864e5;
@@ -28,6 +32,17 @@ const CODE = /^[A-Z0-9]{2,6}-[A-Z0-9]{3,8}$/;
 const ACTIONS = { view: 1, interact: 1, add_to_cart: 1, holdout_view: 1 };
 const BUNDLE = /^BND-[A-Z0-9]{3,8}$/;
 const BUNDLE_TYPES = { view: 1, select: 1, add: 1 };
+const DEVICES = { m: "mobile", t: "tablet", d: "desktop" };
+const guessDevice = (context) => {
+  const nav = (context && context.navigator) || {};
+  const screen = (context && context.window && context.window.screen) || {};
+  const agent = String(nav.userAgent || "");
+  const side = Math.min(screen.width || 0, screen.height || 0);
+  if (side ? side < 600 : /iPhone|Android.+Mobile/i.test(agent)) return "mobile";
+  // An iPad calls itself a Mac, but its screen is always reported upright.
+  if (/iPad|Android|Tablet|Silk/i.test(agent) || (/Macintosh/.test(agent) && screen.width < screen.height)) return "tablet";
+  return "desktop";
+};
 const cleanVariant = (v) => {
   const s = String(v || "main").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
   return s || "main";
@@ -43,6 +58,12 @@ register(({ analytics, browser, settings, init }) => {
   if (!endpoint || !shop) return;
 
   const today = () => new Date().toISOString().slice(0, 10);
+  let device = guessDevice(init && init.context);
+  // The storefront script's word on the device, kept for pages without one of our blocks (checkout).
+  const learn = (state, d) => {
+    if (DEVICES[d.device]) state.dv = d.device;
+    if (DEVICES[state.dv]) device = DEVICES[state.dv];
+  };
   let queue = [];
   let timer = 0;
   // localStorage is async here: chain every read-modify-write.
@@ -63,12 +84,13 @@ register(({ analytics, browser, settings, init }) => {
             bs: state.bs || {},
             bd: state.bd || {},
             ba: state.ba || {},
+            dv: state.dv || "",
           };
         } catch (_) {
-          return { s: {}, h: {}, i: {}, v: "", sv: "", bv: {}, bs: {}, bd: {}, ba: {} };
+          return { s: {}, h: {}, i: {}, v: "", sv: "", bv: {}, bs: {}, bd: {}, ba: {}, dv: "" };
         }
       },
-      () => ({ s: {}, h: {}, i: {}, v: "", sv: "", bv: {}, bs: {}, bd: {}, ba: {} }),
+      () => ({ s: {}, h: {}, i: {}, v: "", sv: "", bv: {}, bs: {}, bd: {}, ba: {}, dv: "" }),
     );
   const prune = (map) => {
     const out = {};
@@ -95,6 +117,7 @@ register(({ analytics, browser, settings, init }) => {
           bs: todayOnly(state.bs),
           bd: todayOnly(state.bd),
           ba: prune(state.ba),
+          dv: state.dv,
         }),
       )
       .catch(() => {});
@@ -115,7 +138,7 @@ register(({ analytics, browser, settings, init }) => {
     clearTimeout(timer);
     timer = 0;
     if (!queue.length) return;
-    send({ shop, events: queue.splice(0, 50) });
+    send({ shop, device, events: queue.splice(0, 50) });
     if (queue.length) flush();
   };
   const enqueue = (event, now) => {
@@ -141,6 +164,7 @@ register(({ analytics, browser, settings, init }) => {
     if (action === "interact") {
       // Once per visitor, code and day: "how many viewers used it".
       chain = chain.then(load).then((state) => {
+        learn(state, d);
         if (state.i[code] === item.day) return undefined;
         state.i[code] = item.day;
         enqueue(item);
@@ -151,9 +175,11 @@ register(({ analytics, browser, settings, init }) => {
     if (action === "view" || action === "holdout_view") {
       // A view counts once per visitor, code and day; remember it for orders.
       chain = chain.then(load).then((state) => {
+        learn(state, d);
         const map = action === "view" ? state.s : state.h;
         const fresh = !map[code] || map[code].d !== item.day;
-        map[code] = { t: Date.now(), d: item.day };
+        // v: seen as part of a test's "show" group (not before the test, nor on a device outside it).
+        map[code] = { t: Date.now(), d: item.day, ...(variant === "show" ? { v: 1 } : {}) };
         if (fresh) enqueue(item);
         if (action === "view" && state.sv !== item.day) {
           state.sv = item.day;
@@ -163,7 +189,10 @@ register(({ analytics, browser, settings, init }) => {
       });
       return;
     }
-    enqueue(item, action === "add_to_cart");
+    chain = chain.then(load).then((state) => {
+      learn(state, d);
+      enqueue(item, true);
+    });
   });
 
   // ELX Bundles: view, select, add (each once per visitor, bundle and day).
@@ -183,6 +212,7 @@ register(({ analytics, browser, settings, init }) => {
       units: intOf(d.units, 1000),
     };
     chain = chain.then(load).then((state) => {
+      learn(state, d);
       // Whoever picked or added something has seen the bundle, even when its view never fired
       // (added within a second, or the widget is taller than the screen).
       if (state.bv[code] !== item.day) {
@@ -215,6 +245,7 @@ register(({ analytics, browser, settings, init }) => {
   analytics.subscribe("page_viewed", () => {
     const day = today();
     chain = chain.then(load).then((state) => {
+      learn(state, {});
       if (state.v === day) return undefined;
       state.v = day;
       enqueue({ code: null, type: "", action: "visit", day, variant: null });
@@ -251,6 +282,7 @@ register(({ analytics, browser, settings, init }) => {
       if (!gift) entry.units += Number(line.quantity) || 0;
     }
     chain = chain.then(load).then((state) => {
+      learn(state, {});
       const s = prune(state.s);
       const h = prune(state.h);
       let list = Object.keys(bundles).map((k) => bundles[k]);
@@ -269,6 +301,7 @@ register(({ analytics, browser, settings, init }) => {
       flush();
       send({
         shop,
+        device,
         events: [],
         order: {
           id: String(id),
@@ -276,6 +309,7 @@ register(({ analytics, browser, settings, init }) => {
           currency: price.currencyCode || checkout.currencyCode || null,
           shopCurrency: init?.data?.shop?.paymentSettings?.currencyCode || null,
           codesSeen: Object.keys(s).slice(0, 30),
+          codesShown: Object.keys(s).filter((code) => s[code].v).slice(0, 30),
           codesHeld: Object.keys(h).slice(0, 30),
           bundles: list.slice(0, 20),
         },

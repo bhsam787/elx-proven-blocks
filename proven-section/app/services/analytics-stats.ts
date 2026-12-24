@@ -8,6 +8,14 @@ export const MIN_VISITORS_PER_GROUP = 100;
 /** …and the two groups together have this many orders. */
 export const MIN_ORDERS_TOTAL = 10;
 
+/** How sure we must be before a test counts as won or lost (sections and bundles). */
+export const SURE_ENOUGH = 0.95;
+
+/** "97%": rounded down, so 94.9% never reads as 95%, and never "100% sure". */
+export const sureLabel = (sure: number) => (sure > 0.99 ? "over 99%" : `${Math.floor(sure * 100 + 1e-9)}%`);
+/** How sure we are of the direction we see, from P(show beats hidden). */
+export const sureOf = (confidence: number | null) => (confidence === null ? 0 : Math.max(confidence, 1 - confidence));
+
 export type TestStatus = "off" | "too_early" | "winning" | "losing" | "no_difference";
 
 export interface TestInput {
@@ -29,7 +37,7 @@ export interface TestVerdict {
 }
 
 /** Standard normal CDF (Abramowitz–Stegun 7.1.26 via erf, error < 1.5e-7). */
-function normalCdf(z: number): number {
+export function normalCdf(z: number): number {
   const sign = z < 0 ? -1 : 1;
   const x = Math.abs(z) / Math.SQRT2;
   const t = 1 / (1 + 0.3275911 * x);
@@ -85,8 +93,8 @@ export function testVerdict(input: TestInput): TestVerdict {
   let status: TestStatus;
   if (!input.on) status = "off";
   else if (!enough || confidence === null) status = "too_early";
-  else if (confidence >= 0.9 && showConversion > holdConversion) status = "winning";
-  else if (confidence <= 0.1) status = "losing";
+  else if (confidence >= SURE_ENOUGH && showConversion > holdConversion) status = "winning";
+  else if (1 - confidence >= SURE_ENOUGH) status = "losing";
   else status = "no_difference";
 
   return { status, showConversion, holdConversion, lift, confidence };

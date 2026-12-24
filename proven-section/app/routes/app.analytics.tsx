@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { HeadersFunction, LoaderFunctionArgs } from "react-router";
 import {
   isRouteErrorResponse,
@@ -18,8 +18,14 @@ import {
   type Range,
   type WidgetStats,
 } from "../services/analytics.server";
+import { bundleDevices, sectionDevices } from "../services/device-stats.server";
+import { DEVICES, deviceFilterOf, type DeviceFilter, type DeviceReport } from "../utils/device";
+import { DeviceCard, DevicePicker } from "../components/DeviceReport";
+import { SURE_ENOUGH, sureLabel, sureOf } from "../services/analytics-stats";
 import { bundleTestsWithMoney } from "../services/bundle-tests.server";
+import { bundleAnalytics } from "../services/bundle-analytics.server";
 import { BundleTests } from "../components/BundleTests";
+import { BundlesDashboard } from "../components/BundleAnalytics";
 import { summarize, type BundleTestInfo } from "../bundles/testResults";
 import { findSection } from "../sections/catalog";
 import { Icon } from "../components/Icon";
@@ -59,14 +65,27 @@ const CLASSIC = { className: "pv-an-classic" } as Record<never, never>;
  * counted by the web pixel. Comparisons are "shoppers who saw it vs didn't",
  * never proof of cause; that's what the A/B tests page is for.
  */
+type View = "performance" | "bundles" | "tests";
+
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
   const shop = await shopWithWidgets(session.shop);
   const params = new URL(request.url).searchParams;
   const raw = params.get("range");
   const range: Range = isRange(raw) ? raw : "30d";
-  const view: "performance" | "tests" =
-    params.get("view") === "tests" ? "tests" : "performance";
+  const asked = params.get("view");
+  const view: View =
+    asked === "tests" || asked === "bundles" ? asked : "performance";
+  // Test results always cover the whole test: a winner picked on one device is often luck.
+  const device: DeviceFilter = view === "tests" ? "all" : deviceFilterOf(params.get("device"));
+  const days = RANGES.find((item) => item.id === range)?.days ?? 30;
+  const devicesReady: Promise<DeviceReport | null> =
+    view === "tests"
+      ? Promise.resolve(null)
+      : (view === "bundles" ? bundleDevices(shop.id, days) : sectionDevices(shop.id, days)).catch((error) => {
+          console.error(`Device numbers failed for ${session.shop}`, error);
+          return null;
+        });
   const infos = shop.widgets.map((widget) => {
     const section = findSection(widget.type);
     return {
@@ -81,8 +100,21 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   let summary: AnalyticsSummary | null = null;
   let failed = false;
   const bundlesReady = bundleTestsWithMoney(admin, session.shop, shop.id);
+  const bundleNumbersReady =
+    view === "bundles"
+      ? bundleAnalytics(
+          admin,
+          session.shop,
+          shop.id,
+          days,
+          device,
+        ).catch((error) => {
+          console.error(`Bundle analytics failed for ${session.shop}`, error);
+          return null;
+        })
+      : null;
   try {
-    summary = await getAnalyticsSummary(shop.id, range);
+    summary = await getAnalyticsSummary(shop.id, range, device);
   } catch (error) {
     console.error(`Analytics failed for ${session.shop}`, error);
     failed = true;
@@ -97,6 +129,9 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     pixel: summary?.pixel ?? "active",
     summary,
     bundles: await bundlesReady,
+    bundleNumbers: await bundleNumbersReady,
+    device,
+    devices: await devicesReady,
   };
 };
 
@@ -157,8 +192,20 @@ function botLines(
 /* ---------- Page ---------- */
 
 export default function Analytics() {
-  const { range, view, failed, summary, pixel, widgetCount, bundles } =
-    useLoaderData<typeof loader>();
+  const {
+    range,
+    view,
+    summary,
+    pixel,
+    widgetCount,
+    bundles,
+    bundleNumbers,
+    device,
+    devices,
+    ...data
+  } = useLoaderData<typeof loader>();
+  // Each view fails on its own numbers only.
+  const failed = view === "bundles" ? !bundleNumbers : data.failed;
   const navigation = useNavigation();
   const [params] = useSearchParams();
   const loading =
@@ -189,9 +236,16 @@ export default function Analytics() {
             <span className="pv-an-eyebrow">
               <Icon name="trend" size={13} /> Your results
             </span>
-            <h2 className="pv-an-bar__title">How your ELX sections perform</h2>
+            <h2 className="pv-an-bar__title">
+              {view === "bundles"
+                ? "How your bundles sell"
+                : view === "tests"
+                  ? "What your A/B tests proved"
+                  : "How your ELX sections perform"}
+            </h2>
           </div>
           <div className="pv-an-bar__tools">
+            {view !== "tests" && <DevicePicker device={device} href={href} />}
             <nav className="pv-an-range" aria-label="Period">
               {RANGES.map((item) => (
                 <Link
@@ -211,7 +265,7 @@ export default function Analytics() {
           </div>
         </div>
 
-        {summary && <ViewTabs view={view} summary={summary} bundleTests={bundles.tests} href={href} />}
+        <ViewTabs view={view} summary={summary} bundleTests={bundles.tests} href={href} />
 
         {failed && (
           <s-banner tone="critical" heading="Your numbers couldn't load">
@@ -234,7 +288,28 @@ export default function Analytics() {
           </s-banner>
         )}
 
-        {summary && !failed ? (
+        {view === "bundles" ? (
+          bundleNumbers && (
+            <BundlesDashboard
+              data={bundleNumbers}
+              days={days}
+              range={range}
+              device={device}
+              devices={
+                devices && (
+                  <DeviceCard
+                    report={devices}
+                    device={device}
+                    href={href}
+                    currency={bundleNumbers.currency}
+                    used="Added"
+                    from={bundleNumbers.bundles[0]?.series[0]?.day}
+                  />
+                )
+              }
+            />
+          )
+        ) : summary && !failed ? (
           view === "tests" ? (
             <TestsDashboard summary={summary} days={days} bundles={bundles} />
           ) : (
@@ -242,6 +317,12 @@ export default function Analytics() {
               summary={summary}
               days={days}
               widgetCount={widgetCount}
+              device={device}
+              devices={
+                devices && (
+                  <DeviceCard report={devices} device={device} href={href} currency={summary.currency} used="Used it" from={summary.from} />
+                )
+              }
             />
           )
         ) : (
@@ -254,19 +335,22 @@ export default function Analytics() {
   );
 }
 
-/** Two separate views: always-on performance, and what the A/B tests proved. */
+/** " · Phones only" after the period while a device is picked. */
+const deviceNote = (device: DeviceFilter) => (device === "all" ? "" : ` · ${DEVICES.find((one) => one.id === device)?.label} only`);
+
+/** Separate views: always-on section and bundle numbers, and what the A/B tests proved. */
 function ViewTabs({
   view,
   summary,
   bundleTests,
   href,
 }: {
-  view: "performance" | "tests";
-  summary: AnalyticsSummary;
+  view: View;
+  summary: AnalyticsSummary | null;
   bundleTests: BundleTestInfo[];
   href: (next: Record<string, string | null>) => string;
 }) {
-  const running = summary.widgets.filter((w) => w.test.status !== "off");
+  const running = (summary?.widgets ?? []).filter((w) => w.test.status !== "off");
   const bundlesOn = bundleTests.filter((test) => test.status === "running");
   const count = running.length + bundlesOn.length;
   const winners =
@@ -278,6 +362,12 @@ function ViewTabs({
       icon: "trend",
       label: "Section performance",
       sub: "Always on · no test needed",
+    },
+    {
+      id: "bundles" as const,
+      icon: "gift",
+      label: "Bundles",
+      sub: "Views, adds, orders and revenue",
     },
     {
       id: "tests" as const,
@@ -336,10 +426,14 @@ function Dashboard({
   summary,
   days,
   widgetCount,
+  device,
+  devices,
 }: {
   summary: AnalyticsSummary;
   days: number;
   widgetCount: number;
+  device: DeviceFilter;
+  devices: ReactNode;
 }) {
   const { totals, previous, currency, store, previousStore } = summary;
   const compare = compareStore(store);
@@ -377,7 +471,7 @@ function Dashboard({
           <div className="pv-an-hero__copy">
             <span className="pv-hero2__hello">
               <i aria-hidden="true" />
-              Last {days} days
+              Last {days} days{deviceNote(device)}
             </span>
             <h2 id="pv-an-hero-title" className="pv-an-hero__title">
               {totals.orders > 0 ? (
@@ -465,6 +559,8 @@ function Dashboard({
       </section>
 
       {insights.length > 0 && <Insights items={insights} />}
+
+      {devices}
 
       <SeenVsNot
         compare={compare}
@@ -617,7 +713,7 @@ function testInsights(rows: TestRowData[], untested: WidgetStats[]): Insight[] {
         title: `${widget.name} is winning`,
         text: verdict.text,
         href,
-        cta: "See test",
+        cta: "What to do next",
       };
     if (status === "losing")
       return {
@@ -626,7 +722,7 @@ function testInsights(rows: TestRowData[], untested: WidgetStats[]): Insight[] {
         title: `${widget.name} isn't helping`,
         text: verdict.text,
         href,
-        cta: "See test",
+        cta: "What to do next",
       };
     if (status === "no_difference")
       return {
@@ -656,7 +752,7 @@ function testInsights(rows: TestRowData[], untested: WidgetStats[]): Insight[] {
         widget.totals.views > 0
           ? `${num(widget.totals.views)} shopper views lately, enough to start a test.`
           : "Add it to your theme first, then switch its test on.",
-      href: `/app/ab-tests?focus=${widget.id}`,
+      href: `/app/ab-tests/${widget.id}`,
       cta: "Test it",
     });
   }
@@ -747,7 +843,7 @@ function TestsDashboard({
               <p className="pv-an-hero__share">
                 With <b>{best.name}</b> showing, shoppers bought{" "}
                 <b>+{percent(best.test.lift ?? 0)}</b> more often,{" "}
-                {percent(best.test.confidence ?? 0)} sure.
+                {sureLabel(sureOf(best.test.confidence))} sure.
               </p>
             )}
           </div>
@@ -855,7 +951,7 @@ function TestsDashboard({
         )}
         <p className="pv-an-fine">
           <Icon name="check-circle" size={12} /> We call a winner only when
-          we&apos;re at least 95% sure, and only after each group has{" "}
+          we&apos;re at least {SURE_ENOUGH * 100}% sure, and only after each group has{" "}
           {MIN_VISITORS}+ visitors. Early numbers jump around, so too-early
           tests aren&apos;t shown here.
         </p>
@@ -909,7 +1005,7 @@ function TestsDashboard({
               How each test is doing
             </h3>
             <p className="pv-an-sub">
-              Click a test to see its details or switch it off.
+              Click a test to see its details, also by device, or to switch it off.
             </p>
           </div>
         </div>
@@ -999,11 +1095,7 @@ function TestsDashboard({
                   </span>
                   <span role="cell" data-label="Sure">
                     {hasAnswer && test.confidence !== null ? (
-                      percent(
-                        status === "losing"
-                          ? 1 - test.confidence
-                          : test.confidence,
-                      )
+                      sureLabel(sureOf(test.confidence))
                     ) : (
                       <span className="pv-ap__dash">—</span>
                     )}
@@ -1017,30 +1109,6 @@ function TestsDashboard({
                 </Link>
               );
             })}
-            {untested.length > 0 && (
-              <details className="pv-ap-unseen">
-                <summary>
-                  <Icon name="flask" size={14} />
-                  <span>
-                    <b>{untested.length} not tested yet</b> · switch a test on
-                    to find out whether{" "}
-                    {untested.length === 1 ? "it brings" : "they bring"} you
-                    more orders.
-                  </span>
-                </summary>
-                <div className="pv-ap-unseen__list">
-                  {untested.map((widget) => (
-                    <Link
-                      key={widget.id}
-                      to={`/app/ab-tests?focus=${widget.id}`}
-                      className="pv-ap-unseen__item"
-                    >
-                      <Icon name={widget.icon} size={14} /> {widget.name}
-                    </Link>
-                  ))}
-                </div>
-              </details>
-            )}
           </div>
         )}
       </section>
@@ -1253,7 +1321,12 @@ function SectionTable({
   const [sort, setSort] = useState<SortKey>("revenue");
   const [tablePage, setTablePage] = useState(1);
   // This page shows real numbers, so the detail page opens on them too.
-  const detailQuery = "?example=0";
+  const [params] = useSearchParams();
+  // The section's page opens with the same period and device.
+  const detailQuery = `?${new URLSearchParams({
+    example: "0",
+    ...Object.fromEntries([...params].filter(([key]) => key === "range" || key === "device")),
+  })}`;
   useEffect(() => {
     const onSort = (event: Event) => {
       const key = (event as CustomEvent).detail as SortKey;

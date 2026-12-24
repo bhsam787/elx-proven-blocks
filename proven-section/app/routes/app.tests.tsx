@@ -2,34 +2,28 @@ import { useMemo, useState } from "react";
 import type { LoaderFunctionArgs } from "react-router";
 import { useLoaderData, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
-import tests from "../data/tests.json";
+import { loadProof } from "../services/store-proof.server";
+import { STORE_LABEL, type ListedTest } from "../sections/storeProof";
 import { SECTIONS, isPopular } from "../sections/catalog";
-import { pct, SUMMARY } from "../sections/proof";
+import { pct } from "../sections/proof";
 import { PageHero } from "../components/PageHero";
 import { Pager } from "../components/Pager";
 import { ALL, useFieldValue } from "../components/useFieldValue";
 
-interface Test {
-  t: string;
-  i: string;
-  l: number | null;
-  d: string;
-  p: string;
-  y: number | null;
-  w: boolean;
-  s: string[];
-}
-
 /** Every winning test behind the library, anonymized: search and filter. */
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   await authenticate.admin(request);
+  const proven = await loadProof();
+  const tests: ListedTest[] = proven.tests;
+  // Popular sections have no tests of ours: listed once a store has won with one.
+  const tested = new Set(proven.summary.stores ? tests.flatMap((test) => test.s) : []);
   return {
-    tests: tests as Test[],
-    sections: SECTIONS.filter((section) => !isPopular(section)).map((section) => ({
+    tests,
+    sections: SECTIONS.filter((section) => !isPopular(section) || tested.has(section.id)).map((section) => ({
       id: section.id,
       name: section.name,
     })),
-    summary: SUMMARY,
+    summary: proven.summary,
   };
 };
 
@@ -108,13 +102,13 @@ export default function Tests() {
       <s-stack gap="base">
         <PageHero
           id="pv-tests-title"
-          eyebrow="Our test log"
+          eyebrow={summary.stores ? "The test log" : "Our test log"}
           title={
             <>
               {summary.winningTests} experiments that <em>beat the original</em>
             </>
           }
-          lead={`Every winning A/B test behind the library, from ${summary.brands} brands. Brand names stay private: tests are shown by industry.`}
+          lead={`Every winning A/B test behind the ${summary.stores ? "app" : "library"}, from ${summary.brands} brands${summary.stores ? ": our own tests and those of stores using this app" : ""}. Brand names stay private: tests are shown by industry.`}
           lines={[
             {
               text: `I dug through ${summary.winningTests} winning tests so you don't have to!`,
@@ -199,7 +193,7 @@ export default function Tests() {
                 <s-text color="subdued">
                   <s-text type="strong">{list.length.toLocaleString("en-US")}</s-text> of{" "}
                   {all.length.toLocaleString("en-US")} tests · <s-text type="strong">{pct(median)}</s-text> typical
-                  revenue lift · <s-text type="strong">{new Set(list.map((test) => test.i)).size}</s-text> industries
+                  revenue lift · <s-text type="strong">{new Set(list.flatMap((test) => (test.i === STORE_LABEL ? [] : [test.i]))).size}</s-text> industries
                 </s-text>
                 {(query || industry || page || section || fullOnly) && (
                   <s-button

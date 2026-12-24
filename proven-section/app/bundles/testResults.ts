@@ -26,6 +26,8 @@ export interface BundleTestInfo {
   days: string[];
   arms: BundleTestArm[];
   daily: StatDay[];
+  /** The version the merchant kept for everyone ("main" or a variant id). */
+  winner?: string;
 }
 
 export type BundleTone = "win" | "lose" | "wait" | "even";
@@ -111,6 +113,7 @@ export function asTestResult(test: BundleTestInfo, armId: string): TestResult {
     confidence: sureness(main, arm),
     startedAt: test.startedAt,
     split: test.arms.find((one) => one.id === armId)?.share ?? 50,
+    device: "all",
     daily: [...byDay.values()],
   };
 }

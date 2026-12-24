@@ -92,6 +92,8 @@ const PARTS: Record<string, { label: string; kind: PartKind }> = {
   note: { label: "Message under the button", kind: "text" },
   done: { label: "Done message", kind: "text" },
   addons: { label: "Add-ons", kind: "box" },
+  choice: { label: "This item or the offer", kind: "layout" },
+  go: { label: "Link to the Add to cart button", kind: "text" },
   offer: { label: "Offer box", kind: "box" },
   side: { label: "Offer side", kind: "layout" },
   k: { label: "Offer text", kind: "text" },

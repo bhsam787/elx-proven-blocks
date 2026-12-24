@@ -137,16 +137,19 @@ export const CSS = `
 .elx-bd__tl{font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
 .elx-bd__tv{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
 .elx-bd__tv strong{font-size:1.22em;font-weight:800;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
-.elx-bd .elx-bd__btn{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin:4px 0 0;padding:13px 20px;border:0;border-radius:var(--elx-r);background:var(--elx-accent);color:var(--elx-on,#fff);font:inherit;font-weight:700;font-size:1em;letter-spacing:.01em;line-height:1.2;text-transform:none;cursor:pointer;box-shadow:0 8px 20px -12px color-mix(in srgb,var(--elx-accent) 80%,transparent);transition:opacity .15s,transform .15s var(--elx-ease),box-shadow .2s var(--elx-ease)}
-.elx-bd .elx-bd__btn:hover{opacity:.92;transform:translateY(-1px);box-shadow:0 12px 24px -12px color-mix(in srgb,var(--elx-accent) 85%,transparent)}
+.elx-bd .elx-bd__btn{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--elx-b-h,50px);margin:4px 0 0;padding:13px 20px;border:var(--elx-b-bd,0);border-radius:var(--elx-b-r,var(--elx-r));background:var(--elx-b-bg,var(--elx-accent));color:var(--elx-b-fg,var(--elx-on,#fff));font:inherit;font-family:var(--elx-b-font,inherit);font-weight:var(--elx-b-w,700);font-size:var(--elx-b-fs,1em);letter-spacing:var(--elx-b-ls,.01em);line-height:1.2;text-transform:var(--elx-b-tt,none);cursor:pointer;box-shadow:var(--elx-b-sh,0 8px 20px -12px color-mix(in srgb,var(--elx-accent) 80%,transparent));transition:opacity .15s,transform .15s var(--elx-ease),box-shadow .2s var(--elx-ease)}
+.elx-bd .elx-bd__btn:hover{opacity:.92;transform:translateY(-1px);box-shadow:var(--elx-b-sh,0 12px 24px -12px color-mix(in srgb,var(--elx-accent) 85%,transparent))}
 .elx-bd .elx-bd__btn:active{transform:scale(.99)}
 .elx-bd .elx-bd__btn:focus-visible{outline:2px solid var(--elx-accent);outline-offset:3px}
 .elx-bd .elx-bd__btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
 .elx-bd .elx-bd__btn.is-busy span{opacity:0}
 .elx-bd .elx-bd__btn.is-busy::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-inline-end-color:transparent;animation:elx-bd-spin .7s linear infinite}
 .elx-bd__sum .elx-bd__btn:disabled{opacity:1;background:color-mix(in srgb,currentColor 4%,transparent);color:inherit;border:1.5px dashed var(--elx-line,color-mix(in srgb,currentColor 35%,transparent))}
-.elx-bd .elx-bd__btn.is-ready{background:var(--elx-save);color:#fff}
+.elx-bd .elx-bd__btn.is-ready{background:var(--elx-b-bg,var(--elx-save));color:var(--elx-b-fg,#fff)}
 .elx-bd__themebtn{display:flex;align-items:center;justify-content:center;min-height:46px;margin-block-start:4px;border:1.5px dashed rgba(127,127,127,.5);border-radius:var(--elx-r);font-size:.85em;opacity:.65}
+.elx-bd__opt.is-off{opacity:.5;cursor:not-allowed}
+.elx-bd .elx-bd__go{align-self:center;margin:2px 0 0;padding:6px 8px;min-height:0;border:0;background:transparent;color:inherit;font:inherit;font-size:.9em;font-weight:600;letter-spacing:normal;text-transform:none;text-decoration:underline;text-underline-offset:3px;box-shadow:none;cursor:pointer}
+.elx-bd .elx-bd__go:focus-visible{outline:2px solid var(--elx-accent);outline-offset:2px}
 .elx-bd__note{font-size:.88em;min-height:0}
 .elx-bd__note:empty{display:none}
 .elx-bd__note.is-ok{color:var(--elx-save);font-weight:600}

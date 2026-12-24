@@ -41,7 +41,11 @@ export const TEXT = {
   step_up: "+{total} for {n}",
   at_least: "pick at least {n}",
   regular: "Regular price",
-  move_block: "Only you see this: in the theme editor, drag this block right above the Add to cart button. Until then it shows its own button.",
+  just_item: "Just this item",
+  full_set: "The full set",
+  your_choice: "What goes in your cart",
+  go_button: "Go to Add to cart",
+  move_block: "Only you see this: drag this block right above the Add to cart button, so shoppers choose and buy in one place.",
 };
 
 export type TextKey = keyof typeof TEXT;

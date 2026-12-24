@@ -16,11 +16,13 @@ const COPY_FIELDS: { key: keyof BundleCopy; label: string }[] = [
   { key: "done", label: "When the deal is reached" },
   { key: "button", label: "Button label" },
   { key: "unit", label: "Unit word" },
+  { key: "single", label: "Choice 1: the product alone" },
+  { key: "full", label: "Choice 2: the offer" },
 ];
 
 /** The main-language text of a word ("button" / "unit" live in the design). */
 const sourceOf = (bundle: Bundle, key: keyof BundleCopy) =>
-  key === "button" ? bundle.design.buttonLabel : key === "unit" ? (bundle.kind === "tiers" && bundle.design.showUnitPrice ? bundle.design.unitLabel : undefined) : bundle.copy[key];
+  key === "button" ? (bundle.kind === "box" || bundle.design.addButton === "own" ? bundle.design.buttonLabel : undefined) : key === "unit" ? (bundle.kind === "tiers" && bundle.design.showUnitPrice ? bundle.design.unitLabel : undefined) : bundle.copy[key];
 const TIER_FIELDS: { key: "title" | "subtitle" | "badge"; label: string }[] = [
   { key: "title", label: "Title" },
   { key: "subtitle", label: "Subtitle" },

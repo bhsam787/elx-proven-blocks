@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import type { DailyPoint, StoreTotals, TestResult, WidgetMarker, WidgetStats } from "../services/analytics.server";
-import { MIN_ORDERS_TOTAL, MIN_VISITORS_PER_GROUP } from "../services/analytics-stats";
+import { MIN_ORDERS_TOTAL, MIN_VISITORS_PER_GROUP, sureLabel, sureOf } from "../services/analytics-stats";
 import { createPortal } from "react-dom";
 import { Icon } from "./Icon";
 import { CountUp } from "./HeroMotion";
@@ -353,7 +353,7 @@ export function TrendChart({
       )}
       {empty && (
         <p className="pv-an-chart__empty">
-          No orders yet in this period. The line fills in as shoppers who saw your sections buy.
+          No orders yet in this period. The line fills in with {subject}.
         </p>
       )}
       <table className="pv-an-sr">
@@ -697,19 +697,19 @@ export function statusOf(test: TestResult): TestResult["status"] {
 
 export function verdictOf(test: TestResult): Verdict {
   const lift = test.lift ?? 0;
-  const sure = test.confidence ?? 0;
+  const sure = sureLabel(sureOf(test.confidence));
   switch (statusOf(test)) {
     case "winning":
       return {
         tone: "win",
         label: "Winning",
-        text: `Shoppers who saw it bought ${percent(Math.abs(lift))} more often — ${percent(sure)} sure.`,
+        text: `Shoppers who saw it bought ${percent(Math.abs(lift))} more often — ${sure} sure.`,
       };
     case "losing":
       return {
         tone: "lose",
         label: "Not helping",
-        text: `Shoppers who saw it bought ${percent(Math.abs(lift))} less often — ${percent(1 - sure)} sure. Consider turning it off or trying another style.`,
+        text: `Shoppers who saw it bought ${percent(Math.abs(lift))} less often — ${sure} sure.`,
       };
     case "no_difference":
       return {
@@ -1035,7 +1035,7 @@ export function insightsOf(
       icon: "flask",
       title: `Prove ${untested.name} works`,
       text: "It has enough shoppers for an A/B test, the only way to know the section itself made the difference.",
-      href: `/app/ab-tests?focus=${untested.id}`,
+      href: `/app/ab-tests/${untested.id}`,
       cta: "Start a test",
     });
   return out.slice(0, 4);

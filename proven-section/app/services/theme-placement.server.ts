@@ -94,3 +94,53 @@ export function pathForFile(file: PlacedFile, product: string | null): string | 
   if (!suffix) return path;
   return `${path}${path.includes("?") ? "&" : "?"}view=${encodeURIComponent(suffix)}`;
 }
+
+const PRODUCT_TEMPLATES = `#graphql
+  query BundleBlockPlacement {
+    themes(first: 1, roles: [MAIN]) {
+      nodes {
+        name
+        files(filenames: ["templates/product*.json"], first: 100) {
+          nodes { filename body { ... on OnlineStoreThemeFileBodyText { content } } }
+        }
+      }
+    }
+  }
+`;
+
+/** An enabled "ELX Bundle" block: its own setting tells it from other apps' blocks that are also called "bundle". */
+export function hasBundleBlock(node: unknown): boolean {
+  if (!node || typeof node !== "object") return false;
+  if (Array.isArray(node)) return node.some(hasBundleBlock);
+  const item = node as Record<string, unknown>;
+  if (item.disabled === true) return false;
+  if (typeof item.type === "string" && item.type.includes("/blocks/bundle/") && "bundle_id" in ((item.settings as object | undefined) ?? {})) return true;
+  return Object.entries(item).some(([key, value]) => key !== "settings" && hasBundleBlock(value));
+}
+
+export interface BundlePlacement {
+  /** On a product page template of the live theme? null = the theme couldn't be read. */
+  placed: boolean | null;
+  themeName: string | null;
+  /** The template it is on (the default one first). */
+  file: PlacedFile | null;
+}
+
+export async function bundleBlockPlacement(admin: AdminGraphql): Promise<BundlePlacement> {
+  try {
+    const response = await admin.graphql(PRODUCT_TEMPLATES);
+    const json = (await response.json()) as {
+      data?: { themes?: { nodes?: { name?: string; files?: { nodes?: { filename: string; body?: { content?: string } }[] } }[] } };
+    };
+    const theme = json.data?.themes?.nodes?.[0];
+    const themeName = theme?.name ?? null;
+    const files = theme?.files?.nodes ?? [];
+    if (!files.length) return { placed: null, themeName, file: null };
+    const on = files.filter((file) => hasBundleBlock(parse(file.body?.content))).map((file) => file.filename);
+    const file = on.find((name) => name === "templates/product.json") ?? on[0] ?? null;
+    return { placed: Boolean(file), themeName, file };
+  } catch (error) {
+    console.error("Reading the bundle block placement failed", error);
+    return { placed: null, themeName: null, file: null };
+  }
+}

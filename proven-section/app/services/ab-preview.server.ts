@@ -11,9 +11,11 @@ export interface AbPreview {
   onTheme: boolean | null;
   /** Theme editor deep link that adds the block. */
   addUrl: string | null;
+  /** Theme editor, opened on that page. */
+  themeUrl: string | null;
 }
 
-export const NO_PREVIEW: AbPreview = { previewUrl: null, onTheme: null, addUrl: null };
+export const NO_PREVIEW: AbPreview = { previewUrl: null, onTheme: null, addUrl: null, themeUrl: null };
 
 /**
  * "See it live" data for sections in a running test: the live-theme page where each one is
@@ -52,6 +54,7 @@ export async function abPreviews(
       previewUrl: path ? `https://${shopDomain}${path}` : null,
       onTheme: placed ? files.length > 0 : null,
       addUrl: section ? addToThemeUrl(shopDomain, apiKey, section) : null,
+      themeUrl: `https://${shopDomain}/admin/themes/current/editor${path ? `?previewPath=${encodeURIComponent(path)}` : ""}`,
     });
   }
   return out;

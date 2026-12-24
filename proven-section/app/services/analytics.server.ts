@@ -1,9 +1,14 @@
+import { testDeviceOf, type TestDevice } from "../utils/testDevice";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
+import { Prisma } from "@prisma/client";
 import prisma from "../db.server";
 import { findSection } from "../sections/catalog";
 import { getPixelState, type PixelStatus } from "./pixel.server";
 import { publishWidgets } from "./widgets.server";
+import { recordSectionTests } from "./test-results.server";
 import { testVerdict } from "./analytics-stats";
+import { shopStats, widgetStats as widgetStatTable } from "./device-stats.server";
+import { DEVICES, type DeviceFilter, type DeviceReport } from "../utils/device";
 
 /**
  * Section analytics for the dashboard (contract: ANALYTICS_CONTRACT.md).
@@ -53,6 +58,7 @@ export interface TestResult {
   confidence: number | null;
   startedAt: string | null;
   split: number;
+  device: TestDevice;
   /** Per day in the range (since the test started): visitors and orders per group. */
   daily: TestDay[];
 }
@@ -185,7 +191,6 @@ interface ShopRow {
   revenue: number;
   seenOrders: number;
   seenRevenue: number;
-  currency: string | null;
 }
 interface WidgetRow {
   id: string;
@@ -194,25 +199,30 @@ interface WidgetRow {
   type: string;
   testMode: boolean;
   testSplit: number;
+  testDevice: string;
   testStartedAt: Date | null;
 }
 
-export async function getAnalyticsSummary(shopId: string, range: Range): Promise<AnalyticsSummary> {
+/**
+ * `device`: only shoppers on that device (counted since devices are tracked).
+ * "Live since" always comes from the totals.
+ */
+export async function getAnalyticsSummary(shopId: string, range: Range, device: DeviceFilter = "all"): Promise<AnalyticsSummary> {
   const r = rangeDays(range);
 
-  const [widgets, rows, shopRows, firstViews, testRows, pixel] = await Promise.all([
+  const [widgets, rows, shopRows, firstViews, testRows, pixel, money] = await Promise.all([
     prisma.$queryRaw<WidgetRow[]>`
-      SELECT "id", "code", "name", "type", "testMode", "testSplit", "testStartedAt"
+      SELECT "id", "code", "name", "type", "testMode", "testSplit", "testDevice", "testStartedAt"
       FROM "Widget" WHERE "shopId" = ${shopId} ORDER BY "createdAt" ASC`,
     prisma.$queryRaw<StatRow[]>`
       SELECT "widgetCode", "type", "day", "variant", "views", "interactions", "addToCarts",
              "orders", "revenue"::float8 AS "revenue"
-      FROM "WidgetDailyStat"
+      FROM ${widgetStatTable(device)} s
       WHERE "shopId" = ${shopId} AND "variant" = 'all' AND "day" >= ${r.prevFrom}::date AND "day" <= ${r.to}::date`,
     prisma.$queryRaw<ShopRow[]>`
       SELECT "day", "visitors", "seenVisitors", "orders", "revenue"::float8 AS "revenue", "seenOrders",
-             "seenRevenue"::float8 AS "seenRevenue", "currency"
-      FROM "ShopDailyStat"
+             "seenRevenue"::float8 AS "seenRevenue"
+      FROM ${shopStats(device)} s
       WHERE "shopId" = ${shopId} AND "day" >= ${r.prevFrom}::date AND "day" <= ${r.to}::date
       ORDER BY "day" ASC`,
     prisma.$queryRaw<{ widgetCode: string; type: string; day: Date }[]>`
@@ -223,16 +233,18 @@ export async function getAnalyticsSummary(shopId: string, range: Range): Promise
     // Test groups: everything since each widget's test started (not range-bound).
     prisma.$queryRaw<{ widgetCode: string; day: Date; variant: string; views: number; orders: number }[]>`
       SELECT s."widgetCode", s."day", s."variant", SUM(s."views")::int AS "views", SUM(s."orders")::int AS "orders"
-      FROM "WidgetDailyStat" s
+      FROM ${widgetStatTable(device)} s
       JOIN "Widget" w ON w."shopId" = s."shopId" AND w."code" = s."widgetCode"
       WHERE s."shopId" = ${shopId} AND s."variant" IN ('show', 'holdout')
         AND w."testStartedAt" IS NOT NULL AND s."day" >= w."testStartedAt"::date
       GROUP BY s."widgetCode", s."day", s."variant"`,
     getPixelState(shopId),
+    prisma.$queryRaw<{ currency: string }[]>`
+      SELECT "currency" FROM "ShopDailyStat"
+      WHERE "shopId" = ${shopId} AND "currency" IS NOT NULL ORDER BY "day" DESC LIMIT 1`,
   ]);
 
-  const currency =
-    [...shopRows].reverse().find((row) => row.currency)?.currency ?? FALLBACK_CURRENCY;
+  const currency = money[0]?.currency ?? FALLBACK_CURRENCY;
   const inRange = (day: Date) => day.getTime() >= r.from.getTime();
 
   // Shop-level orders (all pixel-seen orders, and unique ones that saw a section).
@@ -385,6 +397,7 @@ export async function getAnalyticsSummary(shopId: string, range: Range): Promise
         holdVisitors: group.holdout.v,
         startedAt: widget.testStartedAt ? widget.testStartedAt.toISOString() : null,
         split: widget.testSplit || 50,
+        device: testDeviceOf(widget.testDevice),
         daily: [...(testDays.get(widget.code)?.values() ?? [])].sort((a, b) => a.day.localeCompare(b.day)),
       },
     };
@@ -440,7 +453,7 @@ const BEFORE_AFTER_MIN_DAYS = 7;
  * least 7 days of visitor data on each side. Not proof of cause: seasons and
  * promotions move these numbers too (the UI says so).
  */
-export async function getBeforeAfter(shopId: string, code: string): Promise<BeforeAfter> {
+export async function getBeforeAfter(shopId: string, code: string, device: DeviceFilter = "all"): Promise<BeforeAfter> {
   const first = await prisma.$queryRaw<{ day: Date | null }[]>`
     SELECT MIN("day") AS "day" FROM "WidgetDailyStat"
     WHERE "shopId" = ${shopId} AND "widgetCode" = ${code} AND "variant" = 'all' AND "views" > 0`;
@@ -452,7 +465,7 @@ export async function getBeforeAfter(shopId: string, code: string): Promise<Befo
   const from = new Date(firstDay.getTime() - BEFORE_AFTER_WINDOW * DAY_MS);
   const to = new Date(firstDay.getTime() + (BEFORE_AFTER_WINDOW - 1) * DAY_MS);
   const rows = await prisma.$queryRaw<{ day: Date; visitors: number; orders: number; revenue: number }[]>`
-    SELECT "day", "visitors", "orders", "revenue"::float8 AS "revenue" FROM "ShopDailyStat"
+    SELECT "day", "visitors", "orders", "revenue"::float8 AS "revenue" FROM ${shopStats(device)} s
     WHERE "shopId" = ${shopId} AND "day" >= ${from}::date AND "day" <= ${to}::date AND "visitors" > 0`;
   const today = utcToday().getTime();
   const before = { ...none };
@@ -504,6 +517,7 @@ export function sampleBeforeAfter(code: string, firstSeen?: string | null): Befo
 /**
  * Turns the on-store A/B holdout test on or off. `split` is the % of visitors
  * who see the section (clamped 10..90, default: the widget's current split).
+ * `device`: which shoppers are in the test (others always see the section, uncounted); set when a test starts.
  * Turning a test on (from off) restarts it: results count from now.
  *
  * Superset of the contract: pass `admin` to republish the storefront metafield
@@ -515,6 +529,7 @@ export async function setWidgetTest(
   widgetId: string,
   on: boolean,
   split?: number,
+  device?: TestDevice,
   admin?: AdminApiContext,
 ): Promise<void> {
   const rows = await prisma.$queryRaw<{ testMode: boolean; testSplit: number }[]>`
@@ -525,10 +540,17 @@ export async function setWidgetTest(
     Math.min(90, Math.max(10, Number.isFinite(split) ? Number(split) : current.testSplit || 50)),
   );
   if (on && !current.testMode) {
+    // Stats are per day: today's group counts of an earlier test must not leak into the new one.
+    for (const table of [widgetStatTable("all"), Prisma.sql`"WidgetDeviceStat"`])
+      await prisma.$executeRaw`
+      DELETE FROM ${table} s USING "Widget" w
+      WHERE w."id" = ${widgetId} AND w."shopId" = ${shopId} AND s."shopId" = w."shopId" AND s."widgetCode" = w."code"
+        AND s."variant" IN ('show', 'holdout') AND s."day" = (NOW() AT TIME ZONE 'UTC')::date`;
     await prisma.$executeRaw`
-      UPDATE "Widget" SET "testMode" = TRUE, "testSplit" = ${nextSplit}, "testStartedAt" = NOW(), "updatedAt" = NOW()
+      UPDATE "Widget" SET "testMode" = TRUE, "testSplit" = ${nextSplit}, "testDevice" = ${device ?? "all"}, "testStartedAt" = NOW(), "updatedAt" = NOW()
       WHERE "id" = ${widgetId} AND "shopId" = ${shopId}`;
   } else {
+    if (!on && current.testMode) await recordSectionTests(shopId, widgetId);
     // Off keeps testStartedAt so the last results stay visible.
     await prisma.$executeRaw`
       UPDATE "Widget" SET "testMode" = ${on}, "testSplit" = ${nextSplit}, "updatedAt" = NOW()
@@ -604,6 +626,42 @@ function sampleTestDays(
   }));
 }
 
+/** Example shares per device: phones look more, computers buy more often. */
+const SAMPLE_SHARE = {
+  mobile: { views: 0.68, orders: 0.55 },
+  tablet: { views: 0.07, orders: 0.06 },
+  desktop: { views: 0.25, orders: 0.39 },
+};
+
+/** One device's part of a list of daily example numbers; rounded on the running total, so the days add up. */
+function samplePart<T extends { views: number; interactions: number; addToCarts: number; orders: number; revenue: number }>(days: T[], device: DeviceFilter): T[] {
+  if (device === "all") return days;
+  const share = SAMPLE_SHARE[device];
+  const run = { views: 0, interactions: 0, addToCarts: 0, orders: 0, revenue: 0 };
+  return days.map((day) => {
+    const out = { ...day };
+    for (const key of Object.keys(run) as (keyof typeof run)[]) {
+      const part = key === "views" || key === "interactions" ? share.views : share.orders;
+      const round = key === "revenue" ? round2 : Math.round;
+      const before = round(run[key] * part);
+      run[key] += day[key];
+      out[key] = round(round(run[key] * part) - before);
+    }
+    return out;
+  });
+}
+
+/** Example "By device" numbers of the first widget, matching `sampleAnalyticsSummary` with that device. */
+export function sampleDeviceReport(range: Range, widgets: WidgetInfo[]): DeviceReport {
+  return {
+    since: null,
+    rows: DEVICES.map(({ id }) => {
+      const t = sampleAnalyticsSummary(range, widgets, id).widgets[0].totals;
+      return { device: id, saw: t.views, used: t.interactions, orders: t.orders, revenue: t.revenue };
+    }),
+  };
+}
+
 const SAMPLE_FALLBACK: WidgetInfo[] = [
   { id: "sample-1", code: "DLV-4K2P", name: "Delivery promise", type: "delivery-promise", sectionName: "Delivery Promise", icon: "truck" },
   { id: "sample-2", code: "TRB-7M3Q", name: "Trust badges", type: "trust-badges", sectionName: "Trust Badges", icon: "shield" },
@@ -617,7 +675,7 @@ const SAMPLE_FALLBACK: WidgetInfo[] = [
  * a gentle upward trend, one winning test and one that's too early to tell.
  * The day axis is relative to today; numbers depend only on range + codes.
  */
-export function sampleAnalyticsSummary(range: Range, widgets: WidgetInfo[]): AnalyticsSummary {
+export function sampleAnalyticsSummary(range: Range, widgets: WidgetInfo[], device: DeviceFilter = "all"): AnalyticsSummary {
   const r = rangeDays(range);
   const list = (widgets.length ? widgets : SAMPLE_FALLBACK).slice(0, 6);
   const currency = FALLBACK_CURRENCY;
@@ -653,7 +711,7 @@ export function sampleAnalyticsSummary(range: Range, widgets: WidgetInfo[]): Ana
         revenue: round2(orders * aov * (0.85 + rand() * 0.3)),
       });
     }
-    return { widget, days, startAt };
+    return { widget, days: [...samplePart(days.slice(0, r.n), device), ...samplePart(days.slice(r.n), device)], startAt };
   });
 
   const overlap = 0.62; // shoppers often see more than one section
@@ -737,6 +795,7 @@ export function sampleAnalyticsSummary(range: Range, widgets: WidgetInfo[]): Ana
       confidence: null,
       startedAt: null,
       split: 50,
+      device: "all",
       daily: [],
     };
     // Example tests, one of each kind: a clear winner, too early, no difference, not helping.
@@ -756,6 +815,7 @@ export function sampleAnalyticsSummary(range: Range, widgets: WidgetInfo[]): Ana
         // Day 1 of the test is the first of its `days` days.
         startedAt: new Date(r.to.getTime() - (sample.days - 1) * DAY_MS).toISOString(),
         split: sample.split,
+        device: "all",
         daily: sampleTestDays(r.days, sample, hash(widget.code)),
       };
     }

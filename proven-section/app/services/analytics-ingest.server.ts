@@ -1,5 +1,6 @@
 import { Prisma } from "@prisma/client";
 import prisma from "../db.server";
+import { isDevice, type Device } from "../utils/device";
 
 /**
  * Turns pixel batches (POST /api/events) into daily counters. Stores no
@@ -43,6 +44,8 @@ export interface IngestResult {
 interface WidgetMeta {
   type: string;
   testMode: boolean;
+  /** The test runs on one kind of device only. */
+  oneDevice: boolean;
 }
 interface ShopEntry {
   id: string | null; // null: unknown or uninstalled shop
@@ -60,9 +63,9 @@ async function loadShop(domain: string): Promise<ShopEntry> {
   const id = rows[0]?.id ?? null;
   const widgets = new Map<string, WidgetMeta>();
   if (id) {
-    const list = await prisma.$queryRaw<{ code: string; type: string; testMode: boolean }[]>`
-      SELECT "code", "type", "testMode" FROM "Widget" WHERE "shopId" = ${id}`;
-    for (const w of list) widgets.set(w.code, { type: w.type, testMode: w.testMode });
+    const list = await prisma.$queryRaw<{ code: string; type: string; testMode: boolean; testDevice: string }[]>`
+      SELECT "code", "type", "testMode", "testDevice" FROM "Widget" WHERE "shopId" = ${id}`;
+    for (const w of list) widgets.set(w.code, { type: w.type, testMode: w.testMode, oneDevice: w.testDevice !== "all" });
   }
   const bundles = new Map<string, string>();
   if (id) {
@@ -162,6 +165,8 @@ interface Counter {
   addToCarts: number;
   orders: number;
   revenue: number;
+  /** Sum of the squared order values. */
+  revenueSq: number;
 }
 
 /* ---------------- pruning ---------------- */
@@ -179,11 +184,13 @@ async function pruneOrders() {
 export async function ingestEvents(body: unknown): Promise<IngestResult> {
   const none: IngestResult = { ok: false, status: 400, accepted: 0, order: "none" };
   if (!body || typeof body !== "object") return none;
-  const input = body as { shop?: unknown; events?: unknown; order?: unknown };
+  const input = body as { shop?: unknown; device?: unknown; events?: unknown; order?: unknown };
   const domain = String(input.shop ?? "").toLowerCase();
   if (!SHOP_DOMAIN.test(domain)) return none;
   if (rateLimited(`shop:${domain}`, SHOP_LIMIT)) return { ...none, status: 429 };
 
+  // One batch = one shopper. Older pixels send no device: then only the totals count.
+  const device = isDevice(input.device) ? input.device : null;
   const rawEvents = Array.isArray(input.events) ? input.events.slice(0, MAX_EVENTS) : [];
   const rawOrder =
     input.order && typeof input.order === "object"
@@ -192,6 +199,8 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
 
   const seen = new Set<string>();
   const held = new Set<string>();
+  // Codes the shopper saw as part of the test's "show" group; null = sent by an older pixel.
+  const shown = Array.isArray(rawOrder?.codesShown) ? new Set(rawOrder.codesShown.slice(0, 30).map(cleanCode)) : null;
   if (rawOrder) {
     for (const c of (Array.isArray(rawOrder.codesSeen) ? rawOrder.codesSeen : []).slice(0, MAX_CODES)) {
       const code = cleanCode(c);
@@ -226,11 +235,12 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
     const key = `${code}|${dayKey(day)}|${variant}`;
     let c = counters.get(key);
     if (!c) {
-      c = { code, type: meta.type, day, variant, views: 0, interactions: 0, addToCarts: 0, orders: 0, revenue: 0 };
+      c = { code, type: meta.type, day, variant, views: 0, interactions: 0, addToCarts: 0, orders: 0, revenue: 0, revenueSq: 0 };
       counters.set(key, c);
     }
     c[field] += 1;
     c.revenue += revenue;
+    c.revenueSq += revenue * revenue;
   };
 
   const bundleCounters = new Map<string, BundleCounter>();
@@ -325,7 +335,8 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
         for (const code of seenCodes) {
           const meta = shop.widgets.get(code)!;
           bump(code, meta, today, "all", "orders", revenue);
-          if (meta.testMode && !held.has(code)) bump(code, meta, today, "show", "orders", revenue);
+          // Shoppers on a device outside the test saw it too, but aren't in a group.
+          if (meta.testMode && !held.has(code) && (shown ? shown.has(code) : !meta.oneDevice)) bump(code, meta, today, "show", "orders", revenue);
         }
         for (const code of held) {
           const meta = shop.widgets.get(code);
@@ -364,6 +375,11 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
     await writeCounters(shopId, today, counters, shopRow);
     await writeVisits(shopId, [...visits.values()]);
     await writeBundleCounters([...bundleCounters.values()]);
+    // After the totals, and never failing the request: a retry would count the totals twice.
+    if (device)
+      await writeDevice(device, shopId, today, [...counters.values()], [...visits.values()], shopRow, [...bundleCounters.values()]).catch((error) =>
+        console.error(`Device counters failed for ${domain}`, error),
+      );
   } catch (error) {
     // Let a retry of the same order count it: undo the dedupe mark.
     if (orderResult === "counted" && rawOrder) {
@@ -377,6 +393,77 @@ export async function ingestEvents(body: unknown): Promise<IngestResult> {
 
   pruneOrders().catch(() => {});
   return { ok: true, status: 202, accepted, order: orderResult };
+}
+
+interface OrderRow {
+  orders: number;
+  revenue: number;
+  seenOrders: number;
+  seenRevenue: number;
+}
+
+/** The same counts again, split by the shopper's device. */
+async function writeDevice(
+  device: Device,
+  shopId: string,
+  today: Date,
+  counters: Counter[],
+  visits: { day: Date; visitors: number; seenVisitors: number }[],
+  order: OrderRow | null,
+  bundles: BundleCounter[],
+) {
+  if (counters.length) {
+    const values = counters.map(
+      (c) => Prisma.sql`(gen_random_uuid()::text, ${shopId}, ${c.code}, ${c.type}, ${c.day}::date, ${c.variant}, ${device},
+        ${c.views}, ${c.interactions}, ${c.addToCarts}, ${c.orders}, ${c.revenue.toFixed(2)}::numeric)`,
+    );
+    await prisma.$executeRaw`
+      INSERT INTO "WidgetDeviceStat"
+        ("id", "shopId", "widgetCode", "type", "day", "variant", "device", "views", "interactions", "addToCarts", "orders", "revenue")
+      VALUES ${Prisma.join(values)}
+      ON CONFLICT ("shopId", "widgetCode", "day", "variant", "device") DO UPDATE SET
+        "views" = "WidgetDeviceStat"."views" + EXCLUDED."views",
+        "interactions" = "WidgetDeviceStat"."interactions" + EXCLUDED."interactions",
+        "addToCarts" = "WidgetDeviceStat"."addToCarts" + EXCLUDED."addToCarts",
+        "orders" = "WidgetDeviceStat"."orders" + EXCLUDED."orders",
+        "revenue" = "WidgetDeviceStat"."revenue" + EXCLUDED."revenue"`;
+  }
+  const none: OrderRow = { orders: 0, revenue: 0, seenOrders: 0, seenRevenue: 0 };
+  const store = [
+    ...visits.map((v) => ({ ...none, ...v })),
+    ...(order ? [{ ...none, ...order, day: today, visitors: 0, seenVisitors: 0 }] : []),
+  ];
+  for (const row of store) {
+    await prisma.$executeRaw`
+      INSERT INTO "ShopDeviceStat"
+        ("id", "shopId", "day", "device", "visitors", "seenVisitors", "orders", "revenue", "seenOrders", "seenRevenue")
+      VALUES (gen_random_uuid()::text, ${shopId}, ${row.day}::date, ${device}, ${row.visitors}, ${row.seenVisitors},
+        ${row.orders}, ${row.revenue.toFixed(2)}::numeric, ${row.seenOrders}, ${row.seenRevenue.toFixed(2)}::numeric)
+      ON CONFLICT ("shopId", "day", "device") DO UPDATE SET
+        "visitors" = "ShopDeviceStat"."visitors" + EXCLUDED."visitors",
+        "seenVisitors" = "ShopDeviceStat"."seenVisitors" + EXCLUDED."seenVisitors",
+        "orders" = "ShopDeviceStat"."orders" + EXCLUDED."orders",
+        "revenue" = "ShopDeviceStat"."revenue" + EXCLUDED."revenue",
+        "seenOrders" = "ShopDeviceStat"."seenOrders" + EXCLUDED."seenOrders",
+        "seenRevenue" = "ShopDeviceStat"."seenRevenue" + EXCLUDED."seenRevenue"`;
+  }
+  if (bundles.length) {
+    const values = bundles.map(
+      (c) => Prisma.sql`(gen_random_uuid()::text, ${c.bundleId}, ${c.day}::date, ${c.variant}, ${device},
+        ${c.views}, ${c.selects}, ${c.adds}, ${c.orders}, ${c.revenue}, ${c.units})`,
+    );
+    await prisma.$executeRaw`
+      INSERT INTO "BundleDeviceStat"
+        ("id", "bundleId", "day", "variant", "device", "views", "selects", "adds", "orders", "revenue", "units")
+      VALUES ${Prisma.join(values)}
+      ON CONFLICT ("bundleId", "day", "variant", "device") DO UPDATE SET
+        "views" = "BundleDeviceStat"."views" + EXCLUDED."views",
+        "selects" = "BundleDeviceStat"."selects" + EXCLUDED."selects",
+        "adds" = "BundleDeviceStat"."adds" + EXCLUDED."adds",
+        "orders" = "BundleDeviceStat"."orders" + EXCLUDED."orders",
+        "revenue" = "BundleDeviceStat"."revenue" + EXCLUDED."revenue",
+        "units" = "BundleDeviceStat"."units" + EXCLUDED."units"`;
+  }
 }
 
 async function writeBundleCounters(rows: BundleCounter[]) {
@@ -421,18 +508,19 @@ async function writeCounters(
   if (counters.size) {
     const values = [...counters.values()].map(
       (c) => Prisma.sql`(gen_random_uuid()::text, ${shopId}, ${c.code}, ${c.type}, ${c.day}::date, ${c.variant},
-        ${c.views}, ${c.interactions}, ${c.addToCarts}, ${c.orders}, ${c.revenue.toFixed(2)}::numeric)`,
+        ${c.views}, ${c.interactions}, ${c.addToCarts}, ${c.orders}, ${c.revenue.toFixed(2)}::numeric, ${c.revenueSq}::float8)`,
     );
     await prisma.$executeRaw`
       INSERT INTO "WidgetDailyStat"
-        ("id", "shopId", "widgetCode", "type", "day", "variant", "views", "interactions", "addToCarts", "orders", "revenue")
+        ("id", "shopId", "widgetCode", "type", "day", "variant", "views", "interactions", "addToCarts", "orders", "revenue", "revenueSq")
       VALUES ${Prisma.join(values)}
       ON CONFLICT ("shopId", "widgetCode", "day", "variant") DO UPDATE SET
         "views" = "WidgetDailyStat"."views" + EXCLUDED."views",
         "interactions" = "WidgetDailyStat"."interactions" + EXCLUDED."interactions",
         "addToCarts" = "WidgetDailyStat"."addToCarts" + EXCLUDED."addToCarts",
         "orders" = "WidgetDailyStat"."orders" + EXCLUDED."orders",
-        "revenue" = "WidgetDailyStat"."revenue" + EXCLUDED."revenue"`;
+        "revenue" = "WidgetDailyStat"."revenue" + EXCLUDED."revenue",
+        "revenueSq" = "WidgetDailyStat"."revenueSq" + EXCLUDED."revenueSq"`;
   }
 
   if (shopRow) {

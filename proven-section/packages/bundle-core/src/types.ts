@@ -160,8 +160,13 @@ export interface BundleDesign {
   showImages: boolean;
   /** Total line above the add-to-cart. */
   showTotal: boolean;
-  /** Add the bundle with the theme's own button (tiers) or the widget's own button. */
+  /**
+   * The theme's own Add to cart button adds the bundle (default; on a set or Buy X get Y the shopper
+   * then chooses "just this item" or the offer), or the widget shows its own. A box always has its own.
+   */
   addButton: "theme" | "own";
+  /** The merchant chose "own" themselves: sets and Buy X get Y saved before 2026-12-24 all said "own" without a choice. */
+  ownPicked?: boolean;
   buttonLabel?: string;
   /** Scoped to [data-elx-bundle="CODE"]. */
   customCss?: string;
@@ -190,6 +195,9 @@ export interface BundleCopy {
   /** Translations only: the button label and unit word in that language (design.buttonLabel / unitLabel). */
   button?: string;
   unit?: string;
+  /** Set / Buy X get Y with the theme's button: the words for the page's product alone, and for the offer. */
+  single?: string;
+  full?: string;
 }
 
 /** A/B test of offers (holdout = shoppers who don't see the bundle). */
@@ -200,6 +208,8 @@ export interface BundleTest {
   /** % of shoppers who see no bundle (0 = no holdout). */
   holdout: number;
   startedAt?: string;
+  /** Ended with a choice: the version every shopper gets now ("main" or a variant id, already merged into the bundle). */
+  winner?: string;
 }
 
 export interface Bundle {

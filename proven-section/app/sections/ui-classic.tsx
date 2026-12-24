@@ -7,7 +7,7 @@ import { Icon } from "../components/Icon";
 import { isEarlyEvidence, pct, type Proof } from "./proof";
 import {
   LEVEL_LABEL,
-  LEVEL_NOTE,
+  levelNote,
   type EvidenceLevel,
   type Research,
 } from "./research";
@@ -99,7 +99,8 @@ export function ClassicProofPanel({ proof }: { proof: Proof }) {
         {proof.medianDays
           ? `, each run for about ${Math.round(proof.medianDays / 7)} weeks`
           : ""}
-        . These are tests where this pattern won; results on your store will
+        . These are tests where this pattern won
+        {proof.storeWins ? ", ours and those of stores using this app" : ""}; results on your store will
         vary.
       </p>
     </section>
@@ -149,11 +150,11 @@ const LEVEL_ICON: Record<EvidenceLevel, string> = {
   popular: "fire",
 };
 
-export function ClassicLevelChip({ level }: { level: EvidenceLevel }) {
+export function ClassicLevelChip({ level, won }: { level: EvidenceLevel; won?: boolean }) {
   return (
     <span
       className={`pv-chip pv-lvl pv-lvl--${level}`}
-      title={LEVEL_NOTE[level]}
+      title={levelNote(level, won)}
     >
       <Icon name={LEVEL_ICON[level]} size={13} /> {LEVEL_LABEL[level]}
     </span>
@@ -161,12 +162,12 @@ export function ClassicLevelChip({ level }: { level: EvidenceLevel }) {
 }
 
 /** Side panel on the popular section page: the evidence, each finding with its source. */
-export function ClassicResearchPanel({ research }: { research: Research }) {
+export function ClassicResearchPanel({ research, won }: { research: Research; won?: boolean }) {
   return (
     <section className={`pv-panel pv-rpanel pv-rpanel--${research.level}`}>
       <div className="pv-rpanel__head">
-        <ClassicLevelChip level={research.level} />
-        <p className="pv-rpanel__note">{LEVEL_NOTE[research.level]}</p>
+        <ClassicLevelChip level={research.level} won={won} />
+        <p className="pv-rpanel__note">{levelNote(research.level, won)}</p>
       </div>
       {research.ownTests && (
         <p className="pv-rpanel__own">

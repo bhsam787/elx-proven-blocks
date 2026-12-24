@@ -16,8 +16,11 @@ export const win = () => window as ShopifyWindow;
 
 const PROP = "data-elx-bd-prop";
 
-/** The theme's real buy form: the /cart/add form with an Add to cart button (not Shop Pay's). */
-export function productForm(): HTMLFormElement | null {
+/**
+ * The theme's real buy form: the /cart/add form with an Add to cart button (not Shop Pay's). Forms of another
+ * product (a featured product, quick add) don't count when a form of the page's product exists.
+ */
+export function productForm(page?: Product): HTMLFormElement | null {
   const forms = [...document.querySelectorAll<HTMLFormElement>('form[action*="/cart/add"]')].filter((f) => f.querySelector('[name="id"]') && !f.closest(".elx-bd,.ps"));
   const hasButton = (f: HTMLFormElement) => {
     const id = f.getAttribute("id");
@@ -26,7 +29,50 @@ export function productForm(): HTMLFormElement | null {
         (id && document.querySelector(`[type="submit"][form="${CSS.escape(id)}"], button[form="${CSS.escape(id)}"]`)),
     );
   };
-  return forms.find(hasButton) || forms[0] || null;
+  const ofPage = (f: HTMLFormElement) => Boolean(page?.variants.some((v) => v.id === String(fieldsOf(f, "id")[0]?.value || "")));
+  return forms.find((f) => hasButton(f) && ofPage(f)) || forms.find(hasButton) || forms[0] || null;
+}
+
+/** The Add to cart button of a form. */
+function submitOf(form: HTMLFormElement | null): HTMLElement | null {
+  const id = form?.getAttribute("id");
+  return (
+    form?.querySelector<HTMLElement>('[name="add"], [type="submit"]') ||
+    (id ? document.querySelector<HTMLElement>(`[type="submit"][form="${CSS.escape(id)}"], button[form="${CSS.escape(id)}"]`) : null) ||
+    null
+  );
+}
+
+/** The look of the theme's main button, for the widget's own button (custom properties). Empty when the page has none. */
+export function themeButtonVars(ownColors: boolean): Record<string, string> {
+  const any = [
+    ...document.querySelectorAll<HTMLElement>('form[action*="/cart/add"] [name="add"], .button--primary, .btn--primary, .button:not(.button--secondary), .btn'),
+  ].find((x) => !x.closest(".elx-bd,.ps,header,footer,[role=dialog],dialog") && x.getClientRects().length);
+  const button = submitOf(productForm()) || any;
+  if (!button) return {};
+  const css = getComputedStyle(button);
+  const out: Record<string, string> = {
+    "--elx-b-r": css.borderTopLeftRadius,
+    "--elx-b-font": css.fontFamily,
+    "--elx-b-w": css.fontWeight,
+    "--elx-b-fs": css.fontSize,
+    "--elx-b-ls": css.letterSpacing,
+    "--elx-b-tt": css.textTransform,
+    "--elx-b-sh": "none",
+  };
+  const height = button.getBoundingClientRect().height;
+  if (height >= 36 && height <= 72) out["--elx-b-h"] = `${Math.round(height)}px`;
+  // Colours the merchant set for the bundle win.
+  if (!ownColors) {
+    const clear = /^(transparent|rgba\(.*,\s*0\))$/.test(css.backgroundColor);
+    const gradient = /gradient\(/.test(css.backgroundImage) && !/url\(/.test(css.backgroundImage) ? css.backgroundImage : "";
+    out["--elx-b-bg"] = gradient || (clear ? "transparent" : css.backgroundColor);
+    out["--elx-b-fg"] = css.color;
+    const line = parseFloat(css.borderTopWidth) > 0 && css.borderTopStyle !== "none" ? `${css.borderTopWidth} solid ${css.borderTopColor}` : "";
+    // Outline buttons often draw their line with a shadow or pseudo element: give ours a plain one.
+    out["--elx-b-bd"] = line || (clear && !gradient ? "1px solid currentColor" : "0");
+  }
+  return out;
 }
 
 const fieldsOf = (form: HTMLFormElement, name: string) => {
@@ -37,6 +83,8 @@ const fieldsOf = (form: HTMLFormElement, name: string) => {
   ].filter((el) => !el.closest(".elx-bd"));
 };
 
+export const formQty = (form: HTMLFormElement | null) => Math.max(1, Number(form ? fieldsOf(form, "quantity")[0]?.value : 1) || 1);
+
 export const formVariant = (form: HTMLFormElement | null) =>
   String(form ? fieldsOf(form, "id")[0]?.value || "" : "") || new URLSearchParams(location.search).get("variant") || "";
 
@@ -46,11 +94,10 @@ export const formVariant = (form: HTMLFormElement | null) =>
  * would have to scroll back up to buy (themes put new blocks under the description).
  */
 export function nearButton(el: Element, form: HTMLFormElement | null): boolean {
-  const id = form?.getAttribute("id");
-  const button = form?.querySelector('[type="submit"], [name="add"]') || (id && document.querySelector(`[type="submit"][form="${CSS.escape(id)}"], button[form="${CSS.escape(id)}"]`));
+  const button = submitOf(form);
   if (!button) return false;
   const a = el.getBoundingClientRect();
-  const b = (button as Element).getBoundingClientRect();
+  const b = button.getBoundingClientRect();
   if (Math.abs(a.left - b.left) >= 700) return false;
   return a.top <= b.top ? b.top - a.bottom < 500 : a.top - b.bottom < 120;
 }
@@ -58,7 +105,7 @@ export function nearButton(el: Element, form: HTMLFormElement | null): boolean {
 /** Theme form link: writes the tier quantity + hidden properties; follows the theme's variant and quantity. */
 export function linkThemeForm(
   form: HTMLFormElement,
-  on: { variant(id: string): void; qty(n: number): void; submit(): boolean; add(): void },
+  on: { variant(id: string): void; qty(n: number): void; submit(): boolean; add(): void; added(): void },
 ): ThemeLink {
   let writing = false;
   const sync = (qty: number, properties: Record<string, string>) => {
@@ -124,14 +171,27 @@ export function linkThemeForm(
   window.addEventListener(
     "submit",
     (event) => {
-      if (event.target !== form || !on.submit()) return;
+      if (event.target !== form) return;
+      if (!on.submit()) return on.added();
       event.preventDefault();
       event.stopImmediatePropagation();
       on.add();
     },
     true,
   );
-  return { sync };
+  const express = (show: boolean) => {
+    const id = form.getAttribute("id");
+    [...form.querySelectorAll<HTMLElement>(".shopify-payment-button"), ...(id ? document.querySelectorAll<HTMLElement>(`form[id="${CSS.escape(id)}"] ~ .shopify-payment-button`) : [])].forEach((x) => {
+      const want = show ? "" : "none";
+      if (x.style.display !== want) x.style.display = want;
+    });
+  };
+  const go = () => {
+    const button = submitOf(form);
+    button?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    button?.focus({ preventScroll: true });
+  };
+  return { sync, express, go };
 }
 
 const root = () => {

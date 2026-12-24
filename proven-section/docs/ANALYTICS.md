@@ -67,6 +67,9 @@ variant.
   with a zero-height `<div data-ps-sentinel>`, so the type's own script never
   finds it (no side effects such as presetting the quantity) and JS types are
   never mounted. The sentinel gets the `holdout_view` rule.
+- **device**: `d` in the widget holds the devices in the test (`m` phone, `t` tablet, `d` computer, e.g. `"td"`).
+  Phone = the screen's short side under 600 px; tablet = a bigger screen whose main pointer is touch; else computer. Other devices follow the section's own switches (`o`: letters it is on, `-` = none, missing = all) and send no `variant`; where it is off nothing is sent. The order sends `codesShown` (seen as the "show"
+  group), so their orders don't count for a group.
 - **show**: rendered as usual; every event carries `variant: "show"`.
 - Theme editor: no inline script, so always shown, nothing published. Admin
   preview: the preview metafield has no `t`, and `PS.preview` blocks publishing.
@@ -143,8 +146,8 @@ retry after 10 minutes. Status is stored on `Shop.pixelStatus`
 Conversion = orders ÷ visitors per group (visitors = daily unique `view` or
 `holdout_view` counts since the test started). Confidence = one-sided
 two-proportion z-test, P(show beats holdout). "Too early to tell" until each
-group has 100 visitors and both together 10 orders; then **winning** (≥ 0.9 and
-show converts better), **losing** (≤ 0.1), else **no difference**.
+group has 100 visitors and both together 10 orders; then **winning** (≥ 0.95 and
+show converts better), **losing** (≤ 0.05), else **no difference**.
 
 
 ## 7. The two admin pages
@@ -197,3 +200,38 @@ sample. `?focus=<widgetId>` highlights one section (links from Analytics).
   (minor units, shop currency; 0 when the order was in another currency, like section revenue), units.
   Orders are deduped by order id with the section orders (`AttributedOrder`).
 - Read with `bundleStats(shopId, { bundleIds?, days })` in `app/services/bundles.server.ts`.
+
+## 9. Devices
+
+- Every pixel batch carries `device: "mobile" | "tablet" | "desktop"`. The storefront scripts send `device: "m" | "t" | "d"`
+  with their events (rule in §2); the pixel remembers it (`dv`) for visits and orders, and guesses from screen + browser name until then.
+- The endpoint writes the same counts twice: the totals tables (all shoppers, also from pixels that send no device) and
+  `WidgetDeviceStat` / `ShopDeviceStat` / `BundleDeviceStat` (one extra column, `device`). Never add the device rows up to replace
+  the totals: days before 2026-12-24 have none.
+- Read with `getAnalyticsSummary(shop, range, device)`, `bundleStats(…, { device })` and `app/services/device-stats.server.ts` ("By device" cards).
+- Test verdicts always use all shoppers in the test; per device only the numbers show (small slices often mislead).
+
+## 10. Test results and the combined proof
+
+**Every ended test is written down** in `StoreTestResult` (`app/services/test-results.server.ts`), before anything is switched off:
+section test ended, section deleted while testing, bundle test ended (stopped, winner picked, republished without it, or restarted), bundle deleted
+while testing, app uninstalled. Losers and undecided tests too. One row per run (`shopId, kind, refId, startedAt`): recording again updates it.
+A failure is logged and never stops the test from ending. No names, products or customer data. The rows go with the shop (`onDelete: Cascade`, `shop/redact`).
+
+- `confidence` = P(the section or other version converts better), as in §6. `outcome` = the verdict merchants see.
+- `revenueLift` = revenue per visitor, shown vs hidden; `revenueConfidence` = z-test on the two means. It needs the spread of order values:
+  `WidgetDailyStat.revenueSq` (sum of squared order values, since 2026-12-24). Days without it give no revenue confidence.
+- Bundles: the best other version against the main offer. Their revenue is only the bundle's own lines, so `revenueConfidence` stays null.
+
+**Combined proof (`STORE_PROOF=1`, OFF by default).** Off or missing: every page shows Echologyx's own tests (`proof.json`) and no query reads other stores' results.
+On: `loadProof()` (`app/services/store-proof.server.ts`, cached 5 minutes, static proof if the read fails) adds store wins to every total.
+Rules, in `app/sections/storeProof.ts` (tests: `packages/bundle-core/test/storeProof.test.ts`):
+
+- A win: section test, `winning`, at least 95% sure, at least 7 days, not a development store (`isTestStore`, copied from `Shop.isDevStore`).
+- One store counts once per section type (its newest win), and as one brand in the app totals.
+- Its lift enters the median only as revenue per visitor with `revenueConfidence` ≥ 0.8 (either direction) and |lift| ≤ 60%; else the win counts without a lift.
+  Medians are computed again from all lifts above zero, as `build.py` does.
+- "Experiments" grows by every finished section test (won or not) that ran a week and wasn't too early.
+- Bundle wins don't count: the pixel only sees orders that contain the bundle, so a version can win by moving orders the store would have had anyway.
+
+Loaders must use `loadProof()`, never `SUMMARY` / `proofFor` directly.

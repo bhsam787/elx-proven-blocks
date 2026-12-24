@@ -4,7 +4,8 @@ import { Link, useLoaderData } from "react-router";
 import { authenticate } from "../shopify.server";
 import { shopWithWidgets } from "../services/shop-data.server";
 import { previewError, sectionPreview, showcaseContext, storeContext, thumbStage } from "../services/preview.server";
-import { libraryEntries, pct, SUMMARY } from "../sections/proof";
+import { pct } from "../sections/proof";
+import { loadProof } from "../services/store-proof.server";
 import { GOALS, goalLabel } from "../sections/catalog";
 import { SectionCard } from "../sections/ui";
 import { ReviewCard, SupportHub } from "../components/HomeSupport";
@@ -19,9 +20,10 @@ import { getAnalyticsSummary } from "../services/analytics.server";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
-  const [shop, context] = await Promise.all([
+  const [shop, context, proven] = await Promise.all([
     shopWithWidgets(session.shop),
     storeContext(admin, session.shop),
+    loadProof(),
   ]);
   // "Your results": the last 30 days, or null before any shopper saw a section.
   const results: HomeResults | null = await getAnalyticsSummary(shop.id, "30d")
@@ -36,7 +38,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
         : null,
     )
     .catch(() => null);
-  const entries = libraryEntries();
+  const entries = proven.libraryEntries();
   const trending = entries.filter((entry) => entry.trending).slice(0, 3);
   const thumbs = Object.fromEntries(
     await Promise.all(
@@ -73,7 +75,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     thumbs,
     leaders,
     goals,
-    summary: SUMMARY,
+    summary: proven.summary,
     // The hero's "most proven": the sections with the most winning tests.
     showcase: [...entries]
       .sort((a, b) => b.proof.wins - a.proof.wins)
@@ -174,8 +176,10 @@ export default function Home() {
                 Add the sections that <span>already won</span> real A/B tests
               </h2>
               <p className="pv-hero2__lead">
-                Every section comes from {summary.winningTests} winning experiments we ran for {summary.brands} online
-                brands. Make it yours with a live preview, then add it to your theme in minutes.
+                {summary.stores
+                  ? `Every section comes from ${summary.winningTests} winning experiments for ${summary.brands} online brands, run by us and by stores using this app.`
+                  : `Every section comes from ${summary.winningTests} winning experiments we ran for ${summary.brands} online brands.`}{" "}
+                Make it yours with a live preview, then add it to your theme in minutes.
               </p>
               <div className="pv-hero2__actions">
                 <s-button variant="primary" href="/app/library" icon="arrow-right">
@@ -212,7 +216,7 @@ export default function Home() {
                     pose: "point",
                   },
                   {
-                    text: `${summary.winningTests} winning tests from ${summary.brands} brands in ${summary.industries} industries. All anonymous.`,
+                    text: `${summary.winningTests} winning tests from ${summary.brands} brands in ${summary.industries}${summary.stores ? "+" : ""} industries. All anonymous.`,
                     pose: "cheer",
                   },
                   { text: "Not sure where to start? Pick a goal below and I'll show you what moved it.", pose: "think" },
@@ -244,13 +248,14 @@ export default function Home() {
               </dd>
             </div>
             <div>
-              <dt>experiments since {summary.since}</dt>
+              <dt>{summary.latestYear ? `experiments, ${summary.since} to ${summary.latestYear}` : `experiments since ${summary.since}`}</dt>
               <dd>
                 <CountUp value={summary.testsRun} format={(n) => Math.round(n).toLocaleString("en-US")} />
               </dd>
             </div>
             <div>
-              <dt>brands in {summary.industries} industries</dt>
+              {/* A store's industry isn't known, so with store wins the number is a minimum. */}
+              <dt>brands in {summary.industries}{summary.stores ? "+" : ""} industries</dt>
               <dd>
                 <CountUp value={summary.brands} format={(n) => String(Math.round(n))} />
               </dd>
@@ -313,7 +318,7 @@ export default function Home() {
           </s-stack>
         </s-section>
 
-        <s-section heading="Winning right now" subheading="The sections winning most often in our latest experiments.">
+        <s-section heading="Winning right now" subheading={`The sections winning most often in ${summary.stores ? "the" : "our"} latest experiments.`}>
           <s-button slot="secondary-actions" href="/app/library">
             See all {sectionCount}
           </s-button>

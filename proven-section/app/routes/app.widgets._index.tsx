@@ -17,6 +17,8 @@ import { Pager } from "../components/Pager";
 import { PreviewFrame } from "../components/PreviewFrame";
 import { PageHero } from "../components/PageHero";
 import { useActiveBlocks } from "../components/useActiveBlocks";
+import { EVERYWHERE, sectionDevicesOf, type SectionDevices } from "../services/section-devices.server";
+import { DeviceSwitches } from "../components/DeviceSwitches";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import type { Settings } from "../widgets/registry";
 import { PLACE_KEY, tagsOf } from "../widgets/placement";
@@ -59,6 +61,7 @@ type Item = {
   updatedAt: string;
   addUrl: string | null;
   stats: { views: number; orders: number } | null;
+  devices: SectionDevices;
 };
 
 function parseFilters(params: URLSearchParams): Filters & { page: number } {
@@ -136,7 +139,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
   // Thumbnails show the merchant's store and live theme, like the editor. Views and orders per
   // widget, last 30 days (none before real data): for the Status filter and sorting.
-  const [context, stats] = await Promise.all([
+  const [context, stats, devices] = await Promise.all([
     storeContext(admin, session.shop, { freshTheme: true }),
     getAnalyticsSummary(shop.id, "30d")
       .then((summary) =>
@@ -145,6 +148,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
           : {},
       )
       .catch(() => ({}) as Record<string, { views: number; orders: number }>),
+    sectionDevicesOf(shop.id),
   ]);
   const statsOf = (id: string) => (stats as Record<string, { views: number; orders: number }>)[id] ?? null;
   const apiKey = process.env.SHOPIFY_API_KEY || "";
@@ -154,6 +158,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     const section = findSection(widget.type);
     return {
       id: widget.id,
+      devices: devices[widget.id] ?? EVERYWHERE,
       code: widget.code,
       name: widget.name,
       type: widget.type,
@@ -331,6 +336,7 @@ export default function Widgets() {
                 <s-table-header-row>
                   <s-table-header listSlot="primary">Section</s-table-header>
                   <s-table-header listSlot="inline">Status</s-table-header>
+                  <s-table-header listSlot="labeled">Devices</s-table-header>
                   <s-table-header listSlot="labeled">Section ID</s-table-header>
                   <s-table-header listSlot="labeled">Last 30 days</s-table-header>
                   <s-table-header listSlot="labeled">Edited</s-table-header>
@@ -374,6 +380,9 @@ export default function Widgets() {
                           ) : (
                             <s-badge>Not seen yet</s-badge>
                           )}
+                        </s-table-cell>
+                        <s-table-cell>
+                          <DeviceSwitches id={widget.id} name={widget.name} {...widget.devices} compact />
                         </s-table-cell>
                         <s-table-cell>
                           <CopyCode code={widget.code} />

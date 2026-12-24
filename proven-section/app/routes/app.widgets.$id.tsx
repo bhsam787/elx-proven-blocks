@@ -11,7 +11,8 @@ import { bundleSetupStatus } from "../services/bundles.server";
 import { themeReadError } from "../services/theme-style.server";
 import { customCssOf, getWidget, publishWidgets, updateWidget } from "../services/widgets.server";
 import { addToThemeUrl, addToThemeUrlFor, findSection, isRetired } from "../sections/catalog";
-import { pct, proofFor } from "../sections/proof";
+import { pct } from "../sections/proof";
+import { loadProof } from "../services/store-proof.server";
 import { fitPageTypes } from "../sections/pages";
 import { ownPage as ownPageOf } from "../sections/spots.js";
 import { researchFor } from "../sections/research";
@@ -25,6 +26,7 @@ import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss, itemNoun, partKind, partLabel, uniqueLabels, type Design, type StyleKey } from "../widgets/design";
 import { cleanPlacement, describeItems, PAGE_TYPES, effectivePlacement, PLACE_KEY, placementOf, type Placement } from "../widgets/placement";
+import { EVERYWHERE, sectionDevicesOf } from "../services/section-devices.server";
 import { PlacementPanel } from "../widgets/PlacementPanel";
 import { ProductContentPanel } from "../widgets/ProductContentPanel";
 import { contentDefs, contentScopes, fieldName, moveTranslations, restoreTranslations, type FieldMoves } from "../widgets/productContent";
@@ -74,11 +76,13 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   // Previews use the merchant's own store: their products, photos, collections and name
   // (the demo store only when the store has no products with photos yet).
   const context = await storeContext(admin, session.shop, { freshTheme: true });
-  const [locales, contentRows, discountSetup] = await Promise.all([
+  const [locales, contentRows, discountSetup, devices, proven] = await Promise.all([
     otherLocales(admin),
     listContent(shop.id, widget.id, widget.type).catch(() => []),
     // Free gift / second item: the app's own discount applies the saving (needs write_discounts).
     NEEDS_DISCOUNT.has(widget.type) ? bundleSetupStatus(admin, session.shop).catch(() => null) : Promise.resolve(null),
+    sectionDevicesOf(shop.id),
+    loadProof(),
   ]);
   return {
     widget: {
@@ -93,11 +97,12 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     section: section
       ? { name: section.name, tagline: section.tagline, placement: section.placement, inBuyBox: section.target === "mainSection", page: section.page }
       : null,
-    proof: (({ wins, medianLift }) => ({ wins, medianLift }))(proofFor(widget.type)),
+    proof: (({ wins, medianLift }) => ({ wins, medianLift }))(proven.proofFor(widget.type)),
     level: researchFor(widget.type)?.level ?? null,
     defs: WIDGET_DEFS[widget.type]?.settings ?? [],
     translatable: translatableIds(widget.type),
     locales,
+    devices: devices[widget.id] ?? EVERYWHERE,
     /** Custom data rows: their texts are translated in the row. */
     contentRows: contentRows.length,
     /** The preview shows the theme's own header menu (else collections, until navigation access is granted). */
@@ -599,6 +604,7 @@ export default function WidgetEditor() {
   const ownStyle = useMemo(() => styleDefs(defs), [defs]);
   // Options that change nothing in the picked layout are hidden (measured, app/widgets/ignoredSettings.ts).
   const hiddenIds = useMemo(() => ignoredSettings(widget.type, settings.look), [widget.type, settings.look]);
+  const oldHide = (settings[DESIGN_KEY] as Design | undefined)?.root;
   const hideRoot = useMemo(() => {
     const ids = new Set(ownStyle.map((def) => def.id));
     const map: [string, StyleKey][] = [
@@ -620,8 +626,11 @@ export default function WidgetEditor() {
     // the section's own device option does it.
     if (defs.some((def) => def.id === "devices")) keys.push("hideMobile", "hideDesktop");
     if (widget.type === "store-rating" && settings.mode === "floating") keys.push("hideMobile");
+    // Whole section per device = the switches in Placement; an older choice made here can still be undone here.
+    if (!oldHide?.hideMobile) keys.push("hideMobile");
+    if (!oldHide?.hideDesktop) keys.push("hideDesktop");
     return keys;
-  }, [ownStyle, defs, widget.type, settings.mode]);
+  }, [ownStyle, defs, widget.type, settings.mode, oldHide?.hideMobile, oldHide?.hideDesktop]);
   const changeDesign = (next: Design, label: string, key: string) => {
     setSettings((current) => ({ ...current, [DESIGN_KEY]: next }), `dz:${key}`);
     setGuideLine((last) =>
@@ -718,7 +727,7 @@ export default function WidgetEditor() {
   // "Set up A/B test" saves unsaved changes first (the test runs on the saved section), then opens the page.
   const navigate = useNavigate();
   const pendingAb = useRef(false);
-  const abTestsUrl = `/app/ab-tests?focus=${widget.id}`;
+  const abTestsUrl = `/app/ab-tests/${widget.id}`;
   const openAbTests = () => {
     if (dirty) {
       pendingAb.current = true;
@@ -830,13 +839,13 @@ export default function WidgetEditor() {
               {proof.wins > 0 && (
                 <Link to={`/app/library/${widget.type}`} className="pve-badgelink">
                   <s-badge tone="success" icon="reward">
-                    Won {proof.wins} tests · {pct(proof.medianLift)}
+                    {`Won ${proof.wins} ${proof.wins === 1 ? "test" : "tests"}`}{proof.wins === 1 && proof.medianLift === null ? "" : ` · ${pct(proof.medianLift)}`}
                   </s-badge>
                 </Link>
               )}
-              {proof.wins === 0 && level && (
+              {level && (
                 <Link to={`/app/popular/${widget.type}`} className="pve-badgelink">
-                  <LevelChip level={level} />
+                  <LevelChip level={level} won={proof.wins > 0} />
                 </Link>
               )}
               <s-stack direction="inline" gap="small-100" alignItems="center">
@@ -958,6 +967,7 @@ export default function WidgetEditor() {
                 madeFor={section?.page}
                 code={widget.code}
                 themeLinks={data.themeLinks}
+                deviceSwitches={{ id: widget.id, name: widget.name, ...data.devices }}
                 onChange={(next: Placement, label: string) => {
                   setSettings((current) => {
                     const rest = { ...current };

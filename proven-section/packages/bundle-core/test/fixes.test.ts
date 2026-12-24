@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { percentOff, savingPercent } from "../src/deal";
 import { chargedGifts } from "../src/gifts";
-import { bundleReach, sharedProducts } from "../src/compile";
+import { bundleReach, cleanBundle, sharedProducts } from "../src/compile";
 import { defaultBundle } from "../src/defaults";
 import { price, percentText } from "../../bundle-renderer/src/model";
 import { foreignMoney, foreignTexts, withGoalToken } from "../../cart-core/src/moneyCheck";
@@ -79,4 +79,18 @@ test("prices in another currency are found and become {goal} (Q6)", () => {
   assert.equal((fixed.empty[0] as { text: string }).text, "Free shipping from {goal}");
   assert.equal(fixed.translations!.de["t1.text"], "Gratis Versand ab {goal}");
   assert.equal(foreignTexts(fixed, "USD").length, 0);
+});
+
+test("the theme's Add to cart button is the default; a box keeps its own", () => {
+  const button = (kind: string, design: object) => cleanBundle({ kind, design }).design.addButton;
+  for (const kind of ["tiers", "set", "bxgy"] as const) assert.equal(defaultBundle(kind).design.addButton, "theme");
+  assert.equal(defaultBundle("box").design.addButton, "own");
+  // Saved before the option existed for sets and Buy X get Y: "own" wasn't a choice.
+  assert.equal(button("set", { addButton: "own" }), "theme");
+  assert.equal(button("bxgy", { addButton: "own" }), "theme");
+  assert.equal(button("set", { addButton: "own", ownPicked: true }), "own");
+  assert.equal(button("tiers", { addButton: "own" }), "own");
+  assert.equal(button("box", { addButton: "theme" }), "own");
+  // Cleaning twice keeps the merchant's choice.
+  assert.equal(cleanBundle(cleanBundle({ kind: "set", design: { addButton: "own", ownPicked: true } })).design.addButton, "own");
 });

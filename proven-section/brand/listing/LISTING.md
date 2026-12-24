@@ -1,5 +1,7 @@
 # App Store listing: ELX - Proven Section
 
+**No statistics anywhere in the listing** (App Store requirements 4.3.3 and 4.3.4): no test counts, lifts, brand or section counts, in the text, the feature image or the screenshots. Numbers belong in the app and on our website.
+
 ## App name
 ELX - Proven Section
 
@@ -7,30 +9,30 @@ ELX - Proven Section
 Store sections that already won real A/B tests
 
 ## Introduction (max 100 characters)
-Add sections proven in 846 winning A/B tests. Customize with a live preview, add it to your theme in minutes.
+Add store sections that won real A/B tests. Customize them with a live preview, without code.
 
 ## Details (max 500 characters)
-Stop guessing what to put on your product page. Every section in ELX - Proven Section is a pattern that won controlled A/B tests on live stores: delivery dates, fit meters, review highlights, bundles, guarantees and more. Each one shows the tests behind it and the typical revenue lift. Make it yours in a visual editor with a live preview of your own products, then add it to any Online Store 2.0 theme: one block, one pasted ID. No code, no theme edits.
+Stop guessing what to put on your product page. ELX - Proven Section gives you patterns that won controlled A/B tests on live stores: delivery dates, fit meters, review highlights, guarantees and more. Each one shows the tests behind it. Make it yours in a visual editor with a live preview of your own products, then add it to any Online Store 2.0 theme: one block, one pasted ID. No code, no theme edits.
 
 ## Features (max 80 characters each)
-- 63 sections, each backed by real winning A/B tests and their results
-- See the proof: tests won, brands, typical revenue lift, the original hypothesis
-- Visual editor with live preview on a sample store or your own products
-- Quick styles, undo, and one-click reset to the settings that won
+- Sections backed by real winning A/B tests
+- See the proof behind a section before you add it
+- Visual editor with a live preview of your own products
+- Ready-made layouts, undo, and one-click reset to the settings that won
 - Custom CSS studio: click any part of the section to style it
 - Use any section many times, each with its own settings and translations
 - Works with Horizon, Dawn and every Online Store 2.0 theme, no code
 
 ## Key benefits (headline + text)
-1. **Proven, not trendy.** Every section comes from experiments that raised revenue per visitor on real stores.
-2. **Yours in minutes.** Live preview, quick styles and proven defaults: it looks right from the first click.
+1. **Proven, not trendy.** Our proven sections come from A/B tests that won on real stores.
+2. **Yours in minutes.** Live preview, ready-made layouts and proven defaults: it looks right from the first click.
 3. **Safe for your theme.** Theme app blocks only: nothing in your theme code changes, and removing the app removes them cleanly.
 
 ## Screenshots (1600 × 900) and alt text
-1. Home: “Add the sections that already won real A/B tests” with the proof stats.
-2. Section library: 63 proven sections with tests won and typical lift.
-3. Section page: preview on a sample store, the proof panel and the winning tests.
-4. Editor: settings with quick styles and a live preview of the section.
+1. Home: “Add the sections that already won real A/B tests”, cropped above the numbers.
+2. Section library: the section previews (crop out or blur the test numbers).
+3. Section page: the preview on a sample store, without the proof panel.
+4. Editor: settings and layouts with a live preview of the section.
 5. Custom CSS studio: code editor with click-to-select on the live section.
 6. Storefront: delivery promise, bundle picker and review highlights on a product page.
 
@@ -45,5 +47,5 @@ A/B testing, conversion, product page, trust badges, delivery date, bundles, rev
 
 ## Notes for the reviewer
 - No billing yet: every section is free during early access.
-- To test: open any section in the library, click “Customize & add to my store”, then “Add to theme”. The block appears in the theme editor with the section ID ready to paste; save, and it reads its settings from the app.
+- To test: open any section in the library, click “Add to my store”, then “Add to theme” in the editor. The block appears in the theme editor with the section ID ready to paste; save, and it reads its settings from the app.
 - Development store password: provided separately.

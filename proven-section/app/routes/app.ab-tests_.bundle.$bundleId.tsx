@@ -1,15 +1,19 @@
 import { useState } from "react";
-import type { HeadersFunction, LoaderFunctionArgs } from "react-router";
+import type { ActionFunctionArgs, HeadersFunction, LoaderFunctionArgs } from "react-router";
 import { isRouteErrorResponse, useLoaderData, useRouteError } from "react-router";
 import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
-import { bundleTests } from "../services/bundles.server";
+import { bundleTests, finishBundleTest } from "../services/bundles.server";
+import { bundleTestDevices } from "../services/device-stats.server";
+import { TestDevices } from "../components/DeviceReport";
 import { previewPool } from "../bundles/products.server";
 import { formatMoney } from "../bundles/lib";
 import { MIN_ORDERS, MIN_VIEWS } from "../bundles/stats";
 import { asTestResult, summarize } from "../bundles/testResults";
 import { Icon } from "../components/Icon";
+import { NextSteps } from "../components/NextSteps";
+import { bundlePlan } from "../utils/nextSteps";
 import { TestTrendChart, dayLabel, num, percent } from "../components/analytics-ui-classic";
 
 /** Old-main look: scopes p-analytics-classic.css (s-page types have no className). */
@@ -21,11 +25,25 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const shop = await prisma.shop.findUniqueOrThrow({ where: { shop: session.shop }, select: { id: true } });
   const [tests, pool] = await Promise.all([bundleTests(shop.id, params.bundleId), previewPool(admin, session.shop)]);
   if (!tests[0]) throw new Response("Test not found", { status: 404 });
-  return { test: tests[0], moneyFormat: pool.moneyFormat, currency: pool.currency };
+  const devices = await bundleTestDevices(tests[0]).catch(() => null);
+  return { test: tests[0], devices, moneyFormat: pool.moneyFormat, currency: pool.currency };
+};
+
+/** Ends the test and gives everyone one version ("What to do next"). */
+export const action = async ({ request, params }: ActionFunctionArgs) => {
+  const { admin, session } = await authenticate.admin(request);
+  const keep = String((await request.formData()).get("keep") ?? "");
+  try {
+    const result = await finishBundleTest(admin, session.shop, params.bundleId ?? "", keep);
+    return result.ok ? { ok: true as const, message: "Test ended: every shopper gets this offer now" } : { ok: false as const, error: result.error };
+  } catch (error) {
+    console.error(`Ending a bundle test failed for ${session.shop}`, error);
+    return { ok: false as const, error: "The test couldn't be ended. Please try again in a minute." };
+  }
 };
 
 export default function BundleTestDetail() {
-  const { test, moneyFormat, currency } = useLoaderData<typeof loader>();
+  const { test, devices, moneyFormat, currency } = useLoaderData<typeof loader>();
   const result = summarize(test);
   const rivals = result.arms.filter((arm) => arm.verdict);
   const [picked, setPicked] = useState(rivals[0]?.id ?? "");
@@ -72,6 +90,8 @@ export default function BundleTestDetail() {
             {num(result.visitors)} {result.visitors === 1 ? "visitor" : "visitors"}
           </small>
         </section>
+
+        <NextSteps plan={bundlePlan(test, result)} fields={{ intent: "finish" }} />
 
         <s-section>
           <div className="pv-an-card-head">
@@ -162,6 +182,9 @@ export default function BundleTestDetail() {
             <TestTrendChart days={test.days} tests={[{ code: test.code, name: test.name, test: asTestResult(test, rival.id) }]} who={[rival.name, "Main offer"]} />
           </s-section>
         )}
+
+        {/* "No bundle" has no orders to show. */}
+        {devices && (test.status !== "ended" || Object.keys(devices).length > 0) && <TestDevices groups={devices} arms={result.arms.filter((arm) => arm.id !== "holdout")} currency={currency} />}
       </div>
     </s-page>
   );

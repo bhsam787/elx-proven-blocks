@@ -44,6 +44,10 @@
     "remove": "Entfernen",
     "step_up": "+{total} für {n}",
     "at_least": "mindestens {n} wählen",
-    "regular": "Normaler Preis"
+    "regular": "Normaler Preis",
+    "just_item": "Nur dieser Artikel",
+    "full_set": "Das ganze Set",
+    "your_choice": "Was in den Warenkorb kommt",
+    "go_button": "Zum Warenkorb-Button"
   }
 }

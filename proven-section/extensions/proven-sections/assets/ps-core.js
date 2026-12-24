@@ -302,7 +302,7 @@
   const widgets = {}; // code -> { type, v: "show"|"holdout"|null, js, els: [], done }
   const sent = {};
   const off = () => PS.preview || !!window.Shopify?.designMode;
-  /** Publishes "elx_section" { code, type, action, variant } once per page per code and action (add_to_cart: each time). */
+  /** Publishes "elx_section" { code, type, action, variant, device } once per page per code and action (add_to_cart: each time). */
   const emit = (data, action) => {
     const code = data?.code;
     const w = widgets[code] || {};
@@ -313,6 +313,7 @@
     if (action !== "add_to_cart") sent[key] = 1;
     const event = { code, type: data.type || w.type, action };
     if (w.v) event.variant = w.v;
+    if (window.PS_DV) event.device = window.PS_DV; // m | t | d, from the block's script
     try {
       window.Shopify?.analytics?.publish?.("elx_section", event);
     } catch {}
@@ -360,6 +361,16 @@
     if (off() || !code) return;
     const w = (widgets[code] = widgets[code] || { type, v: t == null ? null : v, els: [] });
     let el = doc.getElementById(id);
+    // Switched off for this device in the app: gone, never mounted, nothing counted.
+    if (v === "off") {
+      w.v = v;
+      w.done = 1;
+      const box = el?.closest(".shopify-app-block");
+      el?.remove();
+      // No empty gap in the theme's layout.
+      if (box && ![...box.children].some((child) => !/^(SCRIPT|STYLE|LINK)$/.test(child.tagName))) box.style.display = "none";
+      return;
+    }
     if (w.v === "holdout") {
       const sentinel = doc.createElement("div");
       sentinel.dataset.psSentinel = code;
@@ -406,7 +417,7 @@
     if (el.dataset.psMounted) return;
     const type = el.dataset.psType;
     const render = renderers[type];
-    if (widgets[el.dataset.psWidget]?.v === "holdout") return;
+    if (/holdout|off/.test(widgets[el.dataset.psWidget]?.v)) return;
     if (!render) return load(el);
     el.dataset.psMounted = "1";
     const data = readData(el);

@@ -17,6 +17,20 @@ redirect_urls = [ "https://example.com/api/auth" ]
 [webhooks]
 api_version = "2027-01"
 
+  # Ends running tests and drops this app's sessions.
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+  # Mandatory privacy webhooks; shop/redact deletes everything stored for the shop.
+  [[webhooks.subscriptions]]
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+  uri = "/webhooks/compliance"
+
   # Product content: re-checks one product's rules (collection, type, vendor, tag) when it changes.
   [[webhooks.subscriptions]]
   topics = [ "products/create", "products/update" ]

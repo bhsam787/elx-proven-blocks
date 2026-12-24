@@ -14,8 +14,9 @@ import { sectionPreview, showcaseContext } from "../services/preview.server";
 import { createWidget, publishWidgets } from "../services/widgets.server";
 import { findSection, goalLabel, isPopular } from "../sections/catalog";
 import { pagesText } from "../sections/pages";
-import { pct, proofFor } from "../sections/proof";
-import { researchFor } from "../sections/research";
+import { pct } from "../sections/proof";
+import { loadProof } from "../services/store-proof.server";
+import { researchFor, storeWinsText } from "../sections/research";
 import {
   ClassicLevelChip as LevelChip,
   ClassicResearchPanel as ResearchPanel,
@@ -31,14 +32,15 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   if (!section || !research) throw new Response("Not found", { status: 404 });
   if (!isPopular(section)) throw redirect(`/app/library/${section.id}`);
   const { session } = await authenticate.admin(request);
-  const shop = await shopWithWidgets(session.shop);
+  const [shop, proven] = await Promise.all([shopWithWidgets(session.shop), loadProof()]);
   const relatedSection = research.related
     ? findSection(research.related.id)
     : undefined;
-  const relatedProof = relatedSection ? proofFor(relatedSection.id) : null;
+  const relatedProof = relatedSection ? proven.proofFor(relatedSection.id) : null;
   return {
     section,
     research,
+    storeWins: proven.proofFor(section.id).storeWins ?? 0,
     preview: await sectionPreview(section.id, showcaseContext(), {
       interactive: true,
     }),
@@ -95,7 +97,7 @@ function CreateButton({ label, fill }: { label: string; fill?: boolean }) {
 }
 
 export default function PopularSection() {
-  const { section, research, preview, related } =
+  const { section, research, storeWins, preview, related } =
     useLoaderData<typeof loader>();
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const backed = research.level === "research";
@@ -111,7 +113,7 @@ export default function PopularSection() {
             <div className="pv-stack" style={{ padding: 0, gap: 20 }}>
               <section className="pv-panel pv-intro">
                 <div className="pv-chips">
-                  <LevelChip level={research.level} />
+                  <LevelChip level={research.level} won={storeWins > 0} />
                   <span className="pv-chip pv-chip--hot">
                     <Icon name="fire" /> {research.popularity.stat} adds
                   </span>
@@ -135,7 +137,13 @@ export default function PopularSection() {
                     }
                     size={60}
                   >
-                    {backed ? (
+                    {storeWins > 0 ? (
+                      <>
+                        This one <strong>{storeWinsText(storeWins)}</strong>.
+                        Not one of our own tests, and still early: test it on
+                        your store too.
+                      </>
+                    ) : backed ? (
                       <>
                         Merchants love this one, and{" "}
                         <strong>independent research backs the idea</strong>.
@@ -233,7 +241,7 @@ export default function PopularSection() {
             </div>
 
             <aside className="pv-detail__side">
-              <ResearchPanel research={research} />
+              <ResearchPanel research={research} won={storeWins > 0} />
               {related && (
                 <section className="pv-panel pv-prelated">
                   <h2 className="pv-panel__title">Want it proven?</h2>

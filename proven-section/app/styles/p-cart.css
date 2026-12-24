@@ -1,10 +1,33 @@
 /* ELX Cart Drawer: home (status, gallery) and editor. Polaris values only. */
 
 /* ---------- Home ---------- */
-.pvc-status {
+/* The live drawer: one row, the buttons go under the text when it gets narrow. */
+.pvc-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+}
+.pvc-live__icon {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 12px;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #f1f1f1;
+}
+.pvc-live__text {
+  display: grid;
+  flex: 1 1 220px;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pvc-live__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .pvc-tablelink {
   color: #303030;
