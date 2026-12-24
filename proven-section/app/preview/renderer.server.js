@@ -549,7 +549,11 @@ async function renderBlockHtml(handle, { settings = {}, context = sampleContext(
     },
   };
   const block = { id: `preview-${handle}`, type: "proven-section", shopify_attributes: "", settings: { widget_id: code } };
-  let scope = { ...context, app, block };
+  // Liquid's `collections[handle]` (picked collections are stored as handles): the list
+  // also answers by handle, like Shopify's global collections object.
+  const collections = [...(context.collections ?? [])];
+  for (const collection of collections) if (collection?.handle && !(collection.handle in collections)) collections[collection.handle] = collection;
+  let scope = { ...context, collections, app, block };
   // Like the storefront: every type sees the product's variants (pages without a product excepted).
   if (!context.noProduct && !context.product?.variants?.length) {
     scope = { ...scope, product: { ...context.product, variants: sampleVariants(context), options: [context.option?.[0] ?? "Title"], tags: [] } };

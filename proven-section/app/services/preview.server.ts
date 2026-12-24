@@ -5,6 +5,7 @@ import { DESIGN_KEY, designCss } from "../widgets/design";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import { previewDocument, sampleContext } from "../preview/renderer.server.js";
 import stages from "../sections/stages.json";
+import { WIDGET_DEFS } from "../widgets/registry";
 
 /**
  * Previews render the real theme blocks with the merchant's own store: their
@@ -26,7 +27,7 @@ const STORE_QUERY = `#graphql
       }
     }
     collections(first: 6, sortKey: UPDATED_AT, query: "collection_type:smart OR collection_type:custom") {
-      nodes { title productsCount { count } image { url altText } }
+      nodes { handle title productsCount { count } image { url altText } }
     }
   }
 `;
@@ -46,6 +47,7 @@ interface StoreData {
   };
   collections: {
     nodes: {
+      handle: string;
       title: string;
       productsCount: { count: number } | null;
       image: { url: string; altText: string | null } | null;
@@ -179,6 +181,8 @@ function contextFrom(data: StoreData): Context {
     const picture = image(collection.image!.url, collection.title);
     Object.assign(target, {
       title: collection.title,
+      handle: collection.handle,
+      url: `/collections/${collection.handle}`,
       products_count: collection.productsCount?.count ?? target.products_count,
       featured_image: picture,
       image: picture,
@@ -198,6 +202,63 @@ export interface PageProduct {
 }
 
 /** The context with this collection as the page's collection (collection page previews). */
+type PreviewCollection = { handle: string; title: string; url: string; products_count: number; featured_image: ReturnType<typeof image> | null; image: ReturnType<typeof image> | null };
+const pickedCache = new Map<string, { at: number; collection: PreviewCollection | null }>();
+
+/**
+ * Collections the merchant picked in a "collection" setting (stored as handles) that the
+ * preview's short collection list doesn't have: read from the store, so the picked
+ * collection shows up in the preview like it does on the storefront.
+ */
+export async function withPickedCollections(
+  admin: AdminApiContext,
+  shop: string,
+  context: Context,
+  type: string,
+  settings: Record<string, unknown>,
+): Promise<Context> {
+  const values = (WIDGET_DEFS[type]?.settings ?? []).filter((def) => def.type === "collection" && def.id).map((def) => settings[def.id!]);
+  const have = new Set((context.collections as { handle?: string }[]).map((collection) => collection.handle));
+  const wanted = [...new Set(values.flat().map((value) => String(value ?? "").trim()).filter((value) => /^[a-z0-9][a-z0-9-]*$/i.test(value)))]
+    .filter((handle) => !have.has(handle))
+    .slice(0, 24);
+  if (!wanted.length) return context;
+  const now = Date.now();
+  const missing = wanted.filter((handle) => {
+    const hit = pickedCache.get(`${shop}:${handle}`);
+    return !hit || now - hit.at > TTL;
+  });
+  if (missing.length) {
+    try {
+      const response = await admin.graphql(
+        `#graphql
+        query PickedCollections($query: String!, $first: Int!) {
+          collections(first: $first, query: $query) {
+            nodes { handle title productsCount { count } image { url altText } }
+          }
+        }`,
+        { variables: { query: missing.map((handle) => `handle:${handle}`).join(" OR "), first: missing.length } },
+      );
+      const { data } = (await response.json()) as { data?: { collections: { nodes: StoreData["collections"]["nodes"] } } };
+      const found = new Map((data?.collections.nodes ?? []).map((node) => [node.handle, node]));
+      for (const handle of missing) {
+        const node = found.get(handle);
+        const picture = node?.image ? image(node.image.url, node.title) : null;
+        pickedCache.set(`${shop}:${handle}`, {
+          at: now,
+          collection: node
+            ? { handle, title: node.title, url: `/collections/${handle}`, products_count: node.productsCount?.count ?? 0, featured_image: picture, image: picture }
+            : null,
+        });
+      }
+    } catch (error) {
+      console.error(`Preview: picked collections not read for ${shop}`, error);
+    }
+  }
+  const extra = wanted.map((handle) => pickedCache.get(`${shop}:${handle}`)?.collection).filter(Boolean) as PreviewCollection[];
+  return extra.length ? ({ ...context, collections: [...(context.collections as unknown[]), ...extra] } as Context) : context;
+}
+
 export function withPageCollection(context: Context, title: string): Context {
   return { ...context, pageCollection: { handle: title.toLowerCase().replace(/[^a-z0-9]+/g, "-"), title } } as Context;
 }
