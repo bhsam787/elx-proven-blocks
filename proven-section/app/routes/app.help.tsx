@@ -125,7 +125,7 @@ const FAQ: { group: (typeof FAQ_GROUPS)[number]; q: string; a: string }[] = [
   {
     group: "Plans",
     q: "How do I upgrade, downgrade or cancel?",
-    a: "Open Pricing and click the button under the plan you want, also to go back to Free. You confirm on Shopify's plan page. Upgrades start right away; a cheaper plan starts when the period you paid for ends. Nothing you made is deleted.",
+    a: "Open Plan in the menu and click “Switch plan”. You choose and confirm on Shopify's plan page, also to go back to Free. Upgrades start right away; a cheaper plan starts when the period you paid for ends. Nothing you made is deleted.",
   },
   {
     group: "Setting up",

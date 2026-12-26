@@ -4,19 +4,20 @@ import { useFetcher, useLoaderData, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
 import prisma from "../db.server";
 import { SECTIONS, isRetired } from "../sections/catalog";
-import { FREE_SECTIONS, LIMITS, PLAN_NAME, PLAN_ORDER, PRICE, TRIAL_DAYS, planFromHandle, type PlanId } from "../plans";
+import { FREE_SECTIONS, PLAN_NAME, PRICE, TRIAL_DAYS, planFromHandle, type PlanId } from "../plans";
 import { loadProof } from "../services/store-proof.server";
 import { planPageUrl, planView } from "../services/plan-state.server";
 import { refreshPlan } from "../services/plan.server";
 import { PageHero } from "../components/PageHero";
+import { PlanCards } from "../components/PlanCards";
 import { FreeSlotsCard, dateText } from "../components/Plan";
-import { Segmented } from "../widgets/polaris";
 import { rememberPage } from "../utils/pageMemory";
 import type { action as planAction } from "./app.api.plan";
 
 /**
- * Plans are chosen, changed and cancelled on Shopify's own plan page (App Pricing). This page
- * shows them and the current one; what a store may use always comes from Shopify's answer, never
+ * Plans are chosen, changed and cancelled on Shopify's own plan page (App Pricing). This page only
+ * explains: the current plan, what each plan includes, and ONE button to Shopify's page, so nobody
+ * chooses a plan twice; what a store may use always comes from Shopify's answer, never
  * from the `plan_handle` Shopify adds to the link back here.
  */
 export const loader = async ({ request }: LoaderFunctionArgs) => {
@@ -32,41 +33,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
 export const clientLoader = rememberPage;
 
-const TAGLINE: Record<PlanId, string> = {
-  free: "Start with any 3 sections, free for good",
-  growth: "Every section and the cart drawer",
-  pro: "Test everything and sell more per order",
-};
-
-const features = (total: number): Record<PlanId, string[]> => ({
-  free: [
-    `Any ${FREE_SECTIONS} sections live, from all ${total}`,
-    "Swap 1 section every 30 days",
-    "Every layout, design option and custom CSS",
-    "Custom data and translations",
-    "Build and preview everything else as a draft",
-    `${LIMITS.free.analyticsDays} days of analytics`,
-    "Email support",
-  ],
-  growth: [
-    `All ${total} sections live, no limit`,
-    "Cart drawer",
-    `${LIMITS.growth.liveBundles} live bundle of any kind`,
-    `${LIMITS.growth.sectionTests} section A/B test at a time`,
-    `${LIMITS.growth.analyticsDays} days of analytics`,
-    "Priority email support",
-  ],
-  pro: [
-    "Everything in Growth",
-    `${LIMITS.pro.liveBundles} live bundles`,
-    "Unlimited section A/B tests",
-    "Bundle A/B tests",
-    "Free gift and second-item discounts at checkout",
-    `${LIMITS.pro.analyticsDays} days of analytics, by phone, tablet and desktop`,
-    "Priority support and help with setup",
-  ],
-});
-
 const QUESTIONS = [
   {
     q: `How do the ${FREE_SECTIONS} free sections work?`,
@@ -78,7 +44,7 @@ const QUESTIONS = [
   },
   {
     q: "How do I upgrade, downgrade or cancel?",
-    a: "Click the button under any plan here. It opens Shopify's plan page, where you confirm the change yourself, also back to Free. An upgrade starts right away. A cheaper plan starts when the period you paid for ends, and until then you keep everything you have.",
+    a: "Click “Switch plan” on this page. It opens Shopify's plan page, where you choose the plan and monthly or yearly, also to go back to Free. An upgrade starts right away. A cheaper plan starts when the period you paid for ends, and until then you keep everything you have.",
   },
   {
     q: "What happens to my store when I go back to Free?",
@@ -105,7 +71,6 @@ const POLL_TIMES = 20;
 export default function Pricing() {
   const { plan, planUrl, total, summary } = useLoaderData<typeof loader>();
   const [params, setParams] = useSearchParams();
-  const [yearly, setYearly] = useState(plan.yearly);
   const poll = useFetcher<typeof planAction>();
   const tryFetcher = useFetcher<typeof planAction>();
   const tryModal = useRef<HTMLElementTagNameMap["s-modal"]>(null);
@@ -144,31 +109,27 @@ export default function Pricing() {
   }, [tryFetcher.state, tryFetcher.data]);
 
   const current = plan.plan === "open" ? null : plan.plan;
-  const list = features(total);
   const next = plan.next;
-  // The one highlighted card: the plan they pay for, else the one we recommend.
-  const focus = current === "growth" || current === "pro" ? current : "growth";
 
-  /** What the button under a plan does. */
-  const label = (id: PlanId) => {
-    if (id === current) {
-      if (next?.cancelled) return `Keep ${PLAN_NAME[id]}`;
-      if (id === "free") return "Your current plan";
-      return plan.yearly === yearly ? "Manage plan" : `Switch to ${yearly ? "yearly" : "monthly"}`;
-    }
-    if (id === "free") return "Switch to Free";
-    return current && PLAN_ORDER.indexOf(id) < PLAN_ORDER.indexOf(current) ? `Switch to ${PLAN_NAME[id]}` : `Get ${PLAN_NAME[id]}`;
-  };
+  const paid = current === "growth" || current === "pro";
+  const period = (id: PlanId, yearly: boolean) => (yearly ? `$${PRICE[id].year} per year` : `$${PRICE[id].month} every 30 days`);
+  const today = !paid
+    ? ""
+    : plan.trialEndsAt
+      ? `Free trial until ${dateText(plan.trialEndsAt)}, then ${period(current, plan.yearly)}.`
+      : `${period(current, plan.yearly)}, billed by Shopify.`;
+  // One button per page: beside the current plan when they pay, under the plans when they don't.
+  const where = planUrl ? "Upgrade, downgrade or cancel on Shopify's plan page. Prices in USD." : "Shopify's plan page can't be opened right now. Reload to try again.";
 
   return (
-    <s-page heading="Pricing">
+    <s-page heading="Plan">
       <s-link slot="breadcrumb-actions" href="/app">
         Home
       </s-link>
       <s-stack gap="base">
         <PageHero
           id="pv-pricing-title"
-          eyebrow="Plans"
+          eyebrow="Your plan"
           title={
             <>
               Start free. Grow when <em>it pays off</em>
@@ -177,7 +138,7 @@ export default function Pricing() {
           lead={`The patterns in this library won ${summary.winningTests} A/B tests, with a typical lift of ${(summary.medianLift * 100).toFixed(1)}%. Put 3 of them on your store for free and see how they do.`}
           lines={[
             { text: `Pick any ${FREE_SECTIONS} sections. They're yours for $0, for as long as you like.`, pose: "celebrate" },
-            { text: "You can change or cancel your plan any time, right here.", pose: "salute" },
+            { text: "You can change or cancel your plan any time.", pose: "salute" },
           ]}
         />
 
@@ -217,7 +178,7 @@ export default function Pricing() {
         {current && next && (
           <s-banner tone={next.cancelled ? "warning" : "info"} heading={next.cancelled ? `Your ${PLAN_NAME[current]} plan ends${plan.endsAt ? ` on ${dateText(plan.endsAt)}` : " soon"}` : `${PLAN_NAME[next.plan]} starts${plan.endsAt ? ` on ${dateText(plan.endsAt)}` : " when your current period ends"}`}>
             <s-paragraph>
-              Until then you keep everything in {PLAN_NAME[current]}. {next.cancelled ? "To keep it, approve the plan again on Shopify's plan page." : "Changed your mind? Pick another plan below, it replaces this change."}
+              Until then you keep everything in {PLAN_NAME[current]}. {next.cancelled ? "To keep it, approve the plan again on Shopify's plan page." : "Changed your mind? Choose another plan on Shopify's plan page, it replaces this change."}
             </s-paragraph>
             {next.cancelled && planUrl && (
               <s-button slot="secondary-actions" href={planUrl} target="_top">
@@ -227,81 +188,65 @@ export default function Pricing() {
           </s-banner>
         )}
 
-        <div className="pm-billing">
-          <Segmented
-            label="Billing period"
-            value={yearly ? "year" : "month"}
-            options={[
-              { value: "month", label: "Monthly" },
-              { value: "year", label: "Yearly (2 months free)" },
-            ]}
-            onValue={(value) => setYearly(value === "year")}
-          />
+        {plan.billing && paid && (
+          <s-section heading="Your plan">
+            <div className="pm-current">
+              <s-stack gap="small-300">
+                <s-stack direction="inline" gap="small-200" alignItems="center">
+                  <span className="pm-now">{PLAN_NAME[current]}</span>
+                  <s-badge tone={next?.cancelled ? "warning" : "success"}>{next?.cancelled ? "Ending" : plan.trialEndsAt ? "Free trial" : "Active"}</s-badge>
+                </s-stack>
+                <s-text>{today}</s-text>
+                <s-text color="subdued">{where}</s-text>
+              </s-stack>
+              {planUrl && (
+                <a className="pm-switch" href={planUrl} target="_top">
+                  Switch plan
+                </a>
+              )}
+            </div>
+          </s-section>
+        )}
+
+        <div className="pm-freeslots">
+          <FreeSlotsCard upgrade={false} />
         </div>
 
-        <s-query-container>
-          <s-grid gridTemplateColumns="@container (inline-size <= 760px) 1fr, 1fr 1fr 1fr" gap="base">
-            {PLAN_ORDER.map((id) => {
-              const isCurrent = id === current;
-              const idle = isCurrent && id === "free" && !next?.cancelled;
-              return (
-                <div key={id} className={`pm-plan${id === focus ? " is-focus" : ""}`}>
-                  <s-box padding="base" border="base" borderRadius="base" background={id === focus ? "transparent" : "base"} blockSize="100%">
-                    <s-stack gap="base">
-                      <s-stack direction="inline" gap="small-200" alignItems="center">
-                        <s-heading>{PLAN_NAME[id]}</s-heading>
-                        {isCurrent && (
-                          <s-badge tone="success" icon="check">
-                            {plan.trialEndsAt ? `Trial until ${dateText(plan.trialEndsAt)}` : "Current plan"}
-                          </s-badge>
-                        )}
-                        {id === focus && !isCurrent && !next && <s-badge tone="success">Recommended</s-badge>}
-                        {next && !next.cancelled && next.plan === id && !isCurrent && <s-badge tone="info">Starts next</s-badge>}
-                      </s-stack>
-                      <s-text color="subdued">{TAGLINE[id]}</s-text>
-                      <div className="pm-plan__price">
-                        <span className="pm-plan__amount">${yearly ? PRICE[id].year : PRICE[id].month}</span>
-                        <s-text color="subdued">{id === "free" ? "forever" : yearly ? "per year" : "every 30 days"}</s-text>
-                      </div>
-                      {plan.billing && planUrl ? (
-                        <s-button variant={id === "growth" && !isCurrent && current === "free" ? "primary" : "secondary"} inlineSize="fill" disabled={idle || undefined} href={idle ? undefined : planUrl} target="_top">
-                          {label(id)}
-                        </s-button>
-                      ) : plan.canTry ? (
-                        <s-button
-                          inlineSize="fill"
-                          disabled={isCurrent || undefined}
-                          onClick={() => {
-                            setTrying(id);
-                            tryModal.current?.showOverlay();
-                          }}
-                        >
-                          {isCurrent ? "Trying this plan" : `Try as ${PLAN_NAME[id]}`}
-                        </s-button>
-                      ) : (
-                        <s-text color="subdued">{plan.billing ? "Shopify's plan page can't be opened right now. Reload to try again." : "Not available yet"}</s-text>
-                      )}
-                      <s-text color="subdued">{id === "free" ? "No charge, no end date" : `${TRIAL_DAYS}-day free trial`}</s-text>
-                      <s-divider />
-                      <s-stack gap="small-200">
-                        {list[id].map((text) => (
-                          <s-grid key={text} gridTemplateColumns="auto 1fr" gap="small-200" alignItems="start">
-                            <s-icon type="check" tone="success" />
-                            <s-text>{text}</s-text>
-                          </s-grid>
-                        ))}
-                      </s-stack>
-                    </s-stack>
-                  </s-box>
-                </div>
-              );
-            })}
-          </s-grid>
-        </s-query-container>
-        <s-text color="subdued">
-          Prices in USD, billed by Shopify. You choose, change and cancel your plan on Shopify&apos;s plan page, where you also pick monthly or yearly.
-        </s-text>
-        <FreeSlotsCard upgrade={false} />
+        <PlanCards
+          current={current}
+          total={total}
+          yearly={plan.yearly}
+          currentNote={plan.trialEndsAt ? `Trial until ${dateText(plan.trialEndsAt)}` : undefined}
+          startsNext={next && !next.cancelled ? next.plan : null}
+          action={
+            plan.canTry
+              ? (id) => (
+                  <s-button
+                    inlineSize="fill"
+                    disabled={id === current || undefined}
+                    onClick={() => {
+                      setTrying(id);
+                      tryModal.current?.showOverlay();
+                    }}
+                  >
+                    {id === current ? "Trying this plan" : `Try as ${PLAN_NAME[id]}`}
+                  </s-button>
+                )
+              : undefined
+          }
+        />
+        {plan.billing && !paid && (
+          <div className="pm-choose">
+            {planUrl && (
+              <a className="pm-switch" href={planUrl} target="_top">
+                {current ? "Switch plan" : "Choose a plan"}
+              </a>
+            )}
+            <s-text color="subdued">
+              {where}
+            </s-text>
+          </div>
+        )}
 
         <s-section heading="Questions, answered">
           <div className="pm-faq">
