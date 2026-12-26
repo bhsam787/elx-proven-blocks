@@ -67,6 +67,9 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       const target = cleanTarget(body.target);
       if (!targetReady(target)) return Response.json({ ok: false, error: target ? missingTarget(target) : "Pick products, collections or a rule first." }, { status: 400 });
       if (!rowAllowed(widget!.type, target)) return Response.json({ ok: false, error: "This section shows the same content there." }, { status: 400 });
+      // One product rule per section: its groups cover every and / or mix.
+      if (target.kind === "rule" && (await listContent(shop.id, widget!.id)).some((row) => row.target.kind === "rule"))
+        return Response.json({ ok: false, error: "This section already has a product rule. Add a group to it instead." }, { status: 409 });
       if (target.kind !== "rule") {
         const dropped = droppedFrom(target, await listContent(shop.id, widget!.id));
         if (dropped.length) return Response.json({ ok: false, error: alreadyThere(target, dropped) }, { status: 409 });
@@ -118,9 +121,9 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       if (target.kind === "collections")
         return Response.json({ ok: true, count: target.collectionIds.length, capped: false, sample: target.collectionIds.map((id) => ({ id, title: target.labels?.[id] || `Collection ${id}`, image: null })) });
       try {
-        const { ids, capped } = await resolveTarget(admin, target);
+        const { ids, capped, lines, groups } = await resolveTarget(admin, target);
         const sample = await productsByIds(admin, ids.slice(0, 30));
-        return Response.json({ ok: true, count: ids.length, capped, sample: sample.map(({ id, title, image }) => ({ id, title, image })) });
+        return Response.json({ ok: true, count: ids.length, capped, lines: lines ?? [], groups: groups ?? [], sample: sample.map(({ id, title, image }) => ({ id, title, image })) });
       } catch (error) {
         console.error("Product content count failed", error);
         return Response.json({ ok: false, count: 0, capped: false, sample: [] });

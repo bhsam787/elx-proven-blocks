@@ -156,8 +156,10 @@ async function auditType(page, handle) {
   return report;
 }
 
-const queue = [...handles];
-const results = [];
+const partialFile = path.join(here, "out", "settings-audit.partial.json");
+const resumed = process.env.RESUME && fs.existsSync(partialFile) ? JSON.parse(fs.readFileSync(partialFile, "utf8")) : [];
+const queue = handles.filter((h) => !resumed.some((r) => r.handle === h));
+const results = [...resumed];
 const workers = Number(process.env.WORKERS || 6);
 await Promise.all(
   Array.from({ length: workers }, async (_, w) => {
@@ -169,6 +171,8 @@ await Promise.all(
       try {
         const r = await auditType(page, handle);
         results.push(r);
+        // Saved after every section, so a stopped run keeps what it measured.
+        fs.writeFileSync(path.join(here, "out", "settings-audit.partial.json"), JSON.stringify(results, null, 1));
         console.log(`${handle}: ${r.dead.length} dead, ${r.lookDead.length} ignored by a look, ${r.textHidden.length} text not shown${r.errors.length ? `, errors: ${r.errors.join("; ")}` : ""}`);
       } catch (e) {
         results.push({ handle, errors: [String(e.message || e)] });
