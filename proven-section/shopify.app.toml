@@ -26,6 +26,11 @@ api_version = "2027-01"
   topics = [ "app/scopes_update" ]
   uri = "/webhooks/app/scopes_update"
 
+  # The merchant's plan changed: the app asks Shopify for the plan again.
+  [[webhooks.subscriptions]]
+  topics = [ "app_subscriptions/update" ]
+  uri = "/webhooks/app/subscriptions_update"
+
   # Mandatory privacy webhooks; shop/redact deletes everything stored for the shop.
   [[webhooks.subscriptions]]
   compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
