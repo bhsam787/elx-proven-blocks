@@ -17,7 +17,7 @@ import { PLACE_KEY } from "../widgets/placement";
 import { ignoredSettings } from "../widgets/ignoredSettings";
 import { findSection } from "../sections/catalog";
 import { scopeCss } from "../css/scope";
-import { PolarisSelect, Segmented } from "../widgets/polaris";
+import { PolarisSelect } from "../widgets/polaris";
 import { SettingsForm, TranslationField } from "../widgets/SettingsForm";
 import { EditorTabs } from "../components/EditorTabs";
 import { SearchSelect } from "../widgets/SearchSelect";
@@ -35,6 +35,13 @@ import {
   pickedIn,
   plural,
   RULE_FIELDS,
+  asGroups,
+  lineOp,
+  opsFor,
+  type LineOp,
+  ruleLines,
+  type RuleLevel,
+  ruleSentence,
   rowAllowed,
   rowSettings,
   rowTextIds,
@@ -74,7 +81,8 @@ async function draftRow(admin: Parameters<typeof pickedTitles>[0], shopId: strin
   if (fromId && from?.widgetId !== widget.id) return null;
   const kind = params.get("kind");
   let target: ContentTarget | null = null;
-  if (kind === "rule") target = from?.target.kind === "rule" ? from.target : { kind: "rule", match: "any", rules: [{ field: "collection", value: "" }] };
+  if (kind === "rule")
+    target = from?.target.kind === "rule" ? from.target : { kind: "rule", match: "all", rules: [], groups: [{ match: "all", rules: [{ field: "collection", value: "" }] }] };
   else if (kind === "products" || kind === "collections") {
     const ids = (params.get("ids") ?? "").split(",").filter(Boolean);
     const picked = cleanTarget(kind === "products" ? { kind, productIds: ids } : { kind, collectionIds: ids });
@@ -125,6 +133,9 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
     each: isNew && query.get("each") === "1",
     count: resolved.ids.length,
     capped: resolved.capped,
+    /** Products per rule line and per group (rules only). */
+    lines: ("lines" in resolved ? resolved.lines : undefined) ?? [],
+    groups: ("groups" in resolved ? resolved.groups : undefined) ?? [],
     samples,
     /** Products (or collections) other rows have: they can't be picked here too. */
     taken: row.target.kind === "rule" ? [] : [...pickedIn(rows, row.target.kind, row.id).keys()],
@@ -140,6 +151,9 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
       })) ?? "",
   };
 };
+
+type LineCount = { field: RuleField; count: number };
+type GroupCount = { count: number; lines: LineCount[] };
 
 export default function ProductContentRoute() {
   const data = useLoaderData<typeof loader>();
@@ -162,7 +176,8 @@ function RowEditor() {
   const { widget, base, defs, languages } = data;
   registerDefs(widget.type, defs);
   const locales = useMemo(() => languages.filter((language) => !language.primary), [languages]);
-  const [target, setTarget] = useState<ContentTarget>(data.row.target);
+  // Rules are groups only: older rules with lines at the top open as groups (same meaning).
+  const [target, setTarget] = useState<ContentTarget>(() => (data.row.target.kind === "rule" ? asGroups(data.row.target) : data.row.target));
   const [content, setContent] = useState<Settings>(data.row.content);
   const [allTranslations, setTranslations] = useState<Record<string, Settings>>(data.row.translations);
   // What gets saved: only texts this row changes (blank = the main-language text).
@@ -176,7 +191,7 @@ function RowEditor() {
   const isNew = !rowId;
 
   /* ---------------------------------------------- who it applies to */
-  const [match, setMatch] = useState({ count: data.count, capped: data.capped, samples: data.samples, loading: false });
+  const [match, setMatch] = useState({ count: data.count, capped: data.capped, samples: data.samples, lines: data.lines, groups: data.groups, loading: false });
   const firstTarget = useRef(true);
   useEffect(() => {
     if (firstTarget.current) {
@@ -187,8 +202,8 @@ function RowEditor() {
     // An older count can answer after a newer one: only the latest is shown.
     let live = true;
     const timer = window.setTimeout(async () => {
-      const result = await contentApi<{ count: number; capped: boolean; sample: Sample[] }>({ intent: "count", target });
-      if (live) setMatch({ count: result.count ?? 0, capped: Boolean(result.capped), samples: result.sample ?? [], loading: false });
+      const result = await contentApi<{ count: number; capped: boolean; sample: Sample[]; lines?: LineCount[]; groups?: GroupCount[] }>({ intent: "count", target });
+      if (live) setMatch({ count: result.count ?? 0, capped: Boolean(result.capped), samples: result.sample ?? [], lines: result.lines ?? [], groups: result.groups ?? [], loading: false });
     }, 450);
     return () => {
       live = false;
@@ -226,16 +241,162 @@ function RowEditor() {
   // Rows never change between products and collection pages.
   const isCollections = target.kind === "collections";
   const noun = isCollections ? "collection" : "product";
-  const setRules = (rules: ContentRule[]) => target.kind === "rule" && setTarget({ ...target, rules });
-  const addCondition = () => target.kind === "rule" && setRules([...target.rules, { field: "collection", value: "" }]);
-  const pickCollection = async (index: number) => {
+  /*
+   * A rule = its own lines + groups (brackets). One line per field and level; a line's
+   * values are or; each level joins its items with ONE and/or. Scope "top" = the rule,
+   * a number = that group.
+   */
+  type Scope = "top" | number;
+  const groups = target.kind === "rule" ? (target.groups ?? []) : [];
+  const levelOf = (scope: Scope): RuleLevel => (target.kind !== "rule" ? { rules: [] } : scope === "top" ? target : groups[scope]);
+  const writeLevel = (scope: Scope, level: RuleLevel) => {
     if (target.kind !== "rule") return;
-    const picked = await pickCollections([target.rules[index].value].filter(Boolean));
-    if (!picked?.length) return;
-    // Several collections picked: one condition each ("any of" covers them all).
-    const next = [...target.rules];
-    next.splice(index, 1, ...picked.map((collection) => ({ field: "collection" as const, value: collection.id, label: collection.title })));
-    setTarget({ ...target, rules: next, match: picked.length > 1 ? "any" : target.match });
+    if (scope === "top") setTarget({ ...target, match: level.match, rules: level.rules });
+    else setTarget({ ...target, groups: groups.map((group, i) => (i === scope ? { match: level.match === "any" ? "any" : "all", rules: level.rules } : group)) });
+  };
+  const linesOf = (scope: Scope) => ruleLines(levelOf(scope).rules);
+  const freeFieldsOf = (scope: Scope) => RULE_FIELDS.filter((field) => !linesOf(scope).some((line) => line.field === field.value));
+  /** Replaces one line's conditions (an empty line keeps a blank placeholder). */
+  const setLine = (scope: Scope, field: RuleField, rules: ContentRule[], as: RuleField = field) => {
+    const level = levelOf(scope);
+    // An emptied line keeps its operator (unless the field changes).
+    const keepOp = as === field ? lineOp(linesOf(scope).find((line) => line.field === field)?.rules ?? []) : "any";
+    const blank: ContentRule = { field: as, value: "", ...(keepOp !== "any" ? { op: keepOp } : {}) };
+    writeLevel(scope, { ...level, rules: linesOf(scope).flatMap((line) => (line.field !== field ? line.rules : rules.length ? rules : [blank])) });
+  };
+  /** The line's "is any of / is all of / is not": stored on each of its values. */
+  const opOf = (scope: Scope, field: RuleField) => lineOp(linesOf(scope).find((line) => line.field === field)?.rules ?? []);
+  const setOp = (scope: Scope, field: RuleField, op: LineOp) => {
+    const level = levelOf(scope);
+    writeLevel(scope, {
+      ...level,
+      rules: level.rules.map((rule) => (rule.field !== field ? rule : op === "any" ? { field: rule.field, value: rule.value, ...(rule.label ? { label: rule.label } : {}) } : { ...rule, op })),
+    });
+  };
+  const withOp = (scope: Scope, field: RuleField, rule: ContentRule): ContentRule => {
+    const op = opOf(scope, field);
+    return op === "any" ? rule : { ...rule, op };
+  };
+  const valuesOf = (scope: Scope, field: RuleField) => (linesOf(scope).find((line) => line.field === field)?.rules ?? []).filter((rule) => rule.value);
+  const addValue = (scope: Scope, field: RuleField, value: string, label?: string) => {
+    const have = valuesOf(scope, field);
+    if (have.some((rule) => rule.value.toLowerCase() === value.toLowerCase())) {
+      shopify.toast.show(`${label || value} is already in this line`);
+      return;
+    }
+    setLine(scope, field, [...have, withOp(scope, field, { field, value, ...(label ? { label } : {}) })]);
+  };
+  const removeLine = (scope: Scope, field: RuleField) => {
+    const rest = linesOf(scope).filter((line) => line.field !== field).flatMap((line) => line.rules);
+    // A group without lines is gone.
+    if (scope !== "top" && !rest.length) return removeGroup(scope);
+    writeLevel(scope, { ...levelOf(scope), rules: rest });
+  };
+  const addCondition = (scope: Scope) => {
+    const free = freeFieldsOf(scope)[0];
+    if (free) writeLevel(scope, { ...levelOf(scope), rules: [...levelOf(scope).rules, { field: free.value, value: "" }] });
+  };
+  const joinOf = (scope: Scope) => (levelOf(scope).match === "any" ? "or" : "and");
+  /** One and/or per level: changing it between any two items changes it for the whole level. */
+  const setJoin = (scope: Scope, word: string) => writeLevel(scope, { ...levelOf(scope), match: word === "or" ? "any" : "all" });
+  const pickCollection = async (scope: Scope) => {
+    const picked = await pickCollections(valuesOf(scope, "collection").map((rule) => rule.value));
+    if (!picked) return;
+    // The picker shows what's already in; its result is the whole new list.
+    setLine(scope, "collection", picked.map((collection) => withOp(scope, "collection", { field: "collection", value: collection.id, label: collection.title })));
+  };
+  const MAX_GROUPS = 5;
+  /** A new group starts empty-ish: one collection line, its lines joined by and. */
+  const addGroup = () =>
+    target.kind === "rule" &&
+    groups.length < MAX_GROUPS &&
+    setTarget({ ...target, groups: [...groups, { match: "all", rules: [{ field: "collection", value: "" }] }] });
+  const removeGroup = (index: number) => target.kind === "rule" && setTarget({ ...target, groups: groups.filter((_, i) => i !== index) });
+  const filled = (level: RuleLevel) => level.rules.some((rule) => rule.value);
+  /** Counts come back for groups with a value only, in order. */
+  const groupCount = (index: number) => (filled(groups[index]) ? match.groups[groups.slice(0, index).filter(filled).length] : undefined);
+  const lineCount = (scope: Scope, field: RuleField) => (scope === "top" ? match.lines : groupCount(scope)?.lines)?.find((line) => line.field === field)?.count;
+
+  /** The and/or pill between two items of a level; it changes the whole level. */
+  const join = (scope: Scope) => (
+    <span className="pvpe__join">
+      <select
+        aria-label={scope === "top" ? "How the rule's items combine (changes them all)" : "How this group's lines combine (changes them all)"}
+        value={joinOf(scope)}
+        onChange={(event) => setJoin(scope, event.target.value)}
+      >
+        <option value="and">and</option>
+        <option value="or">or</option>
+      </select>
+    </span>
+  );
+  const renderLine = (scope: Scope, line: { field: RuleField; rules: ContentRule[] }, index: number) => {
+    const picked = line.rules.filter((rule) => rule.value);
+    const count = lineCount(scope, line.field);
+    const name = fieldLabel(line.field).toLowerCase();
+    const used = linesOf(scope).map((item) => item.field);
+    return (
+      <div className="pvpe__line" key={`${scope}-${line.field}`}>
+        {index > 0 && join(scope)}
+        {/* Every control sits in its own box: Polaris elements are display: contents and would split into several grid cells. */}
+        <div className="pvpe__rule">
+          <div className="pvpe__field">
+            <PolarisSelect
+              label="Field"
+              hideLabel
+              value={line.field}
+              // A field can be used once per level: its values are one line.
+              options={RULE_FIELDS.filter((field) => field.value === line.field || !used.includes(field.value)).map((field) => ({ value: field.value, label: field.label }))}
+              onValue={(next) => next !== line.field && setLine(scope, line.field, [], next as RuleField)}
+            />
+          </div>
+          <div className="pvpe__op">
+            <PolarisSelect
+              label="Match"
+              hideLabel
+              value={opOf(scope, line.field)}
+              options={opsFor(line.field).map((op) => ({ value: op.value, label: op.label }))}
+              onValue={(next) => setOp(scope, line.field, next as LineOp)}
+            />
+          </div>
+          <div className="pvpe__value">
+            {line.field === "collection" ? (
+              // Looks like the search fields of the other lines, so every line lines up.
+              <button type="button" className="pve-combo__input pvpe__collpick" onClick={() => void pickCollection(scope)}>
+                {picked.length ? "Add or remove collections" : "Pick collections"}
+              </button>
+            ) : (
+              <SearchSelect
+                key={`${line.field}-${picked.length}`}
+                label={fieldLabel(line.field)}
+                noun={name}
+                value=""
+                options={(values?.[line.field] ?? []).filter((option) => !picked.some((rule) => rule.value.toLowerCase() === option.toLowerCase()))}
+                // Shopify lists 250 at most: past that, a typed one counts too.
+                allowOther={!values?.[line.field].length || values[line.field].length >= 250}
+                placeholder={picked.length ? `Add another ${name}` : `Search or pick a ${name}`}
+                onValue={(next) => next && addValue(scope, line.field, next)}
+              />
+            )}
+          </div>
+          <div className="pvpe__del">
+            <s-button variant="tertiary" icon="delete" accessibilityLabel={`Remove the ${name} line`} onClick={() => removeLine(scope, line.field)} />
+          </div>
+        </div>
+        {picked.length > 0 && (
+          <div className="pvpe__values">
+            <div className="pvpe__chips">
+              {picked.map((rule) => (
+                <span key={rule.value} className="pvpe__valuechip">
+                  <Chip label={rule.label || rule.value} removeLabel={`Remove ${rule.label || rule.value}`} onRemove={() => setLine(scope, line.field, picked.filter((other) => other !== rule))} />
+                </span>
+              ))}
+            </div>
+            <span className="pvpe__count">{match.loading || count === undefined ? "…" : plural(count, "product")}</span>
+          </div>
+        )}
+      </div>
+    );
   };
 
   /* --------------------------------------------------------- content */
@@ -398,54 +559,43 @@ function RowEditor() {
             <s-stack gap="base">
               {isRule ? (
                 <>
-                  <Segmented
-                    label="Match"
-                    value={target.kind === "rule" ? target.match : "any"}
-                    onValue={(next) => target.kind === "rule" && setTarget({ ...target, match: next === "all" ? "all" : "any" })}
-                    options={[
-                      { value: "any", label: "Any condition" },
-                      { value: "all", label: "All conditions" },
-                    ]}
-                  />
-                  {target.rules.map((rule, index) => (
-                    <div className="pvpe__rule" key={index}>
-                      <PolarisSelect
-                        label="Field"
-                        hideLabel
-                        value={rule.field}
-                        options={RULE_FIELDS.map((field) => ({ value: field.value, label: field.label }))}
-                        onValue={(next) => setRules(target.rules.map((item, i) => (i === index ? { field: next as RuleField, value: "" } : item)))}
-                      />
-                      <span className="pvpe__is">is</span>
-                      {rule.field === "collection" ? (
-                        <s-button onClick={() => void pickCollection(index)} icon="collection">
-                          {rule.label || (rule.value ? "Collection" : "Pick a collection")}
-                        </s-button>
-                      ) : (
-                        <SearchSelect
-                          key={rule.field}
-                          label={fieldLabel(rule.field)}
-                          noun={fieldLabel(rule.field).toLowerCase()}
-                          value={rule.value}
-                          options={values?.[rule.field] ?? []}
-                          // Shopify lists 250 at most: past that, a typed one counts too.
-                          allowOther={!values?.[rule.field].length || values[rule.field].length >= 250}
-                          placeholder={`Search or pick a ${fieldLabel(rule.field).toLowerCase()}`}
-                          onValue={(next) => setRules(target.rules.map((item, i) => (i === index ? { ...item, value: next } : item)))}
-                        />
-                      )}
-                      <s-button
-                        variant="tertiary"
-                        icon="delete"
-                        accessibilityLabel="Remove condition"
-                        onClick={() => setRules(target.rules.filter((_, i) => i !== index))}
-                      />
-                    </div>
-                  ))}
-                  <s-stack direction="inline">
-                    <s-button icon="plus" onClick={addCondition}>
-                      Add condition
-                    </s-button>
+                  <s-text color="subdued">
+                    {groups.length > 1
+                      ? `Products that match ${joinOf("top") === "and" ? "every group" : "at least one group"} below.`
+                      : "Products that match the group below. Add another group to combine them with and / or."}
+                  </s-text>
+                  {groups.map((group, gi) => {
+                    const lines = linesOf(gi);
+                    const count = groupCount(gi);
+                    return (
+                      <div className="pvpe__line" key={`group-${gi}`}>
+                        {gi > 0 && join("top")}
+                        <div className="pvpe__group">
+                          <div className="pvpe__grouphead">
+                            <span className="pvpe__grouptitle">Group {gi + 1}</span>
+                            <span className="pvpe__count">{!filled(group) ? "Empty" : match.loading || !count ? "…" : plural(count.count, "product")}</span>
+                            <div className="pvpe__del">
+                              <s-button variant="tertiary" icon="delete" accessibilityLabel={`Remove group ${gi + 1}`} onClick={() => removeGroup(gi)} />
+                            </div>
+                          </div>
+                          {lines.map((line, index) => renderLine(gi, line, index))}
+                          {freeFieldsOf(gi).length > 0 && (
+                            <s-stack direction="inline">
+                              <s-button variant="tertiary" icon="plus" onClick={() => addCondition(gi)}>
+                                Add condition
+                              </s-button>
+                            </s-stack>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                  <s-stack direction="inline" gap="small-200">
+                    {groups.length < MAX_GROUPS && (
+                      <s-button icon="plus" onClick={addGroup}>
+                        Add group
+                      </s-button>
+                    )}
                   </s-stack>
                 </>
               ) : (
@@ -476,7 +626,7 @@ function RowEditor() {
                   : match.loading
                   ? "Counting products…"
                   : match.count
-                    ? `Matches ${plural(match.count, "product")}${match.capped ? " (only the first 5,000 get it)" : ""}.`
+                    ? `Matches ${plural(match.count, "product")}${match.capped ? " (only the first 5,000 get it)" : ""}${isRule && ruleSentence(target) ? `: ${ruleSentence(target)}` : ""}.`
                     : isRule
                       ? "No products match yet."
                       : `Pick at least one ${noun}.`}
@@ -561,6 +711,7 @@ function RowEditor() {
           title={`Preview: ${targetLabel(target)}`}
           noun={noun}
           products={match.samples}
+          complete={!match.loading && !match.capped && match.count <= match.samples.length}
           productId={productId}
           onProduct={setProductId}
           language={<PreviewLanguageSelect languages={languages} shown={lang} onPick={pickLanguage} />}

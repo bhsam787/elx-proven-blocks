@@ -24,6 +24,6 @@ test("names in a sentence", () => {
 });
 
 test("a row needs something picked or a filled-in condition before it can be saved", () => {
-  const rule = (...values: string[]): ContentTarget => ({ kind: "rule", match: "any", rules: values.map((value) => ({ field: "vendor", value })) });
+  const rule = (...values: string[]): ContentTarget => ({ kind: "rule", rules: values.map((value) => ({ field: "vendor", value })) });
   assert.deepEqual([null, products(), rule(), rule(" "), rule("", "Nike"), products("1")].map(targetReady), [false, false, false, false, true, true]);
 });
