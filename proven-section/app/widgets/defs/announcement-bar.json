@@ -1426,7 +1426,7 @@
     {
       "type": "range",
       "id": "padding_top",
-      "label": "Padding top",
+      "label": "Space inside, top",
       "min": 0,
       "max": 24,
       "step": 2,
@@ -1436,7 +1436,7 @@
     {
       "type": "range",
       "id": "padding_bottom",
-      "label": "Padding bottom",
+      "label": "Space inside, bottom",
       "min": 0,
       "max": 24,
       "step": 2,

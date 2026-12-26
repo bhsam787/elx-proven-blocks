@@ -20,10 +20,13 @@ import {
   byPriority,
   cleanTarget,
   contentIds,
+  filledGroups,
+  ruleMatches,
   targetMatches,
   type ContentRow,
   type ContentRule,
   type ContentTarget,
+  type RuleField,
   type ProductFacts,
   type SectionCopy,
   rowAllowed,
@@ -171,13 +174,15 @@ async function ruleProducts(admin: AdminApiContext, rule: ContentRule, cap = MAX
       if (!products.pageInfo.hasNextPage) break;
       after = products.pageInfo.endCursor;
     } else {
-      const response: Response = await admin.graphql(SEARCH, { variables: { query: `${SEARCH_FIELD[rule.field]}:${quote(rule.value)}`, after } });
+      // A blank tag value = every product (a group with only "is not" conditions).
+      const query = rule.value ? `${SEARCH_FIELD[rule.field as keyof typeof SEARCH_FIELD]}:${quote(rule.value)}` : "";
+      const response: Response = await admin.graphql(SEARCH, { variables: { query, after } });
       const { data }: { data?: { products?: Page<{ id: string; productType: string; vendor: string; tags: string[] }> } } = await response.json();
       const products = data?.products;
       if (!products) break;
       for (const node of products.nodes) {
         const facts: ProductFacts = { id: tail(node.id), type: node.productType ?? "", vendor: node.vendor ?? "", tags: node.tags ?? [], collections: [] };
-        if (targetMatches({ kind: "rule", match: "any", rules: [rule] }, facts)) ids.push(facts.id);
+        if (!rule.value || ruleMatches(rule, facts)) ids.push(facts.id);
       }
       if (!products.pageInfo.hasNextPage) break;
       after = products.pageInfo.endCursor;
@@ -191,18 +196,37 @@ async function ruleProducts(admin: AdminApiContext, rule: ContentRule, cap = MAX
 export async function resolveTarget(admin: AdminApiContext, target: ContentTarget): Promise<{ ids: string[]; capped: boolean }> {
   if (target.kind === "products") return { ids: target.productIds, capped: false };
   if (target.kind === "collections") return { ids: target.collectionIds, capped: false };
-  if (!target.rules.length) return { ids: [], capped: false };
-  const sets = await Promise.all(target.rules.map((rule) => ruleProducts(admin, rule)));
-  let ids: Set<string>;
-  if (target.match === "all") {
-    ids = new Set(sets[0].ids);
-    for (const set of sets.slice(1)) {
-      const keep = new Set(set.ids);
-      ids = new Set([...ids].filter((id) => keep.has(id)));
+  const groups = filledGroups(target.groups);
+  if (!groups.length) return { ids: [], capped: false };
+  // One lookup per distinct value, shared by every group that names it.
+  const cache = new Map<string, Promise<{ ids: string[]; capped: boolean }>>();
+  let capped = false;
+  const lookup = async (field: RuleField, value: string) => {
+    const key = `${field}:${value.toLowerCase()}`;
+    if (!cache.has(key)) cache.set(key, ruleProducts(admin, { field, value }));
+    const found = await cache.get(key)!;
+    if (found.capped) capped = true;
+    return new Set(found.ids);
+  };
+  const both = (a: Set<string>, b: Set<string>) => new Set([...a].filter((id) => b.has(id)));
+  const ids = new Set<string>();
+  for (const group of groups) {
+    let keep: Set<string> | null = null;
+    const drop = new Set<string>();
+    for (const condition of group.conditions) {
+      const sets = await Promise.all(condition.values.map((item) => lookup(condition.field, item.value)));
+      if (condition.op === "not") {
+        for (const set of sets) for (const id of set) drop.add(id);
+        continue;
+      }
+      const hit = condition.op === "all" ? sets.reduce(both) : new Set(sets.flatMap((set) => [...set]));
+      keep = keep ? both(keep, hit) : hit;
     }
-  } else ids = new Set(sets.flatMap((set) => set.ids));
+    // Only "is not" conditions: start from every product.
+    for (const id of keep ?? (await lookup("tag", ""))) if (!drop.has(id)) ids.add(id);
+  }
   const list = [...ids];
-  return { ids: list.slice(0, MAX_PRODUCTS), capped: list.length > MAX_PRODUCTS || sets.some((set) => set.capped) };
+  return { ids: list.slice(0, MAX_PRODUCTS), capped: list.length > MAX_PRODUCTS || capped };
 }
 
 /** Values merchants can pick in a rule: product types, vendors, tags. */

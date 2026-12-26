@@ -17,10 +17,10 @@ import { PLACE_KEY } from "../widgets/placement";
 import { ignoredSettings } from "../widgets/ignoredSettings";
 import { findSection } from "../sections/catalog";
 import { scopeCss } from "../css/scope";
-import { PolarisSelect, Segmented } from "../widgets/polaris";
+import { PolarisSelect } from "../widgets/polaris";
 import { SettingsForm, TranslationField } from "../widgets/SettingsForm";
 import { EditorTabs } from "../components/EditorTabs";
-import { SearchSelect } from "../widgets/SearchSelect";
+import { RuleBuilder } from "../widgets/RuleBuilder";
 import { PreviewLanguageNote, PreviewLanguageSelect, usePreviewLanguage } from "../components/PreviewLanguage";
 import { ProductPreviewPane } from "../widgets/ProductPreviewPane";
 import { contentApi } from "../widgets/ProductContentPanel";
@@ -34,17 +34,16 @@ import {
   namesOf,
   pickedIn,
   plural,
-  RULE_FIELDS,
   rowAllowed,
   rowSettings,
   rowTextIds,
+  ruleSummary,
+  emptyCondition,
   targetLabel,
   targetReady,
   type ContentRow,
-  type ContentRule,
   type ContentTarget,
   type FieldMoves,
-  type RuleField,
   withoutPicked,
 } from "../widgets/productContent";
 import appStyles from "../styles/app.css?url";
@@ -74,7 +73,7 @@ async function draftRow(admin: Parameters<typeof pickedTitles>[0], shopId: strin
   if (fromId && from?.widgetId !== widget.id) return null;
   const kind = params.get("kind");
   let target: ContentTarget | null = null;
-  if (kind === "rule") target = from?.target.kind === "rule" ? from.target : { kind: "rule", match: "any", rules: [{ field: "collection", value: "" }] };
+  if (kind === "rule") target = from?.target.kind === "rule" ? from.target : { kind: "rule", groups: [{ conditions: [emptyCondition()] }] };
   else if (kind === "products" || kind === "collections") {
     const ids = (params.get("ids") ?? "").split(",").filter(Boolean);
     const picked = cleanTarget(kind === "products" ? { kind, productIds: ids } : { kind, collectionIds: ids });
@@ -226,17 +225,6 @@ function RowEditor() {
   // Rows never change between products and collection pages.
   const isCollections = target.kind === "collections";
   const noun = isCollections ? "collection" : "product";
-  const setRules = (rules: ContentRule[]) => target.kind === "rule" && setTarget({ ...target, rules });
-  const addCondition = () => target.kind === "rule" && setRules([...target.rules, { field: "collection", value: "" }]);
-  const pickCollection = async (index: number) => {
-    if (target.kind !== "rule") return;
-    const picked = await pickCollections([target.rules[index].value].filter(Boolean));
-    if (!picked?.length) return;
-    // Several collections picked: one condition each ("any of" covers them all).
-    const next = [...target.rules];
-    next.splice(index, 1, ...picked.map((collection) => ({ field: "collection" as const, value: collection.id, label: collection.title })));
-    setTarget({ ...target, rules: next, match: picked.length > 1 ? "any" : target.match });
-  };
 
   /* --------------------------------------------------------- content */
   const valuesNow = useMemo(() => ({ ...base, ...content }), [base, content]);
@@ -362,13 +350,12 @@ function RowEditor() {
   // Asked in the header: a dialog inside this modal page can't close the modal around it.
   const [asking, setAsking] = useState(false);
   const isRule = target.kind === "rule";
-  const fieldLabel = (field: RuleField) => RULE_FIELDS.find((item) => item.value === field)?.label ?? field;
 
   return (
     <div className="pvpe">
       <header className="pvpe__head">
         <s-stack gap="none">
-          <s-heading>{isNew && isRule && !targetReady(target) ? "New product rule" : targetLabel(isRule ? { ...target, rules: target.rules.filter((rule) => rule.value) } : target)}</s-heading>
+          <s-heading>{isNew && isRule && !targetReady(target) ? "New product rule" : targetLabel(target)}</s-heading>
           <s-text color="subdued">
             {data.typeName} · {widget.code} · {match.loading ? `Counting ${noun}s…` : `${plural(match.count, noun)}${match.capped ? " (limit reached)" : ""}`}
             {isNew ? (data.each ? ` · Not saved yet: Save adds one row per ${noun}, all starting with this content` : " · Not saved yet") : ""}
@@ -398,55 +385,17 @@ function RowEditor() {
             <s-stack gap="base">
               {isRule ? (
                 <>
-                  <Segmented
-                    label="Match"
-                    value={target.kind === "rule" ? target.match : "any"}
-                    onValue={(next) => target.kind === "rule" && setTarget({ ...target, match: next === "all" ? "all" : "any" })}
-                    options={[
-                      { value: "any", label: "Any condition" },
-                      { value: "all", label: "All conditions" },
-                    ]}
+                  <RuleBuilder
+                    groups={target.kind === "rule" ? target.groups : []}
+                    values={values}
+                    onGroups={(groups) => setTarget({ kind: "rule", groups })}
+                    pickCollections={(selected) => pickCollections(selected)}
                   />
-                  {target.rules.map((rule, index) => (
-                    <div className="pvpe__rule" key={index}>
-                      <PolarisSelect
-                        label="Field"
-                        hideLabel
-                        value={rule.field}
-                        options={RULE_FIELDS.map((field) => ({ value: field.value, label: field.label }))}
-                        onValue={(next) => setRules(target.rules.map((item, i) => (i === index ? { field: next as RuleField, value: "" } : item)))}
-                      />
-                      <span className="pvpe__is">is</span>
-                      {rule.field === "collection" ? (
-                        <s-button onClick={() => void pickCollection(index)} icon="collection">
-                          {rule.label || (rule.value ? "Collection" : "Pick a collection")}
-                        </s-button>
-                      ) : (
-                        <SearchSelect
-                          key={rule.field}
-                          label={fieldLabel(rule.field)}
-                          noun={fieldLabel(rule.field).toLowerCase()}
-                          value={rule.value}
-                          options={values?.[rule.field] ?? []}
-                          // Shopify lists 250 at most: past that, a typed one counts too.
-                          allowOther={!values?.[rule.field].length || values[rule.field].length >= 250}
-                          placeholder={`Search or pick a ${fieldLabel(rule.field).toLowerCase()}`}
-                          onValue={(next) => setRules(target.rules.map((item, i) => (i === index ? { ...item, value: next } : item)))}
-                        />
-                      )}
-                      <s-button
-                        variant="tertiary"
-                        icon="delete"
-                        accessibilityLabel="Remove condition"
-                        onClick={() => setRules(target.rules.filter((_, i) => i !== index))}
-                      />
-                    </div>
-                  ))}
-                  <s-stack direction="inline">
-                    <s-button icon="plus" onClick={addCondition}>
-                      Add condition
-                    </s-button>
-                  </s-stack>
+                  {ruleSummary(target.kind === "rule" ? target.groups : []) && (
+                    <p className="pvrb__summary">
+                      {ruleSummary(target.kind === "rule" ? target.groups : [])}
+                    </p>
+                  )}
                 </>
               ) : (
                 <>

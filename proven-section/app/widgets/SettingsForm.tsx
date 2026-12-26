@@ -178,7 +178,8 @@ function ListGroup({
   }, [shown, onShown]);
   // Closed group = no added empty items any more: the badge falls back to the filled count.
   useEffect(() => () => onShown?.(null), [onShown]);
-  const [open, setOpen] = useState<number | null>(used ? null : 0);
+  // Every item starts closed (user, 2026-12-26).
+  const [open, setOpen] = useState<number | null>(null);
 
   /** Drag and drop: item `from` lands at `to`, the ones between shift over. */
   const move = (from: number, to: number) => {
@@ -345,8 +346,8 @@ export function SettingsForm({
     () => groupSettings(defs, hiddenKey ? hiddenKey.split("|") : []).filter((group) => !(hideStyle && isStyleGroup(group.title))),
     [defs, hideStyle, hiddenKey],
   );
-  // Several groups can be open at once (the first one is open to start).
-  const [open, setOpen] = useState<Set<string>>(() => new Set(groups[0] ? [groups[0].title] : []));
+  // Several groups can be open at once; all start closed (user, 2026-12-26).
+  const [open, setOpen] = useState<Set<string>>(() => new Set());
   const toggle = (title: string) =>
     setOpen((current) => {
       const next = new Set(current);

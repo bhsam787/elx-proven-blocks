@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { ActionFunctionArgs, ClientActionFunctionArgs, LoaderFunctionArgs, ShouldRevalidateFunction } from "react-router";
 import { Link, useFetcher, useLoaderData, useNavigate, useRevalidator, useSearchParams } from "react-router";
 import { authenticate } from "../shopify.server";
@@ -35,6 +35,9 @@ import { cleanDevices } from "../utils/sectionDevices";
 import { PlacementPanel } from "../widgets/PlacementPanel";
 import { ProductContentPanel } from "../widgets/ProductContentPanel";
 import { contentDefs, contentScopes, fieldName, moveTranslations, restoreTranslations, type FieldMoves } from "../widgets/productContent";
+import { stickyOwners, varOwners, type OwnedVar } from "../widgets/colorOwners";
+/** Section settings behind the Whole-section variables (ps-core.js sets them). */
+const VAR_SETTING: Record<string, string> = { "--ps-bg": "background_color", "--ps-radius": "corner_radius", "--ps-accent": "accent_color", "--ps-text": "text_color" };
 import { DesignPanel, type DesignPart, type DesignScope } from "../widgets/DesignPanel";
 import { DesignPicker } from "../widgets/DesignPicker";
 import { applyTemplate, designsFor } from "../widgets/templates";
@@ -47,7 +50,8 @@ const NEEDS_DISCOUNT = new Set(["free-gift-progress", "second-item-offer"]);
 const PART_CLASS = /^ps-[a-z0-9-]+__[a-z0-9-]+$/;
 const partClassOf = (element: Element) => [...element.classList].find((name) => PART_CLASS.test(name));
 const DZ_STYLE = `[data-pv-dz-hover]{outline:2px solid #005bd3!important;outline-offset:2px!important}
-[data-pv-dz-sel]{outline:2px dashed #005bd3!important;outline-offset:2px!important}
+[data-pv-dz-sel]{outline-style:solid!important;outline-width:2px!important;outline-offset:2px!important;outline-color:transparent;animation:pv-dz-glow 1.4s ease-out}
+@keyframes pv-dz-glow{0%,30%{outline-color:#005bd3}100%{outline-color:transparent}}
 html.pv-dz-picking [data-ps-widget],html.pv-dz-picking [data-ps-widget] *{cursor:crosshair!important}`;
 /** Settings without the Design tab's styles (painted live, not rendered) and the Placement tab (admin/storefront rules only). */
 const withoutDesign = (settings: Settings) => {
@@ -311,10 +315,13 @@ export default function WidgetEditor() {
   }, [tab, customData]);
   const fitPages = section ? fitPageTypes({ id: widget.type, page: section.page }) : PAGE_TYPES.map((item) => item.value as string);
   const pageName = (page: string) => PAGE_TYPES.find((item) => item.value === page)?.label ?? page;
+  // Pages picked in Placement, else the pages the section fits (sections/pages.ts).
+  const pickedPages = shownPages?.length ? (shownPages as string[]) : fitPages;
+  // Its usual page only while it may show there ("Blogs and articles" covers the article page too).
+  const ownAllowed = !shownPages?.length || !ownPage || pickedPages.includes(ownPage) || (ownPage === "article" && pickedPages.includes("blog"));
   const previewPages = [
-    { value: "own", label: ownPage ? pageName(ownPage) : "Its usual page" },
-    // Pages picked in Placement, else the pages the section fits (sections/pages.ts).
-    ...PAGE_TYPES.filter((item) => item.value !== ownPage && (shownPages?.length ? (shownPages as string[]) : fitPages).includes(item.value)).flatMap(
+    ...(ownAllowed ? [{ value: "own", label: ownPage ? pageName(ownPage) : "Its usual page" }] : []),
+    ...PAGE_TYPES.filter((item) => item.value !== ownPage && pickedPages.includes(item.value)).flatMap(
       // "Blogs and articles" covers two different pages: preview each.
       (item) =>
         item.value === "blog"
@@ -325,6 +332,10 @@ export default function WidgetEditor() {
           : [{ value: item.value, label: item.label }],
     ),
   ];
+  // The page the preview shows: the one picked in the preview bar while it is still allowed, else the first allowed page
+  // (user, 2026-12-26: picking "Content pages" in Placement must show the section on a content page).
+  const firstPage = previewPages[0]?.value ?? "own";
+  const shownPage = previewPages.some((item) => item.value === (previewPage || "own")) ? previewPage : firstPage === "own" ? "" : firstPage;
   const dirty = snapshot !== saved;
   const saving = save.state !== "idle";
 
@@ -400,18 +411,18 @@ export default function WidgetEditor() {
   // Re-render the preview shortly after the merchant stops typing.
   const renderPreview = (refresh = false) =>
     render.submit(
-      JSON.stringify({ type: widget.type, settings: shownContent, stage, source: "store", css: customCss, page: stage === "bare" ? "" : previewPage, state: previewState, locale: previewLang.shown, refresh }),
+      JSON.stringify({ type: widget.type, settings: shownContent, stage, source: "store", css: customCss, page: stage === "bare" ? "" : shownPage, state: previewState, locale: previewLang.shown, refresh }),
       { method: "post", action: "/app/api/preview", encType: "application/json" },
     );
   const first = useRef(true);
   useEffect(() => {
-    const opening = first.current && stage === data.stage && !previewPage && !previewState && !previewLang.shown;
+    const opening = first.current && stage === data.stage && !shownPage && !previewState && !previewLang.shown;
     first.current = false;
     if (opening) return;
     const timer = setTimeout(() => renderPreview(), 220);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shownKey, previewLang.shown, stage, customCss, previewPage, previewState]);
+  }, [shownKey, previewLang.shown, stage, customCss, shownPage, previewState]);
   useEffect(() => {
     if (render.data?.html) setHtml(render.data.html);
   }, [render.data]);
@@ -475,6 +486,9 @@ export default function WidgetEditor() {
 
   // ---- Design tab: parts from the preview, live styles, Select mode ----
   const [parts, setParts] = useState<DesignPart[]>([]);
+  /** Which part each Whole-section setting styles on its own; kept while editing one layout. */
+  const owned = useRef<{ look: unknown; owners: Record<string, OwnedVar> }>({ look: undefined, owners: {} });
+  const lookNow = useRef<unknown>(undefined);
   const [part, setPart] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
   const [hoverPart, setHoverPart] = useState<string | null>(null);
@@ -615,9 +629,23 @@ export default function WidgetEditor() {
       if (name) found.set(name, (found.get(name) ?? 0) + 1);
     });
     const noun = itemNoun(defs as { type: string; content?: string }[]);
+    // Colours Whole section edits: accent, text, secondary text, lines; the background only via the section's own setting.
+    const vars = ["--ps-accent", "--ps-text", "--ps-muted", "--ps-line", ...(defs.some((def) => def.id === "background_color") ? ["--ps-bg"] : []), ...(defs.some((def) => def.id === "corner_radius") ? ["--ps-radius"] : [])];
+    // Another layout: start over (its parts differ).
+    if (owned.current.look !== lookNow.current) owned.current = { look: lookNow.current, owners: {} };
+    owned.current.owners = stickyOwners(owned.current.owners, varOwners(root as HTMLElement, partClassOf, vars), new Set(found.keys()));
+    const surface = root.querySelector(".ps-surface");
+    const surfacePart = surface ? (partClassOf(surface) ?? null) : null;
+    const movedOf = (name: string) => {
+      const list = Object.values(owned.current.owners).filter((owner) => owner.part === name).map(({ name: variable, key }) => ({ name: variable, key }));
+      // "Show border" goes to the box it switches on: the section's surface (ps-surface), else with the border colour.
+      if (defs.some((def) => def.id === "show_border") && (surfacePart ? surfacePart === name : list.some((item) => item.name === "--ps-line"))) list.unshift({ name: "$show_border", key: "bc" });
+      return list;
+    };
     const next = uniqueLabels([...found].map(([name, count]) => {
       const selector = `.${name}`;
-      return { selector, label: partLabel(selector, noun), kind: partKind(selector), count };
+      const moved = movedOf(name);
+      return { selector, label: partLabel(selector, noun), kind: partKind(selector), count, ...(moved.length ? { moved } : {}) };
     }), noun);
     setParts((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
   };
@@ -845,6 +873,41 @@ export default function WidgetEditor() {
     setGuideLine(lineFor("Back to the settings that won the tests", "Proven defaults", "celebrate"));
   };
 
+  // The editor's tabs (the rail on the left); each hint is the tab's tooltip.
+  lookNow.current = settings.look;
+  /** Section settings shown inside the one part they style (not under Whole section): user, 2026-12-26. */
+  const movedSettings = new Set(
+    parts.flatMap((item) => (item.moved ?? []).map((moved) => (moved.name === "$show_border" ? "show_border" : VAR_SETTING[moved.name]))).filter((id): id is string => Boolean(id) && defs.some((def) => def.id === id)),
+  );
+  const settingField = (id: string, label?: string) => {
+    const def = ownStyle.find((item) => item.id === id);
+    return def ? (
+      <FieldGrid
+        defs={[label ? { ...def, label } : def]}
+        values={settings}
+        onChange={(key, value) => {
+          setGuideLine((last) => lineForSetting(defs, key, settings[key], value, last));
+          setSettings((current) => ({ ...current, [key]: value }), key);
+        }}
+      />
+    ) : null;
+  };
+  const movedControls: Record<string, (label: string) => ReactNode> = Object.fromEntries(
+    [...Object.entries(VAR_SETTING), ["$show_border", "show_border"]]
+      .filter(([, id]) => movedSettings.has(id))
+      // Named for its job in the part ("Background", "Border color"…); Show border keeps its own name.
+      .map(([variable, id]) => [variable, (label: string) => settingField(id, variable.startsWith("$") ? undefined : label)]),
+  );
+  const editorTabs = [
+    { value: "content", icon: "text-block", label: "Content", hint: "What shoppers read: texts, items, photos and links. The preview updates as you type." },
+    ...(customData
+      ? [{ value: "products", icon: "metafields", label: "Custom data", hint: `Different texts or photos on some ${scopes.product && scopes.collection ? "products or collections" : scopes.product ? "products" : "collections"}; everything else keeps the section's own content.` }]
+      : []),
+    { value: "design", icon: "paint-brush-flat", label: "Design", hint: "How it looks: layout, colours, fonts, sizes and spacing, for all devices or one. Switch the preview to Select to click a part." },
+    { value: "translate", icon: "language", label: "Translations", hint: "The section's texts in your store's other languages. The preview shows the language you pick." },
+    { value: "place", icon: "location", label: "Placement", hint: "Which pages it shows on, and adding it to your theme." },
+  ];
+
   return (
     <s-page heading={name || "Section"} inlineSize="large">
       <s-link slot="breadcrumb-actions" href="/app/widgets">
@@ -854,14 +917,15 @@ export default function WidgetEditor() {
         className={`pve${dragging ? " is-dragging" : ""}`}
         style={{ ["--pve-split" as string]: `${split}%`, ["--pve-top" as string]: `${headerHeight + 12}px` }}
       >
-        <header className="pve-head" ref={header}>
+        {/* Design A "Tidy two columns" (user, 2026-12-26: the page looked cluttered): a two-line header,
+            plain tabs, and one row of preview controls. Less-used tools live in the ⋯ menu. */}
+        <header className="pve-head pve-top" ref={header}>
           <div className="pve-head__main">
             <div className="pve-head__name">
               <PolarisField label="Section name (only you see it)" hideLabel value={name} maxLength={80} onValue={setName} />
             </div>
-            <s-stack direction="inline" gap="small-200" alignItems="center">
-              {section?.name && <s-badge>{section.name}</s-badge>}
-              {plan.slots && (draft ? <s-badge tone="info">Draft, not on your store</s-badge> : <s-badge tone="success">1 of your 3 free sections</s-badge>)}
+            <div className="pve-head__meta">
+              {section?.name && <span>{section.name}</span>}
               {proof.wins > 0 && (
                 <Link to={`/app/library/${widget.type}`} className="pve-badgelink">
                   <s-badge tone="success" icon="reward">
@@ -874,34 +938,43 @@ export default function WidgetEditor() {
                   <LevelChip level={level} won={proof.wins > 0} />
                 </Link>
               )}
-              <s-stack direction="inline" gap="small-100" alignItems="center">
-                <s-text color="subdued">ID</s-text>
-                <CopyCode code={widget.code} />
-              </s-stack>
-            </s-stack>
+              {plan.slots && (draft ? <s-badge tone="info">Draft, not on your store</s-badge> : <s-badge tone="success">1 of your 3 free sections</s-badge>)}
+              <span className="pve-head__id">
+                ID <CopyCode code={widget.code} />
+              </span>
+            </div>
           </div>
-          <s-stack direction="inline" gap="small-200" alignItems="center" justifyContent="end">
-            {/* Undo/redo and Custom CSS sit in the header like the cart and bundle editors (user, 2026-12-24): the tab row holds only tabs. */}
+          <div className="pve-top__actions">
             <s-button variant="tertiary" icon="undo" onClick={undo} disabled={!history.current.past.length || undefined} accessibilityLabel="Undo" interestFor="pve-undo-tip" />
             <s-button variant="tertiary" icon="redo" onClick={redo} disabled={!history.current.future.length || undefined} accessibilityLabel="Redo" interestFor="pve-redo-tip" />
-            {/* In use: a small dot on the button and a tooltip, no badge (user). */}
+            {/* Custom CSS stays a button of its own (user, 2026-12-26); a small dot when the section has custom CSS. */}
             <span className={`pve-cssbtn${customCss.trim() ? " is-used" : ""}`}>
               <s-button icon="code" onClick={openCss} interestFor="pve-css-tip" accessibilityLabel={`Custom CSS: opens the CSS studio${customCss.trim() ? " (this section has custom CSS)" : ""}`}>
                 Custom CSS
               </s-button>
             </span>
-            {dirty && <s-badge tone="warning">Unsaved changes</s-badge>}
+            {/* "A/B test & more" (A/B test, View store, reset): named after its best feature, not a bare ⋯ (user, 2026-12-26). */}
+            <s-button icon="split" commandFor="pve-more" accessibilityLabel="A/B test and more: set up an A/B test, view your store, reset to proven defaults" interestFor="pve-more-tip">
+              A/B test &amp; more
+            </s-button>
+            <s-menu id="pve-more" accessibilityLabel="A/B test and more">
+              <s-button icon="split" onClick={openAbTests}>
+                {dirty ? "Set up A/B test (saves first)" : "Set up A/B test"}
+              </s-button>
+              <s-button icon="external" href={storeUrl} target="_blank">
+                View store
+              </s-button>
+              <s-button icon="reset" onClick={resetToDefaults}>
+                Reset to proven defaults
+              </s-button>
+            </s-menu>
+            <span className="pve-top__sep" aria-hidden="true" />
+            {dirty && <span className="pve-top__dirty">Unsaved</span>}
             {dirty && (
-              <s-button variant="secondary" disabled={saving || undefined} commandFor="discard-changes" command="--show">
+              <s-button variant="tertiary" disabled={saving || undefined} commandFor="discard-changes" command="--show">
                 Discard
               </s-button>
             )}
-            <s-button variant="secondary" icon="split" onClick={openAbTests} accessibilityLabel={dirty ? "Set up A/B test (saves your changes first)" : undefined}>
-              Set up A/B test
-            </s-button>
-            <s-button variant="tertiary" icon="external" href={storeUrl} target="_blank" accessibilityLabel="View store: opens your store in a new tab">
-              View store
-            </s-button>
             {draft ? (
               <s-button onClick={goLive}>Make it live</s-button>
             ) : (
@@ -910,31 +983,23 @@ export default function WidgetEditor() {
             <s-button variant="primary" disabled={!dirty || saving || undefined} loading={saving || undefined} onClick={doSave} accessibilityLabel="Save (⌘S)">
               Save
             </s-button>
-          </s-stack>
+          </div>
           {/* Tooltips live outside the button row: inside it an open tooltip took a gap slot and moved the buttons (hover shake). */}
           <span className="pv-tips">
             <s-tooltip id="pve-undo-tip">Undo</s-tooltip>
             <s-tooltip id="pve-redo-tip">Redo</s-tooltip>
             <s-tooltip id="pve-css-tip">{customCss.trim() ? "This section has custom CSS. Open the CSS studio to edit it." : "Open the CSS studio to add your own CSS."}</s-tooltip>
+            <s-tooltip id="pve-more-tip">A/B test, view your store, reset to proven defaults</s-tooltip>
           </span>
         </header>
 
         <div className="pve-body" ref={body}>
-          <div className="pve-settings">
-            <EditorTabs
-              label="Editor"
-              value={tab}
-              onValue={(next) => setTab(next as typeof tab)}
-              tabs={[
-                { value: "content", icon: "text-block", label: "Content", hint: "What shoppers read: texts, items, photos and links. The preview updates as you type." },
-                ...(customData
-                  ? [{ value: "products", icon: "metafields", label: "Custom data", hint: `Different texts or photos on some ${scopes.product && scopes.collection ? "products or collections" : scopes.product ? "products" : "collections"}; everything else keeps the section's own content.` }]
-                  : []),
-                { value: "design", icon: "paint-brush-flat", label: "Design", hint: "How it looks: layout, colours, fonts, sizes and spacing, for all devices or one. Switch the preview to Select to click a part." },
-                { value: "translate", icon: "language", label: "Translations", hint: "The section's texts in your store's other languages. The preview shows the language you pick." },
-                { value: "place", icon: "location", label: "Placement", hint: "Which pages it shows on, and adding it to your theme." },
-              ]}
-            />
+          {/* One card: plain tabs on top, the open tab under them. The cards inside it render flat
+              (Polaris draws a section nested in a section without its own card). */}
+          <div className="pve-settings pve-panel">
+            <s-section padding="none" accessibilityLabel="Section settings">
+            <EditorTabs plain label="Editor" value={tab} onValue={(next) => setTab(next as typeof tab)} tabs={editorTabs} />
+            <div className="pve-panel__body">
 
             {isRetired(widget.type) && (
               <div style={{ marginBlockEnd: 12 }}>
@@ -984,10 +1049,11 @@ export default function WidgetEditor() {
                 selected={part}
                 onSelect={setPart}
                 onHover={setHoverPart}
+                varControls={movedControls}
                 sectionFields={
                   ownStyle.length ? (
                     <FieldGrid
-                      defs={ownStyle.filter((def) => !def.id || !hiddenIds.includes(def.id))}
+                      defs={ownStyle.filter((def) => !def.id || (!hiddenIds.includes(def.id) && !movedSettings.has(def.id)))}
                       values={settings}
                       onChange={(id, value) => {
                         setGuideLine((last) => lineForSetting(defs, id, settings[id], value, last));
@@ -1020,6 +1086,10 @@ export default function WidgetEditor() {
                   onChange: setDevicesOn,
                 }}
                 onChange={(next: Placement, label: string) => {
+                  // A page just switched on: show the section there right away.
+                  const before = effectivePlacement(placementOf(settings), widget.type).pages ?? [];
+                  const added = (next.pages ?? []).find((page) => !(before as string[]).includes(page));
+                  if (added) setPreviewPage(added === ownPage ? "" : added);
                   setSettings((current) => {
                     const rest = { ...current };
                     const clean = cleanPlacement(next);
@@ -1041,17 +1111,7 @@ export default function WidgetEditor() {
                     setSettings((current) => applyTemplate(current, template));
                     setGuideLine(lineFor(`${template.name} design`, "Design", "dance"));
                   }}
-                  onReset={resetToDefaults}
                 />
-                {!designs.length && (
-                  // Sections without designs (Bundle picker) still get the reset.
-                  <s-section heading="Proven defaults">
-                    <s-button slot="secondary-actions" variant="tertiary" onClick={resetToDefaults}>
-                      Reset to proven defaults
-                    </s-button>
-                    <s-paragraph color="subdued">Go back to the settings that won the tests.</s-paragraph>
-                  </s-section>
-                )}
                 <SettingsForm
                   defs={defs}
                   values={settings}
@@ -1111,6 +1171,8 @@ export default function WidgetEditor() {
                 </s-stack>
               </s-section>
             )}
+            </div>
+            </s-section>
           </div>
 
           {/* A focusable separator is an interactive ARIA widget (keyboard resize); the a11y lint rules treat every separator as static. */}
@@ -1137,15 +1199,15 @@ export default function WidgetEditor() {
           </div>
 
           <section className="pve-preview" aria-label="Live preview">
-            <div className="pve-preview__bar">
+            <div className="pve-preview__bar pve-bar" role="toolbar" aria-label="Preview options">
               <Segmented
                 toolbar
                 label="Preview size"
                 value={device}
                 onValue={(next) => setDevice(next as typeof device)}
                 options={[
-                  { value: "desktop", icon: "desktop", title: "Desktop", label: "Desktop" },
-                  { value: "mobile", icon: "mobile", title: "Mobile", label: "Mobile" },
+                  { value: "desktop", icon: "desktop", title: "Desktop preview" },
+                  { value: "mobile", icon: "mobile", title: "Mobile preview" },
                 ].filter((option) => tab !== "design" || designScope === "all" || option.value === designScope)}
               />
               <Segmented
@@ -1157,56 +1219,53 @@ export default function WidgetEditor() {
                   if (next === "select") setTab("design");
                 }}
                 options={[
-                  { value: "preview", icon: "view", title: "Preview: use it like a shopper", label: "Preview" },
-                  { value: "select", icon: "cursor", title: "Select: click any part of the section to style it", label: "Select" },
+                  { value: "preview", title: "Preview: use it like a shopper", label: "Preview" },
+                  { value: "select", title: "Select: click any part of the section to style it", label: "Select" },
                 ]}
               />
-              <Segmented
-                toolbar
-                label="Preview context"
-                value={stage === "bare" ? "bare" : "page"}
-                onValue={(next) => setStage(next === "bare" ? "bare" : data.stage)}
-                options={[
-                  { value: "page", label: "On a page" },
-                  { value: "bare", label: "Section only" },
-                ]}
-              />
-              <div className="pve-preview__what">
-                {states.length > 0 && (
-                  <div className="pve-preview__source">
-                    <PolarisSelect
-                      label="Show"
-                      hideLabel
-                      value={previewState || "normal"}
-                      options={[{ value: "normal", label: "Show: first view" }, ...states.map((item) => ({ value: item.value, label: `Show: ${item.label}` }))]}
-                      onValue={(next) => setPreviewState(next === "normal" ? "" : next)}
-                    />
-                  </div>
-                )}
-                {stage !== "bare" && data.stage !== "header" && previewPages.length > 1 && (
-                  <div className="pve-preview__source">
-                    <PolarisSelect
-                      label="Preview on page"
-                      hideLabel
-                      value={previewPage || "own"}
-                      options={previewPages}
-                      onValue={(next) => setPreviewPage(next === "own" ? "" : next)}
-                    />
-                  </div>
-                )}
-                <PreviewLanguageSelect languages={languages} shown={previewLang.shown} onPick={previewLang.pick} />
-              </div>
-              <div className="pve-preview__end">
-                <s-button
-                  variant="tertiary"
-                  icon="refresh"
-                  loading={render.state !== "idle" || undefined}
-                  accessibilityLabel="Refresh from my store: re-reads your products and your live theme's look"
-                  interestFor="pve-refresh-tip"
-                  onClick={refreshPreview}
-                />
-                <span className="pv-tips"><s-tooltip id="pve-refresh-tip">Refresh from my store (products and theme)</s-tooltip></span>
-              </div>
+              <span className="pve-bar__gap" />
+              {stage !== "bare" && data.stage !== "header" && previewPages.length > 1 && (
+                <div className="pve-bar__select">
+                  {/* In the bar, not under the gear: with several pages picked the merchant flips between them here. */}
+                  <PolarisSelect label="Page" hideLabel value={shownPage || "own"} options={previewPages} onValue={(next) => setPreviewPage(next === "own" ? "" : next)} />
+                </div>
+              )}
+              {states.length > 0 && (
+                <div className="pve-bar__select">
+                  <PolarisSelect
+                    label="Show"
+                    hideLabel
+                    value={previewState || "normal"}
+                    options={[{ value: "normal", label: "First view" }, ...states.map((item) => ({ value: item.value, label: item.label }))]}
+                    onValue={(next) => setPreviewState(next === "normal" ? "" : next)}
+                  />
+                </div>
+              )}
+              <PreviewLanguageSelect languages={languages} shown={previewLang.shown} onPick={previewLang.pick} />
+              <s-button variant="tertiary" icon="settings" commandFor="pve-view" accessibilityLabel="View options: section only, refresh" interestFor="pve-view-tip" />
+              <span className="pv-tips"><s-tooltip id="pve-view-tip">View options</s-tooltip></span>
+              <s-popover id="pve-view">
+                <div className="pve-viewpop">
+                  <PolarisSelect
+                    label="Show the section"
+                    value={stage === "bare" ? "bare" : "page"}
+                    options={[
+                      { value: "page", label: "On a page" },
+                      { value: "bare", label: "Section only" },
+                    ]}
+                    onValue={(next) => setStage(next === "bare" ? "bare" : data.stage)}
+                  />
+                  <s-button icon="refresh" loading={render.state !== "idle" || undefined} onClick={refreshPreview} accessibilityLabel="Refresh from my store: re-reads your products and your live theme's look">
+                    Refresh from my store
+                  </s-button>
+                  {section && (
+                    <s-text color="subdued">
+                      Best placement: {section.placement}
+                      {section.inBuyBox && <> · On Horizon, drag the block into Details to put it in the buy box.</>}
+                    </s-text>
+                  )}
+                </div>
+              </s-popover>
             </div>
             <PreviewLanguageNote
               languages={languages}
@@ -1239,7 +1298,7 @@ export default function WidgetEditor() {
             })()}
             {data.themeError && !data.hasTheme && (
               <s-banner tone="warning">
-                The preview couldn&apos;t read your live theme, so it uses a plain look ({data.themeError}). Try ↻ Refresh from my store in the preview bar.
+                The preview couldn&apos;t read your live theme, so it uses a plain look ({data.themeError}). Try Refresh from my store (the gear in the preview bar).
               </s-banner>
             )}
             <div className="pve-preview__view" ref={view}>
@@ -1258,12 +1317,6 @@ export default function WidgetEditor() {
             </div>
             <div className="pve-preview__foot">
               <GuideRestore />
-              {section && (
-                <s-text color="subdued">
-                  Best placement: {section.placement}
-                  {section.inBuyBox && <> · On Horizon, drag the block into <s-text type="strong">Details</s-text> to put it in the buy box.</>}
-                </s-text>
-              )}
             </div>
           </section>
         </div>

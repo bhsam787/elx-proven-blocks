@@ -878,8 +878,20 @@
 .pvpe .pv-browser__url { color: #616161; }
 .pvpe__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .pvpe__pick { flex: 0 1 260px; min-width: 0; }
-.pvpe__rule { display: grid; grid-template-columns: minmax(0, 0.9fr) auto minmax(0, 1.3fr) auto; gap: 8px; align-items: center; }
-.pvpe__is { color: #616161; font-size: 13px; }
+/* Custom data rule builder: groups (or) of conditions (and). user, 2026-12-26 */
+.pvrb { display: grid; gap: 10px; }
+.pvrb__group { display: grid; gap: 8px; padding: 12px; border: 1px solid #e3e3e3; border-radius: 10px; background: #fff; }
+.pvrb__ghead { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #616161; margin: -4px -4px 0 0; }
+.pvrb__cond { display: grid; gap: 6px; }
+.pvrb__line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px; gap: 8px; align-items: center; }
+.pvrb__values { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pvrb__search { flex: 1 1 180px; min-width: 0; }
+.pvrb__and { justify-self: start; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #616161; background: #f1f1f1; border-radius: 6px; padding: 2px 8px; }
+.pvrb__add { justify-self: start; }
+.pvrb__or { display: flex; align-items: center; gap: 10px; color: #616161; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.pvrb__or::before, .pvrb__or::after { content: ""; flex: 1; height: 1px; background: #e3e3e3; }
+.pvrb__hint { margin: 0; font-size: 12px; color: #8a6116; }
+.pvrb__summary { margin: 0; padding: 10px 12px; border-radius: 8px; background: #f7f7f7; color: #303030; font-size: 13px; line-height: 1.45; }
 .pvpe__chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .pvpe__chip { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; padding: 2px 2px 2px 10px; border-radius: 8px; background: #f1f1f1; border: 1px solid #e3e3e3; font-size: 13px; }
 .pvpe__chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1105,4 +1117,122 @@
   border-radius: 50%;
   background: #29845a;
   pointer-events: none;
+}
+
+/* ---------- Design A "Tidy two columns" (user, 2026-12-26: "very cluttered, make it simple") ----------
+   Two-line header (name, one quiet meta line) | actions; one white settings card with plain tabs;
+   one row of preview controls. */
+.pve-top {
+  padding: 14px 18px;
+}
+.pve-head__main {
+  gap: 6px;
+}
+.pve-head__name {
+  max-width: 360px;
+}
+.pve-head__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+  color: #616161;
+  font-size: 13px;
+}
+.pve-head__id {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.pve-top__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.pve-top__sep {
+  width: 1px;
+  height: 20px;
+  margin-inline: 4px;
+  background: #e3e3e3;
+}
+.pve-top__dirty {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 2px;
+  color: #8a6116;
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.pve-top__dirty::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e5a000;
+}
+/* Settings: one card (an s-section, so the cards inside render flat), plain tabs on top. */
+.pve-panel {
+  gap: 0;
+}
+.pve-tabs.is-plain {
+  border: 0;
+  border-bottom: 1px solid #e3e3e3;
+  border-radius: 0;
+}
+.pve-tabs.is-plain .pve-tabs__list {
+  border-bottom: 0;
+}
+.pve-tabs.is-plain .pve-tabs__tab {
+  min-height: 44px;
+  padding: 12px 10px 10px;
+}
+.pve-panel__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+  padding: 16px;
+}
+/* Preview: white card, controls in one row on top. */
+.pve-preview {
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+}
+.pve-bar {
+  flex-wrap: nowrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #ebebeb;
+}
+.pve-bar__gap {
+  flex: 1;
+}
+.pve-bar__select,
+.pve-bar .pve-preview__source {
+  width: auto;
+  min-width: 130px;
+  max-width: 190px;
+}
+.pve-preview > :not(.pve-bar) {
+  margin-inline: 12px;
+}
+.pve-preview__view {
+  background: #f7f7f7;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.pve-viewpop {
+  display: grid;
+  gap: 12px;
+  width: 280px;
+  padding: 14px;
+}
+.pve-preview__foot:not(:has(*:not(:empty))) {
+  display: none;
 }

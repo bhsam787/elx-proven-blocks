@@ -19,10 +19,39 @@ export interface ContentRule {
   /** What merchants see (collection title). */
   label?: string;
 }
+/**
+ * Rule conditions (user, 2026-12-26: "handle all cases of and / or"):
+ * - one condition = one field with one or more values. "any": is one of them (or),
+ *   "all": has all of them (and; only collections and tags, a product has one type
+ *   and one vendor), "not": is none of them.
+ * - conditions in a group: all must hold (and). One field per group, so nothing
+ *   impossible ("type is Shoes and type is Bags") can be built.
+ * - groups: any may hold (or).
+ */
+export type RuleOp = "any" | "all" | "not";
+export interface RuleValue {
+  /** Collection: numeric id; the others: the exact text. */
+  value: string;
+  /** What merchants see (collection title). */
+  label?: string;
+}
+export interface RuleCondition {
+  field: RuleField;
+  op: RuleOp;
+  values: RuleValue[];
+}
+export interface RuleGroup {
+  conditions: RuleCondition[];
+}
 export type ContentTarget =
   | { kind: "products"; productIds: string[]; labels?: Record<string, string> }
   | { kind: "collections"; collectionIds: string[]; labels?: Record<string, string> }
-  | { kind: "rule"; match: "any" | "all"; rules: ContentRule[] };
+  | { kind: "rule"; groups: RuleGroup[] };
+
+/** Fields that can say "has all of" (a product has many collections and tags). */
+export const MULTI_FIELDS: RuleField[] = ["collection", "tag"];
+export const canHaveAll = (field: RuleField) => MULTI_FIELDS.includes(field);
+export const emptyCondition = (field: RuleField = "collection"): RuleCondition => ({ field, op: "any", values: [] });
 
 export interface ContentRow {
   id: string;
@@ -41,7 +70,6 @@ export const RULE_FIELDS: { value: RuleField; label: string; plural: string }[] 
   { value: "vendor", label: "Vendor", plural: "Vendors" },
   { value: "tag", label: "Product tag", plural: "Tags" },
 ];
-const FIELD_LABEL = Object.fromEntries(RULE_FIELDS.map((field) => [field.value, field.label])) as Record<RuleField, string>;
 
 /** Settings a product can change: the section's content, not its look (Style group, layout). */
 export function contentDefs(type: string): SettingDef[] {
@@ -262,11 +290,45 @@ export function targetLabel(target: ContentTarget): string {
     if (names.length === 2) return `${names[0]} and ${names[1]}`;
     return plural(ids.length, target.kind === "products" ? "product" : "collection");
   }
-  if (!target.rules.length) return "No rule yet";
-  return target.rules
-    .map((rule) => `${FIELD_LABEL[rule.field]}: ${rule.label || rule.value}`)
-    .join(target.match === "all" ? " and " : " or ");
+  return ruleSummary(target.groups) || "No rule yet";
 }
+
+/** "Summer or Winter", "Summer and Winter". */
+function listOf(names: string[], word: "or" | "and"): string {
+  if (names.length < 2) return names[0] ?? "";
+  return `${names.slice(0, -1).join(", ")} ${word} ${names[names.length - 1]}`;
+}
+/** One condition in words: "in Summer or Winter", "not tagged sale", "by Adidas". */
+export function conditionText(condition: RuleCondition): string {
+  const names = condition.values.map((item) => (condition.field === "collection" ? item.label || "a collection" : item.value)).filter(Boolean);
+  if (!names.length) return "";
+  const list = listOf(names, condition.op === "all" ? "and" : "or");
+  const not = condition.op === "not";
+  switch (condition.field) {
+    case "collection":
+      return `${not ? "not in" : "in"} ${list}`;
+    case "type":
+      return `${not ? "not of type" : "of type"} ${list}`;
+    case "vendor":
+      return `${not ? "not by" : "by"} ${list}`;
+    case "tag":
+      return `${not ? "not tagged" : "tagged"} ${list}`;
+  }
+}
+/** Only the conditions and groups that say something. */
+export function filledGroups(groups: RuleGroup[]): RuleGroup[] {
+  return groups
+    .map((group) => ({ conditions: group.conditions.filter((condition) => condition.values.some((item) => item.value.trim())) }))
+    .filter((group) => group.conditions.length);
+}
+/** "Products in Summer and tagged backpack, or by Adidas". "" when nothing is filled in. */
+export function ruleSummary(groups: RuleGroup[]): string {
+  const parts = filledGroups(groups).map((group) => listOf(group.conditions.map(conditionText), "and"));
+  return parts.length ? `Products ${parts.join(", or ")}` : "";
+}
+/** Every value a rule names, for search. */
+export const ruleWords = (groups: RuleGroup[]) =>
+  groups.flatMap((group) => group.conditions.flatMap((condition) => condition.values.map((item) => `${item.label ?? ""} ${item.value}`))).join(" ");
 
 /** Picked products first, then rules top to bottom: the first that applies wins. */
 export function byPriority<T extends { position: number; target: ContentTarget }>(rows: T[]): T[] {
@@ -283,6 +345,25 @@ export interface ProductFacts {
   collections: string[];
 }
 const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+function valueMatches(field: RuleField, value: string, product: ProductFacts): boolean {
+  switch (field) {
+    case "collection":
+      return product.collections.includes(value);
+    case "type":
+      return same(product.type, value);
+    case "vendor":
+      return same(product.vendor, value);
+    case "tag":
+      return product.tags.some((tag) => same(tag, value));
+  }
+}
+export function conditionMatches(condition: RuleCondition, product: ProductFacts): boolean {
+  const values = condition.values.filter((item) => item.value.trim());
+  if (!values.length) return true; // blank conditions are ignored
+  const hit = (item: RuleValue) => valueMatches(condition.field, item.value, product);
+  if (condition.op === "not") return !values.some(hit);
+  return condition.op === "all" ? values.every(hit) : values.some(hit);
+}
 export function ruleMatches(rule: ContentRule, product: ProductFacts): boolean {
   switch (rule.field) {
     case "collection":
@@ -297,13 +378,56 @@ export function ruleMatches(rule: ContentRule, product: ProductFacts): boolean {
 }
 export function targetMatches(target: ContentTarget, product: ProductFacts): boolean {
   if (target.kind === "products") return target.productIds.includes(product.id);
-  if (target.kind === "collections" || !target.rules.length) return false;
-  return target.match === "all"
-    ? target.rules.every((rule) => ruleMatches(rule, product))
-    : target.rules.some((rule) => ruleMatches(rule, product));
+  if (target.kind === "collections") return false;
+  return filledGroups(target.groups).some((group) => group.conditions.every((condition) => conditionMatches(condition, product)));
 }
 
 export * from "./pickedRows";
+
+const isField = (field: unknown): field is RuleField => RULE_FIELDS.some((item) => item.value === field);
+const cleanValue = (field: RuleField, input: unknown): RuleValue | null => {
+  const item = input as Partial<RuleValue> | null;
+  const raw = String(item?.value ?? "").trim();
+  if (!raw) return null;
+  const value = field === "collection" ? (raw.split("/").pop() ?? "") : raw.slice(0, 255);
+  if (field === "collection" && !/^\d+$/.test(value)) return null;
+  return { value, ...(item?.label ? { label: String(item.label).slice(0, 120) } : {}) };
+};
+function cleanGroup(input: unknown): RuleGroup {
+  const list = (input as { conditions?: unknown } | null)?.conditions;
+  const conditions: RuleCondition[] = [];
+  for (const raw of Array.isArray(list) ? (list as Partial<RuleCondition>[]) : []) {
+    if (!raw || !isField(raw.field)) continue;
+    const field = raw.field;
+    const seen = new Set<string>();
+    const values = (Array.isArray(raw.values) ? raw.values : [])
+      .map((item) => cleanValue(field, item))
+      .filter((item): item is RuleValue => Boolean(item) && !seen.has(item!.value.toLowerCase()) && Boolean(seen.add(item!.value.toLowerCase())))
+      .slice(0, 50);
+    if (!values.length) continue;
+    const op: RuleOp = raw.op === "not" ? "not" : raw.op === "all" && canHaveAll(field) && values.length > 1 ? "all" : "any";
+    conditions.push({ field, op, values });
+  }
+  return { conditions: conditions.slice(0, 10) };
+}
+/**
+ * Rows saved before condition groups: {match, rules}. "all" = one group (two types
+ * or vendors stay two conditions: that never matched before and still doesn't);
+ * "any" = one group per field, its values as "is one of".
+ */
+function legacyGroups(match: unknown, rules: unknown): RuleGroup[] {
+  const list = (Array.isArray(rules) ? (rules as Partial<ContentRule>[]) : []).filter((rule) => rule && isField(rule.field) && String(rule.value ?? "").trim());
+  const byField = new Map<RuleField, RuleValue[]>();
+  for (const rule of list) byField.set(rule.field!, [...(byField.get(rule.field!) ?? []), { value: String(rule.value), ...(rule.label ? { label: rule.label } : {}) }]);
+  if (match === "all") {
+    const conditions: RuleCondition[] = [];
+    for (const [field, values] of byField)
+      if (canHaveAll(field) || values.length === 1) conditions.push({ field, op: "all", values });
+      else for (const item of values) conditions.push({ field, op: "any", values: [item] });
+    return [{ conditions }];
+  }
+  return [...byField].map(([field, values]) => ({ conditions: [{ field, op: "any", values }] }));
+}
 
 /** Cleans a target from the client. */
 export function cleanTarget(input: unknown): ContentTarget | null {
@@ -318,15 +442,9 @@ export function cleanTarget(input: unknown): ContentTarget | null {
     return value.kind === "products" ? { kind: "products", productIds: ids, labels } : { kind: "collections", collectionIds: ids, labels };
   }
   if (value.kind === "rule") {
-    const rules = (Array.isArray(value.rules) ? value.rules : [])
-      .filter((rule): rule is ContentRule => Boolean(rule && RULE_FIELDS.some((field) => field.value === rule.field) && String(rule.value ?? "").trim()))
-      .slice(0, 10)
-      .map((rule) => ({
-        field: rule.field,
-        value: rule.field === "collection" ? String(rule.value).split("/").pop()! : String(rule.value).trim().slice(0, 255),
-        ...(rule.label ? { label: String(rule.label).slice(0, 120) } : {}),
-      }));
-    return { kind: "rule", match: value.match === "all" ? "all" : "any", rules };
+    const given = value as { groups?: unknown; match?: unknown; rules?: unknown };
+    const groups = Array.isArray(given.groups) ? (given.groups as unknown[]) : legacyGroups(given.match, given.rules);
+    return { kind: "rule", groups: groups.map(cleanGroup).filter((group) => group.conditions.length).slice(0, 10) };
   }
   return null;
 }

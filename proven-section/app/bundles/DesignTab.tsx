@@ -45,6 +45,55 @@ const BUTTON_DEFAULT: Record<Bundle["kind"], string> = {
   box: "Add box to cart",
 };
 
+/**
+ * The Whole-bundle colours. One that styles a single part only (`varOwners`) shows in
+ * that part instead, with the part's own words (user, 2026-12-26: a card's border width
+ * and its border colour must sit together, not in two places).
+ */
+function bundleColours(design: BundleDesign, set: (patch: Partial<BundleDesign>, key: string) => void, parts: DesignPart[]) {
+  const moved = new Set(parts.flatMap((part) => (part.moved ?? []).map((item) => item.name)));
+  const items: { name: string; section: string; inPart: string; field: (label: string) => ReactNode }[] = [
+    { name: "--elx-accent", section: "Accent", inPart: "Accent", field: (label) => <Color label={label} value={design.accent} onValue={(accent) => set({ accent }, "accent")} /> },
+    { name: "--elx-text", section: "Text", inPart: "Text color", field: (label) => <Color label={label} value={design.text} onValue={(text) => set({ text }, "text")} /> },
+    { name: "--elx-bg", section: "Background", inPart: "Background", field: (label) => <Color label={label} value={design.background} onValue={(background) => set({ background }, "bg")} /> },
+    { name: "--elx-card", section: "Card background", inPart: "Background", field: (label) => <Color label={label} value={design.cardBackground} onValue={(cardBackground) => set({ cardBackground }, "card")} /> },
+    { name: "--elx-sel", section: "Picked card background", inPart: "Background when picked", field: (label) => <Color label={label} value={design.selectedBackground} onValue={(selectedBackground) => set({ selectedBackground }, "selected")} /> },
+    { name: "--elx-line", section: "Card borders & lines", inPart: "Border color", field: (label) => <Color label={label} value={design.border} onValue={(border) => set({ border }, "border")} /> },
+  ];
+  const radius = (label: string) => (
+    <PolarisField
+      kind="number"
+      label={label}
+      value={design.radius === undefined ? "" : String(design.radius)}
+      min={0}
+      max={32}
+      placeholder="Theme"
+      onValue={(raw) => set({ radius: raw === "" ? undefined : Math.max(0, Math.min(32, Math.round(Number(raw) || 0))) }, "radius")}
+    />
+  );
+  const left = items.filter((item) => !moved.has(item.name));
+  return {
+    section: (
+      <s-stack gap="base">
+        <s-text color="subdued">Blank = your theme&apos;s colours.</s-text>
+        {left.length > 0 && (
+          <div className="pvb-grid2">
+            {left.map((item) => (
+              <div key={item.name}>{item.field(item.section)}</div>
+            ))}
+          </div>
+        )}
+        {!moved.has("--elx-r") && radius("Corner radius (px)")}
+      </s-stack>
+    ),
+    moved: Object.fromEntries([
+      // The part passes the name the colour has there (an accent that paints a border is its "Border color").
+      ...items.filter((item) => moved.has(item.name)).map((item) => [item.name, (label: string) => item.field(item.name === "--elx-sel" ? item.inPart : label)]),
+      ...(moved.has("--elx-r") ? [["--elx-r", () => radius("Corner radius (px)")]] : []),
+    ]) as Record<string, (label: string) => ReactNode>,
+  };
+}
+
 function Color({
   label,
   value,
@@ -107,6 +156,7 @@ export function DesignTab({
   const design = bundle.design;
   const set = (patch: Partial<BundleDesign>, key: string) =>
     change({ ...bundle, design: { ...design, ...patch } }, `design:${key}`);
+  const colours = bundleColours(design, set, parts);
   // Layouts, the price per item and the step up only exist for quantity tiers.
   const tiers = bundle.kind === "tiers";
   const ownButton = bundle.kind === "box" || design.addButton === "own";
@@ -278,64 +328,8 @@ export function DesignTab({
         onDevice={(next) => onDevice(next === "mobile" ? "phone" : "desktop")}
         onScope={onScope}
         hideRoot={["accent", "text", "muted", "line", "bg", "radius"]}
-        sectionFields={
-          <s-stack gap="base">
-        <s-text color="subdued">Blank = your theme&apos;s colours.</s-text>
-        <div className="pvb-grid2">
-          <Color
-            label="Accent"
-            value={design.accent}
-            onValue={(accent) => set({ accent }, "accent")}
-          />
-          <Color
-            label="Text"
-            value={design.text}
-            onValue={(text) => set({ text }, "text")}
-          />
-          <Color
-            label="Background"
-            value={design.background}
-            onValue={(background) => set({ background }, "bg")}
-          />
-          <Color
-            label="Card"
-            value={design.cardBackground}
-            onValue={(cardBackground) => set({ cardBackground }, "card")}
-          />
-          <Color
-            label="Selected card"
-            value={design.selectedBackground}
-            onValue={(selectedBackground) =>
-              set({ selectedBackground }, "selected")
-            }
-          />
-          <Color
-            label="Border"
-            value={design.border}
-            onValue={(border) => set({ border }, "border")}
-          />
-        </div>
-        <PolarisField
-          kind="number"
-          label="Corner radius (px)"
-          value={design.radius === undefined ? "" : String(design.radius)}
-          min={0}
-          max={32}
-          placeholder="Theme"
-          onValue={(raw) =>
-            set(
-              {
-                radius:
-                  raw === ""
-                    ? undefined
-                    : Math.max(0, Math.min(32, Math.round(Number(raw) || 0))),
-              },
-              "radius",
-            )
-          }
-        />
-      </s-stack>
-        }
+        varControls={colours.moved}
+        sectionFields={colours.section}
         onChange={(next, label, key) => {
           const style = { ...(next.root && Object.keys(next.root).length ? { root: next.root } : {}), ...(next.parts && Object.keys(next.parts).length ? { parts: next.parts } : {}) };
           change({ ...bundle, design: { ...design, style: Object.keys(style).length ? (style as BundleDesign["style"]) : undefined } }, `style:${key}|${label}`);

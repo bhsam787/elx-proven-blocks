@@ -663,7 +663,7 @@ a{color:inherit}
 .demo-drawer__view{text-align:center;font-size:13px;color:#56525e}
 .demo-toast{position:absolute;left:50%;z-index:40;max-width:min(420px,90%);padding:10px 16px;border-radius:999px;background:#14231b;color:#fff;font-size:13px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);transform:translate(-50%,8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .demo-toast.is-on{opacity:1;transform:translate(-50%,0)}
-.ps-highlight{position:relative;outline:2px dashed rgba(252,76,2,.9);outline-offset:4px;border-radius:10px}
+.ps-highlight{position:relative;outline:2px solid transparent;outline-offset:4px;border-radius:10px;animation:ps-hl-glow 1.8s ease-out}@keyframes ps-hl-glow{0%,30%{outline-color:rgba(252,76,2,.85)}100%{outline-color:transparent}}
 .ps-highlight--flush{outline-offset:-2px;border-radius:0}
 .plp--below{margin-top:44px;gap:28px}@media (max-width:749px){.plp--below{margin-top:28px;gap:18px}}
 .pdp__slot{min-width:0}

@@ -165,11 +165,6 @@ export function PlacementPanel({
   return (
     <s-stack gap="base">
       <s-section heading="Which pages it shows on">
-        {!required && pages.length > 0 && (
-          <s-button slot="secondary-actions" variant="tertiary" icon="reset" onClick={() => set({ pages: undefined }, "Every page")}>
-            Show on every page
-          </s-button>
-        )}
         <s-stack gap="base">
           {saved !== describePlacement(shown) && (
             <s-banner tone="warning">

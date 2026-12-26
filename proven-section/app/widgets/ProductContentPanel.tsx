@@ -10,6 +10,7 @@ import {
   pickedIn,
   plural,
   repeatedRows,
+  ruleWords,
   targetLabel,
   untranslated,
   withoutPicked,
@@ -247,9 +248,7 @@ export function ProductContentPanel({
       targetLabel(row.target),
       row.target.kind !== "rule"
         ? Object.values(row.target.labels ?? {}).join(" ")
-        : row.target.rules
-            .map((rule) => `${rule.label ?? ""} ${rule.value}`)
-            .join(" "),
+        : ruleWords(row.target.groups),
       Object.keys(row.content).map(labelOf).join(" "),
     ]
       .join(" ")

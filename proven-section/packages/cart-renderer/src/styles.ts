@@ -302,9 +302,10 @@ const BASE_CSS = `
 @media (prefers-reduced-motion:reduce){.elx-added{transition:none}}
 .elx-b{transition:outline-color .12s}
 .elx--select [data-elx-block]{cursor:pointer}
-.elx--select .elx-b:hover,.elx--select .elx-header:hover{outline:1.5px dashed #005bd3;outline-offset:-1.5px}
+.elx--select .elx-b:hover,.elx--select .elx-header:hover{outline:1.5px solid #005bd3;outline-offset:-1.5px}
 .elx--select [data-elx-part]:hover{outline:1.5px solid #005bd3;outline-offset:1px}
-.elx .is-selected{outline:2px dashed #005bd3!important;outline-offset:-2px}
+.elx .is-selected{outline-style:solid!important;outline-width:2px!important;outline-offset:-2px;outline-color:transparent;animation:elx-sel-glow 1.4s ease-out}
+@keyframes elx-sel-glow{0%,30%{outline-color:#005bd3}100%{outline-color:transparent}}
 `;
 
 /** Token CSS variables (one "--name:value" per entry). */
