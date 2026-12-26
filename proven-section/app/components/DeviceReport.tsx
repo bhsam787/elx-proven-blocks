@@ -8,7 +8,7 @@ import { Icon } from "./Icon";
 
 type Href = (next: Record<string, string | null>) => string;
 
-/** The period links; periods the plan doesn't have lead to Pricing. */
+/** The period links; periods the plan doesn't have lead to the Plan page. */
 export function RangePicker({ range, href }: { range: string; href: Href }) {
   const { limits } = usePlan();
   return (
@@ -22,7 +22,7 @@ export function RangePicker({ range, href }: { range: string; href: Href }) {
             to={open ? href({ range: item.id === "30d" ? null : item.id }) : "/app/pricing"}
             className={item.id === range ? "is-on" : undefined}
             aria-current={item.id === range ? "true" : undefined}
-            aria-label={open ? undefined : `${item.label}: on the ${plan} plan, see Pricing`}
+            aria-label={open ? undefined : `${item.label}: on the ${plan} plan, see the Plan page`}
             preventScrollReset={open}
           >
             {item.label}

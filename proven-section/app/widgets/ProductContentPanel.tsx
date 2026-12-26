@@ -10,8 +10,8 @@ import {
   pickedIn,
   plural,
   repeatedRows,
-  ruleWords,
   targetLabel,
+  allRules,
   untranslated,
   withoutPicked,
   type ContentRow,
@@ -208,7 +208,7 @@ export function ProductContentPanel({
   };
   /** A copy opens as a new row too. For a picked row it is for other products (or collections): asks which. */
   const copyTo = async (row: ContentRow) => {
-    if (row.target.kind === "rule") return draft("rule", [], { from: row.id });
+    if (row.target.kind === "rule") return;
     const { kind } = row.target;
     const items = kind === "products" ? await pickProducts([], true) : await pickCollections([]);
     if (!items?.length) return;
@@ -248,7 +248,9 @@ export function ProductContentPanel({
       targetLabel(row.target),
       row.target.kind !== "rule"
         ? Object.values(row.target.labels ?? {}).join(" ")
-        : ruleWords(row.target.groups),
+        : allRules(row.target)
+            .map((rule) => `${rule.label ?? ""} ${rule.value}`)
+            .join(" "),
       Object.keys(row.content).map(labelOf).join(" "),
     ]
       .join(" ")
@@ -354,16 +356,25 @@ export function ProductContentPanel({
               {scopes.product ? "Add collection pages" : "Add collections"}
             </s-button>
           )}
+          {/* One product rule per section: its groups cover every and / or mix. */}
           {scopes.product && (
             <s-button
               icon="filter"
-              onClick={() => draft("rule")}
+              onClick={() => (rules.length ? open(rules[0].id) : draft("rule"))}
               disabled={busy || undefined}
             >
-              Add a product rule
+              {rules.length ? "Edit the product rule" : "Add a product rule"}
             </s-button>
           )}
         </s-stack>
+
+        {rules.length > 1 && (
+          <s-banner tone="warning" heading={`This section has ${rules.length} product rules`}>
+            <s-paragraph>
+              A section now has one product rule. These still work (the top one wins), but no more can be added. Move their conditions into groups of the first rule, then delete the others.
+            </s-paragraph>
+          </s-banner>
+        )}
 
         {picked && (
           <s-banner
@@ -529,9 +540,10 @@ export function ProductContentPanel({
                                     "collection page",
                                   )}
                           </s-badge>
-                          <s-link onClick={() => open(row.id)}>
+                          {/* Long rules are cut with "…" (full text on hover), so the table never scrolls sideways. */}
+                          <button type="button" className="pvpc__name" title={nameOf(row)} onClick={() => open(row.id)}>
                             {nameOf(row)}
-                          </s-link>
+                          </button>
                         </s-stack>
                         {repeated.has(row.id) && (
                           <div className="pvpc__note">
@@ -594,14 +606,14 @@ export function ProductContentPanel({
                               Move down
                             </s-button>
                           )}
-                          <s-button
-                            icon="duplicate"
-                            onClick={() => void copyTo(row)}
-                          >
-                            {isRule
-                              ? "Duplicate"
-                              : `Copy to other ${row.target.kind === "collections" ? "collections" : "products"}`}
-                          </s-button>
+                          {!isRule && (
+                            <s-button
+                              icon="duplicate"
+                              onClick={() => void copyTo(row)}
+                            >
+                              {`Copy to other ${row.target.kind === "collections" ? "collections" : "products"}`}
+                            </s-button>
+                          )}
                           <s-button
                             icon="delete"
                             tone="critical"

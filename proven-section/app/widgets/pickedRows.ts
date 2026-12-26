@@ -49,7 +49,7 @@ export function namesOf(ids: string[], labels: Record<string, string> | undefine
 /** A row can be saved once it says where it applies: something picked, or a condition with a value. */
 export function targetReady(target: ContentTarget | null): target is ContentTarget {
   if (!target) return false;
-  if (target.kind === "rule") return target.groups.some((group) => group.conditions.some((condition) => condition.values.some((item) => item.value.trim() !== "")));
+  if (target.kind === "rule") return [...target.rules, ...(target.groups ?? []).flatMap((group) => group.rules)].some((rule) => rule.value.trim() !== "");
   return (target.kind === "products" ? target.productIds : target.collectionIds).length > 0;
 }
 

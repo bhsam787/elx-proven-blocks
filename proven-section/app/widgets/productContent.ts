@@ -18,40 +18,46 @@ export interface ContentRule {
   value: string;
   /** What merchants see (collection title). */
   label?: string;
+  /** How a line's values count (same on every value of the line): any of them (default), all of them, none of them. */
+  op?: LineOp;
 }
-/**
- * Rule conditions (user, 2026-12-26: "handle all cases of and / or"):
- * - one condition = one field with one or more values. "any": is one of them (or),
- *   "all": has all of them (and; only collections and tags, a product has one type
- *   and one vendor), "not": is none of them.
- * - conditions in a group: all must hold (and). One field per group, so nothing
- *   impossible ("type is Shoes and type is Bags") can be built.
- * - groups: any may hold (or).
- */
-export type RuleOp = "any" | "all" | "not";
-export interface RuleValue {
-  /** Collection: numeric id; the others: the exact text. */
-  value: string;
-  /** What merchants see (collection title). */
-  label?: string;
-}
-export interface RuleCondition {
-  field: RuleField;
-  op: RuleOp;
-  values: RuleValue[];
-}
-export interface RuleGroup {
-  conditions: RuleCondition[];
+export type LineOp = "any" | "all" | "not";
+/** "is all of" only means something where a product can have several values. */
+export const LINE_OPS: { value: LineOp; label: string; multi?: boolean }[] = [
+  { value: "any", label: "is any of" },
+  { value: "all", label: "is all of", multi: true },
+  { value: "not", label: "is not" },
+];
+export const opsFor = (field: RuleField) => LINE_OPS.filter((op) => !op.multi || field === "collection" || field === "tag");
+export const lineOp = (rules: ContentRule[]): LineOp => rules[0]?.op ?? "any";
+/** A line matches by its operator: any value, every value, or none of them. */
+function lineFits(rules: ContentRule[], product: ProductFacts): boolean {
+  const op = lineOp(rules);
+  if (op === "all") return rules.every((rule) => ruleMatches(rule, product));
+  if (op === "not") return !rules.some((rule) => ruleMatches(rule, product));
+  return rules.some((rule) => ruleMatches(rule, product));
 }
 export type ContentTarget =
   | { kind: "products"; productIds: string[]; labels?: Record<string, string> }
   | { kind: "collections"; collectionIds: string[]; labels?: Record<string, string> }
-  | { kind: "rule"; groups: RuleGroup[] };
+  /**
+   * One line per field. Values of a line are OR-ed ("Bags or Backpacks"); the lines
+   * are joined by ONE choice for the whole rule: `all` = and (default), `any` = or.
+   * Never mixed per line: "A and B or C" would be ambiguous without brackets.
+   */
+  | { kind: "rule"; match?: "any" | "all"; rules: ContentRule[]; groups?: RuleGroup[] };
 
-/** Fields that can say "has all of" (a product has many collections and tags). */
-export const MULTI_FIELDS: RuleField[] = ["collection", "tag"];
-export const canHaveAll = (field: RuleField) => MULTI_FIELDS.includes(field);
-export const emptyCondition = (field: RuleField = "collection"): RuleCondition => ({ field, op: "any", values: [] });
+/**
+ * A bracket inside a rule: its own lines with its own and/or, counted as ONE item of
+ * the rule ("Collection is ADIDAS and (Type is Shoes or Tag is sale)"). One level only:
+ * groups hold conditions, never other groups.
+ */
+export interface RuleGroup {
+  match: "any" | "all";
+  rules: ContentRule[];
+}
+/** The parts of a rule that combine: its own lines and its groups. */
+export type RuleLevel = { match?: "any" | "all"; rules: ContentRule[] };
 
 export interface ContentRow {
   id: string;
@@ -70,6 +76,7 @@ export const RULE_FIELDS: { value: RuleField; label: string; plural: string }[] 
   { value: "vendor", label: "Vendor", plural: "Vendors" },
   { value: "tag", label: "Product tag", plural: "Tags" },
 ];
+const FIELD_LABEL = Object.fromEntries(RULE_FIELDS.map((field) => [field.value, field.label])) as Record<RuleField, string>;
 
 /** Settings a product can change: the section's content, not its look (Style group, layout). */
 export function contentDefs(type: string): SettingDef[] {
@@ -290,45 +297,55 @@ export function targetLabel(target: ContentTarget): string {
     if (names.length === 2) return `${names[0]} and ${names[1]}`;
     return plural(ids.length, target.kind === "products" ? "product" : "collection");
   }
-  return ruleSummary(target.groups) || "No rule yet";
+  const text = levelText(target, (field, values, op) => `${FIELD_LABEL[field]}: ${valueWords(values, op)}`, " or ", " and ");
+  return text || "No rule yet";
 }
 
-/** "Summer or Winter", "Summer and Winter". */
-function listOf(names: string[], word: "or" | "and"): string {
-  if (names.length < 2) return names[0] ?? "";
-  return `${names.slice(0, -1).join(", ")} ${word} ${names[names.length - 1]}`;
+/** A rule in words: its lines, then each group in brackets, joined by the rule's and/or. */
+function levelText(target: { match?: "any" | "all"; rules: ContentRule[]; groups?: RuleGroup[] }, line: (field: RuleField, values: string[], op: LineOp) => string, or: string, and: string): string {
+  const words = (level: RuleLevel) =>
+    ruleLines(level.rules)
+      .map((item) => ({ field: item.field, op: lineOp(item.rules), values: item.rules.filter((rule) => rule.value).map((rule) => rule.label || rule.value) }))
+      .filter((item) => item.values.length)
+      .map((item) => line(item.field, item.values, item.op));
+  const own = words(target);
+  const filled = (target.groups ?? []).map((group) => ({ group, parts: words(group) })).filter(({ parts }) => parts.length);
+  // Brackets only when there is something outside the group to tell it apart from.
+  const alone = filled.length + own.length === 1;
+  const groupTexts = filled.map(({ group, parts }) => {
+    const joined = parts.join(group.match === "any" ? or : and);
+    return parts.length > 1 && !alone ? `(${joined})` : joined;
+  });
+  return [...own, ...groupTexts].join(target.match === "any" ? or : and);
 }
-/** One condition in words: "in Summer or Winter", "not tagged sale", "by Adidas". */
-export function conditionText(condition: RuleCondition): string {
-  const names = condition.values.map((item) => (condition.field === "collection" ? item.label || "a collection" : item.value)).filter(Boolean);
-  if (!names.length) return "";
-  const list = listOf(names, condition.op === "all" ? "and" : "or");
-  const not = condition.op === "not";
-  switch (condition.field) {
-    case "collection":
-      return `${not ? "not in" : "in"} ${list}`;
-    case "type":
-      return `${not ? "not of type" : "of type"} ${list}`;
-    case "vendor":
-      return `${not ? "not by" : "by"} ${list}`;
-    case "tag":
-      return `${not ? "not tagged" : "tagged"} ${list}`;
+
+/** "A or B", "A and B", "not A or B". */
+function valueWords(values: string[], op: LineOp): string {
+  if (op === "not") return `not ${values.join(" or ")}`;
+  return values.join(op === "all" ? " and " : " or ");
+}
+const SENTENCE: Record<RuleField, string> = { collection: "in", type: "of type", vendor: "made by", tag: "tagged" };
+/** "in Bags or Backpacks, and made by Nike": the rule in words (filled lines only). */
+export function ruleSentence(target: ContentTarget): string {
+  if (target.kind !== "rule") return "";
+  return levelText(target, (field, values, op) => (op === "not" ? `not ${SENTENCE[field]} ${values.join(" or ")}` : `${SENTENCE[field]} ${valueWords(values, op)}`), ", or ", ", and ");
+}
+
+/** Every condition of a rule, its groups' included (search, "is it filled in"). */
+export function allRules(target: ContentTarget): ContentRule[] {
+  return target.kind === "rule" ? [...target.rules, ...(target.groups ?? []).flatMap((group) => group.rules)] : [];
+}
+
+/** A rule's conditions by field, in the order the fields first appear (one line each in the editor). */
+export function ruleLines(rules: ContentRule[]): { field: RuleField; rules: ContentRule[] }[] {
+  const lines: { field: RuleField; rules: ContentRule[] }[] = [];
+  for (const rule of rules) {
+    const line = lines.find((item) => item.field === rule.field);
+    if (line) line.rules.push(rule);
+    else lines.push({ field: rule.field, rules: [rule] });
   }
+  return lines;
 }
-/** Only the conditions and groups that say something. */
-export function filledGroups(groups: RuleGroup[]): RuleGroup[] {
-  return groups
-    .map((group) => ({ conditions: group.conditions.filter((condition) => condition.values.some((item) => item.value.trim())) }))
-    .filter((group) => group.conditions.length);
-}
-/** "Products in Summer and tagged backpack, or by Adidas". "" when nothing is filled in. */
-export function ruleSummary(groups: RuleGroup[]): string {
-  const parts = filledGroups(groups).map((group) => listOf(group.conditions.map(conditionText), "and"));
-  return parts.length ? `Products ${parts.join(", or ")}` : "";
-}
-/** Every value a rule names, for search. */
-export const ruleWords = (groups: RuleGroup[]) =>
-  groups.flatMap((group) => group.conditions.flatMap((condition) => condition.values.map((item) => `${item.label ?? ""} ${item.value}`))).join(" ");
 
 /** Picked products first, then rules top to bottom: the first that applies wins. */
 export function byPriority<T extends { position: number; target: ContentTarget }>(rows: T[]): T[] {
@@ -345,25 +362,6 @@ export interface ProductFacts {
   collections: string[];
 }
 const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
-function valueMatches(field: RuleField, value: string, product: ProductFacts): boolean {
-  switch (field) {
-    case "collection":
-      return product.collections.includes(value);
-    case "type":
-      return same(product.type, value);
-    case "vendor":
-      return same(product.vendor, value);
-    case "tag":
-      return product.tags.some((tag) => same(tag, value));
-  }
-}
-export function conditionMatches(condition: RuleCondition, product: ProductFacts): boolean {
-  const values = condition.values.filter((item) => item.value.trim());
-  if (!values.length) return true; // blank conditions are ignored
-  const hit = (item: RuleValue) => valueMatches(condition.field, item.value, product);
-  if (condition.op === "not") return !values.some(hit);
-  return condition.op === "all" ? values.every(hit) : values.some(hit);
-}
 export function ruleMatches(rule: ContentRule, product: ProductFacts): boolean {
   switch (rule.field) {
     case "collection":
@@ -379,55 +377,25 @@ export function ruleMatches(rule: ContentRule, product: ProductFacts): boolean {
 export function targetMatches(target: ContentTarget, product: ProductFacts): boolean {
   if (target.kind === "products") return target.productIds.includes(product.id);
   if (target.kind === "collections") return false;
-  return filledGroups(target.groups).some((group) => group.conditions.every((condition) => conditionMatches(condition, product)));
+  // Each filled line and each filled group is one item; the rule's and/or joins them.
+  const items = levelItems(target).map((item) => () => levelFits(item, product));
+  return items.length > 0 && (target.match === "any" ? items.some((fits) => fits()) : items.every((fits) => fits()));
+}
+
+/** A rule's items: one level per own line, plus each group with at least one value. */
+export function levelItems(target: { rules: ContentRule[]; groups?: RuleGroup[] }): RuleLevel[] {
+  const own = ruleLines(target.rules.filter((rule) => rule.value)).map((line) => ({ rules: line.rules }));
+  const groups = (target.groups ?? []).map((group) => ({ match: group.match, rules: group.rules.filter((rule) => rule.value) })).filter((group) => group.rules.length);
+  return [...own, ...groups];
+}
+/** A level matches when its lines combine by its and/or (one line: any of its values). */
+function levelFits(level: RuleLevel, product: ProductFacts): boolean {
+  const lines = ruleLines(level.rules);
+  const fits = (line: (typeof lines)[number]) => lineFits(line.rules, product);
+  return lines.length > 0 && (level.match === "any" ? lines.some(fits) : lines.every(fits));
 }
 
 export * from "./pickedRows";
-
-const isField = (field: unknown): field is RuleField => RULE_FIELDS.some((item) => item.value === field);
-const cleanValue = (field: RuleField, input: unknown): RuleValue | null => {
-  const item = input as Partial<RuleValue> | null;
-  const raw = String(item?.value ?? "").trim();
-  if (!raw) return null;
-  const value = field === "collection" ? (raw.split("/").pop() ?? "") : raw.slice(0, 255);
-  if (field === "collection" && !/^\d+$/.test(value)) return null;
-  return { value, ...(item?.label ? { label: String(item.label).slice(0, 120) } : {}) };
-};
-function cleanGroup(input: unknown): RuleGroup {
-  const list = (input as { conditions?: unknown } | null)?.conditions;
-  const conditions: RuleCondition[] = [];
-  for (const raw of Array.isArray(list) ? (list as Partial<RuleCondition>[]) : []) {
-    if (!raw || !isField(raw.field)) continue;
-    const field = raw.field;
-    const seen = new Set<string>();
-    const values = (Array.isArray(raw.values) ? raw.values : [])
-      .map((item) => cleanValue(field, item))
-      .filter((item): item is RuleValue => Boolean(item) && !seen.has(item!.value.toLowerCase()) && Boolean(seen.add(item!.value.toLowerCase())))
-      .slice(0, 50);
-    if (!values.length) continue;
-    const op: RuleOp = raw.op === "not" ? "not" : raw.op === "all" && canHaveAll(field) && values.length > 1 ? "all" : "any";
-    conditions.push({ field, op, values });
-  }
-  return { conditions: conditions.slice(0, 10) };
-}
-/**
- * Rows saved before condition groups: {match, rules}. "all" = one group (two types
- * or vendors stay two conditions: that never matched before and still doesn't);
- * "any" = one group per field, its values as "is one of".
- */
-function legacyGroups(match: unknown, rules: unknown): RuleGroup[] {
-  const list = (Array.isArray(rules) ? (rules as Partial<ContentRule>[]) : []).filter((rule) => rule && isField(rule.field) && String(rule.value ?? "").trim());
-  const byField = new Map<RuleField, RuleValue[]>();
-  for (const rule of list) byField.set(rule.field!, [...(byField.get(rule.field!) ?? []), { value: String(rule.value), ...(rule.label ? { label: rule.label } : {}) }]);
-  if (match === "all") {
-    const conditions: RuleCondition[] = [];
-    for (const [field, values] of byField)
-      if (canHaveAll(field) || values.length === 1) conditions.push({ field, op: "all", values });
-      else for (const item of values) conditions.push({ field, op: "any", values: [item] });
-    return [{ conditions }];
-  }
-  return [...byField].map(([field, values]) => ({ conditions: [{ field, op: "any", values }] }));
-}
 
 /** Cleans a target from the client. */
 export function cleanTarget(input: unknown): ContentTarget | null {
@@ -442,11 +410,50 @@ export function cleanTarget(input: unknown): ContentTarget | null {
     return value.kind === "products" ? { kind: "products", productIds: ids, labels } : { kind: "collections", collectionIds: ids, labels };
   }
   if (value.kind === "rule") {
-    const given = value as { groups?: unknown; match?: unknown; rules?: unknown };
-    const groups = Array.isArray(given.groups) ? (given.groups as unknown[]) : legacyGroups(given.match, given.rules);
-    return { kind: "rule", groups: groups.map(cleanGroup).filter((group) => group.conditions.length).slice(0, 10) };
+    const groups = (Array.isArray(value.groups) ? value.groups : [])
+      .slice(0, 5)
+      .map((group) => ({ match: group?.match === "any" ? ("any" as const) : ("all" as const), rules: cleanRules(group?.rules) }))
+      .filter((group) => group.rules.length);
+    return asGroups({ kind: "rule" as const, match: value.match === "any" ? ("any" as const) : ("all" as const), rules: cleanRules(value.rules), ...(groups.length ? { groups } : {}) });
   }
   return null;
+}
+
+/** Conditions with a value, each once per field, fields kept together. */
+function cleanRules(input: unknown): ContentRule[] {
+  const rules = (Array.isArray(input) ? input : [])
+    .filter((rule): rule is ContentRule => Boolean(rule && RULE_FIELDS.some((field) => field.value === rule.field) && String(rule.value ?? "").trim()))
+    .map((rule) => ({
+      field: rule.field,
+      value: rule.field === "collection" ? String(rule.value).split("/").pop()! : String(rule.value).trim().slice(0, 255),
+      ...(rule.label ? { label: String(rule.label).slice(0, 120) } : {}),
+      ...(rule.op === "all" || rule.op === "not" ? { op: rule.op } : {}),
+    }))
+    // The same value twice in a field adds nothing (case doesn't matter, like matching).
+    .filter((rule, index, all) => all.findIndex((other) => other.field === rule.field && other.value.toLowerCase() === rule.value.toLowerCase()) === index)
+    .slice(0, 20);
+  // Fields stay together, in the order they first appear; a line has one operator
+  // ("all of" only where a product can have several values).
+  return ruleLines(rules).flatMap((line) => {
+    const op = lineOp(line.rules);
+    const keep = opsFor(line.field).some((item) => item.value === op) && op !== "any" ? op : undefined;
+    return line.rules.map((rule) => {
+      const plain: ContentRule = { field: rule.field, value: rule.value, ...(rule.label ? { label: rule.label } : {}) };
+      return keep ? { ...plain, op: keep } : plain;
+    });
+  });
+}
+
+/**
+ * Rules are made of groups only (since 2026-12-26). Older rules had lines at the top:
+ * alone they become one group; next to groups each becomes its own group. Same meaning.
+ */
+export function asGroups<T extends { match?: "any" | "all"; rules: ContentRule[]; groups?: RuleGroup[] }>(target: T): T {
+  const own = target.rules.filter((rule) => rule.value);
+  if (!own.length) return { ...target, rules: [] };
+  const groups = target.groups ?? [];
+  if (!groups.length) return { ...target, match: "all", rules: [], groups: [{ match: target.match === "any" ? "any" : "all", rules: own }] };
+  return { ...target, rules: [], groups: [...ruleLines(own).map((line) => ({ match: "all" as const, rules: line.rules })), ...groups] };
 }
 
 /** A field's short name for lists: "Benefit 1 · Title" (its group for numbered items), no "(hints)". */

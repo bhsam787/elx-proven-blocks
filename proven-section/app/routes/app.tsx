@@ -66,7 +66,7 @@ export default function App() {
         <s-link href="/app/bundles">Bundles</s-link>
         <s-link href="/app/ab-tests">A/B tests</s-link>
         <s-link href="/app/analytics">Analytics</s-link>
-        <s-link href="/app/pricing">Pricing</s-link>
+        <s-link href="/app/pricing">Plan</s-link>
         <s-link href="/app/help">Help</s-link>
       </s-app-nav>
       <PageMemory />

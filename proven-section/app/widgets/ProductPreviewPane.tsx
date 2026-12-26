@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DevicePreview, type Device } from "../components/DevicePreview";
-import { PolarisSelect, Segmented } from "./polaris";
+import { Segmented } from "./polaris";
+import { pickProducts } from "../bundles/lib";
 
 /**
  * Product content row editor: the product page in a browser window or phone that
@@ -12,6 +13,7 @@ export function ProductPreviewPane({
   title,
   noun = "product",
   products,
+  complete = false,
   productId,
   onProduct,
   language,
@@ -21,6 +23,8 @@ export function ProductPreviewPane({
   title: string;
   noun?: "product" | "collection";
   products: { id: string; title: string }[];
+  /** `products` lists every match (not just the first few): a pick outside it is known not to get the content. */
+  complete?: boolean;
   productId?: string;
   onProduct: (id: string) => void;
   /** Language select, and what the shown language means (PreviewLanguage.tsx). */
@@ -28,6 +32,30 @@ export function ProductPreviewPane({
   note?: ReactNode;
 }) {
   const [device, setDevice] = useState<Device>("desktop");
+  /** Titles of products picked from Shopify's picker that aren't in `products`. */
+  const [extra, setExtra] = useState<Record<string, string>>({});
+  const shownId = productId ?? products[0]?.id;
+  const shownTitle = products.find((product) => product.id === shownId)?.title ?? (shownId ? extra[shownId] : undefined);
+  const outside = complete && Boolean(shownId) && !products.some((product) => product.id === shownId);
+  /** Shopify's own picker: search the whole store, one at a time. */
+  const pick = async () => {
+    if (noun === "product") {
+      const picked = await pickProducts(shownId ? [shownId] : [], false);
+      if (!picked?.[0]) return;
+      setExtra((have) => ({ ...have, [picked[0].id]: picked[0].title }));
+      return onProduct(picked[0].id);
+    }
+    const picked = (await shopify.resourcePicker({
+      type: "collection",
+      multiple: false,
+      action: "select",
+      selectionIds: shownId ? [{ id: `gid://shopify/Collection/${shownId}` }] : [],
+    })) as unknown as { id: string; title: string }[] | undefined;
+    if (!picked?.[0]) return;
+    const id = String(picked[0].id).split("/").pop()!;
+    setExtra((have) => ({ ...have, [id]: picked[0].title }));
+    onProduct(id);
+  };
   const pane = useRef<HTMLDivElement>(null);
 
   // The browser window; the phone does this itself (DevicePreview).
@@ -66,19 +94,20 @@ export function ProductPreviewPane({
           ]}
         />
         {language}
-        {products.length > 1 && (
+        {products.length > 0 && (
           <div className="pvpe__pick">
-            <PolarisSelect
-              label={`Preview ${noun}`}
-              hideLabel
-              value={productId ?? products[0].id}
-              options={products.map((product) => ({ value: product.id, label: product.title }))}
-              onValue={onProduct}
-            />
+            <s-button icon={noun === "product" ? "product" : "collection"} onClick={() => void pick()} accessibilityLabel={`Preview another ${noun}`}>
+              <span className="pvpe__pickname" title={shownTitle}>{shownTitle ?? `Pick a ${noun}`}</span>
+            </s-button>
           </div>
         )}
       </div>
       {note}
+      {outside && (
+        <s-banner tone="warning">
+          This {noun} doesn&apos;t match this row, so on your store it keeps the section&apos;s own content. The preview shows how this row would look on it.
+        </s-banner>
+      )}
       {!products.length && <s-banner tone="info">No {noun} picked yet: the preview shows a sample {noun}.</s-banner>}
       <DevicePreview html={html} device={device} title={title} live />
     </div>

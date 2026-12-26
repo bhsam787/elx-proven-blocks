@@ -203,7 +203,7 @@ export function isStale(row: PlanRow | null, now = Date.now()) {
 export async function refusal(admin: AdminApiContext, shopId: string, what: string, allows: (limits: PlanLimits) => boolean): Promise<string | null> {
   if (allows((await activePlan(shopId)).limits)) return null;
   if (billingOn() && (await checkPlan(admin, shopId)) && allows((await activePlan(shopId)).limits)) return null;
-  return `${what} on the ${PLAN_NAME[planWith(allows)]} plan. See Pricing to upgrade.`;
+  return `${what} on the ${PLAN_NAME[planWith(allows)]} plan. Open Plan in the menu to upgrade.`;
 }
 
 /* ------------------------------------------------------------- for pages */

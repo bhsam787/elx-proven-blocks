@@ -20,13 +20,12 @@ import {
   byPriority,
   cleanTarget,
   contentIds,
-  filledGroups,
-  ruleMatches,
   targetMatches,
+  lineOp,
+  ruleLines,
   type ContentRow,
   type ContentRule,
   type ContentTarget,
-  type RuleField,
   type ProductFacts,
   type SectionCopy,
   rowAllowed,
@@ -174,15 +173,13 @@ async function ruleProducts(admin: AdminApiContext, rule: ContentRule, cap = MAX
       if (!products.pageInfo.hasNextPage) break;
       after = products.pageInfo.endCursor;
     } else {
-      // A blank tag value = every product (a group with only "is not" conditions).
-      const query = rule.value ? `${SEARCH_FIELD[rule.field as keyof typeof SEARCH_FIELD]}:${quote(rule.value)}` : "";
-      const response: Response = await admin.graphql(SEARCH, { variables: { query, after } });
+      const response: Response = await admin.graphql(SEARCH, { variables: { query: `${SEARCH_FIELD[rule.field]}:${quote(rule.value)}`, after } });
       const { data }: { data?: { products?: Page<{ id: string; productType: string; vendor: string; tags: string[] }> } } = await response.json();
       const products = data?.products;
       if (!products) break;
       for (const node of products.nodes) {
         const facts: ProductFacts = { id: tail(node.id), type: node.productType ?? "", vendor: node.vendor ?? "", tags: node.tags ?? [], collections: [] };
-        if (!rule.value || ruleMatches(rule, facts)) ids.push(facts.id);
+        if (targetMatches({ kind: "rule", rules: [rule] }, facts)) ids.push(facts.id);
       }
       if (!products.pageInfo.hasNextPage) break;
       after = products.pageInfo.endCursor;
@@ -192,41 +189,75 @@ async function ruleProducts(admin: AdminApiContext, rule: ContentRule, cap = MAX
   return { ids, capped: false };
 }
 
+/** Every product id of the store (up to the cap), for "is not" lines. */
+async function allProductIds(admin: AdminApiContext, cap = MAX_PRODUCTS): Promise<{ ids: string[]; capped: boolean }> {
+  const ids: string[] = [];
+  let after: string | null = null;
+  for (let page = 0; page < Math.ceil(cap / 250) + 1; page++) {
+    const response: Response = await admin.graphql(SEARCH, { variables: { query: "", after } });
+    const { data }: { data?: { products?: Page<{ id: string }> } } = await response.json();
+    const products = data?.products;
+    if (!products) break;
+    ids.push(...products.nodes.map((node) => tail(node.id)));
+    if (ids.length >= cap) return { ids: ids.slice(0, cap), capped: true };
+    if (!products.pageInfo.hasNextPage) break;
+    after = products.pageInfo.endCursor;
+  }
+  return { ids, capped: false };
+}
+
 /** The ids a row covers: product ids, or collection ids for collection rows. */
-export async function resolveTarget(admin: AdminApiContext, target: ContentTarget): Promise<{ ids: string[]; capped: boolean }> {
+type LineCount = { field: ContentRule["field"]; count: number };
+export async function resolveTarget(
+  admin: AdminApiContext,
+  target: ContentTarget,
+): Promise<{ ids: string[]; capped: boolean; lines?: LineCount[]; groups?: { count: number; lines: LineCount[] }[] }> {
   if (target.kind === "products") return { ids: target.productIds, capped: false };
   if (target.kind === "collections") return { ids: target.collectionIds, capped: false };
-  const groups = filledGroups(target.groups);
-  if (!groups.length) return { ids: [], capped: false };
-  // One lookup per distinct value, shared by every group that names it.
-  const cache = new Map<string, Promise<{ ids: string[]; capped: boolean }>>();
   let capped = false;
-  const lookup = async (field: RuleField, value: string) => {
-    const key = `${field}:${value.toLowerCase()}`;
-    if (!cache.has(key)) cache.set(key, ruleProducts(admin, { field, value }));
-    const found = await cache.get(key)!;
-    if (found.capped) capped = true;
-    return new Set(found.ids);
+  /** One line per field: any of its values counts. */
+  // "is not" lines subtract from every product of the store: read once, only when needed.
+  let everything: Promise<Set<string>> | null = null;
+  const allIds = () =>
+    (everything ??= allProductIds(admin).then((found) => {
+      if (found.capped) capped = true;
+      return new Set(found.ids);
+    }));
+  const lineSets = async (rules: ContentRule[]) =>
+    Promise.all(
+      ruleLines(rules.filter((rule) => rule.value)).map(async (line) => {
+        // Each value on its own (without the line's operator), then combined by it.
+        const found = await Promise.all(line.rules.map((rule) => ruleProducts(admin, { field: rule.field, value: rule.value })));
+        if (found.some((set) => set.capped)) capped = true;
+        const sets = found.map((set) => new Set(set.ids));
+        const op = lineOp(line.rules);
+        let ids: Set<string>;
+        if (op === "all") ids = sets.slice(1).reduce((have, set) => new Set([...have].filter((id) => set.has(id))), sets[0] ?? new Set<string>());
+        else {
+          const union = new Set(sets.flatMap((set) => [...set]));
+          ids = op === "not" ? new Set([...(await allIds())].filter((id) => !union.has(id))) : union;
+        }
+        return { field: line.field, ids };
+      }),
+    );
+  /** Sets joined by and (in every one) or by or (in any). */
+  const join = (sets: Set<string>[], match: "any" | "all" | undefined) =>
+    sets.slice(1).reduce((ids, set) => (match === "any" ? new Set([...ids, ...set]) : new Set([...ids].filter((id) => set.has(id)))), sets[0] ?? new Set<string>());
+  const [own, groups] = await Promise.all([
+    lineSets(target.rules),
+    Promise.all((target.groups ?? []).map(async (group) => ({ match: group.match, lines: await lineSets(group.rules) }))),
+  ]);
+  const filledGroups = groups.filter((group) => group.lines.length);
+  const groupSets = filledGroups.map((group) => join(group.lines.map((line) => line.ids), group.match));
+  const items = [...own.map((line) => line.ids), ...groupSets];
+  const list = [...join(items, target.match)];
+  return {
+    ids: list.slice(0, MAX_PRODUCTS),
+    capped: capped || list.length > MAX_PRODUCTS,
+    lines: own.map((line) => ({ field: line.field, count: line.ids.size })),
+    // One entry per group with a value, in order.
+    groups: filledGroups.map((group, i) => ({ count: groupSets[i].size, lines: group.lines.map((line) => ({ field: line.field, count: line.ids.size })) })),
   };
-  const both = (a: Set<string>, b: Set<string>) => new Set([...a].filter((id) => b.has(id)));
-  const ids = new Set<string>();
-  for (const group of groups) {
-    let keep: Set<string> | null = null;
-    const drop = new Set<string>();
-    for (const condition of group.conditions) {
-      const sets = await Promise.all(condition.values.map((item) => lookup(condition.field, item.value)));
-      if (condition.op === "not") {
-        for (const set of sets) for (const id of set) drop.add(id);
-        continue;
-      }
-      const hit = condition.op === "all" ? sets.reduce(both) : new Set(sets.flatMap((set) => [...set]));
-      keep = keep ? both(keep, hit) : hit;
-    }
-    // Only "is not" conditions: start from every product.
-    for (const id of keep ?? (await lookup("tag", ""))) if (!drop.has(id)) ids.add(id);
-  }
-  const list = [...ids];
-  return { ids: list.slice(0, MAX_PRODUCTS), capped: list.length > MAX_PRODUCTS || capped };
 }
 
 /** Values merchants can pick in a rule: product types, vendors, tags. */
