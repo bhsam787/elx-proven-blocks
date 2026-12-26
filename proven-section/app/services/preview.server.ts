@@ -5,6 +5,8 @@ import { DESIGN_KEY, designCss } from "../widgets/design";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import { previewDocument, sampleContext } from "../preview/renderer.server.js";
 import stages from "../sections/stages.json";
+import { WIDGET_DEFS } from "../widgets/registry";
+import { EXAMPLE_SALE, withExampleValues } from "../widgets/previewExamples";
 
 /**
  * Previews render the real theme blocks with the merchant's own store: their
@@ -26,7 +28,7 @@ const STORE_QUERY = `#graphql
       }
     }
     collections(first: 6, sortKey: UPDATED_AT, query: "collection_type:smart OR collection_type:custom") {
-      nodes { title productsCount { count } image { url altText } }
+      nodes { handle title productsCount { count } image { url altText } }
     }
   }
 `;
@@ -46,6 +48,7 @@ interface StoreData {
   };
   collections: {
     nodes: {
+      handle: string;
       title: string;
       productsCount: { count: number } | null;
       image: { url: string; altText: string | null } | null;
@@ -188,6 +191,8 @@ function contextFrom(data: StoreData): Context {
     const picture = image(collection.image!.url, collection.title);
     Object.assign(target, {
       title: collection.title,
+      handle: collection.handle,
+      url: `/collections/${collection.handle}`,
       products_count: collection.productsCount?.count ?? target.products_count,
       featured_image: picture,
       image: picture,
@@ -207,6 +212,207 @@ export interface PageProduct {
 }
 
 /** The context with this collection as the page's collection (collection page previews). */
+/** A picked product, in both shapes the preview needs: Liquid (`all_products[h]`) and the demo runtime (`/products/h.js`). */
+type PickedProduct = { liquid: Record<string, unknown>; demo: Record<string, unknown> };
+type PickedCollection = {
+  handle: string;
+  title: string;
+  url: string;
+  products_count: number;
+  featured_image: ReturnType<typeof image> | null;
+  image: ReturnType<typeof image> | null;
+  products: Record<string, unknown>[];
+  /** Handles of its first products (the demo's /collections/h/products.json). */
+  handles: string[];
+};
+const pickedCache = new Map<string, { at: number; value: PickedProduct | PickedCollection | null }>();
+
+const PICKED_PRODUCT_FIELDS = `
+  id handle title vendor productType
+  featuredMedia { preview { image { url } } }
+  images(first: 4) { nodes { url } }
+  variants(first: 20) { nodes { id title price compareAtPrice availableForSale selectedOptions { value } } }
+`;
+
+type PickedNode = {
+  id: string;
+  handle: string;
+  title: string;
+  vendor: string;
+  productType: string;
+  featuredMedia: { preview: { image: { url: string } | null } | null } | null;
+  images: { nodes: { url: string }[] };
+  variants: { nodes: { id: string; title: string; price: string; compareAtPrice: string | null; availableForSale: boolean; selectedOptions: { value: string }[] }[] };
+};
+
+const tail = (gid: string) => Number(gid.split("/").pop());
+
+function pickedProduct(node: PickedNode): PickedProduct {
+  const photo = node.featuredMedia?.preview?.image?.url ?? node.images.nodes[0]?.url ?? "";
+  const photos = node.images.nodes.map((item) => item.url);
+  const variants = node.variants.nodes.map((variant) => ({
+    id: tail(variant.id),
+    title: variant.title,
+    option1: variant.selectedOptions[0]?.value ?? variant.title,
+    option2: variant.selectedOptions[1]?.value ?? null,
+    option3: variant.selectedOptions[2]?.value ?? null,
+    price: cents(variant.price) ?? 0,
+    compare_at_price: cents(variant.compareAtPrice),
+    available: variant.availableForSale,
+  }));
+  const first = variants.find((variant) => variant.available) ?? variants[0];
+  const url = `/products/${node.handle}`;
+  return {
+    liquid: {
+      id: tail(node.id),
+      handle: node.handle,
+      title: node.title,
+      vendor: node.vendor,
+      type: node.productType,
+      url,
+      price: first?.price ?? 0,
+      compare_at_price: first?.compare_at_price ?? null,
+      available: variants.some((variant) => variant.available),
+      featured_image: photo ? image(photo, node.title) : null,
+      images: photos.map((src) => image(src, node.title)),
+      variants,
+      selected_or_first_available_variant: first ?? null,
+      tags: [],
+    },
+    demo: {
+      id: tail(node.id),
+      handle: node.handle,
+      title: node.title,
+      url,
+      vendor: node.vendor,
+      type: node.productType,
+      featured_image: photo,
+      images: photos.length ? photos : photo ? [photo] : [],
+      options: [variants.length === 1 && variants[0].title === "Default Title" ? "Title" : "Option"],
+      available: variants.some((variant) => variant.available),
+      variants,
+    },
+  };
+}
+
+const HANDLE = /^[a-z0-9][a-z0-9-]*$/i;
+/** Handles in a setting value: one handle, a list, or a comma list. */
+const handlesOf = (value: unknown): string[] =>
+  (Array.isArray(value) ? value : String(value ?? "").split(","))
+    .map((item) => String((item as { handle?: string })?.handle ?? item ?? "").trim())
+    .filter((item) => HANDLE.test(item));
+
+/**
+ * Products and collections the merchant picked in a section's settings (stored as handles),
+ * read from the store so the preview shows them like the storefront does: Liquid sections
+ * find them in `all_products` / `collections`, JS sections get them from the demo store's
+ * /products/<h>.js and /collections/<h>/products.json.
+ */
+export async function withPickedResources(
+  admin: AdminApiContext,
+  shop: string,
+  context: Context,
+  type: string,
+  settings: Record<string, unknown>,
+): Promise<Context> {
+  const defs = WIDGET_DEFS[type]?.settings ?? [];
+  const valuesOf = (kinds: string[]) => [...new Set(defs.filter((def) => def.id && kinds.includes(def.type)).flatMap((def) => handlesOf(settings[def.id!])))].slice(0, 40);
+  const productHandles = valuesOf(["product", "product_list"]);
+  const collectionHandles = valuesOf(["collection"]);
+  if (!productHandles.length && !collectionHandles.length) return context;
+
+  const now = Date.now();
+  const stale = (kind: string, handle: string) => {
+    const hit = pickedCache.get(`${shop}:${kind}:${handle}`);
+    return !hit || now - hit.at > TTL;
+  };
+  const products = productHandles.filter((handle) => stale("p", handle));
+  const collections = collectionHandles.filter((handle) => stale("c", handle));
+  if (products.length || collections.length) {
+    try {
+      const response = await admin.graphql(
+        `#graphql
+        query PickedResources($products: String!, $productCount: Int!, $collections: String!, $collectionCount: Int!) {
+          products(first: $productCount, query: $products) { nodes { ${PICKED_PRODUCT_FIELDS} } }
+          collections(first: $collectionCount, query: $collections) {
+            nodes {
+              handle title productsCount { count } image { url altText }
+              products(first: 12) { nodes { ${PICKED_PRODUCT_FIELDS} } }
+            }
+          }
+        }`,
+        {
+          variables: {
+            // An empty query would list every product: "handle:-" matches none.
+            products: products.length ? products.map((handle) => `handle:${handle}`).join(" OR ") : "handle:-",
+            productCount: Math.max(1, products.length),
+            collections: collections.length ? collections.map((handle) => `handle:${handle}`).join(" OR ") : "handle:-",
+            collectionCount: Math.max(1, collections.length),
+          },
+        },
+      );
+      const { data } = (await response.json()) as {
+        data?: {
+          products: { nodes: PickedNode[] };
+          collections: { nodes: (StoreData["collections"]["nodes"][number] & { products: { nodes: PickedNode[] } })[] };
+        };
+      };
+      const foundProducts = new Map((data?.products.nodes ?? []).map((node) => [node.handle, node]));
+      for (const handle of products) {
+        const node = foundProducts.get(handle);
+        pickedCache.set(`${shop}:p:${handle}`, { at: now, value: node ? pickedProduct(node) : null });
+      }
+      const foundCollections = new Map((data?.collections.nodes ?? []).map((node) => [node.handle, node]));
+      for (const handle of collections) {
+        const node = foundCollections.get(handle);
+        if (!node) {
+          pickedCache.set(`${shop}:c:${handle}`, { at: now, value: null });
+          continue;
+        }
+        const items = node.products.nodes.map(pickedProduct);
+        // Its products are also known one by one (the demo cart adds them).
+        for (const item of items) pickedCache.set(`${shop}:p:${item.demo.handle}`, { at: now, value: item });
+        const picture = node.image ? image(node.image.url, node.title) : (items[0]?.liquid.featured_image as ReturnType<typeof image> | null) ?? null;
+        pickedCache.set(`${shop}:c:${handle}`, {
+          at: now,
+          value: {
+            handle,
+            title: node.title,
+            url: `/collections/${handle}`,
+            products_count: node.productsCount?.count ?? items.length,
+            featured_image: picture,
+            image: picture,
+            products: items.map((item) => item.liquid),
+            handles: items.map((item) => String(item.demo.handle)),
+          },
+        });
+      }
+    } catch (error) {
+      console.error(`Preview: picked products/collections not read for ${shop}`, error);
+    }
+  }
+
+  const pickedCollections = collectionHandles
+    .map((handle) => pickedCache.get(`${shop}:c:${handle}`)?.value as PickedCollection | null | undefined)
+    .filter((item): item is PickedCollection => Boolean(item));
+  const productKeys = new Set([...productHandles, ...pickedCollections.flatMap((collection) => collection.handles)]);
+  const pickedProducts = [...productKeys]
+    .map((handle) => pickedCache.get(`${shop}:p:${handle}`)?.value as PickedProduct | null | undefined)
+    .filter((item): item is PickedProduct => Boolean(item));
+  if (!pickedCollections.length && !pickedProducts.length) return context;
+  const previous = context as Context & { pickedProducts?: PickedProduct[]; collectionProducts?: Record<string, string[]> };
+  return {
+    ...context,
+    // Replaces a store collection with the same handle (that one has no product list).
+    collections: [
+      ...(context.collections as { handle?: string }[]).filter((collection) => !pickedCollections.some((picked) => picked.handle === collection.handle)),
+      ...pickedCollections,
+    ],
+    pickedProducts: [...(previous.pickedProducts ?? []), ...pickedProducts],
+    collectionProducts: { ...(previous.collectionProducts ?? {}), ...Object.fromEntries(pickedCollections.map((collection) => [collection.handle, collection.handles])) },
+  } as unknown as Context;
+}
+
 export function withPageCollection(context: Context, title: string): Context {
   return { ...context, pageCollection: { handle: title.toLowerCase().replace(/[^a-z0-9]+/g, "-"), title } } as Context;
 }
@@ -292,6 +498,39 @@ export function stageFor(id: string): Stage {
 }
 
 /** The iframe document for one section. */
+/**
+ * Previews only: a product that isn't on sale gets an example compare-at price (25% above),
+ * so a sale-only section can be seen and styled. The storefront still shows it only on
+ * products with a real compare-at price; the rest of the demo page keeps the real prices.
+ */
+/** Whether the preview's product has a real saving (compare-at above price). */
+export function productOnSale(context: Context): boolean {
+  const product = context.product as { price?: number; compare_at_price?: number | null };
+  return Number(product?.compare_at_price) > (Number(product?.price) || 0);
+}
+
+function withExampleSale(context: Context): Context {
+  type Priced = { price?: number; compare_at_price?: number | null };
+  const product = context.product as Priced & { variants?: Priced[]; selected_or_first_available_variant?: Priced };
+  const price = Number(product?.price) || 0;
+  if (!price || Number(product.compare_at_price) > price) return context;
+  const example = (value: number) => Math.round((value * 1.25) / 100) * 100;
+  const onSale = (variant: Priced) => {
+    const own = Number(variant.price) || price;
+    return Number(variant.compare_at_price) > own ? variant : { ...variant, compare_at_price: example(own) };
+  };
+  return {
+    ...context,
+    product: {
+      ...product,
+      compare_at_price: example(price),
+      compare_at_price_max: example(price),
+      variants: (product.variants ?? []).map(onSale),
+      ...(product.selected_or_first_available_variant ? { selected_or_first_available_variant: onSale(product.selected_or_first_available_variant) } : {}),
+    },
+  } as Context;
+}
+
 export async function sectionPreview(
   id: string,
   context: Context,
@@ -322,11 +561,11 @@ export async function sectionPreview(
 ) {
   try {
     const html = await previewDocument(id, {
-      context,
+      context: EXAMPLE_SALE.has(id) ? withExampleSale(context) : context,
       stage: stage ?? stageFor(id),
       page,
       highlight,
-      settings,
+      settings: withExampleValues(id, settings),
       // The widget's design (Design tab) first; custom CSS after it wins.
       css: [scopeCss(designCss(settings?.[DESIGN_KEY]), "PREVIEW"), css ?? ""].filter(Boolean).join("\n"),
       interactive,

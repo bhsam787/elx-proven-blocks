@@ -495,7 +495,15 @@ async function renderBlockHtml(handle, { settings = {}, context = sampleContext(
   // What the storefront reads from the section's metafield.
   const app = { metafields: { proven: { [`w_${code}`]: { value: { ...withHtml(handle, { s }), type: handle, css } } } } };
   const block = { id: `preview-${handle}`, type: "proven-section", shopify_attributes: "", settings: { widget_id: code } };
-  let scope = { ...context, app, block };
+  // Liquid's `collections[handle]` (picked collections are stored as handles): the list
+  // also answers by handle, like Shopify's global collections object.
+  const collections = [...(context.collections ?? [])];
+  for (const collection of collections) if (collection?.handle && !(collection.handle in collections)) collections[collection.handle] = collection;
+  // `all_products[handle]`: picked products (read from the store), the page product and the recommendations.
+  const all_products = {};
+  for (const item of [context.product, ...(context.recommendations?.products ?? [])]) if (item?.handle) all_products[item.handle] = item;
+  for (const item of context.pickedProducts ?? []) all_products[item.liquid.handle] = item.liquid;
+  let scope = { ...context, collections, all_products, app, block };
   // Like the storefront: every type sees the product's variants (pages without a product excepted).
   if (!context.noProduct && !context.product?.variants?.length) {
     scope = { ...scope, product: { ...context.product, variants: sampleVariants(context), options: [context.option?.[0] ?? "Title"], tags: [] } };
@@ -1022,6 +1030,18 @@ const PAGE_FOOT = (context) =>
 /** Static previews have no store: answer store URLs with a local 404 (same result for sections, no network request or console error). */
 const STORE_FETCH_STUB = `<script>(()=>{const f=window.fetch;window.fetch=(u,o)=>{const p=new URL(String(u&&u.url||u),location.href).pathname;return /^\\/(products|cart|recommendations|collections|search)\\b/.test(p)?Promise.resolve(new Response("{}",{status:404,headers:{"Content-Type":"application/json"}})):f(u,o)};document.addEventListener("click",e=>{const l=e.target.closest&&e.target.closest("a[href]");if(l&&!e.defaultPrevented)e.preventDefault()})})()</script>`;
 
+/**
+ * Static previews (thumbnails): store URLs answer a local 404, except the products and
+ * collections the merchant picked, so JS sections still show them.
+ */
+function staticFetchStub(context, absolute = (text) => text) {
+  const picked = context.pickedProducts ?? [];
+  if (!picked.length) return STORE_FETCH_STUB;
+  const products = Object.fromEntries(picked.map((item) => [item.demo.handle, { ...item.demo, price_min: item.liquid.price, price_max: item.liquid.price }]));
+  const data = absolute(JSON.stringify({ products, collections: context.collectionProducts ?? {} }).replace(/</g, "\\u003c"));
+  return `<script>(()=>{const D=${data};const f=window.fetch;const j=(b,s=200)=>Promise.resolve(new Response(JSON.stringify(b),{status:s,headers:{"Content-Type":"application/json"}}));window.fetch=(u,o)=>{const p=new URL(String(u&&u.url||u),location.href).pathname;let m=p.match(/^\\/products\\/([^/.?]+)(\\.js|\\.json)?$/);if(m){const x=D.products[m[1]];return x?j(m[2]===".json"?{product:x}:x):j({},404)}m=p.match(/^\\/collections\\/([^/]+)\\/products\\.json$/);if(m&&D.collections[m[1]]){const d=v=>v==null?null:(v/100).toFixed(2);return j({products:D.collections[m[1]].map(h=>D.products[h]).filter(Boolean).map(x=>({id:x.id,title:x.title,handle:x.handle,vendor:x.vendor,product_type:x.type,tags:[],variants:x.variants.map(v=>({...v,price:d(v.price),compare_at_price:d(v.compare_at_price)})),images:x.images.map(s=>({src:s}))}))})}return /^\\/(products|cart|recommendations|collections|search)\\b/.test(p)?j({},404):f(u,o)}})()</script>`;
+}
+
 /** The cart drawer of the interactive demo (filled by the demo runtime). */
 const CART_DRAWER = `<div class="demo-drawer cart-drawer" id="CartDrawer" hidden><div class="demo-drawer__scrim" data-demo-close></div><aside class="demo-drawer__panel" role="dialog" aria-modal="true" aria-label="Your cart"><div class="demo-drawer__head"><strong>Your cart</strong><button type="button" class="demo-icon" data-demo-close aria-label="Close">✕</button></div><div class="demo-drawer__lines" data-demo-drawer-lines></div><div class="demo-drawer__foot"><div class="cart__total"><span>Subtotal</span><span data-demo-subtotal></span></div><a href="/checkout" class="pdp__atc" data-demo-checkout>Check out</a><a href="/cart" class="demo-drawer__view" data-demo-close>Continue shopping</a></div></aside></div><div class="demo-toast" data-demo-toast role="status" aria-live="polite"></div>`;
 
@@ -1109,9 +1129,20 @@ export async function previewDocument(handle, { settings = {}, context: given = 
   const absolute = (text) => text.replace(/(["'(\s,])samples\//g, `$1${imgBase}`);
   body = absolute(body);
   const previewJson = absolute(data);
-  const demo = interactive ? `<script>window.PS_DEMO=${absolute(scriptJson(demoData(given)))};</script><script>${readDemoRuntime()}</script>` : STORE_FETCH_STUB;
+  const demo = interactive ? `<script>window.PS_DEMO=${absolute(scriptJson(demoData(given)))};</script><script>${readDemoRuntime()}</script>` : staticFetchStub(given, absolute);
   const theme = themeStyleCss(context.theme);
   return `<!doctype html><html lang="${esc(iso)}"><head><meta charset="utf-8"><base href="${assetBase}"><meta name="viewport" content="width=device-width,initial-scale=1">${theme.head}<style>${STAGE_CSS}${theme.css}</style><style>${assetCss}</style></head><body class="${interactive ? "is-demo" : ""}">${body}<script>window.PS_PREVIEW_DATA=${previewJson};${state ? `window.PS_PREVIEW_STATE=${scriptJson(String(state))};` : ""}</script>${demo}${context.languageMenu ? LANGUAGE_SCRIPT : ""}<script>${js}</script></body></html>`;
+}
+
+/** First of each product id (and handle): the page product wins over a picked copy. */
+function uniqueProducts(list) {
+  const seen = new Set();
+  return list.filter((item) => {
+    const keys = [`id:${item.id}`, item.handle && `h:${item.handle}`].filter(Boolean);
+    if (keys.some((key) => seen.has(key))) return false;
+    keys.forEach((key) => seen.add(key));
+    return true;
+  });
 }
 
 /** The demo store's catalog and cart for the runtime (app/preview/demo-store.js). */
@@ -1150,7 +1181,9 @@ function demoData(context) {
     currency: context.shop.currency ?? "EUR",
     locale: CURRENCY_LOCALE[context.shop.currency ?? "EUR"] ?? "en-US",
     // `extraProducts`: more products the cart must know (ELX Bundles: set items, gifts, box picks).
-    products: [main, ...recs, ...(context.extraProducts ?? []).filter((extra) => String(extra.id) !== String(main.id))],
+    products: uniqueProducts([main, ...recs, ...(context.extraProducts ?? []), ...(context.pickedProducts ?? []).map((item) => item.demo)]),
+    // Picked collections: handle → their product handles (/collections/<h>/products.json).
+    collections: context.collectionProducts ?? {},
     // Starts like the sample cart: the hoodie and a beanie.
     cart: [
       { id: selected.id, quantity: 1 },

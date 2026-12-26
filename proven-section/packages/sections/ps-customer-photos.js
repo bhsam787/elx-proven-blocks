@@ -147,7 +147,7 @@ ${open ? box() : ""}</div>`;
         ? `<a class="ps-ugc__shop" href="${esc(`${ctx.routes.products}/${p.product}`)}"><span class="ps-ugc__shop-name">${esc(s.shop_label || "Shop this")}</span><span class="ps-ugc__shop-price"></span>${RIGHT}</a>`
         : "";
       info.innerHTML = `${stars(p.stars)}${p.quote ? `<q class="ps-ugc__quote">${esc(p.quote)}</q>` : ""}${who(p, s, esc)}${link}<span class="ps-ugc__count">${at + 1} / ${photos.length}</span>`;
-      if (p.product && !PS.preview) {
+      if (p.product) {
         product(p.product).then((item) => {
           const a = info.querySelector(".ps-ugc__shop");
           if (!item || !a || photos[at] !== p) return;

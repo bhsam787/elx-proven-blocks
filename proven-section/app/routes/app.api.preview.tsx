@@ -1,6 +1,6 @@
 import type { ActionFunctionArgs, ClientActionFunctionArgs } from "react-router";
 import { authenticate } from "../shopify.server";
-import { sectionPreview, showcaseContext, storeContext, withPageCollection, withPageProduct, type Stage } from "../services/preview.server";
+import { sectionPreview, showcaseContext, storeContext, withPageCollection, withPageProduct, withPickedResources, type Stage } from "../services/preview.server";
 import { productsByIds } from "../bundles/products.server";
 import { cleanSettings, WIDGET_DEFS, type Settings } from "../widgets/registry";
 import { scopeCss } from "../css/scope";
@@ -35,8 +35,10 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   const picked = body.product ? (await productsByIds(admin, [String(body.product)]))[0] : undefined;
   if (picked) context = withPageProduct(context, picked);
   if (typeof body.collection === "string" && body.collection) context = withPageCollection(context, body.collection.slice(0, 120));
+  const settings = cleanSettings(type, body.settings ?? {});
+  if (body.source === "store") context = await withPickedResources(admin, session.shop, context, type, settings);
   const html = await sectionPreview(type, context, {
-    settings: cleanSettings(type, body.settings ?? {}),
+    settings,
     stage: body.stage,
     page: typeof body.page === "string" && body.page ? body.page : undefined,
     css: scopeCss(String(body.css ?? ""), "PREVIEW"),
