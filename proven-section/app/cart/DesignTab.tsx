@@ -252,17 +252,18 @@ export function SettingsTab({ design, change }: { design: CartDesign; change: (n
         <Toggle label="Clicking the overlay closes the drawer" checked={behavior.closeOnOverlay} onChange={(v) => set("closeOnOverlay", v)} />
       </Card>
       <Card title="Your theme's cart">
-        <Toggle label="Open the drawer after add to cart" checked={behavior.openOnAdd} onChange={(v) => set("openOnAdd", v)} />
+        {/* One choice: "Only update the cart count" is what the old "Open the drawer after add to cart" switch did when off
+            (2026-12-27). A drawer saved with the switch off shows that option. */}
         <Choice
           label="After add to cart"
-          value={behavior.addMode ?? "drawer"}
+          value={behavior.openOnAdd === false ? "none" : (behavior.addMode ?? "drawer")}
           options={[
             { value: "drawer", label: "Open the drawer" },
             { value: "popup", label: "Centred pop-up on desktop (won +11.6% in our tests)" },
             { value: "none", label: "Only update the cart count" },
           ]}
           details="Phones always use the drawer (or the bottom sheet)."
-          onChange={(v) => set("addMode", v)}
+          onChange={(v) => change({ ...design, behavior: { ...behavior, addMode: v as Behavior["addMode"], openOnAdd: true } }, "behavior:addMode")}
         />
         <Toggle
           label="Animate the total in the checkout button"

@@ -266,6 +266,9 @@ const isSet = (value: unknown) => value !== undefined && value !== "" && value !
 const ROOT_OF_VAR: Record<string, StyleKey> = { "--ps-accent": "accent", "--ps-text": "text", "--ps-muted": "muted", "--ps-line": "line" };
 /** Names for a moved Whole-section colour inside a part. */
 const MOVED_LABEL: Partial<Record<StyleKey, string>> = { bg: "Background", bc: "Border color", color: "Text color", radius: "Corner radius" };
+/** The `moved` name of a section's border switch (see the editor's BORDER_VAR). */
+const BORDER_VAR = "$border";
+const BORDER_FIELDS: StyleKey[] = ["bw", "bs", "bc"];
 
 const WEIGHTS = [
   { value: "300", label: "Light" },
@@ -325,18 +328,13 @@ const BOX_WORDS: Partial<Record<PartKind, { title: string; gap: string; padY: st
   button: { title: "Button", gap: "Space between icon and label", padY: "Button height (space above & below the label)", padX: "Button width (space beside the label)" },
   media: { title: "Frame", gap: "Space between items", padY: "Space inside, top & bottom", padX: "Space inside, left & right" },
 };
-function BoxControls({ style, set, kind, has, extra }: { style: PartStyle; set: Set; kind: PartKind; has: Has; extra?: ReactNode }) {
-  if (!extra && !(["bg", "radius", "padY", "padX", "gap", "bw", "bs", "bc", "shadow", "opacity"] as StyleKey[]).some(has)) return null;
+function BoxControls({ style, set, kind, has, extra, borderExtra, bwMin = 0 }: { style: PartStyle; set: Set; kind: PartKind; has: Has; extra?: ReactNode; borderExtra?: ReactNode; bwMin?: number }) {
+  if (!extra && !borderExtra && !(["bg", "radius", "padY", "padX", "gap", "bw", "bs", "bc", "shadow", "opacity"] as StyleKey[]).some(has)) return null;
   const words = BOX_WORDS[kind] ?? { title: "Box", gap: "Space between items inside", padY: "Space inside, top & bottom", padX: "Space inside, left & right" };
-  return (
-    <Group title={words.title} icon="layout-block">
-      {extra}
-      {has("gap") && <SliderControl label={words.gap} k="gap" value={style.gap} min={0} max={120} start={0} onChange={(v) => set("gap", v, words.gap)} />}
-      {has("bg") && <ColorControl label="Background" value={style.bg} onChange={(v) => set("bg", v, "Background")} />}
-      {has("radius") && <SliderControl label="Corner radius" k="radius" value={style.radius} min={0} max={48} start={0} onChange={(v) => set("radius", v, "Corner radius")} />}
-      {has("padY") && <SliderControl label={words.padY} k="padY" value={style.padY} min={0} max={80} start={0} onChange={(v) => set("padY", v, "Padding")} />}
-      {has("padX") && <SliderControl label={words.padX} k="padX" value={style.padX} min={0} max={80} start={0} onChange={(v) => set("padX", v, "Padding")} />}
-      {has("bw") && <SliderControl label="Border width" k="bw" value={style.bw} min={0} max={8} start={0} onChange={(v) => set("bw", v, "Border")} />}
+  const border = (
+    <>
+      {borderExtra}
+      {has("bw") && <SliderControl label="Border width" k="bw" value={style.bw} min={bwMin} max={8} start={bwMin} onChange={(v) => set("bw", v, "Border")} />}
       {has("bs") && (
         <ChoiceControl
           label="Border style"
@@ -350,6 +348,20 @@ function BoxControls({ style, set, kind, has, extra }: { style: PartStyle; set: 
         />
       )}
       {has("bc") && <ColorControl label="Border color" value={style.bc} onChange={(v) => set("bc", v, "Border color")} />}
+    </>
+  );
+  // With the section's border switch here (bwMin 1), the border fields follow it right away.
+  const switchFirst = bwMin > 0;
+  return (
+    <Group title={words.title} icon="layout-block">
+      {extra}
+      {switchFirst && border}
+      {has("gap") && <SliderControl label={words.gap} k="gap" value={style.gap} min={0} max={120} start={0} onChange={(v) => set("gap", v, words.gap)} />}
+      {has("bg") && <ColorControl label="Background" value={style.bg} onChange={(v) => set("bg", v, "Background")} />}
+      {has("radius") && <SliderControl label="Corner radius" k="radius" value={style.radius} min={0} max={48} start={0} onChange={(v) => set("radius", v, "Corner radius")} />}
+      {has("padY") && <SliderControl label={words.padY} k="padY" value={style.padY} min={0} max={80} start={0} onChange={(v) => set("padY", v, "Padding")} />}
+      {has("padX") && <SliderControl label={words.padX} k="padX" value={style.padX} min={0} max={80} start={0} onChange={(v) => set("padX", v, "Padding")} />}
+      {!switchFirst && border}
       {has("shadow") && (
         <ChoiceControl
           label="Shadow"
@@ -504,7 +516,14 @@ export function DesignPanel({
   noun = "section",
   ownStyleTitle = "Section style",
   varControls = {},
+  borderOn,
+  hideElsewhere = [],
 }: {
+  /** Parts the editor already shows or hides with its own switch ("Photos", "Total line"): no second "Hide it". */
+  hideElsewhere?: string[];
+  /** The section's border switch ("Show border"), when one sits in a part: off hides that part's border width,
+   * style and colour (the switch turns the border off; a width of 0 would be a second way to do it). */
+  borderOn?: boolean;
   /**
    * The Whole-section control for each variable a section setting sets ("--ps-bg" → Background).
    * When a variable styles one part only, this control shows in that part instead (the editor
@@ -537,7 +556,6 @@ export function DesignPanel({
 }) {
   const [showLayout, setShowLayout] = useState(false);
   const openRef = useRef<HTMLDivElement>(null);
-
   // A part picked in the preview scrolls into view here: its name under the sticky header (an open part is taller than the window).
   useEffect(() => {
     if (!selected) return;
@@ -611,8 +629,9 @@ export function DesignPanel({
   /** Root colours (Design's own) that moved into a part: no longer under Whole section. */
   const movedRoot = parts.flatMap((part) => (part.moved ?? []).map((item) => (varControls[item.name] ? undefined : ROOT_OF_VAR[item.name])).filter((key): key is StyleKey => Boolean(key)));
   /** The Whole-section controls that style this part only, for one of its groups. */
-  const movedControls = (part: DesignPart, keys: StyleKey[]) => {
-    const list = (part.moved ?? []).filter((item) => keys.includes(item.key));
+  const movedControls = (part: DesignPart, keys: StyleKey[], borderOff = false) => {
+    // With the border switched off its colour has nothing to paint: only the switch shows.
+    const list = (part.moved ?? []).filter((item) => keys.includes(item.key) && !(borderOff && item.key === "bc" && item.name !== BORDER_VAR));
     if (!list.length) return undefined;
     return (
       <>
@@ -691,14 +710,28 @@ export function DesignPanel({
                 <>
                 {groupsFor(part.kind).map((group) => {
                   const fields = partFields(part.selector, part.kind);
+                  // The section's border switch sits in this part: it alone turns the border on and off.
+                  const hasSwitch = (part.moved ?? []).some((item) => item.name === BORDER_VAR);
+                  const borderOff = hasSwitch && borderOn === false;
                   // A moved "$" setting (Show border) sits beside the part's own field; only moved colours/radius replace it.
                   const movedKeys = new Set((part.moved ?? []).filter((item) => !item.extra && !item.name.startsWith("$")).map((item) => item.key));
                   // A saved value always shows, also when the field isn't one this part normally needs.
-                  const has: Has = (key) => (fields.has(key) && !movedKeys.has(key)) || isSet(style[key]) || isSet(style.m?.[key]) || isSet(style.d?.[key]);
+                  const has: Has = (key) =>
+                    (fields.has(key) && !movedKeys.has(key) && !(borderOff && BORDER_FIELDS.includes(key)) && !(key === "hide" && hideElsewhere.includes(part.selector))) || isSet(style[key]) || isSet(style.m?.[key]) || isSet(style.d?.[key]);
                   return group === "text" ? (
                     <TextControls key={group} style={shown} set={set} has={has} title={part.kind === "text" ? "Text" : "Label"} extra={movedControls(part, ["color"])} />
                   ) : group === "box" ? (
-                    <BoxControls key={group} style={shown} set={set} kind={part.kind} has={has} extra={movedControls(part, ["bg", "bc", "radius"])} />
+                    <BoxControls
+                        key={group}
+                        style={shown}
+                        set={set}
+                        kind={part.kind}
+                        has={has}
+                        bwMin={hasSwitch ? 1 : 0}
+                        // The border switch and its colour sit with the other border fields; background and radius first.
+                        extra={movedControls(part, ["bg", "radius"])}
+                        borderExtra={movedControls(part, ["bc"], borderOff)}
+                      />
                   ) : group === "size" ? (
                     <SizeControls key={group} style={shown} set={set} has={has} />
                   ) : group === "hover" ? (

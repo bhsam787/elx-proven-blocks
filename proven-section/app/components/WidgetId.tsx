@@ -74,13 +74,25 @@ export function AddToThemeLink({
   code,
   href,
   variant = "secondary",
+  unsaved = false,
   children,
 }: {
   code: string;
   href: string;
   variant?: "primary" | "secondary";
+  /** Unsaved changes in the editor: the theme editor would show the old version, so the link waits for Save. */
+  unsaved?: boolean;
   children?: ReactNode;
 }) {
+  if (unsaved) {
+    return (
+      <span className="pv-addtheme" title="Save your changes first">
+        <s-button variant={variant} icon="external" disabled accessibilityLabel={`${typeof children === "string" ? children : "Add to theme"}: save your changes first`}>
+          {children ?? "Add to theme"}
+        </s-button>
+      </span>
+    );
+  }
   return (
     // The wrapper hears hover/focus (a Polaris button is a web component).
     <span
