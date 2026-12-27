@@ -38,6 +38,12 @@ import { contentDefs, contentScopes, fieldName, moveTranslations, restoreTransla
 import { stickyOwners, varOwners, type OwnedVar } from "../widgets/colorOwners";
 /** Section settings behind the Whole-section variables (ps-core.js sets them). */
 const VAR_SETTING: Record<string, string> = { "--ps-bg": "background_color", "--ps-radius": "corner_radius", "--ps-accent": "accent_color", "--ps-text": "text_color" };
+/** A section's border on/off switch, shown in the part it borders (`DesignPart.moved` name). */
+const BORDER_VAR = "$border";
+const BORDER_SWITCHES = ["show_border", "bordered"];
+/** Content settings the Design tab already does better: hidden while they keep their default (announcement bar's
+ * "Text size" = Design → Message → Size). */
+const DESIGN_COVERS: Record<string, string[]> = { "announcement-bar": ["text_size"] };
 import { DesignPanel, type DesignPart, type DesignScope } from "../widgets/DesignPanel";
 import { DesignPicker } from "../widgets/DesignPicker";
 import { applyTemplate, designsFor } from "../widgets/templates";
@@ -199,7 +205,17 @@ const SPLIT_KEY = "elx:editor-split";
 const SPLIT_DEFAULT = 46;
 const clampSplit = (value: number) => Math.max(30, Math.min(66, value));
 
-export default function WidgetEditor() {
+/**
+ * A fresh editor per section: React Router reuses the route component when only the id changes,
+ * and every piece of state (name, settings, parts…) kept the previous section's values, so a save
+ * could write one section's settings into another.
+ */
+export default function WidgetEditorRoute() {
+  const { widget } = useLoaderData<typeof loader>();
+  return <WidgetEditor key={widget.id} />;
+}
+
+function WidgetEditor() {
   const data = useLoaderData<typeof loader>();
   const { widget, section, defs, designs, preview, addUrl, languages, translatable, proof, level, storeUrl } = data;
   registerDefs(widget.type, defs);
@@ -618,6 +634,9 @@ export default function WidgetEditor() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [placing]);
 
+  /** The section's border switch, if it has one (moves into the bordered part). */
+  const borderId = defs.find((def) => def.type === "checkbox" && def.id && BORDER_SWITCHES.includes(def.id))?.id;
+  const hiddenIdsRef = useRef<string[]>([]);
   /** The section's parts, in page order, from the shown preview. */
   const readParts = () => {
     const frame = stageBox.current?.querySelector<HTMLIFrameElement>(".pv-devices__layer.is-on iframe[data-active]");
@@ -637,9 +656,18 @@ export default function WidgetEditor() {
     const surface = root.querySelector(".ps-surface");
     const surfacePart = surface ? (partClassOf(surface) ?? null) : null;
     const movedOf = (name: string) => {
-      const list = Object.values(owned.current.owners).filter((owner) => owner.part === name).map(({ name: variable, key }) => ({ name: variable, key }));
-      // "Show border" goes to the box it switches on: the section's surface (ps-surface), else with the border colour.
-      if (defs.some((def) => def.id === "show_border") && (surfacePart ? surfacePart === name : list.some((item) => item.name === "--ps-line"))) list.unshift({ name: "$show_border", key: "bc" });
+      let list = Object.values(owned.current.owners).filter((owner) => owner.part === name).map(({ name: variable, key }) => ({ name: variable, key }));
+      // Two section settings painting the same thing here (discount bar: "Banner colour" and "Background", which
+      // falls back to it): the part shows its own one (Background); the other (it also paints icons, rails…)
+      // stays under Whole section.
+      const dupes = list.filter((item) => list.some((other) => other !== item && other.key === item.key));
+      if (dupes.length) {
+        const keep = dupes.find((item) => item.name === "--ps-bg") ?? dupes[0];
+        list = list.filter((item) => !dupes.includes(item) || item === keep);
+      }
+      // The section's border switch ("Show border", "Frame around the table") goes to the box it switches on: the
+      // section's surface (ps-surface), else the part with the border colour. Not when the layout ignores it.
+      if (borderId && !hiddenIdsRef.current.includes(borderId) && (surfacePart ? surfacePart === name : list.some((item) => item.name === "--ps-line"))) list.unshift({ name: BORDER_VAR, key: "bc" });
       return list;
     };
     const next = uniqueLabels([...found].map(([name, count]) => {
@@ -668,6 +696,7 @@ export default function WidgetEditor() {
   const ownStyle = useMemo(() => styleDefs(defs), [defs]);
   // Options that change nothing in the picked layout are hidden (measured, app/widgets/ignoredSettings.ts).
   const hiddenIds = useMemo(() => ignoredSettings(widget.type, settings.look), [widget.type, settings.look]);
+  hiddenIdsRef.current = hiddenIds;
   const oldHide = (settings[DESIGN_KEY] as Design | undefined)?.root;
   const hideRoot = useMemo(() => {
     const ids = new Set(ownStyle.map((def) => def.id));
@@ -877,10 +906,11 @@ export default function WidgetEditor() {
   lookNow.current = settings.look;
   /** Section settings shown inside the one part they style (not under Whole section): user, 2026-12-26. */
   const movedSettings = new Set(
-    parts.flatMap((item) => (item.moved ?? []).map((moved) => (moved.name === "$show_border" ? "show_border" : VAR_SETTING[moved.name]))).filter((id): id is string => Boolean(id) && defs.some((def) => def.id === id)),
+    parts.flatMap((item) => (item.moved ?? []).map((moved) => (moved.name === BORDER_VAR ? borderId : VAR_SETTING[moved.name]))).filter((id): id is string => Boolean(id) && defs.some((def) => def.id === id)),
   );
   const settingField = (id: string, label?: string) => {
-    const def = ownStyle.find((item) => item.id === id);
+    // Style-group settings and Content-tab switches ("Border around each add-on") alike.
+    const def = defs.find((item) => item.id === id);
     return def ? (
       <FieldGrid
         defs={[label ? { ...def, label } : def]}
@@ -893,7 +923,7 @@ export default function WidgetEditor() {
     ) : null;
   };
   const movedControls: Record<string, (label: string) => ReactNode> = Object.fromEntries(
-    [...Object.entries(VAR_SETTING), ["$show_border", "show_border"]]
+    [...Object.entries(VAR_SETTING), ...(borderId ? [[BORDER_VAR, borderId]] : [])]
       .filter(([, id]) => movedSettings.has(id))
       // Named for its job in the part ("Background", "Border color"…); Show border keeps its own name.
       .map(([variable, id]) => [variable, (label: string) => settingField(id, variable.startsWith("$") ? undefined : label)]),
@@ -1050,6 +1080,7 @@ export default function WidgetEditor() {
                 onSelect={setPart}
                 onHover={setHoverPart}
                 varControls={movedControls}
+                borderOn={borderId ? (settings[borderId] === undefined ? defs.find((def) => def.id === borderId)?.default !== false : Boolean(settings[borderId])) : undefined}
                 sectionFields={
                   ownStyle.length ? (
                     <FieldGrid
@@ -1119,7 +1150,16 @@ export default function WidgetEditor() {
                   defs={defs}
                   values={settings}
                   hideStyle
-                  hideIds={hiddenIds}
+                  hideIds={[
+                    ...hiddenIds,
+                    // Moved into the part they style in the Design tab (border switches): one place each.
+                    ...movedSettings,
+                    // Done by a Design field; still shown while it holds a non-default value, so it can be reset.
+                    ...(DESIGN_COVERS[widget.type] ?? []).filter((id) => {
+                      const value = settings[id];
+                      return value === undefined || value === null || value === "" || value === defs.find((def) => def.id === id)?.default;
+                    }),
+                  ]}
                   onPlace={(request) => {
                     setPlacing(request);
                     if (stage === "bare") setStage(data.stage);

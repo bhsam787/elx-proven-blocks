@@ -130,7 +130,13 @@ function Workspace({ children, preview }: { children: ReactNode; preview: ReactN
   );
 }
 
-export default function CartEditor() {
+/** A fresh editor per drawer: React Router reuses the component when only the id changes, so all state kept the previous one's values. */
+export default function CartEditorRoute() {
+  const data = useLoaderData<typeof loader>();
+  return <CartEditor key={data.drawer.id} />;
+}
+
+function CartEditor() {
   const data = useLoaderData<typeof loader>();
   const history = useHistory<CartDesign>(data.design);
   const design = history.value;

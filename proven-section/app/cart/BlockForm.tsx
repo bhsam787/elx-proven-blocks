@@ -1075,7 +1075,8 @@ export function HeaderDesign({ header, onChange }: { header: Header; onChange: (
         <TextStyleFields value={header.subtitleStyle} showAlign={false} onChange={(v) => set("subtitleStyle", v)} />
       </Card>
       <Card title="Box" part="header">
-        <BoxFields value={header.box} onChange={(v) => set("box", v)} />
+        {/* "Line under the header" above draws that line: no second "Bottom border only" (2026-12-27). */}
+        <BoxFields value={header.box} omit={["borderBottomOnly"]} onChange={(v) => set("box", v)} />
       </Card>
     </s-stack>
   );
