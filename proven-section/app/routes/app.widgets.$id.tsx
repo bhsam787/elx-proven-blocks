@@ -905,7 +905,7 @@ export default function WidgetEditor() {
             {draft ? (
               <s-button onClick={goLive}>Make it live</s-button>
             ) : (
-              addUrl && <AddToThemeLink code={widget.code} href={addUrl} />
+              addUrl && <AddToThemeLink code={widget.code} href={addUrl} unsaved={dirty} />
             )}
             <s-button variant="primary" disabled={!dirty || saving || undefined} loading={saving || undefined} onClick={doSave} accessibilityLabel="Save (⌘S)">
               Save
@@ -1011,6 +1011,9 @@ export default function WidgetEditor() {
                 madeFor={section?.page}
                 code={widget.code}
                 themeLinks={data.themeLinks}
+                unsaved={dirty}
+                saving={saving}
+                onSave={doSave}
                 onMakeLive={draft ? goLive : undefined}
                 deviceSwitches={{
                   name: widget.name,

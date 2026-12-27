@@ -130,7 +130,14 @@ export function PlacementPanel({
   themeLinks,
   onMakeLive,
   deviceSwitches,
+  unsaved = false,
+  saving = false,
+  onSave,
 }: {
+  /** The editor has unsaved changes: the Add links wait for Save (the theme editor reads the saved section). */
+  unsaved?: boolean;
+  saving?: boolean;
+  onSave?: () => void;
   deviceSwitches: { name: string; on: string; savedOn: string; testing: string; onChange: (on: string) => void };
   code: string;
   /** The placement as last saved (what the store uses now). */
@@ -259,15 +266,31 @@ export function PlacementPanel({
           <s-stack gap="base">
             <s-paragraph color="subdued">
               One click per page: your theme editor opens on that page with the ELX block added. Paste the ID {code} into
-              it and save. Save your changes here first.
+              it and save.
             </s-paragraph>
+            {unsaved && (
+              <s-banner tone="warning" heading="Save first to add it to your theme">
+                <s-stack gap="small-200">
+                  <s-paragraph>
+                    Your theme uses the saved version of this section, so it would show the old settings. Save, then the Add buttons work.
+                  </s-paragraph>
+                  {onSave && (
+                    <div>
+                      <s-button variant="primary" loading={saving || undefined} disabled={saving || undefined} onClick={onSave}>
+                        Save
+                      </s-button>
+                    </div>
+                  )}
+                </s-stack>
+              </s-banner>
+            )}
             <ul className="pvp-pages">
               {themeLinks
                 .filter((link) => link.page === "all" || (shownPages.length ? shownPages.includes(link.page as PageType) : more || fits.has(link.page)))
                 .map((link) => (
                   <li key={link.label}>
                     <s-text>{link.label}</s-text>
-                    <AddToThemeLink code={code} href={link.url}>
+                    <AddToThemeLink code={code} href={link.url} unsaved={unsaved}>
                       Add
                     </AddToThemeLink>
                   </li>
