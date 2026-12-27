@@ -7,6 +7,7 @@ import {
   MOBILE_KEYS,
   desktopCount,
   groupsFor,
+  partFields,
   phoneCount,
   styleCount,
   type Design,
@@ -24,6 +25,8 @@ export interface DesignPart {
   kind: PartKind;
   /** How many elements it styles (e.g. 3 product rows). */
   count: number;
+  /** Whole settings shown in this part. `extra`: shown beside the part's own field (e.g. picked-state colour), not instead of it. */
+  moved?: { name: string; key: StyleKey; extra?: boolean }[];
 }
 
 const ROOT = ":root";
@@ -178,6 +181,7 @@ function SliderControl({
         max={max}
         step={step}
         muted={!set}
+        unit={unit}
         display={set || fromAll ? `${current}${unit}` : "Auto"}
         labelExtra={<RowLabel label="" set={set} device={device} onReset={() => onChange(undefined)} />}
         onValue={(next) => onChange(next)}
@@ -257,6 +261,11 @@ function Group({ title, icon, children }: { title: string; icon: string; childre
 /* ---------- Control sets ---------- */
 
 type Set = (key: StyleKey, value: StyleValue | undefined, label: string) => void;
+const isSet = (value: unknown) => value !== undefined && value !== "" && value !== false;
+/** Section colour variables the Design tab's own Whole-section colours set (when no section setting does). */
+const ROOT_OF_VAR: Record<string, StyleKey> = { "--ps-accent": "accent", "--ps-text": "text", "--ps-muted": "muted", "--ps-line": "line" };
+/** Names for a moved Whole-section colour inside a part. */
+const MOVED_LABEL: Partial<Record<StyleKey, string>> = { bg: "Background", bc: "Border color", color: "Text color", radius: "Corner radius" };
 
 const WEIGHTS = [
   { value: "300", label: "Light" },
@@ -267,113 +276,139 @@ const WEIGHTS = [
   { value: "800", label: "Extra bold" },
 ];
 
-function TextControls({ style, set }: { style: PartStyle; set: Set }) {
+type Has = (key: StyleKey) => boolean;
+const ALIGN = [
+  { value: "left", icon: "text-align-left", title: "Left" },
+  { value: "center", icon: "text-align-center", title: "Center" },
+  { value: "right", icon: "text-align-right", title: "Right" },
+];
+
+/** A group shows only when one of its fields is relevant to the part. */
+function TextControls({ style, set, has, title = "Text", extra }: { style: PartStyle; set: Set; has: Has; title?: string; extra?: ReactNode }) {
+  if (!extra && !(["font", "weight", "size", "color", "transform", "align", "ls", "lh", "italic"] as StyleKey[]).some(has)) return null;
   return (
-    <Group title="Text" icon="text">
-      <SelectControl label="Font" value={style.font} options={FONTS} onChange={(v) => set("font", v, "Font")} />
-      <SelectControl label="Weight" value={style.weight} options={WEIGHTS} onChange={(v) => set("weight", v, "Weight")} />
-      <SliderControl label="Size" k="size" value={style.size} min={9} max={72} start={16} onChange={(v) => set("size", v, "Text size")} />
-      <ColorControl label="Color" value={style.color} onChange={(v) => set("color", v, "Text color")} />
-      <ChoiceControl
-        label="Case"
-        k="transform" value={style.transform}
-        options={[
-          { value: "none", label: "Aa", title: "As typed" },
-          { value: "uppercase", label: "AA", title: "UPPERCASE" },
-          { value: "lowercase", label: "aa", title: "lowercase" },
-          { value: "capitalize", label: "Ab", title: "Capitalize Each Word" },
-        ]}
-        onChange={(v) => set("transform", v, "Letter case")}
-      />
-      <ChoiceControl
-        label="Align"
-        k="align" value={style.align}
-        options={[
-          { value: "left", icon: "text-align-left", title: "Left" },
-          { value: "center", icon: "text-align-center", title: "Center" },
-          { value: "right", icon: "text-align-right", title: "Right" },
-        ]}
-        onChange={(v) => set("align", v, "Text align")}
-      />
-      <SliderControl label="Letter spacing" k="ls" value={style.ls} min={-0.05} max={0.3} step={0.01} unit="em" start={0} onChange={(v) => set("ls", v, "Letter spacing")} />
-      <SliderControl label="Line height" k="lh" value={style.lh} min={0.9} max={2.4} step={0.05} unit="" start={1.4} onChange={(v) => set("lh", v, "Line height")} />
-      <div className="pvz-wide">
-        <SwitchControl label="Italic" value={style.italic} onChange={(v) => set("italic", v, "Italic")} />
-      </div>
+    <Group title={title} icon="text">
+      {extra}
+      {has("font") && <SelectControl label="Font" value={style.font} options={FONTS} onChange={(v) => set("font", v, "Font")} />}
+      {has("weight") && <SelectControl label="Weight" value={style.weight} options={WEIGHTS} onChange={(v) => set("weight", v, "Weight")} />}
+      {has("size") && <SliderControl label="Size" k="size" value={style.size} min={9} max={72} start={16} onChange={(v) => set("size", v, "Text size")} />}
+      {has("color") && <ColorControl label="Color" value={style.color} onChange={(v) => set("color", v, "Text color")} />}
+      {has("transform") && (
+        <ChoiceControl
+          label="Case"
+          k="transform" value={style.transform}
+          options={[
+            { value: "none", label: "Aa", title: "As typed" },
+            { value: "uppercase", label: "AA", title: "UPPERCASE" },
+            { value: "lowercase", label: "aa", title: "lowercase" },
+            { value: "capitalize", label: "Ab", title: "Capitalize Each Word" },
+          ]}
+          onChange={(v) => set("transform", v, "Letter case")}
+        />
+      )}
+      {has("align") && <ChoiceControl label="Align" k="align" value={style.align} options={ALIGN} onChange={(v) => set("align", v, "Text align")} />}
+      {has("ls") && <SliderControl label="Letter spacing" k="ls" value={style.ls} min={-0.05} max={0.3} step={0.01} unit="em" start={0} onChange={(v) => set("ls", v, "Letter spacing")} />}
+      {has("lh") && <SliderControl label="Line height" k="lh" value={style.lh} min={0.9} max={2.4} step={0.05} unit="" start={1.4} onChange={(v) => set("lh", v, "Line height")} />}
+      {has("italic") && (
+        <div className="pvz-wide">
+          <SwitchControl label="Italic" value={style.italic} onChange={(v) => set("italic", v, "Italic")} />
+        </div>
+      )}
     </Group>
   );
 }
 
-function BoxControls({ style, set, kind }: { style: PartStyle; set: Set; kind: PartKind }) {
+/** Words per part kind: a list spaces its items, a card the things inside it. */
+/* Plain spacing names (user, 2026-12-26: "padding names are very confusing"). */
+const BOX_WORDS: Partial<Record<PartKind, { title: string; gap: string; padY: string; padX: string }>> = {
+  layout: { title: "Spacing & box", gap: "Space between items", padY: "Space inside, top & bottom", padX: "Space inside, left & right" },
+  button: { title: "Button", gap: "Space between icon and label", padY: "Button height (space above & below the label)", padX: "Button width (space beside the label)" },
+  media: { title: "Frame", gap: "Space between items", padY: "Space inside, top & bottom", padX: "Space inside, left & right" },
+};
+function BoxControls({ style, set, kind, has, extra }: { style: PartStyle; set: Set; kind: PartKind; has: Has; extra?: ReactNode }) {
+  if (!extra && !(["bg", "radius", "padY", "padX", "gap", "bw", "bs", "bc", "shadow", "opacity"] as StyleKey[]).some(has)) return null;
+  const words = BOX_WORDS[kind] ?? { title: "Box", gap: "Space between items inside", padY: "Space inside, top & bottom", padX: "Space inside, left & right" };
   return (
-    <Group title={kind === "layout" ? "Spacing & box" : "Box"} icon="layout-block">
-      <ColorControl label="Background" value={style.bg} onChange={(v) => set("bg", v, "Background")} />
-      <SliderControl label="Corner radius" k="radius" value={style.radius} min={0} max={48} start={0} onChange={(v) => set("radius", v, "Corner radius")} />
-      <SliderControl label="Padding top & bottom" k="padY" value={style.padY} min={0} max={80} start={0} onChange={(v) => set("padY", v, "Padding")} />
-      <SliderControl label="Padding sides" k="padX" value={style.padX} min={0} max={80} start={0} onChange={(v) => set("padX", v, "Padding")} />
-      <SliderControl label="Gap between items" k="gap" value={style.gap} min={0} max={120} start={0} onChange={(v) => set("gap", v, "Gap")} />
-      <SliderControl label="Border width" k="bw" value={style.bw} min={0} max={8} start={0} onChange={(v) => set("bw", v, "Border")} />
-      <ChoiceControl
-        label="Border style"
-        k="bs" value={style.bs}
-        options={[
-          { value: "solid", label: "Solid" },
-          { value: "dashed", label: "Dashed" },
-          { value: "dotted", label: "Dotted" },
-        ]}
-        onChange={(v) => set("bs", v, "Border style")}
-      />
-      <ColorControl label="Border color" value={style.bc} onChange={(v) => set("bc", v, "Border color")} />
-      <ChoiceControl
-        label="Shadow"
-        k="shadow" value={style.shadow}
-        options={SHADOWS.map((shadow) => ({ value: shadow.value, label: shadow.label }))}
-        onChange={(v) => set("shadow", v, "Shadow")}
-      />
-      <SliderControl label="Opacity" k="opacity" value={style.opacity} min={0} max={100} unit="%" start={100} onChange={(v) => set("opacity", v, "Opacity")} />
+    <Group title={words.title} icon="layout-block">
+      {extra}
+      {has("gap") && <SliderControl label={words.gap} k="gap" value={style.gap} min={0} max={120} start={0} onChange={(v) => set("gap", v, words.gap)} />}
+      {has("bg") && <ColorControl label="Background" value={style.bg} onChange={(v) => set("bg", v, "Background")} />}
+      {has("radius") && <SliderControl label="Corner radius" k="radius" value={style.radius} min={0} max={48} start={0} onChange={(v) => set("radius", v, "Corner radius")} />}
+      {has("padY") && <SliderControl label={words.padY} k="padY" value={style.padY} min={0} max={80} start={0} onChange={(v) => set("padY", v, "Padding")} />}
+      {has("padX") && <SliderControl label={words.padX} k="padX" value={style.padX} min={0} max={80} start={0} onChange={(v) => set("padX", v, "Padding")} />}
+      {has("bw") && <SliderControl label="Border width" k="bw" value={style.bw} min={0} max={8} start={0} onChange={(v) => set("bw", v, "Border")} />}
+      {has("bs") && (
+        <ChoiceControl
+          label="Border style"
+          k="bs" value={style.bs}
+          options={[
+            { value: "solid", label: "Solid" },
+            { value: "dashed", label: "Dashed" },
+            { value: "dotted", label: "Dotted" },
+          ]}
+          onChange={(v) => set("bs", v, "Border style")}
+        />
+      )}
+      {has("bc") && <ColorControl label="Border color" value={style.bc} onChange={(v) => set("bc", v, "Border color")} />}
+      {has("shadow") && (
+        <ChoiceControl
+          label="Shadow"
+          k="shadow" value={style.shadow}
+          options={SHADOWS.map((shadow) => ({ value: shadow.value, label: shadow.label }))}
+          onChange={(v) => set("shadow", v, "Shadow")}
+        />
+      )}
+      {has("opacity") && <SliderControl label="Opacity" k="opacity" value={style.opacity} min={0} max={100} unit="%" start={100} onChange={(v) => set("opacity", v, "Opacity")} />}
     </Group>
   );
 }
 
-function SizeControls({ style, set }: { style: PartStyle; set: Set }) {
+function SizeControls({ style, set, has }: { style: PartStyle; set: Set; has: Has }) {
+  if (!(["w", "h", "fit", "color"] as StyleKey[]).some(has)) return null;
   return (
     <Group title="Size & color" icon="image">
-      <SliderControl label="Width" k="w" value={style.w} min={8} max={640} start={48} onChange={(v) => set("w", v, "Width")} />
-      <SliderControl label="Height" k="h" value={style.h} min={8} max={640} start={48} onChange={(v) => set("h", v, "Height")} />
-      <ChoiceControl
-        label="Image fit"
-        k="fit" value={style.fit}
-        options={[
-          { value: "cover", label: "Fill" },
-          { value: "contain", label: "Fit" },
-        ]}
-        onChange={(v) => set("fit", v, "Image fit")}
-      />
-      <ColorControl label="Icon color" value={style.color} onChange={(v) => set("color", v, "Icon color")} />
+      {has("w") && <SliderControl label="Width" k="w" value={style.w} min={8} max={640} start={48} onChange={(v) => set("w", v, "Width")} />}
+      {has("h") && <SliderControl label="Height" k="h" value={style.h} min={8} max={640} start={48} onChange={(v) => set("h", v, "Height")} />}
+      {has("fit") && (
+        <ChoiceControl
+          label="Image fit"
+          k="fit" value={style.fit}
+          options={[
+            { value: "cover", label: "Fill" },
+            { value: "contain", label: "Fit" },
+          ]}
+          onChange={(v) => set("fit", v, "Image fit")}
+        />
+      )}
+      {has("color") && <ColorControl label="Icon color" value={style.color} onChange={(v) => set("color", v, "Icon color")} />}
     </Group>
   );
 }
 
-function HoverControls({ style, set }: { style: PartStyle; set: Set }) {
+function HoverControls({ style, set, has }: { style: PartStyle; set: Set; has: Has }) {
+  if (!(["hoverBg", "hoverColor", "hoverBc", "hoverLift"] as StyleKey[]).some(has)) return null;
   return (
     <Group title="On hover" icon="cursor">
-      <ColorControl label="Background" value={style.hoverBg} onChange={(v) => set("hoverBg", v, "Hover background")} />
-      <ColorControl label="Text color" value={style.hoverColor} onChange={(v) => set("hoverColor", v, "Hover text")} />
-      <ColorControl label="Border color" value={style.hoverBc} onChange={(v) => set("hoverBc", v, "Hover border")} />
-      <div className="pvz-wide">
-        <SwitchControl label="Lift a little" value={style.hoverLift} onChange={(v) => set("hoverLift", v, "Hover lift")} />
-      </div>
+      {has("hoverBg") && <ColorControl label="Background" value={style.hoverBg} onChange={(v) => set("hoverBg", v, "Hover background")} />}
+      {has("hoverColor") && <ColorControl label="Text color" value={style.hoverColor} onChange={(v) => set("hoverColor", v, "Hover text")} />}
+      {has("hoverBc") && <ColorControl label="Border color" value={style.hoverBc} onChange={(v) => set("hoverBc", v, "Hover border")} />}
+      {has("hoverLift") && (
+        <div className="pvz-wide">
+          <SwitchControl label="Lift a little" value={style.hoverLift} onChange={(v) => set("hoverLift", v, "Hover lift")} />
+        </div>
+      )}
     </Group>
   );
 }
 
-function ShowControls({ style, set }: { style: PartStyle; set: Set }) {
+function ShowControls({ style, set, has }: { style: PartStyle; set: Set; has: Has }) {
+  if (!(["hide", "hideMobile", "hideDesktop"] as StyleKey[]).some(has)) return null;
   return (
     <Group title="Visibility" icon="view">
       <div className="pvz-wide pvz-switches">
-        <SwitchControl label="Hide it" value={style.hide} onChange={(v) => set("hide", v, "Hidden")} />
-        <SwitchControl label="Hide on phones" value={style.hideMobile} onChange={(v) => set("hideMobile", v, "Hidden on phones")} />
-        <SwitchControl label="Hide on desktop" value={style.hideDesktop} onChange={(v) => set("hideDesktop", v, "Hidden on desktop")} />
+        {has("hide") && <SwitchControl label="Hide it" value={style.hide} onChange={(v) => set("hide", v, "Hidden")} />}
+        {has("hideMobile") && <SwitchControl label="Hide on phones" value={style.hideMobile} onChange={(v) => set("hideMobile", v, "Hidden on phones")} />}
+        {has("hideDesktop") && <SwitchControl label="Hide on desktop" value={style.hideDesktop} onChange={(v) => set("hideDesktop", v, "Hidden on desktop")} />}
       </div>
     </Group>
   );
@@ -409,9 +444,10 @@ function SectionControls({ style, set, hide }: { style: PartStyle; set: Set; hid
       <Group title="Spacing & size" icon="measurement-size">
         {!hide.has("mt") && <SliderControl label="Space above" k="mt" value={style.mt} min={0} max={120} start={0} onChange={(v) => set("mt", v, "Space above")} />}
         {!hide.has("mb") && <SliderControl label="Space below" k="mb" value={style.mb} min={0} max={120} start={0} onChange={(v) => set("mb", v, "Space below")} />}
-        <SliderControl label="Padding top & bottom" k="padY" value={style.padY} min={0} max={120} start={0} onChange={(v) => set("padY", v, "Section padding")} />
-        <SliderControl label="Padding sides" k="padX" value={style.padX} min={0} max={120} start={0} onChange={(v) => set("padX", v, "Section padding")} />
-        <SliderControl label="Space between items" k="itemGap" value={style.itemGap} min={0} max={120} start={16} onChange={(v) => set("itemGap", v, "Space between items")} />
+        <SliderControl label="Space inside, top & bottom" k="padY" value={style.padY} min={0} max={120} start={0} onChange={(v) => set("padY", v, "Section padding")} />
+        <SliderControl label="Space inside, left & right" k="padX" value={style.padX} min={0} max={120} start={0} onChange={(v) => set("padX", v, "Section padding")} />
+        {/* "Space between items" is set on the section's list part (user, 2026-12-26: this one didn't work); kept only to reset an old value. */}
+        {style.itemGap !== undefined && <SliderControl label="Space between items (old, use the list part)" k="itemGap" value={style.itemGap} min={0} max={120} start={16} onChange={(v) => set("itemGap", v, "Space between items")} />}
         <SliderControl label="Max width" k="maxw" value={style.maxw} min={240} max={1600} step={10} start={1200} onChange={(v) => set("maxw", v, "Max width")} />
         <ChoiceControl
           label="Position"
@@ -467,7 +503,15 @@ export function DesignPanel({
   onScope,
   noun = "section",
   ownStyleTitle = "Section style",
+  varControls = {},
 }: {
+  /**
+   * The Whole-section control for each variable a section setting sets ("--ps-bg" → Background).
+   * When a variable styles one part only, this control shows in that part instead (the editor
+   * leaves it out of `sectionFields`); Design's own colours (accent, text, muted, line) move too.
+   */
+  /** Whole settings that can move into a part; called with the name it has there ("Border color" for an accent that paints a border). */
+  varControls?: Record<string, (label: string) => ReactNode>;
   /** What the panel styles, in plain words ("section", "bundle"). */
   noun?: string;
   /** Title of the `sectionFields` group under "Whole …". */
@@ -564,6 +608,25 @@ export function DesignPanel({
   const onPhone = all.reduce((sum, style) => sum + phoneCount(style), 0);
   const onDesktop = all.reduce((sum, style) => sum + desktopCount(style), 0);
 
+  /** Root colours (Design's own) that moved into a part: no longer under Whole section. */
+  const movedRoot = parts.flatMap((part) => (part.moved ?? []).map((item) => (varControls[item.name] ? undefined : ROOT_OF_VAR[item.name])).filter((key): key is StyleKey => Boolean(key)));
+  /** The Whole-section controls that style this part only, for one of its groups. */
+  const movedControls = (part: DesignPart, keys: StyleKey[]) => {
+    const list = (part.moved ?? []).filter((item) => keys.includes(item.key));
+    if (!list.length) return undefined;
+    return (
+      <>
+        {list.map((item) => {
+          if (varControls[item.name]) return <div key={item.name} className="pvz-wide pvz-moved">{varControls[item.name](MOVED_LABEL[item.key] ?? "Color")}</div>;
+          const rootKey = ROOT_OF_VAR[item.name];
+          if (!rootKey || hideRoot.includes(rootKey)) return null;
+          const label = MOVED_LABEL[item.key] ?? "Color";
+          // Saved on the whole section, but named after this part (ELX says "Benefit card · Border color").
+          return <ColorControl key={item.name} label={label} value={design.root?.[rootKey]} onChange={(v) => update(ROOT, part.label)(rootKey, v, label)} />;
+        })}
+      </>
+    );
+  };
   const item = (part: DesignPart) => {
     const isOpen = selected === part.selector;
     const style = styleOf(part.selector);
@@ -622,22 +685,29 @@ export function DesignPanel({
                       {sectionFields}
                     </div>
                   )}
-                  <SectionControls style={shown} set={set} hide={new Set(hideRoot)} />
+                  <SectionControls style={shown} set={set} hide={new Set([...hideRoot, ...movedRoot])} />
                 </>
               ) : (
-                groupsFor(part.kind).map((group) =>
-                  group === "text" ? (
-                    <TextControls key={group} style={shown} set={set} />
+                <>
+                {groupsFor(part.kind).map((group) => {
+                  const fields = partFields(part.selector, part.kind);
+                  // A moved "$" setting (Show border) sits beside the part's own field; only moved colours/radius replace it.
+                  const movedKeys = new Set((part.moved ?? []).filter((item) => !item.extra && !item.name.startsWith("$")).map((item) => item.key));
+                  // A saved value always shows, also when the field isn't one this part normally needs.
+                  const has: Has = (key) => (fields.has(key) && !movedKeys.has(key)) || isSet(style[key]) || isSet(style.m?.[key]) || isSet(style.d?.[key]);
+                  return group === "text" ? (
+                    <TextControls key={group} style={shown} set={set} has={has} title={part.kind === "text" ? "Text" : "Label"} extra={movedControls(part, ["color"])} />
                   ) : group === "box" ? (
-                    <BoxControls key={group} style={shown} set={set} kind={part.kind} />
+                    <BoxControls key={group} style={shown} set={set} kind={part.kind} has={has} extra={movedControls(part, ["bg", "bc", "radius"])} />
                   ) : group === "size" ? (
-                    <SizeControls key={group} style={shown} set={set} />
+                    <SizeControls key={group} style={shown} set={set} has={has} />
                   ) : group === "hover" ? (
-                    <HoverControls key={group} style={shown} set={set} />
+                    <HoverControls key={group} style={shown} set={set} has={has} />
                   ) : (
-                    <ShowControls key={group} style={shown} set={set} />
-                  ),
-                )
+                    <ShowControls key={group} style={shown} set={set} has={has} />
+                  );
+                })}
+                </>
               )}
               {count > 0 && (
                 <s-box>

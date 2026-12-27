@@ -1111,6 +1111,124 @@
   background: #29845a;
   pointer-events: none;
 }
+
+/* ---------- Design A "Tidy two columns" (user, 2026-12-26: "very cluttered, make it simple") ----------
+   Two-line header (name, one quiet meta line) | actions; one white settings card with plain tabs;
+   one row of preview controls. */
+.pve-top {
+  padding: 14px 18px;
+}
+.pve-head__main {
+  gap: 6px;
+}
+.pve-head__name {
+  max-width: 360px;
+}
+.pve-head__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+  color: #616161;
+  font-size: 13px;
+}
+.pve-head__id {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.pve-top__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.pve-top__sep {
+  width: 1px;
+  height: 20px;
+  margin-inline: 4px;
+  background: #e3e3e3;
+}
+.pve-top__dirty {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 2px;
+  color: #8a6116;
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.pve-top__dirty::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e5a000;
+}
+/* Settings: one card (an s-section, so the cards inside render flat), plain tabs on top. */
+.pve-panel {
+  gap: 0;
+}
+.pve-tabs.is-plain {
+  border: 0;
+  border-bottom: 1px solid #e3e3e3;
+  border-radius: 0;
+}
+.pve-tabs.is-plain .pve-tabs__list {
+  border-bottom: 0;
+}
+.pve-tabs.is-plain .pve-tabs__tab {
+  min-height: 44px;
+  padding: 12px 10px 10px;
+}
+.pve-panel__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+  padding: 16px;
+}
+/* Preview: white card, controls in one row on top. */
+.pve-preview {
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+}
+.pve-bar {
+  flex-wrap: nowrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #ebebeb;
+}
+.pve-bar__gap {
+  flex: 1;
+}
+.pve-bar__select,
+.pve-bar .pve-preview__source {
+  width: auto;
+  min-width: 130px;
+  max-width: 190px;
+}
+.pve-preview > :not(.pve-bar) {
+  margin-inline: 12px;
+}
+.pve-preview__view {
+  background: #f7f7f7;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.pve-viewpop {
+  display: grid;
+  gap: 12px;
+  width: 280px;
+  padding: 14px;
+}
+.pve-preview__foot:not(:has(*:not(:empty))) {
+  display: none;
+}
 /* Custom data rule: one line per field (values: or; lines: and), products per line. */
 .pvpe__line { display: grid; gap: 8px; container-type: inline-size; }
 /* Narrow panels: the value goes under the field, the same way on every line. */

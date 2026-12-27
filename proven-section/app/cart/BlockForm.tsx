@@ -28,6 +28,7 @@ import {
   Slider,
   Text,
   TextStyleFields,
+  type BoxKey,
   Toggle,
 } from "./fields";
 
@@ -740,22 +741,11 @@ export function BlockContent({ block, currency, onChange }: { block: Block; curr
               onChange={(v) => set("action", v)}
             />
             {block.action === "link" && <Text label="Link" value={block.link} placeholder="/collections/all" onChange={(v) => set("link", v || undefined)} />}
-            <Choice
-              label="Style"
-              value={block.variant}
-              options={[
-                { value: "filled", label: "Filled" },
-                { value: "outline", label: "Outline" },
-                { value: "text", label: "Text" },
-              ]}
-              onChange={(v) => set("variant", v)}
-            />
           </>
         );
       case "spacer":
         return <Slider label="Height" value={block.height} min={0} max={96} onChange={(v) => set("height", v)} />;
-      case "divider":
-        return <Slider label="Thickness" value={block.thickness} min={1} max={6} onChange={(v) => set("thickness", v)} />;
+      // The divider's thickness is in Design, with its colour (user, 2026-12-26: one thing in one place).
       case "canvas":
         return (
           <>
@@ -775,9 +765,11 @@ export function BlockContent({ block, currency, onChange }: { block: Block; curr
         </s-banner>
       )}
       {block.type === "upsell" && (block.layout === "carousel" || block.limit > 1) && <Note tone="warning">{UPSELL_WARNING}</Note>}
-      <Card title="Content" part={block.id}>
-        {fields}
-      </Card>
+      {fields && (
+        <Card title="Content" part={block.id}>
+          {fields}
+        </Card>
+      )}
       <Card title="Layer">
         <Text label="Name in the list (only you see it)" value={str("name")} placeholder="" onChange={(v) => set("name", v.trim() ? v : undefined)} />
         <VisibilityFields value={block.visibility} currency={currency} onChange={(v) => set("visibility", v)} />
@@ -851,13 +843,16 @@ const TEXT_SLOTS: Partial<Record<Block["type"], [string, string][]>> = {
 };
 
 /** Color fields a block has: [field, label]. */
+/** Blocks with nothing to design (a spacer is only its height, in Customize): no Design popup. */
+export const NO_DESIGN = new Set<Block["type"]>(["spacer"]);
+
 const COLOR_SLOTS: Partial<Record<Block["type"], [string, string][]>> = {
   rewards: [
     ["barColor", "Bar fill"],
     ["trackColor", "Bar track"],
   ],
   gift: [
-    ["buttonColor", "Button"],
+    ["buttonColor", "Button colour"],
     ["buttonText", "Button text"],
   ],
   items: [
@@ -866,27 +861,49 @@ const COLOR_SLOTS: Partial<Record<Block["type"], [string, string][]>> = {
   ],
   upsell: [
     ["cardBackground", "Card background"],
-    ["buttonColor", "Button"],
+    ["buttonColor", "Button colour"],
     ["buttonText", "Button text"],
   ],
   addon: [["accent", "Switch / button"]],
   discount: [
-    ["buttonColor", "Button"],
+    ["buttonColor", "Button colour"],
     ["buttonText", "Button text"],
   ],
   savings: [["amountColor", "Amount"]],
   checkout: [
-    ["background", "Button"],
+    ["background", "Button colour"],
     ["color", "Button text"],
   ],
   trust: [["iconColor", "Icons"]],
   button: [
-    ["background", "Button"],
+    ["background", "Button colour"],
     ["color", "Label"],
   ],
   divider: [["color", "Line"]],
   canvas: [["background", "Background"]],
 };
+
+/**
+ * Box fields that repeat a block's Look card or do nothing for it (user, 2026-12-26:
+ * only relevant fields, nothing twice). "all" = no Box card.
+ */
+const BOX_OMIT: Partial<Record<Block["type"], BoxKey[] | "all">> = {
+  spacer: "all", // its height is the whole block
+  divider: ["background", "gradient", "padding", "radius", "borderWidth", "borderColor", "shadow", "borderBottomOnly"], // a line: only the space around it
+  checkout: ["radius"], // Look → Corner radius rounds the button itself
+  canvas: ["background"], // Look → Background
+  button: ["background", "gradient"], // Look → Button colours the button; a box colour would only fill the strip behind it
+};
+/**
+ * Colour slots that repeat a text card's own Color (the button's text colour): the colour
+ * sits with the rest of that text's styling, not in the Look card (user, 2026-12-26).
+ */
+const COLOR_IN_TEXT: Partial<Record<Block["type"], string[]>> = {
+  checkout: ["color"],
+  button: ["color"],
+};
+/** What the Look card is about, when it's one thing. */
+const LOOK_TITLE: Partial<Record<Block["type"], string>> = { checkout: "Button", button: "Button" };
 
 export function BlockDesign({ block, onChange }: { block: Block; onChange: (block: Block) => void }) {
   const b = block as unknown as Any;
@@ -896,7 +913,8 @@ export function BlockDesign({ block, onChange }: { block: Block; onChange: (bloc
     onChange(copy as unknown as Block);
   };
   const texts = TEXT_SLOTS[block.type] ?? [];
-  const colors = COLOR_SLOTS[block.type] ?? [];
+  // A colour that lives in a text card shows here only while it still has a value (so it can be cleared).
+  const colors = (COLOR_SLOTS[block.type] ?? []).filter(([key]) => !COLOR_IN_TEXT[block.type]?.includes(key) || b[key] !== undefined);
 
   const specific = (() => {
     switch (block.type) {
@@ -947,10 +965,22 @@ export function BlockDesign({ block, onChange }: { block: Block; onChange: (bloc
             <Toggle label="Grayscale" checked={block.grayscale} onChange={(v) => set("grayscale", v)} />
           </>
         );
-      case "spacer":
-        return <Slider label="Height" value={block.height} min={0} max={96} onChange={(v) => set("height", v)} />;
       case "divider":
         return <Slider label="Thickness" value={block.thickness} min={1} max={6} onChange={(v) => set("thickness", v)} />;
+      case "button":
+        // Filled / outline / text sits with the button's colours.
+        return (
+          <Choice
+            label="Style"
+            value={block.variant}
+            options={[
+              { value: "filled", label: "Filled" },
+              { value: "outline", label: "Outline" },
+              { value: "text", label: "Text" },
+            ]}
+            onChange={(v) => set("variant", v)}
+          />
+        );
       default:
         return null;
     }
@@ -959,7 +989,7 @@ export function BlockDesign({ block, onChange }: { block: Block; onChange: (bloc
   return (
     <s-stack gap="base">
       {(specific || colors.length > 0) && (
-        <Card title="Look" part={block.id}>
+        <Card title={LOOK_TITLE[block.type] ?? "Look"} part={block.id}>
           {specific}
           {colors.length > 0 && (
             <div className="pvc-colors">
@@ -975,9 +1005,11 @@ export function BlockDesign({ block, onChange }: { block: Block; onChange: (bloc
           <TextStyleFields value={b[key] as TextStyle | undefined} onChange={(v) => set(key, v)} />
         </Card>
       ))}
-      <Card title="Box" part={block.id}>
-        <BoxFields value={block.box} onChange={(v) => set("box", v)} />
-      </Card>
+      {(BOX_OMIT[block.type] !== "all" || block.box) && (
+        <Card title={block.type === "divider" ? "Space around" : "Box"} part={block.id}>
+          <BoxFields value={block.box} omit={BOX_OMIT[block.type] === "all" ? [] : (BOX_OMIT[block.type] as BoxKey[] | undefined)} onChange={(v) => set("box", v)} />
+        </Card>
+      )}
     </s-stack>
   );
 }

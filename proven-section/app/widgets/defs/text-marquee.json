@@ -1267,7 +1267,7 @@
     {
       "type": "range",
       "id": "band_padding",
-      "label": "Band height (padding)",
+      "label": "Band height (space above & below the text)",
       "min": 0,
       "max": 48,
       "step": 2,

@@ -255,19 +255,53 @@ export function uniqueLabels<T extends { selector: string; label: string }>(part
   });
 }
 
-/** Which control groups a part shows. */
+/**
+ * The fields that make sense for a part (user, 2026-12-26: "always keep relevant
+ * customization fields", nothing twice): text parts get text styling only, buttons
+ * text + button box + hover, photos and icons size + frame, cards their box (badges
+ * and fields also their text: the text sits in them), lists the spacing around and
+ * between their items. The editor still shows a field that already has a value.
+ */
+const SHOW_KEYS: StyleKey[] = ["hide", "hideMobile", "hideDesktop"];
+const BORDER_KEYS: StyleKey[] = ["bw", "bs", "bc"];
+const TEXT_KEYS: StyleKey[] = ["font", "weight", "size", "color", "transform", "align", "ls", "lh", "italic"];
+const LABEL_KEYS: StyleKey[] = ["font", "weight", "size", "color", "transform", "ls"];
+/** Boxes whose text sits right in them (no text part of their own). */
+const BOX_WITH_TEXT = new Set("badge tag field input select cell".split(" "));
+export function partFields(selector: string, kind: PartKind): Set<StyleKey> {
+  const words = selector.replace(/^\.[a-z0-9-]+?__/, "").split("-");
+  const keys: StyleKey[] = (() => {
+    switch (kind) {
+      case "text":
+        return [...TEXT_KEYS, ...SHOW_KEYS];
+      case "button":
+        return [...LABEL_KEYS, "bg", "radius", "padY", "padX", ...BORDER_KEYS, "shadow", "hoverBg", "hoverColor", "hoverBc", "hoverLift", ...SHOW_KEYS];
+      case "media":
+        return ["w", "h", "fit", "color", "bg", "radius", ...BORDER_KEYS, "shadow", "opacity", ...SHOW_KEYS];
+      case "layout":
+        return ["gap", "padY", "padX", "bg", "radius", ...BORDER_KEYS, ...SHOW_KEYS];
+      default:
+        return [
+          "bg", "radius", "padY", "padX", "gap", ...BORDER_KEYS, "shadow",
+          ...(words.some((word) => BOX_WITH_TEXT.has(word)) ? LABEL_KEYS : []),
+          ...SHOW_KEYS,
+        ];
+    }
+  })();
+  return new Set(keys);
+}
+
+/** The order of a part's control groups; `partFields` decides which fields (and so groups) show. */
 export function groupsFor(kind: PartKind): ("text" | "box" | "size" | "hover" | "show")[] {
   switch (kind) {
     case "text":
-      return ["text", "box", "show"];
+      return ["text", "box", "hover", "show"];
     case "button":
       return ["text", "box", "hover", "show"];
     case "media":
-      return ["size", "box", "show"];
-    case "layout":
-      return ["box", "show"];
+      return ["size", "box", "hover", "show"];
     default:
-      return ["box", "text", "show"];
+      return ["box", "text", "hover", "show"];
   }
 }
 

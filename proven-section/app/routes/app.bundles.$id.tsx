@@ -1,3 +1,4 @@
+import { stickyOwners, varOwners, type OwnedVar } from "../widgets/colorOwners";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs, ShouldRevalidateFunction } from "react-router";
 import { useFetcher, useLoaderData, useRevalidator, useSearchParams } from "react-router";
@@ -152,7 +153,8 @@ const LAYOUT_SAMPLE = defaultBundle("tiers");
 
 /** Select mode and the Design tab's outlines, inside the preview (page or shadow root). */
 const DZ_STYLE = `[data-pv-dz-hover]{outline:2px solid #005bd3!important;outline-offset:2px!important}
-[data-pv-dz-sel]{outline:2px dashed #005bd3!important;outline-offset:2px!important}
+[data-pv-dz-sel]{outline-style:solid!important;outline-width:2px!important;outline-offset:2px!important;outline-color:transparent;animation:pv-dz-glow 1.4s ease-out}
+@keyframes pv-dz-glow{0%,30%{outline-color:#005bd3}100%{outline-color:transparent}}
 [data-pv-dz-picking],[data-pv-dz-picking] *{cursor:crosshair!important}`;
 
 const STATUS: Record<string, { label: string; tone?: "success" | "warning" | "info" }> = {
@@ -464,6 +466,10 @@ export default function BundleEditor() {
 
   // ---- Design tab: parts from the preview, live styles, Select mode (like the section editor) ----
   const [parts, setParts] = useState<DesignPart[]>([]);
+  /** Which part each Whole-bundle colour styles on its own; kept while editing one layout. */
+  const owned = useRef<{ layout: string; owners: Record<string, OwnedVar> }>({ layout: "", owners: {} });
+  const layoutNow = useRef("");
+  layoutNow.current = `${bundle.kind}:${bundle.design?.layout ?? ""}`;
   const [part, setPart] = useState<string | null>(null);
   const [hoverPart, setHoverPart] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
@@ -566,7 +572,20 @@ export default function BundleEditor() {
       const name = bundlePartClass(element);
       if (name) found.set(name, (found.get(name) ?? 0) + 1);
     });
-    const next = [...found].map(([name, count]) => ({ selector: `.${name}`, ...bundlePartInfo(`.${name}`), count }));
+    // The colours Whole bundle edits (text, background, cards, picked card, lines, accent).
+    if (owned.current.layout !== layoutNow.current) owned.current = { layout: layoutNow.current, owners: {} };
+    owned.current.owners = stickyOwners(
+      owned.current.owners,
+      varOwners(root as HTMLElement, bundlePartClass, ["--elx-text", "--elx-bg", "--elx-card", "--elx-sel", "--elx-line", "--elx-accent", "--elx-r"]),
+      new Set(found.keys()),
+    );
+    const movedOf = (name: string) => Object.values(owned.current.owners).filter((owner) => owner.part === name)
+      // The picked-card colour sits beside the card's own Background (that one is the unpicked card).
+      .map(({ name: variable, key }) => ({ name: variable, key, ...(variable === "--elx-sel" ? { extra: true } : {}) }));
+    const next = [...found].map(([name, count]) => {
+      const moved = movedOf(name);
+      return { selector: `.${name}`, ...bundlePartInfo(`.${name}`), count, ...(moved.length ? { moved } : {}) };
+    });
     setParts((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
   };
   useEffect(() => {

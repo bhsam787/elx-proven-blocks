@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { startTransition, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 /* ---------- Polaris fields, wired for React 18 ----------
  * React 18 writes props on custom elements as attributes, and Polaris maps the
@@ -297,7 +297,22 @@ export function RangeField({
   onValue: (value: number) => void;
   labelExtra?: ReactNode;
 }) {
-  const fill = muted ? 0 : ((value - min) / (max - min || 1)) * 100;
+  /*
+   * Smooth dragging (user, 2026-12-26: "not smoothly draggable"): every step used to
+   * re-render the whole editor and its preview first (~60 ms), so the knob lagged.
+   * Now the knob follows the pointer at once (local value) and the editor's update
+   * runs as a transition, which React interrupts for the next pointer move. The local
+   * value is dropped together with the last update, so the knob never jumps back.
+   */
+  const [local, setLocal] = useState<number | null>(null);
+  const shown = local ?? value;
+  const release = () => startTransition(() => setLocal(null));
+  const change = (next: number) => {
+    setLocal(next);
+    startTransition(() => onValue(next));
+  };
+  const fill = muted && local === null ? 0 : ((shown - min) / (max - min || 1)) * 100;
+  const text = local === null ? (display ?? `${value}${unit}`) : display && /-?\d/.test(display) ? display.replace(/-?\d+(\.\d+)?/, String(local)) : `${local}${unit}`;
   return (
     <div className="pve-range">
       <div className="pve-range__top">
@@ -305,7 +320,7 @@ export function RangeField({
           <s-text>{label}</s-text>
           {labelExtra}
         </span>
-        <s-text color={muted ? "subdued" : "base"}>{display ?? `${value}${unit}`}</s-text>
+        <s-text color={muted && local === null ? "subdued" : "base"}>{text}</s-text>
       </div>
       <input
         className="pve-range__input"
@@ -313,10 +328,13 @@ export function RangeField({
         min={min}
         max={max}
         step={step}
-        value={value}
+        value={shown}
         aria-label={label}
         style={{ ["--fill" as string]: `${fill}%` }}
-        onChange={(event) => onValue(Number(event.target.value))}
+        onChange={(event) => change(Number(event.target.value))}
+        onPointerUp={release}
+        onKeyUp={release}
+        onBlur={release}
       />
       {details && <s-text color="subdued">{details}</s-text>}
     </div>

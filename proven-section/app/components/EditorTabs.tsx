@@ -19,7 +19,10 @@ export function EditorTabs({
   value,
   tabs,
   onValue,
+  plain = false,
 }: {
+  /** Text-only tabs without the hint line (section editor, design A: the hint is the tab's tooltip). */
+  plain?: boolean;
   label: string;
   value: string;
   tabs: EditorTab[];
@@ -42,7 +45,7 @@ export function EditorTabs({
     requestAnimationFrame(() => list.current?.querySelectorAll<HTMLButtonElement>("[role=tab]")[to]?.focus());
   };
   return (
-    <div className="pve-tabs">
+    <div className={`pve-tabs${plain ? " is-plain" : ""}`}>
       <div className="pve-tabs__grid">
         <div className="pve-tabs__list" role="tablist" aria-label={label} ref={list}>
           {tabs.map((tab) => {
@@ -60,15 +63,15 @@ export function EditorTabs({
                 onClick={() => onValue(tab.value)}
                 onKeyDown={onKey}
               >
-                <s-icon type={tab.icon as never} />
+                {!plain && <s-icon type={tab.icon as never} />}
                 <span>{tab.label}</span>
               </button>
             );
           })}
         </div>
-        <p className="pve-tabs__hint" aria-live="polite">
+        {!plain && <p className="pve-tabs__hint" aria-live="polite">
           <b>{current.label}:</b> {current.hint}
-        </p>
+        </p>}
       </div>
     </div>
   );

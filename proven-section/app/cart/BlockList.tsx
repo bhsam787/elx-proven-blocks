@@ -25,6 +25,7 @@ import {
 import { SortableContext, sortableKeyboardCoordinates, useSortable, type SortingStrategy } from "@dnd-kit/sortable";
 import type { Block, CartDesign, Zone } from "../../packages/cart-core/src/types";
 import { BlockPicker, type PickerStore } from "./BlockPicker";
+import { NO_DESIGN } from "./BlockForm";
 import {
   BLOCK_META,
   blockName,
@@ -185,9 +186,11 @@ function Row({
             <s-button icon="edit" onClick={() => list.onCustomize(block.id)} accessibilityLabel={`Customize ${name}`}>
               Customize
             </s-button>
-            <s-button icon="paint-brush-flat" onClick={() => list.onDesign(block.id)} accessibilityLabel={`Design ${name}`}>
-              Design
-            </s-button>
+            {!NO_DESIGN.has(block.type) && (
+              <s-button icon="paint-brush-flat" onClick={() => list.onDesign(block.id)} accessibilityLabel={`Design ${name}`}>
+                Design
+              </s-button>
+            )}
           </>
         )}
         <s-button variant="tertiary" icon="menu-horizontal" commandFor={`pvc-more-${block.id}`} accessibilityLabel={`More actions for ${name}`} />

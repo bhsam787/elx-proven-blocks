@@ -111,8 +111,8 @@ export function DesignPicker({
           Reset to proven defaults
         </s-button>
       )}
-      <s-button slot="secondary-actions" variant="tertiary" icon="maximize" commandFor={modalId} command="--show">
-        Browse layouts
+      <s-button slot="secondary-actions" variant="tertiary" commandFor={modalId} command="--show" accessibilityLabel={`See all ${designs.length} layouts large`}>
+        {`See all ${designs.length}`}
       </s-button>
       {/* A compact strip of small thumbnails, so the settings start on the first screen (re-QA 21 Dec). */}
       <s-stack gap="small-200">

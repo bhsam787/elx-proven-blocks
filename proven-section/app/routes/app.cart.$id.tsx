@@ -23,7 +23,7 @@ import { describeChange } from "../cart/guide";
 import { PreviewLanguageNote, PreviewLanguageSelect, usePreviewLanguage } from "../components/PreviewLanguage";
 import { ElxGuide, GuideRestore, spotBeside, type GuideLine, type GuideSpot } from "../components/ElxGuide";
 import { BlockList } from "../cart/BlockList";
-import { BlockContent, BlockDesign, HeaderContent, HeaderDesign } from "../cart/BlockForm";
+import { BlockContent, BlockDesign, HeaderContent, HeaderDesign, NO_DESIGN } from "../cart/BlockForm";
 import { DesignTab, DeviceSwitch, SettingsTab } from "../cart/DesignTab";
 import { TranslationsTab } from "../cart/TranslationsTab";
 import { CartPreview, type PreviewDevice } from "../cart/Preview";
@@ -418,7 +418,8 @@ export default function CartEditor() {
       setTab("design");
       return;
     }
-    setPopup({ kind, id });
+    const target = id === "header" ? undefined : locateBlock(design, id)?.block;
+    setPopup({ kind: target && NO_DESIGN.has(target.type) ? "customize" : kind, id });
     setSelected(id);
     // The modal mounts its content first, then opens.
     window.setTimeout(() => popupModal.current?.showOverlay(), 0);
@@ -762,7 +763,7 @@ export default function CartEditor() {
               preview={
                 <div className="pv-eguide-wrap pvc-popguide">
                   {/* ELX in a strip above the preview: never over the drawer (the block is outlined below). */}
-                  <ElxGuide line={guideLine} spot={null} idle="Change a setting: the part you're editing has the blue dashed outline." />
+                  <ElxGuide line={guideLine} spot={null} idle="Change a setting: the part you're editing glows for a moment." />
                   {preview("pane", { selected: popup.id, device: popup.kind === "design" ? device : "phone" })}
                 </div>
               }
@@ -805,7 +806,7 @@ export default function CartEditor() {
               )}
             </Workspace>
           )}
-          {popup && popup.id !== "header" && popupBlock && (
+          {popup && popup.id !== "header" && popupBlock && !NO_DESIGN.has(popupBlock.type) && (
             <s-button
               slot="secondary-actions"
               onClick={() => setPopup({ kind: popup.kind === "customize" ? "design" : "customize", id: popup.id })}

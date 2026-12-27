@@ -184,7 +184,7 @@ export function CartPreview({
     tag.textContent =
       // Drawer only: no dimmed page behind it.
       `.elx-overlay{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}` +
-      (highlight && highlight !== selected ? `${blockSelector(highlight)}{outline:2px dashed #005bd3!important;outline-offset:-2px}` : "");
+      (highlight && highlight !== selected ? `${blockSelector(highlight)}{outline:2px solid #005bd3!important;outline-offset:-2px}` : "");
     // Bring it into view: inside the drawer's scroll area AND in the pane/modal around the preview
     // (after scrolling down the settings, a change still shows the part it changed).
     const target = highlight ?? selected;

@@ -507,14 +507,18 @@ function SpacingFields({ label, value, onChange }: { label: string; value: Spaci
   };
   return (
     <Pair>
-      <Slider label={`${label}: top & bottom`} value={current?.[0]} min={0} max={48} fallback={0} onChange={(v) => set(v, undefined)} />
-      <Slider label={`${label}: left & right`} value={current?.[1]} min={0} max={48} fallback={0} onChange={(h) => set(undefined, h)} />
+      <Slider label={`${label}, top & bottom`} value={current?.[0]} min={0} max={48} fallback={0} onChange={(v) => set(v, undefined)} />
+      <Slider label={`${label}, left & right`} value={current?.[1]} min={0} max={48} fallback={0} onChange={(h) => set(undefined, h)} />
     </Pair>
   );
 }
 
-export function BoxFields({ value, onChange }: { value: BoxStyle | undefined; onChange: (box: BoxStyle | undefined) => void }) {
+/** Box fields a block can leave out (its own Look card already has them, or they do nothing there). */
+export type BoxKey = keyof BoxStyle;
+export function BoxFields({ value, onChange, omit = [] }: { value: BoxStyle | undefined; onChange: (box: BoxStyle | undefined) => void; omit?: BoxKey[] }) {
   const box = value ?? {};
+  // A field with a saved value always shows, so it can be changed back.
+  const has = (key: BoxKey) => !omit.includes(key) || box[key] !== undefined;
   const set = <K extends keyof BoxStyle>(key: K, next: BoxStyle[K] | undefined) => {
     const copy = { ...box, [key]: next };
     if (next === undefined || next === "") delete copy[key];
@@ -522,19 +526,24 @@ export function BoxFields({ value, onChange }: { value: BoxStyle | undefined; on
   };
   return (
     <s-stack gap="base">
+      {(has("background") || has("gradient")) && (
+        <Pair>
+          {has("background") ? <ColorInput label="Background" value={box.background} onChange={(v) => set("background", v)} placeholder="None" /> : <span />}
+          {has("gradient") ? <Text label="Gradient (CSS)" value={box.gradient} placeholder="linear-gradient(…)" onChange={(v) => set("gradient", v.trim() || undefined)} /> : <span />}
+        </Pair>
+      )}
+      {has("padding") && <SpacingFields label="Space inside" value={box.padding} onChange={(v) => set("padding", v)} />}
+      {has("margin") && <SpacingFields label="Space outside" value={box.margin} onChange={(v) => set("margin", v)} />}
+      {(has("radius") || has("borderWidth")) && (
+        <Pair>
+          {has("radius") ? <Slider label="Corner radius" value={box.radius} min={0} max={32} fallback={0} onChange={(v) => set("radius", v)} /> : <span />}
+          {has("borderWidth") ? <Slider label="Border width" value={box.borderWidth} min={0} max={6} fallback={0} onChange={(v) => set("borderWidth", v)} /> : <span />}
+        </Pair>
+      )}
+      {(has("borderColor") || has("shadow")) && (
       <Pair>
-        <ColorInput label="Background" value={box.background} onChange={(v) => set("background", v)} placeholder="None" />
-        <Text label="Gradient (CSS)" value={box.gradient} placeholder="linear-gradient(…)" onChange={(v) => set("gradient", v.trim() || undefined)} />
-      </Pair>
-      <SpacingFields label="Padding" value={box.padding} onChange={(v) => set("padding", v)} />
-      <SpacingFields label="Margin" value={box.margin} onChange={(v) => set("margin", v)} />
-      <Pair>
-        <Slider label="Corner radius" value={box.radius} min={0} max={32} fallback={0} onChange={(v) => set("radius", v)} />
-        <Slider label="Border width" value={box.borderWidth} min={0} max={6} fallback={0} onChange={(v) => set("borderWidth", v)} />
-      </Pair>
-      <Pair>
-        <ColorInput label="Border color" value={box.borderColor} onChange={(v) => set("borderColor", v)} />
-        <Choice
+        {has("borderColor") ? <ColorInput label="Border color" value={box.borderColor} onChange={(v) => set("borderColor", v)} /> : <span />}
+        {has("shadow") ? <Choice
           label="Shadow"
           value={box.shadow ?? "none"}
           options={[
@@ -544,9 +553,10 @@ export function BoxFields({ value, onChange }: { value: BoxStyle | undefined; on
             { value: "strong", label: "Strong" },
           ]}
           onChange={(v) => set("shadow", v === "none" ? undefined : v)}
-        />
+        /> : <span />}
       </Pair>
-      <Toggle label="Bottom border only" checked={box.borderBottomOnly} onChange={(v) => set("borderBottomOnly", v || undefined)} />
+      )}
+      {has("borderBottomOnly") && <Toggle label="Bottom border only" checked={box.borderBottomOnly} onChange={(v) => set("borderBottomOnly", v || undefined)} />}
       {Object.keys(box).length > 0 && (
         <s-button variant="tertiary" icon="reset" onClick={() => onChange(undefined)}>
           Reset box to the drawer&apos;s look
@@ -560,12 +570,16 @@ export function TextStyleFields({
   value,
   onChange,
   showAlign = true,
+  showColor = true,
 }: {
   value: TextStyle | undefined;
   onChange: (style: TextStyle | undefined) => void;
   showAlign?: boolean;
+  /** Off when the block's Look card already sets this text's colour. */
+  showColor?: boolean;
 }) {
   const style = value ?? {};
+  const colorShown = showColor || style.color !== undefined;
   const set = <K extends keyof TextStyle>(key: K, next: TextStyle[K] | undefined) => {
     const copy = { ...style, [key]: next };
     if (next === undefined || next === "" || next === false) delete copy[key];
@@ -590,7 +604,7 @@ export function TextStyleFields({
         />
       </Pair>
       <Pair>
-        <ColorInput label="Color" value={style.color} onChange={(v) => set("color", v)} />
+        {colorShown ? <ColorInput label="Color" value={style.color} onChange={(v) => set("color", v)} /> : <span />}
         <PolarisSelect
           label="Font"
           value={style.font ?? "auto"}
