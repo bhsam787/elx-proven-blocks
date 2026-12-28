@@ -280,8 +280,7 @@ function StartChoices({ pending, onTemplates, onBlank }: { pending: string; onTe
               <s-button
                 inlineSize="fill"
                 loading={pending === `blank:${kind}` || undefined}
-                disabled={(Boolean(pending) && pending !== `blank:${kind}`) || undefined}
-                onClick={() => onBlank(kind)}
+                onClick={() => !pending && onBlank(kind)}
               >
                 Start blank
               </s-button>
@@ -340,7 +339,7 @@ function TemplateCard({ template, data, busy, disabled, onPreview, onUse }: {
           {template.group === "proven" && <span className="chm-look__chip">Proven layout</span>}
         </span>
         <div className="chm-look__actions">
-          <s-button variant="primary" inlineSize="fill" loading={busy || undefined} disabled={(disabled && !busy) || undefined} onClick={onUse}>
+          <s-button variant="primary" inlineSize="fill" loading={busy || undefined} onClick={() => !disabled && onUse()}>
             Use template
           </s-button>
           <s-button icon="maximize" accessibilityLabel={`Preview ${template.name} larger`} onClick={onPreview}>
@@ -381,7 +380,8 @@ export default function BundlesHome() {
   }, [create.state, create.data]);
 
   const act = (intent: string, id: string) => fetcher.submit({ intent, id }, { method: "post" });
-  const start = (value: string) => create.submit({ intent: "create", start: value }, { method: "post" });
+  // One create at a time: other buttons stay normal (not greyed) but ignore clicks meanwhile.
+  const start = (value: string) => create.state === "idle" && create.submit({ intent: "create", start: value }, { method: "post" });
   const toTemplates = () => scrollToEl(document.getElementById("bundle-templates"));
 
   const templates = data.templates;

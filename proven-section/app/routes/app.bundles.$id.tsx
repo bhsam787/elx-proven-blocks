@@ -12,7 +12,7 @@ import { stableJson } from "../cart/design";
 import { useHistory } from "../cart/useHistory";
 import { PhoneMock } from "../components/cart-gallery";
 import { EditorTabs } from "../components/EditorTabs";
-import { PolarisField, Segmented } from "../widgets/polaris";
+import { PolarisField, PolarisSelect, Segmented } from "../widgets/polaris";
 import { BundlePreview } from "../bundles/BundlePreview";
 import { CatalogContext, type Catalog } from "../bundles/fields";
 import { KIND_INFO, PATCH_KEYS, formatMoney, pickProducts, provenHeadline, referencedIds, withVariant, type CatalogProduct } from "../bundles/lib";
@@ -688,13 +688,14 @@ export default function BundleEditor() {
 
       <CatalogContext.Provider value={catalog}>
         <div className={`pve pvb${dragging ? " is-dragging" : ""}`} style={{ ["--pve-split" as string]: `${split}%`, ["--pve-top" as string]: `${headerHeight + 12}px` }}>
-          <header className="pve-head" ref={header}>
+          {/* Same layout as the section editor ("Tidy two columns"): name + one quiet meta line | one row of actions. */}
+          <header className="pve-head pve-top" ref={header}>
             <div className="pve-head__main">
               <div className="pve-head__name">
                 <PolarisField label="Bundle name (only you see it)" hideLabel value={bundle.name} maxLength={80} onValue={(name) => history.set({ ...bundle, name }, "name")} />
               </div>
-              <s-stack direction="inline" gap="small-200" alignItems="center">
-                <s-badge>{KIND_INFO[bundle.kind].label}</s-badge>
+              <div className="pve-head__meta">
+                <span>{KIND_INFO[bundle.kind].label}</span>
                 {proven && (
                   <span className="pvb-badgewrap" title={proven.line}>
                     <s-badge tone="success" icon="reward">
@@ -703,18 +704,31 @@ export default function BundleEditor() {
                   </span>
                 )}
                 <s-badge tone={statusInfo.tone}>{live && changedSinceLive ? `${statusInfo.label} · changes not published` : statusInfo.label}</s-badge>
-                <s-stack direction="inline" gap="small-100" alignItems="center">
-                  <s-text color="subdued">ID</s-text>
-                  <CopyCode code={data.bundle.code} />
-                </s-stack>
-              </s-stack>
+                <span className="pve-head__id">
+                  ID <CopyCode code={data.bundle.code} />
+                </span>
+              </div>
             </div>
-            <s-stack direction="inline" gap="small-200" alignItems="center" justifyContent="end">
-              {dirty && <s-badge tone="warning">Unsaved changes</s-badge>}
-              <span className="pvb-undo">
-                <s-button variant="tertiary" icon="undo" onClick={history.undo} disabled={!history.canUndo || undefined} accessibilityLabel="Undo" interestFor="pvb-undo-tip" />
-                <s-button variant="tertiary" icon="redo" onClick={history.redo} disabled={!history.canRedo || undefined} accessibilityLabel="Redo" interestFor="pvb-redo-tip" />
+            <div className="pve-top__actions">
+              <s-button variant="tertiary" icon="undo" onClick={history.undo} disabled={!history.canUndo || undefined} accessibilityLabel="Undo" interestFor="pvb-undo-tip" />
+              <s-button variant="tertiary" icon="redo" onClick={history.redo} disabled={!history.canRedo || undefined} accessibilityLabel="Redo" interestFor="pvb-redo-tip" />
+              <span className={`pve-cssbtn${bundle.design.customCss?.trim() ? " is-used" : ""}`}>
+                <s-button
+                  icon="code"
+                  onClick={openCss}
+                  interestFor="pvb-css-tip"
+                  accessibilityLabel={`Custom CSS: opens the CSS studio${bundle.design.customCss?.trim() ? " (this bundle has custom CSS)" : ""}`}
+                >
+                  Custom CSS
+                </s-button>
               </span>
+              <span className="pve-top__sep" aria-hidden="true" />
+              {dirty && <span className="pve-top__dirty">Unsaved</span>}
+              {dirty && (
+                <s-button variant="tertiary" disabled={busy || undefined} commandFor="bundle-discard" command="--show">
+                  Discard
+                </s-button>
+              )}
               {live ? (
                 <s-button icon="pause-circle" onClick={() => submit("pause")} loading={pendingIntent === "pause" || undefined} disabled={busy || undefined}>
                   Pause
@@ -741,20 +755,20 @@ export default function BundleEditor() {
               >
                 {live ? "Publish changes" : "Publish"}
               </s-button>
-            </s-stack>
+            </div>
             {/* Outside the button row, or an open tooltip moves the buttons (hover shake). */}
             <span className="pv-tips">
               <s-tooltip id="pvb-undo-tip">Undo</s-tooltip>
               <s-tooltip id="pvb-redo-tip">Redo</s-tooltip>
+              <s-tooltip id="pvb-css-tip">{bundle.design.customCss?.trim() ? "This bundle has custom CSS. Open the CSS studio to edit it." : "Open the CSS studio to add your own CSS."}</s-tooltip>
             </span>
           </header>
 
           <div className="pve-body" ref={body}>
-            <div className="pve-settings">
-              <PlanNote allows={(limits) => limits.liveBundles > 0} heading={(name) => `Live bundles start on ${name}`}>
-                Build and preview any bundle here and save it. To sell it on your store with the discount at checkout, upgrade.
-              </PlanNote>
+            <div className="pve-settings pve-panel">
+              <s-section padding="none" accessibilityLabel="Bundle settings">
               <EditorTabs
+                plain
                 label="Editor"
                 value={tab}
                 onValue={(next) => setTab(next as Tab)}
@@ -767,6 +781,10 @@ export default function BundleEditor() {
                   { value: "analytics", icon: "chart-line", label: "Analytics", hint: "Views, adds, orders and revenue from this bundle." },
                 ]}
               />
+              <div className="pve-panel__body">
+              <PlanNote allows={(limits) => limits.liveBundles > 0} heading={(name) => `Live bundles start on ${name}`}>
+                Build and preview any bundle here and save it. To sell it on your store with the discount at checkout, upgrade.
+              </PlanNote>
 
               {editing !== "main" && (tab === "offer" || tab === "design") && (
                 <s-banner tone="info">
@@ -870,6 +888,8 @@ export default function BundleEditor() {
               {tab === "analytics" && (
                 <AnalyticsTab bundleId={data.bundle.id} stats={stats} failed={Boolean(statsError)} format={format} published={Boolean(data.published)} />
               )}
+              </div>
+              </s-section>
             </div>
 
             {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
@@ -895,15 +915,15 @@ export default function BundleEditor() {
             </div>
 
             <section className="pve-preview" aria-label="Live preview">
-              <div className="pve-preview__bar">
+              <div className="pve-preview__bar pve-bar" role="toolbar" aria-label="Preview options">
                 <Segmented
                   toolbar
                   label="Preview size"
                   value={device}
                   onValue={(next) => setDevice(next as Device)}
                   options={[
-                    { value: "desktop", icon: "desktop", title: "Desktop", label: "Desktop" },
-                    { value: "phone", icon: "mobile", title: "Mobile", label: "Mobile" },
+                    { value: "desktop", icon: "desktop", title: "Desktop preview" },
+                    { value: "phone", icon: "mobile", title: "Mobile preview" },
                   ].filter(
                     (option) =>
                       tab !== "design" || designScope === "all" || option.value === (designScope === "mobile" ? "phone" : "desktop"),
@@ -911,25 +931,15 @@ export default function BundleEditor() {
                 />
                 <Segmented
                   toolbar
-                  label="Preview stage"
-                  value={stage}
-                  onValue={(next) => setStage(next as "page" | "bundle")}
-                  options={[
-                    { value: "page", title: "Your store's product page around the bundle", label: "On a page" },
-                    { value: "bundle", title: "The bundle alone", label: "Bundle only" },
-                  ]}
-                />
-                <Segmented
-                  toolbar
                   label="Preview mode"
                   value={picking ? "select" : "preview"}
                   onValue={(next) => setPicking(next === "select")}
                   options={[
-                    { value: "preview", icon: "view", title: "Preview: use it like a shopper", label: "Preview" },
-                    { value: "select", icon: "cursor", title: "Select: click any part of the bundle to style it", label: "Select" },
+                    { value: "preview", title: "Preview: use it like a shopper", label: "Preview" },
+                    { value: "select", title: "Select: click any part of the bundle to style it", label: "Select" },
                   ]}
                 />
-                <div className="pve-preview__what">
+                <span className="pve-bar__gap" />
                   <PreviewLanguageSelect languages={data.languages} shown={previewLang.shown} onPick={previewLang.pick} />
                   <span title={shownTitle || undefined}>
                     {/* Shopify's own product picker: any product in the store can be the preview's product page. */}
@@ -947,7 +957,25 @@ export default function BundleEditor() {
                       {shownTitle.length > 19 ? `${shownTitle.slice(0, 18).trimEnd()}…` : shownTitle || "Choose a product"}
                     </s-button>
                   </span>
-                </div>
+                {/* View options under the gear, like the section editor (On a page / Bundle only). */}
+                <s-button variant="tertiary" icon="settings" commandFor="pvb-view" accessibilityLabel="View options: on a page or bundle only" interestFor="pvb-view-tip" />
+                <span className="pv-tips">
+                  <s-tooltip id="pvb-view-tip">View options</s-tooltip>
+                </span>
+                <s-popover id="pvb-view">
+                  <div className="pve-viewpop">
+                    <PolarisSelect
+                      label="Show the bundle"
+                      value={stage}
+                      options={[
+                        { value: "page", label: "On a page" },
+                        { value: "bundle", label: "Bundle only" },
+                      ]}
+                      onValue={(next) => setStage(next === "bundle" ? "bundle" : "page")}
+                    />
+                    <s-text color="subdued">Best placement: right above the Add to cart button.</s-text>
+                  </div>
+                </s-popover>
               </div>
               <PreviewLanguageNote
                 languages={data.languages}
@@ -1022,6 +1050,15 @@ export default function BundleEditor() {
           </s-button>
         </s-modal>
       </CatalogContext.Provider>
+      <s-modal id="bundle-discard" heading="Discard all unsaved changes?">
+        <s-paragraph>The bundle goes back to the version you last saved. Your store is not affected.</s-paragraph>
+        <s-button slot="primary-action" variant="primary" tone="critical" commandFor="bundle-discard" command="--hide" onClick={() => history.reset(saved)}>
+          Discard changes
+        </s-button>
+        <s-button slot="secondary-actions" commandFor="bundle-discard" command="--hide">
+          Keep editing
+        </s-button>
+      </s-modal>
       <ui-modal id="bundle-css-studio" variant="max">
         <ui-title-bar title="Custom CSS"></ui-title-bar>
       </ui-modal>

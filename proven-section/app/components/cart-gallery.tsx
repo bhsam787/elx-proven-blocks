@@ -230,7 +230,7 @@ export function TemplateCard({
           </span>
         )}
         <div className="chm-look__actions">
-          <s-button variant="primary" inlineSize="fill" loading={busy || undefined} disabled={(disabled && !busy) || undefined} onClick={onUse}>
+          <s-button variant="primary" inlineSize="fill" loading={busy || undefined} onClick={() => !disabled && onUse()}>
             Use template
           </s-button>
           <s-button icon="maximize" accessibilityLabel={`Preview ${item.name} larger`} onClick={onPreview}>
@@ -362,8 +362,7 @@ export function StartChoices({
                 inlineSize="fill"
                 variant={choice.key === "template" ? "primary" : "secondary"}
                 loading={pending === choice.key || undefined}
-                disabled={(Boolean(pending) && pending !== choice.key) || undefined}
-                onClick={actions[choice.key]}
+                onClick={() => !pending && actions[choice.key]()}
               >
                 {choice.action}
               </s-button>
