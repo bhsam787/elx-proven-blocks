@@ -554,30 +554,49 @@ function CartEditor() {
           className={`pve pvc${dragging ? " is-dragging" : ""}`}
           style={{ ["--pve-split" as string]: `${split}%`, ["--pve-top" as string]: `${headerHeight + 12}px` }}
         >
-          <header className="pve-head" ref={header}>
-            <s-stack direction="inline" gap="small-200" alignItems="center">
-              <s-heading>{name}</s-heading>
-              <s-button
-                variant="tertiary"
-                icon="edit"
-                accessibilityLabel="Rename drawer"
-                onClick={() => {
-                  setNameDraft(name);
-                  renameModal.current?.showOverlay();
-                }}
-              />
-              {statusBadge}
-              {dirty && <s-badge tone="warning">Unsaved</s-badge>}
-            </s-stack>
-            <s-stack direction="inline" gap="small-200" alignItems="center" justifyContent="end">
-              <s-button variant="tertiary" icon="undo" onClick={history.undo} disabled={!history.canUndo || undefined} accessibilityLabel="Undo" />
-              <s-button variant="tertiary" icon="redo" onClick={history.redo} disabled={!history.canRedo || undefined} accessibilityLabel="Redo" />
+          {/* Same layout as the section editor ("Tidy two columns"): name + one quiet meta line | one row of actions. */}
+          <header className="pve-head pve-top" ref={header}>
+            <div className="pve-head__main">
+              <div className="pve-head__name pvc-name">
+                <s-heading>{name}</s-heading>
+                <s-button
+                  variant="tertiary"
+                  icon="edit"
+                  accessibilityLabel="Rename drawer"
+                  onClick={() => {
+                    setNameDraft(name);
+                    renameModal.current?.showOverlay();
+                  }}
+                />
+              </div>
+              <div className="pve-head__meta">
+                <span>Cart drawer</span>
+                {statusBadge}
+              </div>
+            </div>
+            <div className="pve-top__actions">
+              <s-button variant="tertiary" icon="undo" onClick={history.undo} disabled={!history.canUndo || undefined} accessibilityLabel="Undo" interestFor="pvc-undo-tip" />
+              <s-button variant="tertiary" icon="redo" onClick={history.redo} disabled={!history.canRedo || undefined} accessibilityLabel="Redo" interestFor="pvc-redo-tip" />
               <s-button icon="layout-block" onClick={() => openCanvas(firstCanvas ?? "new")}>
                 {firstCanvas ? "Edit canvas" : "Edit with canvas"}
               </s-button>
-              <s-button icon="code" onClick={openCss} accessibilityLabel="Custom CSS: opens the CSS studio">
-                Custom CSS
-              </s-button>
+              <span className={`pve-cssbtn${design.customCss?.trim() ? " is-used" : ""}`}>
+                <s-button
+                  icon="code"
+                  onClick={openCss}
+                  interestFor="pvc-css-tip"
+                  accessibilityLabel={`Custom CSS: opens the CSS studio${design.customCss?.trim() ? " (this drawer has custom CSS)" : ""}`}
+                >
+                  Custom CSS
+                </s-button>
+              </span>
+              <span className="pve-top__sep" aria-hidden="true" />
+              {dirty && <span className="pve-top__dirty">Unsaved</span>}
+              {dirty && (
+                <s-button variant="tertiary" disabled={busy || undefined} commandFor="cart-discard" command="--show">
+                  Discard
+                </s-button>
+              )}
               {isLive && (
                 <s-button onClick={() => submit("unpublish")} loading={pendingIntent === "unpublish" || undefined} disabled={busy || undefined}>
                   Unpublish
@@ -594,15 +613,20 @@ function CartEditor() {
               >
                 {isLive ? "Publish changes" : "Publish"}
               </s-button>
-            </s-stack>
+            </div>
+            {/* Outside the button row, or an open tooltip moves the buttons (hover shake). */}
+            <span className="pv-tips">
+              <s-tooltip id="pvc-undo-tip">Undo</s-tooltip>
+              <s-tooltip id="pvc-redo-tip">Redo</s-tooltip>
+              <s-tooltip id="pvc-css-tip">{design.customCss?.trim() ? "This drawer has custom CSS. Open the CSS studio to edit it." : "Open the CSS studio to add your own CSS."}</s-tooltip>
+            </span>
           </header>
 
           <div className="pve-body" ref={body}>
-            <div className="pve-settings">
-              <PlanNote allows={(limits) => limits.cartDrawer} heading={(name) => `A live cart drawer starts on ${name}`}>
-                Design and preview your drawer here and save it. To use it on your store instead of your theme&apos;s cart, upgrade.
-              </PlanNote>
+            <div className="pve-settings pve-panel">
+              <s-section padding="none" accessibilityLabel="Drawer settings">
               <EditorTabs
+                plain
                 label="Editor"
                 value={tab}
                 onValue={(next) => setTab(next as Tab)}
@@ -613,6 +637,10 @@ function CartEditor() {
                   { value: "settings", icon: "settings", label: "Settings", hint: "Where it opens from, its width, the overlay and what happens after add to cart." },
                 ]}
               />
+              <div className="pve-panel__body">
+              <PlanNote allows={(limits) => limits.cartDrawer} heading={(name) => `A live cart drawer starts on ${name}`}>
+                Design and preview your drawer here and save it. To use it on your store instead of your theme&apos;s cart, upgrade.
+              </PlanNote>
 
               {foreign.length > 0 && (
                 <s-banner tone="warning" heading={`Prices in another currency (your store sells in ${currency})`}>
@@ -680,6 +708,8 @@ function CartEditor() {
                   </s-section>
                 </>
               )}
+              </div>
+              </s-section>
             </div>
 
             {/* A focusable separator is an interactive ARIA widget (keyboard resize). */}
@@ -706,15 +736,15 @@ function CartEditor() {
             </div>
 
             <section className="pve-preview" aria-label="Live preview">
-              <div className="pve-preview__bar">
+              <div className="pve-preview__bar pve-bar" role="toolbar" aria-label="Preview options">
                 <Segmented
                   toolbar
                   label="Preview size"
                   value={device}
                   onValue={(next) => setDevice(next as PreviewDevice)}
                   options={[
-                    { value: "desktop", icon: "desktop", title: "Desktop", label: "Desktop" },
-                    { value: "phone", icon: "mobile", title: "Phone", label: "Phone" },
+                    { value: "desktop", icon: "desktop", title: "Desktop preview" },
+                    { value: "phone", icon: "mobile", title: "Phone preview" },
                   ]}
                 />
                 <Segmented
@@ -723,14 +753,13 @@ function CartEditor() {
                   value={selecting ? "select" : "preview"}
                   onValue={(next) => setSelecting(next === "select")}
                   options={[
-                    { value: "preview", icon: "view", title: "Preview: use it like a shopper", label: "Preview" },
-                    { value: "select", icon: "cursor", title: "Select: click a part of the drawer to edit it", label: "Select" },
+                    { value: "preview", title: "Preview: use it like a shopper", label: "Preview" },
+                    { value: "select", title: "Select: click a part of the drawer to edit it", label: "Select" },
                   ]}
                 />
-                <div className="pve-preview__what">
-                  <PreviewLanguageSelect languages={data.languages} shown={previewLang.shown} onPick={previewLang.pick} />
-                  <PolarisSwitch label="Empty cart" checked={empty} onValue={setEmpty} />
-                </div>
+                <span className="pve-bar__gap" />
+                <PreviewLanguageSelect languages={data.languages} shown={previewLang.shown} onPick={previewLang.pick} />
+                <PolarisSwitch label="Empty cart" checked={empty} onValue={setEmpty} />
               </div>
               <PreviewLanguageNote
                 languages={data.languages}
@@ -826,6 +855,16 @@ function CartEditor() {
         </s-modal>
       </HighlightContext.Provider>
       </FilesContext.Provider>
+
+      <s-modal id="cart-discard" heading="Discard all unsaved changes?">
+        <s-paragraph>The drawer goes back to the version you last saved. Your store is not affected.</s-paragraph>
+        <s-button slot="primary-action" variant="primary" tone="critical" commandFor="cart-discard" command="--hide" onClick={() => history.reset(savedDesign)}>
+          Discard changes
+        </s-button>
+        <s-button slot="secondary-actions" commandFor="cart-discard" command="--hide">
+          Keep editing
+        </s-button>
+      </s-modal>
 
       <s-modal id="cart-rename" heading="Rename drawer" ref={renameModal}>
         <PolarisField label="Name (only you see it)" value={nameDraft} maxLength={80} onValue={setNameDraft} />

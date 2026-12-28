@@ -409,7 +409,8 @@ export default function CartHome() {
   }, [create.state, create.data]);
 
   const act = (intent: string, id: string, extra: Record<string, string> = {}) => fetcher.submit({ intent, id, ...extra }, { method: "post" });
-  const start = (value: string) => create.submit({ intent: "create", start: value }, { method: "post" });
+  // One create at a time: other buttons stay normal (not greyed) but ignore clicks meanwhile.
+  const start = (value: string) => create.state === "idle" && create.submit({ intent: "create", start: value }, { method: "post" });
   const gallery = data.templates.filter((template) => template.id !== "canvas");
   const [filter, setFilter] = useState<Filter>("all");
   const matches = (template: TemplateItem, key: Filter) =>

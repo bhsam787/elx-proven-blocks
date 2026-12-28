@@ -699,3 +699,11 @@
   border-radius: 4px;
   background: #e3e3e3;
 }
+
+/* Header name like the section editor's name line: the name and its rename button on one row. */
+.pvc-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
