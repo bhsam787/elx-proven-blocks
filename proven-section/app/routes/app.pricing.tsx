@@ -13,6 +13,8 @@ import { PlanCards } from "../components/PlanCards";
 import { FreeSlotsCard, dateText } from "../components/Plan";
 import { rememberPage } from "../utils/pageMemory";
 import type { action as planAction } from "./app.api.plan";
+import { WatchVideo } from "../components/WatchVideo";
+import { videoOf } from "../data/videos";
 
 /**
  * Plans are chosen, changed and cancelled on Shopify's own plan page (App Pricing). This page only
@@ -140,7 +142,9 @@ export default function Pricing() {
             { text: `Pick any ${FREE_SECTIONS} sections. They're yours for $0, for as long as you like.`, pose: "celebrate" },
             { text: "You can change or cancel your plan any time.", pose: "salute" },
           ]}
-        />
+        >
+          {videoOf("plans") && <WatchVideo id="plans" label="How plans work" />}
+        </PageHero>
 
         {waiting && (
           <s-banner tone="info" heading="Confirming your plan with Shopify…">

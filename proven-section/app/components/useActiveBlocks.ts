@@ -8,6 +8,8 @@ export type BlockStatus = {
    * every section, so this can't tell which sections it shows.
    */
   onTheme: boolean;
+  /** Our blocks and app embeds switched on in the live theme: "proven-section", "bundle", "cart-drawer". */
+  handles: string[];
 };
 
 /**
@@ -15,7 +17,7 @@ export type BlockStatus = {
  * theme app extension's activations).
  */
 export function useActiveBlocks(): BlockStatus {
-  const [status, setStatus] = useState<BlockStatus>({ state: "loading", onTheme: false });
+  const [status, setStatus] = useState<BlockStatus>({ state: "loading", onTheme: false, handles: [] });
   useEffect(() => {
     let cancelled = false;
     shopify.app
@@ -27,10 +29,10 @@ export function useActiveBlocks(): BlockStatus {
             (extension) =>
               (extension.activations ?? []) as unknown as { handle: string; status: string }[],
           );
-        const onTheme = blocks.some((block) => block.status === "active" && block.handle === THEME_BLOCK_HANDLE);
-        if (!cancelled) setStatus({ state: "ready", onTheme });
+        const handles = blocks.filter((block) => block.status === "active").map((block) => block.handle);
+        if (!cancelled) setStatus({ state: "ready", onTheme: handles.includes(THEME_BLOCK_HANDLE), handles });
       })
-      .catch(() => !cancelled && setStatus({ state: "unknown", onTheme: false }));
+      .catch(() => !cancelled && setStatus({ state: "unknown", onTheme: false, handles: [] }));
     return () => {
       cancelled = true;
     };

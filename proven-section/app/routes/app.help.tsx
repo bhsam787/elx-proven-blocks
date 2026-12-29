@@ -1,19 +1,19 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { useFetcher, useLoaderData, useLocation } from "react-router";
 import { authenticate } from "../shopify.server";
 import { shopOverview } from "../services/shop-overview.server";
-import { rateLimited, recentSupport, submitSupport, supportInbox, validateSupport } from "../services/support.server";
-import { SUPPORT_TOPICS } from "../services/support-topics";
+import { rateLimited, submitSupport, supportInbox, validateSupport } from "../services/support.server";
 import { PageHero } from "../components/PageHero";
-import { timeAgo } from "../utils/time";
+import { WatchVideo } from "../components/WatchVideo";
+import { VIDEO_GROUPS, VIDEOS, type VideoId } from "../data/videos";
 import { FREE_SECTIONS } from "../plans";
 import { SWAP_DAYS } from "../utils/freeSlots";
 import { scrollToEl } from "../utils/scroll";
 import { rememberPage } from "../utils/pageMemory";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-  const { admin, session } = await authenticate.admin(request);
+  const { admin } = await authenticate.admin(request);
   // The store's contact email pre-fills "Reply to" (the merchant can change it).
   const contact = async () => {
     try {
@@ -25,15 +25,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       return { email: "", shopName: "" }; // Leave it blank: the merchant types it.
     }
   };
-  const overview = shopOverview(session.shop);
-  const [shop, recent, { email, shopName }] = await Promise.all([overview, overview.then(({ id }) => recentSupport(id)), contact()]);
-  return {
-    recent,
-    email,
-    shopName,
-    inbox: supportInbox(),
-    widgets: shop.widgets.map((w) => ({ code: w.code, name: w.name })),
-  };
+  return { ...(await contact()), inbox: supportInbox() };
 };
 
 export const clientLoader = rememberPage;
@@ -45,10 +37,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   const input = {
     shop: session.shop,
     shopId: shop.id,
-    topic: field("topic"),
     email: field("email"),
-    name: field("name"),
-    widgetCode: shop.widgets.some((w) => w.code === field("widget")) ? field("widget") : null,
     message: field("message"),
   };
   const errors = validateSupport(input);
@@ -70,39 +59,18 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 };
 
 const STEPS = [
-  {
-    title: "Open the section in the app",
-    text: "Open a section's page in the Section library and click “Add to my store”, or open one you already made in My sections. Set texts, colors and layout with the live preview, then Save.",
-  },
-  {
-    title: "Click “Add to theme”",
-    text: "Use the button at the top of the editor, or the Placement tab to add it to one page type at a time (product, collection, home, cart…). We copy the section's ID (like DLV-4K2P) to your clipboard and open your theme editor on the right page.",
-  },
-  {
-    title: "The block is added for you",
-    text: "The theme editor adds the “ELX Proven Section” block in the section's usual spot. Every section in the app shows through this one block.",
-  },
-  {
-    title: "Paste the ID",
-    text: "The new block shows an orange “Almost there!” note with your section ID; the section itself appears once the ID is pasted. Click the block's Section ID field and press Cmd/Ctrl + V (the ID is already copied). Lost the clipboard? Click the ID in the note, or use the Copy button in My sections.",
-  },
-  { title: "Save the theme", text: "Click Save in the theme editor. Your section is live." },
+  { title: "Make it yours", text: "Open a section in the library and click “Add to my store”. Change what you like, then save.", picture: <EditPicture /> },
+  { title: "Click “Add to theme”", text: "On Free, click “Make it live” first. We copy the section's ID and open your theme editor.", picture: <AddPicture /> },
+  { title: "Click the new block", text: "The “ELX Proven Section” block is already on the page. Click it in the sidebar.", picture: <BlockPicture /> },
+  { title: "Paste the ID", text: "Click the Section ID field and press Cmd + V (Mac) or Ctrl + V (Windows). Lost the ID? Copy it again in My sections.", picture: <PastePicture /> },
+  { title: "Save the theme", text: "Click Save in the theme editor. Your section is on your store.", picture: <SavePicture /> },
 ];
 
 const MORE = [
-  {
-    title: "Move it",
-    text: "In the theme editor's left sidebar, drag the ELX Proven Section block by its handle (⋮⋮) to another spot in the same section, or into another section that accepts app blocks. Save the theme afterwards.",
-  },
-  {
-    title: "Several sections on one page",
-    text: "Add the ELX Proven Section block once per section. Each block shows the section whose ID you paste into it, so one page can have a delivery promise, trust badges and a countdown, each with its own ID.",
-  },
-  {
-    title: "Find the block later",
-    text: "In the theme editor, click “Add block” (or “Add section”) → the Apps tab → “ELX Proven Section”. Blocks you already added are listed in the sidebar under their section. A block without an ID shows nothing on your store, only a reminder in the theme editor.",
-  },
-];
+  { icon: "drag-handle", title: "Move it", text: "Drag the block by its handle in the theme editor's sidebar, then save." },
+  { icon: "duplicate", title: "Use several on one page", text: "Add the block once per section and paste a different ID into each." },
+  { icon: "search", title: "Add the block by hand", text: "In the theme editor: Add block or Add section → Apps → “ELX Proven Section”. A block without an ID stays hidden on your store." },
+] as const;
 
 const FAQ_GROUPS = ["Plans", "Setting up", "Customizing", "Results and A/B tests", "Cart drawer and bundles"] as const;
 
@@ -210,12 +178,6 @@ const matchesAll = (text: string, query: string) => {
     .every((word) => hay.includes(word));
 };
 
-const FACTS = [
-  { icon: "clock", title: "Reply within 1 business day", text: "Usually much faster, Monday to Friday." },
-  { icon: "clipboard", title: "Add the section ID", text: "Pick it below so we can look at the exact section." },
-  { icon: "lock", title: "We never change your theme", text: "Not without asking you first." },
-] as const;
-
 export default function Help() {
   const data = useLoaderData<typeof loader>();
   const { hash } = useLocation();
@@ -253,35 +215,177 @@ export default function Help() {
           <s-button href="/app/widgets">My sections</s-button>
         </PageHero>
         <s-section heading="Add a section to your theme" subheading="Five steps from the app to your live store.">
-          <s-button slot="secondary-actions" href="/app/widgets">
-            My sections and their IDs
-          </s-button>
-          <s-button slot="secondary-actions" href="/app/library" icon="arrow-right">
+          <WatchVideo slot="secondary-actions" id="add-section" />
+          <s-button slot="secondary-actions" href="/app/library">
             Open the library
           </s-button>
-          <s-stack gap="base">
-            <s-ordered-list>
-              {STEPS.map((step) => (
-                <s-list-item key={step.title}>
-                  <s-text type="strong">{step.title}.</s-text> {step.text}
-                </s-list-item>
-              ))}
-            </s-ordered-list>
-            <s-divider />
-            <s-heading>Placing and managing the block</s-heading>
-            <s-unordered-list>
-              {MORE.map((item) => (
-                <s-list-item key={item.title}>
-                  <s-text type="strong">{item.title}.</s-text> {item.text}
-                </s-list-item>
-              ))}
-            </s-unordered-list>
-          </s-stack>
+          <ol className="pm-how">
+            {STEPS.map((step, index) => (
+              <li key={step.title}>
+                <div className="pm-how__pic" aria-hidden="true">
+                  {step.picture}
+                </div>
+                <div className="pm-how__copy">
+                  <span className="pm-how__n" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
         </s-section>
+        <s-section heading="Move or add the block">
+          <ul className="pm-tips">
+            {MORE.map((item) => (
+              <li key={item.title}>
+                <span className="pm-tips__icon" aria-hidden="true">
+                  <s-icon type={item.icon} />
+                </span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </s-section>
+        <Videos />
         <Faq />
         <SupportForm {...data} />
       </s-stack>
     </s-page>
+  );
+}
+
+/** Every how-to video, by topic. Hidden until the first one is on YouTube. */
+function Videos() {
+  if (!VIDEOS.length) return null;
+  return (
+    <s-section heading="Short videos" subheading="About a minute each, with voice and captions.">
+      <div className="pm-videos">
+        {VIDEO_GROUPS.map((group) => {
+          const videos = VIDEOS.filter((video) => video.group === group);
+          if (!videos.length) return null;
+          return (
+            <section key={group} aria-label={group}>
+              <s-heading>{group}</s-heading>
+              <ul>
+                {videos.map((video) => (
+                  <li key={video.id}>
+                    <span>{video.title}</span>
+                    <WatchVideo id={video.id as VideoId} label="Watch" />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+    </s-section>
+  );
+}
+
+/* Small drawings of the five steps: grey shapes, the part to click in black. */
+const LINE = "#e3e3e3";
+const SOFT = "#ebebeb";
+const INK = "#303030";
+const Picture = ({ children }: { children: ReactNode }) => (
+  <svg viewBox="0 0 240 104">
+    <path d="M24 104V22a8 8 0 0 1 8-8h176a8 8 0 0 1 8 8v82" fill="#fff" stroke={LINE} />
+    {children}
+  </svg>
+);
+const Bar = ({ x, y, w, h = 6, fill = LINE }: { x: number; y: number; w: number; h?: number; fill?: string }) => (
+  <rect x={x} y={y} width={w} height={h} rx={Math.min(h / 2, 5)} fill={fill} />
+);
+const Word = ({ x, y, fill = "#fff", children }: { x: number; y: number; fill?: string; children: string }) => (
+  <text x={x} y={y} textAnchor="middle" fontSize={9} fontWeight={650} fill={fill}>
+    {children}
+  </text>
+);
+const Pointer = ({ x, y }: { x: number; y: number }) => (
+  <path d={`M${x} ${y}l4.6 14.4 3-5.6 6-2.4z`} fill={INK} stroke="#fff" strokeWidth={1.5} strokeLinejoin="round" />
+);
+
+/** The editor: settings on the left, the section on the right. */
+function EditPicture() {
+  return (
+    <Picture>
+      <Bar x={36} y={28} w={30} />
+      <rect x={36} y={42} width={66} height={14} rx={4} fill="#fff" stroke={INK} strokeWidth={1.5} />
+      <Bar x={42} y={46} w={34} fill={INK} />
+      <rect x={36} y={62} width={66} height={14} rx={4} fill="#fff" stroke={LINE} />
+      <Bar x={42} y={66} w={44} />
+      <rect x={36} y={82} width={66} height={14} rx={4} fill="#fff" stroke={LINE} />
+      <Bar x={42} y={86} w={26} />
+      <path d="M114 104V28h90v76" fill={SOFT} />
+      <rect x={124} y={46} width={70} height={36} rx={6} fill="#fff" stroke={LINE} />
+      <Bar x={132} y={55} w={42} fill={INK} />
+      <Bar x={132} y={67} w={52} />
+    </Picture>
+  );
+}
+
+/** The button at the top of the editor. */
+function AddPicture() {
+  return (
+    <Picture>
+      <Bar x={36} y={33} w={52} h={8} fill="#c9c9c9" />
+      <rect x={126} y={25} width={78} height={24} rx={7} fill={INK} />
+      <Word x={165} y={40}>Add to theme</Word>
+      <path d="M36 104V62h168v42" fill={SOFT} />
+      <Pointer x={180} y={43} />
+    </Picture>
+  );
+}
+
+/** The theme editor's sidebar with the new block picked. */
+function BlockPicture() {
+  return (
+    <Picture>
+      <path d="M98 15v89" stroke={LINE} />
+      <Bar x={36} y={28} w={40} />
+      <Bar x={36} y={42} w={50} />
+      <rect x={31} y={54} width={62} height={18} rx={5} fill={INK} />
+      <Bar x={38} y={60} w={40} fill="#fff" />
+      <Bar x={36} y={80} w={44} />
+      <path d="M110 104V28h94v76" fill={SOFT} />
+      <rect x={118} y={52} width={78} height={24} rx={5} fill="#fff" stroke={INK} strokeWidth={1.5} strokeDasharray="4 3" />
+      <Pointer x={76} y={64} />
+    </Picture>
+  );
+}
+
+/** The block's one field with an ID in it. */
+function PastePicture() {
+  return (
+    <Picture>
+      <Bar x={52} y={32} w={44} fill="#b5b5b5" />
+      <rect x={52} y={46} width={136} height={26} rx={7} fill="#fff" stroke={INK} strokeWidth={1.5} />
+      <text x={62} y={63} fontSize={11} fontWeight={650} fill={INK}>
+        DLV-4K2P
+      </text>
+      <Bar x={52} y={82} w={96} />
+    </Picture>
+  );
+}
+
+/** Save, top right in the theme editor. */
+function SavePicture() {
+  return (
+    <Picture>
+      <Bar x={36} y={33} w={40} h={8} fill="#c9c9c9" />
+      <rect x={156} y={25} width={48} height={24} rx={7} fill={INK} />
+      <Word x={180} y={40}>Save</Word>
+      <path d="M36 104V62h168v42" fill={SOFT} />
+      <rect x={76} y={74} width={88} height={20} rx={10} fill="#fff" stroke={LINE} />
+      <path d="m90 84 3 3 6-6.4" fill="none" stroke="#29845a" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+      <Word x={128} y={87} fill={INK}>Live</Word>
+    </Picture>
   );
 }
 
@@ -357,166 +461,71 @@ function Faq() {
   );
 }
 
-function SupportForm({ email, shopName, inbox, widgets, recent }: ReturnType<typeof useLoaderData<typeof loader>>) {
+function SupportForm({ email, shopName, inbox }: ReturnType<typeof useLoaderData<typeof loader>>) {
   const fetcher = useFetcher<typeof action>();
-  const [topic, setTopic] = useState("");
   const [message, setMessage] = useState("");
   const sending = fetcher.state !== "idle";
   const result = fetcher.data;
   const errors: Record<string, string> = result && !result.ok ? result.errors : {};
   const [done, setDone] = useState<{ ref: string; email: string } | null>(null);
-  const topicRef = useFieldEvent("change", setTopic);
   const messageRef = useFieldEvent("input", setMessage);
 
   useEffect(() => {
     if (fetcher.state !== "idle" || !result?.ok) return;
     setDone({ ref: result.ref, email: result.email });
     setMessage("");
-    setTopic("");
     shopify.toast.show("Message sent");
   }, [fetcher.state, result]);
 
-  const mailto = inbox
-    ? `mailto:${inbox}?subject=${encodeURIComponent(`[Proven Section] ${topic || "Question"}`)}&body=${encodeURIComponent(message)}`
-    : null;
+  const mailto = inbox ? `mailto:${inbox}?subject=${encodeURIComponent("[Proven Section] Question")}&body=${encodeURIComponent(message)}` : null;
 
   return (
     <div id="contact" className="pv-help-anchor">
-      <s-section heading="Need a hand? Write to us.">
-        <s-query-container>
-          <s-grid gridTemplateColumns="@container (inline-size <= 640px) 1fr, 1fr 2fr" gap="large">
+      <s-section heading="Need a hand? Write to us." subheading="Real people at Echologyx read every message and reply within 1 business day.">
+        {done ? (
+          <s-banner tone="success" heading="Thanks, we got your message">
+            <s-paragraph>
+              We&apos;ll reply to <s-text type="strong">{done.email}</s-text> within one business day. Your reference is{" "}
+              <s-text type="strong">#{done.ref}</s-text>.
+            </s-paragraph>
+            <s-button slot="secondary-actions" onClick={() => setDone(null)}>
+              Send another message
+            </s-button>
+          </s-banner>
+        ) : (
+          <fetcher.Form method="post" noValidate>
             <s-stack gap="base">
-              <s-paragraph>
-                Real people from the Echologyx conversion team read every message. We help you pick, set up and place
-                the right sections.
-              </s-paragraph>
-              {FACTS.map((fact) => (
-                <s-grid key={fact.title} gridTemplateColumns="auto 1fr" gap="small-200" alignItems="start">
-                  <s-icon type={fact.icon} color="subdued" />
-                  <s-stack gap="small-500">
-                    <s-text type="strong">{fact.title}</s-text>
-                    <s-text color="subdued">{fact.text}</s-text>
-                  </s-stack>
-                </s-grid>
-              ))}
-              {inbox && (
-                <s-text color="subdued">
-                  Prefer email? <s-link href={`mailto:${inbox}`}>{inbox}</s-link>
-                </s-text>
+              <s-email-field label="Your email" name="email" autocomplete="email" defaultValue={email} required error={errors.email || undefined} />
+              <s-text-area
+                ref={messageRef}
+                label="How can we help?"
+                name="message"
+                rows={5}
+                maxLength={5000}
+                value={message}
+                required
+                error={errors.message || undefined}
+                placeholder="What are you trying to do, and what happens instead? A page link or section ID helps a lot."
+              />
+              {result && !result.ok && result.error && (
+                <s-banner tone="critical">
+                  {result.error} {mailto && <s-link href={mailto}>Email us instead</s-link>}
+                </s-banner>
               )}
-              {recent.length > 0 && (
-                <s-stack gap="small-200">
-                  <s-divider />
-                  <s-text type="strong">Your recent messages</s-text>
-                  {recent.map((item) => (
-                    <s-grid key={item.ref} gridTemplateColumns="1fr auto" gap="small-200" alignItems="center">
-                      <s-stack gap="small-500">
-                        <s-text>{item.topic}</s-text>
-                        <s-text color="subdued">
-                          #{item.ref} · {timeAgo(item.createdAt)}
-                          {item.widgetCode ? ` · ${item.widgetCode}` : ""}
-                        </s-text>
-                      </s-stack>
-                      <s-badge tone="success">Received</s-badge>
-                    </s-grid>
-                  ))}
-                </s-stack>
-              )}
-            </s-stack>
-
-            {done ? (
-              <s-banner tone="success" heading="Thanks, your message is on its way">
-                <s-paragraph>
-                  We&apos;ll reply to <s-text type="strong">{done.email}</s-text> within one business day. Your
-                  reference is <s-text type="strong">#{done.ref}</s-text>.
-                </s-paragraph>
-                <s-button slot="secondary-actions" onClick={() => setDone(null)}>
-                  Send another message
+              <s-grid gridTemplateColumns="1fr auto" gap="base" alignItems="center">
+                <s-text color="subdued">We include your store{shopName ? ` (${shopName})` : ""} so we can help faster.</s-text>
+                <s-button
+                  variant="primary"
+                  icon="send"
+                  loading={sending || undefined}
+                  onClick={(event) => (event.currentTarget as HTMLElement).closest("form")?.requestSubmit()}
+                >
+                  Send message
                 </s-button>
-              </s-banner>
-            ) : (
-              <fetcher.Form method="post" noValidate>
-                <s-stack gap="base">
-                  <s-grid gridTemplateColumns="@container (inline-size <= 640px) 1fr, 1fr 1fr" gap="base">
-                    <s-text-field
-                      label="Your name"
-                      name="name"
-                      autocomplete="name"
-                      placeholder="Optional"
-                      maxLength={120}
-                    />
-                    <s-email-field
-                      label="Reply to"
-                      name="email"
-                      autocomplete="email"
-                      defaultValue={email}
-                      required
-                      error={errors.email || undefined}
-                    />
-                  </s-grid>
-                  <s-select
-                    ref={topicRef}
-                    label="What do you need help with?"
-                    name="topic"
-                    placeholder="Choose a topic"
-                    value={topic}
-                    required
-                    error={errors.topic || undefined}
-                  >
-                    {SUPPORT_TOPICS.map((item) => (
-                      <s-option key={item} value={item}>
-                        {item}
-                      </s-option>
-                    ))}
-                  </s-select>
-                  {widgets.length > 0 && (
-                    <s-select
-                      label="Which section? (optional)"
-                      name="widget"
-                      placeholder="Not about a specific section"
-                    >
-                      {/* "none" matches no section code, so the server stores no section. */}
-                      <s-option value="none">Not about a specific section</s-option>
-                      {widgets.map((w) => (
-                        <s-option key={w.code} value={w.code}>
-                          {w.name} · {w.code}
-                        </s-option>
-                      ))}
-                    </s-select>
-                  )}
-                  <s-text-area
-                    ref={messageRef}
-                    label="Your message"
-                    name="message"
-                    rows={6}
-                    maxLength={5000}
-                    value={message}
-                    error={errors.message || undefined}
-                    placeholder="What are you trying to do, and what happens instead? A page link helps a lot."
-                  />
-                  {result && !result.ok && result.error && (
-                    <s-banner tone="critical">
-                      {result.error} {mailto && <s-link href={mailto}>Email us instead</s-link>}
-                    </s-banner>
-                  )}
-                  <s-grid gridTemplateColumns="1fr auto" gap="base" alignItems="center">
-                    <s-text color="subdued">
-                      We include your store{shopName ? ` (${shopName})` : ""} so we can help faster.
-                    </s-text>
-                    <s-button
-                      variant="primary"
-                      icon="send"
-                      loading={sending || undefined}
-                      onClick={(event) => (event.currentTarget as HTMLElement).closest("form")?.requestSubmit()}
-                    >
-                      Send message
-                    </s-button>
-                  </s-grid>
-                </s-stack>
-              </fetcher.Form>
-            )}
-          </s-grid>
-        </s-query-container>
+              </s-grid>
+            </s-stack>
+          </fetcher.Form>
+        )}
       </s-section>
     </div>
   );

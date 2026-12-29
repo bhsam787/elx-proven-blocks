@@ -25,6 +25,7 @@ import cartStyles from "../styles/p-cart.css?url";
 import cartGalleryStyles from "../styles/p-cart-gallery.css?url";
 import cartChopiStyles from "../styles/p-cart-chopi.css?url";
 import bundleStyles from "../styles/p-bundles.css?url";
+import { VideoPlayer } from "../components/WatchVideo";
 
 export const links: LinksFunction = () => [
   { rel: "stylesheet", href: appStyles },
@@ -71,6 +72,7 @@ export default function App() {
       </s-app-nav>
       <PageMemory />
       <Outlet />
+      <VideoPlayer />
     </AppProvider>
   );
 }

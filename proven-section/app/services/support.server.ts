@@ -14,15 +14,11 @@
  */
 import nodemailer from "nodemailer";
 import prisma from "../db.server";
-import { SUPPORT_TOPICS } from "./support-topics";
 
 export interface SupportInput {
   shop: string;
   shopId: string;
-  topic: string;
   email: string;
-  name: string;
-  widgetCode: string | null;
   message: string;
 }
 
@@ -33,14 +29,11 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 /** Returns a field → error map; empty when the input is fine. */
 export function validateSupport(input: Partial<SupportInput>) {
   const errors: Record<string, string> = {};
-  if (!input.topic || !SUPPORT_TOPICS.includes(input.topic as (typeof SUPPORT_TOPICS)[number]))
-    errors.topic = "Pick what you need help with.";
   if (!input.email || !EMAIL_RE.test(input.email) || input.email.length > 200)
     errors.email = "Enter an email address we can reply to.";
   const message = (input.message ?? "").trim();
   if (message.length < 10) errors.message = "Tell us a little more (at least 10 characters).";
   if (message.length > 5000) errors.message = "Please keep it under 5,000 characters.";
-  if ((input.name ?? "").length > 120) errors.name = "That name is too long.";
   return errors;
 }
 
@@ -73,29 +66,12 @@ const escapeHtml = (text: string) =>
 async function store(input: SupportInput, id: string) {
   try {
     await prisma.$executeRaw`
-      INSERT INTO "SupportRequest" ("id", "shopId", "topic", "email", "name", "widgetCode", "message", "status", "createdAt")
-      VALUES (${id}, ${input.shopId}, ${input.topic}, ${input.email}, ${input.name}, ${input.widgetCode}, ${input.message}, 'open', NOW())`;
+      INSERT INTO "SupportRequest" ("id", "shopId", "topic", "email", "message", "status", "createdAt")
+      VALUES (${id}, ${input.shopId}, 'Help page', ${input.email}, ${input.message}, 'open', NOW())`;
     return true;
   } catch (error) {
     console.error("Support request not stored", error);
     return false;
-  }
-}
-
-/** The shop's last few requests, newest first (for "Your messages" on the Help page). */
-export async function recentSupport(shopId: string, limit = 5) {
-  try {
-    const rows = await prisma.$queryRaw<{ id: string; topic: string; widgetCode: string | null; createdAt: Date }[]>`
-      SELECT "id", "topic", "widgetCode", "createdAt" FROM "SupportRequest"
-      WHERE "shopId" = ${shopId} ORDER BY "createdAt" DESC LIMIT ${limit}`;
-    return rows.map((r) => ({
-      ref: r.id.slice(-6).toUpperCase(),
-      topic: r.topic,
-      widgetCode: r.widgetCode,
-      createdAt: new Date(r.createdAt).toISOString(),
-    }));
-  } catch {
-    return []; // Table missing: show nothing.
   }
 }
 
@@ -122,10 +98,7 @@ export async function submitSupport(input: SupportInput) {
     const from = process.env.SMTP_FROM || process.env.SMTP_USER || supportInbox()!;
     const rows: [string, string][] = [
       ["Store", input.shop],
-      ["Name", input.name || "–"],
       ["Reply to", input.email],
-      ["Topic", input.topic],
-      ["Section ID", input.widgetCode || "–"],
       ["Reference", ref],
     ];
     try {
@@ -133,7 +106,7 @@ export async function submitSupport(input: SupportInput) {
         from: `ELX - Proven Section <${from}>`,
         to: supportInbox()!,
         replyTo: input.email,
-        subject: `[Proven Section] ${input.topic} · ${input.shop} · #${ref}`,
+        subject: `[Proven Section] Message from ${input.shop} · #${ref}`,
         text: `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${input.message}`,
         html: `<table cellpadding="4">${rows
           .map(([k, v]) => `<tr><td><b>${escapeHtml(k)}</b></td><td>${escapeHtml(v)}</td></tr>`)
@@ -147,7 +120,7 @@ export async function submitSupport(input: SupportInput) {
           to: input.email,
           replyTo: supportInbox()!,
           subject: `We got your message (#${ref})`,
-          text: `Hi${input.name ? ` ${input.name}` : ""},\n\nThanks for reaching out. We got your message about "${input.topic}" and will reply to this address within one business day.\n\nYour message:\n${input.message}\n\nThe ELX - Proven Section team at Echologyx`,
+          text: `Hi,\n\nThanks for reaching out. We got your message and will reply to this address within one business day.\n\nYour message:\n${input.message}\n\nThe ELX - Proven Section team at Echologyx`,
         })
         .catch((error) => console.error("Support confirmation not sent", error));
       await mark(id, "sent", null);

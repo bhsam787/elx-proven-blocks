@@ -27,6 +27,7 @@ import { PlanNote } from "../components/Plan";
 import { rememberPage } from "../utils/pageMemory";
 import { useSettled } from "../utils/useSettled";
 import { StatusWait } from "../components/StatusWait";
+import { WatchVideo } from "../components/WatchVideo";
 
 type EmbedStatus = Awaited<ReturnType<typeof embedStatus>>;
 
@@ -186,6 +187,7 @@ function GoLiveCard({ data, status, looking, onTemplates }: { data: Data; status
   const theme = status.themeName ? `“${status.themeName}”` : "your live theme";
   return (
     <s-section heading="Put your cart drawer on your store" subheading="Three steps, about two minutes. Until then shoppers see your theme's own cart.">
+      <WatchVideo slot="secondary-actions" id="cart" />
       <div className="pvc-golive">
         <Steps label="Put your cart drawer on your store">
           <Step

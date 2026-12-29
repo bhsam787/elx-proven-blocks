@@ -49,6 +49,8 @@ import { DesignPicker } from "../widgets/DesignPicker";
 import { applyTemplate, designsFor } from "../widgets/templates";
 import { ignoredSettings } from "../widgets/ignoredSettings";
 import { defaultPreviewState, previewStatesFor } from "../widgets/previewStates";
+import { EditorTour, WatchRow } from "../components/WatchVideo";
+import type { VideoId } from "../data/videos";
 
 /** Sections that promise money off: the app's own discount applies it (needs a permission and the plan). */
 const NEEDS_DISCOUNT = new Set(["free-gift-progress", "second-item-offer"]);
@@ -210,6 +212,15 @@ const clampSplit = (value: number) => Math.max(30, Math.min(66, value));
  * and every piece of state (name, settings, parts…) kept the previous section's values, so a save
  * could write one section's settings into another.
  */
+/** The video that fits each tab. */
+const TAB_VIDEO: Record<"content" | "products" | "design" | "translate" | "place", VideoId> = {
+  content: "content",
+  products: "custom-data",
+  design: "design",
+  translate: "translate",
+  place: "placement",
+};
+
 export default function WidgetEditorRoute() {
   const { widget } = useLoaderData<typeof loader>();
   return <WidgetEditor key={widget.id} />;
@@ -1030,6 +1041,8 @@ function WidgetEditor() {
             <s-section padding="none" accessibilityLabel="Section settings">
             <EditorTabs plain label="Editor" value={tab} onValue={(next) => setTab(next as typeof tab)} tabs={editorTabs} />
             <div className="pve-panel__body">
+            <EditorTour />
+            <WatchRow id={tab === "design" && designScope !== "all" ? "devices" : TAB_VIDEO[tab]} text={editorTabs.find((one) => one.value === tab)?.hint ?? ""} />
 
             {isRetired(widget.type) && (
               <div style={{ marginBlockEnd: 12 }}>

@@ -22,6 +22,7 @@ import { DevicePreview } from "../components/DevicePreview";
 import { Icon } from "../components/Icon";
 import { ElxBotTip } from "../components/PageHero";
 import { DraftStep } from "../components/Plan";
+import { WatchVideo } from "../components/WatchVideo";
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const section = findSection(params.id ?? "");
@@ -235,6 +236,7 @@ export default function SectionDetail() {
               <ProofPanel proof={proof} />
               <section className="pv-panel">
                 <h2 className="pv-panel__title">Live in a few steps</h2>
+                <WatchVideo id="add-section" />
                 <ol className="pv-steps">
                   <li>Click Add to my store: we fill it in with proven defaults</li>
                   {section.setup.slice(0, 1).map((step) => (

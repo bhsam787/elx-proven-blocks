@@ -31,6 +31,7 @@ import { PlanNote } from "../components/Plan";
 import { rememberPage } from "../utils/pageMemory";
 import { useSettled } from "../utils/useSettled";
 import { StatusWait } from "../components/StatusWait";
+import { WatchVideo } from "../components/WatchVideo";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -424,6 +425,7 @@ export default function BundlesHome() {
                 Quantity tiers, sets, buy X get Y and build-your-own boxes, built on what won our own A/B tests. The price on the
                 bundle is the price at checkout, with no codes and no fake products.
               </p>
+              <WatchVideo id="bundle" label="How to create a bundle" />
             </div>
             <div className="chm-hero__stage">
               <p className="chm-hero__say">

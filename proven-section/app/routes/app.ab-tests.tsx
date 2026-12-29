@@ -33,8 +33,11 @@ import {
   verdictOf,
 } from "../components/analytics-ui-classic";
 import { scrollToEl } from "../utils/scroll";
-import { PlanNote } from "../components/Plan";
+import { PlanNote, usePlan } from "../components/Plan";
+import { PLAN_NAME, planWith, type PlanLimits } from "../plans";
 import { rememberPage } from "../utils/pageMemory";
+import { WatchVideo } from "../components/WatchVideo";
+import { videoOf } from "../data/videos";
 
 /**
  * A/B tests on the merchant's own store: hide a section from a random share of
@@ -122,9 +125,13 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   return { ok: true as const, message: `${on ? "Test started" : "Test ended"}. ${onText(devices)}` };
 };
 
+/** Plans with section A/B tests. A test that still runs on another plan can always be stopped. */
+const HAS_TESTS = (limits: PlanLimits) => limits.sectionTests !== 0;
+
 function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { changedAt: string | null; on: string }; focus: boolean }) {
   const fetcher = useFetcher<typeof action>();
   const navigate = useNavigate();
+  const locked = !HAS_TESTS(usePlan().limits);
   const pending = fetcher.state !== "idle";
   const on = pending ? fetcher.formData?.get("on") === "1" : widget.test.status !== "off";
   useEffect(() => {
@@ -193,7 +200,7 @@ function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { change
                 }`
               : "No shopper has seen it in the last 30 days. Add it to your theme before testing."
             : verdict.text}
-          {status === "off" && (
+          {status === "off" && !locked && (
             <>
               {" "}
               <Link to={`/app/ab-tests/${widget.id}`} className="pv-ab-more" tabIndex={-1}>
@@ -218,45 +225,51 @@ function TestRow({ widget, focus }: { widget: WidgetStats & AbPreview & { change
           <p className="pv-ab-warn">Not on your live theme, so it isn&apos;t collecting anything. Open it to add it.</p>
         )}
       </div>
-      <fetcher.Form method="post" className="pv-an-test__toggle pv-ab-toggle">
-        <input type="hidden" name="intent" value="test" />
-        <input type="hidden" name="id" value={widget.id} />
-        <input type="hidden" name="on" value={on ? "0" : "1"} />
-        {!on && (
-          <>
-            <label className="pv-ab-split">
-              <span className="pv-an-sr">Devices in the test</span>
-              <select name="device" defaultValue={widget.test.device} disabled={pending}>
-                {TEST_DEVICES.map((device) => (
-                  <option key={device.value} value={device.value}>
-                    {device.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="pv-ab-split">
-              <span className="pv-an-sr">Shoppers who see it</span>
-              <select name="split" defaultValue={String(widget.test.split || 50)} disabled={pending}>
-                <option value="50">Show to 50%</option>
-                <option value="70">Show to 70%</option>
-                <option value="90">Show to 90%</option>
-              </select>
-            </label>
-          </>
-        )}
-        <button
-          type="submit"
-          role="switch"
-          aria-checked={on}
-          aria-label={`Test ${widget.name}`}
-          className={`pv-an-switch${on ? " is-on" : ""}`}
-          data-repress
-          disabled={pending}
-        >
-          <i aria-hidden="true" />
-        </button>
-        <span>{on ? "Testing" : "Test it"}</span>
-      </fetcher.Form>
+      {locked && !on ? (
+        <Link to="/app/pricing" className="pv-an-test__toggle pv-ab-locked" aria-label={`Test ${widget.name}: on the ${PLAN_NAME[planWith(HAS_TESTS)]} plan, see the Plan page`}>
+          <Icon name="lock" size={14} /> {PLAN_NAME[planWith(HAS_TESTS)]}
+        </Link>
+      ) : (
+        <fetcher.Form method="post" className="pv-an-test__toggle pv-ab-toggle">
+          <input type="hidden" name="intent" value="test" />
+          <input type="hidden" name="id" value={widget.id} />
+          <input type="hidden" name="on" value={on ? "0" : "1"} />
+          {!on && (
+            <>
+              <label className="pv-ab-split">
+                <span className="pv-an-sr">Devices in the test</span>
+                <select name="device" defaultValue={widget.test.device} disabled={pending}>
+                  {TEST_DEVICES.map((device) => (
+                    <option key={device.value} value={device.value}>
+                      {device.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="pv-ab-split">
+                <span className="pv-an-sr">Shoppers who see it</span>
+                <select name="split" defaultValue={String(widget.test.split || 50)} disabled={pending}>
+                  <option value="50">Show to 50%</option>
+                  <option value="70">Show to 70%</option>
+                  <option value="90">Show to 90%</option>
+                </select>
+              </label>
+            </>
+          )}
+          <button
+            type="submit"
+            role="switch"
+            aria-checked={on}
+            aria-label={`Test ${widget.name}`}
+            className={`pv-an-switch${on ? " is-on" : ""}`}
+            data-repress
+            disabled={pending}
+          >
+            <i aria-hidden="true" />
+          </button>
+          <span>{on ? "Testing" : "Test it"}</span>
+        </fetcher.Form>
+      )}
     </li>
   );
 }
@@ -303,6 +316,11 @@ export default function AbTests() {
               Analytics shows how shoppers who saw a section behave. A test goes one step further: it proves the
               section itself made the difference. Optional, and you can stop it any time.
             </p>
+            {videoOf("ab-test") && (
+              <div className="pv-ab-hero__watch">
+                <WatchVideo id="ab-test" label="See how it works" />
+              </div>
+            )}
           </div>
           <ol className="pv-ab-steps">
             <li>
@@ -349,7 +367,7 @@ export default function AbTests() {
           </s-banner>
         )}
 
-        <PlanNote allows={(limits) => limits.sectionTests !== 0} heading={(name) => `A/B tests start on ${name}`}>
+        <PlanNote allows={HAS_TESTS} heading={(name) => `A/B tests start on ${name}`}>
           Show a section to half your shoppers and hide it from the rest, and see if it really sells more. Tests you ran before keep their results here.
         </PlanNote>
 

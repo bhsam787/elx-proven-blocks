@@ -2,7 +2,7 @@
 import { Link } from "react-router";
 import { DEVICES, type DeviceFilter, type DeviceGroup, type DeviceGroups, type DeviceReport } from "../utils/device";
 import { PLAN_NAME, planWith } from "../plans";
-import { PlanNote, usePlan } from "./Plan";
+import { PlanLock, usePlan } from "./Plan";
 import { MIN_VISITORS, RANGES, dayLabel, money, num, percent } from "./analytics-ui-classic";
 import { Icon } from "./Icon";
 
@@ -63,6 +63,45 @@ const since = (report: DeviceReport, from?: string) =>
     ? `Devices are counted since ${dayLabel(report.since)}. Shoppers from before that are only in “All devices”.`
     : "";
 
+/** The report as plans without it see it: the table's shape with grey blocks, never made-up numbers. */
+function LockedDevices({ title, heading, text, columns, test }: { title: string; heading: (plan: string) => string; text: string; columns: string[]; test?: boolean }) {
+  return (
+    <PlanLock allows={(one) => one.deviceReport} heading={heading} text={text}>
+      <s-section>
+        <div className="pv-an-card-head">
+          <div>
+            <span className="pv-an-eyebrow">
+              <Icon name="phone" size={13} /> By device
+            </span>
+            <h3 className="pv-an-h3">{title}</h3>
+          </div>
+        </div>
+        <div className={`pv-dev${test ? " pv-dev--test" : ""}`} style={{ "--n": columns.length } as React.CSSProperties}>
+          <div className="pv-dev__row pv-dev__row--head">
+            <span>Device</span>
+            {columns.map((label) => (
+              <span key={label}>{label}</span>
+            ))}
+          </div>
+          {DEVICES.map(({ id, label, icon }) => (
+            <div key={id} className="pv-dev__row">
+              <span className="pv-dev__name">
+                <Icon name={icon} size={17} />
+                <b>{label}</b>
+              </span>
+              {columns.map((column) => (
+                <span key={column} data-label={column}>
+                  <i className="pv-dev__blank" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </s-section>
+    </PlanLock>
+  );
+}
+
 /** The picked device can be clicked again to show all devices (`data-repress`, see lockSelected). `used`: what the second column counts. `from`: first day of the period. */
 export function DeviceCard({
   report,
@@ -82,9 +121,12 @@ export function DeviceCard({
   const { limits } = usePlan();
   if (!limits.deviceReport)
     return (
-      <PlanNote allows={(one) => one.deviceReport} heading={(name) => `Phones, tablets and desktop side by side, on ${name}`}>
-        See how shoppers on each device view, use and buy, and filter this whole page by device.
-      </PlanNote>
+      <LockedDevices
+        title="Phones, tablets and desktop side by side"
+        heading={(name) => `The device report is on ${name}`}
+        text="See how shoppers on each device view, use and buy, and filter this whole page by device."
+        columns={["Saw it", used, "Bought", "Revenue", "Per visitor"]}
+      />
     );
   const total = report.rows.reduce((sum, row) => sum + row.saw, 0);
   const counted = report.rows.some((row) => row.saw + row.used + row.orders > 0);
@@ -187,9 +229,13 @@ export function TestDevices({
   const { limits } = usePlan();
   if (!limits.deviceReport)
     return (
-      <PlanNote allows={(one) => one.deviceReport} heading={(name) => `This test by device, on ${name}`}>
-        See how each group did on phones, tablets and desktop.
-      </PlanNote>
+      <LockedDevices
+        title="How each group did on phones, tablets and desktop"
+        heading={(name) => `Test results by device are on ${name}`}
+        text="See how each group of this test did on phones, tablets and desktop."
+        columns={arms.map((arm) => arm.name)}
+        test
+      />
     );
   const shown = DEVICES.filter(({ id }) => groups[id]);
   return (

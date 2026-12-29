@@ -39,6 +39,7 @@ import { bundlePartClass, bundlePartInfo, bundleStyleCss, withoutStyle } from ".
 import type { DesignPart, DesignScope } from "../widgets/DesignPanel";
 import { scopeCss } from "../../packages/bundle-renderer/src/dom";
 import { PlanNote } from "../components/Plan";
+import { WatchRow } from "../components/WatchVideo";
 
 const COLLECTIONS = `#graphql
   query BundleCollections($ids: [ID!]!) { nodes(ids: $ids) { ... on Collection { id title } } }
@@ -782,6 +783,7 @@ export default function BundleEditor() {
                 ]}
               />
               <div className="pve-panel__body">
+              {(tab === "offer" || tab === "design" || tab === "rules") && <WatchRow id="bundle-design" text="Packs, looks and what shoppers pay, step by step." />}
               <PlanNote allows={(limits) => limits.liveBundles > 0} heading={(name) => `Live bundles start on ${name}`}>
                 Build and preview any bundle here and save it. To sell it on your store with the discount at checkout, upgrade.
               </PlanNote>

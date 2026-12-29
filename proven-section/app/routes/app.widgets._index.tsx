@@ -26,6 +26,7 @@ import { useFieldValue } from "../components/useFieldValue";
 import { getAnalyticsSummary } from "../services/analytics.server";
 import { filtersInBrowser, rememberPage } from "../utils/pageMemory";
 import { useSettled } from "../utils/useSettled";
+import { WatchVideo } from "../components/WatchVideo";
 
 const PER_PAGE = 10;
 /** Filter value for "every section" (Polaris selects can't hold an empty value). */
@@ -450,6 +451,7 @@ export default function Widgets() {
                 Add a section
               </s-button>
               <s-button href="/app/analytics">See analytics</s-button>
+              <WatchVideo id="not-showing" label="Section not showing?" />
             </PageHero>
             <s-banner tone={blocks.state === "ready" && !blocks.onTheme ? "warning" : "info"}>
               {blocks.state === "ready" &&

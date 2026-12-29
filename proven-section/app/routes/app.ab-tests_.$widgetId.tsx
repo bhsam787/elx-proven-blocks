@@ -31,7 +31,8 @@ import {
   verdictOf,
 } from "../components/analytics-ui-classic";
 import type { action as listAction } from "./app.ab-tests";
-import { PlanNote } from "../components/Plan";
+import { PlanLock } from "../components/Plan";
+import { WatchVideo } from "../components/WatchVideo";
 
 const SPLITS = [
   { value: 50, text: "Fastest answer" },
@@ -124,6 +125,7 @@ export default function AbTestDetail() {
       <s-link slot="breadcrumb-actions" href="/app/ab-tests">
         A/B tests
       </s-link>
+      <WatchVideo slot="secondary-actions" id="ab-test" label="How tests work" />
       <s-button slot="secondary-actions" href={`/app/analytics/${info.id}?example=0`}>
         Section analytics
       </s-button>
@@ -287,63 +289,66 @@ export default function AbTestDetail() {
                     </p>
                   </s-section>
                 )}
-                <PlanNote allows={(limits) => limits.sectionTests !== 0} heading={(name) => `A/B tests start on ${name}`}>
-                  Show a section to half your shoppers and hide it from the rest, and see if it really sells more. Tests you ran before keep their results here.
-                </PlanNote>
-                <s-section heading="Set up the test">
-                  <fetcher.Form method="post" action="/app/ab-tests" className="pv-abd__setup">
-                    <input type="hidden" name="intent" value="test" />
-                    <input type="hidden" name="id" value={info.id} />
-                    <input type="hidden" name="on" value="1" />
-                    <fieldset disabled={pending}>
-                      <legend>Which devices?</legend>
-                      <div className="pv-abd__options pv-abd__options--three">
-                        {TEST_DEVICES.map((device) => (
-                          <label key={device.value}>
-                            <input type="radio" name="device" value={device.value} checked={picked === device.value} onChange={() => setPicked(device.value)} />
-                            <b>{device.label}</b>
-                            <small>{device.text}</small>
-                          </label>
-                        ))}
+                <PlanLock
+                  allows={(limits) => limits.sectionTests !== 0}
+                  heading={(name) => `A/B tests start on ${name}`}
+                  text="Show this section to half your shoppers, hide it from the rest, and see if it really sells more."
+                >
+                  <s-section heading="Set up the test">
+                    <fetcher.Form method="post" action="/app/ab-tests" className="pv-abd__setup">
+                      <input type="hidden" name="intent" value="test" />
+                      <input type="hidden" name="id" value={info.id} />
+                      <input type="hidden" name="on" value="1" />
+                      <fieldset disabled={pending}>
+                        <legend>Which devices?</legend>
+                        <div className="pv-abd__options pv-abd__options--three">
+                          {TEST_DEVICES.map((device) => (
+                            <label key={device.value}>
+                              <input type="radio" name="device" value={device.value} checked={picked === device.value} onChange={() => setPicked(device.value)} />
+                              <b>{device.label}</b>
+                              <small>{device.text}</small>
+                            </label>
+                          ))}
+                        </div>
+                        {(picked !== "all" || during !== switches.on) && (
+                          <p className="pv-abd__note" role="status">
+                            During the test: {onText(during).toLowerCase()}.
+                            {goesOff ? ` It's on for ${deviceNames(goesOff)} now and goes off there. You can switch it on again in the section's Placement tab.` : ""} If it
+                            wins, you keep it on for {deviceNames(testedLetters(picked))}; if it loses, you switch it off there.
+                          </p>
+                        )}
+                      </fieldset>
+                      <fieldset disabled={pending}>
+                        <legend>How many of them see the section?</legend>
+                        <div className="pv-abd__options">
+                          {SPLITS.map((split) => (
+                            <label key={split.value}>
+                              <input type="radio" name="split" value={split.value} defaultChecked={(info.split || 50) === split.value} />
+                              <b>{split.value}%</b>
+                              <small>{split.text}</small>
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                      <p className="pv-abd__note">
+                        {stats && stats.views > 0
+                          ? `${num(stats.views)} shoppers saw this section in the last ${days.length} days, on all devices. `
+                          : "No shopper has seen this section lately: add it to your theme before you start. "}
+                        A result needs {MIN_VISITORS}+ shoppers in each group and {MIN_ORDERS}+ orders. Devices and split can&apos;t change
+                        while the test runs.
+                      </p>
+                      <div>
+                        <s-button
+                          variant="primary"
+                          loading={pending || undefined}
+                          onClick={(event: { currentTarget: EventTarget }) => (event.currentTarget as HTMLElement).closest("form")?.requestSubmit()}
+                        >
+                          Start test
+                        </s-button>
                       </div>
-                      {(picked !== "all" || during !== switches.on) && (
-                        <p className="pv-abd__note" role="status">
-                          During the test: {onText(during).toLowerCase()}.
-                          {goesOff ? ` It's on for ${deviceNames(goesOff)} now and goes off there. You can switch it on again in the section's Placement tab.` : ""} If it
-                          wins, you keep it on for {deviceNames(testedLetters(picked))}; if it loses, you switch it off there.
-                        </p>
-                      )}
-                    </fieldset>
-                    <fieldset disabled={pending}>
-                      <legend>How many of them see the section?</legend>
-                      <div className="pv-abd__options">
-                        {SPLITS.map((split) => (
-                          <label key={split.value}>
-                            <input type="radio" name="split" value={split.value} defaultChecked={(info.split || 50) === split.value} />
-                            <b>{split.value}%</b>
-                            <small>{split.text}</small>
-                          </label>
-                        ))}
-                      </div>
-                    </fieldset>
-                    <p className="pv-abd__note">
-                      {stats && stats.views > 0
-                        ? `${num(stats.views)} shoppers saw this section in the last ${days.length} days, on all devices. `
-                        : "No shopper has seen this section lately: add it to your theme before you start. "}
-                      A result needs {MIN_VISITORS}+ shoppers in each group and {MIN_ORDERS}+ orders. Devices and split can&apos;t change
-                      while the test runs.
-                    </p>
-                    <div>
-                      <s-button
-                        variant="primary"
-                        loading={pending || undefined}
-                        onClick={(event: { currentTarget: EventTarget }) => (event.currentTarget as HTMLElement).closest("form")?.requestSubmit()}
-                      >
-                        Start test
-                      </s-button>
-                    </div>
-                  </fetcher.Form>
-                </s-section>
+                    </fetcher.Form>
+                  </s-section>
+                </PlanLock>
               </>
             )}
           </>

@@ -8,13 +8,13 @@ export const SORT_EVENT = "pv-an-sort";
 
 type Key = "viewers" | "used" | "conversion" | "revenue" | "rpv" | "times" | "privacy";
 
-const TABS: { key: Key; label: string; icon: string; sortable: boolean }[] = [
-  { key: "viewers", label: "Saw it", icon: "eye", sortable: true },
+const TABS: { key: Key; label: string; icon: "view" | "wand" | "cart" | "chart-line" | "person" | "layer" | "lock"; sortable: boolean }[] = [
+  { key: "viewers", label: "Saw it", icon: "view", sortable: true },
   { key: "used", label: "Used it", icon: "wand", sortable: true },
   { key: "conversion", label: "Bought", icon: "cart", sortable: true },
-  { key: "revenue", label: "Revenue", icon: "trend", sortable: true },
-  { key: "rpv", label: "Per visitor", icon: "users", sortable: true },
-  { key: "times", label: "vs no ELX", icon: "layers", sortable: true },
+  { key: "revenue", label: "Revenue", icon: "chart-line", sortable: true },
+  { key: "rpv", label: "Per visitor", icon: "person", sortable: true },
+  { key: "times", label: "vs no ELX", icon: "layer", sortable: true },
   { key: "privacy", label: "Privacy", icon: "lock", sortable: false },
 ];
 
@@ -286,27 +286,26 @@ export function MetricExplainer() {
           <p className="pv-an-sub">Pick a number and move the sliders to see how it works.</p>
         </div>
       </div>
-      <div className="pv-mx__tabs" role="tablist" aria-label="Metrics">
+      <div className="pv-mx__tabs" role="group" aria-label="Metrics">
         {TABS.map((t) => (
-          <button
+          <s-button
             key={t.key}
-            type="button"
-            role="tab"
-            aria-selected={tab === t.key}
-            className={tab === t.key ? "is-on" : ""}
+            variant={tab === t.key ? "primary" : "secondary"}
+            icon={t.icon}
+            accessibilityLabel={tab === t.key ? `${t.label}, selected` : t.label}
             onClick={() => setTab(t.key)}
           >
-            <Icon name={t.icon} size={15} /> {t.label}
-          </button>
+            {t.label}
+          </s-button>
         ))}
       </div>
-      <div className="pv-mx__panel" role="tabpanel" aria-label={current.label} key={tab}>
+      <div className="pv-mx__panel" role="region" aria-label={current.label} key={tab}>
         <Panel />
       </div>
       {current.sortable && (
-        <button type="button" className="pv-mx__sort" onClick={sortBy}>
-          Sort my sections by “{current.label}” <Icon name="arrow" size={14} />
-        </button>
+        <div>
+          <s-button icon="sort" onClick={sortBy}>{`Sort my sections by “${current.label}”`}</s-button>
+        </div>
       )}
     </section>
   );

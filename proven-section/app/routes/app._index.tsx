@@ -6,7 +6,7 @@ import { shopOverview } from "../services/shop-overview.server";
 import { previewError, storeContext } from "../services/preview.server";
 import { pct } from "../sections/proof";
 import { loadProof } from "../services/store-proof.server";
-import { GOALS, goalLabel } from "../sections/catalog";
+import { GOALS, goalLabel, SECTIONS } from "../sections/catalog";
 import { libraryCard } from "../sections/cards.server";
 import { SectionCard } from "../sections/ui";
 import { ReviewCard, SupportHub } from "../components/HomeSupport";
@@ -16,10 +16,16 @@ import { ElxChatDemo } from "../components/ElxChatDemo";
 import { CountUp, WinTicker } from "../components/HeroMotion";
 import { ElxBotStage } from "../components/ElxBot";
 import { useActiveBlocks } from "../components/useActiveBlocks";
+import { HomeTools } from "../components/HomeTools";
 import { ResultsCard, type HomeResults } from "../components/ResultsCard";
+import { homeTools } from "../services/home.server";
 import { getAnalyticsSummary } from "../services/analytics.server";
 import { FreeSlotsCard } from "../components/Plan";
 import { rememberPage } from "../utils/pageMemory";
+import { WatchVideo } from "../components/WatchVideo";
+
+/** Winning tests a section needs to be on the leaderboard. */
+const LEADER_WINS = 5;
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session, redirect } = await authenticate.admin(request);
@@ -44,11 +50,12 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       return ""; // The greeting leaves the name out.
     }
   };
-  const [shop, name, proven, homeResults] = await Promise.all([
+  const [shop, name, proven, homeResults, tools] = await Promise.all([
     overview,
     shopName(),
     loadProof(),
     results(),
+    overview.then(({ id }) => homeTools(id)),
   ]);
   const entries = proven.libraryEntries();
   const trending = entries
@@ -56,7 +63,9 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     .sort((a, b) => b.trendScore - a.trendScore)
     .slice(0, 3)
     .map(libraryCard);
-  const leaders = [...entries]
+  // Enough wins to trust the typical lift: a section with 2 tests must not lead the list.
+  const leaders = entries
+    .filter((entry) => entry.proof.wins >= LEADER_WINS)
     .sort((a, b) => (b.proof.medianLift ?? 0) - (a.proof.medianLift ?? 0))
     .slice(0, 6)
     .map((entry) => ({
@@ -83,6 +92,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     trending,
     leaders,
     goals,
+    tools,
     summary: proven.summary,
     // The hero's "most proven": the sections with the most winning tests.
     showcase: [...entries]
@@ -106,6 +116,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       .sort((a, b) => b.lift - a.lift)
       .slice(0, 16),
     sectionCount: entries.length,
+    popularCount: SECTIONS.filter((section) => section.collection === "popular").length,
     results: homeResults,
     diagnostics: process.env.NODE_ENV === "development" ? previewError(session.shop) : null,
   };
@@ -131,7 +142,7 @@ const GOAL_ICON: Record<string, "shield-check-mark" | "check-circle" | "clock" |
 };
 
 export default function Home() {
-  const { shopName, inUse, widgetCount, trending, leaders, goals, summary, showcase, ticker, diagnostics, sectionCount, results } =
+  const { shopName, inUse, widgetCount, trending, leaders, goals, tools, summary, showcase, ticker, diagnostics, sectionCount, popularCount, results } =
     useLoaderData<typeof loader>();
   const greeting = useGreeting();
   const blocks = useActiveBlocks();
@@ -160,6 +171,8 @@ export default function Home() {
   ];
   const doneCount = steps.filter((step) => step.done).length;
   const next = steps.find((step) => !step.done);
+  // Gone once the first section is on the store (or when the theme can't be checked).
+  const showSteps = !hasWidget || (blocks.state === "ready" && !onTheme);
 
   return (
     <s-page heading="ELX - Proven Section" inlineSize="large">
@@ -182,13 +195,13 @@ export default function Home() {
                 {shopName ? `, ${shopName}` : ""}
               </span>
               <h2 id="pv-hero-title" className="pv-hero2__title">
-                Add the sections that <span>already won</span> real A/B tests
+                Sell more with what <span>already won</span> real A/B tests
               </h2>
               <p className="pv-hero2__lead">
                 {summary.stores
-                  ? `Every section comes from ${summary.winningTests} winning experiments for ${summary.brands} online brands, run by us and by stores using this app.`
-                  : `Every section comes from ${summary.winningTests} winning experiments we ran for ${summary.brands} online brands.`}{" "}
-                Make it yours with a live preview, then add it to your theme in minutes.
+                  ? `Sections, a cart drawer and bundles, built on ${summary.winningTests} winning experiments for ${summary.brands} online brands, run by us and by stores using this app.`
+                  : `Sections, a cart drawer and bundles, built on ${summary.winningTests} winning experiments we ran for ${summary.brands} online brands.`}{" "}
+                Make them yours with a live preview, then add them to your theme in minutes.
               </p>
               <div className="pv-hero2__actions">
                 <s-button variant="primary" href="/app/library" icon="arrow-right">
@@ -228,6 +241,7 @@ export default function Home() {
                     text: `${summary.winningTests} winning tests from ${summary.brands} brands in ${summary.industries}${summary.stores ? "+" : ""} industries. All anonymous.`,
                     pose: "cheer",
                   },
+                  { text: "I also do cart drawers and bundles now. Have a look right below!", pose: "cheer" },
                   { text: "Not sure where to start? Pick a goal below and I'll show you what moved it.", pose: "think" },
                   { text: "No code needed, and your theme stays untouched. Remove a section any time.", pose: "jump" },
                 ]}
@@ -293,40 +307,51 @@ export default function Home() {
       </div>
       <div className="pv-stack pv-home pv-home--body">
 
+        <HomeTools
+          tools={tools}
+          sections={widgetCount}
+          proven={sectionCount}
+          popular={popularCount}
+          winningTests={summary.winningTests}
+          blocks={blocks}
+        />
         {hasWidget && <ResultsCard results={results} />}
         <FreeSlotsCard />
 
-        <s-section heading="Get your first winner live" subheading="Three steps to your first proven section on your store.">
-          <s-text slot="supplemental" color="subdued">
-            {doneCount === steps.length ? "All set" : `${doneCount} of ${steps.length} steps completed`}
-          </s-text>
-          <s-stack gap="small">
-            {steps.map((step, index) => (
-              <s-stack key={step.title} gap="small">
-                {index > 0 && <s-divider />}
-                <s-grid gridTemplateColumns="auto minmax(0, 1fr) auto" gap="base" alignItems="center">
-                  {step.checking ? (
-                    <s-spinner size="base" accessibilityLabel="Checking your theme" />
-                  ) : (
-                    <s-icon
-                      type={step.done ? "check-circle-filled" : "circle-dashed"}
-                      tone={step.done ? "success" : "neutral"}
-                    />
-                  )}
-                  <s-stack gap="none">
-                    <s-text type={step === next ? "strong" : "generic"}>{step.title}</s-text>
-                    <s-text color="subdued">{step.text}</s-text>
-                  </s-stack>
-                  {step === next && (
-                    <s-button variant="primary" href={step.action.href}>
-                      {step.action.label}
-                    </s-button>
-                  )}
-                </s-grid>
-              </s-stack>
-            ))}
-          </s-stack>
-        </s-section>
+        {showSteps && (
+          <s-section heading="Get your first winner live" subheading="Three steps to your first proven section on your store.">
+            <WatchVideo slot="secondary-actions" id="add-section" />
+            <s-text slot="supplemental" color="subdued">
+              {`${doneCount} of ${steps.length} steps completed`}
+            </s-text>
+            <s-stack gap="small">
+              {steps.map((step, index) => (
+                <s-stack key={step.title} gap="small">
+                  {index > 0 && <s-divider />}
+                  <s-grid gridTemplateColumns="auto minmax(0, 1fr) auto" gap="base" alignItems="center">
+                    {step.checking ? (
+                      <s-spinner size="base" accessibilityLabel="Checking your theme" />
+                    ) : (
+                      <s-icon
+                        type={step.done ? "check-circle-filled" : "circle-dashed"}
+                        tone={step.done ? "success" : "neutral"}
+                      />
+                    )}
+                    <s-stack gap="none">
+                      <s-text type={step === next ? "strong" : "generic"}>{step.title}</s-text>
+                      {!step.done && <s-text color="subdued">{step.text}</s-text>}
+                    </s-stack>
+                    {step === next && (
+                      <s-button variant="primary" href={step.action.href}>
+                        {step.action.label}
+                      </s-button>
+                    )}
+                  </s-grid>
+                </s-stack>
+              ))}
+            </s-stack>
+          </s-section>
+        )}
 
         <s-section heading="Winning right now" subheading={`Ranked by ${summary.stores ? "the" : "our"} newest winning tests. The list changes as new results come in.`}>
           <s-button slot="secondary-actions" href="/app/library">
@@ -337,6 +362,36 @@ export default function Home() {
               <SectionCard key={entry.id} entry={entry} inUse={inUse[entry.id]} />
             ))}
           </div>
+        </s-section>
+
+        <s-section heading="Winning sections leaderboard" subheading={`Biggest typical lift in revenue per visitor, from sections with at least ${LEADER_WINS} winning tests.`}>
+          <s-table>
+            <s-table-header-row>
+              <s-table-header listSlot="primary">Section</s-table-header>
+              <s-table-header listSlot="labeled" format="numeric">Typical lift</s-table-header>
+              <s-table-header listSlot="labeled" format="numeric">Tests won</s-table-header>
+              <s-table-header listSlot="labeled" format="numeric">Best result</s-table-header>
+            </s-table-header-row>
+            <s-table-body>
+              {leaders.map((leader, index) => (
+                <s-table-row key={leader.id} clickDelegate={`pv-lead-${leader.id}`}>
+                  <s-table-cell>
+                    <s-stack gap="none">
+                      <s-link id={`pv-lead-${leader.id}`} href={`/app/library/${leader.id}`}>
+                        {`${index + 1}. ${leader.name}`}
+                      </s-link>
+                      <s-text color="subdued">{leader.tagline}</s-text>
+                    </s-stack>
+                  </s-table-cell>
+                  <s-table-cell>
+                    <s-text tone="success">{pct(leader.median)}</s-text>
+                  </s-table-cell>
+                  <s-table-cell>{leader.wins}</s-table-cell>
+                  <s-table-cell>{pct(leader.best)}</s-table-cell>
+                </s-table-row>
+              ))}
+            </s-table-body>
+          </s-table>
         </s-section>
 
         <s-section heading="What do you want to improve?" subheading="Start from your goal. We'll show the sections that moved it.">
@@ -369,36 +424,6 @@ export default function Home() {
               </s-stack>
             </s-clickable>
           </s-grid>
-        </s-section>
-
-        <s-section heading="Biggest typical revenue lift" subheading="Median lift in revenue per visitor across each section's winning tests.">
-          <s-table>
-            <s-table-header-row>
-              <s-table-header listSlot="primary">Section</s-table-header>
-              <s-table-header listSlot="labeled" format="numeric">Typical lift</s-table-header>
-              <s-table-header listSlot="labeled" format="numeric">Tests won</s-table-header>
-              <s-table-header listSlot="labeled" format="numeric">Best result</s-table-header>
-            </s-table-header-row>
-            <s-table-body>
-              {leaders.map((leader, index) => (
-                <s-table-row key={leader.id} clickDelegate={`pv-lead-${leader.id}`}>
-                  <s-table-cell>
-                    <s-stack gap="none">
-                      <s-link id={`pv-lead-${leader.id}`} href={`/app/library/${leader.id}`}>
-                        {`${index + 1}. ${leader.name}`}
-                      </s-link>
-                      <s-text color="subdued">{leader.tagline}</s-text>
-                    </s-stack>
-                  </s-table-cell>
-                  <s-table-cell>
-                    <s-text tone="success">{pct(leader.median)}</s-text>
-                  </s-table-cell>
-                  <s-table-cell>{leader.wins}</s-table-cell>
-                  <s-table-cell>{pct(leader.best)}</s-table-cell>
-                </s-table-row>
-              ))}
-            </s-table-body>
-          </s-table>
         </s-section>
 
         <section className="pv-bot" aria-labelledby="pv-bot-title">

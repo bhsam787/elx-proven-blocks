@@ -213,3 +213,34 @@ export function PlanNote({ allows, heading, children }: { allows: (limits: PlanL
     </s-banner>
   );
 }
+
+/** React 18 doesn't know `inert` yet: as a plain attribute it keeps mouse, keyboard and screen readers out. */
+const INERT = { inert: "" } as object;
+
+/**
+ * For a tool the plan doesn't have at all: it stays visible as a faded example that can't be used,
+ * with a card on top that says which plan has it. Saved results belong outside it.
+ */
+export function PlanLock({ allows, heading, text, children }: { allows: (limits: PlanLimits) => boolean; heading: (plan: string) => string; text: ReactNode; children: ReactNode }) {
+  const { limits } = usePlan();
+  if (allows(limits)) return <>{children}</>;
+  return (
+    <div className="pm-lock">
+      <div className="pm-lock__content" {...INERT}>
+        {children}
+      </div>
+      <div className="pm-lock__over">
+        <div className="pm-lock__card">
+          <span className="pm-lock__icon" aria-hidden="true">
+            <s-icon type="lock" />
+          </span>
+          <h3>{heading(PLAN_NAME[planWith(allows)])}</h3>
+          <p>{text}</p>
+          <s-button variant="primary" href="/app/pricing">
+            See plans
+          </s-button>
+        </div>
+      </div>
+    </div>
+  );
+}

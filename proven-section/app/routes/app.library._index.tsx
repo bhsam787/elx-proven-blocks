@@ -25,6 +25,8 @@ import {
 } from "../components/SegmentBar";
 import { ALL, useFieldValue } from "../components/useFieldValue";
 import { filtersInBrowser, rememberPage } from "../utils/pageMemory";
+import { WatchVideo } from "../components/WatchVideo";
+import { videoOf } from "../data/videos";
 
 /** Filters live in the URL but the loader ignores them: a filter change needs no server round trip. */
 export const shouldRevalidate = filtersInBrowser;
@@ -216,7 +218,9 @@ export default function Library() {
               pose: "radar",
             },
           ]}
-        />
+        >
+          {videoOf("choose") && <WatchVideo id="choose" label="How to choose" />}
+        </PageHero>
 
         <s-section accessibilityLabel="Filter sections">
           <s-stack gap="base">

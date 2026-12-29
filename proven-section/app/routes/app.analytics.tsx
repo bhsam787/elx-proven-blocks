@@ -61,6 +61,7 @@ import {
   type StoreCompare,
 } from "../components/analytics-ui-classic";
 import { rememberPage } from "../utils/pageMemory";
+import { WatchVideo } from "../components/WatchVideo";
 
 /**
  * Always-on section performance: no test needed. Every placed section is
@@ -233,6 +234,7 @@ export default function Analytics() {
             </h2>
           </div>
           <div className="pv-an-bar__tools">
+            <WatchVideo id="analytics" label="What the numbers mean" />
             {view !== "tests" && <DevicePicker device={device} href={href} />}
             <RangePicker range={range} href={href} />
           </div>

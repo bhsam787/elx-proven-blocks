@@ -3,13 +3,13 @@
  * one thing in it, split the shoppers, start. Results: /app/ab-tests/bundle/:id.
  * Variants are edited in the Offer and Design tabs ("Editing Variant B").
  */
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Bundle, BundleTest } from "../../packages/bundle-core/src/types";
 import { Step, Steps, stepStates } from "../components/Steps";
 import { PolarisField } from "../widgets/polaris";
 import { newId, PATCH_LABEL } from "./lib";
 import type { Change } from "./OfferTab";
-import { PlanNote, usePlan } from "../components/Plan";
+import { PlanLock, usePlan } from "../components/Plan";
 import { dayLabel } from "../utils/numbers";
 
 const EMPTY: BundleTest = { status: "off", variants: [], holdout: 0 };
@@ -102,255 +102,267 @@ export function TestTab({ bundle, change, editing, onEdit, onGo, onRun, busy, pr
     </s-section>
   );
 
+  // Without the plan the whole set-up is locked; a test that still runs can always be stopped.
+  const lock = (setup: ReactNode) => (
+    <PlanLock
+      allows={(one) => one.bundleTests || running}
+      heading={(name) => `Bundle A/B tests are on ${name}`}
+      text="Show two versions of this bundle to different shoppers and keep the one that earns more."
+    >
+      {setup}
+    </PlanLock>
+  );
+
   // The winner is part of the main offer now, so its versions say nothing any more.
   if (test.status === "ended" && test.winner)
     return (
       <>
         {hasResults && resultsSection}
-        <s-section heading="Test your next idea">
-          <s-stack gap="base">
-            <s-paragraph>
-              {test.winner === "main" ? "You kept the main offer." : `${test.variants.find((variant) => variant.id === test.winner)?.name ?? "The winner"} is your main offer now.`} Start
-              fresh with a new second version. The last results stay until you publish the new test.
-            </s-paragraph>
-            <s-stack direction="inline">
-              <s-button variant="primary" icon="plus" onClick={() => change({ ...bundle, test: EMPTY }, "test:new")}>
-                Plan a new test
-              </s-button>
+        {lock(
+          <s-section heading="Test your next idea">
+            <s-stack gap="base">
+              <s-paragraph>
+                {test.winner === "main" ? "You kept the main offer." : `${test.variants.find((variant) => variant.id === test.winner)?.name ?? "The winner"} is your main offer now.`} Start
+                fresh with a new second version. The last results stay until you publish the new test.
+              </s-paragraph>
+              <s-stack direction="inline">
+                <s-button variant="primary" icon="plus" onClick={() => change({ ...bundle, test: EMPTY }, "test:new")}>
+                  Plan a new test
+                </s-button>
+              </s-stack>
             </s-stack>
-          </s-stack>
-        </s-section>
+          </s-section>
+        )}
       </>
     );
 
   return (
     <>
-      <PlanNote allows={(one) => one.bundleTests} heading={(name) => `Bundle A/B tests are on ${name}`}>
-        Set up two versions here now, and start the test once you upgrade.
-      </PlanNote>
       {running && resultsSection}
-      <s-section heading="A/B test this offer" subheading="Show two versions to different shoppers. The one that earns more per visitor wins.">
-        <Steps label="Set up the A/B test">
-          <Step n={1} state={states[0]} title="Make a second version" text="Your bundle as it is now is the main offer. Add a copy of it to test against.">
-            <div className="pvb-versions">
-              {versions.map((version) => {
-                const variant = test.variants.find((one) => one.id === version.id);
-                const shown = editing === version.id;
-                return (
-                  <div key={version.id} className={`pvb-version${shown ? " is-shown" : ""}`} style={tint(version.color)}>
-                    <span className="pvb-version__letter" aria-hidden="true">
-                      {version.letter}
-                    </span>
-                    <div className="pvb-version__name">
-                      {variant ? (
-                        <PolarisField
-                          label={`Name of version ${version.letter}`}
-                          hideLabel
-                          value={variant.name}
-                          onValue={(name) => setTest({ variants: test.variants.map((other) => (other.id === variant.id ? { ...other, name } : other)) }, `name:${variant.id}`)}
-                        />
-                      ) : (
-                        <>
-                          <strong>Main offer</strong>
-                          <span>Your bundle as set up</span>
-                        </>
-                      )}
-                    </div>
-                    <div className="pvb-version__tools">
-                      {shown ? (
-                        <s-badge tone="info" icon="view">
-                          In the preview
-                        </s-badge>
-                      ) : (
-                        <s-button variant="tertiary" icon="view" accessibilityLabel={`Show ${version.name} in the preview`} onClick={() => onEdit(version.id)}>
-                          Show
-                        </s-button>
-                      )}
-                      {variant && (
-                        <s-button
-                          variant="tertiary"
-                          icon="delete"
-                          accessibilityLabel={`Remove ${version.name}`}
-                          onClick={() => {
-                            if (shown) onEdit("main");
-                            setTest({ variants: test.variants.filter((other) => other.id !== variant.id) }, "remove");
-                          }}
-                        />
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-            {test.variants.length < 3 && (
-              <div>
-                <s-button icon="plus" variant={test.variants.length || test.holdout ? "secondary" : "primary"} onClick={addVariant}>
-                  {test.variants.length ? "Add another version" : "Add a second version"}
-                </s-button>
-              </div>
-            )}
-          </Step>
-
-          <Step
-            n={2}
-            state={states[1]}
-            title="Change one thing in it"
-            text="For example a bigger discount, other pack sizes or another look. Only one, so you know what made the difference."
-          >
-            {test.variants.length > 0 && (
+      {lock(
+        <s-section heading="A/B test this offer" subheading="Show two versions to different shoppers. The one that earns more per visitor wins.">
+          <Steps label="Set up the A/B test">
+            <Step n={1} state={states[0]} title="Make a second version" text="Your bundle as it is now is the main offer. Add a copy of it to test against.">
               <div className="pvb-versions">
-                {test.variants.map((variant, index) => {
-                  const changes = changesOf(variant);
-                  const edit = (tab: "offer" | "design") => {
-                    onEdit(variant.id);
-                    onGo(tab);
-                  };
+                {versions.map((version) => {
+                  const variant = test.variants.find((one) => one.id === version.id);
+                  const shown = editing === version.id;
                   return (
-                    <div key={variant.id} className="pvb-version" style={tint(COLORS[index + 1] ?? COLORS[3])}>
+                    <div key={version.id} className={`pvb-version${shown ? " is-shown" : ""}`} style={tint(version.color)}>
                       <span className="pvb-version__letter" aria-hidden="true">
-                        {LETTERS[index]}
+                        {version.letter}
                       </span>
                       <div className="pvb-version__name">
-                        <strong>{variant.name || `Variant ${LETTERS[index]}`}</strong>
-                        <span className={changes.length ? undefined : "is-missing"}>{changes.length ? `Changed: ${changes.join(", ").toLowerCase()}` : "Still the same as the main offer"}</span>
+                        {variant ? (
+                          <PolarisField
+                            label={`Name of version ${version.letter}`}
+                            hideLabel
+                            value={variant.name}
+                            onValue={(name) => setTest({ variants: test.variants.map((other) => (other.id === variant.id ? { ...other, name } : other)) }, `name:${variant.id}`)}
+                          />
+                        ) : (
+                          <>
+                            <strong>Main offer</strong>
+                            <span>Your bundle as set up</span>
+                          </>
+                        )}
                       </div>
                       <div className="pvb-version__tools">
-                        <s-button icon="discount" onClick={() => edit("offer")}>
-                          Change offer
-                        </s-button>
-                        <s-button icon="paint-brush-flat" onClick={() => edit("design")}>
-                          Change look
-                        </s-button>
+                        {shown ? (
+                          <s-badge tone="info" icon="view">
+                            In the preview
+                          </s-badge>
+                        ) : (
+                          <s-button variant="tertiary" icon="view" accessibilityLabel={`Show ${version.name} in the preview`} onClick={() => onEdit(version.id)}>
+                            Show
+                          </s-button>
+                        )}
+                        {variant && (
+                          <s-button
+                            variant="tertiary"
+                            icon="delete"
+                            accessibilityLabel={`Remove ${version.name}`}
+                            onClick={() => {
+                              if (shown) onEdit("main");
+                              setTest({ variants: test.variants.filter((other) => other.id !== variant.id) }, "remove");
+                            }}
+                          />
+                        )}
                       </div>
                     </div>
                   );
                 })}
               </div>
-            )}
-          </Step>
-
-          <Step n={3} state={states[2]} title="Split your shoppers" text="Who sees what. An even split gives an answer fastest; each shopper keeps the same version on every visit.">
-            <div className="pvb-split" role="img" aria-label={groups.map((group) => `${group.name} ${group.share}%`).join(", ")}>
-              {groups
-                .filter((group) => group.share > 0)
-                .map((group) => (
-                  <span key={group.id} style={{ ...tint(group.color), flexGrow: group.share }}>
-                    {group.share >= 8 ? `${group.share}%` : ""}
-                  </span>
-                ))}
-            </div>
-            <div className="pvb-shares">
-              <div className="pvb-sharebox" style={tint(COLORS[0])}>
-                <span className="pvb-sharebox__label">Main offer</span>
-                <span className="pvb-sharebox__rest">
-                  <strong>{split}%</strong> the rest
-                </span>
-              </div>
-              {test.variants.map((variant, index) => (
-                <div key={variant.id} className="pvb-sharebox" style={tint(COLORS[index + 1] ?? COLORS[3])}>
-                  <span className="pvb-sharebox__label">{variant.name || `Variant ${LETTERS[index]}`}</span>
-                  <PolarisField
-                    kind="number"
-                    label={`${variant.name}: % of shoppers`}
-                    hideLabel
-                    min={1}
-                    max={90}
-                    value={String(variant.share)}
-                    onValue={(raw) =>
-                      setTest(
-                        { variants: test.variants.map((other) => (other.id === variant.id ? { ...other, share: Math.max(1, Math.min(90, Math.round(Number(raw) || 1))) } : other)) },
-                        `share:${variant.id}`,
-                      )
-                    }
-                  />
-                </div>
-              ))}
-              <div className="pvb-sharebox" style={tint(HOLDOUT_COLOR)}>
-                <span className="pvb-sharebox__label">No bundle (optional)</span>
-                <PolarisField
-                  kind="number"
-                  label="No bundle: % of shoppers"
-                  hideLabel
-                  min={0}
-                  max={50}
-                  value={String(test.holdout)}
-                  onValue={(raw) => setTest({ holdout: Math.max(0, Math.min(50, Math.round(Number(raw) || 0))) }, "holdout")}
-                />
-              </div>
-            </div>
-            <p className="pvb-steptip">“No bundle” shoppers see no bundle at all, to learn if having one pays off. 10–20% is enough, 0 = off.</p>
-            {over ? (
-              <s-banner tone="critical">These add up to {usedShare(test)}%. Lower them to stay under 100%.</s-banner>
-            ) : (
-              hasGroups && split < 10 && <s-banner tone="warning">The main offer needs at least 10% of shoppers. Lower the others.</s-banner>
-            )}
-            {test.variants.length > 0 && (
-              <div>
-                <s-button onClick={splitEvenly}>Split evenly</s-button>
-              </div>
-            )}
-          </Step>
-
-          <Step
-            n={4}
-            state={states[3]}
-            title={running ? "Your test is running" : "Start the test"}
-            text={
-              running
-                ? `Since ${test.startedAt ? dayLabel(test.startedAt) : "you published"}. Leave the offers as they are until you have a result: changes make it hard to read.`
-                : `${test.status === "ended" ? "The last test has ended and everyone sees the main offer. " : ""}Starting publishes the bundle to your store with your latest changes.`
-            }
-          >
-            {running ? (
-              <div>
-                <s-button
-                  tone="critical"
-                  loading={busy || undefined}
-                  onClick={() => (live ? onRun(withTest({ status: "ended" })) : setTest({ status: "ended" }, "stop"))}
-                >
-                  Stop the test
-                </s-button>
-              </div>
-            ) : (
-              <>
-                {!ready && (
-                  <ul className="pvb-todo">
-                    {!hasGroups && <li>Add a second version (step 1).</li>}
-                    {same.map((variant) => (
-                      <li key={variant.id}>Change something in {variant.name || "the new version"} (step 2).</li>
-                    ))}
-                    {changed && !splitOk && <li>Fix the split (step 3).</li>}
-                    {problems.map((problem) => (
-                      <li key={problem}>
-                        {problem}{" "}
-                        <s-link
-                          onClick={() => {
-                            onEdit("main");
-                            onGo("offer");
-                          }}
-                        >
-                          Open the Offer tab
-                        </s-link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+              {test.variants.length < 3 && (
                 <div>
-                  <s-button
-                    variant="primary"
-                    icon="play-circle"
-                    disabled={!ready || busy || undefined}
-                    loading={(ready && busy) || undefined}
-                    onClick={() => onRun(withTest({ status: "running", startedAt: new Date().toISOString() }))}
-                  >
-                    {test.status === "ended" ? "Start a new test and publish" : "Start test and publish"}
+                  <s-button icon="plus" variant={test.variants.length || test.holdout ? "secondary" : "primary"} onClick={addVariant}>
+                    {test.variants.length ? "Add another version" : "Add a second version"}
                   </s-button>
                 </div>
-              </>
-            )}
-          </Step>
-        </Steps>
-      </s-section>
+              )}
+            </Step>
+
+            <Step
+              n={2}
+              state={states[1]}
+              title="Change one thing in it"
+              text="For example a bigger discount, other pack sizes or another look. Only one, so you know what made the difference."
+            >
+              {test.variants.length > 0 && (
+                <div className="pvb-versions">
+                  {test.variants.map((variant, index) => {
+                    const changes = changesOf(variant);
+                    const edit = (tab: "offer" | "design") => {
+                      onEdit(variant.id);
+                      onGo(tab);
+                    };
+                    return (
+                      <div key={variant.id} className="pvb-version" style={tint(COLORS[index + 1] ?? COLORS[3])}>
+                        <span className="pvb-version__letter" aria-hidden="true">
+                          {LETTERS[index]}
+                        </span>
+                        <div className="pvb-version__name">
+                          <strong>{variant.name || `Variant ${LETTERS[index]}`}</strong>
+                          <span className={changes.length ? undefined : "is-missing"}>{changes.length ? `Changed: ${changes.join(", ").toLowerCase()}` : "Still the same as the main offer"}</span>
+                        </div>
+                        <div className="pvb-version__tools">
+                          <s-button icon="discount" onClick={() => edit("offer")}>
+                            Change offer
+                          </s-button>
+                          <s-button icon="paint-brush-flat" onClick={() => edit("design")}>
+                            Change look
+                          </s-button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </Step>
+
+            <Step n={3} state={states[2]} title="Split your shoppers" text="Who sees what. An even split gives an answer fastest; each shopper keeps the same version on every visit.">
+              <div className="pvb-split" role="img" aria-label={groups.map((group) => `${group.name} ${group.share}%`).join(", ")}>
+                {groups
+                  .filter((group) => group.share > 0)
+                  .map((group) => (
+                    <span key={group.id} style={{ ...tint(group.color), flexGrow: group.share }}>
+                      {group.share >= 8 ? `${group.share}%` : ""}
+                    </span>
+                  ))}
+              </div>
+              <div className="pvb-shares">
+                <div className="pvb-sharebox" style={tint(COLORS[0])}>
+                  <span className="pvb-sharebox__label">Main offer</span>
+                  <span className="pvb-sharebox__rest">
+                    <strong>{split}%</strong> the rest
+                  </span>
+                </div>
+                {test.variants.map((variant, index) => (
+                  <div key={variant.id} className="pvb-sharebox" style={tint(COLORS[index + 1] ?? COLORS[3])}>
+                    <span className="pvb-sharebox__label">{variant.name || `Variant ${LETTERS[index]}`}</span>
+                    <PolarisField
+                      kind="number"
+                      label={`${variant.name}: % of shoppers`}
+                      hideLabel
+                      min={1}
+                      max={90}
+                      value={String(variant.share)}
+                      onValue={(raw) =>
+                        setTest(
+                          { variants: test.variants.map((other) => (other.id === variant.id ? { ...other, share: Math.max(1, Math.min(90, Math.round(Number(raw) || 1))) } : other)) },
+                          `share:${variant.id}`,
+                        )
+                      }
+                    />
+                  </div>
+                ))}
+                <div className="pvb-sharebox" style={tint(HOLDOUT_COLOR)}>
+                  <span className="pvb-sharebox__label">No bundle (optional)</span>
+                  <PolarisField
+                    kind="number"
+                    label="No bundle: % of shoppers"
+                    hideLabel
+                    min={0}
+                    max={50}
+                    value={String(test.holdout)}
+                    onValue={(raw) => setTest({ holdout: Math.max(0, Math.min(50, Math.round(Number(raw) || 0))) }, "holdout")}
+                  />
+                </div>
+              </div>
+              <p className="pvb-steptip">“No bundle” shoppers see no bundle at all, to learn if having one pays off. 10–20% is enough, 0 = off.</p>
+              {over ? (
+                <s-banner tone="critical">These add up to {usedShare(test)}%. Lower them to stay under 100%.</s-banner>
+              ) : (
+                hasGroups && split < 10 && <s-banner tone="warning">The main offer needs at least 10% of shoppers. Lower the others.</s-banner>
+              )}
+              {test.variants.length > 0 && (
+                <div>
+                  <s-button onClick={splitEvenly}>Split evenly</s-button>
+                </div>
+              )}
+            </Step>
+
+            <Step
+              n={4}
+              state={states[3]}
+              title={running ? "Your test is running" : "Start the test"}
+              text={
+                running
+                  ? `Since ${test.startedAt ? dayLabel(test.startedAt) : "you published"}. Leave the offers as they are until you have a result: changes make it hard to read.`
+                  : `${test.status === "ended" ? "The last test has ended and everyone sees the main offer. " : ""}Starting publishes the bundle to your store with your latest changes.`
+              }
+            >
+              {running ? (
+                <div>
+                  <s-button
+                    tone="critical"
+                    loading={busy || undefined}
+                    onClick={() => (live ? onRun(withTest({ status: "ended" })) : setTest({ status: "ended" }, "stop"))}
+                  >
+                    Stop the test
+                  </s-button>
+                </div>
+              ) : (
+                <>
+                  {!ready && (
+                    <ul className="pvb-todo">
+                      {!hasGroups && <li>Add a second version (step 1).</li>}
+                      {same.map((variant) => (
+                        <li key={variant.id}>Change something in {variant.name || "the new version"} (step 2).</li>
+                      ))}
+                      {changed && !splitOk && <li>Fix the split (step 3).</li>}
+                      {problems.map((problem) => (
+                        <li key={problem}>
+                          {problem}{" "}
+                          <s-link
+                            onClick={() => {
+                              onEdit("main");
+                              onGo("offer");
+                            }}
+                          >
+                            Open the Offer tab
+                          </s-link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <div>
+                    <s-button
+                      variant="primary"
+                      icon="play-circle"
+                      disabled={!ready || busy || undefined}
+                      loading={(ready && busy) || undefined}
+                      onClick={() => onRun(withTest({ status: "running", startedAt: new Date().toISOString() }))}
+                    >
+                      {test.status === "ended" ? "Start a new test and publish" : "Start test and publish"}
+                    </s-button>
+                  </div>
+                </>
+              )}
+            </Step>
+          </Steps>
+        </s-section>
+      )}
       {!running && hasResults && resultsSection}
     </>
   );

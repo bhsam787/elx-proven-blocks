@@ -1896,6 +1896,74 @@
   }
 }
 
+/* Home "Everything you can add": one card per tool, two in a row. */
+.pv-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.pv-tool {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  background: #fff;
+}
+.pv-tool__pic {
+  background: #f7f7f7;
+}
+.pv-tool__pic svg {
+  display: block;
+  width: 100%;
+  height: 132px;
+}
+.pv-tool__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+.pv-tool__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+.pv-tool__head h3 {
+  margin: 0;
+  color: #303030;
+  font-size: 15px;
+  font-weight: 650;
+}
+.pv-tool p {
+  margin: 0;
+  color: #616161;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.pv-tool .pv-tool__proof {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: #303030;
+}
+.pv-tool__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+@media (max-width: 620px) {
+  .pv-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ELX Chatbot promo at the default page width: features as a calm list, more air. */
 .pv-home {
   container-type: inline-size;
@@ -2471,3 +2539,15 @@
   height: 0;
   overflow: visible;
 }
+
+/* How-to videos (components/WatchVideo.tsx) */
+.pv-watch { display: inline-flex; justify-self: start; }
+.pv-watchrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+.pv-watchrow p { flex: 1 1 220px; min-width: 0; margin: 0; color: #616161; font-size: 13px; line-height: 1.5; }
+.pv-watchrow__tools { display: inline-flex; align-items: center; gap: 4px; }
+.pv-watchrow.is-tour { padding: 10px 10px 10px 14px; border: 1px solid #e3e3e3; border-radius: 10px; background: #f7f7f7; }
+.pv-watchrow.is-tour p { color: #303030; }
+.pv-video { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #0a0a0a; }
+.pv-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+.pv-ab-hero__watch { margin-top: 14px; }
