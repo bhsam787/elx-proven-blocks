@@ -102,7 +102,7 @@ export function PlanCards({
                   ? currentNote
                   : id === "free"
                     ? "No charge, no end date"
-                    : `${yearly ? `Save $${month * 12 - year} a year` : `or $${year} a year`}${paid ? "" : ` · ${TRIAL_DAYS}-day free trial`}`}
+                    : `${yearly ? `Save $${month * 12 - year}${paid ? " a year" : ""}` : `or $${year} a year`}${paid ? "" : ` · ${TRIAL_DAYS} days free for new stores`}`}
               </p>
               {action?.(id)}
               <p className="pm-plan__intro">{intro}</p>

@@ -20,11 +20,30 @@ interface Paused {
   bundles?: string[];
 }
 
-/** Call when the merchant opens the app, comes back from Shopify's plan page, or a webhook says something changed. */
-export async function refreshPlan(admin: AdminApiContext, shopDomain: string, shopId: string, { force = false } = {}) {
+/**
+ * Call when the merchant opens the app, comes back from Shopify's plan page, or a webhook says something changed.
+ * Waits until the new plan and the Free plan's 3 sections are known. Updating the store (publishing, pausing the
+ * drawer and bundles) takes up to half a minute and goes on behind the page (`PlanView.switching`); `whole` waits for it too.
+ */
+export async function refreshPlan(admin: AdminApiContext, shopDomain: string, shopId: string, { force = false, whole = false } = {}) {
   const row = await planRow(shopId);
   if (billingOn() && (force || isStale(row))) await checkPlan(admin, shopId);
-  await settle(admin, shopDomain, shopId).catch((error) => console.error(`Plan change not applied for ${shopDomain}`, error));
+  const { known, done } = settleNow(admin, shopDomain, shopId);
+  await (whole ? done : known).catch(() => {}); // logged in settleNow
+}
+
+const settling = new Map<string, { known: Promise<void>; done: Promise<void> }>();
+/** Requests at the same time (the layout and the page) share one switch, so none of them reads it half done. */
+function settleNow(admin: AdminApiContext, shopDomain: string, shopId: string) {
+  const running = settling.get(shopId);
+  if (running) return running;
+  let picked = () => {};
+  const picks = new Promise<void>((resolve) => (picked = resolve));
+  const done = settle(admin, shopDomain, shopId, picked).finally(() => settling.delete(shopId));
+  done.catch((error) => console.error(`Plan change not applied for ${shopDomain}`, error));
+  const run = { known: Promise.race([picks, done]), done };
+  settling.set(shopId, run);
+  return run;
 }
 
 /** The dates in the free slots after a downgrade: the merchant can choose freely until then. */
@@ -61,7 +80,7 @@ const writeSlot = (shopId: string, slot: Slot) => prisma.$executeRaw`
 const BUSY_MS = 2 * 60_000;
 
 /** `settledPlan`: the plan the store was last brought in line with, or "plan@time" while that is happening. */
-async function settle(admin: AdminApiContext, shopDomain: string, shopId: string): Promise<void> {
+async function settle(admin: AdminApiContext, shopDomain: string, shopId: string, picked: () => void): Promise<void> {
   const row = await planRow(shopId);
   const plan = effectivePlan(row);
   const before = row?.settledPlan ?? null;
@@ -81,6 +100,8 @@ async function settle(admin: AdminApiContext, shopDomain: string, shopId: string
   const busy = `${plan}@${Date.now()}`;
   if (!(await mark(before, busy))) return;
   try {
+    if (plan === "free") await fillSlots(shopId);
+    picked();
     await apply(admin, shopDomain, shopId, plan);
   } catch (error) {
     // Tried again on the next page load.
@@ -90,7 +111,7 @@ async function settle(admin: AdminApiContext, shopDomain: string, shopId: string
   await mark(busy, plan);
   console.log(`Plan of ${shopDomain}: ${before ?? "new"} -> ${plan}`);
   // The plan may have changed again while this ran.
-  await settle(admin, shopDomain, shopId);
+  await settle(admin, shopDomain, shopId, picked);
 }
 
 async function apply(admin: AdminApiContext, shopDomain: string, shopId: string, plan: ActivePlan) {
@@ -101,8 +122,6 @@ async function apply(admin: AdminApiContext, shopDomain: string, shopId: string,
   // Written down BEFORE anything is switched off, so a switch that fails halfway still knows what to put back.
   const remember = (keep: Paused) => prisma.$executeRaw`
     UPDATE "ShopPlan" SET "pausedByPlan" = ${JSON.stringify(keep)}::jsonb WHERE "shopId" = ${shopId} AND "appKey" = ${appKey()}`;
-
-  if (plan === "free") await fillSlots(shopId);
 
   // Section A/B tests over the limit end with their result kept; the longest running stay.
   if (limits.sectionTests !== null) {
@@ -223,7 +242,7 @@ export async function setTestPlan(admin: AdminApiContext, shopDomain: string, sh
   await ensurePlanRow(shopId);
   await prisma.$executeRaw`UPDATE "ShopPlan" SET "testPlan" = ${plan} WHERE "shopId" = ${shopId} AND "appKey" = ${appKey()}`;
   try {
-    await settle(admin, shopDomain, shopId);
+    await settleNow(admin, shopDomain, shopId).done;
   } catch (error) {
     console.error(`Test plan not applied for ${shopDomain}`, error);
     return { ok: false, error: `Your store couldn't be updated to ${plan ? PLAN_NAME[plan] : "everything open"}. Try again.` };

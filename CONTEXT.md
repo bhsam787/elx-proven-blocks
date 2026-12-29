@@ -619,6 +619,14 @@ https://{shop}/admin/themes/current/editor?template=…&addAppBlockId={apiKey}/p
   - **No empty places in a row (user: 3 cards in a 4-column layout left a hole).** `PS.fitCols(count, columns)` (ps-core) picks the columns, an unfinished last row stands in the middle: Category cards, Ingredients, Video reels, Blog posts, Review highlights, Story circles (tiles), What's inside, Why it's loved (swipe), Customer photos. Text lists in two columns may still end with one item. **New card sections: use it.**
   - QA leftovers: section UGC-EHA7, template `index.elx29-stock` on the App Ext. Host theme (ask before deleting).
 
+- 2026-12-29: **BUG-06 fixed: "Your 3 free sections" was missing right after switching to Free.** The Plan page read the new plan, the card read the layout's old one (its loader runs once). The card now gets the page's plan, the layout asks Shopify again when the address has `plan_handle`, and the Plan page makes the layout reload when their plans differ. Requests at the same time now wait for one running plan switch (`settleNow`), before they could read 3 empty places. Checked with a temporary shop and a fake Shopify, old code against new; not with a real switch on Shopify's page.
+
+- 2026-12-29: **BUG-07: blank page of 20-30 s after a plan switch, fixed.** The page waited for the whole switch (publishing, pausing the drawer, syncing bundles). `refreshPlan` now waits only for the plan and the 3 free sections; the rest goes on behind the page (`PlanView.switching`, `{ whole: true }` waits for all). The Plan page shows "Updating your store to the new plan…" and asks every 3 s until it's done. Temporary shop with slow fake Shopify calls: 26 s before, 4.5 s after. The "opens scrolled down" part could not be reproduced (full load, Back, admin menu); the Plan page now goes to the top when it opens with `plan_handle`.
+
+- 2026-12-29: **BUG-08 fixed:** the Plan page's banner and ELX's lines follow the plan (`heroOf` in app.pricing.tsx); Growth and Pro no longer read "Start free" / "Pick any 3 sections".
+
+- 2026-12-29: **BUG-09 fixed:** the plan cards no longer promise every store a "14-day free trial": they say "14 days free for new stores", and the FAQ explains that Shopify counts used days per store, across Growth and Pro (plans started in the last 180 days). `activeSubscription` returns nothing for a store without a paid plan, so the app can't show the days left; Shopify's plan page does.
+
 ## Open issues / next steps
 
 1. ~~Neon DB was unreachable~~ The DB is reachable again (checked 2026-12-02: migrations up to date, 23 widgets). `shopify app dev` still needs a restart by the user: the dev preview is currently held by another team member's session, and starting it takes the preview over from them.

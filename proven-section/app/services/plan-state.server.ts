@@ -215,6 +215,8 @@ export interface PlanView {
   billing: boolean;
   /** Development store while billing isn't connected: plans can be tried out. */
   canTry: boolean;
+  /** The store is still being brought in line with a new plan. */
+  switching: boolean;
   yearly: boolean;
   trialEndsAt: string | null;
   endsAt: string | null;
@@ -240,6 +242,7 @@ export async function planView(shopId: string): Promise<PlanView> {
     limits: limitsOf(plan),
     billing,
     canTry: !billing && Boolean(shops[0]?.isDevStore),
+    switching: Boolean(row?.settledPlan) && row?.settledPlan !== plan,
     yearly: paid && isYearly(row?.billingPeriod),
     trialEndsAt: paid ? (row?.trialEndsAt?.toISOString() ?? null) : null,
     endsAt: paid ? (row?.endsAt?.toISOString() ?? null) : null,
