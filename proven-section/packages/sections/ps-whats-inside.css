@@ -514,3 +514,25 @@
   inset: 0;
   z-index: 1;
 }
+
+/* Unboxing + "List": the dashed cards become rows (photo beside the text). */
+.ps-box.ps-look--unboxing.ps-box--list .ps-box__items {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.ps-box.ps-look--unboxing.ps-box--list .ps-box__item {
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.ps-box.ps-look--unboxing.ps-box--list.ps-box--icons .ps-box__thumb {
+  aspect-ratio: 1;
+}
+.ps-box.ps-look--unboxing.ps-box--list .ps-box__copy {
+  text-align: start;
+}
+@container (min-width: 640px) {
+  .ps-box.ps-look--unboxing.ps-box--list .ps-box__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -545,3 +545,37 @@ summary.ps-why__head::-webkit-details-marker {
     grid-auto-columns: minmax(0, 1fr);
   }
 }
+
+/* Phones (Classic): each arrangement keeps its own shape instead of all becoming one
+   stacked column. Grid = two per row, Featured = the first big then two per row,
+   Rows = photo beside the text. Very narrow spots (under 280px) stack again. */
+@container (min-width: 281px) and (max-width: 619px) {
+  .ps-why.ps-why--classic:is(.ps-why--grid, .ps-why--featured) .ps-why__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+  .ps-why.ps-why--classic.ps-why--featured .ps-why__item:first-child,
+  .ps-why.ps-why--classic.ps-why--featured .ps-why__item:nth-child(even):last-child,
+  .ps-why.ps-why--classic.ps-why--grid .ps-why__item:nth-child(odd):last-child {
+    grid-column: 1 / -1;
+  }
+  .ps-why.ps-why--classic:is(.ps-why--grid, .ps-why--featured) .ps-why__item {
+    gap: 10px;
+  }
+  .ps-why.ps-why--classic.ps-why--grid .ps-why__title,
+  .ps-why.ps-why--classic.ps-why--featured .ps-why__item:not(:first-child) .ps-why__title {
+    font-size: 0.98em;
+  }
+  .ps-why.ps-why--classic.ps-why--rows .ps-why__item:not(.ps-why__item--icon) {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 14px;
+    align-items: center;
+  }
+  .ps-why.ps-why--classic.ps-why--rows .ps-why__item:not(.ps-why__item--icon) .ps-why__media {
+    aspect-ratio: 1;
+  }
+  .ps-why.ps-why--classic.ps-why--rows .ps-why__item--icon {
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center;
+  }
+}

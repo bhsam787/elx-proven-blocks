@@ -420,3 +420,24 @@
 .ps-off.ps-look--ladder .ps-off__photo::after {
   content: none;
 }
+
+/* "One row" on a phone: one sideways row that swipes (otherwise it looks like "Grid"). */
+@container (max-width: 480px) {
+  .ps-off.ps-off--row .ps-off__tiles.ps-off__tiles {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(42%, 1fr);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 6px 2px;
+  }
+  .ps-off.ps-off--row .ps-off__tiles > li {
+    grid-column: auto !important;
+    scroll-snap-align: start;
+  }
+  .ps-off.ps-off--row.ps-look--stickers .ps-off__tiles > li .ps-off__tile {
+    width: min(calc(100% - 8px), 210px) !important;
+  }
+}
