@@ -202,6 +202,29 @@
       "info": "Lifestyle photos of your products in use work best. Tile 1 gets the biggest spot. Blank: this tile is skipped."
     },
     {
+      "type": "select",
+      "id": "focus_1",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center",
+      "show_if": {
+        "image_1": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "caption_1",
       "label": "Caption",
@@ -248,6 +271,29 @@
       "label": "Photo"
     },
     {
+      "type": "select",
+      "id": "focus_2",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center",
+      "show_if": {
+        "image_2": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "caption_2",
       "label": "Caption",
@@ -289,6 +335,29 @@
       "type": "image_picker",
       "id": "image_3",
       "label": "Photo"
+    },
+    {
+      "type": "select",
+      "id": "focus_3",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center",
+      "show_if": {
+        "image_3": "$set"
+      }
     },
     {
       "type": "text",
@@ -334,6 +403,29 @@
       "label": "Photo"
     },
     {
+      "type": "select",
+      "id": "focus_4",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center",
+      "show_if": {
+        "image_4": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "caption_4",
       "label": "Caption",
@@ -375,6 +467,29 @@
       "type": "image_picker",
       "id": "image_5",
       "label": "Photo"
+    },
+    {
+      "type": "select",
+      "id": "focus_5",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center",
+      "show_if": {
+        "image_5": "$set"
+      }
     },
     {
       "type": "text",
@@ -420,6 +535,29 @@
       "label": "Photo"
     },
     {
+      "type": "select",
+      "id": "focus_6",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center",
+      "show_if": {
+        "image_6": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "caption_6",
       "label": "Caption",
@@ -461,6 +599,29 @@
       "type": "image_picker",
       "id": "image_7",
       "label": "Photo"
+    },
+    {
+      "type": "select",
+      "id": "focus_7",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center",
+      "show_if": {
+        "image_7": "$set"
+      }
     },
     {
       "type": "text",
@@ -506,6 +667,29 @@
       "label": "Photo"
     },
     {
+      "type": "select",
+      "id": "focus_8",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center",
+      "show_if": {
+        "image_8": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "caption_8",
       "label": "Caption",
@@ -549,6 +733,29 @@
       "label": "Photo"
     },
     {
+      "type": "select",
+      "id": "focus_9",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center",
+      "show_if": {
+        "image_9": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "caption_9",
       "label": "Caption"
@@ -586,6 +793,29 @@
       "type": "image_picker",
       "id": "image_10",
       "label": "Photo"
+    },
+    {
+      "type": "select",
+      "id": "focus_10",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center",
+      "show_if": {
+        "image_10": "$set"
+      }
     },
     {
       "type": "text",
@@ -627,6 +857,29 @@
       "label": "Photo"
     },
     {
+      "type": "select",
+      "id": "focus_11",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center",
+      "show_if": {
+        "image_11": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "caption_11",
       "label": "Caption"
@@ -664,6 +917,29 @@
       "type": "image_picker",
       "id": "image_12",
       "label": "Photo"
+    },
+    {
+      "type": "select",
+      "id": "focus_12",
+      "label": "Keep in view when cropped",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center",
+      "show_if": {
+        "image_12": "$set"
+      }
     },
     {
       "type": "text",

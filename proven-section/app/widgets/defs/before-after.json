@@ -229,6 +229,18 @@
     },
     {
       "type": "text",
+      "id": "before_alt_1",
+      "label": "Before photo description (for screen readers)",
+      "info": "Blank: the before label."
+    },
+    {
+      "type": "text",
+      "id": "after_alt_1",
+      "label": "After photo description (for screen readers)",
+      "info": "Blank: the after label."
+    },
+    {
+      "type": "text",
       "id": "before_label_1",
       "label": "Before label",
       "default": "Before",
@@ -246,6 +258,21 @@
       "id": "caption_1",
       "label": "Caption (optional)",
       "default": "Same product, before and after."
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "Shown under the photos: the product used, a customer story…"
+    },
+    {
+      "type": "text",
+      "id": "link_label_1",
+      "label": "Link text",
+      "info": "Blank: the caption is the link.",
+      "show_if": {
+        "link_1": "$set"
+      }
     },
     {
       "type": "text",
@@ -273,6 +300,18 @@
     },
     {
       "type": "text",
+      "id": "before_alt_2",
+      "label": "Before photo description (for screen readers)",
+      "info": "Blank: the before label."
+    },
+    {
+      "type": "text",
+      "id": "after_alt_2",
+      "label": "After photo description (for screen readers)",
+      "info": "Blank: the after label."
+    },
+    {
+      "type": "text",
       "id": "before_label_2",
       "label": "Before label",
       "default": "Before"
@@ -288,6 +327,21 @@
       "id": "caption_2",
       "label": "Caption (optional)",
       "default": "A closer look at the difference."
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "Shown under the photos: the product used, a customer story…"
+    },
+    {
+      "type": "text",
+      "id": "link_label_2",
+      "label": "Link text",
+      "info": "Blank: the caption is the link.",
+      "show_if": {
+        "link_2": "$set"
+      }
     },
     {
       "type": "text",
@@ -315,6 +369,18 @@
     },
     {
       "type": "text",
+      "id": "before_alt_3",
+      "label": "Before photo description (for screen readers)",
+      "info": "Blank: the before label."
+    },
+    {
+      "type": "text",
+      "id": "after_alt_3",
+      "label": "After photo description (for screen readers)",
+      "info": "Blank: the after label."
+    },
+    {
+      "type": "text",
       "id": "before_label_3",
       "label": "Before label",
       "default": ""
@@ -330,6 +396,21 @@
       "id": "caption_3",
       "label": "Caption (optional)",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "Shown under the photos: the product used, a customer story…"
+    },
+    {
+      "type": "text",
+      "id": "link_label_3",
+      "label": "Link text",
+      "info": "Blank: the caption is the link.",
+      "show_if": {
+        "link_3": "$set"
+      }
     },
     {
       "type": "text",
@@ -357,6 +438,18 @@
     },
     {
       "type": "text",
+      "id": "before_alt_4",
+      "label": "Before photo description (for screen readers)",
+      "info": "Blank: the before label."
+    },
+    {
+      "type": "text",
+      "id": "after_alt_4",
+      "label": "After photo description (for screen readers)",
+      "info": "Blank: the after label."
+    },
+    {
+      "type": "text",
       "id": "before_label_4",
       "label": "Before label",
       "default": ""
@@ -372,6 +465,21 @@
       "id": "caption_4",
       "label": "Caption (optional)",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "Shown under the photos: the product used, a customer story…"
+    },
+    {
+      "type": "text",
+      "id": "link_label_4",
+      "label": "Link text",
+      "info": "Blank: the caption is the link.",
+      "show_if": {
+        "link_4": "$set"
+      }
     },
     {
       "type": "text",
@@ -399,6 +507,18 @@
     },
     {
       "type": "text",
+      "id": "before_alt_5",
+      "label": "Before photo description (for screen readers)",
+      "info": "Blank: the before label."
+    },
+    {
+      "type": "text",
+      "id": "after_alt_5",
+      "label": "After photo description (for screen readers)",
+      "info": "Blank: the after label."
+    },
+    {
+      "type": "text",
       "id": "before_label_5",
       "label": "Before label"
     },
@@ -411,6 +531,21 @@
       "type": "text",
       "id": "caption_5",
       "label": "Caption (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "Shown under the photos: the product used, a customer story…"
+    },
+    {
+      "type": "text",
+      "id": "link_label_5",
+      "label": "Link text",
+      "info": "Blank: the caption is the link.",
+      "show_if": {
+        "link_5": "$set"
+      }
     },
     {
       "type": "text",
@@ -438,6 +573,18 @@
     },
     {
       "type": "text",
+      "id": "before_alt_6",
+      "label": "Before photo description (for screen readers)",
+      "info": "Blank: the before label."
+    },
+    {
+      "type": "text",
+      "id": "after_alt_6",
+      "label": "After photo description (for screen readers)",
+      "info": "Blank: the after label."
+    },
+    {
+      "type": "text",
       "id": "before_label_6",
       "label": "Before label"
     },
@@ -450,6 +597,21 @@
       "type": "text",
       "id": "caption_6",
       "label": "Caption (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "Shown under the photos: the product used, a customer story…"
+    },
+    {
+      "type": "text",
+      "id": "link_label_6",
+      "label": "Link text",
+      "info": "Blank: the caption is the link.",
+      "show_if": {
+        "link_6": "$set"
+      }
     },
     {
       "type": "text",
@@ -477,6 +639,18 @@
     },
     {
       "type": "text",
+      "id": "before_alt_7",
+      "label": "Before photo description (for screen readers)",
+      "info": "Blank: the before label."
+    },
+    {
+      "type": "text",
+      "id": "after_alt_7",
+      "label": "After photo description (for screen readers)",
+      "info": "Blank: the after label."
+    },
+    {
+      "type": "text",
       "id": "before_label_7",
       "label": "Before label"
     },
@@ -489,6 +663,21 @@
       "type": "text",
       "id": "caption_7",
       "label": "Caption (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "Shown under the photos: the product used, a customer story…"
+    },
+    {
+      "type": "text",
+      "id": "link_label_7",
+      "label": "Link text",
+      "info": "Blank: the caption is the link.",
+      "show_if": {
+        "link_7": "$set"
+      }
     },
     {
       "type": "text",
@@ -516,6 +705,18 @@
     },
     {
       "type": "text",
+      "id": "before_alt_8",
+      "label": "Before photo description (for screen readers)",
+      "info": "Blank: the before label."
+    },
+    {
+      "type": "text",
+      "id": "after_alt_8",
+      "label": "After photo description (for screen readers)",
+      "info": "Blank: the after label."
+    },
+    {
+      "type": "text",
       "id": "before_label_8",
       "label": "Before label"
     },
@@ -528,6 +729,21 @@
       "type": "text",
       "id": "caption_8",
       "label": "Caption (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "Shown under the photos: the product used, a customer story…"
+    },
+    {
+      "type": "text",
+      "id": "link_label_8",
+      "label": "Link text",
+      "info": "Blank: the caption is the link.",
+      "show_if": {
+        "link_8": "$set"
+      }
     },
     {
       "type": "text",
@@ -555,6 +771,18 @@
     },
     {
       "type": "text",
+      "id": "before_alt_9",
+      "label": "Before photo description (for screen readers)",
+      "info": "Blank: the before label."
+    },
+    {
+      "type": "text",
+      "id": "after_alt_9",
+      "label": "After photo description (for screen readers)",
+      "info": "Blank: the after label."
+    },
+    {
+      "type": "text",
       "id": "before_label_9",
       "label": "Before label"
     },
@@ -567,6 +795,21 @@
       "type": "text",
       "id": "caption_9",
       "label": "Caption (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "Shown under the photos: the product used, a customer story…"
+    },
+    {
+      "type": "text",
+      "id": "link_label_9",
+      "label": "Link text",
+      "info": "Blank: the caption is the link.",
+      "show_if": {
+        "link_9": "$set"
+      }
     },
     {
       "type": "text",
@@ -594,6 +837,18 @@
     },
     {
       "type": "text",
+      "id": "before_alt_10",
+      "label": "Before photo description (for screen readers)",
+      "info": "Blank: the before label."
+    },
+    {
+      "type": "text",
+      "id": "after_alt_10",
+      "label": "After photo description (for screen readers)",
+      "info": "Blank: the after label."
+    },
+    {
+      "type": "text",
       "id": "before_label_10",
       "label": "Before label"
     },
@@ -606,6 +861,21 @@
       "type": "text",
       "id": "caption_10",
       "label": "Caption (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "Shown under the photos: the product used, a customer story…"
+    },
+    {
+      "type": "text",
+      "id": "link_label_10",
+      "label": "Link text",
+      "info": "Blank: the caption is the link.",
+      "show_if": {
+        "link_10": "$set"
+      }
     },
     {
       "type": "text",
@@ -633,6 +903,18 @@
     },
     {
       "type": "text",
+      "id": "before_alt_11",
+      "label": "Before photo description (for screen readers)",
+      "info": "Blank: the before label."
+    },
+    {
+      "type": "text",
+      "id": "after_alt_11",
+      "label": "After photo description (for screen readers)",
+      "info": "Blank: the after label."
+    },
+    {
+      "type": "text",
       "id": "before_label_11",
       "label": "Before label"
     },
@@ -645,6 +927,21 @@
       "type": "text",
       "id": "caption_11",
       "label": "Caption (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "Shown under the photos: the product used, a customer story…"
+    },
+    {
+      "type": "text",
+      "id": "link_label_11",
+      "label": "Link text",
+      "info": "Blank: the caption is the link.",
+      "show_if": {
+        "link_11": "$set"
+      }
     },
     {
       "type": "text",
@@ -672,6 +969,18 @@
     },
     {
       "type": "text",
+      "id": "before_alt_12",
+      "label": "Before photo description (for screen readers)",
+      "info": "Blank: the before label."
+    },
+    {
+      "type": "text",
+      "id": "after_alt_12",
+      "label": "After photo description (for screen readers)",
+      "info": "Blank: the after label."
+    },
+    {
+      "type": "text",
       "id": "before_label_12",
       "label": "Before label"
     },
@@ -684,6 +993,21 @@
       "type": "text",
       "id": "caption_12",
       "label": "Caption (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "Shown under the photos: the product used, a customer story…"
+    },
+    {
+      "type": "text",
+      "id": "link_label_12",
+      "label": "Link text",
+      "info": "Blank: the caption is the link.",
+      "show_if": {
+        "link_12": "$set"
+      }
     },
     {
       "type": "text",

@@ -54,12 +54,12 @@
           return '<p class="ps-sld__note">Recent purchases counter: this product has no number yet. Add a product tag like "sold:1200" or a fixed number.</p>';
         if (!number) return "";
         const icon =
-          s.icon === "trend"
+          s.icon === "none" ? "" : s.icon === "trend"
             ? '<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 16.5 9 11l3.5 3.5L20 7"/><path d="M14.5 7H20v5.5"/></svg>'
             : PS.icon(s.icon || "fire").replace(/(<path[^>]*>)<path[^>]*>/, "$1"); // core's fire without the small inner flame
         const template = String((s.mode === "preorder" ? s.preorder_message : s.message) || "{count}");
         const text = PS.fill(template, { count: "\u0001" }).replace("\u0001", () => `<strong>${PS.esc(number + (s.count_suffix ?? "+"))}</strong>`);
-        return `<p class="ps-sld__box"><span class="ps-sld__icon">${icon}</span><span class="ps-sld__text">${text}</span></p>`;
+        return `<p class="ps-sld__box">${icon ? `<span class="ps-sld__icon">${icon}</span>` : ""}<span class="ps-sld__text">${text}</span></p>`;
       },
       // Sold-out variants: hide (a big number next to "sold out" frustrates).
       mount(el, data, PS) {

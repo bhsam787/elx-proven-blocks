@@ -212,6 +212,21 @@
       "info": "Beside the hint above and in the note for products without a plan."
     },
     {
+      "type": "text",
+      "id": "info_label",
+      "label": "Link under the cards",
+      "info": "E.g. “How subscriptions work”. Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "info_link",
+      "label": "Where the link goes",
+      "info": "Blank: no link.",
+      "show_if": {
+        "info_label": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Products without a plan"
     },

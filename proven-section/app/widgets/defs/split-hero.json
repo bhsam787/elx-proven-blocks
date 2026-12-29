@@ -161,6 +161,24 @@
       "label": "Image"
     },
     {
+      "type": "image_picker",
+      "id": "image_mobile_1",
+      "label": "Phone photo (optional)",
+      "info": "Blank: the same photo.",
+      "show_if": {
+        "image_1": "$set"
+      }
+    },
+    {
+      "type": "text",
+      "id": "alt_1",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the photo counts as decoration.",
+      "show_if": {
+        "image_1": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "heading_1",
       "label": "Headline",
@@ -206,6 +224,15 @@
       "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
     },
     {
+      "type": "text",
+      "id": "price_text_1",
+      "label": "Your own price text (optional)",
+      "info": "For example for a panel that links to a collection. Blank: the picked product's price.",
+      "show_if": {
+        "show_price": true
+      }
+    },
+    {
       "type": "url",
       "id": "link_1",
       "label": "Link (optional)",
@@ -226,6 +253,24 @@
       "type": "image_picker",
       "id": "image_2",
       "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_2",
+      "label": "Phone photo (optional)",
+      "info": "Blank: the same photo.",
+      "show_if": {
+        "image_2": "$set"
+      }
+    },
+    {
+      "type": "text",
+      "id": "alt_2",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the photo counts as decoration.",
+      "show_if": {
+        "image_2": "$set"
+      }
     },
     {
       "type": "text",
@@ -273,6 +318,15 @@
       "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
     },
     {
+      "type": "text",
+      "id": "price_text_2",
+      "label": "Your own price text (optional)",
+      "info": "For example for a panel that links to a collection. Blank: the picked product's price.",
+      "show_if": {
+        "show_price": true
+      }
+    },
+    {
       "type": "url",
       "id": "link_2",
       "label": "Link (optional)",
@@ -293,6 +347,24 @@
       "type": "image_picker",
       "id": "image_3",
       "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_3",
+      "label": "Phone photo (optional)",
+      "info": "Blank: the same photo.",
+      "show_if": {
+        "image_3": "$set"
+      }
+    },
+    {
+      "type": "text",
+      "id": "alt_3",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the photo counts as decoration.",
+      "show_if": {
+        "image_3": "$set"
+      }
     },
     {
       "type": "text",
@@ -341,6 +413,15 @@
       "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
     },
     {
+      "type": "text",
+      "id": "price_text_3",
+      "label": "Your own price text (optional)",
+      "info": "For example for a panel that links to a collection. Blank: the picked product's price.",
+      "show_if": {
+        "show_price": true
+      }
+    },
+    {
       "type": "url",
       "id": "link_3",
       "label": "Link (optional)",
@@ -361,6 +442,24 @@
       "type": "image_picker",
       "id": "image_4",
       "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_4",
+      "label": "Phone photo (optional)",
+      "info": "Blank: the same photo.",
+      "show_if": {
+        "image_4": "$set"
+      }
+    },
+    {
+      "type": "text",
+      "id": "alt_4",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the photo counts as decoration.",
+      "show_if": {
+        "image_4": "$set"
+      }
     },
     {
       "type": "text",
@@ -407,6 +506,15 @@
       "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
     },
     {
+      "type": "text",
+      "id": "price_text_4",
+      "label": "Your own price text (optional)",
+      "info": "For example for a panel that links to a collection. Blank: the picked product's price.",
+      "show_if": {
+        "show_price": true
+      }
+    },
+    {
       "type": "url",
       "id": "link_4",
       "label": "Link (optional)",
@@ -425,6 +533,24 @@
       "type": "image_picker",
       "id": "image_5",
       "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_5",
+      "label": "Phone photo (optional)",
+      "info": "Blank: the same photo.",
+      "show_if": {
+        "image_5": "$set"
+      }
+    },
+    {
+      "type": "text",
+      "id": "alt_5",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the photo counts as decoration.",
+      "show_if": {
+        "image_5": "$set"
+      }
     },
     {
       "type": "text",
@@ -471,6 +597,15 @@
       "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
     },
     {
+      "type": "text",
+      "id": "price_text_5",
+      "label": "Your own price text (optional)",
+      "info": "For example for a panel that links to a collection. Blank: the picked product's price.",
+      "show_if": {
+        "show_price": true
+      }
+    },
+    {
       "type": "url",
       "id": "link_5",
       "label": "Link (optional)",
@@ -489,6 +624,24 @@
       "type": "image_picker",
       "id": "image_6",
       "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_6",
+      "label": "Phone photo (optional)",
+      "info": "Blank: the same photo.",
+      "show_if": {
+        "image_6": "$set"
+      }
+    },
+    {
+      "type": "text",
+      "id": "alt_6",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the photo counts as decoration.",
+      "show_if": {
+        "image_6": "$set"
+      }
     },
     {
       "type": "text",
@@ -535,6 +688,15 @@
       "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
     },
     {
+      "type": "text",
+      "id": "price_text_6",
+      "label": "Your own price text (optional)",
+      "info": "For example for a panel that links to a collection. Blank: the picked product's price.",
+      "show_if": {
+        "show_price": true
+      }
+    },
+    {
       "type": "url",
       "id": "link_6",
       "label": "Link (optional)",
@@ -553,6 +715,24 @@
       "type": "image_picker",
       "id": "image_7",
       "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_7",
+      "label": "Phone photo (optional)",
+      "info": "Blank: the same photo.",
+      "show_if": {
+        "image_7": "$set"
+      }
+    },
+    {
+      "type": "text",
+      "id": "alt_7",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the photo counts as decoration.",
+      "show_if": {
+        "image_7": "$set"
+      }
     },
     {
       "type": "text",
@@ -599,6 +779,15 @@
       "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
     },
     {
+      "type": "text",
+      "id": "price_text_7",
+      "label": "Your own price text (optional)",
+      "info": "For example for a panel that links to a collection. Blank: the picked product's price.",
+      "show_if": {
+        "show_price": true
+      }
+    },
+    {
       "type": "url",
       "id": "link_7",
       "label": "Link (optional)",
@@ -617,6 +806,24 @@
       "type": "image_picker",
       "id": "image_8",
       "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_8",
+      "label": "Phone photo (optional)",
+      "info": "Blank: the same photo.",
+      "show_if": {
+        "image_8": "$set"
+      }
+    },
+    {
+      "type": "text",
+      "id": "alt_8",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the photo counts as decoration.",
+      "show_if": {
+        "image_8": "$set"
+      }
     },
     {
       "type": "text",
@@ -663,6 +870,15 @@
       "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
     },
     {
+      "type": "text",
+      "id": "price_text_8",
+      "label": "Your own price text (optional)",
+      "info": "For example for a panel that links to a collection. Blank: the picked product's price.",
+      "show_if": {
+        "show_price": true
+      }
+    },
+    {
       "type": "url",
       "id": "link_8",
       "label": "Link (optional)",
@@ -681,6 +897,24 @@
       "type": "image_picker",
       "id": "image_9",
       "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_9",
+      "label": "Phone photo (optional)",
+      "info": "Blank: the same photo.",
+      "show_if": {
+        "image_9": "$set"
+      }
+    },
+    {
+      "type": "text",
+      "id": "alt_9",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the photo counts as decoration.",
+      "show_if": {
+        "image_9": "$set"
+      }
     },
     {
       "type": "text",
@@ -727,6 +961,15 @@
       "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
     },
     {
+      "type": "text",
+      "id": "price_text_9",
+      "label": "Your own price text (optional)",
+      "info": "For example for a panel that links to a collection. Blank: the picked product's price.",
+      "show_if": {
+        "show_price": true
+      }
+    },
+    {
       "type": "url",
       "id": "link_9",
       "label": "Link (optional)",
@@ -745,6 +988,24 @@
       "type": "image_picker",
       "id": "image_10",
       "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_10",
+      "label": "Phone photo (optional)",
+      "info": "Blank: the same photo.",
+      "show_if": {
+        "image_10": "$set"
+      }
+    },
+    {
+      "type": "text",
+      "id": "alt_10",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the photo counts as decoration.",
+      "show_if": {
+        "image_10": "$set"
+      }
     },
     {
       "type": "text",
@@ -791,6 +1052,15 @@
       "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
     },
     {
+      "type": "text",
+      "id": "price_text_10",
+      "label": "Your own price text (optional)",
+      "info": "For example for a panel that links to a collection. Blank: the picked product's price.",
+      "show_if": {
+        "show_price": true
+      }
+    },
+    {
       "type": "url",
       "id": "link_10",
       "label": "Link (optional)",
@@ -809,6 +1079,24 @@
       "type": "image_picker",
       "id": "image_11",
       "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_11",
+      "label": "Phone photo (optional)",
+      "info": "Blank: the same photo.",
+      "show_if": {
+        "image_11": "$set"
+      }
+    },
+    {
+      "type": "text",
+      "id": "alt_11",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the photo counts as decoration.",
+      "show_if": {
+        "image_11": "$set"
+      }
     },
     {
       "type": "text",
@@ -855,6 +1143,15 @@
       "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
     },
     {
+      "type": "text",
+      "id": "price_text_11",
+      "label": "Your own price text (optional)",
+      "info": "For example for a panel that links to a collection. Blank: the picked product's price.",
+      "show_if": {
+        "show_price": true
+      }
+    },
+    {
       "type": "url",
       "id": "link_11",
       "label": "Link (optional)",
@@ -873,6 +1170,24 @@
       "type": "image_picker",
       "id": "image_12",
       "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile_12",
+      "label": "Phone photo (optional)",
+      "info": "Blank: the same photo.",
+      "show_if": {
+        "image_12": "$set"
+      }
+    },
+    {
+      "type": "text",
+      "id": "alt_12",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the photo counts as decoration.",
+      "show_if": {
+        "image_12": "$set"
+      }
     },
     {
       "type": "text",
@@ -917,6 +1232,15 @@
       "id": "product_12",
       "label": "Product",
       "info": "Shows its live “from” price and is where the button goes (unless you set a link)."
+    },
+    {
+      "type": "text",
+      "id": "price_text_12",
+      "label": "Your own price text (optional)",
+      "info": "For example for a panel that links to a collection. Blank: the picked product's price.",
+      "show_if": {
+        "show_price": true
+      }
     },
     {
       "type": "url",

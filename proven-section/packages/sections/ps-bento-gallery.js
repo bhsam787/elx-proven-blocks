@@ -6,7 +6,7 @@
     const tiles = [];
     for (let i = 1; i <= 12; i++) {
       const g = (k) => String(s[`${k}_${i}`] ?? "").trim();
-      if (g("image")) tiles.push({ img: g("image"), c: g("caption"), u: g("link"), l: g("label"), alt: g("alt"), m: g("marker") });
+      if (g("image")) tiles.push({ img: g("image"), c: g("caption"), u: g("link"), l: g("label"), alt: g("alt"), m: g("marker"), f: g("focus") });
     }
     return tiles;
   };
@@ -58,7 +58,7 @@
         const cap = t.c && caps !== "hidden" ? `<span class="ps-bn__caption">${esc(t.c)}${t.u && s.link_arrow !== false ? `<span class="ps-bn__arrow">${ARROW}</span>` : ""}</span>` : "";
         return `<li class="ps-bn__item" style="grid-area:${letter(i)}"><${tag} class="ps-bn__tile${big ? " ps-bn__tile--big" : ""}"${t.u ? ` href="${esc(t.u)}"` : ""}><span class="ps-bn__media"${t.m ? ` data-m="${esc(t.m)}"` : ""}><img class="ps-bn__img" src="${src(t.img, big ? 1400 : 800)}"${
           cdn(t.img) ? ` srcset="${src(t.img, 500)} 500w, ${src(t.img, 900)} 900w, ${src(t.img, 1400)} 1400w" sizes="(max-width: 749px) 90vw, ${big ? 50 : 25}vw"` : ""
-        } alt="${esc(t.alt || t.c)}" width="900" height="900" loading="lazy">${t.l ? `<span class="ps-bn__label">${esc(t.l)}</span>` : ""}${caps === "overlay" ? cap : ""}</span>${caps === "below" ? cap : ""}</${tag}></li>`;
+        } alt="${esc(t.alt || t.c)}" width="900" height="900" loading="lazy"${["top", "bottom"].includes(t.f) ? ` style="object-position:50% ${t.f}"` : ""}>${t.l ? `<span class="ps-bn__label">${esc(t.l)}</span>` : ""}${caps === "overlay" ? cap : ""}</span>${caps === "below" ? cap : ""}</${tag}></li>`;
       };
       const head = s.heading || s.text || s.button_label
         ? `<div class="ps-bn__head"><div class="ps-bn__intro">${s.heading ? `<h2 class="ps-bn__heading ps-heading">${esc(s.heading)}</h2>` : ""}${s.text ? `<p class="ps-bn__text">${esc(s.text)}</p>` : ""}</div>${

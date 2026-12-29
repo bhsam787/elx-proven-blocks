@@ -125,6 +125,15 @@
       "info": "Blank: hidden."
     },
     {
+      "type": "url",
+      "id": "note_link",
+      "label": "Link for the small print",
+      "info": "E.g. your offer terms. Blank: plain text.",
+      "show_if": {
+        "note": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Cart page"
     },

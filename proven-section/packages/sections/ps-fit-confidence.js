@@ -21,7 +21,7 @@
           <div class="ps-fit__labels ps-muted" aria-hidden="true"><span>${s.label_1}</span><span>${s.label_3}</span><span>${s.label_5}</span></div>
         </div>
         ${s.show_stat ? `<p class="ps-fit__stat"><strong>${String(PS.or(s.percent_format, "{percent}%")).split("{percent}").join(s.percent)}</strong> <span>${s.stat_text}</span></p>` : ""}
-        ${s.show_returns && PS.has(s.returns_text) ? `<p class="ps-fit__note">${returnsIcon === "none" ? "" : PS.icon(returnsIcon)}<span>${s.returns_text}</span></p>` : ""}
+        ${s.show_returns && PS.has(s.returns_text) ? `<p class="ps-fit__note">${returnsIcon === "none" ? "" : PS.icon(returnsIcon)}<span>${s.returns_text}</span></p>` : ""}${PS.has(s.link_label) && PS.has(s.link_url) ? PS.linked(PS.esc(s.link_label), s.link_url, "ps-fit__link") : ""}
       </div>`;
     },
   },

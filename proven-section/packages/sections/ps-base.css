@@ -118,3 +118,7 @@
 }
 /* Uploaded icons (Shopify Files) */
 .ps-icon--img { object-fit: contain; stroke: none; }
+/* A text the merchant gave a link (PS.linked): looks like the text, underlined on hover and focus. */
+.ps a.ps-link { color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; }
+.ps a.ps-link:hover,
+.ps a.ps-link:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }

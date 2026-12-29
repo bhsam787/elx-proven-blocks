@@ -30,7 +30,7 @@
         }</span>${s.labels !== false && x.l ? `<span class="ps-cir__label">${esc(x.l)}</span>` : x.l ? `<span class="ps-visually-hidden">${esc(x.l)}</span>` : ""}</${tag}></li>`;
       };
       const id = `${root}-cir`;
-      return `<div class="ps-cir__wrap ps-surface">${s.heading ? `<h2 class="ps-cir__heading ps-heading" id="${id}-h">${esc(s.heading)}</h2>` : ""}<div class="ps-cir__viewport"><ul class="ps-cir__row" role="list"${
+      return `<div class="ps-cir__wrap ps-surface">${s.heading ? `<h2 class="ps-cir__heading ps-heading" id="${id}-h">${esc(s.heading)}</h2>` : ""}<div class="ps-cir__viewport"><ul class="ps-cir__row" role="list" style="--ps-cir-n:${PS.fitCols(items.length, 8)}"${
         s.heading ? ` aria-labelledby="${id}-h"` : ""
       }>${items.map(circle).join("")}</ul>${
         s.arrows !== false

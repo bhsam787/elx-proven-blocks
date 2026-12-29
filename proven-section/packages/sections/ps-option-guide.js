@@ -84,7 +84,7 @@
               )}</button>
         <ul class="ps-optg__list" id="${id}-list"${open ? "" : " hidden"}>${rows}</ul>`
             : ""
-        }
+        }${PS.has(s.guide_label) && PS.has(s.guide_link) ? PS.linked(esc(s.guide_label), s.guide_link, "ps-optg__guide") : ""}
       </div>`;
   }
   /** The option value of the selected variant (or of the one with this id). */

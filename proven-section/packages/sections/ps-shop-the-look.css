@@ -561,3 +561,15 @@
 .ps-lok.ps-look--index .ps-lok__num.is-custom::before {
   content: none;
 }
+/* Link under the products */
+.ps-lok__more {
+  justify-self: center;
+  overflow-wrap: anywhere;
+  color: inherit;
+  font-size: 0.9em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ps-lok.ps-look--lookbook .ps-lok__more {
+  text-align: center;
+}

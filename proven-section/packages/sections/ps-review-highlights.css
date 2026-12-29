@@ -104,6 +104,13 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
+/* No empty places with 1, 2 or 4 reviews. */
+.ps-reviews__list:has(> :where(:nth-child(2):last-child, :nth-child(4):last-child)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ps-reviews__list:has(> :where(:only-child)) {
+  grid-template-columns: minmax(0, 1fr);
+}
 .ps-reviews__card {
   display: flex;
   flex-direction: column;
@@ -481,4 +488,15 @@
 /* The big quote mark follows "Quote marks" (none: no mark). */
 .ps-reviews--spotlight .ps-reviews__card[data-q]:first-child::before {
   content: attr(data-q);
+}
+
+/* Optional photo in a review. */
+.ps-reviews__photo {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-top: 14px;
+  border-radius: calc(var(--ps-radius) * 0.7);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }

@@ -138,7 +138,7 @@ const FAQ: { group: (typeof FAQ_GROUPS)[number]; q: string; a: string }[] = [
   {
     group: "Customizing",
     q: "How do I use my own icons, images or videos?",
-    a: "Click Select image (or video, or the Upload tile in an icon picker). It opens your Shopify Files, where you can pick a file or upload a new one. The first upload asks you to allow file access. You can also upload in Shopify under Content → Files and pick the file here, or paste a link with “Use a link”.",
+    a: "Click Select image (or video, or the Upload tile in an icon picker). It opens your Shopify Files, where you can pick a file or upload a new one. The first upload asks you to allow file access. You can also upload in Shopify under Content → Files and pick the file here. For a video hosted elsewhere, use “Use a link”.",
   },
   {
     group: "Customizing",

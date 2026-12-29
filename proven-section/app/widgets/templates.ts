@@ -1,10 +1,8 @@
-import type { Design } from "./design";
-import { DESIGN_KEY } from "./design";
-import type { Settings } from "./settingDefs";
+import { defaultSettings, defsOf, type SettingDef, type Settings } from "./settingDefs";
 
 /**
  * Ready-made designs shown in the section editor: a full look for one section type
- * (its own settings plus Design-tab styles under `__design`), so a merchant can
+ * (values for its own settings), so a merchant can
  * start from a finished design instead of the default. Proof belongs to the
  * section type, never to a design: cards must not show a lift per design.
  *
@@ -21,7 +19,6 @@ export interface SectionTemplate {
   blurb: string;
   /** Section settings this design changes (keys the section doesn't have are ignored). */
   settings: Settings;
-  design?: Design;
 }
 
 const SECTION_TEMPLATES: SectionTemplate[] = [
@@ -3201,19 +3198,38 @@ export function designsFor(
     : [];
 }
 
+/** Settings that are the merchant's content: words, photos, links, products, and a list item's icon. */
+const CONTENT = new Set(["text", "textarea", "richtext", "inline_richtext", "url", "image_picker", "video", "video_url", "product", "product_list", "collection"]);
+const isContent = (def: SettingDef) => CONTENT.has(def.type) || /icon(_\d+)?$/.test(def.id ?? "");
+const same = (a: unknown, b: unknown) => JSON.stringify(a ?? "") === JSON.stringify(b ?? "");
+
+/** The layout the section uses now: each layout has its own `look`. */
+export const currentLayout = (settings: Settings, designs: SectionTemplate[]) =>
+  designs.find((design) => same(design.settings.look, settings.look));
+
 /**
- * A design applied to a section's settings: the design's settings and its
- * Design-tab styles (replacing the section's own; none for Original). Content
- * the design doesn't set stays as it is.
+ * Another layout for a section. It never undoes the merchant's work (user, 2026-12-29):
+ * - a colour, size or switch they changed stays; only values the old layout (or the defaults)
+ *   gave are replaced by the new layout's;
+ * - once any text, photo, link or product is theirs, no content changes at all;
+ * - Design tab styles stay.
  */
 export function applyTemplate(
   base: Settings,
   template: SectionTemplate,
+  designs: SectionTemplate[],
 ): Settings {
+  const defs = defsOf(template.type).filter((def) => def.id);
+  const defaults = defaultSettings(template.type);
+  const from = currentLayout(base, designs)?.settings ?? {};
+  const given = (key: string) => (key in from ? from[key] : defaults[key]);
+  const content = new Set(defs.filter(isContent).map((def) => def.id!));
+  const ownContent = [...content].some((key) => key in base && !same(base[key], given(key)));
   const next: Settings = { ...base };
-  for (const [key, value] of Object.entries(template.settings))
-    if (key in base) next[key] = value;
-  if (template.design) next[DESIGN_KEY] = template.design;
-  else delete next[DESIGN_KEY];
+  for (const key of new Set(designs.flatMap((design) => Object.keys(design.settings)))) {
+    if (!(key in base)) continue;
+    if (key !== "look" && (content.has(key) ? ownContent : !same(base[key], given(key)))) continue;
+    next[key] = key in template.settings ? template.settings[key] : defaults[key];
+  }
   return next;
 }

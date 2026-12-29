@@ -10,6 +10,8 @@
         text: s[`text_${i}`] || "",
         image: s[`image_${i}`] || "",
         mk: s[`marker_${i}`] || "",
+        icon: s[`icon_${i}`],
+        link: s[`link_${i}`],
       }))
       .filter((m) => m.name);
   const IC = {
@@ -23,7 +25,7 @@
     const esc = PS.esc;
     const items = itemsOf(s);
     if (!items.length) return "";
-    const BOX = PS.iconImg(s.item_icon) || PS.icon("check").replace(/ d=".*?"/, ` d="${IC[s.item_icon] || IC.box}"`);
+    const icon = (name) => PS.iconImg(name) || PS.icon("check").replace(/ d=".*?"/, ` d="${IC[name] || IC.box}"`);
     const EYE = PS.icon("eye");
     const isImage = /\.(jpe?g|png|webp|gif|avif)(\?|$)/i.test(s.sample_url || "");
     const count = items.reduce((sum, m) => sum + (parseInt(m.qty, 10) || 1), 0);
@@ -36,10 +38,8 @@ ${s.hero_image ? `<img class="ps-box__hero" src="${esc(PS.sized(s.hero_image, 18
 <ul class="ps-box__items" role="list">${items
       .map(
         (m) => `<li class="ps-box__item"${m.mk ? ` style="--ps-box-mk:${esc(JSON.stringify(String(m.mk)))}"` : ""}><span class="ps-box__thumb">${
-          m.image ? `<img src="${esc(PS.sized(m.image, 800))}" alt="" width="240" height="240" loading="lazy">` : BOX
-        }${String(m.qty).trim() ? `<b class="ps-box__qty">${PS.fill(s.qty_format || "{qty}×", { qty: String(m.qty).trim() })}</b>` : ""}</span><span class="ps-box__copy"><b class="ps-box__name">${esc(
-          m.name,
-        )}</b>${m.text ? `<span class="ps-box__text">${esc(m.text)}</span>` : ""}</span></li>`,
+          m.image ? `<img src="${esc(PS.sized(m.image, 800))}" alt="" width="240" height="240" loading="lazy">` : icon(m.icon && m.icon !== "auto" ? m.icon : s.item_icon)
+        }${String(m.qty).trim() ? `<b class="ps-box__qty">${PS.fill(s.qty_format || "{qty}×", { qty: String(m.qty).trim() })}</b>` : ""}</span><span class="ps-box__copy"><b class="ps-box__name">${PS.linked(esc(m.name), m.link, "ps-link ps-box__a")}</b>${m.text ? `<span class="ps-box__text">${esc(m.text)}</span>` : ""}</span></li>`,
       )
       .join("")}</ul>
 ${

@@ -34,7 +34,7 @@
     if (!models.length) return ctx.design ? `<p class="ps-chk__empty ps-muted">${esc(s.empty_note || "Add the compatible models to show this section.")}</p>` : "";
     const headIcon = icon(s.icon || "plug", PS);
     const whyIcon = icon(s.why_icon || "check", PS);
-    const why = Array.from({ length: 12 }, (_, n) => s[`why_${n + 1}`]).filter(Boolean);
+    const why = Array.from({ length: 12 }, (_, n) => [s[`why_${n + 1}`], s[`why_icon_${n + 1}`]]).filter(([text]) => text);
     const count = { count: models.length };
     return `<div class="ps-chk__box ps-surface${s.show_border !== false ? " ps-surface--bordered" : ""}">
       <div class="ps-chk__head">${headIcon ? `<span class="ps-icon-badge">${headIcon}</span>` : ""}<div>
@@ -46,7 +46,7 @@
         <button type="button" class="ps-chk__btn">${esc(s.button_label || "Check")}</button>
       </div>
       <div class="ps-chk__result" aria-live="polite"></div>
-      ${why.length ? `<div class="ps-chk__why">${s.why_heading ? `<p class="ps-chk__why-title">${esc(s.why_heading)}</p>` : ""}<ul>${why.map((w) => `<li>${whyIcon}<span>${esc(w)}</span></li>`).join("")}</ul></div>` : ""}
+      ${why.length ? `<div class="ps-chk__why">${s.why_heading ? `<p class="ps-chk__why-title">${esc(s.why_heading)}</p>` : ""}<ul>${why.map(([w, own]) => `<li>${!own || own === "auto" ? whyIcon : icon(own, PS) || PS.icon(own)}<span>${esc(w)}</span></li>`).join("")}</ul></div>` : ""}
       ${s.show_list !== false ? `<details class="ps-chk__list"><summary>${PS.fill(s.list_label || "All compatible models ({count})", count)}${svg('<path d="m6 9 6 6 6-6"/>', "ps-icon ps-chk__chev")}</summary><ul>${models.map((m) => `<li>${esc(m)}</li>`).join("")}</ul></details>` : ""}
     </div>`;
   }

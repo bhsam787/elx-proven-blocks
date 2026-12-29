@@ -50,6 +50,21 @@
       "default": "your discount applies"
     },
     {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link text",
+      "info": "Shown after the message, e.g. “Shop now”. Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link",
+      "info": "Blank: no link.",
+      "show_if": {
+        "link_label": "$set"
+      }
+    },
+    {
       "type": "select",
       "id": "icon",
       "label": "Icon",

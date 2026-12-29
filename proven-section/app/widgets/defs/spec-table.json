@@ -194,6 +194,12 @@
       "info": "cm, kg, mAh, W… shown after the value."
     },
     {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "The value becomes the link, e.g. a certificate or a materials page. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Row 2"
     },
@@ -220,6 +226,12 @@
       "id": "unit_2",
       "label": "Unit (optional)",
       "default": "g/m²"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "The value becomes the link, e.g. a certificate or a materials page. Blank: plain text."
     },
     {
       "type": "header",
@@ -250,6 +262,12 @@
       "default": ""
     },
     {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "The value becomes the link, e.g. a certificate or a materials page. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Row 4"
     },
@@ -276,6 +294,12 @@
       "id": "unit_4",
       "label": "Unit (optional)",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "The value becomes the link, e.g. a certificate or a materials page. Blank: plain text."
     },
     {
       "type": "header",
@@ -306,6 +330,12 @@
       "default": "cm"
     },
     {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "The value becomes the link, e.g. a certificate or a materials page. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Row 6"
     },
@@ -332,6 +362,12 @@
       "id": "unit_6",
       "label": "Unit (optional)",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "The value becomes the link, e.g. a certificate or a materials page. Blank: plain text."
     },
     {
       "type": "header",
@@ -362,6 +398,12 @@
       "default": ""
     },
     {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "The value becomes the link, e.g. a certificate or a materials page. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Row 8"
     },
@@ -388,6 +430,12 @@
       "id": "unit_8",
       "label": "Unit (optional)",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "The value becomes the link, e.g. a certificate or a materials page. Blank: plain text."
     },
     {
       "type": "header",
@@ -418,6 +466,12 @@
       "default": ""
     },
     {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "The value becomes the link, e.g. a certificate or a materials page. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Row 10"
     },
@@ -444,6 +498,12 @@
       "id": "unit_10",
       "label": "Unit (optional)",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "The value becomes the link, e.g. a certificate or a materials page. Blank: plain text."
     },
     {
       "type": "header",
@@ -474,6 +534,12 @@
       "default": ""
     },
     {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "The value becomes the link, e.g. a certificate or a materials page. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Row 12"
     },
@@ -500,6 +566,12 @@
       "id": "unit_12",
       "label": "Unit (optional)",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "The value becomes the link, e.g. a certificate or a materials page. Blank: plain text."
     },
     {
       "type": "header",

@@ -25,9 +25,10 @@
         // Built-in icons with a thicker line; "copy" is this section's own shape.
         let icon = s.copy_icon === "none" ? "" : PS.icon(s.copy_icon).replace("ps-icon", "ps-cod__ico").replace('"1.8"', '"2"');
         if (!s.copy_icon || s.copy_icon === "copy") icon = icon.replace(/<path.*?>/, COPY);
+        const more = PS.has(s.link_label) && PS.has(s.link_url) ? `<a class="ps-cod__more" href="${PS.esc(s.link_url)}">${PS.esc(s.link_label)}</a>` : "";
         return `<div class="ps-cod__box ps-surface${s.show_border ? " ps-cod__box--dashed" : ""}">
 ${s.badge ? `<p class="ps-cod__badge ps-heading">${PS.esc(s.badge)}</p>` : ""}
-${s.offer || s.details ? `<div class="ps-cod__copy">${s.offer ? `<p class="ps-cod__offer">${PS.esc(s.offer)}</p>` : ""}${s.details ? `<p class="ps-cod__details">${PS.esc(s.details)}</p>` : ""}</div>` : ""}
+${s.offer || s.details || more ? `<div class="ps-cod__copy">${s.offer ? `<p class="ps-cod__offer">${PS.esc(s.offer)}</p>` : ""}${s.details ? `<p class="ps-cod__details">${PS.esc(s.details)}</p>` : ""}${more}</div>` : ""}
 <div class="ps-cod__actions">
 <button type="button" class="ps-cod__code" aria-describedby="${id}"><span class="ps-cod__value">${PS.esc(code)}</span><span class="ps-cod__btn">${icon}<span class="ps-cod__label">${PS.esc(s.copy_label || "Copy")}</span></span></button>
 ${s.show_apply && s.apply_label ? `<a class="ps-cod__apply" href="/discount/${PS.esc(encodeURIComponent(code))}">${PS.esc(s.apply_label)}</a>` : ""}
@@ -71,8 +72,12 @@ ${s.show_apply && s.apply_label ? `<a class="ps-cod__apply" href="/discount/${PS
         const label = el.querySelector(".ps-cod__label");
         const status = el.querySelector("[aria-live]");
         const link = el.querySelector(".ps-cod__apply");
-        // Back to this page after the code is applied.
-        if (link) link.href = `${(ctx.routes.root || "/").replace(/\/?$/, "/")}discount/${encodeURIComponent(code)}?redirect=${encodeURIComponent(location.pathname + location.search)}`;
+        // After the code is applied: the merchant's page (Shopify takes a path of this store), else back to this one.
+        let next = location;
+        try {
+          if (PS.has(s.apply_to)) next = new URL(s.apply_to, location.origin);
+        } catch {}
+        if (link) link.href = `${(ctx.routes.root || "/").replace(/\/?$/, "/")}discount/${encodeURIComponent(code)}?redirect=${encodeURIComponent(next.pathname + next.search)}`;
         let reset;
         const copy = async () => {
           try {

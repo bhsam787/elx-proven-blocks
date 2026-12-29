@@ -744,3 +744,16 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+/* The result's own photo */
+.ps-fnd__photo {
+  width: min(100%, 560px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--ps-radius);
+  object-fit: cover;
+}
+/* Prices switched off: the name stays centred beside the photo. */
+.ps-fnd:is(.ps-look--split, .ps-look--chips) .ps-fnd__ptitle:not(:has(+ .ps-fnd__price)) {
+  grid-row: 1 / -1;
+  align-self: center;
+}

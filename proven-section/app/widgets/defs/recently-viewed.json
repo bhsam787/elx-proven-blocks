@@ -91,6 +91,12 @@
     },
     {
       "type": "checkbox",
+      "id": "show_price",
+      "label": "Show prices",
+      "default": true
+    },
+    {
+      "type": "checkbox",
       "id": "show_add",
       "label": "Show quick add button",
       "default": true,

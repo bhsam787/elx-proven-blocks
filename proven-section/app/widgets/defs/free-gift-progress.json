@@ -50,6 +50,12 @@
       "info": "How you call it in the messages, e.g. “a cosy beanie”. Blank: the gift product's title."
     },
     {
+      "type": "image_picker",
+      "id": "gift_image",
+      "label": "Own gift photo",
+      "info": "Blank: the gift product's photo."
+    },
+    {
       "type": "select",
       "id": "icon",
       "label": "Gift icon",
@@ -121,6 +127,21 @@
       "label": "For an empty cart",
       "default": "Get {gift} for free on orders over {threshold}",
       "info": "{threshold}: the amount above."
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "Link after the message",
+      "info": "E.g. “Keep shopping”. Shown until the gift is unlocked. Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "shop_link",
+      "label": "Where the link goes",
+      "info": "Blank: no link.",
+      "show_if": {
+        "shop_label": "$set"
+      }
     },
     {
       "type": "text",

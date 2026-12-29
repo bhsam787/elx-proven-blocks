@@ -52,9 +52,9 @@
       const single = variants.length === 1 && variants[0].available !== false;
       return `<li class="ps-rv__item" data-handle="${esc(p.handle)}"><a class="ps-rv__media" href="${url}" tabindex="-1" aria-hidden="true">${
         image ? `<img src="${esc(image)}" alt="" width="300" height="300" loading="lazy">` : ""
-      }</a><a class="ps-rv__title" href="${url}">${title}</a><span class="ps-rv__price"><strong>${esc(PS.money(price, ctx))}</strong>${
+      }</a><a class="ps-rv__title" href="${url}">${title}</a>${s.show_price === false ? "" : `<span class="ps-rv__price"><strong>${esc(PS.money(price, ctx))}</strong>${
         was > price ? `<s class="ps-muted">${esc(PS.money(was, ctx))}</s>` : ""
-      }</span>${s.show_add !== false && single ? `<button type="button" class="ps-rv__add" data-id="${variants[0].id}" aria-label="${add}: ${title}">${add}</button>` : ""}</li>`;
+      }</span>`}${s.show_add !== false && single ? `<button type="button" class="ps-rv__add" data-id="${variants[0].id}" aria-label="${add}: ${title}">${add}</button>` : ""}</li>`;
     };
     const show = (items) => {
       if (!items.length && ctx.design)
@@ -92,7 +92,7 @@
     const handles = read().filter((handle) => handle !== current).slice(0, limit + 2);
     if (!handles.length) return show([]);
     // Placeholders in the final size now; the products only when the section comes near the screen.
-    list.innerHTML = `<li class="ps-rv__item" aria-hidden="true"><span class="ps-rv__media"></span><span class="ps-rv__title">${NAME}</span><span class="ps-rv__price"><strong>&nbsp;</strong></span>${
+    list.innerHTML = `<li class="ps-rv__item" aria-hidden="true"><span class="ps-rv__media"></span><span class="ps-rv__title">${NAME}</span>${s.show_price === false ? "" : '<span class="ps-rv__price"><strong>&nbsp;</strong></span>'}${
       s.show_add === false ? "" : `<span class="ps-rv__add" style="visibility:hidden">${esc(s.add_label || "Add")}</span>`
     }</li>`.repeat(Math.min(limit, handles.length));
     el.hidden = false;

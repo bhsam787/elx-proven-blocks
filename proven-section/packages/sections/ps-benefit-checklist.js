@@ -16,7 +16,7 @@
         items += `<li class="ps-benefits__item"${PS.has(marker) ? ` data-n="${PS.esc(marker)}"` : ""}>
           ${s.icon_style === "badge" ? `<span class="ps-icon-badge">${icon}</span>` : icon}
           <span class="ps-benefits__copy">
-            <strong class="ps-benefits__title">${fill(title)}</strong>
+            <strong class="ps-benefits__title">${PS.linked(fill(title), s[`link_${i}`])}</strong>
             ${s.show_text && PS.has(text) ? `<span class="ps-benefits__text ps-muted">${fill(text)}</span>` : ""}
           </span>
         </li>`;

@@ -302,3 +302,19 @@
   max-width: 100%;
   transform: none;
 }
+/* Links: the line under the label, and "see all" under the other pieces */
+.ps-ltd a.ps-ltd__link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ps-ltd__all {
+  justify-self: start;
+  color: inherit;
+  font-size: 0.9em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ps-ltd.ps-look--seal .ps-ltd__all {
+  justify-self: center;
+}

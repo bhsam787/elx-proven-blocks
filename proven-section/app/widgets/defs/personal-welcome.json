@@ -80,6 +80,33 @@
     },
     {
       "type": "text",
+      "id": "guest_subline",
+      "label": "Second line for everyone else",
+      "info": "Blank: the second line above.",
+      "show_if": {
+        "guest_message": "$set"
+      }
+    },
+    {
+      "type": "text",
+      "id": "guest_link_label",
+      "label": "Link text for everyone else",
+      "info": "E.g. “Log in”. Blank: the link text below.",
+      "show_if": {
+        "guest_message": "$set"
+      }
+    },
+    {
+      "type": "url",
+      "id": "guest_link_url",
+      "label": "Link for everyone else",
+      "info": "E.g. /account/login. Blank: the link below.",
+      "show_if": {
+        "guest_message": "$set"
+      }
+    },
+    {
+      "type": "text",
       "id": "link_label",
       "label": "Link text",
       "default": "See what's new"

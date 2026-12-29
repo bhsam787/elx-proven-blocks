@@ -10,10 +10,22 @@
       "id": "look",
       "label": "Design style",
       "options": [
-        { "value": "classic", "label": "Classic" },
-        { "value": "ticket", "label": "Ticket stub" },
-        { "value": "card", "label": "Gift card" },
-        { "value": "sticker", "label": "Sticker" }
+        {
+          "value": "classic",
+          "label": "Classic"
+        },
+        {
+          "value": "ticket",
+          "label": "Ticket stub"
+        },
+        {
+          "value": "card",
+          "label": "Gift card"
+        },
+        {
+          "value": "sticker",
+          "label": "Sticker"
+        }
       ],
       "default": "classic"
     },
@@ -43,6 +55,21 @@
       "label": "Small print",
       "default": "Use it at checkout. One code per order.",
       "info": "Conditions in plain words, e.g. “From 2 items” or “Until Sunday”. Blank: hidden."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link text",
+      "info": "E.g. “Shop the sale” or “See conditions”. Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link",
+      "info": "Blank: no link.",
+      "show_if": {
+        "link_label": "$set"
+      }
     },
     {
       "type": "text",
@@ -80,10 +107,22 @@
       "id": "copy_icon",
       "label": "Copy button icon",
       "options": [
-        { "value": "copy", "label": "Copy" },
-        { "value": "tag", "label": "Tag" },
-        { "value": "check", "label": "Check" },
-        { "value": "none", "label": "No icon" }
+        {
+          "value": "copy",
+          "label": "Copy"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
       ],
       "default": "copy"
     },
@@ -101,6 +140,15 @@
       "default": "Apply now"
     },
     {
+      "type": "url",
+      "id": "apply_to",
+      "label": "Page to open after “Apply now”",
+      "info": "A page of your store, e.g. the sale collection. Blank: shoppers stay on the same page.",
+      "show_if": {
+        "show_apply": true
+      }
+    },
+    {
       "type": "header",
       "content": "Style"
     },
@@ -109,8 +157,14 @@
       "id": "layout",
       "label": "Arrangement",
       "options": [
-        { "value": "coupon", "label": "Coupon (proven)" },
-        { "value": "bar", "label": "Slim bar" }
+        {
+          "value": "coupon",
+          "label": "Coupon (proven)"
+        },
+        {
+          "value": "bar",
+          "label": "Slim bar"
+        }
       ],
       "default": "coupon",
       "info": "Coupon is a dashed ticket with the code. Slim bar is one compact row."

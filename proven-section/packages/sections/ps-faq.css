@@ -757,3 +757,7 @@
 .ps-js.ps-faq.ps-look--numbered.ps-faq--n-none .ps-faq__toggle:not([data-n])::before {
   display: none;
 }
+/* A question's own link under the answer. */
+.ps-faq__a .ps-faq__more {
+  font-weight: 650;
+}

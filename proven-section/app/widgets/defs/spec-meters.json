@@ -127,6 +127,101 @@
       "info": "Blank: this meter is hidden."
     },
     {
+      "type": "select",
+      "id": "icon_1",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown before the label."
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Short text (optional)",
+      "info": "One line that explains this meter. Blank: hidden."
+    },
+    {
       "type": "range",
       "id": "value_1",
       "label": "Level",
@@ -163,6 +258,101 @@
       "id": "label_2",
       "label": "Label",
       "default": "Stretch"
+    },
+    {
+      "type": "select",
+      "id": "icon_2",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown before the label."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Short text (optional)",
+      "info": "One line that explains this meter. Blank: hidden."
     },
     {
       "type": "range",
@@ -202,6 +392,101 @@
       "default": "Warmth"
     },
     {
+      "type": "select",
+      "id": "icon_3",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown before the label."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Short text (optional)",
+      "info": "One line that explains this meter. Blank: hidden."
+    },
+    {
       "type": "range",
       "id": "value_3",
       "label": "Level",
@@ -237,6 +522,101 @@
       "id": "label_4",
       "label": "Label",
       "default": ""
+    },
+    {
+      "type": "select",
+      "id": "icon_4",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown before the label."
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Short text (optional)",
+      "info": "One line that explains this meter. Blank: hidden."
     },
     {
       "type": "range",
@@ -275,6 +655,101 @@
       "label": "Label"
     },
     {
+      "type": "select",
+      "id": "icon_5",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown before the label."
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Short text (optional)",
+      "info": "One line that explains this meter. Blank: hidden."
+    },
+    {
       "type": "range",
       "id": "value_5",
       "label": "Level",
@@ -306,6 +781,101 @@
       "type": "text",
       "id": "label_6",
       "label": "Label"
+    },
+    {
+      "type": "select",
+      "id": "icon_6",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown before the label."
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Short text (optional)",
+      "info": "One line that explains this meter. Blank: hidden."
     },
     {
       "type": "range",
@@ -341,6 +911,101 @@
       "label": "Label"
     },
     {
+      "type": "select",
+      "id": "icon_7",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown before the label."
+    },
+    {
+      "type": "text",
+      "id": "text_7",
+      "label": "Short text (optional)",
+      "info": "One line that explains this meter. Blank: hidden."
+    },
+    {
       "type": "range",
       "id": "value_7",
       "label": "Level",
@@ -372,6 +1037,101 @@
       "type": "text",
       "id": "label_8",
       "label": "Label"
+    },
+    {
+      "type": "select",
+      "id": "icon_8",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown before the label."
+    },
+    {
+      "type": "text",
+      "id": "text_8",
+      "label": "Short text (optional)",
+      "info": "One line that explains this meter. Blank: hidden."
     },
     {
       "type": "range",
@@ -407,6 +1167,101 @@
       "label": "Label"
     },
     {
+      "type": "select",
+      "id": "icon_9",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown before the label."
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "Short text (optional)",
+      "info": "One line that explains this meter. Blank: hidden."
+    },
+    {
       "type": "range",
       "id": "value_9",
       "label": "Level",
@@ -438,6 +1293,101 @@
       "type": "text",
       "id": "label_10",
       "label": "Label"
+    },
+    {
+      "type": "select",
+      "id": "icon_10",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown before the label."
+    },
+    {
+      "type": "text",
+      "id": "text_10",
+      "label": "Short text (optional)",
+      "info": "One line that explains this meter. Blank: hidden."
     },
     {
       "type": "range",
@@ -473,6 +1423,101 @@
       "label": "Label"
     },
     {
+      "type": "select",
+      "id": "icon_11",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown before the label."
+    },
+    {
+      "type": "text",
+      "id": "text_11",
+      "label": "Short text (optional)",
+      "info": "One line that explains this meter. Blank: hidden."
+    },
+    {
       "type": "range",
       "id": "value_11",
       "label": "Level",
@@ -504,6 +1549,101 @@
       "type": "text",
       "id": "label_12",
       "label": "Label"
+    },
+    {
+      "type": "select",
+      "id": "icon_12",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown before the label."
+    },
+    {
+      "type": "text",
+      "id": "text_12",
+      "label": "Short text (optional)",
+      "info": "One line that explains this meter. Blank: hidden."
     },
     {
       "type": "range",

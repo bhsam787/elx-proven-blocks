@@ -3,7 +3,7 @@
 (() => {
   const stepsOf = (s) =>
     Array.from({ length: 12 }, (_, i) => i + 1)
-      .map((i) => ({ label: s[`label_${i}`] || "", title: s[`title_${i}`] || "", text: s[`text_${i}`] || "", mark: s[`marker_${i}`] || "" }))
+      .map((i) => ({ label: s[`label_${i}`] || "", title: s[`title_${i}`] || "", text: s[`text_${i}`] || "", mark: s[`marker_${i}`] || "", image: s[`image_${i}`], url: s[`link_${i}`] }))
       .filter((m) => m.label || m.title);
   const dirOf = (s) => (["vertical", "horizontal"].includes(s.orientation) ? s.orientation : "auto");
   // Across in a narrow column (product buy box, phone): a sideways scroll strip (classic look only, looks set their own).
@@ -50,8 +50,10 @@ ${
       .map(
         (m, i) => `<li class="ps-tml__step${i === steps.length - 1 ? " is-goal" : ""}" style="--ps-i:${i}">
 <span class="ps-tml__dot" aria-hidden="true">${dot(i)}</span>
-<span class="ps-tml__copy">${m.label ? `<span class="ps-tml__label">${esc(m.label)}</span>` : ""}${
-          m.title ? `<b class="ps-tml__title">${esc(m.title)}</b>` : ""
+<span class="ps-tml__copy">${
+          m.image ? `<img class="ps-tml__img" src="${esc(PS.sized(m.image, 800))}" alt="${esc(m.title || m.label)}" width="640" height="480" loading="lazy">` : ""
+        }${m.label ? `<span class="ps-tml__label">${esc(m.label)}</span>` : ""}${
+          m.title ? `<b class="ps-tml__title">${PS.linked(esc(m.title), m.url)}</b>` : ""
         }${m.text ? `<span class="ps-tml__text">${esc(m.text)}</span>` : ""}</span>
 </li>`,
       )

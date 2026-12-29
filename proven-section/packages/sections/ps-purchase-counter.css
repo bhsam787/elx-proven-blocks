@@ -142,3 +142,13 @@
   font-size: 0.95em;
   clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
 }
+/* No icon */
+.ps-sld--pill .ps-sld__box:not(:has(.ps-sld__icon)) {
+  padding-left: 14px;
+}
+.ps-sld.ps-look--stat .ps-sld__box:not(:has(.ps-sld__icon)) {
+  padding-left: 18px;
+}
+.ps-sld.ps-look--tag .ps-sld__box:not(:has(.ps-sld__icon)) {
+  padding-left: 0;
+}

@@ -244,6 +244,12 @@
       "info": "Shown when this ingredient has no image."
     },
     {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "The name opens this page, for example an article about the material."
+    },
+    {
       "type": "text",
       "id": "marker_1",
       "label": "Number (optional)",
@@ -341,6 +347,12 @@
       ],
       "default": "recycle",
       "info": "Shown when this ingredient has no image."
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "The name opens this page, for example an article about the material."
     },
     {
       "type": "text",
@@ -442,6 +454,12 @@
       "info": "Shown when this ingredient has no image."
     },
     {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "The name opens this page, for example an article about the material."
+    },
+    {
       "type": "text",
       "id": "marker_3",
       "label": "Number (optional)",
@@ -539,6 +557,12 @@
       ],
       "default": "recycle",
       "info": "Shown when this ingredient has no image."
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "The name opens this page, for example an article about the material."
     },
     {
       "type": "text",
@@ -640,6 +664,12 @@
       "info": "Shown when this ingredient has no image."
     },
     {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "The name opens this page, for example an article about the material."
+    },
+    {
       "type": "text",
       "id": "marker_5",
       "label": "Number (optional)",
@@ -737,6 +767,12 @@
       ],
       "default": "leaf",
       "info": "Shown when this ingredient has no image."
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "The name opens this page, for example an article about the material."
     },
     {
       "type": "text",
@@ -838,6 +874,12 @@
       "info": "Shown when this ingredient has no image."
     },
     {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "The name opens this page, for example an article about the material."
+    },
+    {
       "type": "text",
       "id": "marker_7",
       "label": "Number (optional)",
@@ -937,6 +979,12 @@
       "info": "Shown when this ingredient has no image."
     },
     {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "The name opens this page, for example an article about the material."
+    },
+    {
       "type": "text",
       "id": "marker_8",
       "label": "Number (optional)",
@@ -1030,6 +1078,12 @@
       ],
       "default": "leaf",
       "info": "Shown when this ingredient has no image."
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "The name opens this page, for example an article about the material."
     },
     {
       "type": "text",
@@ -1127,6 +1181,12 @@
       "info": "Shown when this ingredient has no image."
     },
     {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "The name opens this page, for example an article about the material."
+    },
+    {
       "type": "text",
       "id": "marker_10",
       "label": "Number (optional)",
@@ -1222,6 +1282,12 @@
       "info": "Shown when this ingredient has no image."
     },
     {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "The name opens this page, for example an article about the material."
+    },
+    {
       "type": "text",
       "id": "marker_11",
       "label": "Number (optional)",
@@ -1315,6 +1381,12 @@
       ],
       "default": "leaf",
       "info": "Shown when this ingredient has no image."
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "The name opens this page, for example an article about the material."
     },
     {
       "type": "text",

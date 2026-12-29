@@ -129,6 +129,107 @@
       "default": "Send it back for free"
     },
     {
+      "type": "text",
+      "id": "step_text_1",
+      "label": "Short text (optional)",
+      "info": "One line under the step. Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "step_icon_1",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown instead of the step number."
+    },
+    {
+      "type": "url",
+      "id": "step_link_1",
+      "label": "Link (optional)",
+      "info": "E.g. your returns portal. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Step 2"
     },
@@ -137,6 +238,107 @@
       "id": "step_2",
       "label": "Step",
       "default": "We check your return"
+    },
+    {
+      "type": "text",
+      "id": "step_text_2",
+      "label": "Short text (optional)",
+      "info": "One line under the step. Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "step_icon_2",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown instead of the step number."
+    },
+    {
+      "type": "url",
+      "id": "step_link_2",
+      "label": "Link (optional)",
+      "info": "E.g. your returns portal. Blank: plain text."
     },
     {
       "type": "header",
@@ -149,6 +351,107 @@
       "default": "Your money is back"
     },
     {
+      "type": "text",
+      "id": "step_text_3",
+      "label": "Short text (optional)",
+      "info": "One line under the step. Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "step_icon_3",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown instead of the step number."
+    },
+    {
+      "type": "url",
+      "id": "step_link_3",
+      "label": "Link (optional)",
+      "info": "E.g. your returns portal. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Step 4"
     },
@@ -156,6 +459,107 @@
       "type": "text",
       "id": "step_4",
       "label": "Step"
+    },
+    {
+      "type": "text",
+      "id": "step_text_4",
+      "label": "Short text (optional)",
+      "info": "One line under the step. Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "step_icon_4",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown instead of the step number."
+    },
+    {
+      "type": "url",
+      "id": "step_link_4",
+      "label": "Link (optional)",
+      "info": "E.g. your returns portal. Blank: plain text."
     },
     {
       "type": "header",
@@ -167,6 +571,107 @@
       "label": "Step"
     },
     {
+      "type": "text",
+      "id": "step_text_5",
+      "label": "Short text (optional)",
+      "info": "One line under the step. Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "step_icon_5",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown instead of the step number."
+    },
+    {
+      "type": "url",
+      "id": "step_link_5",
+      "label": "Link (optional)",
+      "info": "E.g. your returns portal. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Step 6"
     },
@@ -174,6 +679,107 @@
       "type": "text",
       "id": "step_6",
       "label": "Step"
+    },
+    {
+      "type": "text",
+      "id": "step_text_6",
+      "label": "Short text (optional)",
+      "info": "One line under the step. Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "step_icon_6",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown instead of the step number."
+    },
+    {
+      "type": "url",
+      "id": "step_link_6",
+      "label": "Link (optional)",
+      "info": "E.g. your returns portal. Blank: plain text."
     },
     {
       "type": "header",
@@ -185,6 +791,107 @@
       "label": "Step"
     },
     {
+      "type": "text",
+      "id": "step_text_7",
+      "label": "Short text (optional)",
+      "info": "One line under the step. Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "step_icon_7",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown instead of the step number."
+    },
+    {
+      "type": "url",
+      "id": "step_link_7",
+      "label": "Link (optional)",
+      "info": "E.g. your returns portal. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Step 8"
     },
@@ -192,6 +899,107 @@
       "type": "text",
       "id": "step_8",
       "label": "Step"
+    },
+    {
+      "type": "text",
+      "id": "step_text_8",
+      "label": "Short text (optional)",
+      "info": "One line under the step. Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "step_icon_8",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown instead of the step number."
+    },
+    {
+      "type": "url",
+      "id": "step_link_8",
+      "label": "Link (optional)",
+      "info": "E.g. your returns portal. Blank: plain text."
     },
     {
       "type": "header",
@@ -203,6 +1011,107 @@
       "label": "Step"
     },
     {
+      "type": "text",
+      "id": "step_text_9",
+      "label": "Short text (optional)",
+      "info": "One line under the step. Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "step_icon_9",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown instead of the step number."
+    },
+    {
+      "type": "url",
+      "id": "step_link_9",
+      "label": "Link (optional)",
+      "info": "E.g. your returns portal. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Step 10"
     },
@@ -210,6 +1119,107 @@
       "type": "text",
       "id": "step_10",
       "label": "Step"
+    },
+    {
+      "type": "text",
+      "id": "step_text_10",
+      "label": "Short text (optional)",
+      "info": "One line under the step. Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "step_icon_10",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown instead of the step number."
+    },
+    {
+      "type": "url",
+      "id": "step_link_10",
+      "label": "Link (optional)",
+      "info": "E.g. your returns portal. Blank: plain text."
     },
     {
       "type": "header",
@@ -221,6 +1231,107 @@
       "label": "Step"
     },
     {
+      "type": "text",
+      "id": "step_text_11",
+      "label": "Short text (optional)",
+      "info": "One line under the step. Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "step_icon_11",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown instead of the step number."
+    },
+    {
+      "type": "url",
+      "id": "step_link_11",
+      "label": "Link (optional)",
+      "info": "E.g. your returns portal. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Step 12"
     },
@@ -228,6 +1339,107 @@
       "type": "text",
       "id": "step_12",
       "label": "Step"
+    },
+    {
+      "type": "text",
+      "id": "step_text_12",
+      "label": "Short text (optional)",
+      "info": "One line under the step. Blank: hidden."
+    },
+    {
+      "type": "select",
+      "id": "step_icon_12",
+      "label": "Icon",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "truck",
+          "label": "Truck"
+        },
+        {
+          "value": "return",
+          "label": "Return"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "lock",
+          "label": "Lock"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "clock",
+          "label": "Clock"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "award",
+          "label": "Award"
+        },
+        {
+          "value": "badge-check",
+          "label": "Badge check"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "globe",
+          "label": "Globe"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "users",
+          "label": "Users"
+        },
+        {
+          "value": "chat",
+          "label": "Chat"
+        },
+        {
+          "value": "tag",
+          "label": "Tag"
+        }
+      ],
+      "info": "Shown instead of the step number."
+    },
+    {
+      "type": "url",
+      "id": "step_link_12",
+      "label": "Link (optional)",
+      "info": "E.g. your returns portal. Blank: plain text."
     },
     {
       "type": "header",

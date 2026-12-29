@@ -21,9 +21,10 @@
         ? '<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5c0 1.4 1.1 2.5 2.7 2.5s2.6-1.1 2.6-2.5c0 1.4 1.2 2.5 2.7 2.5s2.7-1.1 2.7-2.5c0 1.4 1 2.5 2.6 2.5S20 10.9 20 9.5M5.5 12v8h13v-8M10 20v-4.5h4V20"/></svg>'
         : PS.icon(name || fallback);
     const surface = `ps-pik__box ps-surface${s.show_border !== false ? " ps-surface--bordered" : ""}`;
+    const link = text(s.link_label) && text(s.link_url) ? `<a class="ps-pik__link" href="${esc(s.link_url)}">${esc(s.link_label)}</a>` : "";
     if (!stores) {
       return ctx.page === "cart" && text(s.cart_note)
-        ? `<div class="${surface}"><span class="ps-icon-badge">${icon(s.off_icon, "store")}</span><p class="ps-pik__main">${esc(s.cart_note)}</p></div>`
+        ? `<div class="${surface}"><span class="ps-icon-badge">${icon(s.off_icon, "store")}</span><p class="ps-pik__main">${esc(s.cart_note)}${link && ` ${link}`}</p></div>`
         : "";
     }
     const enabled = stores.filter((store) => store.pick_up_enabled !== false);
@@ -42,7 +43,7 @@
         <span class="ps-icon-badge">${first ? icon(s.icon, "check") : icon(s.off_icon, "store")}</span>
         <div class="ps-pik__copy">
           <p class="ps-pik__main">${main}</p>
-          ${time ? `<p class="ps-pik__time">${s.time_icon === false ? "" : PS.icon("clock")}${when(time)}</p>` : ""}
+          ${time ? `<p class="ps-pik__time">${s.time_icon === false ? "" : PS.icon("clock")}${when(time)}</p>` : ""}${link}
           ${
             s.show_list !== false && enabled.length > 1
               ? `<button type="button" class="ps-pik__toggle" aria-expanded="${open}" aria-controls="${id}-stores">${esc(text(s.list_label) || "Check other stores")}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg></button>

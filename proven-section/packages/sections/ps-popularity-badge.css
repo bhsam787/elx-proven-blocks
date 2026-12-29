@@ -273,3 +273,24 @@
   grid-area: 1 / 2;
   font-size: 1.25em;
 }
+/* With a link the whole badge is one. */
+.ps-pop a.ps-pop__box {
+  color: inherit;
+  text-decoration: none;
+}
+.ps-pop.ps-look--headline a.ps-pop__box,
+.ps-pop.ps-look--duo a.ps-pop__box {
+  color: var(--ps-text, inherit);
+}
+.ps-pop a.ps-pop__box:is(:hover, :focus-visible) .ps-pop__claim {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+/* No icon */
+.ps-pop--pill:not(.ps-look--medal, .ps-look--duo, .ps-look--headline) .ps-pop__box:not(:has(.ps-pop__icon)) {
+  padding-left: 16px;
+}
+.ps-pop.ps-look--headline .ps-pop__box:not(:has(.ps-pop__icon)) {
+  column-gap: 0;
+}

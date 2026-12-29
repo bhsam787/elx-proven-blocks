@@ -539,3 +539,9 @@ summary.ps-why__head::-webkit-details-marker {
     display: none;
   }
 }
+/* Swipe cards with one or two reasons: nothing to swipe, so they share the row. */
+@container (min-width: 600px) {
+  .ps-why.ps-why--swipe .ps-why__items:not(:has(> :nth-child(3))) {
+    grid-auto-columns: minmax(0, 1fr);
+  }
+}

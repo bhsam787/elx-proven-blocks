@@ -30,33 +30,51 @@
       "default": "classic"
     },
     {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Your own seal (optional)",
+      "info": "A seal or badge image, shown instead of the drawn seal. Blank: the seal with the number of days."
+    },
+    {
       "type": "range",
       "id": "days",
       "label": "Days",
       "min": 7,
       "max": 365,
       "step": 1,
-      "default": 30
+      "default": 30,
+      "show_if": {
+        "image": ""
+      }
     },
     {
       "type": "text",
       "id": "days_label",
       "label": "Word under the number",
       "default": "days",
-      "info": "Blank: days"
+      "info": "Blank: days",
+      "show_if": {
+        "image": ""
+      }
     },
     {
       "type": "text",
       "id": "ring_text",
       "label": "Seal ring text",
-      "default": "Money-back guarantee"
+      "default": "Money-back guarantee",
+      "show_if": {
+        "image": ""
+      }
     },
     {
       "type": "text",
       "id": "ring_symbol",
       "label": "Symbol after the ring text",
       "default": "★",
-      "info": "Blank: ★"
+      "info": "Blank: ★",
+      "show_if": {
+        "image": ""
+      }
     },
     {
       "type": "text",

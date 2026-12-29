@@ -5,7 +5,7 @@
   const isToast = (s) => s.style === "toast";
   /** What to say: { template, name }. Guests have a text of their own; previews and the theme editor greet Anna. */
   function greeting({ s, ctx }, PS) {
-    const name = (ctx.customer?.first_name || (ctx.design || PS.preview ? "Anna" : "")).trim();
+    const name = (ctx.customer?.first_name || ((ctx.design || PS.preview) && PS.previewState !== "guest" ? "Anna" : "")).trim();
     return { name, template: name ? s.message : s.guest_message };
   }
 
@@ -27,12 +27,15 @@
             ICONS[s.icon] || "M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"
           }"/></svg>`;
     const arrow = String(s.link_arrow ?? "→").trim();
+    // Shoppers who aren't logged in can have their own second line and link.
+    const own = (key) => (!name && PS.has(s[`guest_${key}`]) && s[`guest_${key}`]) || s[key];
+    const subline = own("subline"), label = own("link_label"), url = own("link_url");
     const link =
-      s.link_label && s.link_url ? `<a class="ps-hey__link" href="${PS.esc(s.link_url)}">${PS.esc(s.link_label)}${arrow ? `<span aria-hidden="true"> ${PS.esc(arrow)}</span>` : ""}</a>` : "";
+      label && url ? `<a class="ps-hey__link" href="${PS.esc(url)}">${PS.esc(label)}${arrow ? `<span aria-hidden="true"> ${PS.esc(arrow)}</span>` : ""}</a>` : "";
     const close = toast
       ? `<button type="button" class="ps-hey__x" aria-label="${PS.esc(s.close_label || "Close")}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`
       : "";
-    return `<div class="ps-hey__bar" role="status">${wave ? `<span class="ps-hey__icon">${wave}</span>` : ""}<p class="ps-hey__text"><span class="ps-hey__msg">${PS.fill(template, { first_name: name, name })}</span>${s.subline ? ` <span class="ps-hey__sub">${PS.esc(s.subline)}</span>` : ""}${link ? ` ${link}` : ""}</p>${close}</div>`;
+    return `<div class="ps-hey__bar" role="status">${wave ? `<span class="ps-hey__icon">${wave}</span>` : ""}<p class="ps-hey__text"><span class="ps-hey__msg">${PS.fill(template, { first_name: name, name })}</span>${subline ? ` <span class="ps-hey__sub">${PS.esc(subline)}</span>` : ""}${link ? ` ${link}` : ""}</p>${close}</div>`;
   }
 
   function mount(el, data, PS) {

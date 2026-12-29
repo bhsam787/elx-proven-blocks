@@ -79,7 +79,9 @@
     {
       "type": "select",
       "id": "tile_1_icon",
-      "show_if": {"tile_1_image": ""},
+      "show_if": {
+        "tile_1_image": ""
+      },
       "label": "Tile 1 icon",
       "options": [
         {
@@ -147,7 +149,9 @@
     {
       "type": "select",
       "id": "tile_2_icon",
-      "show_if": {"tile_2_image": ""},
+      "show_if": {
+        "tile_2_image": ""
+      },
       "label": "Tile 2 icon",
       "options": [
         {
@@ -215,7 +219,9 @@
     {
       "type": "select",
       "id": "tile_3_icon",
-      "show_if": {"tile_3_image": ""},
+      "show_if": {
+        "tile_3_image": ""
+      },
       "label": "Tile 3 icon",
       "options": [
         {
@@ -283,7 +289,9 @@
     {
       "type": "select",
       "id": "tile_4_icon",
-      "show_if": {"tile_4_image": ""},
+      "show_if": {
+        "tile_4_image": ""
+      },
       "label": "Tile 4 icon",
       "options": [
         {
@@ -351,7 +359,9 @@
     {
       "type": "select",
       "id": "tile_5_icon",
-      "show_if": {"tile_5_image": ""},
+      "show_if": {
+        "tile_5_image": ""
+      },
       "label": "Tile 5 icon",
       "options": [
         {
@@ -419,7 +429,9 @@
     {
       "type": "select",
       "id": "tile_6_icon",
-      "show_if": {"tile_6_image": ""},
+      "show_if": {
+        "tile_6_image": ""
+      },
       "label": "Tile 6 icon",
       "options": [
         {
@@ -872,6 +884,12 @@
       "default": true
     },
     {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show prices on result products",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "add_label",
       "label": "Add button",
@@ -894,6 +912,12 @@
       "id": "r1_text",
       "label": "Result 1 text",
       "default": "Easy, comfortable picks that shoppers like you love."
+    },
+    {
+      "type": "image_picker",
+      "id": "r1_image",
+      "label": "Result 1 photo",
+      "info": "Shown above the result's title. Blank: no photo."
     },
     {
       "type": "url",
@@ -921,6 +945,12 @@
       "default": "Ready-to-give favourites, wrapped up in one place."
     },
     {
+      "type": "image_picker",
+      "id": "r2_image",
+      "label": "Result 2 photo",
+      "info": "Shown above the result's title. Blank: no photo."
+    },
+    {
       "type": "url",
       "id": "r2_link",
       "label": "Result 2 link",
@@ -946,6 +976,12 @@
       "default": "Fresh arrivals worth a closer look."
     },
     {
+      "type": "image_picker",
+      "id": "r3_image",
+      "label": "Result 3 photo",
+      "info": "Shown above the result's title. Blank: no photo."
+    },
+    {
       "type": "url",
       "id": "r3_link",
       "label": "Result 3 link",
@@ -969,6 +1005,12 @@
       "id": "r4_text",
       "label": "Result 4 text",
       "default": ""
+    },
+    {
+      "type": "image_picker",
+      "id": "r4_image",
+      "label": "Result 4 photo",
+      "info": "Shown above the result's title. Blank: no photo."
     },
     {
       "type": "url",

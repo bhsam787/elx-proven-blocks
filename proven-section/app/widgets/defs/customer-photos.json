@@ -127,6 +127,12 @@
       "default": "Shop this"
     },
     {
+      "type": "text",
+      "id": "link_label",
+      "label": "Text for a photo's own link",
+      "info": "Blank: “See the post”."
+    },
+    {
       "type": "paragraph",
       "content": "Use real customers, not paid influencers. In our tests, real buyer photos won, and a page won after removing an influencer section."
     },
@@ -139,6 +145,12 @@
       "id": "image_1",
       "label": "Customer photo",
       "info": "A photo a customer sent you or posted (with their permission). Blank: this photo is skipped."
+    },
+    {
+      "type": "text",
+      "id": "alt_1",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the name and quote."
     },
     {
       "type": "text",
@@ -168,6 +180,12 @@
       "info": "Adds a \"Shop this\" link in the enlarged view."
     },
     {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "For example the customer's post. It shows in the enlarged photo; when photos don't enlarge, a tap opens it."
+    },
+    {
       "type": "header",
       "content": "Photo 2"
     },
@@ -175,6 +193,12 @@
       "type": "image_picker",
       "id": "image_2",
       "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "alt_2",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the name and quote."
     },
     {
       "type": "text",
@@ -203,6 +227,12 @@
       "label": "Product in the photo (optional)"
     },
     {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "For example the customer's post. It shows in the enlarged photo; when photos don't enlarge, a tap opens it."
+    },
+    {
       "type": "header",
       "content": "Photo 3"
     },
@@ -210,6 +240,12 @@
       "type": "image_picker",
       "id": "image_3",
       "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "alt_3",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the name and quote."
     },
     {
       "type": "text",
@@ -238,6 +274,12 @@
       "label": "Product in the photo (optional)"
     },
     {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "For example the customer's post. It shows in the enlarged photo; when photos don't enlarge, a tap opens it."
+    },
+    {
       "type": "header",
       "content": "Photo 4"
     },
@@ -245,6 +287,12 @@
       "type": "image_picker",
       "id": "image_4",
       "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "alt_4",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the name and quote."
     },
     {
       "type": "text",
@@ -273,6 +321,12 @@
       "label": "Product in the photo (optional)"
     },
     {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "For example the customer's post. It shows in the enlarged photo; when photos don't enlarge, a tap opens it."
+    },
+    {
       "type": "header",
       "content": "Photo 5"
     },
@@ -280,6 +334,12 @@
       "type": "image_picker",
       "id": "image_5",
       "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "alt_5",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the name and quote."
     },
     {
       "type": "text",
@@ -308,6 +368,12 @@
       "label": "Product in the photo (optional)"
     },
     {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "For example the customer's post. It shows in the enlarged photo; when photos don't enlarge, a tap opens it."
+    },
+    {
       "type": "header",
       "content": "Photo 6"
     },
@@ -315,6 +381,12 @@
       "type": "image_picker",
       "id": "image_6",
       "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "alt_6",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the name and quote."
     },
     {
       "type": "text",
@@ -343,6 +415,12 @@
       "label": "Product in the photo (optional)"
     },
     {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "For example the customer's post. It shows in the enlarged photo; when photos don't enlarge, a tap opens it."
+    },
+    {
       "type": "header",
       "content": "Photo 7"
     },
@@ -350,6 +428,12 @@
       "type": "image_picker",
       "id": "image_7",
       "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "alt_7",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the name and quote."
     },
     {
       "type": "text",
@@ -378,6 +462,12 @@
       "label": "Product in the photo (optional)"
     },
     {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "For example the customer's post. It shows in the enlarged photo; when photos don't enlarge, a tap opens it."
+    },
+    {
       "type": "header",
       "content": "Photo 8"
     },
@@ -385,6 +475,12 @@
       "type": "image_picker",
       "id": "image_8",
       "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "alt_8",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the name and quote."
     },
     {
       "type": "text",
@@ -413,6 +509,12 @@
       "label": "Product in the photo (optional)"
     },
     {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "For example the customer's post. It shows in the enlarged photo; when photos don't enlarge, a tap opens it."
+    },
+    {
       "type": "header",
       "content": "Photo 9"
     },
@@ -420,6 +522,12 @@
       "type": "image_picker",
       "id": "image_9",
       "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "alt_9",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the name and quote."
     },
     {
       "type": "text",
@@ -446,6 +554,12 @@
       "label": "Product in the photo (optional)"
     },
     {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "For example the customer's post. It shows in the enlarged photo; when photos don't enlarge, a tap opens it."
+    },
+    {
       "type": "header",
       "content": "Photo 10"
     },
@@ -453,6 +567,12 @@
       "type": "image_picker",
       "id": "image_10",
       "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "alt_10",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the name and quote."
     },
     {
       "type": "text",
@@ -479,6 +599,12 @@
       "label": "Product in the photo (optional)"
     },
     {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "For example the customer's post. It shows in the enlarged photo; when photos don't enlarge, a tap opens it."
+    },
+    {
       "type": "header",
       "content": "Photo 11"
     },
@@ -486,6 +612,12 @@
       "type": "image_picker",
       "id": "image_11",
       "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "alt_11",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the name and quote."
     },
     {
       "type": "text",
@@ -512,6 +644,12 @@
       "label": "Product in the photo (optional)"
     },
     {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "For example the customer's post. It shows in the enlarged photo; when photos don't enlarge, a tap opens it."
+    },
+    {
       "type": "header",
       "content": "Photo 12"
     },
@@ -519,6 +657,12 @@
       "type": "image_picker",
       "id": "image_12",
       "label": "Customer photo"
+    },
+    {
+      "type": "text",
+      "id": "alt_12",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the name and quote."
     },
     {
       "type": "text",
@@ -543,6 +687,12 @@
       "type": "product",
       "id": "product_12",
       "label": "Product in the photo (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "For example the customer's post. It shows in the enlarged photo; when photos don't enlarge, a tap opens it."
     },
     {
       "type": "header",

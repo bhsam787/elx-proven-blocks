@@ -68,7 +68,7 @@
             status || reply ? `<span class="ps-chat__reply">${status ? `<span class="ps-chat__status${online ? "" : " is-away"}">${esc(status)}</span>` : ""}${status && reply ? ` ${esc(s.status_separator || "·")} ` : ""}${esc(reply)}</span>` : ""
           }</span><button type="button" class="ps-chat__close" data-close aria-label="${esc(s.close_label || "Close")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="ps-chat__body">${s.greeting ? `<p class="ps-chat__bubble">${esc(s.greeting)}</p>` : ""}${!online && s.offline_text ? `<p class="ps-chat__bubble ps-chat__bubble--away">${esc(s.offline_text)}</p>` : ""}</div>
-<a class="ps-chat__start" href="${esc(href())}" target="_blank" rel="noopener">${icon}<span>${esc(s.start_label || "Start chat on WhatsApp")}</span></a></div>`
+<a class="ps-chat__start" href="${esc(href())}" target="_blank" rel="noopener">${icon}<span>${esc(s.start_label || "Start chat on WhatsApp")}</span></a>${PS.has(s.link_label) && PS.has(s.link_url) ? `<a class="ps-chat__more" href="${esc(s.link_url)}">${esc(s.link_label)}</a>` : ""}</div>`
         : "";
       const label = s.label ? `<span class="ps-chat__label">${esc(s.label)}</span>` : "";
       const aria = esc(s.aria_label || "Chat on WhatsApp");
@@ -116,7 +116,7 @@
           e.target.closest("a").href = href();
           track();
           if (preview) e.preventDefault();
-        }
+        } else if (e.target.closest(".ps-chat__more")) track();
       });
       layer.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && cardEl && !cardEl.hidden) {

@@ -120,6 +120,10 @@
         {
           "value": "heart",
           "label": "Heart"
+        },
+        {
+          "value": "none",
+          "label": "None"
         }
       ],
       "default": "fire"

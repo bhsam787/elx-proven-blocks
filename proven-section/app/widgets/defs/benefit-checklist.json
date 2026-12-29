@@ -196,6 +196,12 @@
       "default": "On every order over {amount}"
     },
     {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "E.g. your shipping or returns page. The title becomes the link. Blank: plain text."
+    },
+    {
       "type": "text",
       "id": "marker_1",
       "label": "Number",
@@ -303,6 +309,12 @@
       "id": "text_2",
       "label": "Description",
       "default": "Not right? Send it back, on us"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "E.g. your shipping or returns page. The title becomes the link. Blank: plain text."
     },
     {
       "type": "text",
@@ -414,6 +426,12 @@
       "default": "Built to last, guaranteed"
     },
     {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "E.g. your shipping or returns page. The title becomes the link. Blank: plain text."
+    },
+    {
       "type": "text",
       "id": "marker_3",
       "label": "Number",
@@ -523,6 +541,12 @@
       "default": "Certified materials, fair factories"
     },
     {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "E.g. your shipping or returns page. The title becomes the link. Blank: plain text."
+    },
+    {
       "type": "text",
       "id": "marker_4",
       "label": "Number",
@@ -628,6 +652,12 @@
       "type": "text",
       "id": "text_5",
       "label": "Description"
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "E.g. your shipping or returns page. The title becomes the link. Blank: plain text."
     },
     {
       "type": "text",
@@ -737,6 +767,12 @@
       "label": "Description"
     },
     {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "E.g. your shipping or returns page. The title becomes the link. Blank: plain text."
+    },
+    {
       "type": "text",
       "id": "marker_6",
       "label": "Number",
@@ -842,6 +878,12 @@
       "type": "text",
       "id": "text_7",
       "label": "Description"
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "E.g. your shipping or returns page. The title becomes the link. Blank: plain text."
     },
     {
       "type": "text",
@@ -951,6 +993,12 @@
       "label": "Description"
     },
     {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "E.g. your shipping or returns page. The title becomes the link. Blank: plain text."
+    },
+    {
       "type": "text",
       "id": "marker_8",
       "label": "Number",
@@ -1056,6 +1104,12 @@
       "type": "text",
       "id": "text_9",
       "label": "Description"
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "E.g. your shipping or returns page. The title becomes the link. Blank: plain text."
     },
     {
       "type": "text",
@@ -1165,6 +1219,12 @@
       "label": "Description"
     },
     {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "E.g. your shipping or returns page. The title becomes the link. Blank: plain text."
+    },
+    {
       "type": "text",
       "id": "marker_10",
       "label": "Number",
@@ -1272,6 +1332,12 @@
       "label": "Description"
     },
     {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "E.g. your shipping or returns page. The title becomes the link. Blank: plain text."
+    },
+    {
       "type": "text",
       "id": "marker_11",
       "label": "Number",
@@ -1377,6 +1443,12 @@
       "type": "text",
       "id": "text_12",
       "label": "Description"
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "E.g. your shipping or returns page. The title becomes the link. Blank: plain text."
     },
     {
       "type": "text",

@@ -642,3 +642,11 @@
     padding: 0 11px;
   }
 }
+/* Prices switched off */
+.ps-tabs--bento li:first-child .ps-tabs__title:not(:has(~ .ps-tabs__price)) {
+  padding-bottom: 18px;
+}
+.ps-tabs--stack li > a > .ps-tabs__title:last-child {
+  grid-row: 1 / span 3;
+  align-self: center;
+}

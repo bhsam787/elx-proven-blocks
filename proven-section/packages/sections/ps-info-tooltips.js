@@ -26,7 +26,7 @@
   /** The terms that have a label. */
   const terms = (s) =>
     Array.from({ length: 12 }, (_, i) => i + 1)
-      .map((i) => ({ icon: s[`icon_${i}`], label: s[`label_${i}`], text: s[`text_${i}`], link: s[`link_${i}`] }))
+      .map((i) => ({ icon: s[`icon_${i}`], label: s[`label_${i}`], text: s[`text_${i}`], link: s[`link_${i}`], more: s[`link_label_${i}`] || s.link_label }))
       .filter((m) => m.label);
 
   function html({ s, id }, PS) {
@@ -45,7 +45,7 @@
     });
     const pops = items.map((m, i) => {
       if (!m.text) return "";
-      const link = m.link && s.link_label ? ` <a class="ps-tip__link" href="${esc(m.link)}">${esc(s.link_label)}</a>` : "";
+      const link = m.link && m.more ? ` <a class="ps-tip__link" href="${esc(m.link)}">${esc(m.more)}</a>` : "";
       return `<div class="ps-tip__pop" id="${id}-tip-${i}" hidden><p>${s.pop_term === false ? "" : `<b>${esc(m.label)}:</b> `}${esc(m.text)}${link}</p><button type="button" class="ps-tip__x" aria-label="Close">${icon(PS, "x", "ps-tip__xi")}</button></div>`;
     });
     return `${s.heading ? `<p class="ps-tip__heading ps-heading">${esc(s.heading)}</p>` : ""}<ul class="ps-tip__list" role="list">${list.join("")}</ul>${pops.join("")}`;

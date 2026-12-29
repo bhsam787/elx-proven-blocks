@@ -86,6 +86,21 @@
     },
     {
       "type": "checkbox",
+      "id": "show_price",
+      "label": "Show prices",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_compare",
+      "label": "Show the old price of products on sale",
+      "default": true,
+      "show_if": {
+        "show_price": true
+      }
+    },
+    {
+      "type": "checkbox",
       "id": "show_add",
       "label": "Show quick add button",
       "default": true
@@ -132,6 +147,21 @@
       "info": "Shown between the products in the Bundle row layout. Blank: +",
       "show_if": {
         "look": "bundle"
+      }
+    },
+    {
+      "type": "text",
+      "id": "more_label",
+      "label": "Link under the products",
+      "info": "E.g. “See the whole collection”. Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "more_link",
+      "label": "Where the link goes",
+      "info": "Blank: no link.",
+      "show_if": {
+        "more_label": "$set"
       }
     },
     {

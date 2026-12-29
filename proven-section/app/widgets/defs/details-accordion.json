@@ -297,6 +297,36 @@
       "default": "<p>Premium materials, chosen for comfort and made to last.</p>"
     },
     {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Photo (optional)",
+      "info": "Shown above the content when the row is open, e.g. a size chart or a close-up. Blank: no photo."
+    },
+    {
+      "type": "text",
+      "id": "image_alt_1",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the row's title.",
+      "show_if": {
+        "image_1": "$set"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "Shown under the content. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_1",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_1": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Row 2"
     },
@@ -408,6 +438,36 @@
       "id": "content_2",
       "label": "Content",
       "default": "<p>Follow the care instructions on the label to keep it looking its best.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Photo (optional)",
+      "info": "Shown above the content when the row is open, e.g. a size chart or a close-up. Blank: no photo."
+    },
+    {
+      "type": "text",
+      "id": "image_alt_2",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the row's title.",
+      "show_if": {
+        "image_2": "$set"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "Shown under the content. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_2",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_2": "$set"
+      }
     },
     {
       "type": "header",
@@ -523,6 +583,36 @@
       "default": "<p>Shipping options, costs and delivery times are shown at checkout before you pay. Not quite right? Our returns policy explains how to send it back.</p>"
     },
     {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Photo (optional)",
+      "info": "Shown above the content when the row is open, e.g. a size chart or a close-up. Blank: no photo."
+    },
+    {
+      "type": "text",
+      "id": "image_alt_3",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the row's title.",
+      "show_if": {
+        "image_3": "$set"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "Shown under the content. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_3",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_3": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Row 4"
     },
@@ -634,6 +724,36 @@
       "id": "content_4",
       "label": "Content",
       "default": "<p><strong>Does it run true to size?</strong> Yes, most customers take their usual size.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Photo (optional)",
+      "info": "Shown above the content when the row is open, e.g. a size chart or a close-up. Blank: no photo."
+    },
+    {
+      "type": "text",
+      "id": "image_alt_4",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the row's title.",
+      "show_if": {
+        "image_4": "$set"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "Shown under the content. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_4",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_4": "$set"
+      }
     },
     {
       "type": "header",
@@ -749,6 +869,36 @@
       "default": "<p>Every product is covered by our 2-year warranty.</p>"
     },
     {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Photo (optional)",
+      "info": "Shown above the content when the row is open, e.g. a size chart or a close-up. Blank: no photo."
+    },
+    {
+      "type": "text",
+      "id": "image_alt_5",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the row's title.",
+      "show_if": {
+        "image_5": "$set"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "Shown under the content. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_5",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_5": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Row 6"
     },
@@ -858,6 +1008,36 @@
       "type": "richtext",
       "id": "content_6",
       "label": "Content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Photo (optional)",
+      "info": "Shown above the content when the row is open, e.g. a size chart or a close-up. Blank: no photo."
+    },
+    {
+      "type": "text",
+      "id": "image_alt_6",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the row's title.",
+      "show_if": {
+        "image_6": "$set"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "Shown under the content. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_6",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_6": "$set"
+      }
     },
     {
       "type": "header",
@@ -971,6 +1151,36 @@
       "label": "Content"
     },
     {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Photo (optional)",
+      "info": "Shown above the content when the row is open, e.g. a size chart or a close-up. Blank: no photo."
+    },
+    {
+      "type": "text",
+      "id": "image_alt_7",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the row's title.",
+      "show_if": {
+        "image_7": "$set"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "Shown under the content. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_7",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_7": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Row 8"
     },
@@ -1080,6 +1290,36 @@
       "type": "richtext",
       "id": "content_8",
       "label": "Content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Photo (optional)",
+      "info": "Shown above the content when the row is open, e.g. a size chart or a close-up. Blank: no photo."
+    },
+    {
+      "type": "text",
+      "id": "image_alt_8",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the row's title.",
+      "show_if": {
+        "image_8": "$set"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "Shown under the content. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_8",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_8": "$set"
+      }
     },
     {
       "type": "header",
@@ -1193,6 +1433,36 @@
       "label": "Content"
     },
     {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Photo (optional)",
+      "info": "Shown above the content when the row is open, e.g. a size chart or a close-up. Blank: no photo."
+    },
+    {
+      "type": "text",
+      "id": "image_alt_9",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the row's title.",
+      "show_if": {
+        "image_9": "$set"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "Shown under the content. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_9",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_9": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Row 10"
     },
@@ -1302,6 +1572,36 @@
       "type": "richtext",
       "id": "content_10",
       "label": "Content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Photo (optional)",
+      "info": "Shown above the content when the row is open, e.g. a size chart or a close-up. Blank: no photo."
+    },
+    {
+      "type": "text",
+      "id": "image_alt_10",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the row's title.",
+      "show_if": {
+        "image_10": "$set"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "Shown under the content. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_10",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_10": "$set"
+      }
     },
     {
       "type": "header",
@@ -1415,6 +1715,36 @@
       "label": "Content"
     },
     {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Photo (optional)",
+      "info": "Shown above the content when the row is open, e.g. a size chart or a close-up. Blank: no photo."
+    },
+    {
+      "type": "text",
+      "id": "image_alt_11",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the row's title.",
+      "show_if": {
+        "image_11": "$set"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "Shown under the content. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_11",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_11": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Row 12"
     },
@@ -1524,6 +1854,36 @@
       "type": "richtext",
       "id": "content_12",
       "label": "Content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Photo (optional)",
+      "info": "Shown above the content when the row is open, e.g. a size chart or a close-up. Blank: no photo."
+    },
+    {
+      "type": "text",
+      "id": "image_alt_12",
+      "label": "Photo description (for screen readers)",
+      "info": "Blank: the row's title.",
+      "show_if": {
+        "image_12": "$set"
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "Shown under the content. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_12",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_12": "$set"
+      }
     },
     {
       "type": "header",

@@ -58,9 +58,25 @@
     },
     {
       "type": "checkbox",
+      "id": "show_title",
+      "label": "Show the product name",
+      "default": true,
+      "info": "The One big button layout never shows it."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show the price",
+      "default": true
+    },
+    {
+      "type": "checkbox",
       "id": "show_compare",
       "label": "Show the compare-at price",
-      "default": true
+      "default": true,
+      "show_if": {
+        "show_price": true
+      }
     },
     {
       "type": "select",

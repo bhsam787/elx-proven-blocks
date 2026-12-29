@@ -44,6 +44,7 @@ const STATES: Record<string, PreviewState[]> = {
     { value: "short", label: "Search too short" },
   ],
   "discount-applied": [{ value: "other", label: "A code not on your list" }],
+  "personal-welcome": [{ value: "guest", label: "Not logged in", show_if: { guest_message: "$set" } }],
   // Closed dropdown: the preview shows it closed like the store; this opens it to see the steps.
   "care-guide": [{ value: "open", label: "Guide opened", show_if: { display: "closed" } }],
   // Layers shoppers only see after an action: drawn over the page right away.

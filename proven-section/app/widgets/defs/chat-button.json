@@ -86,6 +86,25 @@
     },
     {
       "type": "text",
+      "id": "link_label",
+      "label": "Second link text",
+      "info": "Shown under the chat button, e.g. “Read our FAQ” or “Contact form”. Blank: no link.",
+      "show_if": {
+        "show_card": true
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Second link",
+      "info": "Blank: no link.",
+      "show_if": {
+        "show_card": true,
+        "link_label": "$set"
+      }
+    },
+    {
+      "type": "text",
       "id": "close_label",
       "label": "Close button label (screen readers)",
       "default": "Close"

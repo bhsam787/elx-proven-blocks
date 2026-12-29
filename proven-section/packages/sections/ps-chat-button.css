@@ -567,3 +567,33 @@
     width: min(330px, calc(100vw - 2 * var(--chat-xm, 16px)));
   }
 }
+/* Second link under the chat button */
+.ps-chat a.ps-chat__more {
+  display: block;
+  margin: -4px 14px 14px;
+  color: inherit;
+  font-size: 0.86em;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ps-chat.ps-look--profile .ps-chat__more {
+  margin: 12px 14px;
+}
+.ps-chat.ps-look--toast .ps-chat__more {
+  grid-column: 2 / -1;
+  justify-self: start;
+  margin: 8px 0 0;
+  text-align: left;
+}
+@container (max-width: 480px) {
+  .ps-chat--inline.ps-look--toast .ps-chat__more {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 480px) {
+  .ps-chat.ps-look--toast:not(.ps-chat--inline) .ps-chat__more {
+    grid-column: 1 / -1;
+  }
+}

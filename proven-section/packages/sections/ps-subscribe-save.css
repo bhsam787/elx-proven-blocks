@@ -476,3 +476,12 @@
 .ps-js.ps-sub.ps-sub--flat .ps-sub__callout {
   background: var(--ps-bg, var(--ps-softer));
 }
+/* Link under the cards */
+.ps-sub__info {
+  justify-self: start;
+  overflow-wrap: anywhere;
+  color: inherit;
+  font-size: 0.9em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

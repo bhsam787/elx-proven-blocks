@@ -444,3 +444,13 @@ details[open] > summary .ps-care__chev {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* A step's own photo. */
+.ps-care__img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-bottom: 6px;
+  aspect-ratio: 4 / 3;
+  border-radius: calc(var(--ps-radius) * 0.6);
+  object-fit: cover;
+}

@@ -62,6 +62,21 @@
       "default": "Free shipping on orders over {threshold}"
     },
     {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link text",
+      "info": "E.g. “Keep shopping”. Shown until free shipping is reached. Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link",
+      "info": "E.g. a collection with small extras. Blank: no link.",
+      "show_if": {
+        "link_label": "$set"
+      }
+    },
+    {
       "type": "checkbox",
       "id": "show_icon",
       "label": "Show icon",

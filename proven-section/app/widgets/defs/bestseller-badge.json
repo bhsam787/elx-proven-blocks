@@ -69,6 +69,10 @@
         {
           "value": "badge-check",
           "label": "Badge check"
+        },
+        {
+          "value": "none",
+          "label": "None"
         }
       ],
       "default": "fire"
@@ -85,6 +89,12 @@
       "label": "Text",
       "default": "A customer favourite",
       "info": "Use a real number if you have one, e.g. \"300+ bought this month\"."
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link",
+      "info": "Opens when a shopper taps the badge, e.g. your bestsellers collection. Blank: no link."
     },
     {
       "type": "select",

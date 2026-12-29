@@ -67,6 +67,12 @@
       "default": "Mara Lindqvist"
     },
     {
+      "type": "url",
+      "id": "name_link",
+      "label": "Link on the name (optional)",
+      "info": "For example the expert's profile or website."
+    },
+    {
       "type": "text",
       "id": "credential",
       "label": "Credential or role",

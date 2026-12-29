@@ -60,6 +60,32 @@
       "default": "Others"
     },
     {
+      "type": "image_picker",
+      "id": "us_image",
+      "label": "Photo or logo above your column",
+      "show_if": {
+        "look": [
+          "classic",
+          "versus",
+          "panel"
+        ]
+      },
+      "info": "E.g. your product or logo. Blank: only the name."
+    },
+    {
+      "type": "image_picker",
+      "id": "them_image",
+      "label": "Photo above the comparison column",
+      "show_if": {
+        "look": [
+          "classic",
+          "versus",
+          "panel"
+        ]
+      },
+      "info": "Use a neutral photo, not another brand's logo. Blank: only the name."
+    },
+    {
       "type": "text",
       "id": "badge",
       "label": "Badge above your column (blank: hidden)",
@@ -340,6 +366,21 @@
       }
     },
     {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text (optional)",
+      "info": "A button under the table. Blank: no button."
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "show_if": {
+        "button_label": "$set"
+      },
+      "info": "The button shows once it has a link."
+    },
+    {
       "type": "header",
       "content": "Row 1"
     },
@@ -370,6 +411,12 @@
       "default": "yes"
     },
     {
+      "type": "text",
+      "id": "us_text_1",
+      "label": "Your own text for “You”",
+      "info": "Shown instead of the icon, e.g. “2 years” or “Free”. Keep it short. Blank: the icon."
+    },
+    {
       "type": "select",
       "id": "them_1",
       "label": "Others",
@@ -388,6 +435,12 @@
         }
       ],
       "default": "partial"
+    },
+    {
+      "type": "text",
+      "id": "them_text_1",
+      "label": "Your own text for “Others”",
+      "info": "Shown instead of the icon. Keep it short. Blank: the icon."
     },
     {
       "type": "header",
@@ -420,6 +473,12 @@
       "default": "yes"
     },
     {
+      "type": "text",
+      "id": "us_text_2",
+      "label": "Your own text for “You”",
+      "info": "Shown instead of the icon, e.g. “2 years” or “Free”. Keep it short. Blank: the icon."
+    },
+    {
       "type": "select",
       "id": "them_2",
       "label": "Others",
@@ -438,6 +497,12 @@
         }
       ],
       "default": "no"
+    },
+    {
+      "type": "text",
+      "id": "them_text_2",
+      "label": "Your own text for “Others”",
+      "info": "Shown instead of the icon. Keep it short. Blank: the icon."
     },
     {
       "type": "header",
@@ -470,6 +535,12 @@
       "default": "yes"
     },
     {
+      "type": "text",
+      "id": "us_text_3",
+      "label": "Your own text for “You”",
+      "info": "Shown instead of the icon, e.g. “2 years” or “Free”. Keep it short. Blank: the icon."
+    },
+    {
       "type": "select",
       "id": "them_3",
       "label": "Others",
@@ -488,6 +559,12 @@
         }
       ],
       "default": "partial"
+    },
+    {
+      "type": "text",
+      "id": "them_text_3",
+      "label": "Your own text for “Others”",
+      "info": "Shown instead of the icon. Keep it short. Blank: the icon."
     },
     {
       "type": "header",
@@ -520,6 +597,12 @@
       "default": "yes"
     },
     {
+      "type": "text",
+      "id": "us_text_4",
+      "label": "Your own text for “You”",
+      "info": "Shown instead of the icon, e.g. “2 years” or “Free”. Keep it short. Blank: the icon."
+    },
+    {
       "type": "select",
       "id": "them_4",
       "label": "Others",
@@ -538,6 +621,12 @@
         }
       ],
       "default": "no"
+    },
+    {
+      "type": "text",
+      "id": "them_text_4",
+      "label": "Your own text for “Others”",
+      "info": "Shown instead of the icon. Keep it short. Blank: the icon."
     },
     {
       "type": "header",
@@ -570,6 +659,12 @@
       "default": "yes"
     },
     {
+      "type": "text",
+      "id": "us_text_5",
+      "label": "Your own text for “You”",
+      "info": "Shown instead of the icon, e.g. “2 years” or “Free”. Keep it short. Blank: the icon."
+    },
+    {
       "type": "select",
       "id": "them_5",
       "label": "Others",
@@ -588,6 +683,12 @@
         }
       ],
       "default": "no"
+    },
+    {
+      "type": "text",
+      "id": "them_text_5",
+      "label": "Your own text for “Others”",
+      "info": "Shown instead of the icon. Keep it short. Blank: the icon."
     },
     {
       "type": "header",
@@ -620,6 +721,12 @@
       "default": "yes"
     },
     {
+      "type": "text",
+      "id": "us_text_6",
+      "label": "Your own text for “You”",
+      "info": "Shown instead of the icon, e.g. “2 years” or “Free”. Keep it short. Blank: the icon."
+    },
+    {
       "type": "select",
       "id": "them_6",
       "label": "Others",
@@ -638,6 +745,12 @@
         }
       ],
       "default": "partial"
+    },
+    {
+      "type": "text",
+      "id": "them_text_6",
+      "label": "Your own text for “Others”",
+      "info": "Shown instead of the icon. Keep it short. Blank: the icon."
     },
     {
       "type": "header",
@@ -669,6 +782,12 @@
       "default": "yes"
     },
     {
+      "type": "text",
+      "id": "us_text_7",
+      "label": "Your own text for “You”",
+      "info": "Shown instead of the icon, e.g. “2 years” or “Free”. Keep it short. Blank: the icon."
+    },
+    {
       "type": "select",
       "id": "them_7",
       "label": "Others",
@@ -687,6 +806,12 @@
         }
       ],
       "default": "partial"
+    },
+    {
+      "type": "text",
+      "id": "them_text_7",
+      "label": "Your own text for “Others”",
+      "info": "Shown instead of the icon. Keep it short. Blank: the icon."
     },
     {
       "type": "header",
@@ -718,6 +843,12 @@
       "default": "yes"
     },
     {
+      "type": "text",
+      "id": "us_text_8",
+      "label": "Your own text for “You”",
+      "info": "Shown instead of the icon, e.g. “2 years” or “Free”. Keep it short. Blank: the icon."
+    },
+    {
       "type": "select",
       "id": "them_8",
       "label": "Others",
@@ -736,6 +867,12 @@
         }
       ],
       "default": "partial"
+    },
+    {
+      "type": "text",
+      "id": "them_text_8",
+      "label": "Your own text for “Others”",
+      "info": "Shown instead of the icon. Keep it short. Blank: the icon."
     },
     {
       "type": "header",
@@ -767,6 +904,12 @@
       "default": "yes"
     },
     {
+      "type": "text",
+      "id": "us_text_9",
+      "label": "Your own text for “You”",
+      "info": "Shown instead of the icon, e.g. “2 years” or “Free”. Keep it short. Blank: the icon."
+    },
+    {
       "type": "select",
       "id": "them_9",
       "label": "Others",
@@ -785,6 +928,12 @@
         }
       ],
       "default": "partial"
+    },
+    {
+      "type": "text",
+      "id": "them_text_9",
+      "label": "Your own text for “Others”",
+      "info": "Shown instead of the icon. Keep it short. Blank: the icon."
     },
     {
       "type": "header",
@@ -816,6 +965,12 @@
       "default": "yes"
     },
     {
+      "type": "text",
+      "id": "us_text_10",
+      "label": "Your own text for “You”",
+      "info": "Shown instead of the icon, e.g. “2 years” or “Free”. Keep it short. Blank: the icon."
+    },
+    {
       "type": "select",
       "id": "them_10",
       "label": "Others",
@@ -834,6 +989,12 @@
         }
       ],
       "default": "partial"
+    },
+    {
+      "type": "text",
+      "id": "them_text_10",
+      "label": "Your own text for “Others”",
+      "info": "Shown instead of the icon. Keep it short. Blank: the icon."
     },
     {
       "type": "header",
@@ -865,6 +1026,12 @@
       "default": "yes"
     },
     {
+      "type": "text",
+      "id": "us_text_11",
+      "label": "Your own text for “You”",
+      "info": "Shown instead of the icon, e.g. “2 years” or “Free”. Keep it short. Blank: the icon."
+    },
+    {
       "type": "select",
       "id": "them_11",
       "label": "Others",
@@ -883,6 +1050,12 @@
         }
       ],
       "default": "partial"
+    },
+    {
+      "type": "text",
+      "id": "them_text_11",
+      "label": "Your own text for “Others”",
+      "info": "Shown instead of the icon. Keep it short. Blank: the icon."
     },
     {
       "type": "header",
@@ -914,6 +1087,12 @@
       "default": "yes"
     },
     {
+      "type": "text",
+      "id": "us_text_12",
+      "label": "Your own text for “You”",
+      "info": "Shown instead of the icon, e.g. “2 years” or “Free”. Keep it short. Blank: the icon."
+    },
+    {
       "type": "select",
       "id": "them_12",
       "label": "Others",
@@ -932,6 +1111,12 @@
         }
       ],
       "default": "partial"
+    },
+    {
+      "type": "text",
+      "id": "them_text_12",
+      "label": "Your own text for “Others”",
+      "info": "Shown instead of the icon. Keep it short. Blank: the icon."
     },
     {
       "type": "header",

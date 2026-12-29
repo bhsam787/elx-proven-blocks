@@ -75,6 +75,7 @@ Prices are integers in cents, in the shopper's currency. `product` is missing of
 | `PS.esc(text)`, `PS.fill("Only {n} left", { n })` | Escaped text, with tokens. |
 | `PS.has(v)`, `PS.or(v, fallback)` | Liquid's `!= blank` (0 counts as a value, spaces don't) and `default`. |
 | `PS.icon(name)`, `PS.iconImg(name)` | A built-in or uploaded icon; `iconImg` = only an uploaded one, else `""`. |
+| `PS.linked(html, url, cls?)` | The text as a link (`.ps-link`) when the merchant set one, else the text itself. |
 | `PS.money(cents, ctx)`, `PS.sized(url, w)` | Price text; a CDN photo at most `w` px wide. |
 | `PS.style(s)`, `PS.live(data)` | See above. |
 | `PS.variantId()`, `PS.variant(ctx, id?)`, `PS.onVariantChange(fn)` | The selected variant, on any theme. |
@@ -128,3 +129,12 @@ npx tsc --noEmit
 
 `render-blocks` needs `CHROMIUM=<chrome-headless-shell path>` when Playwright's own browser isn't installed.
 The extension's Liquid (blocks + snippets) must stay under 100,000 bytes.
+
+## Placeholder photos (`app/preview/placeholders.js`)
+
+A new section's form starts blank. While a merchant's section has no photo, video, product or collection of its own, previews show our sample photos (`SAMPLE_MEDIA` in `renderer.server.js`) and the editor says they are placeholders. They are never saved and never on the store. A new section with photo fields: add its photos to `SAMPLE_MEDIA` and its type to `PLACEHOLDERS`. A layout change never undoes the merchant's work (`applyTemplate`; check: `npx tsx --test scripts/qa/layouts.test.ts`).
+
+## Rows without holes
+
+Merchants fill 1 to 12 items: a grid of cards must not leave empty places because there are fewer items than columns. Use `PS.fitCols(count, columns)` for the column count, or `auto-fit` (never `auto-fill`) in CSS.
+

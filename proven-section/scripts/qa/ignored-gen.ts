@@ -57,7 +57,7 @@ const run = async () => {
     // One item of a numbered list stands for all of them ("icon_1" for icon_1…icon_12).
     const candidates = defs.filter((def) => !/_([2-9]|1[0-2])$/.test(def.id!));
     for (const design of designs) {
-      const base = applyTemplate(defaults, design) as Settings;
+      const base = applyTemplate(defaults, design, designs) as Settings;
       const look = String(base.look ?? "classic");
       const render = async (settings: Settings, name: string) => {
         const file = join(OUT, `${type}__${look}__${name}.html`);

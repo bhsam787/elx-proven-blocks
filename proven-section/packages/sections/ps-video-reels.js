@@ -13,7 +13,7 @@
     for (let i = 1; i <= 12; i++) {
       const video = String(s[`video_${i}`] || "").trim();
       const poster = s[`poster_${i}`] || "";
-      if (video || poster) reels.push({ video, poster, cap: s[`caption_${i}`] || "", handle: String(s[`product_${i}`] || "").trim() });
+      if (video || poster) reels.push({ video, poster, cap: s[`caption_${i}`] || "", handle: String(s[`product_${i}`] || "").trim(), u: s[`link_${i}`], ul: s[`link_label_${i}`] });
     }
     return reels;
   };
@@ -30,7 +30,7 @@
             s.subheading ? `<p${k("sub")}>${esc(s.subheading)}</p>` : ""
           }</div>${row && reels.length > 1 ? `<div${k("nav")}>${btn("arrow", "Previous", L, ' data-dir="-1" disabled')}${btn("arrow", "Next", R, ' data-dir="1"')}</div>` : ""}</div>`
         : ""
-    }<ul${k("list")} role="list">${reels
+    }<ul${k("list")} role="list"${s.layout === "grid" ? ` style="--ps-reel-cols:${PS.fitCols(reels.length, cols(s))};--ps-reel-w:${Math.min(1, reels.length / cols(s)) * 100}%"` : ""}>${reels
       .map(
         (r, i) =>
           `<li${k("item")}><button type="button"${k("card")} data-i="${i}" aria-haspopup="dialog" aria-label="${esc(`${r.cap || s.heading || "Video"} (${i + 1}/${reels.length})`)}"><span${k("media")}>${
@@ -57,7 +57,7 @@
 
     const cache = {};
     const sample = (PS.preview && PS_PREVIEW_DATA.recommendations) || [];
-    const hasProduct = (r) => !!r.handle || sample.length > 0;
+    const hasProduct = (r) => !!r.handle || (!r.u && sample.length > 0);
     const fromSample = (i) => {
       const p = sample[i % sample.length];
       return p ? { title: p.title, url: p.url, price: p.price, featured_image: p.image, variants: [{ id: p.variant_id, price: p.price, available: true }] } : null;
@@ -83,7 +83,7 @@
 
     // Preview: sample products on videos without one.
     if (sample.length && s.show_product !== false)
-      reels.forEach((r, i) => r.handle || list.children[i].firstElementChild.insertAdjacentHTML("beforeend", `<span${k("prod")} data-p="${i}"></span>`));
+      reels.forEach((r, i) => r.handle || r.u || list.children[i].firstElementChild.insertAdjacentHTML("beforeend", `<span${k("prod")} data-p="${i}"></span>`));
     const prods = () => el.querySelectorAll(".ps-reel__prod").forEach((n) => product(reels[n.dataset.p], n.dataset.p).then((p) => (p ? (n.innerHTML = info(p, 40)) : n.remove())));
     PS.inView(el, prods, { once: true, rootMargin: "200px" });
 
@@ -170,7 +170,7 @@
         v.onclick = () => (v.paused ? v.play().catch(() => {}) : v.pause());
       }
       q("count", box).innerHTML = PS.fill(s.count_label || "{n} / {total}", { n: at + 1, total: reels.length });
-      panel.innerHTML = pcap(r);
+      panel.innerHTML = pcap(r) + (r.u && !r.handle ? `<a${k("buy")} href="${esc(r.u)}">${esc(r.ul || "Shop now")}</a>` : "");
       if (hasProduct(r)) product(r, at).then((p) => p && reels[at] === r && shop(p, r));
     };
     box.addEventListener("close", () => {

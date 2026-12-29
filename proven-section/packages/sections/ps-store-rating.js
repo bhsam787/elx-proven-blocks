@@ -12,7 +12,7 @@
   function parts({ s, id: root }, PS) {
     const esc = PS.esc;
     const score = Math.max(0, Math.min(5, parseFloat(text(s.score).replace(",", ".")) || 0));
-    const quotes = Array.from({ length: 12 }, (_, n) => [text(s[`quote_${n + 1}`]), text(s[`name_${n + 1}`]), s[`stars_${n + 1}`] ?? 5]).filter(([q]) => q);
+    const quotes = Array.from({ length: 12 }, (_, n) => [text(s[`quote_${n + 1}`]), text(s[`name_${n + 1}`]), s[`stars_${n + 1}`] ?? 5, s[`avatar_${n + 1}`], s[`link_${n + 1}`]]).filter(([q]) => q);
     const STAR = {
       heart: '<path d="M12 20.5s-8.5-5.1-8.5-11.2A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 8.5 2.9c0 6.1-8.5 11.2-8.5 11.2Z"/>',
       circle: '<circle cx="12" cy="12" r="8"/>',
@@ -55,8 +55,9 @@
           <span class="ps-rtg__count">${summary()}</span>
         </span>
       </div>`;
-    const quote = ([q, name, n]) =>
-      `<figure class="ps-rtg__quote">${Number(n) > 0 ? stars(Math.min(5, Number(n)), "ps-rtg__stars--sm", `${n} / 5`) : ""}<blockquote>${esc(q)}</blockquote>${name ? `<figcaption>${esc(name)}</figcaption>` : ""}</figure>`;
+    // The review's link is on the name; without a name, on the review itself.
+    const quote = ([q, name, n, face, link]) =>
+      `<figure class="ps-rtg__quote">${Number(n) > 0 ? stars(Math.min(5, Number(n)), "ps-rtg__stars--sm", `${n} / 5`) : ""}<blockquote>${PS.linked(esc(q), name ? "" : link)}</blockquote>${name || face ? `<figcaption${face ? ' class="has-face"' : ""}>${face ? `<img class="ps-rtg__face" src="${esc(PS.sized(face, 120))}" alt="" width="32" height="32" loading="lazy">` : ""}${PS.linked(esc(name), name && link)}</figcaption>` : ""}</figure>`;
 
     const claim = text(s.claim) ? `<p class="ps-rtg__claim">${esc(s.claim)}</p>` : "";
     const box = () => {

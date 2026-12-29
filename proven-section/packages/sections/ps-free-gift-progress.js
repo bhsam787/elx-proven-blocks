@@ -166,7 +166,7 @@
         el.innerHTML = `<div class="ps-gift__box ps-surface${s.show_border ? " ps-surface--bordered" : ""}${st.unlocked ? " is-unlocked" : ""}${added ? " is-added" : ""}">
   ${gift.url ? `<a class="ps-gift__media" href="${PS.esc(gift.url)}">${media}</a>` : `<span class="ps-gift__media">${media}</span>`}
   <div class="ps-gift__body"><p class="ps-gift__eyebrow"><span class="ps-gift__tag">${PS.esc(s.eyebrow)}</span>${worth ? `<span class="ps-gift__worth">${worth}</span>` : ""}</p>
-  <p class="ps-gift__msg" aria-live="polite">${msg}</p>
+  <p class="ps-gift__msg" aria-live="polite">${msg}${s.shop_label && s.shop_link && !st.unlocked ? ` <a class="ps-gift__shop" href="${PS.esc(s.shop_link)}">${PS.esc(s.shop_label)}</a>` : ""}</p>
   <div class="ps-gift__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(next)}" aria-label="${PS.esc(s.eyebrow || "Free gift")}"><span class="ps-gift__fill" style="width:${pct}%"></span></div>
   ${pick}</div></div>`;
         // Animate from the last width to the new one.
@@ -192,6 +192,7 @@
           return;
         }
         gift = g;
+        if (s.gift_image) gift.image = PS.sized(s.gift_image, 240);
         if (PS.preview) {
           const total = Number(window.PS_PREVIEW_DATA?.cart?.total_price) || 0;
           // "Show:" in the editor: unlocked (with option chips when the gift has options), added, empty cart.

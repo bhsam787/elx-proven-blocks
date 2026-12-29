@@ -148,6 +148,15 @@
       "info": "Blank points: the box takes them from the article (a \"Key takeaways\" list, or the first line of each part)."
     },
     {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "The point becomes the link. Only for points you write yourself. Blank: plain text.",
+      "show_if": {
+        "point_1": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Point 2"
     },
@@ -156,6 +165,15 @@
       "id": "point_2",
       "label": "Point",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "The point becomes the link. Only for points you write yourself. Blank: plain text.",
+      "show_if": {
+        "point_2": "$set"
+      }
     },
     {
       "type": "header",
@@ -168,6 +186,15 @@
       "default": ""
     },
     {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "The point becomes the link. Only for points you write yourself. Blank: plain text.",
+      "show_if": {
+        "point_3": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Point 4"
     },
@@ -176,6 +203,15 @@
       "id": "point_4",
       "label": "Point",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "The point becomes the link. Only for points you write yourself. Blank: plain text.",
+      "show_if": {
+        "point_4": "$set"
+      }
     },
     {
       "type": "header",
@@ -188,6 +224,15 @@
       "default": ""
     },
     {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "The point becomes the link. Only for points you write yourself. Blank: plain text.",
+      "show_if": {
+        "point_5": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Point 6"
     },
@@ -195,6 +240,15 @@
       "type": "textarea",
       "id": "point_6",
       "label": "Point"
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "The point becomes the link. Only for points you write yourself. Blank: plain text.",
+      "show_if": {
+        "point_6": "$set"
+      }
     },
     {
       "type": "header",
@@ -206,6 +260,15 @@
       "label": "Point"
     },
     {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "The point becomes the link. Only for points you write yourself. Blank: plain text.",
+      "show_if": {
+        "point_7": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Point 8"
     },
@@ -213,6 +276,15 @@
       "type": "textarea",
       "id": "point_8",
       "label": "Point"
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "The point becomes the link. Only for points you write yourself. Blank: plain text.",
+      "show_if": {
+        "point_8": "$set"
+      }
     },
     {
       "type": "header",
@@ -224,6 +296,15 @@
       "label": "Point"
     },
     {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "The point becomes the link. Only for points you write yourself. Blank: plain text.",
+      "show_if": {
+        "point_9": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Point 10"
     },
@@ -231,6 +312,15 @@
       "type": "textarea",
       "id": "point_10",
       "label": "Point"
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "The point becomes the link. Only for points you write yourself. Blank: plain text.",
+      "show_if": {
+        "point_10": "$set"
+      }
     },
     {
       "type": "header",
@@ -242,6 +332,15 @@
       "label": "Point"
     },
     {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "The point becomes the link. Only for points you write yourself. Blank: plain text.",
+      "show_if": {
+        "point_11": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Point 12"
     },
@@ -249,6 +348,15 @@
       "type": "textarea",
       "id": "point_12",
       "label": "Point"
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "The point becomes the link. Only for points you write yourself. Blank: plain text.",
+      "show_if": {
+        "point_12": "$set"
+      }
     },
     {
       "type": "header",

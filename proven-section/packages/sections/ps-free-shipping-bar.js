@@ -19,7 +19,7 @@
               <p class="ps-ship__msg ps-ship__msg--progress" data-template="${PS.esc(s.progress_message)}">${amount(s.progress_message, left, PS)}</p>
               <p class="ps-ship__msg ps-ship__msg--empty">${goalText(s.empty_message, PS.esc(PS.money(s.threshold * 100, ctx)), PS)}</p>
               <p class="ps-ship__msg ps-ship__msg--success"><strong>${s.success_message ?? ""}</strong></p>
-              ${PS.has(s.cheer_message) ? `<p class="ps-ship__cheer ps-muted">${s.cheer_message}</p>` : ""}
+              ${PS.has(s.cheer_message) ? `<p class="ps-ship__cheer ps-muted">${s.cheer_message}</p>` : ""}${PS.has(s.link_label) && PS.has(s.link_url) ? `<a class="ps-ship__link" href="${PS.esc(s.link_url)}">${PS.esc(s.link_label)}</a>` : ""}
             </div>
           </div>
           <div class="ps-ship__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${rounded}" aria-label="Progress to free shipping">

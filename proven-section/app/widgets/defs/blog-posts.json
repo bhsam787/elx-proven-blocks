@@ -181,6 +181,15 @@
       "default": true
     },
     {
+      "type": "image_picker",
+      "id": "fallback_image",
+      "label": "Photo for posts without one",
+      "info": "Blank: those posts show no photo.",
+      "show_if": {
+        "show_image": true
+      }
+    },
+    {
       "type": "checkbox",
       "id": "show_date",
       "label": "Date",
@@ -263,6 +272,12 @@
       "default": ""
     },
     {
+      "type": "text",
+      "id": "post_label_1",
+      "label": "Small line above the title",
+      "info": "E.g. a topic or a date. Blank: no line."
+    },
+    {
       "type": "url",
       "id": "post_url_1",
       "label": "Link to the post"
@@ -287,6 +302,12 @@
       "id": "post_title_2",
       "label": "Title",
       "default": ""
+    },
+    {
+      "type": "text",
+      "id": "post_label_2",
+      "label": "Small line above the title",
+      "info": "E.g. a topic or a date. Blank: no line."
     },
     {
       "type": "url",
@@ -315,6 +336,12 @@
       "default": ""
     },
     {
+      "type": "text",
+      "id": "post_label_3",
+      "label": "Small line above the title",
+      "info": "E.g. a topic or a date. Blank: no line."
+    },
+    {
       "type": "url",
       "id": "post_url_3",
       "label": "Link to the post"
@@ -339,6 +366,12 @@
       "id": "post_title_4",
       "label": "Title",
       "default": ""
+    },
+    {
+      "type": "text",
+      "id": "post_label_4",
+      "label": "Small line above the title",
+      "info": "E.g. a topic or a date. Blank: no line."
     },
     {
       "type": "url",
@@ -366,6 +399,12 @@
       "label": "Title"
     },
     {
+      "type": "text",
+      "id": "post_label_5",
+      "label": "Small line above the title",
+      "info": "E.g. a topic or a date. Blank: no line."
+    },
+    {
       "type": "url",
       "id": "post_url_5",
       "label": "Link to the post"
@@ -388,6 +427,12 @@
       "type": "text",
       "id": "post_title_6",
       "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "post_label_6",
+      "label": "Small line above the title",
+      "info": "E.g. a topic or a date. Blank: no line."
     },
     {
       "type": "url",
@@ -414,6 +459,12 @@
       "label": "Title"
     },
     {
+      "type": "text",
+      "id": "post_label_7",
+      "label": "Small line above the title",
+      "info": "E.g. a topic or a date. Blank: no line."
+    },
+    {
       "type": "url",
       "id": "post_url_7",
       "label": "Link to the post"
@@ -436,6 +487,12 @@
       "type": "text",
       "id": "post_title_8",
       "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "post_label_8",
+      "label": "Small line above the title",
+      "info": "E.g. a topic or a date. Blank: no line."
     },
     {
       "type": "url",
@@ -462,6 +519,12 @@
       "label": "Title"
     },
     {
+      "type": "text",
+      "id": "post_label_9",
+      "label": "Small line above the title",
+      "info": "E.g. a topic or a date. Blank: no line."
+    },
+    {
       "type": "url",
       "id": "post_url_9",
       "label": "Link to the post"
@@ -484,6 +547,12 @@
       "type": "text",
       "id": "post_title_10",
       "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "post_label_10",
+      "label": "Small line above the title",
+      "info": "E.g. a topic or a date. Blank: no line."
     },
     {
       "type": "url",
@@ -510,6 +579,12 @@
       "label": "Title"
     },
     {
+      "type": "text",
+      "id": "post_label_11",
+      "label": "Small line above the title",
+      "info": "E.g. a topic or a date. Blank: no line."
+    },
+    {
       "type": "url",
       "id": "post_url_11",
       "label": "Link to the post"
@@ -532,6 +607,12 @@
       "type": "text",
       "id": "post_title_12",
       "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "post_label_12",
+      "label": "Small line above the title",
+      "info": "E.g. a topic or a date. Blank: no line."
     },
     {
       "type": "url",

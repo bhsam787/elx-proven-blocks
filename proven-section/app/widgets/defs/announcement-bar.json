@@ -117,6 +117,10 @@
         {
           "value": "fire",
           "label": "Fire"
+        },
+        {
+          "value": "none",
+          "label": "None"
         }
       ],
       "default": "truck"
@@ -137,6 +141,15 @@
       "type": "url",
       "id": "link_1",
       "label": "Message 1 link"
+    },
+    {
+      "type": "text",
+      "id": "link_label_1",
+      "label": "Message 1 link text",
+      "info": "Shown underlined after the message, e.g. “Shop now”. Blank: the message itself is underlined.",
+      "show_if": {
+        "link_1": "$set"
+      }
     },
     {
       "type": "header",
@@ -226,6 +239,10 @@
         {
           "value": "fire",
           "label": "Fire"
+        },
+        {
+          "value": "none",
+          "label": "None"
         }
       ],
       "default": "return"
@@ -246,6 +263,15 @@
       "type": "url",
       "id": "link_2",
       "label": "Message 2 link"
+    },
+    {
+      "type": "text",
+      "id": "link_label_2",
+      "label": "Message 2 link text",
+      "info": "Shown underlined after the message, e.g. “Shop now”. Blank: the message itself is underlined.",
+      "show_if": {
+        "link_2": "$set"
+      }
     },
     {
       "type": "header",
@@ -335,6 +361,10 @@
         {
           "value": "fire",
           "label": "Fire"
+        },
+        {
+          "value": "none",
+          "label": "None"
         }
       ],
       "default": "star"
@@ -355,6 +385,15 @@
       "type": "url",
       "id": "link_3",
       "label": "Message 3 link"
+    },
+    {
+      "type": "text",
+      "id": "link_label_3",
+      "label": "Message 3 link text",
+      "info": "Shown underlined after the message, e.g. “Shop now”. Blank: the message itself is underlined.",
+      "show_if": {
+        "link_3": "$set"
+      }
     },
     {
       "type": "header",
@@ -444,6 +483,10 @@
         {
           "value": "fire",
           "label": "Fire"
+        },
+        {
+          "value": "none",
+          "label": "None"
         }
       ],
       "default": "star"
@@ -463,6 +506,15 @@
       "type": "url",
       "id": "link_4",
       "label": "Message 3 link"
+    },
+    {
+      "type": "text",
+      "id": "link_label_4",
+      "label": "Message 4 link text",
+      "info": "Shown underlined after the message, e.g. “Shop now”. Blank: the message itself is underlined.",
+      "show_if": {
+        "link_4": "$set"
+      }
     },
     {
       "type": "header",
@@ -552,6 +604,10 @@
         {
           "value": "fire",
           "label": "Fire"
+        },
+        {
+          "value": "none",
+          "label": "None"
         }
       ],
       "default": "star"
@@ -571,6 +627,15 @@
       "type": "url",
       "id": "link_5",
       "label": "Message 3 link"
+    },
+    {
+      "type": "text",
+      "id": "link_label_5",
+      "label": "Message 5 link text",
+      "info": "Shown underlined after the message, e.g. “Shop now”. Blank: the message itself is underlined.",
+      "show_if": {
+        "link_5": "$set"
+      }
     },
     {
       "type": "header",
@@ -660,6 +725,10 @@
         {
           "value": "fire",
           "label": "Fire"
+        },
+        {
+          "value": "none",
+          "label": "None"
         }
       ],
       "default": "star"
@@ -679,6 +748,15 @@
       "type": "url",
       "id": "link_6",
       "label": "Message 3 link"
+    },
+    {
+      "type": "text",
+      "id": "link_label_6",
+      "label": "Message 6 link text",
+      "info": "Shown underlined after the message, e.g. “Shop now”. Blank: the message itself is underlined.",
+      "show_if": {
+        "link_6": "$set"
+      }
     },
     {
       "type": "header",
@@ -768,6 +846,10 @@
         {
           "value": "fire",
           "label": "Fire"
+        },
+        {
+          "value": "none",
+          "label": "None"
         }
       ],
       "default": "star"
@@ -787,6 +869,15 @@
       "type": "url",
       "id": "link_7",
       "label": "Message 3 link"
+    },
+    {
+      "type": "text",
+      "id": "link_label_7",
+      "label": "Message 7 link text",
+      "info": "Shown underlined after the message, e.g. “Shop now”. Blank: the message itself is underlined.",
+      "show_if": {
+        "link_7": "$set"
+      }
     },
     {
       "type": "header",
@@ -876,6 +967,10 @@
         {
           "value": "fire",
           "label": "Fire"
+        },
+        {
+          "value": "none",
+          "label": "None"
         }
       ],
       "default": "star"
@@ -895,6 +990,15 @@
       "type": "url",
       "id": "link_8",
       "label": "Message 3 link"
+    },
+    {
+      "type": "text",
+      "id": "link_label_8",
+      "label": "Message 8 link text",
+      "info": "Shown underlined after the message, e.g. “Shop now”. Blank: the message itself is underlined.",
+      "show_if": {
+        "link_8": "$set"
+      }
     },
     {
       "type": "header",
@@ -984,6 +1088,10 @@
         {
           "value": "fire",
           "label": "Fire"
+        },
+        {
+          "value": "none",
+          "label": "None"
         }
       ],
       "default": "star"
@@ -1003,6 +1111,15 @@
       "type": "url",
       "id": "link_9",
       "label": "Message 3 link"
+    },
+    {
+      "type": "text",
+      "id": "link_label_9",
+      "label": "Message 9 link text",
+      "info": "Shown underlined after the message, e.g. “Shop now”. Blank: the message itself is underlined.",
+      "show_if": {
+        "link_9": "$set"
+      }
     },
     {
       "type": "header",
@@ -1092,6 +1209,10 @@
         {
           "value": "fire",
           "label": "Fire"
+        },
+        {
+          "value": "none",
+          "label": "None"
         }
       ],
       "default": "star"
@@ -1111,6 +1232,15 @@
       "type": "url",
       "id": "link_10",
       "label": "Message 3 link"
+    },
+    {
+      "type": "text",
+      "id": "link_label_10",
+      "label": "Message 10 link text",
+      "info": "Shown underlined after the message, e.g. “Shop now”. Blank: the message itself is underlined.",
+      "show_if": {
+        "link_10": "$set"
+      }
     },
     {
       "type": "header",
@@ -1200,6 +1330,10 @@
         {
           "value": "fire",
           "label": "Fire"
+        },
+        {
+          "value": "none",
+          "label": "None"
         }
       ],
       "default": "star"
@@ -1219,6 +1353,15 @@
       "type": "url",
       "id": "link_11",
       "label": "Message 3 link"
+    },
+    {
+      "type": "text",
+      "id": "link_label_11",
+      "label": "Message 11 link text",
+      "info": "Shown underlined after the message, e.g. “Shop now”. Blank: the message itself is underlined.",
+      "show_if": {
+        "link_11": "$set"
+      }
     },
     {
       "type": "header",
@@ -1308,6 +1451,10 @@
         {
           "value": "fire",
           "label": "Fire"
+        },
+        {
+          "value": "none",
+          "label": "None"
         }
       ],
       "default": "star"
@@ -1327,6 +1474,15 @@
       "type": "url",
       "id": "link_12",
       "label": "Message 3 link"
+    },
+    {
+      "type": "text",
+      "id": "link_label_12",
+      "label": "Message 12 link text",
+      "info": "Shown underlined after the message, e.g. “Shop now”. Blank: the message itself is underlined.",
+      "show_if": {
+        "link_12": "$set"
+      }
     },
     {
       "type": "header",

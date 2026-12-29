@@ -6,7 +6,7 @@
   const groupStyle = (s) => (["text", "hidden"].includes(s.group_style) ? s.group_style : "bar");
   const rowsOf = (s) => {
     const rows = [];
-    for (let i = 1; i <= 12; i++) rows.push({ g: text(s[`group_${i}`]), l: text(s[`label_${i}`]), v: text(s[`value_${i}`]), u: text(s[`unit_${i}`]) });
+    for (let i = 1; i <= 12; i++) rows.push({ g: text(s[`group_${i}`]), l: text(s[`label_${i}`]), v: text(s[`value_${i}`]), u: text(s[`unit_${i}`]), url: s[`link_${i}`] });
     return rows.filter((r) => r.l && r.v);
   };
 
@@ -33,9 +33,7 @@
           .map((r, i) => {
             const hide = folds && n >= limit;
             n++;
-            return `<tr class="ps-spec__row${i % 2 ? " is-alt" : ""}"${hide ? " data-more hidden" : ""}><th scope="row" class="ps-spec__label">${esc(r.l)}</th><td class="ps-spec__value">${esc(
-              r.v,
-            )}${r.u ? `<span class="ps-spec__unit">${esc(r.u)}</span>` : ""}</td></tr>`;
+            return `<tr class="ps-spec__row${i % 2 ? " is-alt" : ""}"${hide ? " data-more hidden" : ""}><th scope="row" class="ps-spec__label">${esc(r.l)}</th><td class="ps-spec__value">${PS.linked(esc(r.v), r.url)}${r.u ? `<span class="ps-spec__unit">${esc(r.u)}</span>` : ""}</td></tr>`;
           })
           .join("");
         const hideGroup = folds && start >= limit;

@@ -188,6 +188,21 @@
       }
     },
     {
+      "type": "text",
+      "id": "button2_label",
+      "label": "Second button text (optional)",
+      "info": "Blank: hidden."
+    },
+    {
+      "type": "url",
+      "id": "button2_link",
+      "label": "Second button link",
+      "info": "Blank: all products.",
+      "show_if": {
+        "button2_label": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Promo code"
     },
@@ -296,6 +311,15 @@
       "id": "image",
       "label": "Image",
       "info": "Used by the split layout. A lifestyle photo of sale products works best. Blank: a bold colour panel with your badge word."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Phone photo (optional)",
+      "info": "A photo made for narrow screens. Blank: the same photo.",
+      "show_if": {
+        "image": "$set"
+      }
     },
     {
       "type": "text",

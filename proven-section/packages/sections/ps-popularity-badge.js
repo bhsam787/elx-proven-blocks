@@ -31,14 +31,15 @@
         const { s } = data;
         const claim = claimOf(data, PS);
         if (!claim) return "";
-        const icon = ICONS[s.icon]
+        const icon = s.icon === "none" ? "" : ICONS[s.icon]
           ? `<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[s.icon]}</svg>`
           : PS.icon(s.icon || "heart");
         const sub = String(s.sub_line || "").trim();
-        return `<div class="ps-pop__box${layoutOf(s) === "card" ? " ps-surface ps-surface--bordered" : ""}">
-      <span class="ps-pop__icon">${icon}</span>
+        const tag = PS.has(s.link) ? "a" : "div";
+        return `<${tag} class="ps-pop__box${layoutOf(s) === "card" ? " ps-surface ps-surface--bordered" : ""}"${tag === "a" ? ` href="${PS.esc(s.link)}"` : ""}>
+      ${icon ? `<span class="ps-pop__icon">${icon}</span>` : ""}
       <span class="ps-pop__copy"><strong class="ps-pop__claim">${PS.esc(claim)}</strong>${sub ? `<span class="ps-pop__sub">${PS.esc(sub)}</span>` : ""}</span>
-    </div>`;
+    </${tag}>`;
       },
     },
   ]);

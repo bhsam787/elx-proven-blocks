@@ -164,3 +164,23 @@
   width: 1.05em;
   height: 1.05em;
 }
+/* With a link the whole badge is one. */
+.ps-best a.ps-best__box {
+  color: inherit;
+  text-decoration: none;
+}
+.ps-best a.ps-best__box:is(:hover, :focus-visible) :is(strong, .ps-best__text) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+/* No icon */
+.ps-best--classic.ps-best--pill .ps-best__box:not(:has(.ps-icon)) {
+  padding-left: 14px;
+}
+.ps-best--seal .ps-best__box:not(:has(.ps-icon)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ps-best--seal .ps-best__box:not(:has(.ps-icon)) .ps-best__text {
+  grid-column: 1;
+}

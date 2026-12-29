@@ -250,6 +250,15 @@
       "info": "A link at the end of the pop-up. Needs an answer."
     },
     {
+      "type": "text",
+      "id": "link_label_1",
+      "label": "Link text",
+      "info": "Blank: the link text set under Arrangement.",
+      "show_if": {
+        "link_1": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Term 2"
     },
@@ -383,6 +392,15 @@
       "id": "link_2",
       "label": "Link (optional)",
       "info": "A link at the end of the pop-up. Needs an answer."
+    },
+    {
+      "type": "text",
+      "id": "link_label_2",
+      "label": "Link text",
+      "info": "Blank: the link text set under Arrangement.",
+      "show_if": {
+        "link_2": "$set"
+      }
     },
     {
       "type": "header",
@@ -520,6 +538,15 @@
       "info": "A link at the end of the pop-up. Needs an answer."
     },
     {
+      "type": "text",
+      "id": "link_label_3",
+      "label": "Link text",
+      "info": "Blank: the link text set under Arrangement.",
+      "show_if": {
+        "link_3": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Term 4"
     },
@@ -653,6 +680,15 @@
       "id": "link_4",
       "label": "Link (optional)",
       "info": "A link at the end of the pop-up. Needs an answer."
+    },
+    {
+      "type": "text",
+      "id": "link_label_4",
+      "label": "Link text",
+      "info": "Blank: the link text set under Arrangement.",
+      "show_if": {
+        "link_4": "$set"
+      }
     },
     {
       "type": "header",
@@ -790,6 +826,15 @@
       "info": "A link at the end of the pop-up. Needs an answer."
     },
     {
+      "type": "text",
+      "id": "link_label_5",
+      "label": "Link text",
+      "info": "Blank: the link text set under Arrangement.",
+      "show_if": {
+        "link_5": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Term 6"
     },
@@ -921,6 +966,15 @@
       "id": "link_6",
       "label": "Link (optional)",
       "info": "A link at the end of the pop-up. Needs an answer."
+    },
+    {
+      "type": "text",
+      "id": "link_label_6",
+      "label": "Link text",
+      "info": "Blank: the link text set under Arrangement.",
+      "show_if": {
+        "link_6": "$set"
+      }
     },
     {
       "type": "header",
@@ -1056,6 +1110,15 @@
       "info": "A link at the end of the pop-up. Needs an answer."
     },
     {
+      "type": "text",
+      "id": "link_label_7",
+      "label": "Link text",
+      "info": "Blank: the link text set under Arrangement.",
+      "show_if": {
+        "link_7": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Term 8"
     },
@@ -1187,6 +1250,15 @@
       "id": "link_8",
       "label": "Link (optional)",
       "info": "A link at the end of the pop-up. Needs an answer."
+    },
+    {
+      "type": "text",
+      "id": "link_label_8",
+      "label": "Link text",
+      "info": "Blank: the link text set under Arrangement.",
+      "show_if": {
+        "link_8": "$set"
+      }
     },
     {
       "type": "header",
@@ -1322,6 +1394,15 @@
       "info": "A link at the end of the pop-up. Needs an answer."
     },
     {
+      "type": "text",
+      "id": "link_label_9",
+      "label": "Link text",
+      "info": "Blank: the link text set under Arrangement.",
+      "show_if": {
+        "link_9": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Term 10"
     },
@@ -1453,6 +1534,15 @@
       "id": "link_10",
       "label": "Link (optional)",
       "info": "A link at the end of the pop-up. Needs an answer."
+    },
+    {
+      "type": "text",
+      "id": "link_label_10",
+      "label": "Link text",
+      "info": "Blank: the link text set under Arrangement.",
+      "show_if": {
+        "link_10": "$set"
+      }
     },
     {
       "type": "header",
@@ -1588,6 +1678,15 @@
       "info": "A link at the end of the pop-up. Needs an answer."
     },
     {
+      "type": "text",
+      "id": "link_label_11",
+      "label": "Link text",
+      "info": "Blank: the link text set under Arrangement.",
+      "show_if": {
+        "link_11": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Term 12"
     },
@@ -1719,6 +1818,15 @@
       "id": "link_12",
       "label": "Link (optional)",
       "info": "A link at the end of the pop-up. Needs an answer."
+    },
+    {
+      "type": "text",
+      "id": "link_label_12",
+      "label": "Link text",
+      "info": "Blank: the link text set under Arrangement.",
+      "show_if": {
+        "link_12": "$set"
+      }
     },
     {
       "type": "header",

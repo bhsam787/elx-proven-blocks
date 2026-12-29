@@ -326,3 +326,16 @@
 .ps-sticky--noarr .ps-sticky__btn::after {
   content: none;
 }
+/* Price switched off */
+.ps-sticky--capsule.ps-sticky--noprice .ps-sticky__title {
+  color: inherit;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+.ps-sticky--express.ps-sticky--noprice .ps-sticky__info {
+  display: none;
+}
+.ps-sticky--express.ps-sticky--noprice .ps-sticky__btn {
+  padding-inline: 22px;
+  text-align: center;
+}

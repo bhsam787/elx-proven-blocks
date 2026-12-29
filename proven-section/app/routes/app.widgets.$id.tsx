@@ -1155,7 +1155,7 @@ function WidgetEditor() {
                   designs={designs}
                   settings={settings}
                   onApply={(template) => {
-                    setSettings((current) => applyTemplate(current, template));
+                    setSettings((current) => applyTemplate(current, template, designs));
                     setGuideLine(lineFor(`${template.name} design`, "Design", "dance"));
                   }}
                 />
@@ -1336,7 +1336,7 @@ function WidgetEditor() {
               // The preview ignores product/collection/tag rules (it would often show nothing): say so.
               const only = describeItems(placementOf(settings));
               // Sections hidden until a real sale price / code exists show an example: say so.
-              const example = exampleNote(widget.type, settings, data.productOnSale);
+              const example = exampleNote(widget.type, settings, data.productOnSale, data.defs);
               return only || example ? (
                 <>
                   {only && (

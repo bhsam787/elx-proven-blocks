@@ -405,3 +405,20 @@
     grid-auto-flow: column;
   }
 }
+/* Link under the products */
+.ps-ctl__more {
+  justify-self: start;
+  overflow-wrap: anywhere;
+  color: inherit;
+  font-size: 0.9em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ps-ctl.ps-ctl--bundle .ps-ctl__more {
+  justify-self: center;
+}
+@container ps-ctl-ed (min-width: 620px) {
+  .ps-ctl.ps-ctl--editorial .ps-ctl__heading ~ .ps-ctl__more {
+    grid-column: 2;
+  }
+}

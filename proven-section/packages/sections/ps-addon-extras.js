@@ -73,6 +73,7 @@ async function mount(el, data, PS) {
     p.v = p.variants.find((v) => v.available) || p.variants[0];
     p.out = !p.variants.some((v) => v.available);
     // Never pre-tick a paid add-on.
+    p.image = s[`image_${p.n}`] || p.image;
     p.on = !!s.preselect_free && !p.out && p.v.price === 0;
   });
 
@@ -90,19 +91,20 @@ async function mount(el, data, PS) {
   const row = (p, i) => {
     const id = `${el.id}-${i}`;
     const title = s[`title_${p.n}`] || p.title;
-    const [text, badge, info] = ["text", "badge", "info"].map((k) => s[`${k}_${p.n}`]);
+    const [text, badge, info, link] = ["text", "badge", "info", "link"].map((k) => s[`${k}_${p.n}`]);
     const select = p.variants.length > 1 && !p.out
       ? `<select class="ps-addon__variant" data-i="${i}" aria-label="${esc(title)}">${p.variants
           .map((x) => `<option value="${x.id}"${x.id === p.v.id ? " selected" : ""}${x.available ? "" : " disabled"}>${esc(x.title)}${x.available ? "" : ` (${sold})`}</option>`)
           .join("")}</select>`
       : "";
     const more = info ? `<button type="button" class="ps-addon__more" aria-expanded="false" aria-controls="${id}-info">${esc(s.details_label || "Details")}</button>` : "";
+    const page = link ? `<a class="ps-addon__more" href="${esc(link)}">${esc(s.link_label || "View product")}</a>` : "";
     return `<li class="ps-addon__item${p.on ? " is-on" : ""}${p.out ? " is-out" : ""}"><input type="checkbox" class="ps-addon__check" id="${id}" data-i="${i}"${p.on ? " checked" : ""}${p.out ? " disabled" : ""}>
 <label class="ps-addon__label" for="${id}"><span class="ps-addon__box" aria-hidden="true"></span>${
       s.show_image !== false && p.image ? `<img class="ps-addon__media" src="${esc(p.image + (/\?/.test(p.image) ? "&" : "?") + "width=160")}" alt="" width="64" height="64" loading="lazy">` : ""
     }<span class="ps-addon__body"><span class="ps-addon__title">${esc(title)} ${tag("em", "badge", badge)}</span>${tag("span", "text ps-muted", text)}</span><span class="ps-addon__price">${
       p.out ? `<span class="ps-muted">${sold}</span>` : priceHtml(p.v)
-    }</span></label>${select || more ? `<span class="ps-addon__extra">${select}${more}</span>` : ""}${tag("p", "info ps-muted", info, ` id="${id}-info" hidden`)}</li>`;
+    }</span></label>${select || more || page ? `<span class="ps-addon__extra">${select}${more}${page}</span>` : ""}${tag("p", "info ps-muted", info, ` id="${id}-info" hidden`)}</li>`;
   };
 
   const sum = () => items.reduce((t, p) => t + (p.on && p.v.available ? p.v.price : 0), 0);
@@ -140,7 +142,7 @@ async function mount(el, data, PS) {
     use();
   });
   el.addEventListener("click", (e) => {
-    const more = e.target.closest(".ps-addon__more");
+    const more = e.target.closest("button.ps-addon__more");
     if (more) {
       const open = more.getAttribute("aria-expanded") !== "true";
       more.setAttribute("aria-expanded", String(open));

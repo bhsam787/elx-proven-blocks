@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ThumbFrame } from "../components/ThumbFrame";
-import { DESIGN_KEY } from "./design";
 import type { Settings } from "./settingDefs";
-import type { SectionTemplate } from "./templates";
+import { currentLayout, type SectionTemplate } from "./templates";
 
 /** Previews per section type, kept for the session (one request per type). */
 const THUMBS = new Map<string, Promise<Record<string, string | null>>>();
@@ -22,15 +21,6 @@ function loadThumbs(type: string) {
     THUMBS.set(type, pending);
   }
   return pending;
-}
-
-/** The design the section matches right now, if any. */
-function currentDesign(designs: SectionTemplate[], settings: Settings) {
-  return designs.find(
-    (design) =>
-      Object.entries(design.settings).every(([key, value]) => !(key in settings) || settings[key] === value) &&
-      JSON.stringify(settings[DESIGN_KEY] ?? null) === JSON.stringify(design.design ?? null),
-  )?.id;
 }
 
 /** Inner height of a small tile's stage (.pve-dtile__stage: 112px minus 2 × 4px padding). The preview must not be taller than its box, or it is centred out of view. */
@@ -89,14 +79,14 @@ export function DesignPicker({
   }, [type, designs.length]);
 
   if (!designs.length) return null;
-  const current = currentDesign(designs, settings);
+  const current = currentLayout(settings, designs)?.id;
   const modalId = `pve-designs-${type}`;
 
   const apply = (design: SectionTemplate, fromModal = false) => {
     onApply(design);
     setPicked(null);
     if (fromModal) modal.current?.hideOverlay();
-    shopify.toast.show(`${design.name} layout applied. Undo with ⌘Z.`);
+    shopify.toast.show(`${design.name} layout applied. Your own content and colors stay.`);
   };
 
   return (

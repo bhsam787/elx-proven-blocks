@@ -26,7 +26,7 @@
     for (let i = 1; i <= 12; i++) {
       const q = trim(s[`question_${i}`]);
       const a = trim(s[`answer_${i}`]);
-      if (q && a) items.push({ n: items.length + 1, q, a, t: trim(s[`topic_${i}`]), m: s[`marker_${i}`] });
+      if (q && a) items.push({ n: items.length + 1, q, a, t: trim(s[`topic_${i}`]), m: s[`marker_${i}`], url: s[`link_${i}`], more: s[`link_label_${i}`] });
     }
     const topics = [...new Set(items.map((m) => m.t).filter(Boolean))];
     const style = topics.length ? s.topic_style || "tabs" : "none";
@@ -51,7 +51,7 @@
     const icon = svg(s.icon_style === "chevron" ? '<path d="m6 9 6 6 6-6"/>' : '<path d="M5 12h14"/><path class="ps-faq__v" d="M12 5v14"/>');
     const copy = esc(s.copy_label || "Copy link");
     const hit = state.query && new RegExp(`(${rx(state.query)})`, "gi");
-    const item = ({ n, q, a, m }) => {
+    const item = ({ n, q, a, m, url, more }) => {
       const open = state.open.has(n);
       return `<div class="ps-faq__item${open ? " is-open" : ""}" id="${id}-q${n}"><h3 class="ps-faq__q"><button type="button" class="ps-faq__toggle" id="${id}-b${n}"${
         m ? ` data-n="${esc(m)}"` : ""
@@ -59,7 +59,7 @@
         hit ? q.split(hit).map((part, i) => (i % 2 ? `<mark>${esc(part)}</mark>` : esc(part))).join("") : esc(q)
       }</span><span class="ps-faq__icon">${icon}</span></button></h3><div class="ps-faq__panel" id="${id}-a${n}" role="region" aria-labelledby="${id}-b${n}"${
         open ? "" : " inert"
-      }><div class="ps-faq__inner"><div class="ps-faq__a">${rich(esc(a))}</div>${
+      }><div class="ps-faq__inner"><div class="ps-faq__a">${rich(esc(a))}${PS.has(url) ? `<p>${PS.linked(esc(more || "Learn more"), url, "ps-faq__more")}</p>` : ""}</div>${
         s.show_links ? `<button type="button" class="ps-faq__copy" data-n="${n}" aria-label="${copy}">${LINK}<span>${copy}</span></button>` : ""
       }</div></div></div>`;
     };

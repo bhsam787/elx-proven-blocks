@@ -3,6 +3,7 @@
    "free from" chips, an expandable full list and a facts table styled like a
    nutrition label. Contract: docs/SECTION_CONTRACT.md */
 (() => {
+  const columnsOf = (s) => Math.min(4, Math.max(2, Number(s.columns) || 4));
   const k = (c) => ` class="ps-ing__${c.replace(/~/g, "ps-ing__")}"`;
   const P = {
     leaf: "M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19c3-4 6-6.5 9-8",
@@ -31,14 +32,15 @@
     const cards = [];
     for (let i = 1; i <= 12; i++) {
       const name = String(s[`name_${i}`] || "").trim();
-      if (name) cards.push({ name, benefit: s[`benefit_${i}`] || "", detail: String(s[`detail_${i}`] || "").trim(), amount: s.show_amount !== false ? s[`amount_${i}`] || "" : "", img: s[`image_${i}`], icon: s[`icon_${i}`], num: String(s[`marker_${i}`] || "").trim() });
+      if (name) cards.push({ name, benefit: s[`benefit_${i}`] || "", detail: String(s[`detail_${i}`] || "").trim(), amount: s.show_amount !== false ? s[`amount_${i}`] || "" : "", img: s[`image_${i}`], icon: s[`icon_${i}`], num: String(s[`marker_${i}`] || "").trim(), link: s[`link_${i}`] });
     }
     return cards;
   };
   const media = (PS, c, w) =>
     `<span${k("media")}>${c.img ? `<img${k("img")} src="${PS.esc(PS.sized(c.img, 900))}" alt="" width="${w}" height="${w}" loading="lazy">` : ico(PS, c.icon)}</span>`;
-  const top = ({ esc }, c, tag = "h4") =>
-    `<span${k("top")}><${tag}${k("name")}>${esc(c.name)}</${tag}>${c.amount ? `<span${k("amount")}>${esc(c.amount)}</span>` : ""}</span>`;
+  // The back of a flip card (a <p>) keeps its name without the link.
+  const top = ({ esc, linked }, c, tag = "h4") =>
+    `<span${k("top")}><${tag}${k("name")}>${tag === "h4" ? linked(esc(c.name), c.link) : esc(c.name)}</${tag}>${c.amount ? `<span${k("amount")}>${esc(c.amount)}</span>` : ""}</span>`;
 
   function html({ s, id: root, ctx }, PS) {
     const esc = PS.esc;
@@ -105,7 +107,7 @@
       : "";
 
     return `<div${k("wrap ps-surface")}>${head}${
-      cards.length ? `<ul${k("list")} role="list">${cards.map((c, i) => `<li${k("item")}${c.num ? ` data-n="${esc(c.num)}"` : ""}>${card(c, i)}</li>`).join("")}</ul>` : ""
+      cards.length ? `<ul${k("list")} role="list" style="--ps-ing-cols:${Math.max(2, PS.fitCols(cards.length, columnsOf(s)))}">${cards.map((c, i) => `<li${k("item")}${c.num ? ` data-n="${esc(c.num)}"` : ""}>${card(c, i)}</li>`).join("")}</ul>` : ""
     }${chips}${list || table ? `<div${k(`foot${list && table ? " ~foot--two" : ""}`)}>${list}${table}</div>` : ""}</div>`;
   }
 
@@ -155,7 +157,7 @@
       cardEl.classList.toggle("is-flipped", on);
       back.setAttribute("aria-hidden", !on);
       front.setAttribute("aria-hidden", on);
-      front.querySelector(".ps-ing__more").tabIndex = on ? -1 : 0;
+      front.querySelectorAll("a, button").forEach((node) => (node.tabIndex = on ? -1 : 0));
       back.querySelector(".ps-ing__flipback").tabIndex = on ? 0 : -1;
       (on ? back.querySelector(".ps-ing__flipback") : front.querySelector(".ps-ing__more")).focus();
       front.querySelector(".ps-ing__more").setAttribute("aria-expanded", on);
@@ -167,7 +169,7 @@
     {
       interact: false, // the card buttons and the full list only, see mount()
       cls: ({ s }) => `ps-ing ps-ing--${layoutOf(s)} ps-ing--${modeOf(s)} ps-ing--m-${s.media_style || "circle"}`,
-      style: ({ s }, PS) => `${PS.style(s)}--ps-ing-cols: ${Math.min(4, Math.max(2, Number(s.columns) || 4))}; `,
+      style: ({ s }, PS) => `${PS.style(s)}--ps-ing-cols: ${columnsOf(s)}; `,
       html,
       mount,
     },

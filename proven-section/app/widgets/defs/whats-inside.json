@@ -173,6 +173,44 @@
       "info": "A cut-out photo on a plain background works best. Blank: a box icon."
     },
     {
+      "type": "select",
+      "id": "icon_1",
+      "label": "Icon (when there's no picture)",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "The whole item opens this page."
+    },
+    {
       "type": "header",
       "content": "Item 2"
     },
@@ -210,6 +248,44 @@
       "type": "image_picker",
       "id": "image_2",
       "label": "Picture (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_2",
+      "label": "Icon (when there's no picture)",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "The whole item opens this page."
     },
     {
       "type": "header",
@@ -251,6 +327,44 @@
       "label": "Picture (optional)"
     },
     {
+      "type": "select",
+      "id": "icon_3",
+      "label": "Icon (when there's no picture)",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "The whole item opens this page."
+    },
+    {
       "type": "header",
       "content": "Item 4"
     },
@@ -288,6 +402,44 @@
       "type": "image_picker",
       "id": "image_4",
       "label": "Picture (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_4",
+      "label": "Icon (when there's no picture)",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "The whole item opens this page."
     },
     {
       "type": "header",
@@ -329,6 +481,44 @@
       "label": "Picture (optional)"
     },
     {
+      "type": "select",
+      "id": "icon_5",
+      "label": "Icon (when there's no picture)",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "The whole item opens this page."
+    },
+    {
       "type": "header",
       "content": "Item 6"
     },
@@ -366,6 +556,44 @@
       "type": "image_picker",
       "id": "image_6",
       "label": "Picture (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_6",
+      "label": "Icon (when there's no picture)",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "The whole item opens this page."
     },
     {
       "type": "header",
@@ -407,6 +635,44 @@
       "label": "Picture (optional)"
     },
     {
+      "type": "select",
+      "id": "icon_7",
+      "label": "Icon (when there's no picture)",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "The whole item opens this page."
+    },
+    {
       "type": "header",
       "content": "Item 8"
     },
@@ -446,6 +712,44 @@
       "label": "Picture (optional)"
     },
     {
+      "type": "select",
+      "id": "icon_8",
+      "label": "Icon (when there's no picture)",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "The whole item opens this page."
+    },
+    {
       "type": "header",
       "content": "Item 9"
     },
@@ -480,6 +784,44 @@
       "type": "image_picker",
       "id": "image_9",
       "label": "Picture (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_9",
+      "label": "Icon (when there's no picture)",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "The whole item opens this page."
     },
     {
       "type": "header",
@@ -518,6 +860,44 @@
       "label": "Picture (optional)"
     },
     {
+      "type": "select",
+      "id": "icon_10",
+      "label": "Icon (when there's no picture)",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "The whole item opens this page."
+    },
+    {
       "type": "header",
       "content": "Item 11"
     },
@@ -554,6 +934,44 @@
       "label": "Picture (optional)"
     },
     {
+      "type": "select",
+      "id": "icon_11",
+      "label": "Icon (when there's no picture)",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "The whole item opens this page."
+    },
+    {
       "type": "header",
       "content": "Item 12"
     },
@@ -588,6 +1006,44 @@
       "type": "image_picker",
       "id": "image_12",
       "label": "Picture (optional)"
+    },
+    {
+      "type": "select",
+      "id": "icon_12",
+      "label": "Icon (when there's no picture)",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "box",
+          "label": "Box"
+        },
+        {
+          "value": "gift",
+          "label": "Gift"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "The whole item opens this page."
     },
     {
       "type": "header",

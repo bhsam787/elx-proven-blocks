@@ -68,6 +68,21 @@
       "default": "center"
     },
     {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text (optional)",
+      "info": "Under the numbers. Blank: hidden."
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "The button shows once it has a link.",
+      "show_if": {
+        "button_label": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Arrangement"
     },
@@ -165,7 +180,10 @@
     {
       "type": "select",
       "id": "image_position",
-      "show_if": {"layout": "image", "image": "$set"},
+      "show_if": {
+        "layout": "image",
+        "image": "$set"
+      },
       "label": "Image position",
       "options": [
         {
@@ -231,6 +249,12 @@
       "id": "label_1",
       "label": "Label",
       "default": "Made with care"
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "The whole stat opens this page, for example the study or your story."
     },
     {
       "type": "select",
@@ -333,6 +357,12 @@
       "default": "Days to change your mind"
     },
     {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "The whole stat opens this page, for example the study or your story."
+    },
+    {
       "type": "select",
       "id": "icon_2",
       "label": "Icon",
@@ -431,6 +461,12 @@
       "id": "label_3",
       "label": "Label",
       "default": "Colors to choose from"
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "The whole stat opens this page, for example the study or your story."
     },
     {
       "type": "select",
@@ -533,6 +569,12 @@
       "default": "Sizes, from XS to XL"
     },
     {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "The whole stat opens this page, for example the study or your story."
+    },
+    {
       "type": "select",
       "id": "icon_4",
       "label": "Icon",
@@ -631,6 +673,12 @@
       "id": "label_5",
       "label": "Label",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "The whole stat opens this page, for example the study or your story."
     },
     {
       "type": "select",
@@ -733,6 +781,12 @@
       "default": ""
     },
     {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "The whole stat opens this page, for example the study or your story."
+    },
+    {
       "type": "select",
       "id": "icon_6",
       "label": "Icon",
@@ -827,6 +881,12 @@
       "type": "text",
       "id": "label_7",
       "label": "Label"
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "The whole stat opens this page, for example the study or your story."
     },
     {
       "type": "select",
@@ -925,6 +985,12 @@
       "label": "Label"
     },
     {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "The whole stat opens this page, for example the study or your story."
+    },
+    {
       "type": "select",
       "id": "icon_8",
       "label": "Icon",
@@ -1019,6 +1085,12 @@
       "type": "text",
       "id": "label_9",
       "label": "Label"
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "The whole stat opens this page, for example the study or your story."
     },
     {
       "type": "select",
@@ -1117,6 +1189,12 @@
       "label": "Label"
     },
     {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "The whole stat opens this page, for example the study or your story."
+    },
+    {
       "type": "select",
       "id": "icon_10",
       "label": "Icon",
@@ -1213,6 +1291,12 @@
       "label": "Label"
     },
     {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "The whole stat opens this page, for example the study or your story."
+    },
+    {
       "type": "select",
       "id": "icon_11",
       "label": "Icon",
@@ -1307,6 +1391,12 @@
       "type": "text",
       "id": "label_12",
       "label": "Label"
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "The whole stat opens this page, for example the study or your story."
     },
     {
       "type": "select",

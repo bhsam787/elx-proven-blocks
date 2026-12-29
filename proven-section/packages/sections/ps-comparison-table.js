@@ -20,8 +20,10 @@
         partial: mark("partial", partial === "dash" ? dash : PS.icon(partial), "Partly"),
         no: mark("no", PS.icon(PS.or(s.no_icon, "x")), "No"),
       };
-      const cell = (side, label, value) =>
-        `<span class="ps-compare__col ps-compare__col--${side}" role="cell" data-l="${label}">${marks[value] || marks.no}</span>`;
+      // The merchant's own text for a cell wins over the icon.
+      const cell = (side, label, value, own) =>
+        `<span class="ps-compare__col ps-compare__col--${side}" role="cell" data-l="${label}">${PS.has(own) ? `<span class="ps-compare__txt">${PS.esc(own)}</span>` : marks[value] || marks.no}</span>`;
+      const photo = (url) => (PS.has(url) ? `<img class="ps-compare__img" src="${PS.esc(PS.sized(url, 300))}" alt="" width="120" height="120" loading="lazy">` : "");
 
       // Merchants may type HTML in the texts: printed as it is.
       let rows = "";
@@ -29,8 +31,8 @@
         if (!PS.has(s[`feature_${i}`])) continue;
         rows += `<div class="ps-compare__row" role="row">
           <span class="ps-compare__feature" role="rowheader">${s[`feature_${i}`]}</span>
-          ${cell("us", usAttr, s[`us_${i}`])}
-          ${cell("them", PS.esc(s.them_label), s[`them_${i}`])}
+          ${cell("us", usAttr, s[`us_${i}`], s[`us_text_${i}`])}
+          ${cell("them", PS.esc(s.them_label), s[`them_${i}`], s[`them_text_${i}`])}
         </div>`;
       }
       return `<div class="ps-compare__inner">
@@ -38,11 +40,11 @@
         <div class="ps-compare__table ps-surface${s.show_border ? " ps-surface--bordered" : ""}" role="table" aria-label="${PS.esc(s.heading)}">
           <div class="ps-compare__row ps-compare__row--head" role="row">
             <span class="ps-compare__feature" role="columnheader"${PS.has(s.vs_label) ? ` data-vs="${PS.esc(s.vs_label)}"` : ""}><span class="ps-visually-hidden">Feature</span></span>
-            <span class="ps-compare__col ps-compare__col--us" role="columnheader">${text("span", "ps-compare__badge", s.badge)}<strong>${us}</strong></span>
-            <span class="ps-compare__col ps-compare__col--them" role="columnheader">${s.them_label}</span>
+            <span class="ps-compare__col ps-compare__col--us" role="columnheader">${text("span", "ps-compare__badge", s.badge)}${photo(s.us_image)}<strong>${us}</strong></span>
+            <span class="ps-compare__col ps-compare__col--them" role="columnheader">${photo(s.them_image)}${s.them_label}</span>
           </div>
           ${rows}
-        </div>
+        </div>${PS.has(s.button_label) && PS.has(s.button_link) ? PS.linked(PS.esc(s.button_label), s.button_link, "ps-compare__btn") : ""}
       </div>`;
     },
   },

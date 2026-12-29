@@ -33,8 +33,8 @@ for (const { handle } of blocks) {
     page.on("pageerror", (err) => errors.push(err.message));
     await page.goto(`file://${file}`, { waitUntil: "load" });
     await page.waitForTimeout(400);
-    // JS section types must have mounted (ps-core.js + ps-<type>.js).
-    const unmounted = await page.evaluate(() => document.querySelectorAll(".ps-js[data-ps-type]:not([data-ps-mounted])").length);
+    // JS section types must have mounted (ps-core.js + ps-<type>.js); "done" ones need no script.
+    const unmounted = await page.evaluate(() => document.querySelectorAll(".ps-js[data-ps-type]:not([data-ps-mounted], [data-ps-ok=done])").length);
     if (unmounted) errors.push(`${unmounted} JS section(s) not mounted`);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     const block = await page.$(".ps");

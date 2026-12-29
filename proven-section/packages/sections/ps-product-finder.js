@@ -24,7 +24,7 @@
     [1, 2, 3]
       .map((n) => ({ n, q: s[`q${n}`], answers: String(s[`q${n}_answers`] || "").split(",").map((a) => a.trim()).filter(Boolean).slice(0, 4) }))
       .filter((step) => step.q && step.answers.length);
-  const resultsOf = (s) => [1, 2, 3, 4].map((n) => ({ n, title: s[`r${n}_title`], text: s[`r${n}_text`], link: s[`r${n}_link`], products: Array.isArray(s[`r${n}_products`]) ? s[`r${n}_products`] : [] }));
+  const resultsOf = (s) => [1, 2, 3, 4].map((n) => ({ n, title: s[`r${n}_title`], image: s[`r${n}_image`], text: s[`r${n}_text`], link: s[`r${n}_link`], products: Array.isArray(s[`r${n}_products`]) ? s[`r${n}_products`] : [] }));
   const isEmpty = (s) => (isQuiz(s) ? !questionsOf(s).length || !resultsOf(s).some((r) => r.title) : !tilesOf(s).length);
 
   const frame = (s, inner) => `<div class="ps-fnd__box ps-surface${s.show_border ? " ps-surface--bordered" : ""}">${inner}</div>`;
@@ -119,7 +119,7 @@
       const all = res.link ? `<a class="ps-fnd__all" href="${esc(res.link)}">${esc(s.see_all_label || "See all")}${ARROW}</a>` : "";
       el.innerHTML = frame(
         s,
-        `<div class="ps-fnd__result" tabindex="-1"><p class="ps-fnd__eyebrow">${esc(s.result_heading || "Your match")}</p>${head(res.title, res.text, PS)}<ul class="ps-fnd__products" role="list"></ul><div class="ps-fnd__actions">${all}<button type="button" class="ps-fnd__restart">${esc(
+        `<div class="ps-fnd__result" tabindex="-1"><p class="ps-fnd__eyebrow">${esc(s.result_heading || "Your match")}</p>${res.image ? `<img class="ps-fnd__photo" src="${esc(PS.sized(res.image, 1000))}" alt="" width="800" height="450">` : ""}${head(res.title, res.text, PS)}<ul class="ps-fnd__products" role="list"></ul><div class="ps-fnd__actions">${all}<button type="button" class="ps-fnd__restart">${esc(
           s.restart_label || "Start over",
         )}</button></div><p class="ps-visually-hidden" aria-live="polite"></p></div>`,
       );
@@ -134,7 +134,7 @@
           (p) =>
             `<li class="ps-fnd__product"><a class="ps-fnd__media" href="${esc(p.url)}" tabindex="-1" aria-hidden="true">${
               p.image ? `<img src="${esc(p.image)}" alt="" width="240" height="240" loading="lazy">` : ""
-            }</a><a class="ps-fnd__ptitle" href="${esc(p.url)}">${esc(p.title)}</a><span class="ps-fnd__price">${esc(PS.money(p.price, ctx))}</span>${
+            }</a><a class="ps-fnd__ptitle" href="${esc(p.url)}">${esc(p.title)}</a>${s.show_price === false ? "" : `<span class="ps-fnd__price">${esc(PS.money(p.price, ctx))}</span>`}${
               s.show_add !== false && p.variant ? `<button type="button" class="ps-fnd__add" data-id="${p.variant}" aria-label="${add}: ${esc(p.title)}">${add}</button>` : ""
             }</li>`,
         )

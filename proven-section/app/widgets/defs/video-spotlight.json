@@ -186,6 +186,75 @@
       "default": "Filmed on real customers, unedited"
     },
     {
+      "type": "select",
+      "id": "icon_1",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "play",
+          "label": "Play"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "auto",
+      "show_if": {
+        "$any": [
+          {
+            "look": [
+              "",
+              "classic",
+              "overlay",
+              "cinema"
+            ]
+          },
+          {
+            "numbering": "icon"
+          }
+        ]
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "The point opens this page."
+    },
+    {
       "type": "header",
       "content": "Bullet 2"
     },
@@ -194,6 +263,75 @@
       "id": "bullet_2",
       "label": "Point 2",
       "default": "Size M on 1.80 m, regular fit"
+    },
+    {
+      "type": "select",
+      "id": "icon_2",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "play",
+          "label": "Play"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "auto",
+      "show_if": {
+        "$any": [
+          {
+            "look": [
+              "",
+              "classic",
+              "overlay",
+              "cinema"
+            ]
+          },
+          {
+            "numbering": "icon"
+          }
+        ]
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "The point opens this page."
     },
     {
       "type": "header",
@@ -206,6 +344,75 @@
       "default": "Made to keep its shape"
     },
     {
+      "type": "select",
+      "id": "icon_3",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "play",
+          "label": "Play"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "auto",
+      "show_if": {
+        "$any": [
+          {
+            "look": [
+              "",
+              "classic",
+              "overlay",
+              "cinema"
+            ]
+          },
+          {
+            "numbering": "icon"
+          }
+        ]
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "The point opens this page."
+    },
+    {
       "type": "header",
       "content": "Bullet 4"
     },
@@ -213,6 +420,75 @@
       "type": "text",
       "id": "bullet_4",
       "label": "Point 3"
+    },
+    {
+      "type": "select",
+      "id": "icon_4",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "play",
+          "label": "Play"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "auto",
+      "show_if": {
+        "$any": [
+          {
+            "look": [
+              "",
+              "classic",
+              "overlay",
+              "cinema"
+            ]
+          },
+          {
+            "numbering": "icon"
+          }
+        ]
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "The point opens this page."
     },
     {
       "type": "header",
@@ -224,6 +500,75 @@
       "label": "Point 3"
     },
     {
+      "type": "select",
+      "id": "icon_5",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "play",
+          "label": "Play"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "auto",
+      "show_if": {
+        "$any": [
+          {
+            "look": [
+              "",
+              "classic",
+              "overlay",
+              "cinema"
+            ]
+          },
+          {
+            "numbering": "icon"
+          }
+        ]
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "The point opens this page."
+    },
+    {
       "type": "header",
       "content": "Bullet 6"
     },
@@ -231,6 +576,75 @@
       "type": "text",
       "id": "bullet_6",
       "label": "Point 3"
+    },
+    {
+      "type": "select",
+      "id": "icon_6",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "play",
+          "label": "Play"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "auto",
+      "show_if": {
+        "$any": [
+          {
+            "look": [
+              "",
+              "classic",
+              "overlay",
+              "cinema"
+            ]
+          },
+          {
+            "numbering": "icon"
+          }
+        ]
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "The point opens this page."
     },
     {
       "type": "header",
@@ -242,6 +656,75 @@
       "label": "Point 3"
     },
     {
+      "type": "select",
+      "id": "icon_7",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "play",
+          "label": "Play"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "auto",
+      "show_if": {
+        "$any": [
+          {
+            "look": [
+              "",
+              "classic",
+              "overlay",
+              "cinema"
+            ]
+          },
+          {
+            "numbering": "icon"
+          }
+        ]
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "The point opens this page."
+    },
+    {
       "type": "header",
       "content": "Bullet 8"
     },
@@ -249,6 +732,75 @@
       "type": "text",
       "id": "bullet_8",
       "label": "Point 3"
+    },
+    {
+      "type": "select",
+      "id": "icon_8",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "play",
+          "label": "Play"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "auto",
+      "show_if": {
+        "$any": [
+          {
+            "look": [
+              "",
+              "classic",
+              "overlay",
+              "cinema"
+            ]
+          },
+          {
+            "numbering": "icon"
+          }
+        ]
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "The point opens this page."
     },
     {
       "type": "header",
@@ -260,6 +812,75 @@
       "label": "Point 3"
     },
     {
+      "type": "select",
+      "id": "icon_9",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "play",
+          "label": "Play"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "auto",
+      "show_if": {
+        "$any": [
+          {
+            "look": [
+              "",
+              "classic",
+              "overlay",
+              "cinema"
+            ]
+          },
+          {
+            "numbering": "icon"
+          }
+        ]
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "The point opens this page."
+    },
+    {
       "type": "header",
       "content": "Bullet 10"
     },
@@ -267,6 +888,75 @@
       "type": "text",
       "id": "bullet_10",
       "label": "Point 3"
+    },
+    {
+      "type": "select",
+      "id": "icon_10",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "play",
+          "label": "Play"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "auto",
+      "show_if": {
+        "$any": [
+          {
+            "look": [
+              "",
+              "classic",
+              "overlay",
+              "cinema"
+            ]
+          },
+          {
+            "numbering": "icon"
+          }
+        ]
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "The point opens this page."
     },
     {
       "type": "header",
@@ -278,6 +968,75 @@
       "label": "Point 3"
     },
     {
+      "type": "select",
+      "id": "icon_11",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "play",
+          "label": "Play"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "auto",
+      "show_if": {
+        "$any": [
+          {
+            "look": [
+              "",
+              "classic",
+              "overlay",
+              "cinema"
+            ]
+          },
+          {
+            "numbering": "icon"
+          }
+        ]
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "The point opens this page."
+    },
+    {
       "type": "header",
       "content": "Bullet 12"
     },
@@ -285,6 +1044,75 @@
       "type": "text",
       "id": "bullet_12",
       "label": "Point 3"
+    },
+    {
+      "type": "select",
+      "id": "icon_12",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Same as the others"
+        },
+        {
+          "value": "check",
+          "label": "Check"
+        },
+        {
+          "value": "check-circle",
+          "label": "Check circle"
+        },
+        {
+          "value": "star",
+          "label": "Star"
+        },
+        {
+          "value": "sparkle",
+          "label": "Sparkle"
+        },
+        {
+          "value": "heart",
+          "label": "Heart"
+        },
+        {
+          "value": "leaf",
+          "label": "Leaf"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        },
+        {
+          "value": "play",
+          "label": "Play"
+        },
+        {
+          "value": "none",
+          "label": "No icon"
+        }
+      ],
+      "default": "auto",
+      "show_if": {
+        "$any": [
+          {
+            "look": [
+              "",
+              "classic",
+              "overlay",
+              "cinema"
+            ]
+          },
+          {
+            "numbering": "icon"
+          }
+        ]
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "The point opens this page."
     },
     {
       "type": "header",

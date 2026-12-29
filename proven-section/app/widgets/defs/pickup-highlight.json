@@ -161,6 +161,21 @@
       "info": "Shown when the section is on the cart page."
     },
     {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link text",
+      "info": "E.g. “Opening hours and directions”. Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link",
+      "info": "E.g. your stores page. Blank: no link.",
+      "show_if": {
+        "link_label": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Style"
     },

@@ -23,7 +23,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       html: await sectionPreview(type, context, {
         stage: thumbStage(),
         highlight: false,
-        settings: applyTemplate(base, template),
+        settings: applyTemplate(base, template, templates),
       }),
     })),
   );

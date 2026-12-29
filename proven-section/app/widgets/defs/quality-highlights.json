@@ -181,6 +181,12 @@
       "info": "Keep it short and checkable: \"100% organic cotton\", \"Made in Portugal\", \"Colour-fast\"."
     },
     {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "E.g. a page about your materials. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Badge 2"
     },
@@ -273,6 +279,12 @@
       "id": "text_2",
       "label": "Text (blank: hidden)",
       "default": "Made in Europe"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "E.g. a page about your materials. Blank: plain text."
     },
     {
       "type": "header",
@@ -369,6 +381,12 @@
       "default": "Built to last"
     },
     {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "E.g. a page about your materials. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Badge 4"
     },
@@ -461,6 +479,12 @@
       "id": "text_4",
       "label": "Text (blank: hidden)",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "E.g. a page about your materials. Blank: plain text."
     },
     {
       "type": "header",
@@ -556,6 +580,12 @@
       "label": "Text (blank: hidden)"
     },
     {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "E.g. a page about your materials. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Badge 6"
     },
@@ -647,6 +677,12 @@
       "type": "text",
       "id": "text_6",
       "label": "Text (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "E.g. a page about your materials. Blank: plain text."
     },
     {
       "type": "header",
@@ -742,6 +778,12 @@
       "label": "Text (blank: hidden)"
     },
     {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "E.g. a page about your materials. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Badge 8"
     },
@@ -833,6 +875,12 @@
       "type": "text",
       "id": "text_8",
       "label": "Text (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "E.g. a page about your materials. Blank: plain text."
     },
     {
       "type": "header",
@@ -928,6 +976,12 @@
       "label": "Text (blank: hidden)"
     },
     {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "E.g. a page about your materials. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Badge 10"
     },
@@ -1019,6 +1073,12 @@
       "type": "text",
       "id": "text_10",
       "label": "Text (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "E.g. a page about your materials. Blank: plain text."
     },
     {
       "type": "header",
@@ -1114,6 +1174,12 @@
       "label": "Text (blank: hidden)"
     },
     {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "E.g. a page about your materials. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Badge 12"
     },
@@ -1205,6 +1271,12 @@
       "type": "text",
       "id": "text_12",
       "label": "Text (blank: hidden)"
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "E.g. a page about your materials. Blank: plain text."
     },
     {
       "type": "header",

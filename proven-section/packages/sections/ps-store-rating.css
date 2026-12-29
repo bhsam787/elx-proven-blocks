@@ -614,3 +614,23 @@
   font-weight: 600;
   opacity: 0.6;
 }
+
+/* Optional customer photo next to the name. */
+.ps-rtg__quote figcaption.has-face {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ps-rtg__face {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__quote figcaption.has-face::before {
+  content: none;
+}
+.ps-rtg.ps-look--capsule:not(.ps-rtg-float) .ps-rtg__quote:has(> .has-face) {
+  align-items: center;
+}

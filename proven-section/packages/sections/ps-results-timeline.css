@@ -532,3 +532,28 @@
   height: 58%;
   object-fit: contain;
 }
+/* A milestone's own photo. */
+.ps-tml__img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-bottom: 6px;
+  aspect-ratio: 4 / 3;
+  border-radius: calc(var(--ps-radius) * 0.6);
+  object-fit: cover;
+}
+.ps-tml.ps-look--cards .ps-tml__dot:has(+ .ps-tml__copy > .ps-tml__img) {
+  z-index: 2;
+}
+.ps-tml.ps-look--bars .ps-tml__img {
+  grid-column: 1 / -1;
+  margin: 6px 0 0;
+}
+@container (min-width: 560px) {
+  .ps-tml.ps-look--bars .ps-tml__step:has(.ps-tml__label) .ps-tml__img {
+    grid-column: 2;
+  }
+}
+.ps-tml__list:has(.ps-tml__img) .ps-tml__step {
+  align-content: start;
+}

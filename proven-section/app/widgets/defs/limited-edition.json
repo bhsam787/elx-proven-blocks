@@ -53,6 +53,12 @@
       "default": "Once it's gone, it's gone"
     },
     {
+      "type": "url",
+      "id": "link",
+      "label": "Link for the line",
+      "info": "E.g. a page about this edition. Without a line the label is the link. Blank: no link."
+    },
+    {
       "type": "text",
       "id": "last_tags",
       "label": "Last chance tags",
@@ -69,6 +75,12 @@
       "id": "last_line",
       "label": "Last chance line",
       "default": "This piece is being retired and won't be restocked"
+    },
+    {
+      "type": "url",
+      "id": "last_link",
+      "label": "Link for the last chance line",
+      "info": "Blank: no link."
     },
     {
       "type": "select",
@@ -175,6 +187,34 @@
       "max": 12,
       "step": 1,
       "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show prices",
+      "default": true,
+      "show_if": {
+        "show_more": true
+      }
+    },
+    {
+      "type": "text",
+      "id": "more_label",
+      "label": "Link under the products",
+      "info": "E.g. “See all limited pieces”. Blank: no link.",
+      "show_if": {
+        "show_more": true
+      }
+    },
+    {
+      "type": "url",
+      "id": "more_link",
+      "label": "Where the link goes",
+      "info": "Blank: the collection above.",
+      "show_if": {
+        "show_more": true,
+        "more_label": "$set"
+      }
     },
     {
       "type": "header",

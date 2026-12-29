@@ -502,3 +502,15 @@
     transform: rotate(-4deg) scale(1.04);
   }
 }
+/* Link under the offer */
+.ps-cod a.ps-cod__more {
+  justify-self: start;
+  color: var(--ps-accent);
+  font-size: 0.86em;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ps-cod.ps-look--card .ps-cod__more {
+  justify-self: center;
+}

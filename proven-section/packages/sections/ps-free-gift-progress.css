@@ -382,3 +382,9 @@ a.ps-gift__media:focus-visible {
     height: 48px;
   }
 }
+.ps-gift__shop {
+  color: var(--ps-accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

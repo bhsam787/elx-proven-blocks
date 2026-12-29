@@ -36,7 +36,7 @@
 }
 .ps-box__items {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
   gap: 14px 12px;
 }
 .ps-box__item {
@@ -101,7 +101,7 @@
 
 /* No pictures: compact tiles, icon beside the text. */
 .ps-box--icons .ps-box__items {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 10px;
 }
 .ps-box--icons .ps-box__item {
@@ -326,6 +326,7 @@
   width: auto;
   min-width: 0;
   max-width: calc(100% - 2 * var(--ps-box-in));
+  justify-self: stretch;
 }
 .ps-box.ps-look--unboxing .ps-box__head {
   position: relative;
@@ -357,7 +358,7 @@
   opacity: 0.85;
 }
 .ps-box.ps-look--unboxing .ps-box__items {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
   gap: 10px;
 }
 .ps-box.ps-look--unboxing .ps-box__item {
@@ -501,4 +502,15 @@
 }
 .ps-box--n-none.ps-look--packing .ps-box__item:not([style*="--ps-box-mk"]) .ps-box__thumb {
   margin-inline-start: 12px;
+}
+
+/* Optional link per item: the whole item is clickable. */
+.ps-box__item:has(.ps-box__a) {
+  position: relative;
+}
+.ps-box__a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }

@@ -373,3 +373,50 @@
 .ps-off.ps-off--grid.ps-look--stickers .ps-off__tiles > li:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
+
+/* A tile with its own photo: behind the text under a dark shade. */
+.ps-off__tile.is-photo {
+  isolation: isolate;
+  color: #fff;
+}
+.ps-off__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.ps-off__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ps-off__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.34));
+}
+.ps-off:not(.ps-look--tickets, .ps-look--ladder) .ps-off__tile.is-photo::before {
+  content: none;
+}
+.ps-off.ps-look--stickers .ps-off__photo {
+  inset: 7px;
+  border-radius: 50%;
+}
+/* Deal ladder: a small photo at the start of the row. */
+.ps-off.ps-look--ladder .ps-off__tile.is-photo {
+  min-height: 94px;
+}
+.ps-off.ps-look--ladder .ps-off__tiles:has(.is-photo) .ps-off__tile {
+  padding-inline-start: 80px; /* rows without a photo line up with the others */
+}
+.ps-off.ps-look--ladder .ps-off__photo {
+  inset-block: 12px auto;
+  inset-inline: 4px auto;
+  width: 64px;
+  height: 64px;
+  border-radius: min(var(--ps-radius), 12px);
+}
+.ps-off.ps-look--ladder .ps-off__photo::after {
+  content: none;
+}

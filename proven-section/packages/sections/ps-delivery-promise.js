@@ -104,18 +104,24 @@
       html({ s }, PS) {
         const icon = PS.or(s.icon, "truck");
         // mount() fills in the date; the space keeps its line.
-        const step = (name, label, cls = "") => `<li${cls}><span class="ps-delivery__dot"></span><span>${label ?? ""}</span><small data-ps-step="${name}">&nbsp;</small></li>`;
+        // A step's own icon stands in its dot.
+        const own = (name) => (PS.has(s[`icon_${name}`]) && s[`icon_${name}`] !== "none" ? PS.icon(s[`icon_${name}`]) : "");
+        const icons = ["ordered", "shipped", "delivered"].some(own) ? " ps-delivery__steps--icons" : "";
+        const step = (name, label, cls = "") => `<li${cls}><span class="ps-delivery__dot">${own(name)}</span><span>${label ?? ""}</span><small data-ps-step="${name}">&nbsp;</small></li>`;
         // mount() writes the message; until then the fallback stands in its place, on as many lines as the message will need.
         const fallback = s.fallback_message ?? "";
         const sample = message(s, 20, 30, "Wed, Dec 30", s.transit_min === s.transit_max ? "" : "Wed, Dec 30", PS);
         const area = 'style="grid-area:1/1';
         const text = s.message ? `<span style="display:grid"><span ${area}">${fallback}</span><span ${area};visibility:hidden" aria-hidden="true">${sample}</span></span>` : fallback;
+        // Without a text of its own the link is the second line itself.
+        const link = PS.has(s.link_url) && PS.has(s.link_label) ? PS.linked(PS.esc(s.link_label), s.link_url, "ps-delivery__link") : "";
+        const second = PS.has(s.secondary_text) ? (link ? `${s.secondary_text} ${link}` : PS.linked(s.secondary_text, s.link_url, "ps-delivery__link")) : link;
         return `<div class="ps-delivery__box ps-surface${s.show_border ? " ps-surface--bordered" : ""}">
           ${icon === "none" ? "" : `<span class="ps-icon-badge">${PS.icon(icon)}</span>`}
           <div class="ps-delivery__copy">
             <p class="ps-delivery__main" data-ps-delivery-text data-template="${PS.esc(s.message)}">${text}</p>
-            ${s.show_progress ? `<ol class="ps-delivery__steps" aria-label="${PS.esc(s.steps_label)}">${step("ordered", s.step_ordered, ' class="is-done"')}${step("shipped", s.step_shipped)}${step("delivered", s.step_delivered)}</ol>` : ""}
-            ${PS.has(s.secondary_text) ? `<p class="ps-delivery__note ps-muted">${s.secondary_text}</p>` : ""}
+            ${s.show_progress ? `<ol class="ps-delivery__steps${icons}" aria-label="${PS.esc(s.steps_label)}">${step("ordered", s.step_ordered, ' class="is-done"')}${step("shipped", s.step_shipped)}${step("delivered", s.step_delivered)}</ol>` : ""}
+            ${second ? `<p class="ps-delivery__note ps-muted">${second}</p>` : ""}
           </div>
         </div>`;
       },

@@ -30,6 +30,8 @@
     const esc = PS.esc;
     const ic = (name, cls) =>
       name === "none" ? "" : PS.iconImg(name, cls) || (P[name] ? PS.icon("check").replace(/<path.*?>/, P[name]) : PS.icon(name)).replace("ps-icon", cls);
+    const url = {}; // the links of the merchant's own points
+    for (let i = 1; i <= 12; i++) url[String(s[`point_${i}`] || "").trim()] = s[`link_${i}`];
     const CHECK = ic(s.point_icon || "check", "ps-sum__check");
     const CLOCK = ic(s.time_icon || "clock", "ps-icon");
     const SPARK = ic(s.title_icon || "sparkle", "ps-icon");
@@ -42,7 +44,7 @@ ${
     : ""
 }
 <div class="ps-sum__grid${points.length && toc.length ? " has-toc" : ""}">
-${points.length ? `<ul class="ps-sum__points" role="list">${points.map((p) => `<li>${CHECK}<span>${esc(p)}</span></li>`).join("")}</ul>` : ""}
+${points.length ? `<ul class="ps-sum__points" role="list">${points.map((p) => `<li>${CHECK}<span>${PS.linked(esc(p), url[p])}</span></li>`).join("")}</ul>` : ""}
 ${
   toc.length
     ? `<nav class="ps-sum__toc" aria-label="${esc(s.toc_title || "")}"><p class="ps-sum__toc-title">${esc(s.toc_title || "")}</p><ol>${toc

@@ -19,7 +19,7 @@
         </div>`;
         items += `<li class="ps-callouts__item" data-ps-item="${i}">
           <span class="ps-callouts__num" aria-hidden="true"${PS.has(marker) ? " data-c" : ""}>${number}</span>
-          <span><strong>${title}</strong>${PS.has(copy) ? `<span class="ps-muted">${copy}</span>` : ""}</span>
+          <span><strong>${PS.linked(title, s[`link_${i}`])}</strong>${PS.has(copy) ? `<span class="ps-muted">${copy}</span>` : ""}</span>
         </li>`;
       }
       // No photo of its own: the product's photo or a drawing, from Liquid.
@@ -32,7 +32,7 @@
           ${text("p", "ps-callouts__eyebrow", s.eyebrow)}
           ${text("h2", "ps-callouts__heading ps-heading", s.heading)}
           ${text("p", "ps-muted ps-callouts__sub", s.subheading)}
-          <ol class="ps-callouts__list" role="list">${items}</ol>
+          <ol class="ps-callouts__list" role="list">${items}</ol>${PS.has(s.button_label) && PS.has(s.button_link) ? PS.linked(PS.esc(s.button_label), s.button_link, "ps-callouts__btn") : ""}
         </div>
       </div>`;
     },

@@ -20,8 +20,14 @@
         void ctx.product; // Not every page has a product with a description: reading ctx makes the browser check.
         if (PS.has(description)) row(s.show_icons && icon !== "none" ? PS.icon(icon) : "", "", s.description_title, description);
       }
-      for (let i = 1; i <= 12; i++)
-        if (PS.has(s[`title_${i}`])) row(s.show_icons ? PS.icon(s[`icon_${i}`]) : "", s[`marker_${i}`], s[`title_${i}`], s[`content_${i}`]);
+      for (let i = 1; i <= 12; i++) {
+        const title = s[`title_${i}`], image = s[`image_${i}`], url = s[`link_${i}`];
+        if (!PS.has(title)) continue;
+        const alt = PS.or(s[`image_alt_${i}`], title.replace(/<[^>]*>/g, ""));
+        const photo = PS.has(image) ? `<img class="ps-acc__img" src="${PS.esc(PS.sized(image, 1000))}" alt="${PS.esc(alt)}" width="800" height="600" loading="lazy">` : "";
+        const link = PS.has(url) ? `<p>${PS.linked(PS.esc(PS.or(s[`link_label_${i}`], "Learn more")), url, "ps-acc__link")}</p>` : "";
+        row(s.show_icons ? PS.icon(s[`icon_${i}`]) : "", s[`marker_${i}`], title, photo || link ? photo + (s[`content_${i}`] || "") + link : s[`content_${i}`]);
+      }
       return `<div class="ps-acc__box ps-surface${s.show_border ? " ps-surface--bordered" : ""}">
         ${PS.has(s.heading) ? `<h3 class="ps-acc__heading ps-heading">${s.heading}</h3>` : ""}
         ${rows}

@@ -378,6 +378,21 @@
       "info": "An empty line starts a new paragraph. Links: [text](/pages/shipping). Bold: **text**."
     },
     {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "Shown under the answer, e.g. your shipping page. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_1",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_1": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "topic_1",
       "label": "Topic",
@@ -411,6 +426,21 @@
       "id": "answer_2",
       "label": "Answer",
       "default": "As soon as your order ships, we email you a tracking link. If you have an account, you'll also find it under Orders."
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "Shown under the answer, e.g. your shipping page. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_2",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_2": "$set"
+      }
     },
     {
       "type": "text",
@@ -447,6 +477,21 @@
       "default": "All major credit and debit cards, plus the express payment options shown at checkout. Payments are encrypted and processed securely: we never see or store your full card number."
     },
     {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "Shown under the answer, e.g. your shipping page. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_3",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_3": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "topic_3",
       "label": "Topic",
@@ -479,6 +524,21 @@
       "id": "answer_4",
       "label": "Answer",
       "default": "Write to us as soon as you can with your order number. If your order hasn't shipped yet, we're happy to change or cancel it."
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "Shown under the answer, e.g. your shipping page. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_4",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_4": "$set"
+      }
     },
     {
       "type": "text",
@@ -515,6 +575,21 @@
       "default": "Unworn items with their tags can be returned within 30 days of delivery for a full refund.\n\n[Read the full return policy](/policies/refund-policy)"
     },
     {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "Shown under the answer, e.g. your shipping page. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_5",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_5": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "topic_5",
       "label": "Topic",
@@ -547,6 +622,21 @@
       "id": "answer_6",
       "label": "Answer",
       "default": "Send us your order number and the size or color you'd like instead. We'll check it's in stock and walk you through the next steps."
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "Shown under the answer, e.g. your shipping page. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_6",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_6": "$set"
+      }
     },
     {
       "type": "text",
@@ -583,6 +673,21 @@
       "default": "Each product page has a size guide with measurements. If you're between two sizes, the product description tells you whether to size up or down."
     },
     {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "Shown under the answer, e.g. your shipping page. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_7",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_7": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "topic_7",
       "label": "Topic",
@@ -615,6 +720,21 @@
       "id": "answer_8",
       "label": "Answer",
       "default": "Follow the care label on each piece. Washing cool, inside out, and drying flat keeps colors and fabrics looking new for longer."
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "Shown under the answer, e.g. your shipping page. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_8",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_8": "$set"
+      }
     },
     {
       "type": "text",
@@ -651,6 +771,21 @@
       "default": ""
     },
     {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "Shown under the answer, e.g. your shipping page. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_9",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_9": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "topic_9",
       "label": "Topic",
@@ -683,6 +818,21 @@
       "id": "answer_10",
       "label": "Answer",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "Shown under the answer, e.g. your shipping page. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_10",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_10": "$set"
+      }
     },
     {
       "type": "text",
@@ -719,6 +869,21 @@
       "default": ""
     },
     {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "Shown under the answer, e.g. your shipping page. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_11",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_11": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "topic_11",
       "label": "Topic",
@@ -751,6 +916,21 @@
       "id": "answer_12",
       "label": "Answer",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "Shown under the answer, e.g. your shipping page. Blank: no link."
+    },
+    {
+      "type": "text",
+      "id": "link_label_12",
+      "label": "Link text",
+      "info": "Blank: Learn more",
+      "show_if": {
+        "link_12": "$set"
+      }
     },
     {
       "type": "text",

@@ -137,8 +137,9 @@
         const icon = (name, fallback) => (or(name, fallback) === "none" ? "" : PS.icon(or(name, fallback)));
         // Texts may hold the merchant's HTML: printed as they are.
         const text = (desktop, phone) => (has(phone) ? `<span class="ps-pd">${desktop ?? ""}</span><span class="ps-pm">${phone}</span>` : (desktop ?? ""));
+        const phone = has(s.image) && has(s.image_mobile);
         const media = has(s.image)
-          ? `<img class="ps-promo__img" src="${esc(PS.sized(s.image, 1800))}" width="1200" height="900" alt="${esc(s.image_alt)}" loading="lazy">`
+          ? `${phone ? `<picture><source media="(max-width: 749px)" srcset="${esc(PS.sized(s.image_mobile, 1100))}">` : ""}<img class="ps-promo__img" src="${esc(PS.sized(s.image, 1800))}" width="1200" height="900" alt="${esc(s.image_alt)}" loading="lazy">${phone ? "</picture>" : ""}`
           : `<span class="ps-promo__art" aria-hidden="true">${or(or(s.art_text, s.badge), "%")}</span>`;
         return `<div class="ps-promo__box ps-surface${s.show_border ? " ps-surface--bordered" : ""}">
           ${s.layout === "split" || s.look === "poster" ? `<div class="ps-promo__media">${media}</div>` : ""}
@@ -148,7 +149,7 @@
             ${has(s.new_text) ? `<p class="ps-promo__new">${icon(s.new_icon, "sparkle")}<span>${s.new_text}</span></p>` : ""}
             ${has(s.text) ? `<p class="ps-promo__text">${text(s.text, s.text_mobile)}</p>` : ""}
             <div class="ps-promo__actions">
-              ${has(s.button_label) ? `<a class="ps-promo__btn" href="${esc(or(s.button_link, "/collections/all"))}">${s.button_label}${icon(s.button_icon, "arrow-right")}</a>` : ""}
+              ${has(s.button_label) ? `<a class="ps-promo__btn" href="${esc(or(s.button_link, "/collections/all"))}">${s.button_label}${icon(s.button_icon, "arrow-right")}</a>` : ""}${has(s.button2_label) ? `<a class="ps-promo__btn ps-promo__btn--2" href="${esc(or(s.button2_link, "/collections/all"))}">${s.button2_label}</a>` : ""}
               ${has(s.promo_code) ? `<button type="button" class="ps-promo__code" data-ps-copy="${esc(s.promo_code)}" data-done="${esc(s.copied_label)}">${has(s.code_label) ? `<span class="ps-promo__lbl">${s.code_label}</span>` : ""}<b>${s.promo_code}</b><span class="ps-promo__cp">${s.copy_label ?? ""}</span></button>` : ""}
             </div>
             ${/* Keeps its line until mount() knows the time left. */ has(s.end_at) ? `<p class="ps-promo__timer" style="visibility:hidden">${icon(s.timer_icon, "clock")}<span>${s.ends_label ?? ""} <strong></strong></span></p>` : ""}

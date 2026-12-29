@@ -350,3 +350,23 @@
 .ps-js.ps-duo.ps-look--strip .ps-duo__lines {
   flex-basis: 100%;
 }
+.ps-duo a.ps-duo__link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* The stub leaves little room on phones: the button goes under the product. */
+.ps-duo__lines {
+  grid-template-columns: minmax(0, 1fr);
+}
+@container (max-width: 460px) {
+  .ps-js.ps-duo.ps-look--stamp .ps-duo__line {
+    flex-wrap: wrap;
+  }
+  .ps-js.ps-duo.ps-look--stamp .ps-duo__msg {
+    flex-basis: 110px;
+  }
+  .ps-js.ps-duo.ps-look--stamp .ps-duo__more {
+    flex: 1 0 100%;
+  }
+}

@@ -186,6 +186,13 @@
       "default": "Details"
     },
     {
+      "type": "text",
+      "id": "link_label",
+      "label": "Page link text",
+      "info": "Shown on add-ons that have a page link.",
+      "default": "View product"
+    },
+    {
       "type": "header",
       "content": "Arrangement"
     },
@@ -259,6 +266,15 @@
       "info": "E.g. \"Wrapped in recycled paper with a handwritten note\"."
     },
     {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Own photo",
+      "info": "Blank: the product's photo.",
+      "show_if": {
+        "show_image": true
+      }
+    },
+    {
       "type": "text",
       "id": "badge_1",
       "label": "Badge (optional)",
@@ -271,6 +287,12 @@
       "label": "Details (optional)",
       "default": "",
       "info": "Shown when the shopper taps the details link. Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Page link (optional)",
+      "info": "E.g. the product's page or your care guide. Blank: no link."
     },
     {
       "type": "header",
@@ -294,6 +316,15 @@
       "default": ""
     },
     {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Own photo",
+      "info": "Blank: the product's photo.",
+      "show_if": {
+        "show_image": true
+      }
+    },
+    {
       "type": "text",
       "id": "badge_2",
       "label": "Badge (optional)",
@@ -304,6 +335,12 @@
       "id": "info_2",
       "label": "Details (optional)",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Page link (optional)",
+      "info": "E.g. the product's page or your care guide. Blank: no link."
     },
     {
       "type": "header",
@@ -327,6 +364,15 @@
       "default": ""
     },
     {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Own photo",
+      "info": "Blank: the product's photo.",
+      "show_if": {
+        "show_image": true
+      }
+    },
+    {
       "type": "text",
       "id": "badge_3",
       "label": "Badge (optional)",
@@ -337,6 +383,12 @@
       "id": "info_3",
       "label": "Details (optional)",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Page link (optional)",
+      "info": "E.g. the product's page or your care guide. Blank: no link."
     },
     {
       "type": "header",
@@ -360,6 +412,15 @@
       "default": ""
     },
     {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Own photo",
+      "info": "Blank: the product's photo.",
+      "show_if": {
+        "show_image": true
+      }
+    },
+    {
       "type": "text",
       "id": "badge_4",
       "label": "Badge (optional)",
@@ -370,6 +431,12 @@
       "id": "info_4",
       "label": "Details (optional)",
       "default": ""
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Page link (optional)",
+      "info": "E.g. the product's page or your care guide. Blank: no link."
     },
     {
       "type": "header",
@@ -391,6 +458,15 @@
       "label": "Short line (optional)"
     },
     {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Own photo",
+      "info": "Blank: the product's photo.",
+      "show_if": {
+        "show_image": true
+      }
+    },
+    {
       "type": "text",
       "id": "badge_5",
       "label": "Badge (optional)"
@@ -399,6 +475,12 @@
       "type": "textarea",
       "id": "info_5",
       "label": "Details (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Page link (optional)",
+      "info": "E.g. the product's page or your care guide. Blank: no link."
     },
     {
       "type": "header",
@@ -420,6 +502,15 @@
       "label": "Short line (optional)"
     },
     {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Own photo",
+      "info": "Blank: the product's photo.",
+      "show_if": {
+        "show_image": true
+      }
+    },
+    {
       "type": "text",
       "id": "badge_6",
       "label": "Badge (optional)"
@@ -428,6 +519,12 @@
       "type": "textarea",
       "id": "info_6",
       "label": "Details (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Page link (optional)",
+      "info": "E.g. the product's page or your care guide. Blank: no link."
     },
     {
       "type": "header",
@@ -449,6 +546,15 @@
       "label": "Short line (optional)"
     },
     {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Own photo",
+      "info": "Blank: the product's photo.",
+      "show_if": {
+        "show_image": true
+      }
+    },
+    {
       "type": "text",
       "id": "badge_7",
       "label": "Badge (optional)"
@@ -457,6 +563,12 @@
       "type": "textarea",
       "id": "info_7",
       "label": "Details (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Page link (optional)",
+      "info": "E.g. the product's page or your care guide. Blank: no link."
     },
     {
       "type": "header",
@@ -478,6 +590,15 @@
       "label": "Short line (optional)"
     },
     {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Own photo",
+      "info": "Blank: the product's photo.",
+      "show_if": {
+        "show_image": true
+      }
+    },
+    {
       "type": "text",
       "id": "badge_8",
       "label": "Badge (optional)"
@@ -486,6 +607,12 @@
       "type": "textarea",
       "id": "info_8",
       "label": "Details (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Page link (optional)",
+      "info": "E.g. the product's page or your care guide. Blank: no link."
     },
     {
       "type": "header",
@@ -507,6 +634,15 @@
       "label": "Short line (optional)"
     },
     {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Own photo",
+      "info": "Blank: the product's photo.",
+      "show_if": {
+        "show_image": true
+      }
+    },
+    {
       "type": "text",
       "id": "badge_9",
       "label": "Badge (optional)"
@@ -515,6 +651,12 @@
       "type": "textarea",
       "id": "info_9",
       "label": "Details (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Page link (optional)",
+      "info": "E.g. the product's page or your care guide. Blank: no link."
     },
     {
       "type": "header",
@@ -536,6 +678,15 @@
       "label": "Short line (optional)"
     },
     {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Own photo",
+      "info": "Blank: the product's photo.",
+      "show_if": {
+        "show_image": true
+      }
+    },
+    {
       "type": "text",
       "id": "badge_10",
       "label": "Badge (optional)"
@@ -544,6 +695,12 @@
       "type": "textarea",
       "id": "info_10",
       "label": "Details (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Page link (optional)",
+      "info": "E.g. the product's page or your care guide. Blank: no link."
     },
     {
       "type": "header",
@@ -565,6 +722,15 @@
       "label": "Short line (optional)"
     },
     {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Own photo",
+      "info": "Blank: the product's photo.",
+      "show_if": {
+        "show_image": true
+      }
+    },
+    {
       "type": "text",
       "id": "badge_11",
       "label": "Badge (optional)"
@@ -573,6 +739,12 @@
       "type": "textarea",
       "id": "info_11",
       "label": "Details (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Page link (optional)",
+      "info": "E.g. the product's page or your care guide. Blank: no link."
     },
     {
       "type": "header",
@@ -594,6 +766,15 @@
       "label": "Short line (optional)"
     },
     {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Own photo",
+      "info": "Blank: the product's photo.",
+      "show_if": {
+        "show_image": true
+      }
+    },
+    {
       "type": "text",
       "id": "badge_12",
       "label": "Badge (optional)"
@@ -602,6 +783,12 @@
       "type": "textarea",
       "id": "info_12",
       "label": "Details (optional)"
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Page link (optional)",
+      "info": "E.g. the product's page or your care guide. Blank: no link."
     },
     {
       "type": "header",

@@ -7,7 +7,7 @@ const setup = (s) => {
   const pairs = [];
   for (let i = 1; i <= 12; i++) {
     const g = (k) => String(s[`${k}_${i}`] ?? "").trim();
-    if (g("before_image") && g("after_image")) pairs.push({ b: g("before_image"), a: g("after_image"), bl: g("before_label"), al: g("after_label"), c: g("caption"), m: g("marker") });
+    if (g("before_image") && g("after_image")) pairs.push({ b: g("before_image"), a: g("after_image"), bl: g("before_label"), al: g("after_label"), c: g("caption"), m: g("marker"), ba: g("before_alt"), aa: g("after_alt"), u: g("link"), ul: g("link_label") });
   }
   return {
     pairs,
@@ -33,13 +33,13 @@ function html({ s, ctx }, PS) {
   const img = (u, k, alt) => `<img class="ps-ba__img ps-ba__img--${k}" src="${esc(PS.sized(u, 1200))}" alt="${esc(alt)}" width="1000" height="1250" loading="lazy" draggable="false">`;
   const label = (t, k) => (s.labels !== false && t ? `<span class="ps-ba__label ps-ba__label--${k}${covered(k, start) ? " is-off" : ""}" aria-hidden="true">${esc(t)}</span>` : "");
   const arrows = vert ? "M8 9.5 12 5.5l4 4M8 14.5l4 4 4-4" : "M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4";
-  const fig = (p, i) => `<figure class="ps-ba__pair"><div class="ps-ba__stage" style="--ps-ba-pos:${start}%">${img(p.a, "after", p.al)}<div class="ps-ba__before">${img(p.b, "before", p.bl)}</div>${label(
+  const fig = (p, i) => `<figure class="ps-ba__pair"><div class="ps-ba__stage" style="--ps-ba-pos:${start}%">${img(p.a, "after", p.aa || p.al)}<div class="ps-ba__before">${img(p.b, "before", p.ba || p.bl)}</div>${label(
     p.bl,
     "before",
   )}${label(p.al, "after")}<div class="ps-ba__handle" role="slider" tabindex="0" aria-orientation="${vert ? "vertical" : "horizontal"}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(start)}" aria-label="${esc(
     `${p.bl || "Before"} / ${p.al || "After"}${n > 1 ? ` (${i + 1}/${n})` : ""}`,
   )}"><span class="ps-ba__line"></span><span class="ps-ba__knob"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${arrows}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>${
-    p.c ? `<figcaption class="ps-ba__caption"${p.m ? ` data-m="${esc(p.m)}"` : ""}>${esc(p.c)}</figcaption>` : ""
+    p.c || p.u ? `<figcaption class="ps-ba__caption"${p.m ? ` data-m="${esc(p.m)}"` : ""}>${PS.linked(esc(p.c), p.c && !p.ul && p.u)}${p.u && (p.ul || !p.c) ? `<a class="ps-ba__more" href="${esc(p.u)}">${esc(p.ul || "See more")}</a>` : ""}</figcaption>` : ""
   }</figure>`;
   const text = hasText
     ? `<div class="ps-ba__intro">${s.heading ? `<h2 class="ps-ba__heading ps-heading">${esc(s.heading)}</h2>` : ""}${s.text ? `<p class="ps-ba__text">${esc(s.text)}</p>` : ""}${

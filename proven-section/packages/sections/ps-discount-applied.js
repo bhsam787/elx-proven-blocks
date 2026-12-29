@@ -4,7 +4,7 @@
 (window.PSQ = window.PSQ || []).push([
   "discount-applied",
   {
-    interact: false, // only the close button, also when it sits in the toast
+    interact: false, // only the link and the close button, also when they sit in the toast
     cls: () => "ps-dsc",
     html: () => "", // the code is in the page's URL or cookie
     mount(el, data, PS) {
@@ -70,6 +70,7 @@
             code,
             offer: listed ? offers[code] : s.fallback_offer || "your discount applies",
           }).replace(PS.esc(code), (text) => `<b class="ps-dsc__code">${text}</b>`);
+      const link = !hiddenNote && PS.has(s.link_label) && PS.has(s.link_url) ? ` <a class="ps-dsc__link" href="${PS.esc(s.link_url)}">${PS.esc(s.link_label)}</a>` : "";
       const TAG = '<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>';
       const name = s.icon || "tag";
       const svg = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
@@ -80,13 +81,14 @@
       if (toast) el.classList.add("ps-dsc--toast");
       target.innerHTML = `<div class="ps-dsc__bar${fresh || instant ? " is-new" : ""}" role="status">
   ${icon ? `<span class="ps-dsc__icon" aria-hidden="true">${icon}</span>` : ""}
-  <p class="ps-dsc__text">${message}</p>
+  <p class="ps-dsc__text">${message}${link}</p>
   <button type="button" class="ps-dsc__x" aria-label="${PS.esc(s.close_label || "Close")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
       const bar = target.querySelector(".ps-dsc__bar");
       const close = () => {
         bar.classList.add("is-closing");
         setTimeout(() => (target === el ? (el.hidden = true) : target.remove()), 220);
       };
+      if (!instant) target.querySelector(".ps-dsc__link")?.addEventListener("click", () => PS.track(data, "interact"));
       target.querySelector(".ps-dsc__x").addEventListener("click", () => {
         if (!instant) {
           PS.track(data, "interact");

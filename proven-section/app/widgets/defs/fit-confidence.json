@@ -325,6 +325,21 @@
       }
     },
     {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link text (optional)",
+      "info": "E.g. “See the size guide”. Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link",
+      "show_if": {
+        "link_label": "$set"
+      },
+      "info": "The link shows once it has an address."
+    },
+    {
       "type": "header",
       "content": "Style"
     },

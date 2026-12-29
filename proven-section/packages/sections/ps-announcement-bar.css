@@ -292,3 +292,20 @@
     display: none;
   }
 }
+/* Link text after a message: only it is underlined. */
+.ps-bar .ps-bar__cta {
+  flex: none;
+  max-width: 45%;
+  font-weight: 700;
+}
+.ps-bar .ps-bar__msg a:has(.ps-bar__cta) span:not(.ps-bar__cta) {
+  text-decoration: none;
+}
+.ps-bar.ps-bar--badge .ps-bar__msg .ps-bar__cta {
+  padding-left: 0;
+}
+/* A message without an icon in the floating pill. */
+.ps-bar.ps-bar--float .ps-bar__msg:not(:has(.ps-icon)),
+.ps-bar.ps-bar--float.ps-bar--inline .ps-bar__msg:first-child:not(:has(.ps-icon)) {
+  padding-left: 12px;
+}

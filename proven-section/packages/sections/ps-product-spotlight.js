@@ -15,23 +15,24 @@ const sized = (u, w) => {
 function card({ s }, PS, x, first = {}) {
   const esc = PS.esc;
   const title = s.title || (x || first).title || "\u00a0";
-  const { images = [], desc = "", url = "" } = x || first;
+  const { images = [], desc = "" } = x || first, url = s.details_link || (x || first).url || "", own = String(s.text || "").trim();
   const highlights = String(s.highlights || "").split("\n").map((h) => h.trim()).filter(Boolean).slice(0, 6);
   const photo = x
     ? images.length ? `<img class="ps-spot__image" src="${esc(sized(images[0], 1000))}" alt="${esc(title)}" width="800" height="800">` : ""
+    : s.image ? `<img class="ps-spot__image" src="${esc(PS.sized(s.image, 1000))}" alt="${esc(title)}" width="800" height="800">`
     : first.photo ? `<img class="ps-spot__image" ${first.photo} alt="${esc(title)}" width="800" height="800">` : `<span class="ps-spot__image" style="display:block${s.image_ratio === "natural" ? ";aspect-ratio:1" : ""}"></span>`;
   const thumbs = x
     ? images.length > 1 && images.slice(0, 6).map((u, i) => `<button type="button" class="ps-spot__thumb${i ? "" : " is-on"}" data-img="${i}" aria-label="${esc(title)} ${i + 1}"${i ? "" : ' aria-current="true"'}><img src="${esc(sized(u, 200))}" alt="" width="80" height="80" loading="lazy"></button>`).join("")
-    : `<span class="ps-spot__thumb" style="height:64px;${first.thumbs || ""}"></span>`;
+    : `<span class="ps-spot__thumb" style="height:64px;${(!s.image && first.thumbs) || ""}"></span>`;
   const options = x
     ? x.options
     : first.options ?? `<div class="ps-spot__option"><span class="ps-spot__label">&nbsp;</span>${s.option_style === "dropdown" ? '<span class="ps-spot__select"></span>' : '<div class="ps-spot__values"><span class="ps-spot__value"><span></span></span></div>'}</div>`;
-  const text = x || (first.title && s.show_description) ? desc : s.show_description ? "\u00a0\n\u00a0\n\u00a0" : "";
+  const text = own ? "" : x || (first.title && s.show_description) ? desc : s.show_description ? "\u00a0\n\u00a0\n\u00a0" : "";
   return `<div class="ps-spot__card ps-spot--${s.card_style || "soft"} ps-spot--${s.image_side === "right" ? "right" : "left"} ps-spot--${s.image_ratio || "square"}${s.align === "top" ? " ps-spot--top" : ""}"${x ? "" : ' inert aria-busy="true"'}>
 <div class="ps-spot__gallery"><div class="ps-spot__media">${photo}${s.badge ? `<span class="ps-spot__badge">${esc(s.badge)}</span>` : ""}</div>${s.show_thumbs !== false && thumbs ? `<div class="ps-spot__thumbs">${thumbs}</div>` : ""}</div>
 <div class="ps-spot__info">${s.eyebrow ? `<p class="ps-spot__eyebrow">${esc(s.eyebrow)}</p>` : ""}<h2 class="ps-spot__title ps-heading">${esc(title)}</h2><p class="ps-spot__price" aria-live="polite">${x ? x.price : `<span class="ps-spot__now">${first.price || "&nbsp;"}</span>`}</p>${
     text ? `<p class="ps-spot__desc ps-muted"${x || first.title ? "" : ' style="white-space:pre"'}>${esc(text.length > 220 ? `${text.slice(0, 217).replace(/\s\S*$/, "")}…` : text)}</p>` : ""
-  }${highlights.length ? `<ul class="ps-spot__highlights">${highlights.map((h) => `<li class="ps-spot__highlight">${esc(h)}</li>`).join("")}</ul>` : ""}<div class="ps-spot__options"${x ? "" : ' style="visibility:hidden"'}>${options}</div><div class="ps-spot__buy">${
+  }${own ? `<p class="ps-spot__desc ps-muted" style="white-space:pre-line">${esc(own)}</p>` : ""}${highlights.length ? `<ul class="ps-spot__highlights">${highlights.map((h) => `<li class="ps-spot__highlight">${esc(h)}</li>`).join("")}</ul>` : ""}<div class="ps-spot__options"${x ? "" : ' style="visibility:hidden"'}>${options}</div><div class="ps-spot__buy">${
     s.show_quantity !== false
       ? `<div class="ps-spot__qty"><button type="button" data-q="-1" aria-label="−1">−</button><input type="number" min="1" value="1" aria-label="Quantity" inputmode="numeric"><button type="button" data-q="1" aria-label="+1">+</button></div>`
       : ""
@@ -62,6 +63,7 @@ async function fill(el, data, PS) {
   const src = (x) => (typeof x === "string" ? x : x?.src || x?.url || "");
   const images = [...new Set((p.images || []).map(src).filter(Boolean))];
   if (!images.length && p.featured_image) images.push(src(p.featured_image));
+  if (s.image) images.unshift(s.image);
   // The same photo comes as //cdn… (product) and https://cdn… (variant).
   const key = (u) => u.replace(/^https?:|\?.*$/g, "");
   let v = p.variants.find((x) => x.available) || p.variants[0];

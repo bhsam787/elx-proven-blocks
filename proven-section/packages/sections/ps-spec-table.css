@@ -374,3 +374,10 @@
     max-width: none;
   }
 }
+/* A value with a link looks like one. */
+.ps .ps-spec__value .ps-link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}

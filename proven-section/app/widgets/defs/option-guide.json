@@ -125,6 +125,21 @@
       "default": "Most popular"
     },
     {
+      "type": "text",
+      "id": "guide_label",
+      "label": "Link to a full guide: text (optional)",
+      "info": "E.g. “Read the full size guide”. Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "guide_link",
+      "label": "Link to a full guide",
+      "show_if": {
+        "guide_label": "$set"
+      },
+      "info": "The link shows once it has an address."
+    },
+    {
       "type": "header",
       "content": "Style"
     },

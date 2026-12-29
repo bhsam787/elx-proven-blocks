@@ -137,7 +137,10 @@
     {
       "type": "select",
       "id": "link_icon",
-      "show_if": {"link_label": "$set", "link_url": "$set"},
+      "show_if": {
+        "link_label": "$set",
+        "link_url": "$set"
+      },
       "label": "Link icon",
       "options": [
         {
@@ -212,6 +215,18 @@
       "info": "A small round photo. Leave blank to show the first letter of the name."
     },
     {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Photo in the review (optional)",
+      "info": "For example the customer's photo of the product."
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "The name and the photo open this page: the full review or the product."
+    },
+    {
       "type": "range",
       "id": "stars_1",
       "label": "Stars",
@@ -219,6 +234,15 @@
       "max": 5,
       "step": 1,
       "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "verified_1",
+      "label": "Show the “Verified buyer” badge on this review",
+      "default": true,
+      "show_if": {
+        "show_verified": true
+      }
     },
     {
       "type": "header",
@@ -249,6 +273,18 @@
       "info": "A small round photo. Leave blank to show the first letter of the name."
     },
     {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Photo in the review (optional)",
+      "info": "For example the customer's photo of the product."
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "The name and the photo open this page: the full review or the product."
+    },
+    {
       "type": "range",
       "id": "stars_2",
       "label": "Stars",
@@ -256,6 +292,15 @@
       "max": 5,
       "step": 1,
       "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "verified_2",
+      "label": "Show the “Verified buyer” badge on this review",
+      "default": true,
+      "show_if": {
+        "show_verified": true
+      }
     },
     {
       "type": "header",
@@ -286,6 +331,18 @@
       "info": "A small round photo. Leave blank to show the first letter of the name."
     },
     {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Photo in the review (optional)",
+      "info": "For example the customer's photo of the product."
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "The name and the photo open this page: the full review or the product."
+    },
+    {
       "type": "range",
       "id": "stars_3",
       "label": "Stars",
@@ -293,6 +350,15 @@
       "max": 5,
       "step": 1,
       "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "verified_3",
+      "label": "Show the “Verified buyer” badge on this review",
+      "default": true,
+      "show_if": {
+        "show_verified": true
+      }
     },
     {
       "type": "header",
@@ -320,6 +386,18 @@
       "info": "A small round photo. Leave blank to show the first letter of the name."
     },
     {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Photo in the review (optional)",
+      "info": "For example the customer's photo of the product."
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "The name and the photo open this page: the full review or the product."
+    },
+    {
       "type": "range",
       "id": "stars_4",
       "label": "Stars",
@@ -327,6 +405,15 @@
       "max": 5,
       "step": 1,
       "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "verified_4",
+      "label": "Show the “Verified buyer” badge on this review",
+      "default": true,
+      "show_if": {
+        "show_verified": true
+      }
     },
     {
       "type": "header",
@@ -354,6 +441,18 @@
       "info": "A small round photo. Leave blank to show the first letter of the name."
     },
     {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Photo in the review (optional)",
+      "info": "For example the customer's photo of the product."
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "The name and the photo open this page: the full review or the product."
+    },
+    {
       "type": "range",
       "id": "stars_5",
       "label": "Stars",
@@ -361,6 +460,15 @@
       "max": 5,
       "step": 1,
       "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "verified_5",
+      "label": "Show the “Verified buyer” badge on this review",
+      "default": true,
+      "show_if": {
+        "show_verified": true
+      }
     },
     {
       "type": "header",
@@ -388,6 +496,18 @@
       "info": "A small round photo. Leave blank to show the first letter of the name."
     },
     {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Photo in the review (optional)",
+      "info": "For example the customer's photo of the product."
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "The name and the photo open this page: the full review or the product."
+    },
+    {
       "type": "range",
       "id": "stars_6",
       "label": "Stars",
@@ -395,6 +515,15 @@
       "max": 5,
       "step": 1,
       "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "verified_6",
+      "label": "Show the “Verified buyer” badge on this review",
+      "default": true,
+      "show_if": {
+        "show_verified": true
+      }
     },
     {
       "type": "header",
@@ -422,6 +551,18 @@
       "info": "A small round photo. Leave blank to show the first letter of the name."
     },
     {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Photo in the review (optional)",
+      "info": "For example the customer's photo of the product."
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "The name and the photo open this page: the full review or the product."
+    },
+    {
       "type": "range",
       "id": "stars_7",
       "label": "Stars",
@@ -429,6 +570,15 @@
       "max": 5,
       "step": 1,
       "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "verified_7",
+      "label": "Show the “Verified buyer” badge on this review",
+      "default": true,
+      "show_if": {
+        "show_verified": true
+      }
     },
     {
       "type": "header",
@@ -456,6 +606,18 @@
       "info": "A small round photo. Leave blank to show the first letter of the name."
     },
     {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Photo in the review (optional)",
+      "info": "For example the customer's photo of the product."
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "The name and the photo open this page: the full review or the product."
+    },
+    {
       "type": "range",
       "id": "stars_8",
       "label": "Stars",
@@ -463,6 +625,15 @@
       "max": 5,
       "step": 1,
       "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "verified_8",
+      "label": "Show the “Verified buyer” badge on this review",
+      "default": true,
+      "show_if": {
+        "show_verified": true
+      }
     },
     {
       "type": "header",
@@ -490,6 +661,18 @@
       "info": "A small round photo. Leave blank to show the first letter of the name."
     },
     {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Photo in the review (optional)",
+      "info": "For example the customer's photo of the product."
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "The name and the photo open this page: the full review or the product."
+    },
+    {
       "type": "range",
       "id": "stars_9",
       "label": "Stars",
@@ -497,6 +680,15 @@
       "max": 5,
       "step": 1,
       "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "verified_9",
+      "label": "Show the “Verified buyer” badge on this review",
+      "default": true,
+      "show_if": {
+        "show_verified": true
+      }
     },
     {
       "type": "header",
@@ -524,6 +716,18 @@
       "info": "A small round photo. Leave blank to show the first letter of the name."
     },
     {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Photo in the review (optional)",
+      "info": "For example the customer's photo of the product."
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "The name and the photo open this page: the full review or the product."
+    },
+    {
       "type": "range",
       "id": "stars_10",
       "label": "Stars",
@@ -531,6 +735,15 @@
       "max": 5,
       "step": 1,
       "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "verified_10",
+      "label": "Show the “Verified buyer” badge on this review",
+      "default": true,
+      "show_if": {
+        "show_verified": true
+      }
     },
     {
       "type": "header",
@@ -558,6 +771,18 @@
       "info": "A small round photo. Leave blank to show the first letter of the name."
     },
     {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Photo in the review (optional)",
+      "info": "For example the customer's photo of the product."
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "The name and the photo open this page: the full review or the product."
+    },
+    {
       "type": "range",
       "id": "stars_11",
       "label": "Stars",
@@ -565,6 +790,15 @@
       "max": 5,
       "step": 1,
       "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "verified_11",
+      "label": "Show the “Verified buyer” badge on this review",
+      "default": true,
+      "show_if": {
+        "show_verified": true
+      }
     },
     {
       "type": "header",
@@ -592,6 +826,18 @@
       "info": "A small round photo. Leave blank to show the first letter of the name."
     },
     {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Photo in the review (optional)",
+      "info": "For example the customer's photo of the product."
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "The name and the photo open this page: the full review or the product."
+    },
+    {
       "type": "range",
       "id": "stars_12",
       "label": "Stars",
@@ -599,6 +845,15 @@
       "max": 5,
       "step": 1,
       "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "verified_12",
+      "label": "Show the “Verified buyer” badge on this review",
+      "default": true,
+      "show_if": {
+        "show_verified": true
+      }
     },
     {
       "type": "header",

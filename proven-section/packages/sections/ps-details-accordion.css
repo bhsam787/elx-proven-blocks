@@ -325,3 +325,15 @@
     transition: none;
   }
 }
+/* A row's own photo and link. */
+.ps-acc__img {
+  width: auto;
+  max-width: min(100%, 520px);
+  height: auto;
+  border-radius: calc(var(--ps-radius) * 0.75);
+}
+.ps-acc__link {
+  color: var(--ps-accent);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}

@@ -29,6 +29,13 @@
   grid-template-columns: repeat(var(--ps-cols, 4), minmax(0, 1fr));
   gap: 16px;
 }
+/* The store's own collections can be fewer than the columns. */
+.ps-cats__list:has(> :nth-child(3):last-child) {
+  --ps-cols: 3;
+}
+.ps-cats__list:has(> :nth-child(2):last-child) {
+  --ps-cols: 2;
+}
 .ps-cats__card {
   position: relative;
   display: flex;
@@ -625,5 +632,17 @@
   .ps-cats--panels.ps-cats .ps-cats__card::after,
   .ps-cats--index.ps-cats :is(.ps-cats__title, .ps-cats__go) {
     transition: none;
+  }
+}
+/* A last row that isn't full stands in the middle. */
+@container (min-width: 750px) {
+  .ps-cats--classic .ps-cats__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .ps-cats--classic .ps-cats__item {
+    flex: 0 0 calc((100% - (var(--ps-cols) - 1) * 16px) / var(--ps-cols) - 0.02px);
+    min-width: 0;
   }
 }

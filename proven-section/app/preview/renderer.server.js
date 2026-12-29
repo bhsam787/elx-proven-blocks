@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { Liquid, RenderTag } from "liquidjs";
 import { homeSpot, isDocked, ownPage, productSpot } from "../sections/spots.js";
 import { assetFile, defsDirs, EXTENSION_DIR, findFile, readAsset, snippetDirs } from "./files.server.js";
+import { usesPlaceholders } from "./placeholders.js";
 import { rootClass, withHtml } from "./prepare.server.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -399,21 +400,9 @@ export function sampleContext(overrides = {}) {
   };
 }
 
-/**
- * Media-only sections: a merchant's preview (store data) shows the sample
- * photos too while ALL their media slots are blank (right after "Add to my
- * store"), so every option shows its effect. Once they add one photo or
- * video, only theirs show. Previews only: never saved, never on the storefront.
- */
-const MEDIA_ONLY = new Set(["bento-gallery", "before-after", "video-reels", "customer-photos"]);
-const MEDIA_KEY = /^(image|poster|video|before_image|after_image)_\d+$/;
-
-function withSampleMedia(handle, settings, context) {
-  if (!SAMPLE_MEDIA[handle]) return settings;
-  if (!context.isSample) {
-    const empty = MEDIA_ONLY.has(handle) && !Object.entries(settings).some(([key, value]) => MEDIA_KEY.test(key) && String(value ?? "").trim());
-    if (!empty) return settings;
-  }
+/** Sample photos: always for the sample store, else as placeholders (placeholders.js). */
+function withSampleMedia(handle, settings, context, placeholders) {
+  if (!SAMPLE_MEDIA[handle] || !(context.isSample || placeholders)) return settings;
   const filled = { ...settings };
   for (const [key, file] of Object.entries(SAMPLE_MEDIA[handle])) {
     if (filled[key]) continue;
@@ -429,7 +418,19 @@ function withSampleMedia(handle, settings, context) {
  * fields that start blank because only the merchant knows the real value
  * (e.g. their average rating). Never used for a merchant's own section.
  */
+const SAMPLE_CUSTOMERS = [
+  ["Anna K.", "So soft, I wear it almost every day."],
+  ["Jonas M.", "Fits true to size and still looks new after many washes."],
+  ["Sofia R.", "Warm without being bulky. Ordered a second colour."],
+  ["Lukas B.", "Great quality for the price."],
+];
 const SAMPLE_TEXT = {
+  "customer-photos": Object.fromEntries(
+    [1, 2, 3, 4, 5, 6].flatMap((n) => {
+      const [name, quote] = SAMPLE_CUSTOMERS[(n - 1) % 4];
+      return [[`name_${n}`, name], [`quote_${n}`, quote], [`stars_${n}`, 5]];
+    }),
+  ),
   "review-highlights": { rating: "4.8" },
   "store-rating": { score: "4.8" },
   // The sample store sells merino basics: its copy matches the demo photos. Real
@@ -474,9 +475,10 @@ const SAMPLE_TEXT = {
   },
 };
 /** Sample values fill a field that is blank or still at its default (sample store only). */
-function withSampleText(handle, settings, context, defaults = {}) {
+function withSampleText(handle, settings, context, defaults, placeholders) {
   const sample = SAMPLE_TEXT[handle];
-  if (!sample || !context.isSample) return settings;
+  // Placeholder customer photos come with sample names and quotes.
+  if (!sample || !(context.isSample || (placeholders && handle === "customer-photos"))) return settings;
   const filled = { ...settings };
   for (const [key, value] of Object.entries(sample)) {
     const now = String(filled[key] ?? "").trim();
@@ -491,13 +493,15 @@ async function renderBlockHtml(handle, { settings = {}, context = sampleContext(
   const defaults = defaultSettings(defs);
   currentCurrency = context.shop?.currency ?? "EUR";
   const code = "PREVIEW";
-  const s = withSampleText(handle, withSampleMedia(handle, { ...defaults, ...settings }, context), context, defaults);
+  const given = { ...defaults, ...settings };
+  const placeholders = !context.isSample && usesPlaceholders(handle, given, defs.settings ?? defs);
+  const s = withSampleText(handle, withSampleMedia(handle, given, context, placeholders), context, defaults, placeholders);
   // What the storefront reads from the section's metafield.
   const app = { metafields: { proven: { [`w_${code}`]: { value: { ...withHtml(handle, { s }), type: handle, css } } } } };
   const block = { id: `preview-${handle}`, type: "proven-section", shopify_attributes: "", settings: { widget_id: code } };
   // Liquid's `collections[handle]` (picked collections are stored as handles): the list
   // also answers by handle, like Shopify's global collections object.
-  const collections = [...(context.collections ?? [])];
+  const collections = [...((placeholders && handle === "category-cards" ? sampleContext() : context).collections ?? [])];
   for (const collection of collections) if (collection?.handle && !(collection.handle in collections)) collections[collection.handle] = collection;
   // `all_products[handle]`: picked products (read from the store), the page product and the recommendations.
   const all_products = {};

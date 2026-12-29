@@ -417,3 +417,37 @@
     padding-inline: 6px;
   }
 }
+/* The link under everything (e.g. the size guide). */
+.ps .ps-fit__link {
+  grid-column: 1 / -1;
+  order: 5;
+  justify-self: start;
+  color: var(--ps-accent);
+  font-size: 0.86em;
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+.ps-fit--gauge .ps-fit__box > .ps-fit__link {
+  justify-self: center;
+}
+.ps-fit--dots .ps-fit__stat:has(+ .ps-fit__link) {
+  grid-column: 1 / -1;
+}
+.ps-fit--split .ps-fit__box > .ps-fit__link {
+  grid-area: 5 / 2;
+  padding-bottom: 8px;
+}
+@container ps-fit (min-width: 600px) {
+  .ps-fit--split .ps-fit__box:has(> .ps-fit__link)::before {
+    grid-area: 1 / 1 / 6 / 2;
+  }
+  .ps-fit--split .ps-fit__box:has(> .ps-fit__link) .ps-fit__verdict {
+    grid-area: 2 / 1 / 6 / 2;
+  }
+}
+@container ps-fit (max-width: 599px) {
+  .ps-fit--split .ps-fit__box > .ps-fit__link {
+    grid-area: auto / 1 / auto / 3;
+    padding-inline: 6px;
+  }
+}

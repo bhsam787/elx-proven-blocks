@@ -27,7 +27,7 @@ export const WIDGET_DEFS: Record<string, WidgetDef> = Object.fromEntries(
     def,
   ]),
 );
-for (const [type, def] of Object.entries(WIDGET_DEFS)) registerDefs(type, def.settings);
+for (const [type, def] of Object.entries(WIDGET_DEFS)) registerDefs(type, def.settings, true);
 
 /** Only known settings, with defaults for anything missing. */
 export function cleanSettings(type: string, input: Settings): Settings {

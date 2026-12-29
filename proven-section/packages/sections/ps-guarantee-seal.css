@@ -328,3 +328,27 @@
     white-space: normal;
   }
 }
+/* The merchant's own seal image instead of the drawn seal. */
+.ps-guarantee__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ps-guarantee.ps-guarantee .ps-guarantee__seal.is-photo {
+  background: none;
+  border-radius: 0;
+}
+.ps-guarantee .ps-guarantee__seal.is-photo::before,
+.ps-guarantee .ps-guarantee__seal.is-photo::after {
+  content: none;
+}
+.ps-guarantee.ps-guarantee--certificate .ps-guarantee__seal.is-photo {
+  margin-bottom: 0;
+}
+.ps-guarantee.ps-guarantee--panel .ps-guarantee__seal.is-photo {
+  width: 124px;
+  padding: 16px 0 16px 16px;
+}
+.ps-guarantee--panel .is-photo .ps-guarantee__photo {
+  max-height: 108px;
+}

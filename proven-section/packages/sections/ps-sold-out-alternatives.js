@@ -85,9 +85,9 @@
       const was = item.compare > item.price ? `<s class="ps-muted">${PS.esc(PS.money(item.compare, ctx))}</s>` : "";
       return `<li class="ps-alt__item"><a class="ps-alt__media" href="${PS.esc(item.url)}" tabindex="-1" aria-hidden="true">${
         item.image ? `<img src="${PS.esc(item.image)}" alt="" width="120" height="120" loading="lazy">` : ""
-      }</a><span class="ps-alt__info"><a class="ps-alt__title" href="${PS.esc(item.url)}">${PS.esc(item.title)}</a><span class="ps-alt__price"><strong>${PS.esc(
-        PS.money(item.price, ctx),
-      )}</strong>${was}</span><span class="ps-alt__stock">${PS.esc(s.stock_label || "In stock")}</span></span>${add}</li>`;
+      }</a><span class="ps-alt__info"><a class="ps-alt__title" href="${PS.esc(item.url)}">${PS.esc(item.title)}</a>${s.show_price === false ? "" : `<span class="ps-alt__price"><strong>${PS.esc(PS.money(item.price, ctx))}</strong>${was}</span>`}${
+        s.show_stock === false ? "" : `<span class="ps-alt__stock">${PS.esc(s.stock_label || "In stock")}</span>`
+      }</span>${add}</li>`;
     }
 
     let run = 0;
@@ -139,7 +139,7 @@
         s.heading,
       )}</p>${s.text ? `<p class="ps-alt__text ps-muted">${PS.esc(s.text)}</p>` : ""}</div></div>${chips}${
         items.length ? `<ul class="ps-alt__list" role="list">${items.join("")}</ul>` : ""
-      }<p class="ps-visually-hidden" aria-live="polite"></p></div>`;
+      }${s.more_label && s.more_link ? `<a class="ps-alt__more" href="${PS.esc(s.more_link)}">${PS.esc(s.more_label)}</a>` : ""}<p class="ps-visually-hidden" aria-live="polite"></p></div>`;
     }
 
     el.addEventListener("click", async (event) => {

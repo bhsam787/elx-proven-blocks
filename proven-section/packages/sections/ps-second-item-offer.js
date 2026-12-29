@@ -56,7 +56,7 @@
           };
           el.innerHTML = box(`${badge}<div class="ps-duo__copy">${s.eyebrow ? `<p class="ps-duo__eyebrow">${PS.esc(s.eyebrow)}</p>` : ""}<p class="ps-duo__title ps-heading">${fill(s.headline, { value: PS.esc(valueText) })}</p>${
             s.price_line ? `<p class="ps-duo__price">${fill(s.price_line, vals)}</p>` : ""
-          }${s.note ? `<p class="ps-duo__note">${PS.esc(s.note)}</p>` : ""}</div>${
+          }${s.note ? `<p class="ps-duo__note">${PS.linked(PS.esc(s.note), s.note_link, "ps-duo__link")}</p>` : ""}</div>${
             s.show_button && s.button_label ? `<button type="button" class="ps-duo__btn">${PS.esc(s.button_label)}</button>` : ""
           }<p class="ps-duo__error" role="alert"></p>`);
           const button = el.querySelector(".ps-duo__btn");
@@ -122,7 +122,7 @@
                 title: PS.esc(item.product_title || item.title),
               })}</p><button type="button" class="ps-duo__more" data-key="${PS.esc(item.key)}">${PS.esc(s.cart_button || "+1")}</button></li>`,
           )
-          .join("")}</ul>${s.note ? `<p class="ps-duo__note">${PS.esc(s.note)}</p>` : ""}<p class="ps-duo__error" role="alert"></p></div>`);
+          .join("")}</ul>${s.note ? `<p class="ps-duo__note">${PS.linked(PS.esc(s.note), s.note_link, "ps-duo__link")}</p>` : ""}<p class="ps-duo__error" role="alert"></p></div>`);
         el.querySelectorAll(".ps-duo__more").forEach((button) =>
           button.addEventListener("click", async () => {
             if (button.getAttribute("aria-busy")) return;

@@ -43,6 +43,21 @@
       "info": "Write {timer} in the text to show the countdown inline instead of as boxes."
     },
     {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text",
+      "info": "E.g. “Shop the sale”. Blank: no button. It goes away when the sale ends."
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Where the button goes. Blank: no button.",
+      "show_if": {
+        "button_label": "$set"
+      }
+    },
+    {
       "type": "select",
       "id": "icon",
       "label": "Icon",

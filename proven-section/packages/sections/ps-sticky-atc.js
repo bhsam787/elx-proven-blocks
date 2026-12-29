@@ -63,7 +63,8 @@
       const id = variantIdOf(mainButton()?.form || target?.form);
       const variant = variants.find((item) => item.id === id) || variants[0];
       if (!variant) return;
-      el.querySelector("[data-ps-sticky-price]").textContent = PS.money(variant.price, ctx);
+      const now = el.querySelector("[data-ps-sticky-price]");
+      if (now) now.textContent = PS.money(variant.price, ctx);
       const compare = el.querySelector("[data-ps-sticky-compare]");
       if (compare) {
         compare.hidden = !reduced(variant);
@@ -119,7 +120,7 @@
   (window.PSQ = window.PSQ || []).push([
     "sticky-atc",
     {
-      cls: ({ s }, PS) => `ps-sticky ps-sticky--desk-${s.desktop_position} ps-sticky--${PS.or(s.look, "classic")}${s.button_arrow === false ? " ps-sticky--noarr" : ""}`,
+      cls: ({ s }, PS) => `ps-sticky ps-sticky--desk-${s.desktop_position} ps-sticky--${PS.or(s.look, "classic")}${s.button_arrow === false ? " ps-sticky--noarr" : ""}${s.show_price === false ? " ps-sticky--noprice" : ""}`,
       style: ({ s }, PS) => PS.style({ ...s, margin_top: null, margin_bottom: null }),
       attrs: ({ s }, PS) => ({ "data-theme-bar": PS.or(s.theme_bar, "auto"), "data-sold-out": s.sold_out_label ?? "", "data-label": s.button_label ?? "" }),
       html({ s, ctx }, PS) {
@@ -130,10 +131,10 @@
         return `<div class="ps-sticky__bar ps-surface${s.show_border ? " ps-surface--bordered" : ""}" role="region" aria-label="${PS.esc(product.title)}" aria-hidden="true">
           ${s.show_image && ctx.thumb ? `<img class="ps-sticky__img" src="${PS.esc(ctx.thumb)}" width="44" height="44" alt="" loading="lazy">` : ""}
           <span class="ps-sticky__info">
-            <span class="ps-sticky__title">${PS.esc(product.title)}</span>
+            ${s.show_title === false ? "" : `<span class="ps-sticky__title">${PS.esc(product.title)}</span>`}
             <span class="ps-sticky__price">
-              <strong data-ps-sticky-price>${PS.esc(PS.money(variant.price, ctx))}</strong>
-              ${s.show_compare ? `<s class="ps-muted" data-ps-sticky-compare${reduced(variant) ? "" : " hidden"}>${compare}</s>` : ""}
+              ${s.show_price === false ? "" : `<strong data-ps-sticky-price>${PS.esc(PS.money(variant.price, ctx))}</strong>`}
+              ${s.show_compare && s.show_price !== false ? `<s class="ps-muted" data-ps-sticky-compare${reduced(variant) ? "" : " hidden"}>${compare}</s>` : ""}
               <small class="ps-muted" data-ps-sticky-variant>${ctx.only_default ? "" : PS.esc(variant.title)}</small>
             </span>
           </span>

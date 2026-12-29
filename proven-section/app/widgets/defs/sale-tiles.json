@@ -125,9 +125,25 @@
       "default": "Easy wins"
     },
     {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Photo (optional)",
+      "info": "Fills the tile behind the text. Blank: the tile colour."
+    },
+    {
       "type": "collection",
       "id": "collection_1",
-      "label": "Collection"
+      "label": "Collection",
+      "info": "Where the tile leads. Blank: all products."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_1",
+      "label": "Show the number of products on this tile",
+      "default": true,
+      "show_if": {
+        "show_counts": true
+      }
     },
     {
       "type": "url",
@@ -157,9 +173,25 @@
       "default": "Popular picks"
     },
     {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Photo (optional)",
+      "info": "Fills the tile behind the text. Blank: the tile colour."
+    },
+    {
       "type": "collection",
       "id": "collection_2",
-      "label": "Collection"
+      "label": "Collection",
+      "info": "Where the tile leads. Blank: all products."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_2",
+      "label": "Show the number of products on this tile",
+      "default": true,
+      "show_if": {
+        "show_counts": true
+      }
     },
     {
       "type": "url",
@@ -189,9 +221,25 @@
       "default": "Biggest savings"
     },
     {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Photo (optional)",
+      "info": "Fills the tile behind the text. Blank: the tile colour."
+    },
+    {
       "type": "collection",
       "id": "collection_3",
-      "label": "Collection"
+      "label": "Collection",
+      "info": "Where the tile leads. Blank: all products."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_3",
+      "label": "Show the number of products on this tile",
+      "default": true,
+      "show_if": {
+        "show_counts": true
+      }
     },
     {
       "type": "url",
@@ -221,9 +269,25 @@
       "default": "See everything"
     },
     {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Photo (optional)",
+      "info": "Fills the tile behind the text. Blank: the tile colour."
+    },
+    {
       "type": "collection",
       "id": "collection_4",
-      "label": "Collection"
+      "label": "Collection",
+      "info": "Where the tile leads. Blank: all products."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_4",
+      "label": "Show the number of products on this tile",
+      "default": true,
+      "show_if": {
+        "show_counts": true
+      }
     },
     {
       "type": "url",
@@ -251,9 +315,25 @@
       "label": "Small text"
     },
     {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Photo (optional)",
+      "info": "Fills the tile behind the text. Blank: the tile colour."
+    },
+    {
       "type": "collection",
       "id": "collection_5",
-      "label": "Collection"
+      "label": "Collection",
+      "info": "Where the tile leads. Blank: all products."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_5",
+      "label": "Show the number of products on this tile",
+      "default": true,
+      "show_if": {
+        "show_counts": true
+      }
     },
     {
       "type": "url",
@@ -281,9 +361,25 @@
       "label": "Small text"
     },
     {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Photo (optional)",
+      "info": "Fills the tile behind the text. Blank: the tile colour."
+    },
+    {
       "type": "collection",
       "id": "collection_6",
-      "label": "Collection"
+      "label": "Collection",
+      "info": "Where the tile leads. Blank: all products."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_6",
+      "label": "Show the number of products on this tile",
+      "default": true,
+      "show_if": {
+        "show_counts": true
+      }
     },
     {
       "type": "url",
@@ -311,9 +407,25 @@
       "label": "Small text"
     },
     {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Photo (optional)",
+      "info": "Fills the tile behind the text. Blank: the tile colour."
+    },
+    {
       "type": "collection",
       "id": "collection_7",
-      "label": "Collection"
+      "label": "Collection",
+      "info": "Where the tile leads. Blank: all products."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_7",
+      "label": "Show the number of products on this tile",
+      "default": true,
+      "show_if": {
+        "show_counts": true
+      }
     },
     {
       "type": "url",
@@ -341,9 +453,25 @@
       "label": "Small text"
     },
     {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Photo (optional)",
+      "info": "Fills the tile behind the text. Blank: the tile colour."
+    },
+    {
       "type": "collection",
       "id": "collection_8",
-      "label": "Collection"
+      "label": "Collection",
+      "info": "Where the tile leads. Blank: all products."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_8",
+      "label": "Show the number of products on this tile",
+      "default": true,
+      "show_if": {
+        "show_counts": true
+      }
     },
     {
       "type": "url",
@@ -371,9 +499,25 @@
       "label": "Small text"
     },
     {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Photo (optional)",
+      "info": "Fills the tile behind the text. Blank: the tile colour."
+    },
+    {
       "type": "collection",
       "id": "collection_9",
-      "label": "Collection"
+      "label": "Collection",
+      "info": "Where the tile leads. Blank: all products."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_9",
+      "label": "Show the number of products on this tile",
+      "default": true,
+      "show_if": {
+        "show_counts": true
+      }
     },
     {
       "type": "url",
@@ -401,9 +545,25 @@
       "label": "Small text"
     },
     {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Photo (optional)",
+      "info": "Fills the tile behind the text. Blank: the tile colour."
+    },
+    {
       "type": "collection",
       "id": "collection_10",
-      "label": "Collection"
+      "label": "Collection",
+      "info": "Where the tile leads. Blank: all products."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_10",
+      "label": "Show the number of products on this tile",
+      "default": true,
+      "show_if": {
+        "show_counts": true
+      }
     },
     {
       "type": "url",
@@ -431,9 +591,25 @@
       "label": "Small text"
     },
     {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Photo (optional)",
+      "info": "Fills the tile behind the text. Blank: the tile colour."
+    },
+    {
       "type": "collection",
       "id": "collection_11",
-      "label": "Collection"
+      "label": "Collection",
+      "info": "Where the tile leads. Blank: all products."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_11",
+      "label": "Show the number of products on this tile",
+      "default": true,
+      "show_if": {
+        "show_counts": true
+      }
     },
     {
       "type": "url",
@@ -461,9 +637,25 @@
       "label": "Small text"
     },
     {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Photo (optional)",
+      "info": "Fills the tile behind the text. Blank: the tile colour."
+    },
+    {
       "type": "collection",
       "id": "collection_12",
-      "label": "Collection"
+      "label": "Collection",
+      "info": "Where the tile leads. Blank: all products."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_12",
+      "label": "Show the number of products on this tile",
+      "default": true,
+      "show_if": {
+        "show_counts": true
+      }
     },
     {
       "type": "url",

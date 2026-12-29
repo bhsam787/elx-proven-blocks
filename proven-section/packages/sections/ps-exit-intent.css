@@ -651,3 +651,80 @@ html.ps-exit-lock body {
     aspect-ratio: 4 / 3;
   }
 }
+/* The merchant's photo: a band on top; on the message side in Split panel and Bottom sheet. */
+.ps-exit__photo {
+  height: clamp(130px, 26cqi, 220px);
+  margin-bottom: 20px;
+  overflow: hidden;
+  border-radius: calc(var(--ps-radius) * 0.6);
+}
+.ps-exit__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ps-exit__dialog:has(.ps-exit__photo) .ps-exit__close {
+  z-index: 1;
+  background: var(--ps-bg, #fff);
+}
+.ps-look--split .ps-exit__photo {
+  grid-column: 1;
+  grid-row: 1;
+  height: auto;
+  min-height: 190px;
+  margin-bottom: 24px;
+  position: relative;
+  border-radius: 0;
+}
+.ps-look--split .ps-exit__photo img {
+  position: absolute;
+  inset: 0;
+}
+.ps-look--sheet .ps-exit__photo {
+  grid-column: 1;
+  grid-row: 1;
+  height: 130px;
+  margin-bottom: 14px;
+}
+@container (max-width: 640px) {
+  .ps-exit__photo {
+    height: 130px;
+    margin-bottom: 16px;
+  }
+  .ps-look--split .ps-exit__photo {
+    grid-row: auto;
+    min-height: 140px;
+    margin: 0;
+  }
+  .ps-look--sheet .ps-exit__photo {
+    grid-row: auto;
+    height: 110px;
+  }
+}
+/* "See all" after the products */
+.ps-exit__all {
+  grid-column: 1 / -1;
+  align-self: center;
+  padding: 8px 4px 0;
+  text-align: center;
+}
+.ps-exit__all a {
+  color: var(--ps-accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ps-look--sheet .ps-exit__all {
+  flex: 0 0 auto;
+  max-width: 180px;
+  padding: 0 12px;
+}
+/* The photo takes the first row, so the last one doesn't mirror its height. */
+@container (min-width: 640.1px) {
+  .ps-look--split .ps-exit__dialog:has(.ps-exit__photo) {
+    grid-template-rows: minmax(190px, 1fr) repeat(4, auto) 24px;
+  }
+  .ps-look--sheet .ps-exit__dialog:has(.ps-exit__photo) {
+    grid-template-rows: repeat(5, auto) 0;
+  }
+}

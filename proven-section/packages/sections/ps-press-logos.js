@@ -51,7 +51,7 @@
           const icon = drawn
             ? `<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${drawn}</svg>`
             : PS.icon(s.badge_icon);
-          return `<p class="ps-prs__badge">${icon}<span>${esc(s.badge_text)}</span></p>`;
+          return `<p class="ps-prs__badge">${icon}<span>${PS.has(s.badge_link) ? `<a class="ps-link" href="${esc(s.badge_link)}" target="_blank" rel="noopener">${esc(s.badge_text)}</a>` : esc(s.badge_text)}</span></p>`;
         }
         const logos = logosOf(s, PS);
         if (!logos.length) return ctx.design ? '<p class="ps-prs__note">As seen on logos: add your press or TV logos in the app.</p>' : "";

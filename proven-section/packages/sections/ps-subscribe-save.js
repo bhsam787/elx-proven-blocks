@@ -146,7 +146,7 @@
         : card("once", PS.esc(s.once_title || "One-time purchase"), s.once_best, `<strong>${PS.esc(PS.money(price))}</strong>`);
       el.innerHTML = `<div class="ps-sub__box">${s.heading ? `<p class="ps-sub__heading ps-heading">${PS.esc(s.heading)}</p>` : ""}
         <div class="ps-sub__cards" role="radiogroup"${s.heading ? ` aria-label="${PS.esc(s.heading)}"` : ""}>${s.order === "once_first" ? once + sub : sub + once}</div>
-        ${mode === "once" && saved && s.once_hint ? `<p class="ps-sub__hint">${REPEAT}<span>${PS.fill(s.once_hint, { amount: PS.money(saved), saving })}</span></p>` : ""}</div>`;
+        ${mode === "once" && saved && s.once_hint ? `<p class="ps-sub__hint">${REPEAT}<span>${PS.fill(s.once_hint, { amount: PS.money(saved), saving })}</span></p>` : ""}${s.info_label && s.info_link ? `<a class="ps-sub__info" href="${PS.esc(s.info_link)}">${PS.esc(s.info_label)}</a>` : ""}</div>`;
     }
 
     el.addEventListener("change", (event) => {

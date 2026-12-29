@@ -51,6 +51,21 @@
       "info": "A short reassurance, e.g. “Free shipping and free returns”. Only promise what your shop really offers. Blank: hidden."
     },
     {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link text",
+      "info": "E.g. “View cart”. Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link",
+      "info": "Blank: the cart page.",
+      "show_if": {
+        "link_label": "$set"
+      }
+    },
+    {
       "type": "select",
       "id": "animation",
       "label": "Animation",

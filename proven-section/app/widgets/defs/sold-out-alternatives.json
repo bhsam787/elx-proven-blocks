@@ -125,6 +125,18 @@
       "info": "Two won in testing. Products that are sold out, or sold out in the shopper's size, are skipped."
     },
     {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show prices",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stock",
+      "label": "Show the in-stock note",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "stock_label",
       "label": "In-stock note",
@@ -154,6 +166,21 @@
       "id": "view_label",
       "label": "Button when a size must be chosen",
       "default": "View"
+    },
+    {
+      "type": "text",
+      "id": "more_label",
+      "label": "Link under the products",
+      "info": "E.g. “See the whole collection”. Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "more_link",
+      "label": "Where the link goes",
+      "info": "Blank: no link.",
+      "show_if": {
+        "more_label": "$set"
+      }
     },
     {
       "type": "header",

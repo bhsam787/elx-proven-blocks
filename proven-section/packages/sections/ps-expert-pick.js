@@ -42,7 +42,7 @@
     const cred = s.credential ? `<span class="ps-expert__cred">${esc(s.credential)}</span>` : "";
 
     if (compact) {
-      const line = PS.fill(s.compact_text || "Recommended by {name}", { name: "\u0001" }).replace("\u0001", () => `<b>${esc(name)}</b>`);
+      const line = PS.fill(s.compact_text || "Recommended by {name}", { name: "\u0001" }).replace("\u0001", () => `<b>${PS.linked(esc(name), s.name_link)}</b>`);
       return `<div class="ps-expert__line ${surface}">${face}<p class="ps-expert__text"><span>${line}</span>${cred}</p>${logo}</div>${note(data, PS)}`;
     }
     // Opens a page, or scrolls to the theme's Add to cart (mount() takes it out where there is none).
@@ -57,7 +57,7 @@ ${face}
 <div class="ps-expert__body">
 ${s.eyebrow ? `<p class="ps-expert__eyebrow">${esc(s.eyebrow)}</p>` : ""}
 ${s.quote ? `<blockquote class="ps-expert__quote ps-heading"><p>${esc(s.quote)}</p></blockquote>` : ""}
-<figcaption class="ps-expert__by"><span class="ps-expert__name">${esc(name)}${
+<figcaption class="ps-expert__by"><span class="ps-expert__name">${PS.linked(esc(name), name && s.name_link)}${
       s.show_badge && s.badge_label ? ` <span class="ps-expert__verified">${esc(s.badge_label)}</span>` : ""
     }</span>${cred}</figcaption>
 ${action || logo ? `<div class="ps-expert__foot">${action}${logo}</div>` : ""}

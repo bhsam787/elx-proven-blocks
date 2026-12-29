@@ -256,6 +256,35 @@
       "info": "Blank: hidden."
     },
     {
+      "type": "image_picker",
+      "id": "measure_image",
+      "label": "“How to measure” photo",
+      "info": "Shown under the size chart in the drawer. Blank: no photo."
+    },
+    {
+      "type": "text",
+      "id": "measure_alt",
+      "label": "Photo description (screen readers)",
+      "show_if": {
+        "measure_image": "$set"
+      }
+    },
+    {
+      "type": "text",
+      "id": "help_label",
+      "label": "Link under the chart",
+      "info": "E.g. “Read the full size guide”. Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "help_link",
+      "label": "Where the link goes",
+      "info": "Blank: no link.",
+      "show_if": {
+        "help_label": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "units_label",
       "label": "Unit switch (screen readers)",

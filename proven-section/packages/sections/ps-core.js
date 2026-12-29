@@ -71,6 +71,15 @@
   PS.icon = (name) =>
     PS.iconImg(name) ||
     `<svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name] || ICONS.check}</svg>`;
+  /** `html` (already escaped, or merchant HTML) as a link when the merchant set one; without a link it stays as it is. */
+  PS.linked = (html, url, cls = "ps-link") => (PS.has(url) ? `<a class="${cls}" href="${PS.esc(url)}">${html}</a>` : html);
+  /** Columns for `count` cards: at most `max`, up to two fewer when that leaves fewer empty places in the last row. */
+  PS.fitCols = (count, max) => {
+    const empty = (cols) => (cols - (count % cols)) % cols;
+    let best = Math.max(1, Math.min(count, max));
+    for (let cols = best - 1; count > max && cols >= Math.max(2, max - 2); cols--) if (empty(cols) < empty(best)) best = cols;
+    return best;
+  };
   /** The style settings every section shares (accent, text, background, radius, margins) as style="" text. */
   PS.style = (s) => {
     const css = (name, value, unit = "") => (PS.has(value) ? `${name}: ${value}${unit}; ` : "");

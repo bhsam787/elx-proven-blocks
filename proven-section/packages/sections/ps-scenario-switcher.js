@@ -21,6 +21,8 @@
         text: String(s[`text_${n}`] || "").split("\n").map((l) => l.trim()).filter(Boolean),
         badge: s[`badge_${n}`],
         option: String(s[`option_${n}`] || "").trim(),
+        link: String(s[`link_${n}`] || "").trim(),
+        go: s[`link_label_${n}`],
       }))
       .filter((it) => it.label && (it.text.length || it.image || it.title));
   const countOf = (s, n, total, PS) => PS.fill(s.count_label || "{n} / {total}", { n, total });
@@ -47,10 +49,10 @@
       return `<div class="ps-scn__panel${media ? "" : " ps-scn__panel--text"}" id="${id}-t${n}-p" role="tabpanel" aria-labelledby="${id}-t${n}"${n === 0 ? "" : " hidden"}>
         ${media}
         <div class="ps-scn__copy">
-          ${it.title ? `<p class="ps-scn__title ps-heading">${esc(it.title)}</p>` : ""}
+          ${it.title ? `<p class="ps-scn__title ps-heading">${PS.linked(esc(it.title), it.go ? "" : it.link)}</p>` : ""}
           ${media ? "" : badge(it, " ps-scn__badge--inline")}
           ${it.text.length ? `<ul class="ps-scn__points">${it.text.map((t) => `<li>${point}<span>${esc(t)}</span></li>`).join("")}</ul>` : ""}
-          ${pick}
+          ${pick}${it.link && (it.go || !it.title) ? `<a class="ps-scn__go" href="${esc(it.link)}">${esc(it.go || it.label)}</a>` : ""}
         </div>
       </div>`;
     };
@@ -130,7 +132,7 @@
 
     el.addEventListener("click", (event) => {
       const button = event.target.closest(".ps-scn__tab, .ps-scn__arrow, .ps-scn__pick");
-      if (!button) return;
+      if (!button) return void (event.target.closest("a") && PS.track(data, "interact"));
       if (button.matches(".ps-scn__tab")) show(tabs.indexOf(button));
       else if (button.matches(".ps-scn__arrow")) show(index + Number(button.dataset.step));
       // After the next paint: the theme's own work on a variant change can take a while.

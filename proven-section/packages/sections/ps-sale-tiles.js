@@ -5,7 +5,7 @@
   const text = (value) => String(value ?? "").trim();
   const tilesOf = (s) =>
     Array.from({ length: 12 }, (_, i) => i + 1)
-      .map((n) => ({ label: text(s[`label_${n}`]), sub: text(s[`sub_${n}`]), handle: text(s[`collection_${n}`]), url: text(s[`url_${n}`]), color: text(s[`color_${n}`]) }))
+      .map((n) => ({ label: text(s[`label_${n}`]), sub: text(s[`sub_${n}`]), handle: text(s[`collection_${n}`]), url: text(s[`url_${n}`]), color: text(s[`color_${n}`]), img: text(s[`image_${n}`]), count: s[`count_${n}`] !== false }))
       .filter((tile) => tile.label);
   // Links are printed without the language's root ("/de/"): mount() adds it where there is one.
   const autoLink = (tile) => `collections/${tile.handle ? encodeURIComponent(tile.handle) : "all"}`;
@@ -51,10 +51,10 @@
             ? `--ps-off-bg:${tile.color};--ps-off-ink:${dark(tile.color) ? "#fff" : "#111"}`
             : `--ps-off-mix:${levels[i]}%${tiles.length > 4 ? `;--ps-off-w:${(0.15 + (0.85 * i) / (tiles.length - 1)).toFixed(2)}` : ""}`;
           const solid = tile.color ? dark(tile.color) : levels[i] >= 60;
-          return `<li><a class="ps-off__tile${solid ? " is-solid" : ""}${tile.color ? " is-custom" : ""}" href="${esc(href)}" style="${esc(style)}">
-            <span class="ps-off__label">${esc(tile.label)}</span>
+          return `<li><a class="ps-off__tile${solid ? " is-solid" : ""}${tile.color ? " is-custom" : ""}${tile.img ? " is-photo" : ""}" href="${esc(href)}" style="${esc(style)}">
+            ${tile.img ? `<span class="ps-off__photo"><img src="${esc(PS.sized(tile.img, 900))}" alt="" width="600" height="400" loading="lazy"></span>` : ""}<span class="ps-off__label">${esc(tile.label)}</span>
             ${tile.sub ? `<span class="ps-off__note">${esc(tile.sub)}</span>` : ""}
-            <span class="ps-off__count" data-handle="${esc(tile.handle)}"${s.show_counts && tile.handle ? ">&nbsp;" : " hidden>"}</span>${ARROW}</a></li>`;
+            <span class="ps-off__count" data-handle="${esc(tile.handle)}"${tile.count ? "" : " data-off"}${s.show_counts && tile.handle && tile.count ? ">&nbsp;" : " hidden>"}</span>${ARROW}</a></li>`;
         })
         .join("")}</ul>
     </div>`;
@@ -87,7 +87,7 @@
             .then((json) => show(json.products?.length))
             .catch(() => show(0));
         };
-        const all = () => el.querySelectorAll(".ps-off__count").forEach(count);
+        const all = () => el.querySelectorAll(".ps-off__count:not([data-off])").forEach(count);
         if (PS.preview) all();
         else PS.inView(el, all, { threshold: 0, rootMargin: "300px" });
       },

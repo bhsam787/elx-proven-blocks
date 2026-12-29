@@ -11,7 +11,7 @@
   const isButton = (s) => s.mode === "button";
   const allButton = (s, total, PS, more = "") => {
     const label = s.add_all_label || "Add all to cart";
-    return `<button type="button" class="ps-lok__all"${more}>${PS.fill(label.includes("{total}") ? label : `${label} · {total}`, { total })}</button>`;
+    return `<button type="button" class="ps-lok__all"${more}>${PS.fill(label.includes("{total}") || s.show_price === false ? label : `${label} · {total}`, { total })}</button>`;
   };
   /** The number on a dot and in the list: the merchant's own, else its place. */
   const mark = (s, spot, i, PS) => PS.esc(s[`marker_${spot.n}`] || i + 1);
@@ -26,13 +26,13 @@
         : "";
     return `<li class="ps-lok__item" data-i="${i}"><span class="ps-lok__num${s[`marker_${spot.n}`] ? " is-custom" : ""}" aria-hidden="true">${mark(s, spot, i, PS)}</span><a class="ps-lok__media" href="${url}" tabindex="-1" aria-hidden="true">${
       item.image ? `<img src="${esc(item.image)}" alt="" width="120" height="120" loading="lazy">` : ""
-    }</a><span class="ps-lok__info"><a class="ps-lok__title" href="${url}">${title}</a>${price(item, PS, ctx)}${select}</span><button type="button" class="ps-lok__add" data-i="${i}" aria-label="${add}: ${title}">${add}</button></li>`;
+    }</a><span class="ps-lok__info"><a class="ps-lok__title" href="${url}">${title}</a>${price(s, item, PS, ctx)}${select}</span><button type="button" class="ps-lok__add" data-i="${i}" aria-label="${add}: ${title}">${add}</button></li>`;
   }
-  const price = (item, PS, ctx) =>
-    `<span class="ps-lok__price"><strong>${PS.esc(PS.money(item.price, ctx))}</strong>${item.compare > item.price ? `<s class="ps-muted">${PS.esc(PS.money(item.compare, ctx))}</s>` : ""}</span>`;
+  const price = (s, item, PS, ctx) =>
+    s.show_price === false ? "" : `<span class="ps-lok__price"><strong>${PS.esc(PS.money(item.price, ctx))}</strong>${item.compare > item.price ? `<s class="ps-muted">${PS.esc(PS.money(item.compare, ctx))}</s>` : ""}</span>`;
   /** Placeholder with the size of a row (without a size menu). */
   const skeleton = (s, PS) =>
-    `<li class="ps-lok__item" aria-hidden="true"><span class="ps-lok__media"></span><span class="ps-lok__info"><span class="ps-lok__title">${NAME}</span><span class="ps-lok__price">&nbsp;</span></span><span class="ps-lok__add" style="visibility:hidden">${PS.esc(s.add_label || "Add")}</span></li>`;
+    `<li class="ps-lok__item" aria-hidden="true"><span class="ps-lok__media"></span><span class="ps-lok__info"><span class="ps-lok__title">${NAME}</span>${s.show_price === false ? "" : '<span class="ps-lok__price">&nbsp;</span>'}</span><span class="ps-lok__add" style="visibility:hidden">${PS.esc(s.add_label || "Add")}</span></li>`;
 
   /** Everything but the products: heading, photo and as many empty rows as there are products. */
   function look(s, count, PS) {
@@ -44,7 +44,7 @@
       s.text ? `<p class="ps-lok__text ps-muted">${esc(s.text)}</p>` : ""
     }</div><ol class="ps-lok__list" role="list">${skeleton(s, PS).repeat(count)}</ol>${
       s.show_add_all !== false && count > 1 ? allButton(s, "\u00a0", PS, ' style="visibility:hidden" disabled') : ""
-    }<p class="ps-lok__msg" aria-live="polite"></p></div></div>`;
+    }<p class="ps-lok__msg" aria-live="polite"></p>${s.more_label && s.more_link ? `<a class="ps-lok__more" href="${esc(s.more_link)}">${esc(s.more_label)}</a>` : ""}</div></div>`;
   }
 
   function html({ s, id, ctx }, PS) {
@@ -110,6 +110,10 @@
         NUMBERS.map(async (n) => {
           const handle = s[`product_${n}`];
           const item = handle ? await load(handle) : n <= 3 && samples[n - 1] ? norm(samples[n - 1]) : null;
+          if (item) {
+            item.title = s[`title_${n}`] || item.title;
+            if (s[`image_${n}`]) item.image = PS.sized(s[`image_${n}`], 240);
+          }
           return { n, x: Number(s[`x_${n}`] ?? 50), y: Number(s[`y_${n}`] ?? 50), item };
         }),
       );
@@ -136,7 +140,7 @@
           tip.classList.toggle("is-up", spot.y > 62);
           tip.style.left = `clamp(80px, ${spot.x}%, calc(100% - 80px))`;
           tip.style.top = `${spot.y}%`;
-          tip.innerHTML = `<b>${PS.esc(spot.item.title)}</b>${price(spot.item, PS, ctx)}`;
+          tip.innerHTML = `<b>${PS.esc(spot.item.title)}</b>${price(s, spot.item, PS, ctx)}`;
         }
       }
       // A dot was tapped: show its row too, once the dot has reacted.
@@ -213,7 +217,7 @@
         list
           .map(
             (spot, i) =>
-              `<button type="button" class="ps-lok__dot" data-i="${i}" style="left:${spot.x}%;top:${spot.y}%" aria-pressed="false" aria-label="${i + 1}: ${PS.esc(spot.item.title)}, ${PS.esc(PS.money(spot.item.price, ctx))}"><span aria-hidden="true">${mark(s, spot, i, PS)}</span></button>`,
+              `<button type="button" class="ps-lok__dot" data-i="${i}" style="left:${spot.x}%;top:${spot.y}%" aria-pressed="false" aria-label="${i + 1}: ${PS.esc(spot.item.title)}${s.show_price === false ? "" : `, ${PS.esc(PS.money(spot.item.price, ctx))}`}"><span aria-hidden="true">${mark(s, spot, i, PS)}</span></button>`,
           )
           .join(""),
       );

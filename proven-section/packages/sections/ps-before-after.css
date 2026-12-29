@@ -373,3 +373,8 @@
 .ps-ba.ps-look--legend .ps-ba__label--after::before { border-color: var(--ps-accent); background: var(--ps-accent); }
 .ps-ba.ps-look--legend .ps-ba__label.is-off { opacity: 1; }
 .ps-ba.ps-look--legend .ps-ba__caption { padding-top: 10px; border-top: 1px solid var(--ps-line); }
+
+/* Optional link under a pair. */
+.ps-ba a.ps-ba__more { display: block; width: fit-content; color: var(--ps-accent); font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.ps-ba__caption .ps-ba__more:not(:first-child) { margin-top: 4px; }
+.ps-ba.ps-look--panel a.ps-ba__more { color: var(--ps-accent-ink); }

@@ -37,12 +37,13 @@
       if (!bus.cheerText) bus.cheerText = text;
 
       const sub = s.subline ? `<span class="ps-cheer__sub">${PS.esc(s.subline)}</span>` : "";
+      const link = PS.has(s.link_label) ? `<a class="ps-cheer__link" href="${PS.esc(PS.or(s.link_url, ctx.routes.cart || "/cart"))}">${PS.esc(s.link_label)}</a>` : "";
       const confetti = () =>
         anim === "confetti" && !PS.reducedMotion()
           ? `<span class="ps-cheer__burst" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<i style="--a:${i * 30}deg;--d:${34 + (i % 3) * 12}px"></i>`).join("")}</span>`
           : "";
       const pill = (item) =>
-        `<div class="ps-cheer__pill ps-cheer--${PS.esc(anim)}">${check ? `<span class="ps-cheer__icon">${check}</span>` : ""}<span class="ps-cheer__text"><b class="ps-cheer__msg">${text(item)}</b>${sub}</span>${confetti()}</div>`;
+        `<div class="ps-cheer__pill ps-cheer--${PS.esc(anim)}">${check ? `<span class="ps-cheer__icon">${check}</span>` : ""}<span class="ps-cheer__text"><b class="ps-cheer__msg">${text(item)}</b>${sub}${link}</span>${confetti()}</div>`;
 
       // One cheer per page, even with two blocks of this type.
       if (!ctx.design && !PS.preview) {
@@ -88,6 +89,7 @@
           slot = button ? PS.portal(el, `ps-cheer ps-look--${s.look || "classic"} ps-cheer--${s.position}`) : el;
           slot.classList.add("ps-cheer");
           slot.setAttribute("role", "status");
+          if (link) slot.addEventListener("click", (event) => event.target.closest(".ps-cheer__link") && PS.track(data, "interact"));
         }
         if (button && slot !== el) {
           const row = rowOf(button);

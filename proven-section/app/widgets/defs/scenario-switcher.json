@@ -201,6 +201,21 @@
       "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
     },
     {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "Where this situation leads: a product, a collection or a guide."
+    },
+    {
+      "type": "text",
+      "id": "link_label_1",
+      "label": "Link button text",
+      "info": "Blank: the title is the link.",
+      "show_if": {
+        "link_1": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "option_1",
       "label": "Linked option (optional)",
@@ -242,6 +257,21 @@
       "label": "Badge on the image",
       "default": "Travel favourite",
       "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "Where this situation leads: a product, a collection or a guide."
+    },
+    {
+      "type": "text",
+      "id": "link_label_2",
+      "label": "Link button text",
+      "info": "Blank: the title is the link.",
+      "show_if": {
+        "link_2": "$set"
+      }
     },
     {
       "type": "text",
@@ -287,6 +317,21 @@
       "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
     },
     {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "Where this situation leads: a product, a collection or a guide."
+    },
+    {
+      "type": "text",
+      "id": "link_label_3",
+      "label": "Link button text",
+      "info": "Blank: the title is the link.",
+      "show_if": {
+        "link_3": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "option_3",
       "label": "Linked option (optional)",
@@ -328,6 +373,21 @@
       "label": "Badge on the image",
       "default": "Gift idea",
       "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "Where this situation leads: a product, a collection or a guide."
+    },
+    {
+      "type": "text",
+      "id": "link_label_4",
+      "label": "Link button text",
+      "info": "Blank: the title is the link.",
+      "show_if": {
+        "link_4": "$set"
+      }
     },
     {
       "type": "text",
@@ -373,6 +433,21 @@
       "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
     },
     {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "Where this situation leads: a product, a collection or a guide."
+    },
+    {
+      "type": "text",
+      "id": "link_label_5",
+      "label": "Link button text",
+      "info": "Blank: the title is the link.",
+      "show_if": {
+        "link_5": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "option_5",
       "label": "Linked option (optional)",
@@ -410,6 +485,21 @@
       "id": "badge_6",
       "label": "Badge on the image",
       "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "Where this situation leads: a product, a collection or a guide."
+    },
+    {
+      "type": "text",
+      "id": "link_label_6",
+      "label": "Link button text",
+      "info": "Blank: the title is the link.",
+      "show_if": {
+        "link_6": "$set"
+      }
     },
     {
       "type": "text",
@@ -450,6 +540,21 @@
       "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
     },
     {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "Where this situation leads: a product, a collection or a guide."
+    },
+    {
+      "type": "text",
+      "id": "link_label_7",
+      "label": "Link button text",
+      "info": "Blank: the title is the link.",
+      "show_if": {
+        "link_7": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "option_7",
       "label": "Linked option (optional)",
@@ -486,6 +591,21 @@
       "id": "badge_8",
       "label": "Badge on the image",
       "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "Where this situation leads: a product, a collection or a guide."
+    },
+    {
+      "type": "text",
+      "id": "link_label_8",
+      "label": "Link button text",
+      "info": "Blank: the title is the link.",
+      "show_if": {
+        "link_8": "$set"
+      }
     },
     {
       "type": "text",
@@ -526,6 +646,21 @@
       "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
     },
     {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "Where this situation leads: a product, a collection or a guide."
+    },
+    {
+      "type": "text",
+      "id": "link_label_9",
+      "label": "Link button text",
+      "info": "Blank: the title is the link.",
+      "show_if": {
+        "link_9": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "option_9",
       "label": "Linked option (optional)",
@@ -562,6 +697,21 @@
       "id": "badge_10",
       "label": "Badge on the image",
       "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "Where this situation leads: a product, a collection or a guide."
+    },
+    {
+      "type": "text",
+      "id": "link_label_10",
+      "label": "Link button text",
+      "info": "Blank: the title is the link.",
+      "show_if": {
+        "link_10": "$set"
+      }
     },
     {
       "type": "text",
@@ -602,6 +752,21 @@
       "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
     },
     {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "Where this situation leads: a product, a collection or a guide."
+    },
+    {
+      "type": "text",
+      "id": "link_label_11",
+      "label": "Link button text",
+      "info": "Blank: the title is the link.",
+      "show_if": {
+        "link_11": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "option_11",
       "label": "Linked option (optional)",
@@ -638,6 +803,21 @@
       "id": "badge_12",
       "label": "Badge on the image",
       "info": "e.g. “Recommended” or “Correct posture”. Blank: no badge."
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "Where this situation leads: a product, a collection or a guide."
+    },
+    {
+      "type": "text",
+      "id": "link_label_12",
+      "label": "Link button text",
+      "info": "Blank: the title is the link.",
+      "show_if": {
+        "link_12": "$set"
+      }
     },
     {
       "type": "text",

@@ -124,6 +124,10 @@
         {
           "value": "continue",
           "label": "Continue shopping (closes the popup)"
+        },
+        {
+          "value": "none",
+          "label": "No second button"
         }
       ],
       "default": "cart"
@@ -153,6 +157,13 @@
       "step": 1,
       "default": 0,
       "info": "Small one-tap add-ons from Shopify's product recommendations. Off by default: in one test a popup full of cross-sells did worse. Keep it to 1 or 2 if you try it."
+    },
+    {
+      "type": "product_list",
+      "id": "addon_products",
+      "label": "Add-on products you pick",
+      "limit": 12,
+      "info": "The first ones that are in stock show, up to the number above. Blank: Shopify's recommendations."
     },
     {
       "type": "text",

@@ -409,3 +409,22 @@
 .ps-mtr--drops .ps-mtr__cell.is-on .ps-icon--img {
   opacity: 1;
 }
+/* A meter's own icon and short text. */
+.ps-mtr__label .ps-icon {
+  display: inline-block;
+  margin-inline-end: 0.4em;
+  vertical-align: -0.28em;
+}
+.ps-mtr__note {
+  grid-column: 1 / -1;
+  order: 4;
+  color: var(--ps-muted);
+  font-size: 0.84em;
+  line-height: 1.45;
+}
+/* Wide rows: the text sits under the scale. */
+@container (min-width: 460px) {
+  .ps-mtr:not(.ps-look--cards, .ps-look--gauge, .ps-look--bars) .ps-mtr__note {
+    grid-column: 2 / -1;
+  }
+}

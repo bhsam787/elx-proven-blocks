@@ -344,6 +344,18 @@
       "default": "Rinse with warm water right after use."
     },
     {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Photo (optional)",
+      "info": "Shown above the step's title. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "E.g. a care product or a how-to video. The title becomes the link. Blank: plain text."
+    },
+    {
       "type": "text",
       "id": "marker_1",
       "label": "Number (optional)",
@@ -481,6 +493,18 @@
       "id": "text_2",
       "label": "Text (optional)",
       "default": "Hand wash only to protect the coating."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Photo (optional)",
+      "info": "Shown above the step's title. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "E.g. a care product or a how-to video. The title becomes the link. Blank: plain text."
     },
     {
       "type": "text",
@@ -622,6 +646,18 @@
       "default": "Dry with a soft cloth before you store it."
     },
     {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Photo (optional)",
+      "info": "Shown above the step's title. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "E.g. a care product or a how-to video. The title becomes the link. Blank: plain text."
+    },
+    {
       "type": "text",
       "id": "marker_3",
       "label": "Number (optional)",
@@ -759,6 +795,18 @@
       "id": "text_4",
       "label": "Text (optional)",
       "default": ""
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Photo (optional)",
+      "info": "Shown above the step's title. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "E.g. a care product or a how-to video. The title becomes the link. Blank: plain text."
     },
     {
       "type": "text",
@@ -900,6 +948,18 @@
       "default": ""
     },
     {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Photo (optional)",
+      "info": "Shown above the step's title. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "E.g. a care product or a how-to video. The title becomes the link. Blank: plain text."
+    },
+    {
       "type": "text",
       "id": "marker_5",
       "label": "Number (optional)",
@@ -1035,6 +1095,18 @@
       "type": "textarea",
       "id": "text_6",
       "label": "Text (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Photo (optional)",
+      "info": "Shown above the step's title. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "E.g. a care product or a how-to video. The title becomes the link. Blank: plain text."
     },
     {
       "type": "text",
@@ -1174,6 +1246,18 @@
       "label": "Text (optional)"
     },
     {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Photo (optional)",
+      "info": "Shown above the step's title. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "E.g. a care product or a how-to video. The title becomes the link. Blank: plain text."
+    },
+    {
       "type": "text",
       "id": "marker_7",
       "label": "Number (optional)",
@@ -1309,6 +1393,18 @@
       "type": "textarea",
       "id": "text_8",
       "label": "Text (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Photo (optional)",
+      "info": "Shown above the step's title. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "E.g. a care product or a how-to video. The title becomes the link. Blank: plain text."
     },
     {
       "type": "text",
@@ -1448,6 +1544,18 @@
       "label": "Text (optional)"
     },
     {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Photo (optional)",
+      "info": "Shown above the step's title. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "E.g. a care product or a how-to video. The title becomes the link. Blank: plain text."
+    },
+    {
       "type": "text",
       "id": "marker_9",
       "label": "Number (optional)",
@@ -1583,6 +1691,18 @@
       "type": "textarea",
       "id": "text_10",
       "label": "Text (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Photo (optional)",
+      "info": "Shown above the step's title. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "E.g. a care product or a how-to video. The title becomes the link. Blank: plain text."
     },
     {
       "type": "text",
@@ -1722,6 +1842,18 @@
       "label": "Text (optional)"
     },
     {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Photo (optional)",
+      "info": "Shown above the step's title. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "E.g. a care product or a how-to video. The title becomes the link. Blank: plain text."
+    },
+    {
       "type": "text",
       "id": "marker_11",
       "label": "Number (optional)",
@@ -1857,6 +1989,18 @@
       "type": "textarea",
       "id": "text_12",
       "label": "Text (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Photo (optional)",
+      "info": "Shown above the step's title. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "E.g. a care product or a how-to video. The title becomes the link. Blank: plain text."
     },
     {
       "type": "text",

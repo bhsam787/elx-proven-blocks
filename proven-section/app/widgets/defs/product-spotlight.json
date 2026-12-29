@@ -36,6 +36,12 @@
       "info": "Its photos, price, options and stock come from your store and stay up to date. Blank: the section stays hidden."
     },
     {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Own photo",
+      "info": "Shown first, before the product's photos. Blank: the product's own first photo."
+    },
+    {
       "type": "header",
       "content": "Text"
     },
@@ -51,6 +57,12 @@
       "label": "Title (optional)",
       "default": "",
       "info": "Blank: the product's title."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Own description",
+      "info": "Shown in place of the product description. Blank: see “Show the start of the product description”."
     },
     {
       "type": "textarea",
@@ -189,6 +201,15 @@
       "label": "Link to the product page",
       "default": "View full details",
       "info": "Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "details_link",
+      "label": "Where that link goes",
+      "info": "Blank: the product's page.",
+      "show_if": {
+        "details_label": "$set"
+      }
     },
     {
       "type": "header",

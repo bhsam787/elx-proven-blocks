@@ -26,6 +26,7 @@
         suf: String(s[`suffix_${i}`] || ""),
         label: String(s[`label_${i}`] || "").trim(),
         icon: s[`icon_${i}`],
+        link: s[`link_${i}`],
       });
     }
     return stats;
@@ -48,6 +49,7 @@
     const stats = statsOf(s);
     if (!stats.length) return "";
     const img = s.layout === "image" && s.image;
+    const link = (st, html) => PS.linked(html, st.link, "ps-link ps-num__a");
     return `<div class="ps-num__wrap ps-surface">${
       img ? `<div class="ps-num__media"><img class="ps-num__img" src="${esc(PS.sized(s.image, 1600))}" alt="${esc(s.image_alt || "")}" width="900" height="900" loading="lazy"></div>` : ""
     }<div class="ps-num__main">${
@@ -62,13 +64,13 @@
           st.icon && st.icon !== "none"
             ? `<span class="ps-num__icon">${PS.iconImg(st.icon, "ps-num__img") || (P[st.icon] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${P[st.icon]}</svg>` : bare(PS.icon(st.icon)))}</span>`
             : ""
-        }<p class="ps-num__value"><span class="ps-visually-hidden">${esc(st.pre + fmt(s, ctx, st, st.num) + st.suf)}</span><span aria-hidden="true">${
+        }<p class="ps-num__value">${link(st.label ? {} : st, `<span class="ps-visually-hidden">${esc(st.pre + fmt(s, ctx, st, st.num) + st.suf)}</span><span aria-hidden="true">${
           st.pre ? `<span class="ps-num__affix">${esc(st.pre)}</span>` : ""
-        }<span class="ps-num__digits">${esc(fmt(s, ctx, st, st.num))}</span>${st.suf ? `<span class="ps-num__affix">${esc(st.suf)}</span>` : ""}</span></p>${
-          st.label ? `<p class="ps-num__label">${esc(st.label)}</p>` : ""
+        }<span class="ps-num__digits">${esc(fmt(s, ctx, st, st.num))}</span>${st.suf ? `<span class="ps-num__affix">${esc(st.suf)}</span>` : ""}</span>`)}</p>${
+          st.label ? `<p class="ps-num__label">${link(st, esc(st.label))}</p>` : ""
         }</li>`,
       )
-      .join("")}</ul></div></div>`;
+      .join("")}</ul>${PS.has(s.button_label) && PS.has(s.button_link) ? `<a class="ps-num__btn" href="${esc(s.button_link)}">${esc(s.button_label)}</a>` : ""}</div></div>`;
   }
 
   // Count up once, when the numbers come on screen; numbers already read stay. Widths are reserved so nothing jumps.

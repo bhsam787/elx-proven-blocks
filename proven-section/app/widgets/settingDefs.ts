@@ -30,9 +30,9 @@ export type Settings = Record<string, unknown>;
 
 const known = new Map<string, SettingDef[]>();
 
-/** Makes a section's settings list known here. The first one stays: a page's shorter list never replaces the server's. */
-export function registerDefs(type: string, defs: SettingDef[]) {
-  if (!known.has(type)) known.set(type, defs);
+/** Makes a section's settings list known here. The first one stays: a page's shorter list never replaces the server's (`replace`: registry.ts, also after a list was edited while the dev server runs). */
+export function registerDefs(type: string, defs: SettingDef[], replace = false) {
+  if (replace || !known.has(type)) known.set(type, defs);
 }
 
 /** A section's settings list ([] for an unknown type). */

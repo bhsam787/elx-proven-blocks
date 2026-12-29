@@ -305,3 +305,45 @@
 .ps-delivery--chip .ps-icon-badge .ps-icon {
   color: inherit;
 }
+/* Link in the second line */
+.ps-delivery a.ps-delivery__link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Timeline steps with an icon of their own */
+.ps-delivery__steps--icons li {
+  padding-top: 32px;
+}
+.ps-delivery__steps--icons li::before {
+  top: 12px;
+}
+.ps-delivery__steps--icons .ps-delivery__dot {
+  top: 8px;
+}
+.ps-delivery .ps-delivery__dot:has(.ps-icon) {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border-width: 1.5px;
+}
+.ps-delivery__dot .ps-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--ps-accent);
+}
+.ps-delivery .is-done .ps-delivery__dot:has(.ps-icon) {
+  box-shadow: none;
+}
+.ps-delivery .is-done .ps-delivery__dot .ps-icon {
+  color: var(--ps-accent-ink);
+}
+.ps-delivery--timeline .ps-delivery__steps--icons .ps-delivery__dot {
+  position: relative;
+  top: 0;
+  z-index: 1;
+}

@@ -26,17 +26,17 @@
       s.show_add === false
         ? ""
         : p.one && p.variant_id
-          ? `<button type="button" class="ps-empty__add" data-add="${esc(p.variant_id)}" aria-label="${add}: ${title}"><span aria-hidden="true">+</span> <span class="ps-empty__add-text">${add}</span></button>`
+          ? `<button type="button" class="ps-empty__add" data-add="${esc(p.variant_id)}" aria-label="${add}: ${title}">${s.add_mark === "" ? "" : `<span aria-hidden="true">${esc(s.add_mark ?? "+")}</span> `}<span class="ps-empty__add-text">${add}</span></button>`
           : `<a class="ps-empty__add" href="${url}" aria-label="${choose}: ${title}">${choose}</a>`;
     return `<li class="ps-empty__card"><a class="ps-empty__media" href="${url}" tabindex="-1" aria-hidden="true">${
       p.image ? `<img src="${withWidth(p.image, 400, PS)}" alt="" width="300" height="300" loading="lazy">` : ""
-    }</a><a class="ps-empty__name" href="${url}">${title}</a><span class="ps-empty__price"><b>${money(p.price)}</b>${
+    }</a><a class="ps-empty__name" href="${url}">${title}</a>${s.show_price === false ? "" : `<span class="ps-empty__price"><b>${money(p.price)}</b>${
       s.show_compare !== false && p.compare_at_price > p.price ? `<s class="ps-empty__was">${money(p.compare_at_price)}</s>` : ""
-    }</span>${action}</li>`;
+    }</span>`}${action}</li>`;
   }
   /** Placeholder with the size of a card. */
   const skeleton = ({ s }, PS) =>
-    `<li class="ps-empty__card" aria-hidden="true"><span class="ps-empty__media"><img src="${BLANK}" alt="" width="300" height="300"></span><span class="ps-empty__name">${NAME}</span><span class="ps-empty__price"><b>&nbsp;</b></span>${
+    `<li class="ps-empty__card" aria-hidden="true"><span class="ps-empty__media"><img src="${BLANK}" alt="" width="300" height="300"></span><span class="ps-empty__name">${NAME}</span>${s.show_price === false ? "" : '<span class="ps-empty__price"><b>&nbsp;</b></span>'}${
       s.show_add === false ? "" : `<span class="ps-empty__add" style="visibility:hidden">${PS.esc(s.add_label || "Add")}</span>`
     }</li>`;
 
@@ -53,11 +53,12 @@
         links += `<li><a class="ps-empty__link" href="${esc(url)}">${image ? `<img class="ps-empty__link-img" src="${withWidth(image, 400, PS)}" alt="" width="200" height="200" loading="lazy">` : ""}<span class="ps-empty__link-label">${esc(label)}</span></a></li>`;
     }
     const icon = PS.iconImg(s.icon) || `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${ICONS[s.icon] || ICONS.bag}</svg>`;
+    const second = s.button_2_label && s.button_2_url ? `<a class="ps-empty__btn ps-empty__btn--2" href="${esc(s.button_2_url)}">${esc(s.button_2_label)}</a></div>` : "";
     const count = handles(s).length || (s.collection ? 12 : PS.preview ? 4 : 0);
     return `<div class="ps-empty__box ps-empty--${s.align === "left" ? "left" : "center"}${s.show_border ? " ps-empty--bordered" : ""}">
-      <div class="ps-empty__intro">${s.show_icon === false ? "" : `<span class="ps-empty__icon" aria-hidden="true">${icon}</span>`}${head(s.heading, "heading")}${
+      <div class="ps-empty__intro">${s.image ? `<img class="ps-empty__photo" src="${esc(PS.sized(s.image, 1000))}" alt="${esc(s.image_alt || "")}" width="800" height="450" loading="lazy">` : s.show_icon === false ? "" : `<span class="ps-empty__icon" aria-hidden="true">${icon}</span>`}${head(s.heading, "heading")}${
         s.text ? `<p class="ps-empty__text ps-muted">${esc(s.text)}</p>` : ""
-      }${s.button_label ? `<a class="ps-empty__btn" href="${esc(s.button_url || PS.live(data)[0] || `${data.ctx.routes.root.replace(/\/?$/, "/")}collections/all`)}">${esc(s.button_label)}</a>` : ""}</div>
+      }${second ? '<div class="ps-empty__btns">' : ""}${s.button_label ? `<a class="ps-empty__btn" href="${esc(s.button_url || PS.live(data)[0] || `${data.ctx.routes.root.replace(/\/?$/, "/")}collections/all`)}">${esc(s.button_label)}</a>` : ""}${second}</div>
       ${count ? `<div class="ps-empty__picks">${head(s.picks_heading, "subheading")}<ul class="ps-empty__grid ps-empty__grid--${s.layout === "row" ? "row" : "grid"}">${skeleton(data, PS).repeat(count)}</ul></div>` : ""}
       ${links ? `<nav class="ps-empty__browse"${s.links_heading ? ` aria-label="${esc(s.links_heading)}"` : ""}>${head(s.links_heading, "subheading")}<ul class="ps-empty__links ps-empty__links--${tiles ? "tiles" : "chips"}">${links}</ul></nav>` : ""}
       <p class="ps-visually-hidden" role="status" aria-live="polite"></p>

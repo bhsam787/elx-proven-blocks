@@ -111,7 +111,7 @@
             <p class="ps-count__msg" data-ps-count-msg>${before}${inline ? `<strong class="ps-count__inline" data-ps-count-inline aria-hidden="true">--:--:--</strong>${after}` : ""}</p>
             <span class="ps-visually-hidden" data-ps-count-label></span>
           </div>
-          ${inline ? "" : `<div class="ps-count__timer" aria-hidden="true">${unit("d", s.days_label, s.mode === "midnight" ? " hidden" : "")}${unit("h", s.hours_label)}${unit("m", s.minutes_label)}${s.show_seconds ? unit("s", s.seconds_label) : ""}</div>`}
+          ${inline ? "" : `<div class="ps-count__timer" aria-hidden="true">${unit("d", s.days_label, s.mode === "midnight" ? " hidden" : "")}${unit("h", s.hours_label)}${unit("m", s.minutes_label)}${s.show_seconds ? unit("s", s.seconds_label) : ""}</div>`}${PS.has(s.button_label) && PS.has(s.button_link) ? `<a class="ps-count__btn" href="${PS.esc(s.button_link)}">${PS.esc(s.button_label)}</a>` : ""}
         </div>`;
       },
       mount,

@@ -38,9 +38,9 @@
           );
         };
         // Merchants may type HTML in the texts: printed as it is.
-        const bullet = icon(PS.or(s.bullet_icon, "check"));
+        const bullet = (own) => icon(PS.or(own === "auto" ? "" : own, PS.or(s.bullet_icon, "check")));
         let points = "";
-        for (let i = 1; i <= 12; i++) if (PS.has(s[`bullet_${i}`])) points += `<li><span class="ps-icon-badge">${bullet}</span>${s[`bullet_${i}`]}</li>`;
+        for (let i = 1; i <= 12; i++) if (PS.has(s[`bullet_${i}`])) points += `<li><span class="ps-icon-badge">${bullet(s[`icon_${i}`])}</span>${PS.linked(s[`bullet_${i}`], s[`link_${i}`])}</li>`;
         return `<div class="ps-video__inner${PS.has(s.background_color) ? " ps-video__inner--filled" : ""} ps-surface">
           ${noMedia(data, PS) ? "" : `<div class="ps-video__media">${media()}</div>`}
           <div class="ps-video__copy">

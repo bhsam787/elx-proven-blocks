@@ -189,6 +189,7 @@ button.ps-ugc__tile:hover .ps-ugc__img {
   scrollbar-width: none;
   padding: 2px;
   margin: -2px;
+  justify-content: safe center;
 }
 .ps-ugc--strip .ps-ugc__list::-webkit-scrollbar {
   display: none;
@@ -503,3 +504,6 @@ button.ps-ugc__tile:hover .ps-ugc__img {
 .ps-ugc.ps-look--quotes.ps-qm--angle .ps-ugc__tile > .ps-ugc__cap::before { content: "\00AB"; }
 .ps-ugc.ps-look--quotes.ps-qm--low .ps-ugc__tile > .ps-ugc__cap::before { content: "\201E"; transform: translateY(-0.5em); }
 .ps-ugc.ps-look--quotes.ps-qm--none .ps-ugc__tile > .ps-ugc__cap::before { content: none; }
+
+/* A photo that opens the merchant's link (without the enlarged view). */
+.ps-ugc a.ps-ugc__tile { color: inherit; text-decoration: none; }

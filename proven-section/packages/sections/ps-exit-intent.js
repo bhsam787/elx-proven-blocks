@@ -56,14 +56,15 @@
         const count = Math.min(6, Number(s.count) || 4);
         const samples = () => (window.PS_PREVIEW_DATA?.recommendations || []).slice(0, count);
         // Previews: the picked collection (the preview knows its products), else samples.
-        if (PS.preview && !s.collection) return samples();
+        const own = Array.isArray(s.products) && s.products.length ? s.products : null;
+        if (PS.preview && !own && !s.collection) return samples();
         try {
           const handle = encodeURIComponent(s.collection || "all");
-          const list = (await (await fetch(`${root}collections/${handle}/products.json?limit=${count * 2}`)).json()).products || [];
+          const list = own ? own.map((handle) => ({ handle })) : (await (await fetch(`${root}collections/${handle}/products.json?limit=${count * 2}`)).json()).products || [];
           // Prices and images in the shopper's currency come from each product's .js.
           const full = await Promise.all(
-            list.slice(0, count * 2).map((p) =>
-              fetch(`${root}products/${p.handle}.js`)
+            list.slice(0, own ? 12 : count * 2).map((p) =>
+              fetch(`${root}products/${encodeURIComponent(p.handle)}.js`)
                 .then((r) => (r.ok ? r.json() : null))
                 .catch(() => null),
             ),
@@ -94,10 +95,10 @@
       function html(list) {
         const body = offer
           ? `<div class="ps-exit__offer"><button type="button" class="ps-exit__code" data-copy="${PS.esc(s.code || "WELCOME10")}"><span class="ps-exit__code-label ps-muted">${PS.esc(s.code_label || "Your code")}</span><b>${PS.esc(s.code || "WELCOME10")}</b><span class="ps-exit__copy">${PS.esc(s.copy_label || "Copy")}</span></button><span class="ps-visually-hidden" aria-live="polite" data-status></span>${s.button_label ? `<a class="ps-exit__btn" href="${PS.esc(s.button_link || root)}">${PS.esc(s.button_label)}</a>` : ""}</div>`
-          : `<ul class="ps-exit__grid" data-count="${list.length}">${list.map(card).join("")}</ul>`;
+          : `<ul class="ps-exit__grid" data-count="${list.length}">${list.map(card).join("")}${s.more_label && s.more_link ? `<li class="ps-exit__all"><a href="${PS.esc(s.more_link)}">${PS.esc(s.more_label)}</a></li>` : ""}</ul>`;
         return `<div class="ps-exit__backdrop" data-close></div><div class="ps-exit__dialog ps-surface${offer ? " ps-exit__dialog--offer" : ""}" role="dialog" aria-modal="true" aria-labelledby="${id}-t"${s.text ? ` aria-describedby="${id}-d"` : ""} tabindex="-1">
 <button type="button" class="ps-exit__close" data-close aria-label="${PS.esc(s.close_label || "Close")}">${X}</button>
-${s.eyebrow ? `<p class="ps-exit__eyebrow">${PS.esc(s.eyebrow)}</p>` : ""}<p class="ps-exit__title ps-heading" id="${id}-t">${PS.esc(s.heading || "")}</p>${s.text ? `<p class="ps-exit__text ps-muted" id="${id}-d">${PS.esc(s.text)}</p>` : ""}
+${s.image ? `<div class="ps-exit__photo"><img src="${PS.esc(PS.sized(s.image, 1200))}" alt="${PS.esc(s.image_alt || "")}" width="820" height="300"></div>` : ""}${s.eyebrow ? `<p class="ps-exit__eyebrow">${PS.esc(s.eyebrow)}</p>` : ""}<p class="ps-exit__title ps-heading" id="${id}-t">${PS.esc(s.heading || "")}</p>${s.text ? `<p class="ps-exit__text ps-muted" id="${id}-d">${PS.esc(s.text)}</p>` : ""}
 ${body}${s.dismiss_label ? `<button type="button" class="ps-exit__no" data-close>${PS.esc(s.dismiss_label)}</button>` : ""}</div>`;
       }
 

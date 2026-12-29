@@ -46,6 +46,9 @@
     grid-template-columns: repeat(min(3, var(--ps-ing-cols)), minmax(0, 1fr));
     gap: 16px;
   }
+  .ps-ing--grid .ps-ing__list:has(> :where(:nth-child(4):last-child)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @container (min-width: 900px) {
   .ps-ing--grid .ps-ing__list {
@@ -867,4 +870,21 @@
 }
 .ps-js.ps-ing.ps-look--badges .ps-ing__list .ps-ing__card:hover {
   box-shadow: none;
+}
+/* A last row that isn't full stands in the middle. */
+@container (min-width: 900px) {
+  .ps-js.ps-ing--grid.ps-look--classic .ps-ing__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .ps-js.ps-ing--grid.ps-look--classic .ps-ing__item {
+    flex: 0 0 calc((100% - (var(--ps-ing-cols) - 1) * 16px) / var(--ps-ing-cols) - 0.02px);
+    min-width: 0;
+  }
+}
+@container (max-width: 639px) {
+  .ps-js.ps-ing--grid.ps-look--classic .ps-ing__item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }

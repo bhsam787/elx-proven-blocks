@@ -19,7 +19,7 @@
   const displayOf = (s) => (["open", "always"].includes(s.display) ? s.display : "closed");
   const stepsOf = (s) =>
     Array.from({ length: 12 }, (_, i) => i + 1)
-      .map((i) => ({ icon: s[`icon_${i}`], title: s[`title_${i}`], text: s[`text_${i}`], marker: s[`marker_${i}`] }))
+      .map((i) => ({ icon: s[`icon_${i}`], title: s[`title_${i}`], text: s[`text_${i}`], marker: s[`marker_${i}`], image: s[`image_${i}`], url: s[`link_${i}`] }))
       .filter((m) => m.title);
 
   function html({ s }, PS) {
@@ -34,9 +34,9 @@
       .map(
         (m, i) => `<li class="ps-care__step"${numbers && m.marker ? ` data-m="${esc(m.marker)}"` : ""}><span class="ps-care__icon">${icon(m.icon)}${
           numbers ? `<b class="ps-care__num" aria-hidden="true">${esc(m.marker || i + 1)}</b>` : ""
-        }</span><span class="ps-care__copy"><b class="ps-care__title">${numbers ? `<span class="ps-visually-hidden">${i + 1}. </span>` : ""}${esc(
-          m.title,
-        )}</b>${m.text ? `<span class="ps-care__text">${esc(m.text)}</span>` : ""}</span></li>`,
+        }</span><span class="ps-care__copy">${
+          m.image ? `<img class="ps-care__img" src="${esc(PS.sized(m.image, 800))}" alt="${esc(m.title)}" width="640" height="480" loading="lazy">` : ""
+        }<b class="ps-care__title">${numbers ? `<span class="ps-visually-hidden">${i + 1}. </span>` : ""}${PS.linked(esc(m.title), m.url)}</b>${m.text ? `<span class="ps-care__text">${esc(m.text)}</span>` : ""}</span></li>`,
       )
       .join("")}</ol>`;
     const title = `${s.title_icon === "none" ? "" : `<span class="ps-care__badge">${icon(!s.title_icon || s.title_icon === "auto" ? (mode === "dosage" ? "clock" : "sparkle") : s.title_icon)}</span>`}<span class="ps-care__heading ps-heading">${esc(

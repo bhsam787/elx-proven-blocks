@@ -101,12 +101,12 @@
         const fill = (text) => String(text).split("{amount}").join(amount);
         const items = [];
         for (let i = 1; i <= 12; i++) {
-          const text = s[`text_${i}`], phone = s[`mobile_${i}`], link = s[`link_${i}`];
+          const text = s[`text_${i}`], phone = s[`mobile_${i}`], link = s[`link_${i}`], label = s[`link_label_${i}`], icon = s[`icon_${i}`];
           if (!PS.has(text)) continue;
           const copy = PS.has(phone)
             ? `<span class="ps-bar__d">${fill(text)}</span><span class="ps-bar__m">${fill(phone)}</span>`
             : `<span>${fill(text)}</span>`;
-          const inner = PS.icon(s[`icon_${i}`]) + copy;
+          const inner = (icon === "none" ? "" : PS.icon(icon)) + copy + (PS.has(link) && PS.has(label) ? `<span class="ps-bar__cta">${PS.esc(label)}</span>` : "");
           items.push(`<li class="ps-bar__msg${items.length ? "" : " is-active"}" data-ps-bar-msg>${PS.has(link) ? `<a href="${link}">${inner}</a>` : inner}</li>`);
         }
         return `<div class="ps-bar__inner">

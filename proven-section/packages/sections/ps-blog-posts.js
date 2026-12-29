@@ -14,7 +14,7 @@
     const out = [];
     for (let i = 1; i <= 12; i++) {
       const title = String(s[`post_title_${i}`] || "").trim();
-      if (title) out.push({ title, url: s[`post_url_${i}`] || "", img: s[`post_image_${i}`] || "", text: s[`post_excerpt_${i}`] || "" });
+      if (title) out.push({ title, url: s[`post_url_${i}`] || "", img: s[`post_image_${i}`] || "", text: s[`post_excerpt_${i}`] || "", label: s[`post_label_${i}`] || "" });
     }
     return out.slice(0, countOf(s));
   };
@@ -38,10 +38,11 @@
       return t.length > max ? `${t.slice(0, max).replace(/\s+\S*$/, "")}…` : t;
     };
     const wait = !posts;
+    if (s.fallback_image) posts = posts?.map((p) => (p.img ? p : { ...p, img: s.fallback_image }));
     if (wait) posts = Array(countOf(s)).fill({ title: blank(36), text: blank(max), date: blank(12) });
     const anyImg = s.show_image !== false && (wait || posts.some((p) => p.img));
     return posts.map((p, i) => {
-      const meta = [s.show_date !== false && p.date, s.show_author && p.author, s.show_read_time !== false && p.mins && (s.read_time_label || "{minutes} min read").replace("{minutes}", p.mins)].filter(Boolean);
+      const meta = [p.label, s.show_date !== false && p.date, s.show_author && p.author, s.show_read_time !== false && p.mins && (s.read_time_label || "{minutes} min read").replace("{minutes}", p.mins)].filter(Boolean);
       const url = esc(p.url || "#");
       // A post without a photo gets a blank frame when others have one (rows line up).
       const img = anyImg
@@ -174,7 +175,7 @@
     },
     style({ s }, PS) {
       const n = s.source === "manual" ? manual(s).length : countOf(s);
-      return `${PS.style(s)}${s.meta_separator ? `--ps-blog-sep: ${JSON.stringify(s.meta_separator)}; ` : ""}--ps-blog-cols: ${colsOf(s)}; ${n ? `--ps-blog-rest: ${Math.max(1, n - 1)};` : ""}`;
+      return `${PS.style(s)}${s.meta_separator ? `--ps-blog-sep: ${JSON.stringify(s.meta_separator)}; ` : ""}--ps-blog-cols: ${n && (n < colsOf(s) || layoutOf(s) === "grid") ? Math.max(2, PS.fitCols(n, colsOf(s))) : colsOf(s)}; ${n ? `--ps-blog-rest: ${Math.max(1, n - 1)};` : ""}`;
     },
     html,
     mount,

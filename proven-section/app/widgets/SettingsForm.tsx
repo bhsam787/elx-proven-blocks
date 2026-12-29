@@ -10,6 +10,8 @@ import { fieldApplies } from "./showIf";
 interface Group {
   title: string;
   settings: SettingDef[];
+  /** The header's own note (the first item's, for a list). */
+  info?: string;
   /** "Photo 1", "Photo 2"…: one repeatable list (the items share their fields). */
   list?: { noun: string; items: Group[] };
 }
@@ -20,7 +22,7 @@ function groupSettings(defs: SettingDef[], hidden: string[] = []): Group[] {
   for (const setting of defs) {
     // "Design style" (look) is picked in the Design card above the form, not here.
     if (setting.id === "look" || (setting.id && hidden.includes(setting.id))) continue;
-    if (setting.type === "header") groups.push({ title: setting.content ?? "", settings: [] });
+    if (setting.type === "header") groups.push({ title: setting.content ?? "", settings: [], info: setting.info });
     else {
       if (!groups.length) groups.push({ title: "Content", settings: [] });
       groups[groups.length - 1].settings.push(setting);
@@ -52,6 +54,7 @@ function listGroups(groups: Group[]): Group[] {
       out.push({
         title: groups.some((g) => g.title === plural(match[1])) ? `${match[1]} list` : plural(match[1]),
         settings: items.flatMap((item) => item.settings),
+        info: items[0].info,
         list: { noun: match[1], items },
       });
   }
@@ -69,7 +72,7 @@ export function styleDefs(defs: SettingDef[]): SettingDef[] {
 
 /** What an emptied list item gets (ranges and choices keep their defaults). */
 const emptyValue = (setting: SettingDef) =>
-  setting.type === "checkbox" ? false : ["range", "number", "select", "radio"].includes(setting.type) ? (setting.default ?? null) : "";
+  setting.type === "checkbox" ? (setting.default ?? false) : ["range", "number", "select", "radio"].includes(setting.type) ? (setting.default ?? null) : "";
 /** An item counts as used once a merchant-facing field has something in it. */
 const hasContent = (item: Group, values: Settings) =>
   item.settings.some((setting) => {
@@ -89,7 +92,7 @@ const humanHandle = (handle: string) => {
   return words ? words[0].toUpperCase() + words.slice(1) : "";
 };
 const short = (text: string) => (text.length > 42 ? `${text.slice(0, 40)}…` : text);
-/** A short name for an item: its picked product, else its first filled text. */
+/** A short name for an item: its picked product, else its first filled text, else its collection. */
 const summary = (item: Group, values: Settings) => {
   for (const setting of item.settings) {
     if (!setting.id || setting.type !== "product") continue;
@@ -104,7 +107,8 @@ const summary = (item: Group, values: Settings) => {
       .trim();
     if (text) return short(text);
   }
-  return "";
+  const collection = item.settings.find((setting) => setting.type === "collection" && setting.id && values[setting.id]);
+  return collection ? short(humanHandle(String(values[collection.id!]))) : "";
 };
 
 /** Polaris icons for the setting groups. */
@@ -406,6 +410,7 @@ export function SettingsForm({
                 </button>
                 {isOpen && (
                   <div className="pve-row__body">
+                    {group.info && <s-paragraph color="subdued">{group.info}</s-paragraph>}
                     {list ? (
                       <ListGroup group={{ ...group, list }} values={values} onChange={onChange} onChangeMany={many} onShown={shownSetters[group.title]} />
                     ) : (
@@ -610,7 +615,7 @@ function fileName(url: string) {
 /**
  * Image and video settings, like the theme editor's: a preview box with
  * "Select image" (Shopify Files picker with upload), Change / Remove, and
- * "Use a link" for a file hosted elsewhere. The value is the file's url.
+ * Videos also have "Use a link" for a file hosted elsewhere (not images: user, 2026-12-29). The value is the file's url.
  */
 export function MediaField({
   label,
@@ -660,9 +665,11 @@ export function MediaField({
         ) : (
           <div className="pve-mpick__empty">
             <s-button onClick={() => setPicking(true)}>{`Select ${noun}`}</s-button>
-            <s-button variant="tertiary" onClick={() => setLinking((open) => !open)}>
-              Use a link
-            </s-button>
+            {kind === "video" && (
+              <s-button variant="tertiary" onClick={() => setLinking((open) => !open)}>
+                Use a link
+              </s-button>
+            )}
           </div>
         )}
       </div>
@@ -670,7 +677,7 @@ export function MediaField({
         // Typed into a draft first: saving on every keystroke stored the first letter as the url.
         <div className="pve-mpick__link">
           <PolarisField
-            label={`${noun === "video" ? "Video" : "Image"} link`}
+            label="Video link"
             value={draft}
             placeholder="https://…"
             details="A file hosted elsewhere. Shopify Files is faster and safer."

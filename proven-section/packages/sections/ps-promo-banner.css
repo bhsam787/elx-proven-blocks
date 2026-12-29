@@ -555,3 +555,10 @@
     display: inline;
   }
 }
+
+/* Optional second button: an outline in the text's colour. */
+.ps-promo a.ps-promo__btn.ps-promo__btn--2 {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  color: inherit !important;
+}

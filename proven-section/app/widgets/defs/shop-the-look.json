@@ -102,6 +102,12 @@
       "content": "Pick up to 6 products and place each dot on the photo: across is 0% at the left edge, 100% at the right; down is 0% at the top."
     },
     {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show prices",
+      "default": true
+    },
+    {
       "type": "header",
       "content": "Product 1"
     },
@@ -110,6 +116,18 @@
       "id": "product_1",
       "label": "Product",
       "info": "Blank: no dot."
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Own title",
+      "info": "Blank: the product's title."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Own photo",
+      "info": "Blank: the product's photo. The Numbered index layout shows no photos."
     },
     {
       "type": "text",
@@ -148,6 +166,18 @@
     },
     {
       "type": "text",
+      "id": "title_2",
+      "label": "Own title",
+      "info": "Blank: the product's title."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Own photo",
+      "info": "Blank: the product's photo. The Numbered index layout shows no photos."
+    },
+    {
+      "type": "text",
       "id": "marker_2",
       "label": "Dot label",
       "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
@@ -180,6 +210,18 @@
       "type": "product",
       "id": "product_3",
       "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Own title",
+      "info": "Blank: the product's title."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Own photo",
+      "info": "Blank: the product's photo. The Numbered index layout shows no photos."
     },
     {
       "type": "text",
@@ -218,6 +260,18 @@
     },
     {
       "type": "text",
+      "id": "title_4",
+      "label": "Own title",
+      "info": "Blank: the product's title."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Own photo",
+      "info": "Blank: the product's photo. The Numbered index layout shows no photos."
+    },
+    {
+      "type": "text",
       "id": "marker_4",
       "label": "Dot label",
       "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
@@ -250,6 +304,18 @@
       "type": "product",
       "id": "product_5",
       "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "title_5",
+      "label": "Own title",
+      "info": "Blank: the product's title."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Own photo",
+      "info": "Blank: the product's photo. The Numbered index layout shows no photos."
     },
     {
       "type": "text",
@@ -288,6 +354,18 @@
     },
     {
       "type": "text",
+      "id": "title_6",
+      "label": "Own title",
+      "info": "Blank: the product's title."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Own photo",
+      "info": "Blank: the product's photo. The Numbered index layout shows no photos."
+    },
+    {
+      "type": "text",
       "id": "marker_6",
       "label": "Dot label",
       "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
@@ -320,6 +398,18 @@
       "type": "product",
       "id": "product_7",
       "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "title_7",
+      "label": "Own title",
+      "info": "Blank: the product's title."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Own photo",
+      "info": "Blank: the product's photo. The Numbered index layout shows no photos."
     },
     {
       "type": "text",
@@ -358,6 +448,18 @@
     },
     {
       "type": "text",
+      "id": "title_8",
+      "label": "Own title",
+      "info": "Blank: the product's title."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Own photo",
+      "info": "Blank: the product's photo. The Numbered index layout shows no photos."
+    },
+    {
+      "type": "text",
       "id": "marker_8",
       "label": "Dot label",
       "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
@@ -390,6 +492,18 @@
       "type": "product",
       "id": "product_9",
       "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "title_9",
+      "label": "Own title",
+      "info": "Blank: the product's title."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Own photo",
+      "info": "Blank: the product's photo. The Numbered index layout shows no photos."
     },
     {
       "type": "text",
@@ -428,6 +542,18 @@
     },
     {
       "type": "text",
+      "id": "title_10",
+      "label": "Own title",
+      "info": "Blank: the product's title."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Own photo",
+      "info": "Blank: the product's photo. The Numbered index layout shows no photos."
+    },
+    {
+      "type": "text",
       "id": "marker_10",
       "label": "Dot label",
       "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
@@ -463,6 +589,18 @@
     },
     {
       "type": "text",
+      "id": "title_11",
+      "label": "Own title",
+      "info": "Blank: the product's title."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Own photo",
+      "info": "Blank: the product's photo. The Numbered index layout shows no photos."
+    },
+    {
+      "type": "text",
       "id": "marker_11",
       "label": "Dot label",
       "info": "Short text on the dot and in the list, e.g. “A”. Blank: the number."
@@ -495,6 +633,18 @@
       "type": "product",
       "id": "product_12",
       "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "title_12",
+      "label": "Own title",
+      "info": "Blank: the product's title."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Own photo",
+      "info": "Blank: the product's photo. The Numbered index layout shows no photos."
     },
     {
       "type": "text",
@@ -562,6 +712,21 @@
       "id": "choose_error",
       "label": "Message when a size is missing",
       "default": "Choose a size for {product}"
+    },
+    {
+      "type": "text",
+      "id": "more_label",
+      "label": "Link under the products",
+      "info": "E.g. “See the whole collection”. Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "more_link",
+      "label": "Where the link goes",
+      "info": "Blank: no link.",
+      "show_if": {
+        "more_label": "$set"
+      }
     },
     {
       "type": "header",

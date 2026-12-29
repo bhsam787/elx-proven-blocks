@@ -272,3 +272,15 @@
     padding-right: 10px;
   }
 }
+/* Link after the message */
+.ps-dsc a.ps-dsc__link {
+  margin-left: 4px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ps-dsc a.ps-dsc__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

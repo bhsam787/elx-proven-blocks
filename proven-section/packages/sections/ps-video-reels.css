@@ -231,6 +231,7 @@
   scrollbar-width: none;
   padding: 3px;
   margin: -3px;
+  justify-content: safe center;
 }
 .ps-reel--row .ps-reel__list::-webkit-scrollbar {
   display: none;
@@ -263,6 +264,9 @@
 @container (min-width: 900px) {
   .ps-reel--grid .ps-reel__list {
     grid-template-columns: repeat(var(--ps-reel-cols), minmax(0, 1fr));
+    /* Fewer reels than columns: same size, centred. */
+    max-width: var(--ps-reel-w);
+    margin-inline: auto;
   }
 }
 

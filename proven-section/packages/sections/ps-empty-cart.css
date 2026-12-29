@@ -552,3 +552,41 @@
     scroll-snap-align: start;
   }
 }
+/* The merchant's photo in place of the icon, and a second button */
+.ps-empty__photo {
+  width: min(100%, 480px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 6px;
+  border-radius: var(--ps-radius);
+  object-fit: cover;
+}
+.ps-empty__btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: inherit;
+  gap: 4px 10px;
+}
+.ps-empty--center .ps-empty__btns {
+  justify-content: center;
+}
+.ps-empty__btn--2 {
+  border: 1.5px solid var(--ps-accent);
+  background: transparent;
+  color: var(--ps-accent);
+}
+.ps-empty.ps-look--list .ps-empty__photo {
+  width: 100%;
+}
+.ps-empty.ps-look--list .ps-empty__btns {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 6px;
+}
+.ps-empty.ps-look--list .ps-empty__btns .ps-empty__btn {
+  flex: 1 1 180px;
+}
+.ps-empty.ps-look--list .ps-empty__name:not(:has(~ .ps-empty__price)) {
+  grid-row: 1 / span 2;
+  align-self: center;
+}

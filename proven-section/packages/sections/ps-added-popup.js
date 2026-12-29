@@ -110,7 +110,7 @@
         const second =
           s.secondary === "cart" && s.primary !== "cart"
             ? `<a class="ps-addp__btn ps-addp__btn--ghost" href="${PS.esc(ctx.routes.cart || `${root}cart`)}">${PS.esc(s.cart_label || "View cart")}</a>`
-            : `<button type="button" class="ps-addp__btn ps-addp__btn--ghost" data-close>${PS.esc(s.continue_label || "Continue shopping")}</button>`;
+            : s.secondary === "none" ? "" : `<button type="button" class="ps-addp__btn ps-addp__btn--ghost" data-close>${PS.esc(s.continue_label || "Continue shopping")}</button>`;
         const timer = Number(s.auto_close) > 0 && !instant ? `<span class="ps-addp__timer" style="--ps-addp-t:${Number(s.auto_close)}s" aria-hidden="true"></span>` : "";
         layer.innerHTML = `<div class="ps-addp__backdrop" data-close></div>
 <div class="ps-addp__dialog ps-surface" role="dialog" aria-modal="true" aria-labelledby="${id}-t" tabindex="-1">${timer}
@@ -128,13 +128,19 @@ ${itemHtml(item)}<div data-sub>${subtotalHtml(cart)}</div>
         const box = layer.querySelector(".ps-addp__addons");
         if (!count || !box) return;
         let list = [];
+        const own = Array.isArray(s.addon_products) && s.addon_products.length ? s.addon_products : null;
+        const simple = (p) => {
+          const first = (p.variants || []).find((v) => v.available);
+          return { id: p.id, title: p.title, url: p.url || `${ctx.routes.products}/${p.handle}`, price: p.price ?? first?.price, image: p.featured_image, variant_id: first?.id };
+        };
         try {
-          if (PS.preview) list = window.PS_PREVIEW_DATA?.recommendations || [];
+          if (own) list = (await Promise.all(own.map((handle) => fetch(`${ctx.routes.products}/${encodeURIComponent(handle)}.js`).then((r) => (r.ok ? r.json() : null)).catch(() => null)))).filter(Boolean).map(simple);
+          else if (PS.preview) list = window.PS_PREVIEW_DATA?.recommendations || [];
           else {
             for (const intent of ["complementary", "related"]) {
               const url = `${ctx.routes.recommendations || `${root}recommendations/products`}.json?product_id=${encodeURIComponent(item.product_id)}&limit=${count + 1}&intent=${intent}`;
               const res = await fetch(url, { headers: { Accept: "application/json" } });
-              list = res.ok ? ((await res.json()).products || []).map((p) => ({ id: p.id, title: p.title, url: p.url, price: p.price, image: p.featured_image, variant_id: (p.variants || []).find((v) => v.available)?.id })) : [];
+              list = res.ok ? ((await res.json()).products || []).map(simple) : [];
               if (list.length) break;
             }
           }

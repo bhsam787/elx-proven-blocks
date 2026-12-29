@@ -47,6 +47,12 @@
       "default": "Join them today"
     },
     {
+      "type": "url",
+      "id": "link",
+      "label": "Link",
+      "info": "Opens when a shopper taps the badge, e.g. your reviews page or a collection. Blank: no link."
+    },
+    {
       "type": "text",
       "id": "separator",
       "label": "Between the claim and the second line",
@@ -88,6 +94,10 @@
         {
           "value": "fire",
           "label": "Fire"
+        },
+        {
+          "value": "none",
+          "label": "None"
         }
       ],
       "default": "heart"

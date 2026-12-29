@@ -3,7 +3,7 @@
    layer: no theme transform can trap it) with an optional "Shop this" link,
    priced from /products/<handle>.js on open. Contract: docs/SECTION_CONTRACT.md */
 (() => {
-  const photosOf = (s, PS) => {
+  const photosOf = (s) => {
     const photos = [];
     for (let i = 1; i <= 12; i++) {
       if (s[`image_${i}`]) {
@@ -13,21 +13,10 @@
           quote: s[`quote_${i}`] || "",
           stars: Math.min(5, Math.max(0, Math.round(Number(s[`stars_${i}`]) || 0))),
           product: String(s[`product_${i}`] || "").trim(),
+          alt: s[`alt_${i}`],
+          link: String(s[`link_${i}`] || "").trim(),
         });
       }
-    }
-    // Admin preview only: sample captions when the merchant hasn't written any (never live).
-    if (!photos.some((p) => p.name || p.quote || p.stars) && PS.preview) {
-      const SAMPLE = [
-        ["Anna K.", "So soft, I wear it almost every day."],
-        ["Jonas M.", "Fits true to size and still looks new after many washes."],
-        ["Sofia R.", "Warm without being bulky. Ordered a second colour."],
-        ["Lukas B.", "Great quality for the price."],
-      ];
-      photos.forEach((p, i) => {
-        const [name, quote] = SAMPLE[i % SAMPLE.length];
-        Object.assign(p, { name, quote, stars: 5 });
-      });
     }
     return photos;
   };
@@ -44,7 +33,7 @@
           s.verified_label ? `<span class="ps-ugc__ok">${esc(s.verified_label)}</span>` : ""
         }</span>`
       : "";
-  const alt = (p) => (p.name ? `${p.name}: ${p.quote || ""}`.trim() : p.quote || "");
+  const alt = (p) => p.alt || (p.name ? `${p.name}: ${p.quote || ""}`.trim() : p.quote || "");
   const arrow = (d) =>
     `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const LEFT = arrow("M14.5 6 8.5 12l6 6");
@@ -52,7 +41,7 @@
 
   function html({ s, ctx, id: root }, PS) {
     const esc = PS.esc;
-    const photos = photosOf(s, PS);
+    const photos = photosOf(s);
     if (!photos.length)
       return ctx.design || PS.preview ? `<p class="ps-ugc__empty">Add your customers' photos ${PS.preview ? "in the Content tab" : "(in the ELX - Proven Section app)"} to show them here.</p>` : "";
     const caption = (p) =>
@@ -73,7 +62,9 @@
             ? `<button type="button" class="ps-ugc__tile" data-i="${i}" aria-haspopup="dialog" aria-label="${esc(
                 `${p.name || s.heading || ""} ${i + 1}/${photos.length}`.trim(),
               )}">${inner}</button>`
-            : `<div class="ps-ugc__tile">${inner}</div>`
+            : p.link
+              ? `<a class="ps-ugc__tile" href="${esc(p.link)}"${alt(p) ? "" : ` aria-label="${esc(s.link_label || "See the post")}"`}>${inner}</a>`
+              : `<div class="ps-ugc__tile">${inner}</div>`
         }</li>`;
       })
       .join("");
@@ -102,7 +93,7 @@ ${open ? box() : ""}</div>`;
   function mount(el, data, PS) {
     const { s, ctx } = data;
     const esc = PS.esc;
-    const photos = photosOf(s, PS);
+    const photos = photosOf(s);
     if (!photos.length) return;
     const list = el.querySelector(".ps-ugc__list");
 
@@ -146,7 +137,8 @@ ${open ? box() : ""}</div>`;
       const link = p.product
         ? `<a class="ps-ugc__shop" href="${esc(`${ctx.routes.products}/${p.product}`)}"><span class="ps-ugc__shop-name">${esc(s.shop_label || "Shop this")}</span><span class="ps-ugc__shop-price"></span>${RIGHT}</a>`
         : "";
-      info.innerHTML = `${stars(p.stars)}${p.quote ? `<q class="ps-ugc__quote">${esc(p.quote)}</q>` : ""}${who(p, s, esc)}${link}<span class="ps-ugc__count">${at + 1} / ${photos.length}</span>`;
+      const post = p.link ? `<a class="ps-ugc__shop" href="${esc(p.link)}"><span class="ps-ugc__shop-name">${esc(s.link_label || "See the post")}</span>${RIGHT}</a>` : "";
+      info.innerHTML = `${stars(p.stars)}${p.quote ? `<q class="ps-ugc__quote">${esc(p.quote)}</q>` : ""}${who(p, s, esc)}${link}${post}<span class="ps-ugc__count">${at + 1} / ${photos.length}</span>`;
       if (p.product) {
         product(p.product).then((item) => {
           const a = info.querySelector(".ps-ugc__shop");
@@ -178,8 +170,8 @@ ${open ? box() : ""}</div>`;
 
   (window.PSQ = window.PSQ || []).push(["customer-photos", {
     // "is-static" (everything fits, no arrows): a first guess for a wide page, mount() measures.
-    cls({ s }, PS) {
-      const n = photosOf(s, PS).length;
+    cls({ s }) {
+      const n = photosOf(s).length;
       return `ps-ugc ps-ugc--${s.layout === "grid" ? "grid" : "strip"} ps-ugc--cap-${s.captions || "below"} ps-qm--${s.quote_marks || "curly"}${s.layout !== "grid" && n > 1 && n < 5 ? " is-static" : ""}`;
     },
     html,

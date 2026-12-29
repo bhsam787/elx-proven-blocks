@@ -1513,6 +1513,259 @@
     },
     {
       "type": "header",
+      "content": "Own badge 1",
+      "info": "Your own payment or security badges, e.g. a payment method Shopify doesn't list. They show after the payment icons, also when those are off. Only use badges you are allowed to show."
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image_1",
+      "label": "Badge image"
+    },
+    {
+      "type": "text",
+      "id": "badge_alt_1",
+      "label": "Badge name (for screen readers)",
+      "info": "E.g. “Secure checkout verified”."
+    },
+    {
+      "type": "url",
+      "id": "badge_link_1",
+      "label": "Link (optional)",
+      "info": "Blank: only the image."
+    },
+    {
+      "type": "header",
+      "content": "Own badge 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image_2",
+      "label": "Badge image"
+    },
+    {
+      "type": "text",
+      "id": "badge_alt_2",
+      "label": "Badge name (for screen readers)",
+      "info": "E.g. “Secure checkout verified”."
+    },
+    {
+      "type": "url",
+      "id": "badge_link_2",
+      "label": "Link (optional)",
+      "info": "Blank: only the image."
+    },
+    {
+      "type": "header",
+      "content": "Own badge 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image_3",
+      "label": "Badge image"
+    },
+    {
+      "type": "text",
+      "id": "badge_alt_3",
+      "label": "Badge name (for screen readers)",
+      "info": "E.g. “Secure checkout verified”."
+    },
+    {
+      "type": "url",
+      "id": "badge_link_3",
+      "label": "Link (optional)",
+      "info": "Blank: only the image."
+    },
+    {
+      "type": "header",
+      "content": "Own badge 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image_4",
+      "label": "Badge image"
+    },
+    {
+      "type": "text",
+      "id": "badge_alt_4",
+      "label": "Badge name (for screen readers)",
+      "info": "E.g. “Secure checkout verified”."
+    },
+    {
+      "type": "url",
+      "id": "badge_link_4",
+      "label": "Link (optional)",
+      "info": "Blank: only the image."
+    },
+    {
+      "type": "header",
+      "content": "Own badge 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image_5",
+      "label": "Badge image"
+    },
+    {
+      "type": "text",
+      "id": "badge_alt_5",
+      "label": "Badge name (for screen readers)",
+      "info": "E.g. “Secure checkout verified”."
+    },
+    {
+      "type": "url",
+      "id": "badge_link_5",
+      "label": "Link (optional)",
+      "info": "Blank: only the image."
+    },
+    {
+      "type": "header",
+      "content": "Own badge 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image_6",
+      "label": "Badge image"
+    },
+    {
+      "type": "text",
+      "id": "badge_alt_6",
+      "label": "Badge name (for screen readers)",
+      "info": "E.g. “Secure checkout verified”."
+    },
+    {
+      "type": "url",
+      "id": "badge_link_6",
+      "label": "Link (optional)",
+      "info": "Blank: only the image."
+    },
+    {
+      "type": "header",
+      "content": "Own badge 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image_7",
+      "label": "Badge image"
+    },
+    {
+      "type": "text",
+      "id": "badge_alt_7",
+      "label": "Badge name (for screen readers)",
+      "info": "E.g. “Secure checkout verified”."
+    },
+    {
+      "type": "url",
+      "id": "badge_link_7",
+      "label": "Link (optional)",
+      "info": "Blank: only the image."
+    },
+    {
+      "type": "header",
+      "content": "Own badge 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image_8",
+      "label": "Badge image"
+    },
+    {
+      "type": "text",
+      "id": "badge_alt_8",
+      "label": "Badge name (for screen readers)",
+      "info": "E.g. “Secure checkout verified”."
+    },
+    {
+      "type": "url",
+      "id": "badge_link_8",
+      "label": "Link (optional)",
+      "info": "Blank: only the image."
+    },
+    {
+      "type": "header",
+      "content": "Own badge 9"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image_9",
+      "label": "Badge image"
+    },
+    {
+      "type": "text",
+      "id": "badge_alt_9",
+      "label": "Badge name (for screen readers)",
+      "info": "E.g. “Secure checkout verified”."
+    },
+    {
+      "type": "url",
+      "id": "badge_link_9",
+      "label": "Link (optional)",
+      "info": "Blank: only the image."
+    },
+    {
+      "type": "header",
+      "content": "Own badge 10"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image_10",
+      "label": "Badge image"
+    },
+    {
+      "type": "text",
+      "id": "badge_alt_10",
+      "label": "Badge name (for screen readers)",
+      "info": "E.g. “Secure checkout verified”."
+    },
+    {
+      "type": "url",
+      "id": "badge_link_10",
+      "label": "Link (optional)",
+      "info": "Blank: only the image."
+    },
+    {
+      "type": "header",
+      "content": "Own badge 11"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image_11",
+      "label": "Badge image"
+    },
+    {
+      "type": "text",
+      "id": "badge_alt_11",
+      "label": "Badge name (for screen readers)",
+      "info": "E.g. “Secure checkout verified”."
+    },
+    {
+      "type": "url",
+      "id": "badge_link_11",
+      "label": "Link (optional)",
+      "info": "Blank: only the image."
+    },
+    {
+      "type": "header",
+      "content": "Own badge 12"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image_12",
+      "label": "Badge image"
+    },
+    {
+      "type": "text",
+      "id": "badge_alt_12",
+      "label": "Badge name (for screen readers)",
+      "info": "E.g. “Secure checkout verified”."
+    },
+    {
+      "type": "url",
+      "id": "badge_link_12",
+      "label": "Link (optional)",
+      "info": "Blank: only the image."
+    },
+    {
+      "type": "header",
       "content": "Style"
     },
     {

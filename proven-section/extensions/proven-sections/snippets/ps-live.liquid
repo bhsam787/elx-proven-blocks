@@ -81,10 +81,11 @@ assign f = false
 <li><a href="{{ y.url }}">{% if y.featured_image %}<img src="{{ y.featured_image | image_url: width: 600 }}" alt="" loading="lazy" width="600" height="750">{% endif %}
 <span class="ps-tabs__title">{{ k }}</span>
 {% if s.show_rating and r.rating %}<span class="ps-tabs__rating" style="--r: {{ r.rating | divided_by: r.scale_max | times: 100 }}%"><i aria-hidden="true">★★★★★</i>{{ r.rating | round: 1 }}</span>{% endif %}
-<span class="ps-tabs__price">{% if y.compare_at_price > y.price %}<s>{{ y.compare_at_price | money }}</s>{% endif %}<strong>{{ y.price | money }}</strong></span></a>
+{% if s.show_price != false %}<span class="ps-tabs__price">{% if y.compare_at_price > y.price %}<s>{{ y.compare_at_price | money }}</s>{% endif %}<strong>{{ y.price | money }}</strong></span>{% endif %}</a>
 {% if s.show_add and y.available %}<button type="button" class="ps-tabs__add" data-id="{{ y.selected_or_first_available_variant.id }}" data-title="{{ k }}" aria-label="{{ s.add_label | strip_html | strip | escape }}: {{ k }}"{% if y.variants.size > 1 %} data-url="{{ y.url }}" aria-expanded="false"{% endif %}>{% if s.add_symbol == nil %}+ {% elsif s.add_symbol != blank %}{{ s.add_symbol }} {% endif %}<span>{{ s.add_label }}</span></button>{% endif %}</li>
 {%- endfor -%}</ul>
-{%- if c.url != blank and s.view_all_label != blank -%}<a class="ps-tabs__all" href="{{ c.url }}">{{ s.view_all_label }}</a>{%- endif -%}
+{%- assign k = l | replace: 'label', 'link' -%}{%- assign k = s[k] | default: c.url -%}
+{%- if k != blank and s.view_all_label != blank -%}<a class="ps-tabs__all" href="{{ k | escape }}">{{ s.view_all_label }}</a>{%- endif -%}
 {%- endfor -%}[|].
 {%- when 'complete-the-look' -%}{%- comment -%} 0 the picked products' cards; without picks one card with {names}, filled in by the script {%- endcomment -%}
 {%- capture x -%}
@@ -120,7 +121,7 @@ endfor
 {%- when 'pick' -%}
 <li class="ps-ctl__item"><a class="ps-ctl__media" href="{{ url }}" tabindex="-1" aria-hidden="true">{% if img %}<img src="{{ img }}" alt="" loading="lazy" width="160" height="160">{% endif %}</a>
 <span class="ps-ctl__info"><a class="ps-ctl__title" href="{{ url }}">{{ title }}</a>
-<span class="ps-ctl__price"><strong>{{ price }}</strong>{% if was %}<s class="ps-muted">{{ was }}</s>{% endif %}</span></span>
+{% if s.show_price != false %}<span class="ps-ctl__price"><strong>{{ price }}</strong>{% if was and s.show_compare != false %}<s class="ps-muted">{{ was }}</s>{% endif %}</span>{% endif %}</span>
 {% if s.show_add and id %}<button type="button" class="ps-ctl__add" data-variant-id="{{ id }}" aria-label="{{ l | replace: '"', '&quot;' }}: {{ title }}"><span class="ps-ctl__plus" aria-hidden="true">{{ s.add_symbol | default: '+' }}</span><span class="ps-ctl__add-text">{{ l }}</span></button>{% endif %}</li>
 {%- when 'product-spotlight' -%}{%- comment -%} 0 title, 1 url, 2 the photo's src, 3 price, 4 room for the options, 5 description, 6 thumbnails' style {%- endcomment -%}
 {%- assign y = all_products[s.product] -%}

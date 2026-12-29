@@ -256,3 +256,11 @@ html.ps-cheer-hold :is(cart-drawer, cart-notification, cart-drawer-component, #C
 .ps-look--bubble .ps-cheer__sub {
   opacity: 0.8;
 }
+/* Link after the message */
+.ps-cheer a.ps-cheer__link {
+  color: inherit;
+  font-size: 0.9em;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

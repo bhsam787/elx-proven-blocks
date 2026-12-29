@@ -329,3 +329,12 @@
 .ps-rv.ps-look--list.ps-rv--n-none .ps-rv__item::before {
   content: none;
 }
+/* Prices switched off */
+.ps-rv.ps-look--tiles .ps-rv__title:not(:has(~ .ps-rv__price)) {
+  padding-bottom: 12px;
+}
+.ps-rv.ps-look--list .ps-rv__title:not(:has(~ .ps-rv__price)),
+.ps-rv.ps-look--pills .ps-rv__title:not(:has(~ .ps-rv__price)) {
+  grid-row: 1 / span 2;
+  align-self: center;
+}

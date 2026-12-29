@@ -360,7 +360,9 @@
     {
       "type": "select",
       "id": "badge_icon",
-      "show_if": {"badge_text": "$set"},
+      "show_if": {
+        "badge_text": "$set"
+      },
       "label": "Badge icon",
       "options": [
         {
@@ -382,6 +384,15 @@
       ],
       "default": "play",
       "info": "Used by the Single badge style."
+    },
+    {
+      "type": "url",
+      "id": "badge_link",
+      "label": "Badge link (optional)",
+      "info": "For example the article or the TV clip. Opens in a new tab.",
+      "show_if": {
+        "badge_text": "$set"
+      }
     },
     {
       "type": "text",

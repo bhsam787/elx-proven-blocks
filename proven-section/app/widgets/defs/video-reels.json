@@ -200,6 +200,21 @@
       "info": "Adds the product card with price and Add to cart in the player."
     },
     {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (instead of a product)",
+      "info": "A button in the player: a collection, a guide… Not shown when a product is picked."
+    },
+    {
+      "type": "text",
+      "id": "link_label_1",
+      "label": "Link button text",
+      "info": "Blank: “Shop now”.",
+      "show_if": {
+        "link_1": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Reel 2"
     },
@@ -223,6 +238,21 @@
       "type": "product",
       "id": "product_2",
       "label": "Product in the video"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (instead of a product)",
+      "info": "A button in the player: a collection, a guide… Not shown when a product is picked."
+    },
+    {
+      "type": "text",
+      "id": "link_label_2",
+      "label": "Link button text",
+      "info": "Blank: “Shop now”.",
+      "show_if": {
+        "link_2": "$set"
+      }
     },
     {
       "type": "header",
@@ -250,6 +280,21 @@
       "label": "Product in the video"
     },
     {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (instead of a product)",
+      "info": "A button in the player: a collection, a guide… Not shown when a product is picked."
+    },
+    {
+      "type": "text",
+      "id": "link_label_3",
+      "label": "Link button text",
+      "info": "Blank: “Shop now”.",
+      "show_if": {
+        "link_3": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Reel 4"
     },
@@ -273,6 +318,21 @@
       "type": "product",
       "id": "product_4",
       "label": "Product in the video"
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (instead of a product)",
+      "info": "A button in the player: a collection, a guide… Not shown when a product is picked."
+    },
+    {
+      "type": "text",
+      "id": "link_label_4",
+      "label": "Link button text",
+      "info": "Blank: “Shop now”.",
+      "show_if": {
+        "link_4": "$set"
+      }
     },
     {
       "type": "header",
@@ -300,6 +360,21 @@
       "label": "Product in the video"
     },
     {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (instead of a product)",
+      "info": "A button in the player: a collection, a guide… Not shown when a product is picked."
+    },
+    {
+      "type": "text",
+      "id": "link_label_5",
+      "label": "Link button text",
+      "info": "Blank: “Shop now”.",
+      "show_if": {
+        "link_5": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Reel 6"
     },
@@ -323,6 +398,21 @@
       "type": "product",
       "id": "product_6",
       "label": "Product in the video"
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (instead of a product)",
+      "info": "A button in the player: a collection, a guide… Not shown when a product is picked."
+    },
+    {
+      "type": "text",
+      "id": "link_label_6",
+      "label": "Link button text",
+      "info": "Blank: “Shop now”.",
+      "show_if": {
+        "link_6": "$set"
+      }
     },
     {
       "type": "header",
@@ -350,6 +440,21 @@
       "label": "Product in the video"
     },
     {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (instead of a product)",
+      "info": "A button in the player: a collection, a guide… Not shown when a product is picked."
+    },
+    {
+      "type": "text",
+      "id": "link_label_7",
+      "label": "Link button text",
+      "info": "Blank: “Shop now”.",
+      "show_if": {
+        "link_7": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Reel 8"
     },
@@ -373,6 +478,21 @@
       "type": "product",
       "id": "product_8",
       "label": "Product in the video"
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (instead of a product)",
+      "info": "A button in the player: a collection, a guide… Not shown when a product is picked."
+    },
+    {
+      "type": "text",
+      "id": "link_label_8",
+      "label": "Link button text",
+      "info": "Blank: “Shop now”.",
+      "show_if": {
+        "link_8": "$set"
+      }
     },
     {
       "type": "header",
@@ -399,6 +519,21 @@
       "label": "Product in the video"
     },
     {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (instead of a product)",
+      "info": "A button in the player: a collection, a guide… Not shown when a product is picked."
+    },
+    {
+      "type": "text",
+      "id": "link_label_9",
+      "label": "Link button text",
+      "info": "Blank: “Shop now”.",
+      "show_if": {
+        "link_9": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Reel 10"
     },
@@ -421,6 +556,21 @@
       "type": "product",
       "id": "product_10",
       "label": "Product in the video"
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (instead of a product)",
+      "info": "A button in the player: a collection, a guide… Not shown when a product is picked."
+    },
+    {
+      "type": "text",
+      "id": "link_label_10",
+      "label": "Link button text",
+      "info": "Blank: “Shop now”.",
+      "show_if": {
+        "link_10": "$set"
+      }
     },
     {
       "type": "header",
@@ -447,6 +597,21 @@
       "label": "Product in the video"
     },
     {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (instead of a product)",
+      "info": "A button in the player: a collection, a guide… Not shown when a product is picked."
+    },
+    {
+      "type": "text",
+      "id": "link_label_11",
+      "label": "Link button text",
+      "info": "Blank: “Shop now”.",
+      "show_if": {
+        "link_11": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Reel 12"
     },
@@ -469,6 +634,21 @@
       "type": "product",
       "id": "product_12",
       "label": "Product in the video"
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (instead of a product)",
+      "info": "A button in the player: a collection, a guide… Not shown when a product is picked."
+    },
+    {
+      "type": "text",
+      "id": "link_label_12",
+      "label": "Link button text",
+      "info": "Blank: “Shop now”.",
+      "show_if": {
+        "link_12": "$set"
+      }
     },
     {
       "type": "header",

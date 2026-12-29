@@ -84,6 +84,12 @@
         ${s.chart_note ? `<p class="ps-size__note ps-muted">${PS.esc(s.chart_note)}</p>` : ""}`;
     }
 
+    /** The merchant's own photo and link, with the chart (or the finder when there is no chart). */
+    const helpHtml = () =>
+      `${s.measure_image ? `<img class="ps-size__photo" src="${PS.esc(PS.sized(s.measure_image, 1000))}" alt="${PS.esc(s.measure_alt || "")}" width="800" height="600" loading="lazy">` : ""}${
+        s.help_label && s.help_link ? `<a class="ps-size__help" href="${PS.esc(s.help_link)}">${PS.esc(s.help_label)}</a>` : ""
+      }`;
+
     function finderHtml() {
       const f = (id, label, suffix) =>
         `<label class="ps-size__field"><span>${PS.esc(label)}</span><span class="ps-size__input"><input name="${id}" type="number" inputmode="decimal" min="0" step="any" required><em>${PS.esc(suffix)}</em></span></label>`;
@@ -145,7 +151,7 @@
               .map((t, i) => `<button type="button" role="tab" id="${tid(i)}" aria-controls="${tid(i)}-p" aria-selected="${i === tab}" tabindex="${i === tab ? 0 : -1}">${PS.esc(t)}</button>`)
               .join("")}</div>`
           : ""
-      }<div role="tabpanel" id="${tid(tab)}-p" aria-labelledby="${tid(tab)}" class="ps-size__pane">${tab === 0 ? finderHtml() : chartHtml()}</div>`;
+      }<div role="tabpanel" id="${tid(tab)}-p" aria-labelledby="${tid(tab)}" class="ps-size__pane">${tab === 0 ? finderHtml() : chartHtml()}${tab || !tabs[1] ? helpHtml() : ""}</div>`;
     }
 
     function close() {
@@ -225,7 +231,7 @@
             }
           }
           if (event.key !== "Tab") return;
-          const items = [...layer.querySelectorAll('button, input, [tabindex="0"]')].filter((n) => n.offsetParent || n === document.activeElement);
+          const items = [...layer.querySelectorAll('button, input, a[href], [tabindex="0"]')].filter((n) => n.offsetParent || n === document.activeElement);
           const first = items[0];
           const last = items[items.length - 1];
           if (event.shiftKey && document.activeElement === first) (event.preventDefault(), last.focus());

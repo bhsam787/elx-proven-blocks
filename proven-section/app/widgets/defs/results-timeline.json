@@ -149,6 +149,18 @@
       "default": "A lighter, fresher start to your day from the very first serving."
     },
     {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Photo (optional)",
+      "info": "Shown above this milestone's text. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link (optional)",
+      "info": "“What changes” becomes the link. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Milestone 2"
     },
@@ -175,6 +187,18 @@
       "id": "text_2",
       "label": "One line about it",
       "default": "Your body settles into the routine and the afternoon slump fades."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Photo (optional)",
+      "info": "Shown above this milestone's text. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link (optional)",
+      "info": "“What changes” becomes the link. Blank: plain text."
     },
     {
       "type": "header",
@@ -205,6 +229,18 @@
       "default": "It becomes a habit you look forward to, no willpower needed."
     },
     {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Photo (optional)",
+      "info": "Shown above this milestone's text. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link (optional)",
+      "info": "“What changes” becomes the link. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Milestone 4"
     },
@@ -231,6 +267,18 @@
       "id": "text_4",
       "label": "One line about it",
       "default": "Better focus, better mood and a routine that lasts."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Photo (optional)",
+      "info": "Shown above this milestone's text. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link (optional)",
+      "info": "“What changes” becomes the link. Blank: plain text."
     },
     {
       "type": "header",
@@ -261,6 +309,18 @@
       "default": ""
     },
     {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Photo (optional)",
+      "info": "Shown above this milestone's text. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link (optional)",
+      "info": "“What changes” becomes the link. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Milestone 6"
     },
@@ -284,6 +344,18 @@
       "type": "textarea",
       "id": "text_6",
       "label": "One line about it"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Photo (optional)",
+      "info": "Shown above this milestone's text. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link (optional)",
+      "info": "“What changes” becomes the link. Blank: plain text."
     },
     {
       "type": "header",
@@ -311,6 +383,18 @@
       "label": "One line about it"
     },
     {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Photo (optional)",
+      "info": "Shown above this milestone's text. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link (optional)",
+      "info": "“What changes” becomes the link. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Milestone 8"
     },
@@ -334,6 +418,18 @@
       "type": "textarea",
       "id": "text_8",
       "label": "One line about it"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Photo (optional)",
+      "info": "Shown above this milestone's text. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link (optional)",
+      "info": "“What changes” becomes the link. Blank: plain text."
     },
     {
       "type": "header",
@@ -361,6 +457,18 @@
       "label": "One line about it"
     },
     {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Photo (optional)",
+      "info": "Shown above this milestone's text. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link (optional)",
+      "info": "“What changes” becomes the link. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Milestone 10"
     },
@@ -384,6 +492,18 @@
       "type": "textarea",
       "id": "text_10",
       "label": "One line about it"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Photo (optional)",
+      "info": "Shown above this milestone's text. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link (optional)",
+      "info": "“What changes” becomes the link. Blank: plain text."
     },
     {
       "type": "header",
@@ -411,6 +531,18 @@
       "label": "One line about it"
     },
     {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Photo (optional)",
+      "info": "Shown above this milestone's text. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link (optional)",
+      "info": "“What changes” becomes the link. Blank: plain text."
+    },
+    {
       "type": "header",
       "content": "Milestone 12"
     },
@@ -434,6 +566,18 @@
       "type": "textarea",
       "id": "text_12",
       "label": "One line about it"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Photo (optional)",
+      "info": "Shown above this milestone's text. Blank: no photo."
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link (optional)",
+      "info": "“What changes” becomes the link. Blank: plain text."
     },
     {
       "type": "header",

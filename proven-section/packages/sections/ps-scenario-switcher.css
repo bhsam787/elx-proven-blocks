@@ -490,3 +490,28 @@
 .ps-scn__tabs.is-fade-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
 .ps-scn__tabs.is-fade-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px); mask-image: linear-gradient(90deg, transparent, #000 48px); }
 .ps-scn__tabs.is-fade-l.is-fade-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+
+/* Optional link button per situation. */
+.ps-scn a.ps-scn__go {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 9px 20px;
+  border-radius: min(var(--ps-radius), 999px);
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.ps-scn a.ps-scn__go:hover {
+  filter: brightness(1.08);
+}
+.ps-scn a.ps-scn__go:focus-visible {
+  outline: 2px solid var(--ps-accent);
+  outline-offset: 3px;
+}
+.ps-scn.ps-look--overlay .ps-scn__panel:not(.ps-scn__panel--text) .ps-scn__go:focus-visible {
+  outline-color: #fff;
+}

@@ -200,12 +200,47 @@
     },
     {
       "type": "header",
-      "content": "Collection 1"
+      "content": "Card 1",
+      "info": "Pick a collection, or fill in your own photo, title and link. While every card is empty, your store's first collections show."
     },
     {
       "type": "collection",
       "id": "collection_1",
-      "label": "Collection 1"
+      "label": "Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Photo",
+      "info": "Blank: the collection's own photo."
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Title",
+      "info": "Blank: the collection's name."
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Text under the title",
+      "info": "Shown instead of the product count. Blank: the product count."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_1",
+      "label": "Show product count on this card",
+      "default": true,
+      "show_if": {
+        "show_count": true,
+        "text_1": ""
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link",
+      "info": "Blank: the collection page."
     },
     {
       "type": "text",
@@ -218,12 +253,46 @@
     },
     {
       "type": "header",
-      "content": "Collection 2"
+      "content": "Card 2"
     },
     {
       "type": "collection",
       "id": "collection_2",
-      "label": "Collection 2"
+      "label": "Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Photo",
+      "info": "Blank: the collection's own photo."
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Title",
+      "info": "Blank: the collection's name."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Text under the title",
+      "info": "Shown instead of the product count. Blank: the product count."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_2",
+      "label": "Show product count on this card",
+      "default": true,
+      "show_if": {
+        "show_count": true,
+        "text_2": ""
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link",
+      "info": "Blank: the collection page."
     },
     {
       "type": "text",
@@ -236,12 +305,46 @@
     },
     {
       "type": "header",
-      "content": "Collection 3"
+      "content": "Card 3"
     },
     {
       "type": "collection",
       "id": "collection_3",
-      "label": "Collection 3"
+      "label": "Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Photo",
+      "info": "Blank: the collection's own photo."
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Title",
+      "info": "Blank: the collection's name."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Text under the title",
+      "info": "Shown instead of the product count. Blank: the product count."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_3",
+      "label": "Show product count on this card",
+      "default": true,
+      "show_if": {
+        "show_count": true,
+        "text_3": ""
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Link",
+      "info": "Blank: the collection page."
     },
     {
       "type": "text",
@@ -254,12 +357,46 @@
     },
     {
       "type": "header",
-      "content": "Collection 4"
+      "content": "Card 4"
     },
     {
       "type": "collection",
       "id": "collection_4",
-      "label": "Collection 4"
+      "label": "Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Photo",
+      "info": "Blank: the collection's own photo."
+    },
+    {
+      "type": "text",
+      "id": "title_4",
+      "label": "Title",
+      "info": "Blank: the collection's name."
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Text under the title",
+      "info": "Shown instead of the product count. Blank: the product count."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_4",
+      "label": "Show product count on this card",
+      "default": true,
+      "show_if": {
+        "show_count": true,
+        "text_4": ""
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Link",
+      "info": "Blank: the collection page."
     },
     {
       "type": "text",
@@ -272,12 +409,46 @@
     },
     {
       "type": "header",
-      "content": "Collection 5"
+      "content": "Card 5"
     },
     {
       "type": "collection",
       "id": "collection_5",
-      "label": "Collection 5"
+      "label": "Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Photo",
+      "info": "Blank: the collection's own photo."
+    },
+    {
+      "type": "text",
+      "id": "title_5",
+      "label": "Title",
+      "info": "Blank: the collection's name."
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Text under the title",
+      "info": "Shown instead of the product count. Blank: the product count."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_5",
+      "label": "Show product count on this card",
+      "default": true,
+      "show_if": {
+        "show_count": true,
+        "text_5": ""
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Link",
+      "info": "Blank: the collection page."
     },
     {
       "type": "text",
@@ -290,12 +461,46 @@
     },
     {
       "type": "header",
-      "content": "Collection 6"
+      "content": "Card 6"
     },
     {
       "type": "collection",
       "id": "collection_6",
-      "label": "Collection 6"
+      "label": "Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Photo",
+      "info": "Blank: the collection's own photo."
+    },
+    {
+      "type": "text",
+      "id": "title_6",
+      "label": "Title",
+      "info": "Blank: the collection's name."
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Text under the title",
+      "info": "Shown instead of the product count. Blank: the product count."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_6",
+      "label": "Show product count on this card",
+      "default": true,
+      "show_if": {
+        "show_count": true,
+        "text_6": ""
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Link",
+      "info": "Blank: the collection page."
     },
     {
       "type": "text",
@@ -308,12 +513,46 @@
     },
     {
       "type": "header",
-      "content": "Collection 7"
+      "content": "Card 7"
     },
     {
       "type": "collection",
       "id": "collection_7",
-      "label": "Collection 7"
+      "label": "Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Photo",
+      "info": "Blank: the collection's own photo."
+    },
+    {
+      "type": "text",
+      "id": "title_7",
+      "label": "Title",
+      "info": "Blank: the collection's name."
+    },
+    {
+      "type": "text",
+      "id": "text_7",
+      "label": "Text under the title",
+      "info": "Shown instead of the product count. Blank: the product count."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_7",
+      "label": "Show product count on this card",
+      "default": true,
+      "show_if": {
+        "show_count": true,
+        "text_7": ""
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Link",
+      "info": "Blank: the collection page."
     },
     {
       "type": "text",
@@ -326,12 +565,46 @@
     },
     {
       "type": "header",
-      "content": "Collection 8"
+      "content": "Card 8"
     },
     {
       "type": "collection",
       "id": "collection_8",
-      "label": "Collection 8"
+      "label": "Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Photo",
+      "info": "Blank: the collection's own photo."
+    },
+    {
+      "type": "text",
+      "id": "title_8",
+      "label": "Title",
+      "info": "Blank: the collection's name."
+    },
+    {
+      "type": "text",
+      "id": "text_8",
+      "label": "Text under the title",
+      "info": "Shown instead of the product count. Blank: the product count."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_8",
+      "label": "Show product count on this card",
+      "default": true,
+      "show_if": {
+        "show_count": true,
+        "text_8": ""
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Link",
+      "info": "Blank: the collection page."
     },
     {
       "type": "text",
@@ -344,12 +617,46 @@
     },
     {
       "type": "header",
-      "content": "Collection 9"
+      "content": "Card 9"
     },
     {
       "type": "collection",
       "id": "collection_9",
-      "label": "Collection 9"
+      "label": "Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Photo",
+      "info": "Blank: the collection's own photo."
+    },
+    {
+      "type": "text",
+      "id": "title_9",
+      "label": "Title",
+      "info": "Blank: the collection's name."
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "Text under the title",
+      "info": "Shown instead of the product count. Blank: the product count."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_9",
+      "label": "Show product count on this card",
+      "default": true,
+      "show_if": {
+        "show_count": true,
+        "text_9": ""
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Link",
+      "info": "Blank: the collection page."
     },
     {
       "type": "text",
@@ -362,12 +669,46 @@
     },
     {
       "type": "header",
-      "content": "Collection 10"
+      "content": "Card 10"
     },
     {
       "type": "collection",
       "id": "collection_10",
-      "label": "Collection 10"
+      "label": "Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Photo",
+      "info": "Blank: the collection's own photo."
+    },
+    {
+      "type": "text",
+      "id": "title_10",
+      "label": "Title",
+      "info": "Blank: the collection's name."
+    },
+    {
+      "type": "text",
+      "id": "text_10",
+      "label": "Text under the title",
+      "info": "Shown instead of the product count. Blank: the product count."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_10",
+      "label": "Show product count on this card",
+      "default": true,
+      "show_if": {
+        "show_count": true,
+        "text_10": ""
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Link",
+      "info": "Blank: the collection page."
     },
     {
       "type": "text",
@@ -380,12 +721,46 @@
     },
     {
       "type": "header",
-      "content": "Collection 11"
+      "content": "Card 11"
     },
     {
       "type": "collection",
       "id": "collection_11",
-      "label": "Collection 11"
+      "label": "Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Photo",
+      "info": "Blank: the collection's own photo."
+    },
+    {
+      "type": "text",
+      "id": "title_11",
+      "label": "Title",
+      "info": "Blank: the collection's name."
+    },
+    {
+      "type": "text",
+      "id": "text_11",
+      "label": "Text under the title",
+      "info": "Shown instead of the product count. Blank: the product count."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_11",
+      "label": "Show product count on this card",
+      "default": true,
+      "show_if": {
+        "show_count": true,
+        "text_11": ""
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Link",
+      "info": "Blank: the collection page."
     },
     {
       "type": "text",
@@ -398,12 +773,46 @@
     },
     {
       "type": "header",
-      "content": "Collection 12"
+      "content": "Card 12"
     },
     {
       "type": "collection",
       "id": "collection_12",
-      "label": "Collection 12"
+      "label": "Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Photo",
+      "info": "Blank: the collection's own photo."
+    },
+    {
+      "type": "text",
+      "id": "title_12",
+      "label": "Title",
+      "info": "Blank: the collection's name."
+    },
+    {
+      "type": "text",
+      "id": "text_12",
+      "label": "Text under the title",
+      "info": "Shown instead of the product count. Blank: the product count."
+    },
+    {
+      "type": "checkbox",
+      "id": "count_12",
+      "label": "Show product count on this card",
+      "default": true,
+      "show_if": {
+        "show_count": true,
+        "text_12": ""
+      }
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Link",
+      "info": "Blank: the collection page."
     },
     {
       "type": "text",

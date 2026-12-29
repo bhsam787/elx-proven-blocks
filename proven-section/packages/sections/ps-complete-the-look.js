@@ -7,7 +7,7 @@
   const NAME = ("\u00a0".repeat(11) + " ").repeat(3);
   /** Placeholder with the size of a card. */
   const skeleton = (s, PS) => `<li class="ps-ctl__item ps-ctl__item--skeleton" aria-hidden="true"><span class="ps-ctl__media"></span>
-      <span class="ps-ctl__info"><span class="ps-ctl__title"><span class="ps-ctl__bone" style="width:auto;height:auto">${NAME}</span></span><span class="ps-ctl__price"><strong class="ps-ctl__bone" style="width:4em;height:auto">&nbsp;</strong></span></span>
+      <span class="ps-ctl__info"><span class="ps-ctl__title"><span class="ps-ctl__bone" style="width:auto;height:auto">${NAME}</span></span>${s.show_price === false ? "" : '<span class="ps-ctl__price"><strong class="ps-ctl__bone" style="width:4em;height:auto">&nbsp;</strong></span>'}</span>
       ${s.show_add ? `<span class="ps-ctl__add" style="visibility:hidden"><span class="ps-ctl__plus">+</span><span class="ps-ctl__add-text">${PS.esc(s.add_label || "Add")}</span></span>` : ""}</li>`;
 
   /** The store's card (template) for one recommendation; parts it has no value for go. */
@@ -53,7 +53,7 @@
         const cards = picked(s) ? (PS.live(data)[0] ?? "") : skeleton(s, PS).repeat(Number(s.limit) || 0);
         return `<div class="ps-ctl__box ps-surface${s.show_border ? " ps-surface--bordered" : ""}">
           ${PS.has(s.heading) ? `<p class="ps-ctl__heading ps-heading">${s.heading}</p>` : ""}
-          <ul class="ps-ctl__list" data-ps-ctl-list>${cards}</ul>
+          <ul class="ps-ctl__list" data-ps-ctl-list>${cards}</ul>${s.more_label && s.more_link ? `<a class="ps-ctl__more" href="${PS.esc(s.more_link)}">${PS.esc(s.more_label)}</a>` : ""}
           <p class="ps-ctl__status ps-visually-hidden" role="status" aria-live="polite"></p>
         </div>`;
       },

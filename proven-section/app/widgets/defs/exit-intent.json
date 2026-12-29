@@ -91,6 +91,20 @@
       "info": "Blank: hidden."
     },
     {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo",
+      "info": "Shown at the top of the popup. Blank: no photo."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Photo description (screen readers)",
+      "show_if": {
+        "image": "$set"
+      }
+    },
+    {
       "type": "header",
       "content": "Bestsellers"
     },
@@ -99,6 +113,13 @@
       "id": "collection",
       "label": "Collection",
       "info": "Pick a collection sorted by best selling. Blank: all products. Sold-out products are skipped."
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Or: products you pick",
+      "limit": 6,
+      "info": "Shown in this order, in place of the collection. Blank: the collection's products."
     },
     {
       "type": "range",
@@ -127,6 +148,21 @@
       "id": "view_label",
       "label": "View button text",
       "default": "View"
+    },
+    {
+      "type": "text",
+      "id": "more_label",
+      "label": "Link after the products",
+      "info": "E.g. “See all bestsellers”. Blank: no link."
+    },
+    {
+      "type": "url",
+      "id": "more_link",
+      "label": "Where the link goes",
+      "info": "Blank: no link.",
+      "show_if": {
+        "more_label": "$set"
+      }
     },
     {
       "type": "header",

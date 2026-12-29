@@ -71,6 +71,20 @@
       }
     },
     {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo",
+      "info": "Shown in place of the icon. Blank: the icon."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Photo description (screen readers)",
+      "show_if": {
+        "image": "$set"
+      }
+    },
+    {
       "type": "text",
       "id": "heading",
       "label": "Heading",
@@ -93,9 +107,26 @@
     {
       "type": "url",
       "id": "button_url",
-      "show_if": {"button_label": "$set"},
+      "show_if": {
+        "button_label": "$set"
+      },
       "label": "Button link",
       "default": "/collections/all"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Second button text",
+      "info": "E.g. “Take the quiz”. Blank: no button."
+    },
+    {
+      "type": "url",
+      "id": "button_2_url",
+      "label": "Second button link",
+      "info": "Blank: no button.",
+      "show_if": {
+        "button_2_label": "$set"
+      }
     },
     {
       "type": "header",
@@ -130,6 +161,16 @@
     },
     {
       "type": "text",
+      "id": "add_mark",
+      "label": "Mark before the add text",
+      "info": "Blank: no mark.",
+      "default": "+",
+      "show_if": {
+        "show_add": true
+      }
+    },
+    {
+      "type": "text",
       "id": "add_label",
       "label": "Add button text",
       "default": "Add"
@@ -155,6 +196,12 @@
       "id": "choose_label",
       "label": "Text for products with options",
       "default": "Choose"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show prices",
+      "default": true
     },
     {
       "type": "checkbox",

@@ -214,7 +214,7 @@ export function FilePicker({
           <s-banner tone="warning" heading="This app can't upload to your files yet">
             <s-paragraph>
               Uploading needs your OK to let the app add files to your store, and it wasn&apos;t given. You can still upload the file in Shopify
-              (Content → Files) and pick it here, or use a link.
+              (Content → Files) and pick it here{kind === "video" ? ", or use a link" : ""}.
             </s-paragraph>
             <s-button slot="secondary-actions" href="shopify://admin/content/files" target="_blank">
               Open Files in Shopify

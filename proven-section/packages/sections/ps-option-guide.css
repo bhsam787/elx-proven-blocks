@@ -446,3 +446,15 @@
 .ps-optg.ps-look--segments .ps-optg__now .ps-icon-badge {
   background: var(--ps-bg, #fff);
 }
+/* The link to a full guide, under everything. */
+.ps .ps-optg__guide {
+  order: 3;
+  justify-self: start;
+  color: var(--ps-accent);
+  font-size: 0.86em;
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+.ps-optg.ps-look--segments .ps-optg__guide {
+  margin-top: 10px;
+}

@@ -10,6 +10,8 @@
         low: s[`low_${i}`],
         high: s[`high_${i}`],
         word: s[`word_${i}`],
+        icon: s[`icon_${i}`],
+        text: s[`text_${i}`],
       }))
       .filter((m) => m.label);
   const factsOf = (s) =>
@@ -56,13 +58,13 @@ ${
         .map((m) => {
           const word = m.word || words[m.value - 1] || "";
           const label = `${m.label}: ${m.value}/5${word ? `, ${word}` : ""}`;
-          return `<li class="ps-mtr__row"><span class="ps-mtr__label">${esc(m.label)}</span>${
+          return `<li class="ps-mtr__row"><span class="ps-mtr__label">${m.icon && m.icon !== "none" ? PS.icon(m.icon) : ""}${esc(m.label)}</span>${
             word ? `<span class="ps-mtr__word">${esc(word)}</span>` : ""
           }<span class="ps-mtr__scale" role="img" aria-label="${esc(label)}">${scale(m.value)}</span>${
             s.show_ends && (m.low || m.high)
               ? `<span class="ps-mtr__ends" aria-hidden="true"><span>${esc(m.low || "")}</span><span>${esc(m.high || "")}</span></span>`
               : ""
-          }</li>`;
+          }${m.text ? `<span class="ps-mtr__note">${esc(m.text)}</span>` : ""}</li>`;
         })
         .join("")}</ul>`
     : ""

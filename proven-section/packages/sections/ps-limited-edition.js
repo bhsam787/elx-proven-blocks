@@ -27,10 +27,10 @@
         const box = (last) => {
           // Core's sparkle and fire without their small second shape.
           const icon = PS.icon(last ? s.last_icon || "clock" : s.icon || "sparkle").replace(/(<path[^>]*>)<path[^>]*>/, "$1");
-          const line = text(last ? s.last_line : s.line);
+          const line = text(last ? s.last_line : s.line), label = esc(text(last ? s.last_label : s.label)), link = text(last ? s.last_link : s.link);
           return `<div class="ps-ltd__box">
-        <p class="ps-ltd__label">${icon}<span>${esc(text(last ? s.last_label : s.label))}</span></p>
-        ${line ? `<p class="ps-ltd__line">${esc(line)}</p>` : ""}
+        <p class="ps-ltd__label">${icon}<span>${line ? label : PS.linked(label, link)}</span></p>
+        ${line ? `<p class="ps-ltd__line">${PS.linked(esc(line), link, "ps-ltd__link")}</p>` : ""}
       </div>`;
         };
         return `${live[0]}${box(false)}${live[1]}${live[2]}${box(true)}${live[3]}<div class="ps-ltd__more" hidden></div>`;
@@ -48,9 +48,9 @@
           if (!items.length) return;
           more.innerHTML = `${text(s.more_heading) ? `<p class="ps-ltd__more-title">${esc(s.more_heading)}</p>` : ""}<ul class="ps-ltd__cards">${items
             .map(
-              (item) => `<li><a class="ps-ltd__card" href="${esc(item.url)}">${item.image ? `<img src="${esc(item.image)}" alt="" width="56" height="56" loading="lazy">` : '<span class="ps-ltd__ph"></span>'}<span class="ps-ltd__meta"><span class="ps-ltd__title">${esc(item.title)}</span><span class="ps-ltd__price">${esc(PS.money(item.price, ctx))}</span></span></a></li>`,
+              (item) => `<li><a class="ps-ltd__card" href="${esc(item.url)}">${item.image ? `<img src="${esc(item.image)}" alt="" width="56" height="56" loading="lazy">` : '<span class="ps-ltd__ph"></span>'}<span class="ps-ltd__meta"><span class="ps-ltd__title">${esc(item.title)}</span>${s.show_price === false ? "" : `<span class="ps-ltd__price">${esc(PS.money(item.price, ctx))}</span>`}</span></a></li>`,
             )
-            .join("")}</ul>`;
+            .join("")}</ul>${text(s.more_label) ? `<a class="ps-ltd__all" href="${esc(text(s.more_link) || (handle ? `${root}collections/${encodeURIComponent(handle)}` : "#"))}">${esc(s.more_label)}</a>` : ""}`;
           // Columns: 3 or 4, whichever leaves no lone card on the last row.
           const n = items.length;
           more.style.setProperty("--ps-ltd-n", n <= 4 ? Math.max(3, n) : n % 4 === 0 || n % 4 === 3 || n % 3 === 1 ? 4 : 3);

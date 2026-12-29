@@ -405,3 +405,18 @@
   height: 18px;
   object-fit: contain;
 }
+/* Link under the products */
+.ps-alt__more {
+  justify-self: start;
+  overflow-wrap: anywhere;
+  color: inherit;
+  font-size: 0.9em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ps-alt.ps-look--banner .ps-alt__more {
+  margin-top: 12px;
+}
+.ps-alt.ps-look--cards .ps-alt__more {
+  justify-self: center;
+}
