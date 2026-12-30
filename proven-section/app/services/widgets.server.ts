@@ -21,6 +21,7 @@ import { findSection } from "../sections/catalog";
 import { scopeCss } from "../css/scope";
 import { withHtml } from "../preview/prepare.server.js";
 import { DESIGN_KEY, designCss } from "../widgets/design";
+import { flatRefs } from "../widgets/refs.js";
 import { CUSTOM_CSS_MAX } from "../css/cssTools";
 import { cleanPlacement, effectivePlacement, PLACE_KEY, REQUIRED_PAGES, storefrontRule, suggestedPages } from "../widgets/placement";
 
@@ -185,7 +186,9 @@ export function compileWidgets(
     { type: string; s: Settings; l?: Record<string, Settings>; css?: string; t?: number; d?: string; o?: string; r?: ReturnType<typeof storefrontRule> }
   > = {};
   for (const widget of widgets) {
-    const { [DESIGN_KEY]: design, [PLACE_KEY]: place, ...settings } = cleanSettings(widget.type, widget.settings as Settings);
+    const { [DESIGN_KEY]: design, [PLACE_KEY]: place, ...picked } = cleanSettings(widget.type, widget.settings as Settings);
+    // Picked products/collections are saved as objects; the store gets their handle or link.
+    const settings = flatRefs(picked);
     // "Show on" rules (tags stay in the admin).
     const rule = storefrontRule(effectivePlacement(cleanPlacement(place) ?? {}, widget.type));
     const locales = Object.fromEntries(
@@ -329,7 +332,9 @@ async function publishNow(admin: AdminApiContext, shopId: string) {
   ]);
   const rawWidgets = picked ? allWidgets.filter((widget) => picked.has(widget.id)) : allWidgets;
   const drafts = Object.fromEntries(allWidgets.filter((widget) => !rawWidgets.includes(widget)).map((widget) => [widget.code, { type: widget.type, x: 1 }]));
-  const widgets = await migrateEuroCopy(rawWidgets);
+  // Picked products/collections follow handle changes (saved by id).
+  const { refreshWidgetRefs } = await import("./refs.server");
+  const widgets = await refreshWidgetRefs(admin, await migrateEuroCopy(rawWidgets));
   const cssById = Object.fromEntries(cssRows.map((row) => [row.id, row.customCss ?? ""]));
   const testSplitById = Object.fromEntries(
     cssRows.filter((row) => row.testMode).map((row) => [row.id, row.testSplit || 50]),

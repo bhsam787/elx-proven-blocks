@@ -2,6 +2,7 @@ import { shopLanguages } from "./locales.server";
 import { readThemeStyle, type ThemeStyle } from "./theme-style.server";
 import { scopeCss } from "../css/scope";
 import { DESIGN_KEY, designCss } from "../widgets/design";
+import { flatRefs } from "../widgets/refs.js";
 import type { AdminApiContext } from "@shopify/shopify-app-react-router/server";
 import { previewDocument, sampleContext } from "../preview/renderer.server.js";
 import stages from "../sections/stages.json";
@@ -313,8 +314,9 @@ export async function withPickedResources(
   shop: string,
   context: Context,
   type: string,
-  settings: Record<string, unknown>,
+  saved: Record<string, unknown>,
 ): Promise<Context> {
+  const settings = flatRefs(saved);
   const defs = WIDGET_DEFS[type]?.settings ?? [];
   const valuesOf = (kinds: string[]) => [...new Set(defs.filter((def) => def.id && kinds.includes(def.type)).flatMap((def) => handlesOf(settings[def.id!])))].slice(0, 40);
   const productHandles = valuesOf(["product", "product_list"]);
@@ -565,7 +567,7 @@ export async function sectionPreview(
       stage: stage ?? stageFor(id),
       page,
       highlight,
-      settings: withExampleValues(id, settings),
+      settings: withExampleValues(id, settings && flatRefs(settings)),
       // The widget's design (Design tab) first; custom CSS after it wins.
       css: [scopeCss(designCss(settings?.[DESIGN_KEY]), "PREVIEW"), css ?? ""].filter(Boolean).join("\n"),
       interactive,
