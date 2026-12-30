@@ -442,7 +442,8 @@ const itemGapRule = (value: StyleValue | undefined) => {
   return gap === null ? "" : `${ITEM_LIST_SELECTOR}{gap:${gap}px}`;
 };
 
-const KEYFRAMES = `@keyframes psd-fade{from{opacity:0}}@keyframes psd-up{from{opacity:0;transform:translateY(18px)}}@keyframes psd-zoom{from{opacity:0;transform:scale(.94)}}`;
+/** The entrance animations' keyframes (also kept alive by the editor while it measures with the design off). */
+export const KEYFRAMES = `@keyframes psd-fade{from{opacity:0}}@keyframes psd-up{from{opacity:0;transform:translateY(18px)}}@keyframes psd-zoom{from{opacity:0;transform:scale(.94)}}`;
 
 /** Text settings a part passes down to the text inside it (size and colour keep the inner hierarchy). */
 const INHERITED: [StyleKey, string][] = [

@@ -484,8 +484,8 @@ function SectionControls({ style, set, hide }: { style: PartStyle; set: Set; hid
         <SliderControl label="Space inside, left & right" k="padX" value={style.padX} min={0} max={120} start={0} onChange={(v) => set("padX", v, "Section padding")} />
         {/* "Space between items" is set on the section's list part (user, 2026-12-26: this one didn't work); kept only to reset an old value. */}
         {style.itemGap !== undefined && <SliderControl label="Space between items (old, use the list part)" k="itemGap" value={style.itemGap} min={0} max={120} start={16} onChange={(v) => set("itemGap", v, "Space between items")} />}
-        <SliderControl label="Max width" k="maxw" value={style.maxw} min={240} max={1600} step={10} start={1200} onChange={(v) => set("maxw", v, "Max width")} />
-        <ChoiceControl
+        {!hide.has("maxw") && <SliderControl label="Max width" k="maxw" value={style.maxw} min={240} max={1600} step={10} start={1200} onChange={(v) => set("maxw", v, "Max width")} />}
+        {!hide.has("place") && <ChoiceControl
           label="Position"
           k="place" value={style.place}
           options={[
@@ -494,7 +494,7 @@ function SectionControls({ style, set, hide }: { style: PartStyle; set: Set; hid
             { value: "right", label: "Right" },
           ]}
           onChange={(v) => set("place", v, "Position")}
-        />
+        />}
       </Group>
       <Group title="Border & shadow" icon="layout-block">
         {!hide.has("radius") && <SliderControl label="Corner radius" k="radius" value={style.radius} min={0} max={48} start={0} onChange={(v) => set("radius", v, "Corner radius")} />}

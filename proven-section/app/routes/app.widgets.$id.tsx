@@ -27,7 +27,7 @@ import { lineFor, lineForSetting } from "../components/guideLine";
 import { PlanNote, isPicked, useMakeLive, usePlan } from "../components/Plan";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import { scopeCss } from "../css/scope";
-import { DESIGN_KEY, designCss, itemNoun, partKind, partLabel, uniqueLabels, type Design, type StyleKey } from "../widgets/design";
+import { DESIGN_KEY, designCss, itemNoun, KEYFRAMES, partKind, partLabel, uniqueLabels, type Design, type StyleKey } from "../widgets/design";
 import { exampleNote } from "../widgets/previewExamples";
 import { cleanPlacement, describeItems, PAGE_TYPES, effectivePlacement, PLACE_KEY, placementOf, type Placement } from "../widgets/placement";
 import { EVERYWHERE, sectionDevicesOf, setSectionDevices } from "../services/section-devices.server";
@@ -269,6 +269,10 @@ function mediaNow(root: Element, selector: string): { icon?: number; photo?: num
       if (tag === "svg" && item.parentElement?.closest("svg")) continue;
       const box = item.getBoundingClientRect();
       if (box.width < 6 || box.height < 6) continue;
+      const isIcon = tag === "svg" || item.classList.contains("ps-icon--img");
+      // An icon that is a part of its own ("Badge icon", "Benefit icon") is sized there, not twice:
+      // only the part a click on the icon opens offers its Icon size.
+      if (isIcon && ownPartOf(item)?.node !== element) continue;
       if (tag === "svg" || item.classList.contains("ps-icon--img")) icon ??= Math.round(Math.max(box.width, box.height));
       else if (photo === undefined && cover === undefined) {
         // A photo that fills its whole card (laid over it, or stretched to it): the card's height sizes
@@ -344,6 +348,46 @@ function lineHeightMatters(root: Element, selector: string) {
   const short = footprint(root, selector);
   probe.remove();
   return tall !== before || short !== before;
+}
+
+/** Left and right edges of everything the section draws (its root, what's inside it, and its pop-ups / bars elsewhere). */
+function widthPrint(doc: Document, attr: string) {
+  const out: number[] = [];
+  doc.querySelectorAll(`[data-ps-widget="${attr}"]`).forEach((node) => {
+    const box = node.getBoundingClientRect();
+    let left = Infinity;
+    let right = -Infinity;
+    node.querySelectorAll("*").forEach((child) => {
+      const rect = child.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      left = Math.min(left, rect.left);
+      right = Math.max(right, rect.right);
+    });
+    out.push(box.left, box.right, left, right);
+  });
+  return out.map((n) => (Number.isFinite(n) ? Math.round(n) : 0)).join(",");
+}
+
+/**
+ * Does Design's Max width change anything in the layout shown? Not where the section is already narrow (badges,
+ * chips, a buy-box line), a fixed bar or pop-up ignores it, or the section's own CSS sets its width. Tried with the
+ * same rule designCss writes, placed where the live design sits, for one moment (nothing paints in between).
+ */
+function maxWidthMatters(root: Element) {
+  const doc = root.ownerDocument;
+  const attr = root.getAttribute("data-ps-widget") ?? "";
+  const width = root.getBoundingClientRect().width;
+  const probeWidth = Math.max(240, Math.round(width * 0.6));
+  if (width <= probeWidth) return false;
+  const before = widthPrint(doc, attr);
+  const probe = doc.createElement("style");
+  probe.textContent = `[data-ps-widget="${attr}"]{max-width:${probeWidth}px;margin-left:auto;margin-right:auto}`;
+  const live = doc.getElementById("pv-live-design");
+  if (live?.parentNode) live.parentNode.insertBefore(probe, live.nextSibling);
+  else doc.head.appendChild(probe);
+  const after = widthPrint(doc, attr);
+  probe.remove();
+  return after !== before;
 }
 
 export default function WidgetEditorRoute() {
@@ -643,6 +687,9 @@ function WidgetEditor() {
   const lookNow = useRef<unknown>(undefined);
   /** Line height tried per layout + part (see `lineHeightMatters`). */
   const lhTried = useRef(new Map<string, boolean>());
+  /** Max width tried per layout + preview width (see `maxWidthMatters`); false = hidden on Whole section. */
+  const mwTried = useRef(new Map<string, boolean>());
+  const [maxwWorks, setMaxwWorks] = useState(true);
   const [part, setPart] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
   const [hoverPart, setHoverPart] = useState<string | null>(null);
@@ -812,7 +859,18 @@ function WidgetEditor() {
     // Design values off for the measuring (one style recalc), back on before anything paints.
     const live = frame?.contentDocument?.getElementById("pv-live-design") as HTMLStyleElement | null | undefined;
     const liveOn = !!live && !live.disabled;
-    if (liveOn) live.disabled = true;
+    // The entrance animation lives in the design CSS: switched off for a moment, it would start over on every
+    // measure (every 700 ms, so it looked endless). A copy of it stays on meanwhile, so it plays once.
+    let keepAnim: HTMLStyleElement | null = null;
+    if (liveOn) {
+      const cs = root.ownerDocument.defaultView?.getComputedStyle(root);
+      if (cs && cs.animationName.startsWith("psd-")) {
+        keepAnim = root.ownerDocument.createElement("style");
+        keepAnim.textContent = `${KEYFRAMES}[data-ps-widget]{animation:${cs.animationName} ${cs.animationDuration} ${cs.animationTimingFunction} ${cs.animationDelay} both}`;
+        live.after(keepAnim);
+      }
+      live.disabled = true;
+    }
     const next = uniqueLabels([...found].map(([name, count]) => {
       const selector = `.${name}`;
       const moved = movedOf(name);
@@ -828,7 +886,13 @@ function WidgetEditor() {
       const media = mediaNow(root, selector);
       return { selector, label: partLabel(selector, noun), kind, count, ...(moved.length ? { moved } : {}), ...(now ? { now } : {}), ...(media ? { media } : {}) };
     }), noun);
+    // Max width, with the design values off too (a saved max width would make every section look "narrow").
+    const mwKey = `${String(lookNow.current)}|${Math.round(frame?.clientWidth ?? 0)}|${root.textContent?.length ?? 0}`;
+    let mw = mwTried.current.get(mwKey);
+    if (mw === undefined) mwTried.current.set(mwKey, (mw = maxWidthMatters(root)));
+    setMaxwWorks(mw);
     if (liveOn) live.disabled = false;
+    keepAnim?.remove();
     setParts((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
   };
   // New preview pages load at their own pace: keep them all prepared.
@@ -876,8 +940,11 @@ function WidgetEditor() {
     // Whole section per device = the switches in Placement; an older choice made here can still be undone here.
     if (!oldHide?.hideMobile) keys.push("hideMobile");
     if (!oldHide?.hideDesktop) keys.push("hideDesktop");
+    // Max width (and its Position) where it changes nothing in this layout; a saved value keeps it, so it can be reset.
+    const maxwSaved = [oldHide, oldHide?.m, oldHide?.d].some((s) => s?.maxw !== undefined || s?.place !== undefined);
+    if (!maxwWorks && !maxwSaved) keys.push("maxw", "place");
     return keys;
-  }, [ownStyle, defs, widget.type, settings.mode, oldHide?.hideMobile, oldHide?.hideDesktop]);
+  }, [ownStyle, defs, widget.type, settings.mode, oldHide, maxwWorks]);
   const changeDesign = (next: Design, label: string, key: string) => {
     setSettings((current) => ({ ...current, [DESIGN_KEY]: next }), `dz:${key}`);
     setGuideLine((last) =>
