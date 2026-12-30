@@ -171,6 +171,8 @@ export function PlacementPanel({
 
   return (
     <s-stack gap="base">
+      {/* Devices first, then pages (user, 2026-12-30). */}
+      <DeviceSwitchCard {...deviceSwitches} />
       <s-section heading="Which pages it shows on">
         <s-stack gap="base">
           {saved !== describePlacement(shown) && (
@@ -242,7 +244,6 @@ export function PlacementPanel({
         </s-stack>
       </s-section>
 
-      <DeviceSwitchCard {...deviceSwitches} />
 
       {onMakeLive && (
         <s-section heading="Add it to your theme">

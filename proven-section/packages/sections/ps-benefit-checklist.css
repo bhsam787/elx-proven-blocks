@@ -62,10 +62,27 @@
   font-size: 0.82em;
   line-height: 1.4;
 }
-/* Narrow places (a buy-box column, a phone): one benefit per row. */
+/* Narrow places (a buy-box column, a phone): "Two columns" stays two columns
+   (otherwise it looks exactly like "List"); the icon sits on top of the text so
+   both columns have room. Only very narrow spots fall back to one column. */
 @container (max-width: 400px) {
+  .ps-benefits--classic.ps-benefits--grid .ps-benefits__list {
+    gap: 14px 12px;
+  }
+  .ps-benefits--classic.ps-benefits--grid .ps-benefits__item {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ps-benefits--classic.ps-benefits--grid .ps-benefits__copy {
+    padding-top: 0;
+  }
+}
+@container (max-width: 240px) {
   .ps-benefits--grid .ps-benefits__list {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .ps-benefits--classic.ps-benefits--grid .ps-benefits__item {
+    flex-direction: row;
   }
 }
 /* Every benefit left empty: no empty card. */

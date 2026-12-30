@@ -9,6 +9,9 @@
  * are hidden: colours, radius, icons and images often need another setting first.
  */
 const IGNORED: Record<string, Record<string, string[]>> = {
+  "addon-extras": {
+    "rail": ["layout"],
+  },
   "announcement-bar": {
     "ticker": ["mode","show_arrows"],
   },
@@ -36,7 +39,7 @@ const IGNORED: Record<string, Record<string, string[]>> = {
     "tag": ["layout"],
   },
   "blog-posts": {
-    "cover": ["card_style","columns"],
+    "cover": ["card_style","columns","layout"],
     "list": ["card_style","columns","layout","ratio"],
     "numbered": ["card_style","layout","ratio"],
   },
@@ -87,6 +90,7 @@ const IGNORED: Record<string, Record<string, string[]>> = {
   },
   "how-it-works": {
     "arrows": ["layout"],
+    "panels": ["layout"],
     "zigzag": ["layout"],
   },
   "ingredients": {
@@ -183,6 +187,10 @@ const IGNORED: Record<string, Record<string, string[]>> = {
     "classic": ["row2_style"],
     "ribbon": ["borders","row2_style"],
   },
+  "video-reels": {
+    "list": ["layout"],
+    "spotlight": ["layout"],
+  },
   "video-spotlight": {
     "cinema": ["layout"],
     "overlay": ["layout"],
@@ -194,9 +202,9 @@ const IGNORED: Record<string, Record<string, string[]>> = {
     "zigzag": ["layout"],
   },
   "why-loved": {
-    "bento": ["ratio"],
+    "bento": ["layout","ratio"],
     "split": ["layout","ratio"],
-    "swipe": ["ratio"],
+    "swipe": ["layout","ratio"],
   },
 };
 

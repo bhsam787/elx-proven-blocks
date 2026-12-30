@@ -691,3 +691,42 @@
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 20px 50%);
   }
 }
+
+/* "One row" on a phone (too narrow to go across): the steps stay in one row and swipe
+   sideways, so it doesn't look the same as "Timeline". */
+.ps-js.ps-how.ps-how--row:not(.is-across):not(.has-media):not(.ps-look--panels):not(.ps-look--zigzag):not(.ps-look--arrows) .ps-how__list {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: min(76%, 260px);
+  align-items: start;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 6px 2px 8px 6px;
+}
+.ps-js.ps-how.ps-how--row:not(.is-across):not(.has-media):not(.ps-look--panels):not(.ps-look--zigzag):not(.ps-look--arrows) .ps-how__step {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "photo" "track" "copy";
+  row-gap: 14px;
+  scroll-snap-align: start;
+}
+.ps-js.ps-how.ps-how--row:not(.is-across):not(.has-media):not(.ps-look--panels):not(.ps-look--zigzag):not(.ps-look--arrows) .ps-how__step::before {
+  content: none;
+}
+.ps-js.ps-how.ps-how--row:not(.is-across):not(.has-media):not(.ps-look--panels):not(.ps-look--zigzag):not(.ps-look--arrows) .ps-how__copy {
+  padding-top: 0;
+}
+.ps-js.ps-how.ps-how--row:not(.is-across):not(.has-media):not(.ps-look--panels):not(.ps-look--zigzag):not(.ps-look--arrows) .ps-how__photo {
+  margin-bottom: 0;
+}
+.ps-js.ps-how.ps-how--row:not(.is-across):not(.has-media):not(.ps-look--panels):not(.ps-look--zigzag):not(.ps-look--arrows) .ps-how__step:not(:last-child) .ps-how__track::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  left: calc(var(--ps-m) + 14px);
+  width: calc(100% + var(--ps-gap) - var(--ps-m) - 28px);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--ps-accent), color-mix(in srgb, var(--ps-accent) 25%, transparent));
+}

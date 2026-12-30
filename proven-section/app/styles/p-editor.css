@@ -713,21 +713,40 @@
   align-self: stretch;
   height: 100%;
 }
-/* The tile is the button: the preview inside doesn't take clicks. */
-.pve-dtile__stage iframe {
+/* The tile / card is what gets clicked: the preview inside doesn't take clicks
+   (an iframe swallows them, so clicks on a pop-up card's preview selected nothing). */
+.pve-dtile__stage iframe,
+.pve-dcard__stage iframe {
   pointer-events: none;
 }
+.pve-dcard__stage,
+.pve-dcard__info {
+  cursor: pointer;
+  user-select: none;
+}
 .pve-dtile__name {
+  /* Long names ("Expanding panels") wrap to a second line instead of being cut off. */
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 4px;
   min-width: 0;
-  padding: 5px 8px 6px;
-  overflow: hidden;
+  min-height: 2.6em;
+  padding: 6px 8px 7px;
   font-size: 12px;
   font-weight: 600;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+.pve-dtile__name > s-icon {
+  flex: none;
+  margin-top: 1px;
+}
+.pve-dtile__label {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
 }
 .pve-dmodal {
   display: grid;

@@ -285,7 +285,8 @@
   background: color-mix(in srgb, var(--ps-accent-ink) 18%, transparent);
   color: inherit;
 }
-.ps-js.ps-num.ps-look--spotlight .ps-num__stat:first-child .ps-num__value {
+/* :where() keeps this below a Design-tab value (line height etc.) while still beating the base rules. */
+.ps-js.ps-num.ps-look--spotlight :where(.ps-num__stat:first-child) .ps-num__value {
   grid-area: value;
   color: inherit;
   font-size: min(calc(var(--ps-num-size, 48px) * 1.6), 24cqi);

@@ -57,10 +57,36 @@ const NEEDS_DISCOUNT = new Set(["free-gift-progress", "second-item-offer"]);
 /** A section part's class (BEM element), the only selectors the Design tab styles. */
 const PART_CLASS = /^ps-[a-z0-9-]+__[a-z0-9-]+$/;
 const partClassOf = (element: Element) => [...element.classList].find((name) => PART_CLASS.test(name));
+/**
+ * Icons drawn with the shared classes (no part class of their own) are parts too: "<part> .ps-icon-badge"
+ * or "<part> .ps-icon" (design.ts ICON_PART). Returns the icon's own class, or null when the element
+ * isn't such an icon (an icon inside a badge belongs to the badge).
+ */
+const iconClassOf = (element: Element) =>
+  element.classList.contains("ps-icon-badge")
+    ? "ps-icon-badge"
+    : element.classList.contains("ps-icon") && !element.parentElement?.closest(".ps-icon-badge")
+      ? "ps-icon"
+      : null;
+/** The part an element belongs to, an icon counted as its own part (see iconClassOf). */
+const ownPartOf = (start: Element | null, stop?: (element: Element) => boolean) => {
+  let icon: { node: Element; cls: string } | null = null;
+  for (let node = start; node && !stop?.(node); node = node.parentElement) {
+    const name = partClassOf(node);
+    if (name) {
+      // An icon right inside an icon part (e.g. ".ps-faq__icon > svg") is just that part.
+      if (!icon || (icon.node.parentElement === node && partKind(`.${name}`) === "media")) return { node, selector: `.${name}`, key: name };
+      return { node: icon.node, selector: `.${name} .${icon.cls}`, key: `${name} .${icon.cls}` };
+    }
+    const cls = iconClassOf(node);
+    if (cls && !icon) icon = { node, cls };
+  }
+  return null;
+};
 const DZ_STYLE = `[data-pv-dz-hover]{outline:2px solid #005bd3!important;outline-offset:2px!important}
 [data-pv-dz-sel]{outline-style:solid!important;outline-width:2px!important;outline-offset:2px!important;outline-color:transparent;animation:pv-dz-glow 1.4s ease-out}
 @keyframes pv-dz-glow{0%,30%{outline-color:#005bd3}100%{outline-color:transparent}}
-html.pv-dz-picking [data-ps-widget],html.pv-dz-picking [data-ps-widget] *{cursor:crosshair!important}`;
+html.pv-dz-picking [data-ps-widget],html.pv-dz-picking [data-ps-widget] *{cursor:crosshair!important;user-select:none!important}`;
 /** Settings without the Design tab's styles (painted live, not rendered) and the Placement tab (admin/storefront rules only). */
 const withoutDesign = (settings: Settings) => {
   const rest = { ...settings };
@@ -220,6 +246,105 @@ const TAB_VIDEO: Record<"content" | "products" | "design" | "translate" | "place
   translate: "translate",
   place: "placement",
 };
+
+/**
+ * A text part's size and line height as the preview draws them without Design values
+ * (the caller switches the live design style off while measuring), so Size / Line height start
+ * from what the merchant sees instead of a fixed guess.
+ */
+/**
+ * The icons and photos inside a part (or the part itself when it is one), with their size in the
+ * preview now: the part then offers Icon size / Photo height, starting at that size.
+ */
+function mediaNow(root: Element, selector: string): { icon?: number; photo?: number; cover?: number } | undefined {
+  let icon: number | undefined;
+  let photo: number | undefined;
+  let cover: number | undefined;
+  const view = root.ownerDocument.defaultView;
+  for (const element of root.querySelectorAll(selector)) {
+    const items = [element, ...element.querySelectorAll("svg, img")];
+    for (const item of items) {
+      const tag = item.tagName.toLowerCase();
+      if (tag !== "svg" && tag !== "img") continue;
+      if (tag === "svg" && item.parentElement?.closest("svg")) continue;
+      const box = item.getBoundingClientRect();
+      if (box.width < 6 || box.height < 6) continue;
+      if (tag === "svg" || item.classList.contains("ps-icon--img")) icon ??= Math.round(Math.max(box.width, box.height));
+      else if (photo === undefined && cover === undefined) {
+        // A photo that fills its whole card (laid over it, or stretched to it): the card's height sizes
+        // it, not the photo's (a shorter photo would leave an empty card).
+        const part = element.getBoundingClientRect();
+        const over = view?.getComputedStyle(item).position === "absolute";
+        const fills = item !== element && box.height >= part.height * (over ? 0.9 : 0.85) && box.width >= part.width * 0.85;
+        if (fills) cover = Math.round(part.height);
+        else photo = Math.round(box.height);
+      }
+    }
+    if (icon !== undefined && (photo !== undefined || cover !== undefined)) break;
+  }
+  const out = { ...(icon !== undefined ? { icon } : {}), ...(photo !== undefined ? { photo } : {}), ...(cover !== undefined ? { cover } : {}) };
+  return Object.keys(out).length ? out : undefined;
+}
+
+function textNow(root: Element, selector: string): { size?: number; lh?: number; ls?: number } | undefined {
+  const view = root.ownerDocument.defaultView;
+  if (!view) return undefined;
+  let text: Element | null = null;
+  for (const element of root.querySelectorAll(selector)) {
+    const walker = root.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (node.textContent?.trim() && (node.parentElement as HTMLElement | null)?.getClientRects().length) {
+        text = node.parentElement;
+        break;
+      }
+    }
+    if (text) break;
+  }
+  if (!text) return undefined;
+  const cs = view.getComputedStyle(text);
+  const size = parseFloat(cs.fontSize);
+  const lh = cs.lineHeight === "normal" ? 1.2 : parseFloat(cs.lineHeight) / size;
+  const ls = cs.letterSpacing === "normal" ? 0 : parseFloat(cs.letterSpacing) / size;
+  if (!size || !Number.isFinite(lh)) return undefined;
+  return {
+    size: Math.round(size),
+    lh: Math.min(2.4, Math.max(0.8, Math.round(lh * 20) / 20)),
+    ls: Number.isFinite(ls) ? Math.min(0.3, Math.max(-0.05, Math.round(ls * 100) / 100)) : 0,
+  };
+}
+
+/** Where a part and its text sit, as one string: equal strings = nothing visibly moved. */
+function footprint(root: Element, selector: string) {
+  const out: number[] = [root.getBoundingClientRect().height];
+  root.querySelectorAll(selector).forEach((element) => {
+    const range = root.ownerDocument.createRange();
+    range.selectNodeContents(element);
+    for (const rect of range.getClientRects()) out.push(rect.top, rect.left, rect.width, rect.height);
+    const box = element.getBoundingClientRect();
+    out.push(box.width, box.height);
+    const parent = element.parentElement?.getBoundingClientRect();
+    if (parent) out.push(parent.width, parent.height);
+  });
+  return out.map(Math.round).join(",");
+}
+
+/**
+ * Can Line height change anything on this part in the layout shown? Not on a one-line label in a
+ * fixed-height button, tab or number badge: there the editor hides it. Tried for a moment with a
+ * temporary rule (same frame, nothing paints in between).
+ */
+function lineHeightMatters(root: Element, selector: string) {
+  const doc = root.ownerDocument;
+  const before = footprint(root, selector);
+  const probe = doc.createElement("style");
+  probe.textContent = `[data-ps-widget] ${selector},[data-ps-widget] ${selector} *{line-height:2.6 !important}`;
+  doc.head.appendChild(probe);
+  const tall = footprint(root, selector);
+  probe.textContent = `[data-ps-widget] ${selector},[data-ps-widget] ${selector} *{line-height:0.8 !important}`;
+  const short = footprint(root, selector);
+  probe.remove();
+  return tall !== before || short !== before;
+}
 
 export default function WidgetEditorRoute() {
   const { widget } = useLoaderData<typeof loader>();
@@ -516,6 +641,8 @@ function WidgetEditor() {
   /** Which part each Whole-section setting styles on its own; kept while editing one layout. */
   const owned = useRef<{ look: unknown; owners: Record<string, OwnedVar> }>({ look: undefined, owners: {} });
   const lookNow = useRef<unknown>(undefined);
+  /** Line height tried per layout + part (see `lineHeightMatters`). */
+  const lhTried = useRef(new Map<string, boolean>());
   const [part, setPart] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
   const [hoverPart, setHoverPart] = useState<string | null>(null);
@@ -528,13 +655,9 @@ function WidgetEditor() {
       .filter((doc): doc is Document => !!doc?.body?.childElementCount);
   const pickedFrom = (target: EventTarget | null) => {
     // The preview's elements come from the iframe's window: no `instanceof Element` here.
-    let node = (target as Node | null)?.nodeType === 1 ? (target as Element) : null;
-    while (node && !node.hasAttribute("data-ps-widget")) {
-      const name = partClassOf(node);
-      if (name) return { node, selector: `.${name}` };
-      node = node.parentElement;
-    }
-    return null;
+    const node = (target as Node | null)?.nodeType === 1 ? (target as Element) : null;
+    const own = ownPartOf(node, (element) => element.hasAttribute("data-ps-widget"));
+    return own ? { node: own.node, selector: own.selector } : null;
   };
   /** Brings one preview page up to date: live design CSS, outlines, pick listeners. */
   const prepare = (doc: Document) => {
@@ -657,6 +780,11 @@ function WidgetEditor() {
     root.querySelectorAll("*").forEach((element) => {
       const name = partClassOf(element);
       if (name) found.set(name, (found.get(name) ?? 0) + 1);
+      else if (iconClassOf(element)) {
+        // An icon: listed as "<part> .ps-icon(-badge)" unless it is just its icon part's content.
+        const own = ownPartOf(element, (node) => node === root.parentElement);
+        if (own && own.node === element) found.set(own.key, (found.get(own.key) ?? 0) + 1);
+      }
     });
     const noun = itemNoun(defs as { type: string; content?: string }[]);
     // Colours Whole section edits: accent, text, secondary text, lines; the background only via the section's own setting.
@@ -681,11 +809,26 @@ function WidgetEditor() {
       if (borderId && !hiddenIdsRef.current.includes(borderId) && (surfacePart ? surfacePart === name : list.some((item) => item.name === "--ps-line"))) list.unshift({ name: BORDER_VAR, key: "bc" });
       return list;
     };
+    // Design values off for the measuring (one style recalc), back on before anything paints.
+    const live = frame?.contentDocument?.getElementById("pv-live-design") as HTMLStyleElement | null | undefined;
+    const liveOn = !!live && !live.disabled;
+    if (liveOn) live.disabled = true;
     const next = uniqueLabels([...found].map(([name, count]) => {
       const selector = `.${name}`;
       const moved = movedOf(name);
-      return { selector, label: partLabel(selector, noun), kind: partKind(selector), count, ...(moved.length ? { moved } : {}) };
+      const kind = partKind(selector);
+      let now: (ReturnType<typeof textNow> & { lhOff?: boolean }) | undefined = kind === "text" || kind === "button" ? textNow(root, selector) : undefined;
+      if (now) {
+        // Tried once per layout and part (the result rarely changes; content edits re-try).
+        const key = `${String(lookNow.current)}|${selector}|${root.querySelector(selector)?.textContent?.length ?? 0}`;
+        let matters = lhTried.current.get(key);
+        if (matters === undefined) lhTried.current.set(key, (matters = lineHeightMatters(root, selector)));
+        if (!matters) now = { ...now, lhOff: true };
+      }
+      const media = mediaNow(root, selector);
+      return { selector, label: partLabel(selector, noun), kind, count, ...(moved.length ? { moved } : {}), ...(now ? { now } : {}), ...(media ? { media } : {}) };
     }), noun);
+    if (liveOn) live.disabled = false;
     setParts((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
   };
   // New preview pages load at their own pace: keep them all prepared.
@@ -946,7 +1089,7 @@ function WidgetEditor() {
       : []),
     { value: "design", icon: "paint-brush-flat", label: "Design", hint: "How it looks: layout, colours, fonts, sizes and spacing, for all devices or one. Switch the preview to Select to click a part." },
     { value: "translate", icon: "language", label: "Translations", hint: "The section's texts in your store's other languages. The preview shows the language you pick." },
-    { value: "place", icon: "location", label: "Placement", hint: "Which pages it shows on, and adding it to your theme." },
+    { value: "place", icon: "location", label: "Placement", hint: "Which devices and pages it shows on, and adding it to your theme." },
   ];
 
   return (
