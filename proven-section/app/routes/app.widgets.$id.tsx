@@ -901,7 +901,13 @@ function WidgetEditor() {
     // The entrance animation lives in the design CSS: switched off for a moment, it would start over on every
     // measure (every 700 ms, so it looked endless). A copy of it stays on meanwhile, so it plays once.
     let keepAnim: HTMLStyleElement | null = null;
+    // Hover effects (lift, colours) would snap off and animate back on each measure: the hovered part "danced".
+    // Their transitions are off for the moment; the hover look is back before they return.
+    let freeze: HTMLStyleElement | null = null;
     if (liveOn) {
+      freeze = root.ownerDocument.createElement("style");
+      freeze.textContent = "[data-ps-widget],[data-ps-widget] *,[data-ps-widget] *::before,[data-ps-widget] *::after{transition:none!important}";
+      live.after(freeze);
       const cs = root.ownerDocument.defaultView?.getComputedStyle(root);
       if (cs && cs.animationName.startsWith("psd-")) {
         keepAnim = root.ownerDocument.createElement("style");
@@ -934,6 +940,10 @@ function WidgetEditor() {
     if (mw === undefined) mwTried.current.set(mwKey, (mw = maxWidthMatters(root)));
     setMaxwWorks(mw);
     if (liveOn) live.disabled = false;
+    if (freeze) {
+      root.ownerDocument.body?.getBoundingClientRect(); // hover styles settled without a transition
+      freeze.remove();
+    }
     keepAnim?.remove();
     setParts((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
   };
