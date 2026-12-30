@@ -31,6 +31,8 @@ export interface DesignPart {
   now?: { size?: number; lh?: number; ls?: number; lhOff?: boolean };
   /** Icons / photos inside the part, with their size in the preview now (px): adds Icon size / Photo height. */
   media?: { icon?: number; photo?: number; cover?: number; fit?: boolean; video?: boolean };
+  /** Measured: "Space between items" can't change anything (not a row/grid, or fewer than two items). */
+  gapOff?: boolean;
 }
 
 const ROOT = ":root";
@@ -746,7 +748,7 @@ export function DesignPanel({
                     (key === "imgh" && part.media?.photo !== undefined && part.kind !== "media") ||
                     (key === "h" && part.media?.cover !== undefined) ||
                     // Fill / Fit only where the part is or holds a photo or video (not on drawn icons).
-                    (fields.has(key) && !(key === "fit" && !part.media?.fit) && !movedKeys.has(key) && !(borderOff && BORDER_FIELDS.includes(key)) && !(key === "hide" && hideElsewhere.includes(part.selector))) || isSet(style[key]) || isSet(style.m?.[key]) || isSet(style.d?.[key]);
+                    (fields.has(key) && !(key === "fit" && !part.media?.fit) && !(key === "gap" && part.gapOff) && !movedKeys.has(key) && !(borderOff && BORDER_FIELDS.includes(key)) && !(key === "hide" && hideElsewhere.includes(part.selector))) || isSet(style[key]) || isSet(style.m?.[key]) || isSet(style.d?.[key]);
                   return group === "text" ? (
                     <TextControls key={group} style={shown} set={set} has={has} title={part.kind === "text" ? "Text" : "Label"} extra={movedControls(part, ["color"])} now={part.now} />
                   ) : group === "box" ? (

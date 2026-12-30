@@ -296,6 +296,23 @@ function mediaNow(root: Element, selector: string): { icon?: number; photo?: num
   return Object.keys(out).length ? out : undefined;
 }
 
+/**
+ * Can "Space between items" (gap) do anything here? Only on a row or grid (flex / grid) with at least two
+ * visible items inside; a video, a photo or a plain block has nothing to space out.
+ */
+function gapMatters(root: Element, selector: string) {
+  const view = root.ownerDocument.defaultView;
+  if (!view) return true;
+  return [...root.querySelectorAll(selector)].some((element) => {
+    if (!/(flex|grid)/.test(view.getComputedStyle(element).display)) return false;
+    const items = [...element.children].filter((child) => {
+      const box = child.getBoundingClientRect();
+      return box.width > 0 && box.height > 0 && view.getComputedStyle(child).position !== "absolute";
+    });
+    return items.length >= 2;
+  });
+}
+
 function textNow(root: Element, selector: string): { size?: number; lh?: number; ls?: number } | undefined {
   const view = root.ownerDocument.defaultView;
   if (!view) return undefined;
@@ -908,7 +925,8 @@ function WidgetEditor() {
       const media = mediaNow(root, selector);
       // One media frame in the whole section isn't an item's photo ("Bullet photo"): "Video" or "Photo".
       const label = kind === "media" && count === 1 && !ICON_PART_RE.test(selector) && media && (media.video || media.fit) ? (media.video ? "Video" : "Photo") : partLabel(selector, noun);
-      return { selector, label, kind, count, ...(moved.length ? { moved } : {}), ...(now ? { now } : {}), ...(media ? { media } : {}) };
+      const gapOff = !gapMatters(root, selector);
+      return { selector, label, kind, count, ...(gapOff ? { gapOff } : {}), ...(moved.length ? { moved } : {}), ...(now ? { now } : {}), ...(media ? { media } : {}) };
     }), noun);
     // Max width, with the design values off too (a saved max width would make every section look "narrow").
     const mwKey = `${String(lookNow.current)}|${Math.round(frame?.clientWidth ?? 0)}|${root.textContent?.length ?? 0}`;
