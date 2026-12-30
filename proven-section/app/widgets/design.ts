@@ -51,6 +51,10 @@ export type StyleKey =
   | "w"
   | "h"
   | "fit"
+  /** Size of the icons inside a part (svg / uploaded icon), px. */
+  | "isz"
+  /** Height of the photos inside a part (not its icons), px. */
+  | "imgh"
   // hover
   | "hoverBg"
   | "hoverColor"
@@ -74,7 +78,7 @@ export type StyleKey =
   | "itemGap";
 
 /** What can differ per device (desktop or phone): sizes, spacing, alignment. Colors and fonts are shared. */
-export const MOBILE_KEYS = new Set<StyleKey>(["size", "ls", "lh", "align", "padY", "padX", "gap", "radius", "bw", "w", "h", "mt", "mb", "maxw", "place", "itemGap"]);
+export const MOBILE_KEYS = new Set<StyleKey>(["size", "ls", "lh", "align", "padY", "padX", "gap", "radius", "bw", "w", "h", "isz", "imgh", "mt", "mb", "maxw", "place", "itemGap"]);
 const PHONE_MEDIA = "(max-width: 749px)";
 const DESKTOP_MEDIA = "(min-width: 750px)";
 
@@ -174,7 +178,22 @@ function partSuffix(selector: string) {
   return selector.replace(/^\.ps-[a-z0-9-]+?__/, "");
 }
 
+/**
+ * An icon as a part of its own (user 2026-12-30: "the icons can't be selected"): most sections draw
+ * icons with the shared `ps-icon` / `ps-icon-badge` classes, no class of their own, so the part is
+ * "the icon inside <part>": ".ps-benefits__item .ps-icon-badge" (the round badge) or
+ * ".ps-benefits__item .ps-icon" (a bare icon).
+ */
+export const ICON_PART = /^(\.ps-[a-z0-9-]+__[a-z0-9-]+) \.(ps-icon-badge|ps-icon)$/;
+/** Raises a selector's weight: every compound of it repeated (".a .b" → ".a.a .b.b"). */
+export const boost = (selector: string, times: number) =>
+  selector
+    .split(" ")
+    .map((piece) => piece.repeat(Math.max(1, times)))
+    .join(" ");
+
 export function partKind(selector: string): PartKind {
+  if (ICON_PART.test(selector)) return "media";
   const suffix = partSuffix(selector);
   if (LAYOUT_SUFFIX.has(suffix)) return "layout";
   const words = suffix.split("-");
@@ -205,6 +224,12 @@ export function itemNoun(settings: { type: string; content?: string }[] = []): s
 }
 
 export function partLabel(selector: string, noun?: string | null): string {
+  const icon = ICON_PART.exec(selector);
+  if (icon) {
+    // "Benefit card" → "Benefit icon", "Section heading" → "Heading icon".
+    const owner = partLabel(icon[1], noun).replace(/^Section /, "").replace(/ (card|row|item|box|tile|panel|point|block|text block|button)$/i, "");
+    return `${capital(owner)} icon`;
+  }
   const suffix = partSuffix(selector);
   if (suffix === "heading") return "Section heading";
   // "Photo" + "photo" is just "Photo" (not "Photo photo").
@@ -269,6 +294,9 @@ const LABEL_KEYS: StyleKey[] = ["font", "weight", "size", "color", "transform", 
 /** Boxes whose text sits right in them (no text part of their own). */
 const BOX_WITH_TEXT = new Set("badge tag field input select cell".split(" "));
 export function partFields(selector: string, kind: PartKind): Set<StyleKey> {
+  const icon = ICON_PART.exec(selector);
+  // A bare icon: its size and colour; an icon badge also its round box.
+  if (icon) return new Set<StyleKey>(icon[2] === "ps-icon" ? ["isz", "color", "opacity", ...SHOW_KEYS] : ["isz", "color", "bg", "radius", ...BORDER_KEYS, "shadow", "opacity", ...SHOW_KEYS]);
   const words = selector.replace(/^\.[a-z0-9-]+?__/, "").split("-");
   const keys: StyleKey[] = (() => {
     switch (kind) {
@@ -295,13 +323,13 @@ export function partFields(selector: string, kind: PartKind): Set<StyleKey> {
 export function groupsFor(kind: PartKind): ("text" | "box" | "size" | "hover" | "show")[] {
   switch (kind) {
     case "text":
-      return ["text", "box", "hover", "show"];
+      return ["text", "size", "box", "hover", "show"];
     case "button":
-      return ["text", "box", "hover", "show"];
+      return ["text", "box", "size", "hover", "show"];
     case "media":
       return ["size", "box", "hover", "show"];
     default:
-      return ["box", "text", "hover", "show"];
+      return ["box", "size", "text", "hover", "show"];
   }
 }
 
@@ -362,7 +390,11 @@ function declarations(style: PartStyle): string[] {
     add("flex-basis", w, "px");
   }
   const h = num(style.h);
-  if (h !== null) add("height", h, "px");
+  if (h !== null) {
+    add("height", h, "px");
+    // A set height wins over a fixed shape (cards, photos): the width stays where the layout puts it.
+    add("aspect-ratio", "auto");
+  }
   if (["cover", "contain"].includes(String(style.fit))) add("object-fit", String(style.fit));
   if (style.hide) add("display", "none !important");
   return out;
@@ -423,7 +455,7 @@ const INHERITED: [StyleKey, string][] = [
 ];
 
 /** Selector parts must be plain section classes (never anything a merchant typed). */
-const SAFE_PART = /^\.ps-[a-z0-9-]+__[a-z0-9-]+$/;
+const SAFE_PART = /^\.ps-[a-z0-9-]+__[a-z0-9-]+( \.ps-icon(-badge)?)?$/;
 
 /**
  * The design as CSS for one widget, written for `scopeCss` (`:root` is the
@@ -477,18 +509,21 @@ export function designCss(
   for (const [selector, style] of Object.entries(parts)) {
     if (!part.test(selector) || !style) continue;
     const props = INHERITED.filter(([key]) => [style, style.m, style.d].some((s) => s && s[key] !== undefined && s[key] !== "" && s[key] !== false)).map(([, prop]) => `${prop}:inherit`);
-    if (props.length) inherit.push(`${selector.repeat(Math.max(1, repeat))} *{${props.join(";")}}`);
+    if (props.length) inherit.push(`${boost(selector, repeat)} *{${props.join(";")}}`);
   }
   if (inherit.length) rules.unshift(...inherit);
   for (const [selector, style] of Object.entries(parts)) {
     if (!part.test(selector) || !style) continue;
-    const doubled = selector.repeat(Math.max(1, repeat));
+    const doubled = boost(selector, repeat);
     const decl = declarations(style);
     if (decl.length) rules.push(`${doubled}{${decl.join(";")}}`);
+    rules.push(...mediaRules(doubled, style, selector));
     const declPhone = style.m ? declarations(deviceStyle(style.m, style)) : [];
     if (declPhone.length) phone.push(`${doubled}{${declPhone.join(";")}}`);
+    if (style.m) phone.push(...mediaRules(doubled, deviceStyle(style.m, style), selector));
     const declDesktop = style.d ? declarations(deviceStyle(style.d, style)) : [];
     if (declDesktop.length) desktop.push(`${doubled}{${declDesktop.join(";")}}`);
+    if (style.d) desktop.push(...mediaRules(doubled, deviceStyle(style.d, style), selector));
     const hover = [
       color(style.hoverBg) && `background:${color(style.hoverBg)}`,
       color(style.hoverColor) && `color:${color(style.hoverColor)}`,
@@ -506,6 +541,34 @@ export function designCss(
   if (root.anim) rules.unshift(KEYFRAMES);
   if (root.anim) rules.push(`@media (prefers-reduced-motion: reduce){:root{animation:none !important}}`);
   return rules.join("\n");
+}
+
+/**
+ * Icon size and photo height reach the icons / photos INSIDE a part (a button's arrow, a card's
+ * icon, a benefit's tick, a tile's photo), or the part itself when it is the svg / img. A round
+ * icon badge around the icon grows with it. No :is(): scopeCss splits selector lists on commas.
+ */
+function mediaRules(doubled: string, style: PartStyle, selector = ""): string[] {
+  const out: string[] = [];
+  const icon = num(style.isz);
+  if (icon !== null) {
+    const px = Math.max(6, Math.min(200, icon));
+    if (/ \.ps-icon$/.test(selector)) out.push(`${doubled}{width:${px}px;height:${px}px;min-width:${px}px;max-width:none;flex:none}`);
+    out.push(`${doubled} svg,svg${doubled},${doubled} .ps-icon--img,${doubled}.ps-icon--img{width:${px}px;height:${px}px;min-width:${px}px;max-width:none;flex:none}`);
+    out.push(`${doubled} .ps-icon-badge,${doubled}.ps-icon-badge{width:${Math.round(px * 1.8)}px;height:${Math.round(px * 1.8)}px}`);
+    // A box that holds just the icon (a round arrow button, an icon tile) grows with a bigger icon, never shrinks.
+    const box = Math.round(px * 1.6);
+    out.push(`${doubled} :has(> svg:only-child),${doubled}:has(> svg:only-child),${doubled} :has(> .ps-icon--img:only-child),${doubled}:has(> .ps-icon--img:only-child){min-width:${box}px;min-height:${box}px}`);
+  }
+  // A set height also frees the boxes right around the part from a fixed height of their own
+  // (e.g. a row of panels at 460px), so a shorter card doesn't leave an empty band under it.
+  if (num(style.h) !== null) out.push(`:root :has(> ${doubled}),:root :has(> * > ${doubled}){height:auto;min-height:0}`);
+  const photo = num(style.imgh);
+  if (photo !== null) {
+    const px = Math.max(16, Math.min(900, photo));
+    out.push(`${doubled} img:not(.ps-icon--img),img${doubled}:not(.ps-icon--img){height:${px}px;max-height:none;aspect-ratio:auto;object-fit:cover}`);
+  }
+  return out;
 }
 
 /** One device's own values (the keys that may differ); a border width keeps the shared line style. */
