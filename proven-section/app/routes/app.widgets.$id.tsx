@@ -35,7 +35,7 @@ import { cleanDevices } from "../utils/sectionDevices";
 import { PlacementPanel } from "../widgets/PlacementPanel";
 import { ProductContentPanel } from "../widgets/ProductContentPanel";
 import { contentDefs, contentScopes, fieldName, moveTranslations, restoreTranslations, type FieldMoves } from "../widgets/productContent";
-import { stickyOwners, varOwners, type OwnedVar } from "../widgets/colorOwners";
+import { stickyOwners, unusedVars, varOwners, type OwnedVar } from "../widgets/colorOwners";
 /** Section settings behind the Whole-section variables (ps-core.js sets them). */
 const VAR_SETTING: Record<string, string> = { "--ps-bg": "background_color", "--ps-radius": "corner_radius", "--ps-accent": "accent_color", "--ps-text": "text_color" };
 /** A section's border on/off switch, shown in the part it borders (`DesignPart.moved` name). */
@@ -349,6 +349,13 @@ function lineHeightMatters(root: Element, selector: string) {
   probe.remove();
   return tall !== before || short !== before;
 }
+
+/**
+ * Whole section colours hidden where they paint nothing (design.ts SECTION_VARS). Not accent / text: sections
+ * often use them only on hover or for the picked item, which a still picture doesn't show.
+ */
+const ROOT_COLOR_VARS: [string, StyleKey][] = [["--ps-muted", "muted"], ["--ps-line", "line"]];
+const isSaved = (value: unknown) => value !== undefined && value !== "" && value !== null;
 
 /** Left and right edges of everything the section draws (its root, what's inside it, and its pop-ups / bars elsewhere). */
 function widthPrint(doc: Document, attr: string) {
@@ -690,6 +697,9 @@ function WidgetEditor() {
   /** Max width tried per layout + preview width (see `maxWidthMatters`); false = hidden on Whole section. */
   const mwTried = useRef(new Map<string, boolean>());
   const [maxwWorks, setMaxwWorks] = useState(true);
+  /** Whole section colour variables found to paint nothing in this layout (comma list), see `unusedVars`. */
+  const unusedTried = useRef(new Map<string, string>());
+  const [unusedColors, setUnusedColors] = useState("");
   const [part, setPart] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
   const [hoverPart, setHoverPart] = useState<string | null>(null);
@@ -839,6 +849,11 @@ function WidgetEditor() {
     // Another layout: start over (its parts differ).
     if (owned.current.look !== lookNow.current) owned.current = { look: lookNow.current, owners: {} };
     owned.current.owners = stickyOwners(owned.current.owners, varOwners(root as HTMLElement, partClassOf, vars), new Set(found.keys()));
+    // Whole section colours that paint nothing in this layout are hidden there (tried again when the section or its design changes).
+    const unusedKey = `${String(lookNow.current)}|${root.innerHTML.length}|${dz.current.css.length}`;
+    let unused = unusedTried.current.get(unusedKey);
+    if (!unused) unusedTried.current.set(unusedKey, (unused = unusedVars(root as HTMLElement, ROOT_COLOR_VARS.map(([name]) => name)).join(",")));
+    setUnusedColors((current) => (current === unused ? current : unused));
     const surface = root.querySelector(".ps-surface");
     const surfacePart = surface ? (partClassOf(surface) ?? null) : null;
     const movedOf = (name: string) => {
@@ -943,8 +958,10 @@ function WidgetEditor() {
     // Max width (and its Position) where it changes nothing in this layout; a saved value keeps it, so it can be reset.
     const maxwSaved = [oldHide, oldHide?.m, oldHide?.d].some((s) => s?.maxw !== undefined || s?.place !== undefined);
     if (!maxwWorks && !maxwSaved) keys.push("maxw", "place");
+    // Colours that paint nothing in this layout ("Lines & borders" in a section without lines); a saved one stays.
+    for (const [name, key] of ROOT_COLOR_VARS) if (unusedColors.split(",").includes(name) && !isSaved(oldHide?.[key])) keys.push(key);
     return keys;
-  }, [ownStyle, defs, widget.type, settings.mode, oldHide, maxwWorks]);
+  }, [ownStyle, defs, widget.type, settings.mode, oldHide, maxwWorks, unusedColors]);
   const changeDesign = (next: Design, label: string, key: string) => {
     setSettings((current) => ({ ...current, [DESIGN_KEY]: next }), `dz:${key}`);
     setGuideLine((last) =>

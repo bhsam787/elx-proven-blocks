@@ -92,3 +92,48 @@ export function stickyOwners(previous: Record<string, OwnedVar>, found: Record<s
   for (const [name, owner] of Object.entries(found)) if (!next[name]) next[name] = owner;
   return next;
 }
+
+/** Every painted colour of the section (pseudo-elements, shadows, gradients and icons too). */
+const PAINT_PROPS = ["color", "backgroundColor", "backgroundImage", "borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor", "outlineColor", "boxShadow", "textShadow", "fill", "stroke", "textDecorationColor", "columnRuleColor", "accentColor"] as const;
+
+function paintPrint(root: HTMLElement) {
+  const view = root.ownerDocument.defaultView!;
+  const out: string[] = [];
+  for (const element of [root, ...root.querySelectorAll("*")]) {
+    for (const pseudo of [null, "::before", "::after", "::marker", "::placeholder"]) {
+      const style = view.getComputedStyle(element, pseudo);
+      for (const prop of PAINT_PROPS) out.push(String(style[prop]));
+    }
+  }
+  return out.join("|");
+}
+
+/**
+ * Whole-section colour variables that paint nothing in the layout shown (e.g. "Lines & borders" in a section
+ * without lines): each is set to two test colours for a moment; the same picture both times = unused.
+ */
+export function unusedVars(root: HTMLElement, vars: string[]): string[] {
+  if (!root.ownerDocument.defaultView) return [];
+  // Pop-ups and bars moved out of the section carry its id too and take their colours there: not tried.
+  const id = root.getAttribute("data-ps-widget");
+  if (id && root.ownerDocument.querySelectorAll(`[data-ps-widget="${id}"]`).length > 1) return [];
+  const still = root.ownerDocument.createElement("style");
+  still.textContent = "*,*::before,*::after{transition:none!important}";
+  const host = root.getRootNode();
+  (host instanceof ShadowRoot ? host : root.ownerDocument.head).appendChild(still);
+  const unused: string[] = [];
+  for (const name of vars) {
+    const before = root.style.getPropertyValue(name);
+    const priority = root.style.getPropertyPriority(name);
+    root.style.setProperty(name, "rgb(1, 2, 3)", "important");
+    const first = paintPrint(root);
+    root.style.setProperty(name, "rgb(251, 4, 7)", "important");
+    const second = paintPrint(root);
+    if (before) root.style.setProperty(name, before, priority);
+    else root.style.removeProperty(name);
+    if (first === second) unused.push(name);
+  }
+  root.ownerDocument.defaultView.getComputedStyle(root).color;
+  still.remove();
+  return unused;
+}
