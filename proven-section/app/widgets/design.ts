@@ -412,6 +412,16 @@ const itemGapRule = (value: StyleValue | undefined) => {
 
 const KEYFRAMES = `@keyframes psd-fade{from{opacity:0}}@keyframes psd-up{from{opacity:0;transform:translateY(18px)}}@keyframes psd-zoom{from{opacity:0;transform:scale(.94)}}`;
 
+/** Text settings a part passes down to the text inside it (size and colour keep the inner hierarchy). */
+const INHERITED: [StyleKey, string][] = [
+  ["lh", "line-height"],
+  ["ls", "letter-spacing"],
+  ["font", "font-family"],
+  ["transform", "text-transform"],
+  ["italic", "font-style"],
+  ["align", "text-align"],
+];
+
 /** Selector parts must be plain section classes (never anything a merchant typed). */
 const SAFE_PART = /^\.ps-[a-z0-9-]+__[a-z0-9-]+$/;
 
@@ -425,7 +435,7 @@ export function designCss(
   {
     part = SAFE_PART,
     vars = SECTION_VARS,
-    repeat = 2,
+    repeat = 4,
   }: {
     /** Which part selectors are allowed (default: the sections' `.ps-x__y` classes). */
     part?: RegExp;
@@ -460,6 +470,16 @@ export function designCss(
   if (rootDesktop.length) desktop.push(`:root{${rootDesktop.join(";")}}`);
   if (root.hideMobile) rules.push(`@media (max-width: 749px){:root{display:none !important}}`);
   if (root.hideDesktop) rules.push(`@media (min-width: 750px){:root{display:none !important}}`);
+  // Text settings on a part that wraps other text (e.g. a title + description block) reach that text:
+  // inner elements usually set their own line height / font, which would win over the inherited value.
+  // Written before every part rule, so a setting made on an inner part itself still wins (same specificity).
+  const inherit: string[] = [];
+  for (const [selector, style] of Object.entries(parts)) {
+    if (!part.test(selector) || !style) continue;
+    const props = INHERITED.filter(([key]) => [style, style.m, style.d].some((s) => s && s[key] !== undefined && s[key] !== "" && s[key] !== false)).map(([, prop]) => `${prop}:inherit`);
+    if (props.length) inherit.push(`${selector.repeat(Math.max(1, repeat))} *{${props.join(";")}}`);
+  }
+  if (inherit.length) rules.unshift(...inherit);
   for (const [selector, style] of Object.entries(parts)) {
     if (!part.test(selector) || !style) continue;
     const doubled = selector.repeat(Math.max(1, repeat));

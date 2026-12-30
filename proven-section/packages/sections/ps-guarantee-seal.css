@@ -38,16 +38,18 @@
   display: grid;
   place-content: center;
   color: var(--ps-accent-ink, #fff);
+  /* The stamp's size sits here and its two lines follow it, so Design → Size scales the whole stamp. */
+  font-size: 22px;
   line-height: 1;
   text-align: center;
 }
 .ps-guarantee__days strong {
-  font-size: 22px;
+  font-size: 1em;
   font-weight: 800;
 }
 .ps-guarantee__days small {
   margin-top: 2px;
-  font-size: 9px;
+  font-size: calc(9em / 22);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -98,8 +100,11 @@
   width: 72px;
   height: 72px;
 }
-.ps-guarantee--inline .ps-guarantee__days strong {
+.ps-guarantee--inline .ps-guarantee__days {
   font-size: 18px;
+}
+.ps-guarantee--inline .ps-guarantee__days small {
+  font-size: calc(9em / 18);
 }
 .ps-guarantee--compact .ps-guarantee__box {
   gap: 12px;
@@ -112,11 +117,11 @@
 .ps-guarantee--compact .ps-guarantee__ringtext {
   display: none;
 }
-.ps-guarantee--compact .ps-guarantee__days strong {
+.ps-guarantee--compact .ps-guarantee__days {
   font-size: 15px;
 }
 .ps-guarantee--compact .ps-guarantee__days small {
-  font-size: 7px;
+  font-size: calc(7em / 15);
 }
 .ps-guarantee--compact .ps-guarantee__title {
   font-size: 0.92em;
@@ -184,11 +189,11 @@
 .ps-guarantee.ps-guarantee--certificate .ps-guarantee__ringtext {
   display: inline;
 }
-.ps-guarantee.ps-guarantee--certificate .ps-guarantee__days strong {
+.ps-guarantee.ps-guarantee--certificate .ps-guarantee__days {
   font-size: 24px;
 }
 .ps-guarantee.ps-guarantee--certificate .ps-guarantee__days small {
-  font-size: 9px;
+  font-size: calc(9em / 24);
 }
 .ps-guarantee.ps-guarantee--certificate .ps-guarantee__copy {
   flex: none;
@@ -241,14 +246,14 @@
 }
 .ps-guarantee.ps-guarantee--panel .ps-guarantee__days {
   position: static;
+  font-size: 46px;
 }
 .ps-guarantee.ps-guarantee--panel .ps-guarantee__days strong {
-  font-size: 46px;
   letter-spacing: -0.03em;
 }
 .ps-guarantee.ps-guarantee--panel .ps-guarantee__days small {
   margin-top: 4px;
-  font-size: 11px;
+  font-size: calc(11em / 46);
   letter-spacing: 0.2em;
 }
 .ps-guarantee.ps-guarantee--panel .ps-guarantee__copy {
@@ -267,8 +272,11 @@
     min-width: 88px;
     padding: 14px 16px;
   }
-  .ps-guarantee.ps-guarantee--panel .ps-guarantee__days strong {
+  .ps-guarantee.ps-guarantee--panel .ps-guarantee__days {
     font-size: 34px;
+  }
+  .ps-guarantee.ps-guarantee--panel .ps-guarantee__days small {
+    font-size: calc(11em / 34);
   }
   .ps-guarantee.ps-guarantee--panel .ps-guarantee__copy {
     padding: 14px 16px;
@@ -299,13 +307,11 @@
 }
 .ps-guarantee.ps-guarantee--strip .ps-guarantee__days {
   position: static;
-}
-.ps-guarantee.ps-guarantee--strip .ps-guarantee__days strong {
   font-size: 16px;
 }
 .ps-guarantee.ps-guarantee--strip .ps-guarantee__days small {
   margin-top: 1px;
-  font-size: 7px;
+  font-size: calc(7em / 16);
 }
 .ps-guarantee.ps-guarantee--strip .ps-guarantee__copy {
   display: flex;

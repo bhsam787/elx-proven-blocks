@@ -27,6 +27,8 @@ export interface DesignPart {
   count: number;
   /** Whole settings shown in this part. `extra`: shown beside the part's own field (e.g. picked-state colour), not instead of it. */
   moved?: { name: string; key: StyleKey; extra?: boolean }[];
+  /** The part's text as the preview shows it now (before any Design value): where Size / Line height start. */
+  now?: { size?: number; lh?: number; ls?: number; lhOff?: boolean };
 }
 
 const ROOT = ":root";
@@ -146,6 +148,9 @@ function ColorControl({ label, value, onChange }: { label: string; value?: Style
   );
 }
 
+/** Sliders whose "Auto" start is measured from the preview, so it is worth showing. */
+const SHOW_START = new Set<StyleKey>(["size", "lh", "ls"]);
+
 function SliderControl({
   label,
   value,
@@ -182,7 +187,7 @@ function SliderControl({
         step={step}
         muted={!set}
         unit={unit}
-        display={set || fromAll ? `${current}${unit}` : "Auto"}
+        display={set || fromAll ? `${current}${unit}` : start !== undefined && k && SHOW_START.has(k) ? `Auto · ${start}${unit}` : "Auto"}
         labelExtra={<RowLabel label="" set={set} device={device} onReset={() => onChange(undefined)} />}
         onValue={(next) => onChange(next)}
       />
@@ -287,14 +292,14 @@ const ALIGN = [
 ];
 
 /** A group shows only when one of its fields is relevant to the part. */
-function TextControls({ style, set, has, title = "Text", extra }: { style: PartStyle; set: Set; has: Has; title?: string; extra?: ReactNode }) {
+function TextControls({ style, set, has, title = "Text", extra, now }: { style: PartStyle; set: Set; has: Has; title?: string; extra?: ReactNode; now?: DesignPart["now"] }) {
   if (!extra && !(["font", "weight", "size", "color", "transform", "align", "ls", "lh", "italic"] as StyleKey[]).some(has)) return null;
   return (
     <Group title={title} icon="text">
       {extra}
       {has("font") && <SelectControl label="Font" value={style.font} options={FONTS} onChange={(v) => set("font", v, "Font")} />}
       {has("weight") && <SelectControl label="Weight" value={style.weight} options={WEIGHTS} onChange={(v) => set("weight", v, "Weight")} />}
-      {has("size") && <SliderControl label="Size" k="size" value={style.size} min={9} max={72} start={16} onChange={(v) => set("size", v, "Text size")} />}
+      {has("size") && <SliderControl label="Size" k="size" value={style.size} min={9} max={72} start={now?.size ?? 16} onChange={(v) => set("size", v, "Text size")} />}
       {has("color") && <ColorControl label="Color" value={style.color} onChange={(v) => set("color", v, "Text color")} />}
       {has("transform") && (
         <ChoiceControl
@@ -310,8 +315,8 @@ function TextControls({ style, set, has, title = "Text", extra }: { style: PartS
         />
       )}
       {has("align") && <ChoiceControl label="Align" k="align" value={style.align} options={ALIGN} onChange={(v) => set("align", v, "Text align")} />}
-      {has("ls") && <SliderControl label="Letter spacing" k="ls" value={style.ls} min={-0.05} max={0.3} step={0.01} unit="em" start={0} onChange={(v) => set("ls", v, "Letter spacing")} />}
-      {has("lh") && <SliderControl label="Line height" k="lh" value={style.lh} min={0.9} max={2.4} step={0.05} unit="" start={1.4} onChange={(v) => set("lh", v, "Line height")} />}
+      {has("ls") && <SliderControl label="Letter spacing" k="ls" value={style.ls} min={-0.05} max={0.3} step={0.01} unit="em" start={now?.ls ?? 0} onChange={(v) => set("ls", v, "Letter spacing")} />}
+      {has("lh") && (!now?.lhOff || (style.lh !== undefined && style.lh !== "")) && <SliderControl label="Line height" k="lh" value={style.lh} min={0.8} max={2.4} step={0.05} unit="" start={now?.lh ?? 1.4} onChange={(v) => set("lh", v, "Line height")} />}
       {has("italic") && (
         <div className="pvz-wide">
           <SwitchControl label="Italic" value={style.italic} onChange={(v) => set("italic", v, "Italic")} />
@@ -719,7 +724,7 @@ export function DesignPanel({
                   const has: Has = (key) =>
                     (fields.has(key) && !movedKeys.has(key) && !(borderOff && BORDER_FIELDS.includes(key)) && !(key === "hide" && hideElsewhere.includes(part.selector))) || isSet(style[key]) || isSet(style.m?.[key]) || isSet(style.d?.[key]);
                   return group === "text" ? (
-                    <TextControls key={group} style={shown} set={set} has={has} title={part.kind === "text" ? "Text" : "Label"} extra={movedControls(part, ["color"])} />
+                    <TextControls key={group} style={shown} set={set} has={has} title={part.kind === "text" ? "Text" : "Label"} extra={movedControls(part, ["color"])} now={part.now} />
                   ) : group === "box" ? (
                     <BoxControls
                         key={group}

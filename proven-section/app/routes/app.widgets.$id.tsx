@@ -221,6 +221,71 @@ const TAB_VIDEO: Record<"content" | "products" | "design" | "translate" | "place
   place: "placement",
 };
 
+/**
+ * A text part's size and line height as the preview draws them without Design values
+ * (the caller switches the live design style off while measuring), so Size / Line height start
+ * from what the merchant sees instead of a fixed guess.
+ */
+function textNow(root: Element, selector: string): { size?: number; lh?: number; ls?: number } | undefined {
+  const view = root.ownerDocument.defaultView;
+  if (!view) return undefined;
+  let text: Element | null = null;
+  for (const element of root.querySelectorAll(selector)) {
+    const walker = root.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (node.textContent?.trim() && (node.parentElement as HTMLElement | null)?.getClientRects().length) {
+        text = node.parentElement;
+        break;
+      }
+    }
+    if (text) break;
+  }
+  if (!text) return undefined;
+  const cs = view.getComputedStyle(text);
+  const size = parseFloat(cs.fontSize);
+  const lh = cs.lineHeight === "normal" ? 1.2 : parseFloat(cs.lineHeight) / size;
+  const ls = cs.letterSpacing === "normal" ? 0 : parseFloat(cs.letterSpacing) / size;
+  if (!size || !Number.isFinite(lh)) return undefined;
+  return {
+    size: Math.round(size),
+    lh: Math.min(2.4, Math.max(0.8, Math.round(lh * 20) / 20)),
+    ls: Number.isFinite(ls) ? Math.min(0.3, Math.max(-0.05, Math.round(ls * 100) / 100)) : 0,
+  };
+}
+
+/** Where a part and its text sit, as one string: equal strings = nothing visibly moved. */
+function footprint(root: Element, selector: string) {
+  const out: number[] = [root.getBoundingClientRect().height];
+  root.querySelectorAll(selector).forEach((element) => {
+    const range = root.ownerDocument.createRange();
+    range.selectNodeContents(element);
+    for (const rect of range.getClientRects()) out.push(rect.top, rect.left, rect.width, rect.height);
+    const box = element.getBoundingClientRect();
+    out.push(box.width, box.height);
+    const parent = element.parentElement?.getBoundingClientRect();
+    if (parent) out.push(parent.width, parent.height);
+  });
+  return out.map(Math.round).join(",");
+}
+
+/**
+ * Can Line height change anything on this part in the layout shown? Not on a one-line label in a
+ * fixed-height button, tab or number badge: there the editor hides it. Tried for a moment with a
+ * temporary rule (same frame, nothing paints in between).
+ */
+function lineHeightMatters(root: Element, selector: string) {
+  const doc = root.ownerDocument;
+  const before = footprint(root, selector);
+  const probe = doc.createElement("style");
+  probe.textContent = `[data-ps-widget] ${selector},[data-ps-widget] ${selector} *{line-height:2.6 !important}`;
+  doc.head.appendChild(probe);
+  const tall = footprint(root, selector);
+  probe.textContent = `[data-ps-widget] ${selector},[data-ps-widget] ${selector} *{line-height:0.8 !important}`;
+  const short = footprint(root, selector);
+  probe.remove();
+  return tall !== before || short !== before;
+}
+
 export default function WidgetEditorRoute() {
   const { widget } = useLoaderData<typeof loader>();
   return <WidgetEditor key={widget.id} />;
@@ -516,6 +581,8 @@ function WidgetEditor() {
   /** Which part each Whole-section setting styles on its own; kept while editing one layout. */
   const owned = useRef<{ look: unknown; owners: Record<string, OwnedVar> }>({ look: undefined, owners: {} });
   const lookNow = useRef<unknown>(undefined);
+  /** Line height tried per layout + part (see `lineHeightMatters`). */
+  const lhTried = useRef(new Map<string, boolean>());
   const [part, setPart] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
   const [hoverPart, setHoverPart] = useState<string | null>(null);
@@ -681,11 +748,25 @@ function WidgetEditor() {
       if (borderId && !hiddenIdsRef.current.includes(borderId) && (surfacePart ? surfacePart === name : list.some((item) => item.name === "--ps-line"))) list.unshift({ name: BORDER_VAR, key: "bc" });
       return list;
     };
+    // Design values off for the measuring (one style recalc), back on before anything paints.
+    const live = frame?.contentDocument?.getElementById("pv-live-design") as HTMLStyleElement | null | undefined;
+    const liveOn = !!live && !live.disabled;
+    if (liveOn) live.disabled = true;
     const next = uniqueLabels([...found].map(([name, count]) => {
       const selector = `.${name}`;
       const moved = movedOf(name);
-      return { selector, label: partLabel(selector, noun), kind: partKind(selector), count, ...(moved.length ? { moved } : {}) };
+      const kind = partKind(selector);
+      let now: (ReturnType<typeof textNow> & { lhOff?: boolean }) | undefined = kind === "text" || kind === "button" ? textNow(root, selector) : undefined;
+      if (now) {
+        // Tried once per layout and part (the result rarely changes; content edits re-try).
+        const key = `${String(lookNow.current)}|${selector}|${root.querySelector(selector)?.textContent?.length ?? 0}`;
+        let matters = lhTried.current.get(key);
+        if (matters === undefined) lhTried.current.set(key, (matters = lineHeightMatters(root, selector)));
+        if (!matters) now = { ...now, lhOff: true };
+      }
+      return { selector, label: partLabel(selector, noun), kind, count, ...(moved.length ? { moved } : {}), ...(now ? { now } : {}) };
     }), noun);
+    if (liveOn) live.disabled = false;
     setParts((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
   };
   // New preview pages load at their own pace: keep them all prepared.
