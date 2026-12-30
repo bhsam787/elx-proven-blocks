@@ -1027,7 +1027,7 @@ function WidgetEditor() {
       : []),
     { value: "design", icon: "paint-brush-flat", label: "Design", hint: "How it looks: layout, colours, fonts, sizes and spacing, for all devices or one. Switch the preview to Select to click a part." },
     { value: "translate", icon: "language", label: "Translations", hint: "The section's texts in your store's other languages. The preview shows the language you pick." },
-    { value: "place", icon: "location", label: "Placement", hint: "Which pages it shows on, and adding it to your theme." },
+    { value: "place", icon: "location", label: "Placement", hint: "Which devices and pages it shows on, and adding it to your theme." },
   ];
 
   return (
