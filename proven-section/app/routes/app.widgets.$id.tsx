@@ -256,12 +256,18 @@ const TAB_VIDEO: Record<"content" | "products" | "design" | "translate" | "place
  * The icons and photos inside a part (or the part itself when it is one), with their size in the
  * preview now: the part then offers Icon size / Photo height, starting at that size.
  */
-function mediaNow(root: Element, selector: string): { icon?: number; photo?: number; cover?: number } | undefined {
+function mediaNow(root: Element, selector: string): { icon?: number; photo?: number; cover?: number; fit?: boolean; video?: boolean } | undefined {
   let icon: number | undefined;
   let photo: number | undefined;
   let cover: number | undefined;
   const view = root.ownerDocument.defaultView;
+  let fit = false;
+  let video = false;
   for (const element of root.querySelectorAll(selector)) {
+    // Fill / Fit needs a photo or video in (or as) the part.
+    const filled = [element, ...element.querySelectorAll("img, video")].filter((item) => /^(img|video)$/i.test(item.tagName) && !item.classList.contains("ps-icon--img"));
+    if (filled.length) fit = true;
+    if (filled.some((item) => item.tagName.toLowerCase() === "video")) video = true;
     const items = [element, ...element.querySelectorAll("svg, img")];
     for (const item of items) {
       const tag = item.tagName.toLowerCase();
@@ -286,7 +292,7 @@ function mediaNow(root: Element, selector: string): { icon?: number; photo?: num
     }
     if (icon !== undefined && (photo !== undefined || cover !== undefined)) break;
   }
-  const out = { ...(icon !== undefined ? { icon } : {}), ...(photo !== undefined ? { photo } : {}), ...(cover !== undefined ? { cover } : {}) };
+  const out = { ...(icon !== undefined ? { icon } : {}), ...(photo !== undefined ? { photo } : {}), ...(cover !== undefined ? { cover } : {}), ...(fit ? { fit } : {}), ...(video ? { video } : {}) };
   return Object.keys(out).length ? out : undefined;
 }
 
@@ -355,6 +361,7 @@ function lineHeightMatters(root: Element, selector: string) {
  * often use them only on hover or for the picked item, which a still picture doesn't show.
  */
 const ROOT_COLOR_VARS: [string, StyleKey][] = [["--ps-muted", "muted"], ["--ps-line", "line"]];
+const ICON_PART_RE = / \.ps-icon(-badge)?$/;
 const isSaved = (value: unknown) => value !== undefined && value !== "" && value !== null;
 
 /** Left and right edges of everything the section draws (its root, what's inside it, and its pop-ups / bars elsewhere). */
@@ -899,7 +906,9 @@ function WidgetEditor() {
         if (!matters) now = { ...now, lhOff: true };
       }
       const media = mediaNow(root, selector);
-      return { selector, label: partLabel(selector, noun), kind, count, ...(moved.length ? { moved } : {}), ...(now ? { now } : {}), ...(media ? { media } : {}) };
+      // One media frame in the whole section isn't an item's photo ("Bullet photo"): "Video" or "Photo".
+      const label = kind === "media" && count === 1 && !ICON_PART_RE.test(selector) && media && (media.video || media.fit) ? (media.video ? "Video" : "Photo") : partLabel(selector, noun);
+      return { selector, label, kind, count, ...(moved.length ? { moved } : {}), ...(now ? { now } : {}), ...(media ? { media } : {}) };
     }), noun);
     // Max width, with the design values off too (a saved max width would make every section look "narrow").
     const mwKey = `${String(lookNow.current)}|${Math.round(frame?.clientWidth ?? 0)}|${root.textContent?.length ?? 0}`;
