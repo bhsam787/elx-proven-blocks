@@ -28,7 +28,7 @@ async function putBackOnStore(admin: AdminApiContext, shopDomain: string) {
     .catch(failed("Reading the shop"));
   if (!shop) return;
   // What does the merchant pay for now? (before anything goes back on the store)
-  await refreshPlan(admin, shopDomain, shop.id, { force: true }).catch(failed("Reading the plan"));
+  await refreshPlan(admin, shopDomain, shop.id, { force: true, whole: true }).catch(failed("Reading the plan"));
   if (shop._count.widgets) await publishWidgets(admin, shop.id).catch(failed("Republishing sections"));
   // The live ELX cart drawer too (proven.cart + its translations).
   await republishLiveDrawer(admin, shop.id).catch(failed("Republishing the cart drawer"));

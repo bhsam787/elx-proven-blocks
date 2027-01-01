@@ -376,8 +376,9 @@ export async function publishProductContent(
   shopId: string,
   base: { compiled: Compiled; widgets: Pick<Widget, "id" | "code">[] },
 ): Promise<PublishReport> {
+  const { refreshRowRefs } = await import("./refs.server");
   const [rows, published] = await Promise.all([
-    allRows(shopId),
+    allRows(shopId).then((found) => refreshRowRefs(admin, found)),
     prisma.$queryRaw<{ productId: string; hash: string }[]>`SELECT "productId", "hash" FROM "ProductContentPublish" WHERE "shopId" = ${shopId}`,
   ]);
   if (!rows.length && !published.length) return { products: 0, written: 0, removed: 0, capped: false };

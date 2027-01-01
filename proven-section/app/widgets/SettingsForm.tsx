@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { CustomIconTiles, FilePicker, type FileKind } from "./CustomIcon";
+import { isRef, refPath, type Ref } from "./refs.js";
 import { Icon, hasIcon } from "../components/Icon";
 import type { SettingDef, Settings } from "./settingDefs";
 import { PolarisField, PolarisSelect, PolarisSwitch, RangeField, RemovableChip, Segmented } from "./polaris";
@@ -583,7 +584,7 @@ function Field({ setting, value, onChange }: { setting: SettingDef; value: unkno
     case "video":
       return <MediaField label={label} info={setting.info} kind={setting.type === "video" ? "video" : "image"} value={value} onChange={onChange} />;
     case "url":
-      return <LinkField label={label} info={info} value={value} onChange={onChange} />;
+      return <LinkField label={label} value={value} onChange={onChange} />;
     case "collection":
       return <ResourceField setting={setting} value={value} onChange={onChange} kind="collection" />;
     case "product":
@@ -703,7 +704,9 @@ export function MediaField({
 
 /**
  * Link settings: type a link, or pick a product or collection with Shopify's own
- * picker, or one of the store's standard pages. Stored as a store-relative path.
+ * picker, or one of the store's standard pages. A typed link is saved as text; a
+ * picked product or collection as an object with its id (app/widgets/refs.js), so the
+ * link follows it when the merchant changes its handle.
  */
 const QUICK_LINKS = [
   { label: "Home", url: "/" },
@@ -711,19 +714,42 @@ const QUICK_LINKS = [
   { label: "Cart", url: "/cart" },
   { label: "Search", url: "/search" },
 ];
-function LinkField({ label, info, value, onChange }: { label: string; info?: string; value: unknown; onChange: (value: unknown) => void }) {
+type Picked = { id: string; handle?: string; title?: string; totalVariants?: number; variants?: { id?: string; title?: string }[] };
+const toRef = (kind: "product" | "collection", item: Picked, link?: boolean): Ref => ({
+  ref: kind,
+  id: item.id,
+  handle: item.handle ?? "",
+  ...(item.title ? { title: item.title } : {}),
+  ...(link ? { link: true as const } : {}),
+});
+function LinkField({ label, value, onChange }: { label: string; value: unknown; onChange: (value: unknown) => void }) {
+  const ref = isRef(value) ? value : null;
+  const shown = ref ? refPath(ref) : String(value ?? "");
   const pick = async (type: "product" | "collection") => {
     const selection = await shopify.resourcePicker({
       type,
       multiple: false,
       action: "select",
+      ...(ref?.ref === type ? { selectionIds: [{ id: ref.id, ...(ref.variant ? { variants: [{ id: ref.variant }] } : {}) }] } : {}),
     });
-    const handle = (selection as unknown as { handle?: string }[] | undefined)?.[0]?.handle;
-    if (handle) onChange(`/${type === "product" ? "products" : "collections"}/${handle}`);
+    const item = (selection as unknown as Picked[] | undefined)?.[0];
+    if (!item?.id || !item.handle) return;
+    // Some of the product’s variants ticked (not all): the link opens the first of them.
+    const variants = (item.variants ?? []).filter((variant) => variant.id);
+    const one = type === "product" && variants.length > 0 && variants.length < (item.totalVariants ?? Infinity) ? variants[0] : null;
+    onChange({ ...toRef(type, item, true), ...(one ? { variant: one.id, ...(one.title ? { variantTitle: one.title } : {}) } : {}) });
   };
   return (
     <div className="pve-link">
-      <PolarisField label={label} value={String(value ?? "")} placeholder="/collections/all or https://…" details={info} onValue={(next) => onChange(next)} />
+      <PolarisField
+        label={label}
+        value={shown}
+        placeholder="Paste a link, or pick one below"
+        // No help text (user): only what a picked product/collection points to.
+        details={ref ? `${ref.title ?? ref.handle}${ref.variant ? ` · ${ref.variantTitle ?? "one variant"}` : ""}` : undefined}
+        // Typing over a picked product/collection makes it a plain link.
+        onValue={(next) => next !== shown && onChange(next)}
+      />
       <div className="pve-link__pick">
         <s-button variant="tertiary" icon="product" onClick={() => void pick("product")}>
           Product
@@ -741,7 +767,10 @@ function LinkField({ label, info, value, onChange }: { label: string; info?: str
   );
 }
 
-/** Collections and products are stored by handle (Liquid looks them up). */
+/**
+ * Collection / product / product list settings. Picks are saved as objects with their id
+ * (app/widgets/refs.js); older sections hold plain handles, which still work.
+ */
 function ResourceField({
   setting,
   value,
@@ -754,30 +783,39 @@ function ResourceField({
   kind: "collection" | "product";
 }) {
   const multiple = setting.type === "product_list";
-  const handles: string[] = Array.isArray(value) ? (value as string[]) : value ? [String(value)] : [];
+  const items: unknown[] = (Array.isArray(value) ? value : value ? [value] : []).filter((item) => isRef(item) || (typeof item === "string" && item.trim()));
   const pick = async () => {
+    const ids = items.filter(isRef).map((item) => ({ id: item.id }));
     const selection = await shopify.resourcePicker({
       type: kind,
       multiple: multiple ? (setting.limit ?? 4) : false,
       action: "select",
+      // These sections show the whole product: picking one variant would do nothing.
+      ...(kind === "product" ? { filter: { variants: false } } : {}),
+      ...(ids.length ? { selectionIds: ids } : {}),
     });
     if (!selection) return;
-    const picked = (selection as unknown as { handle: string }[]).map((item) => item.handle).filter(Boolean);
+    const picked = (selection as unknown as Picked[]).filter((item) => item.id && item.handle).map((item) => toRef(kind, item));
     onChange(multiple ? picked : (picked[0] ?? ""));
   };
+  const keyOf = (item: unknown) => (isRef(item) ? item.id : String(item));
   return (
     <s-stack gap="small-200">
       <s-text>{setting.label}</s-text>
-      {handles.length > 0 && (
+      {items.length > 0 && (
         <s-stack direction="inline" gap="small-200">
-          {handles.map((handle) => (
-            <RemovableChip key={handle} label={handle} onRemove={() => onChange(multiple ? handles.filter((h) => h !== handle) : "")} />
+          {items.map((item) => (
+            <RemovableChip
+              key={keyOf(item)}
+              label={isRef(item) ? (item.title ?? item.handle) : String(item)}
+              onRemove={() => onChange(multiple ? items.filter((other) => keyOf(other) !== keyOf(item)) : "")}
+            />
           ))}
         </s-stack>
       )}
       <s-box>
-        <s-button icon={handles.length ? "edit" : "plus"} onClick={pick}>
-          {handles.length ? "Change" : `Choose ${kind}${multiple ? "s" : ""}`}
+        <s-button icon={items.length ? "edit" : "plus"} onClick={pick}>
+          {items.length ? "Change" : `Choose ${kind}${multiple ? "s" : ""}`}
         </s-button>
       </s-box>
       {setting.info && <s-text color="subdued">{setting.info}</s-text>}

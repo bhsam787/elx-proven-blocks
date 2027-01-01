@@ -7,7 +7,7 @@ import { FREE_SECTIONS, OPEN_LIMITS, PLAN_NAME, planWith, type PlanLimits } from
 import type { PlanView } from "../services/plan-state.server";
 import { SWAP_DAYS, type SlotsView, type SlotView } from "../utils/freeSlots";
 
-const OPEN: PlanView = { plan: "open", limits: OPEN_LIMITS, billing: false, canTry: false, yearly: false, trialEndsAt: null, endsAt: null, next: null, slots: null };
+const OPEN: PlanView = { plan: "open", limits: OPEN_LIMITS, billing: false, canTry: false, switching: false, yearly: false, trialEndsAt: null, endsAt: null, next: null, slots: null };
 
 /** The shop's plan (from the app layout, so every page has it without asking again). */
 export const usePlan = (): PlanView => (useRouteLoaderData<typeof appLoader>("routes/app")?.plan as PlanView | undefined) ?? OPEN;
@@ -60,10 +60,12 @@ export function DraftStep() {
   return <li>Click Make it live: it becomes one of your {slots.total} free sections. {slotsText(slots)}</li>;
 }
 
-/** The 3 places at a glance, with the rule. Shown on Free only. */
-export function FreeSlotsCard({ upgrade = true }: { upgrade?: boolean }) {
-  const { slots } = usePlan();
-  if (!slots) return null;
+/** The 3 places at a glance, with the rule. Shown on Free only. `plan`: the page's own, when it reads the plan itself. */
+export function FreeSlotsCard({ upgrade = true, plan }: { upgrade?: boolean; plan?: PlanView }) {
+  const known = usePlan();
+  const { slots, switching } = plan ?? known;
+  // Mid-switch and nothing picked yet: 3 empty places would be wrong.
+  if (!slots || (switching && !slots.used)) return null;
   const choosing = slots.slots.find((slot) => slot.graceUntil && Date.parse(slot.graceUntil) - Date.now() > 25 * 36e5);
   return (
     <s-section heading="Your 3 free sections" subheading={slotsText(slots)}>

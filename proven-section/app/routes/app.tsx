@@ -39,7 +39,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session, admin } = await authenticate.admin(request);
   const shop = await ensureShop(session.shop, admin);
   // Opening the app: is the plan still what we think? (Shopify sends nothing when a paid period ends.)
-  await refreshPlan(admin, session.shop, shop.id);
+  // Back from Shopify's plan page (`plan_handle`): the old answer is not good enough.
+  await refreshPlan(admin, session.shop, shop.id, { force: new URL(request.url).searchParams.has("plan_handle") });
   refreshPublishedOnce(admin, session.shop);
   return { apiKey: process.env.SHOPIFY_API_KEY || "", plan: await planView(shop.id) };
 };

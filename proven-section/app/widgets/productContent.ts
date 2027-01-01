@@ -10,6 +10,7 @@
  */
 import { defsOf, hasText, translatableIds, usableTranslations, type SettingDef, type Settings } from "./settingDefs";
 import { styleDefs } from "./SettingsForm";
+import { flatRefs } from "./refs.js";
 
 export type RuleField = "collection" | "type" | "vendor" | "tag";
 export interface ContentRule {
@@ -218,8 +219,9 @@ export function rowSettings(base: SectionCopy, row: { content: Settings; transla
 /** A row's published copy: every language the section or the row is translated to. */
 export function rowCopy(base: SectionCopy, row: { content: Settings; translations: Translations }): { s: Settings; l?: Record<string, Settings> } {
   const locales = [...new Set([...Object.keys(base.l ?? {}), ...Object.keys(usableTranslations(base.type, row.content, row.translations))])].sort();
-  const s = rowSettings(base, row);
-  return locales.length ? { s, l: Object.fromEntries(locales.map((locale) => [locale, rowSettings(base, row, locale)])) } : { s };
+  // Picked products/collections (saved as objects) become their handle or link.
+  const s = flatRefs(rowSettings(base, row));
+  return locales.length ? { s, l: Object.fromEntries(locales.map((locale) => [locale, flatRefs(rowSettings(base, row, locale))])) } : { s };
 }
 
 /** The languages in which some of the row's own texts still show the main language. */
