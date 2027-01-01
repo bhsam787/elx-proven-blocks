@@ -33,7 +33,7 @@ import { fileScopes } from "../cart/files.server";
 import { EditorTabs } from "../components/EditorTabs";
 import { PolarisField, PolarisSwitch, Segmented } from "../widgets/polaris";
 import { PlanNote } from "../components/Plan";
-import { WatchRow } from "../components/WatchVideo";
+import { WatchTab } from "../components/WatchVideo";
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -628,6 +628,7 @@ function CartEditor() {
               <s-section padding="none" accessibilityLabel="Drawer settings">
               <EditorTabs
                 plain
+                end={<WatchTab id="cart-design" />}
                 label="Editor"
                 value={tab}
                 onValue={(next) => setTab(next as Tab)}
@@ -639,7 +640,6 @@ function CartEditor() {
                 ]}
               />
               <div className="pve-panel__body">
-              <WatchRow id="cart-design" text="Rewards, blocks and colors, step by step." />
               <PlanNote allows={(limits) => limits.cartDrawer} heading={(name) => `A live cart drawer starts on ${name}`}>
                 Design and preview your drawer here and save it. To use it on your store instead of your theme&apos;s cart, upgrade.
               </PlanNote>

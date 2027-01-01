@@ -1029,8 +1029,8 @@
 }
 .pve-tabs__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "tabs" "hint";
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "tabs end" "hint hint";
 }
 .pve-tabs__list {
   grid-area: tabs;
@@ -1043,6 +1043,23 @@
 }
 .pve-tabs__list::-webkit-scrollbar {
   display: none;
+}
+.pve-tabs__end {
+  grid-area: end;
+  display: flex;
+  align-items: center;
+  padding-inline: 4px 10px;
+}
+.pve-tabs__watch.is-wide {
+  display: none;
+}
+@container (min-width: 640px) {
+  .pve-tabs__watch.is-wide {
+    display: inline-flex;
+  }
+  .pve-tabs__watch.is-narrow {
+    display: none;
+  }
 }
 .pve-tabs__tab {
   display: inline-flex;
@@ -1183,6 +1200,15 @@
 .pve-tabs.is-plain .pve-tabs__tab {
   min-height: 44px;
   padding: 12px 10px 10px;
+}
+/* Room for the video button next to six tabs. */
+@container (max-width: 480px) {
+  .pve-tabs.is-plain .pve-tabs__tab {
+    padding-inline: 6px;
+  }
+  .pve-tabs.is-plain .pve-tabs__end {
+    padding-inline: 0 6px;
+  }
 }
 .pve-panel__body {
   display: grid;
