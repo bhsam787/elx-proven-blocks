@@ -1277,22 +1277,3 @@
 .pvpe__pickname { display: inline-block; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
 /* The name follows the settings column (resizable), not the window. */
 .pvpc { container-type: inline-size; }
-
-/* Custom data: several products picked → same content for all, or one each (user: the blue banner looked bad). */
-.pvpc-pick { display: grid; gap: 10px; padding: 14px; border: 1px solid #e3e3e3; border-radius: 12px; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
-.pvpc-pick__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.pvpc-pick__head > div { display: grid; gap: 2px; min-width: 0; }
-.pvpc-pick__head strong { font-size: 14px; font-weight: 650; color: #303030; }
-.pvpc-pick__names { font-size: 12px; color: #616161; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pvpc-pick__x { flex: none; width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: #616161; font-size: 20px; line-height: 1; cursor: pointer; }
-.pvpc-pick__x:hover { background: #f1f1f1; color: #303030; }
-.pvpc-pick__ask { margin: 0; font-size: 13px; color: #303030; }
-.pvpc-pick__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.pvpc-pick__tile { display: grid; justify-items: start; gap: 4px; padding: 12px; border: 1px solid #e3e3e3; border-radius: 10px; background: #f7f7f7; text-align: start; font: inherit; color: #303030; cursor: pointer; transition: border-color .15s, background-color .15s; }
-.pvpc-pick__tile:hover, .pvpc-pick__tile:focus-visible { border-color: #303030; background: #fff; outline: none; }
-.pvpc-pick__tile:disabled { opacity: .55; cursor: default; }
-.pvpc-pick__tile svg { width: 64px; height: 40px; margin-bottom: 4px; fill: #d4d4d4; stroke: #8a8a8a; stroke-width: 1.5; }
-.pvpc-pick__tile svg .is-on { fill: #fff; stroke: #303030; }
-.pvpc-pick__title { font-size: 13px; font-weight: 650; }
-.pvpc-pick__text { font-size: 12px; color: #616161; line-height: 1.4; }
-@container (max-width: 420px) { .pvpc-pick__tiles { grid-template-columns: minmax(0, 1fr); } }

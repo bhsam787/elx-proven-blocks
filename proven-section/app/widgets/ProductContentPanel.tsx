@@ -84,7 +84,6 @@ export function ProductContentPanel({
   const [picked, setPicked] = useState<{
     kind: "products" | "collections";
     ids: string[];
-    titles: string[];
   } | null>(null);
   const [check, setCheck] = useState<CheckResult | null>(null);
   const labelOf = useCallback((id: string) => fieldName(defs, id), [defs]);
@@ -197,7 +196,7 @@ export function ProductContentPanel({
       return;
     }
     if (ids.length === 1) draft(kind, ids);
-    else setPicked({ kind, ids, titles: items.filter((item) => ids.includes(item.id)).map((item) => item.title) });
+    else setPicked({ kind, ids });
   };
   const addProducts = async () => {
     const products = await pickProducts([], true);
@@ -378,41 +377,32 @@ export function ProductContentPanel({
         )}
 
         {picked && (
-          <div className="pvpc-pick" role="group" aria-label="How should the picked items get their content?">
-            <div className="pvpc-pick__head">
-              <div>
-                <strong>{plural(picked.ids.length, picked.kind === "products" ? "product" : "collection")} picked</strong>
-                <span className="pvpc-pick__names" title={picked.titles.join(", ")}>
-                  {picked.titles.slice(0, 2).join(", ")}
-                  {picked.titles.length > 2 ? ` and ${picked.titles.length - 2} more` : ""}
-                </span>
-              </div>
-              <button type="button" className="pvpc-pick__x" aria-label="Cancel" onClick={() => setPicked(null)}>
-                ×
-              </button>
-            </div>
-            <p className="pvpc-pick__ask">How should they get their content?</p>
-            <div className="pvpc-pick__tiles">
-              <button type="button" className="pvpc-pick__tile" disabled={busy} onClick={() => draft(picked.kind, picked.ids)}>
-                <svg viewBox="0 0 64 40" aria-hidden="true">
-                  <rect x="4" y="8" width="20" height="24" rx="3" className="is-on" />
-                  <path d="M24 20h10M34 20l6-10h8M34 20h14M34 20l6 10h8" fill="none" />
-                  <circle cx="52" cy="10" r="3" /><circle cx="52" cy="20" r="3" /><circle cx="52" cy="30" r="3" />
-                </svg>
-                <span className="pvpc-pick__title">Same content for all</span>
-                <span className="pvpc-pick__text">One version, edited once, shown on all {picked.ids.length}.</span>
-              </button>
-              <button type="button" className="pvpc-pick__tile" disabled={busy} onClick={() => draft(picked.kind, picked.ids, { each: true })}>
-                <svg viewBox="0 0 64 40" aria-hidden="true">
-                  <rect x="6" y="6" width="14" height="28" rx="3" className="is-on" />
-                  <rect x="25" y="6" width="14" height="28" rx="3" className="is-on" />
-                  <rect x="44" y="6" width="14" height="28" rx="3" className="is-on" />
-                </svg>
-                <span className="pvpc-pick__title">Separate content for each</span>
-                <span className="pvpc-pick__text">{picked.ids.length} versions, one per {picked.kind === "products" ? "product" : "collection"}, edited one by one.</span>
-              </button>
-            </div>
-          </div>
+          <s-banner
+            tone="info"
+            heading={`${plural(picked.ids.length, picked.kind === "products" ? "product" : "collection")} picked`}
+          >
+            <s-paragraph>
+              Do they all get the same content, or does each one get its own?
+            </s-paragraph>
+            <s-stack direction="inline" gap="small-200">
+              <s-button
+                variant="primary"
+                onClick={() => draft(picked.kind, picked.ids)}
+                disabled={busy || undefined}
+              >
+                Same content for all
+              </s-button>
+              <s-button
+                onClick={() => draft(picked.kind, picked.ids, { each: true })}
+                disabled={busy || undefined}
+              >
+                Separate content for each
+              </s-button>
+              <s-button variant="tertiary" onClick={() => setPicked(null)}>
+                Cancel
+              </s-button>
+            </s-stack>
+          </s-banner>
         )}
 
         {check && (
