@@ -442,7 +442,8 @@ const itemGapRule = (value: StyleValue | undefined) => {
   return gap === null ? "" : `${ITEM_LIST_SELECTOR}{gap:${gap}px}`;
 };
 
-const KEYFRAMES = `@keyframes psd-fade{from{opacity:0}}@keyframes psd-up{from{opacity:0;transform:translateY(18px)}}@keyframes psd-zoom{from{opacity:0;transform:scale(.94)}}`;
+/** The entrance animations' keyframes (also kept alive by the editor while it measures with the design off). */
+export const KEYFRAMES = `@keyframes psd-fade{from{opacity:0}}@keyframes psd-up{from{opacity:0;transform:translateY(18px)}}@keyframes psd-zoom{from{opacity:0;transform:scale(.94)}}`;
 
 /** Text settings a part passes down to the text inside it (size and colour keep the inner hierarchy). */
 const INHERITED: [StyleKey, string][] = [
@@ -563,6 +564,8 @@ function mediaRules(doubled: string, style: PartStyle, selector = ""): string[] 
   // A set height also frees the boxes right around the part from a fixed height of their own
   // (e.g. a row of panels at 460px), so a shorter card doesn't leave an empty band under it.
   if (num(style.h) !== null) out.push(`:root :has(> ${doubled}),:root :has(> * > ${doubled}){height:auto;min-height:0}`);
+  // Fill / Fit reaches the photo or video inside a frame part (object-fit does nothing on the frame itself).
+  if (["cover", "contain"].includes(String(style.fit))) out.push(`${doubled} :is(img,video):not(.ps-icon--img){object-fit:${style.fit}}`);
   const photo = num(style.imgh);
   if (photo !== null) {
     const px = Math.max(16, Math.min(900, photo));

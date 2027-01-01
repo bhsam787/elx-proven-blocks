@@ -27,7 +27,7 @@ import { lineFor, lineForSetting } from "../components/guideLine";
 import { PlanNote, isPicked, useMakeLive, usePlan } from "../components/Plan";
 import { AddToThemeLink, CopyCode } from "../components/WidgetId";
 import { scopeCss } from "../css/scope";
-import { DESIGN_KEY, designCss, itemNoun, partKind, partLabel, uniqueLabels, type Design, type StyleKey } from "../widgets/design";
+import { DESIGN_KEY, designCss, itemNoun, KEYFRAMES, partKind, partLabel, uniqueLabels, type Design, type StyleKey } from "../widgets/design";
 import { exampleNote } from "../widgets/previewExamples";
 import { cleanPlacement, describeItems, PAGE_TYPES, effectivePlacement, PLACE_KEY, placementOf, type Placement } from "../widgets/placement";
 import { EVERYWHERE, sectionDevicesOf, setSectionDevices } from "../services/section-devices.server";
@@ -35,7 +35,7 @@ import { cleanDevices } from "../utils/sectionDevices";
 import { PlacementPanel } from "../widgets/PlacementPanel";
 import { ProductContentPanel } from "../widgets/ProductContentPanel";
 import { contentDefs, contentScopes, fieldName, moveTranslations, restoreTranslations, type FieldMoves } from "../widgets/productContent";
-import { stickyOwners, varOwners, type OwnedVar } from "../widgets/colorOwners";
+import { stickyOwners, unusedVars, varOwners, type OwnedVar } from "../widgets/colorOwners";
 /** Section settings behind the Whole-section variables (ps-core.js sets them). */
 const VAR_SETTING: Record<string, string> = { "--ps-bg": "background_color", "--ps-radius": "corner_radius", "--ps-accent": "accent_color", "--ps-text": "text_color" };
 /** A section's border on/off switch, shown in the part it borders (`DesignPart.moved` name). */
@@ -256,12 +256,18 @@ const TAB_VIDEO: Record<"content" | "products" | "design" | "translate" | "place
  * The icons and photos inside a part (or the part itself when it is one), with their size in the
  * preview now: the part then offers Icon size / Photo height, starting at that size.
  */
-function mediaNow(root: Element, selector: string): { icon?: number; photo?: number; cover?: number } | undefined {
+function mediaNow(root: Element, selector: string): { icon?: number; photo?: number; cover?: number; fit?: boolean; video?: boolean } | undefined {
   let icon: number | undefined;
   let photo: number | undefined;
   let cover: number | undefined;
   const view = root.ownerDocument.defaultView;
+  let fit = false;
+  let video = false;
   for (const element of root.querySelectorAll(selector)) {
+    // Fill / Fit needs a photo or video in (or as) the part.
+    const filled = [element, ...element.querySelectorAll("img, video")].filter((item) => /^(img|video)$/i.test(item.tagName) && !item.classList.contains("ps-icon--img"));
+    if (filled.length) fit = true;
+    if (filled.some((item) => item.tagName.toLowerCase() === "video")) video = true;
     const items = [element, ...element.querySelectorAll("svg, img")];
     for (const item of items) {
       const tag = item.tagName.toLowerCase();
@@ -269,6 +275,10 @@ function mediaNow(root: Element, selector: string): { icon?: number; photo?: num
       if (tag === "svg" && item.parentElement?.closest("svg")) continue;
       const box = item.getBoundingClientRect();
       if (box.width < 6 || box.height < 6) continue;
+      const isIcon = tag === "svg" || item.classList.contains("ps-icon--img");
+      // An icon that is a part of its own ("Badge icon", "Benefit icon") is sized there, not twice:
+      // only the part a click on the icon opens offers its Icon size.
+      if (isIcon && ownPartOf(item)?.node !== element) continue;
       if (tag === "svg" || item.classList.contains("ps-icon--img")) icon ??= Math.round(Math.max(box.width, box.height));
       else if (photo === undefined && cover === undefined) {
         // A photo that fills its whole card (laid over it, or stretched to it): the card's height sizes
@@ -282,8 +292,25 @@ function mediaNow(root: Element, selector: string): { icon?: number; photo?: num
     }
     if (icon !== undefined && (photo !== undefined || cover !== undefined)) break;
   }
-  const out = { ...(icon !== undefined ? { icon } : {}), ...(photo !== undefined ? { photo } : {}), ...(cover !== undefined ? { cover } : {}) };
+  const out = { ...(icon !== undefined ? { icon } : {}), ...(photo !== undefined ? { photo } : {}), ...(cover !== undefined ? { cover } : {}), ...(fit ? { fit } : {}), ...(video ? { video } : {}) };
   return Object.keys(out).length ? out : undefined;
+}
+
+/**
+ * Can "Space between items" (gap) do anything here? Only on a row or grid (flex / grid) with at least two
+ * visible items inside; a video, a photo or a plain block has nothing to space out.
+ */
+function gapMatters(root: Element, selector: string) {
+  const view = root.ownerDocument.defaultView;
+  if (!view) return true;
+  return [...root.querySelectorAll(selector)].some((element) => {
+    if (!/(flex|grid)/.test(view.getComputedStyle(element).display)) return false;
+    const items = [...element.children].filter((child) => {
+      const box = child.getBoundingClientRect();
+      return box.width > 0 && box.height > 0 && view.getComputedStyle(child).position !== "absolute";
+    });
+    return items.length >= 2;
+  });
 }
 
 function textNow(root: Element, selector: string): { size?: number; lh?: number; ls?: number } | undefined {
@@ -344,6 +371,54 @@ function lineHeightMatters(root: Element, selector: string) {
   const short = footprint(root, selector);
   probe.remove();
   return tall !== before || short !== before;
+}
+
+/**
+ * Whole section colours hidden where they paint nothing (design.ts SECTION_VARS). Not accent / text: sections
+ * often use them only on hover or for the picked item, which a still picture doesn't show.
+ */
+const ROOT_COLOR_VARS: [string, StyleKey][] = [["--ps-muted", "muted"], ["--ps-line", "line"]];
+const ICON_PART_RE = / \.ps-icon(-badge)?$/;
+const isSaved = (value: unknown) => value !== undefined && value !== "" && value !== null;
+
+/** Left and right edges of everything the section draws (its root, what's inside it, and its pop-ups / bars elsewhere). */
+function widthPrint(doc: Document, attr: string) {
+  const out: number[] = [];
+  doc.querySelectorAll(`[data-ps-widget="${attr}"]`).forEach((node) => {
+    const box = node.getBoundingClientRect();
+    let left = Infinity;
+    let right = -Infinity;
+    node.querySelectorAll("*").forEach((child) => {
+      const rect = child.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      left = Math.min(left, rect.left);
+      right = Math.max(right, rect.right);
+    });
+    out.push(box.left, box.right, left, right);
+  });
+  return out.map((n) => (Number.isFinite(n) ? Math.round(n) : 0)).join(",");
+}
+
+/**
+ * Does Design's Max width change anything in the layout shown? Not where the section is already narrow (badges,
+ * chips, a buy-box line), a fixed bar or pop-up ignores it, or the section's own CSS sets its width. Tried with the
+ * same rule designCss writes, placed where the live design sits, for one moment (nothing paints in between).
+ */
+function maxWidthMatters(root: Element) {
+  const doc = root.ownerDocument;
+  const attr = root.getAttribute("data-ps-widget") ?? "";
+  const width = root.getBoundingClientRect().width;
+  const probeWidth = Math.max(240, Math.round(width * 0.6));
+  if (width <= probeWidth) return false;
+  const before = widthPrint(doc, attr);
+  const probe = doc.createElement("style");
+  probe.textContent = `[data-ps-widget="${attr}"]{max-width:${probeWidth}px;margin-left:auto;margin-right:auto}`;
+  const live = doc.getElementById("pv-live-design");
+  if (live?.parentNode) live.parentNode.insertBefore(probe, live.nextSibling);
+  else doc.head.appendChild(probe);
+  const after = widthPrint(doc, attr);
+  probe.remove();
+  return after !== before;
 }
 
 export default function WidgetEditorRoute() {
@@ -643,6 +718,12 @@ function WidgetEditor() {
   const lookNow = useRef<unknown>(undefined);
   /** Line height tried per layout + part (see `lineHeightMatters`). */
   const lhTried = useRef(new Map<string, boolean>());
+  /** Max width tried per layout + preview width (see `maxWidthMatters`); false = hidden on Whole section. */
+  const mwTried = useRef(new Map<string, boolean>());
+  const [maxwWorks, setMaxwWorks] = useState(true);
+  /** Whole section colour variables found to paint nothing in this layout (comma list), see `unusedVars`. */
+  const unusedTried = useRef(new Map<string, string>());
+  const [unusedColors, setUnusedColors] = useState("");
   const [part, setPart] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
   const [hoverPart, setHoverPart] = useState<string | null>(null);
@@ -792,6 +873,11 @@ function WidgetEditor() {
     // Another layout: start over (its parts differ).
     if (owned.current.look !== lookNow.current) owned.current = { look: lookNow.current, owners: {} };
     owned.current.owners = stickyOwners(owned.current.owners, varOwners(root as HTMLElement, partClassOf, vars), new Set(found.keys()));
+    // Whole section colours that paint nothing in this layout are hidden there (tried again when the section or its design changes).
+    const unusedKey = `${String(lookNow.current)}|${root.innerHTML.length}|${dz.current.css.length}`;
+    let unused = unusedTried.current.get(unusedKey);
+    if (!unused) unusedTried.current.set(unusedKey, (unused = unusedVars(root as HTMLElement, ROOT_COLOR_VARS.map(([name]) => name)).join(",")));
+    setUnusedColors((current) => (current === unused ? current : unused));
     const surface = root.querySelector(".ps-surface");
     const surfacePart = surface ? (partClassOf(surface) ?? null) : null;
     const movedOf = (name: string) => {
@@ -812,7 +898,24 @@ function WidgetEditor() {
     // Design values off for the measuring (one style recalc), back on before anything paints.
     const live = frame?.contentDocument?.getElementById("pv-live-design") as HTMLStyleElement | null | undefined;
     const liveOn = !!live && !live.disabled;
-    if (liveOn) live.disabled = true;
+    // The entrance animation lives in the design CSS: switched off for a moment, it would start over on every
+    // measure (every 700 ms, so it looked endless). A copy of it stays on meanwhile, so it plays once.
+    let keepAnim: HTMLStyleElement | null = null;
+    // Hover effects (lift, colours) would snap off and animate back on each measure: the hovered part "danced".
+    // Their transitions are off for the moment; the hover look is back before they return.
+    let freeze: HTMLStyleElement | null = null;
+    if (liveOn) {
+      freeze = root.ownerDocument.createElement("style");
+      freeze.textContent = "[data-ps-widget],[data-ps-widget] *,[data-ps-widget] *::before,[data-ps-widget] *::after{transition:none!important}";
+      live.after(freeze);
+      const cs = root.ownerDocument.defaultView?.getComputedStyle(root);
+      if (cs && cs.animationName.startsWith("psd-")) {
+        keepAnim = root.ownerDocument.createElement("style");
+        keepAnim.textContent = `${KEYFRAMES}[data-ps-widget]{animation:${cs.animationName} ${cs.animationDuration} ${cs.animationTimingFunction} ${cs.animationDelay} both}`;
+        live.after(keepAnim);
+      }
+      live.disabled = true;
+    }
     const next = uniqueLabels([...found].map(([name, count]) => {
       const selector = `.${name}`;
       const moved = movedOf(name);
@@ -826,9 +929,22 @@ function WidgetEditor() {
         if (!matters) now = { ...now, lhOff: true };
       }
       const media = mediaNow(root, selector);
-      return { selector, label: partLabel(selector, noun), kind, count, ...(moved.length ? { moved } : {}), ...(now ? { now } : {}), ...(media ? { media } : {}) };
+      // One media frame in the whole section isn't an item's photo ("Bullet photo"): "Video" or "Photo".
+      const label = kind === "media" && count === 1 && !ICON_PART_RE.test(selector) && media && (media.video || media.fit) ? (media.video ? "Video" : "Photo") : partLabel(selector, noun);
+      const gapOff = !gapMatters(root, selector);
+      return { selector, label, kind, count, ...(gapOff ? { gapOff } : {}), ...(moved.length ? { moved } : {}), ...(now ? { now } : {}), ...(media ? { media } : {}) };
     }), noun);
+    // Max width, with the design values off too (a saved max width would make every section look "narrow").
+    const mwKey = `${String(lookNow.current)}|${Math.round(frame?.clientWidth ?? 0)}|${root.textContent?.length ?? 0}`;
+    let mw = mwTried.current.get(mwKey);
+    if (mw === undefined) mwTried.current.set(mwKey, (mw = maxWidthMatters(root)));
+    setMaxwWorks(mw);
     if (liveOn) live.disabled = false;
+    if (freeze) {
+      root.ownerDocument.body?.getBoundingClientRect(); // hover styles settled without a transition
+      freeze.remove();
+    }
+    keepAnim?.remove();
     setParts((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
   };
   // New preview pages load at their own pace: keep them all prepared.
@@ -876,8 +992,13 @@ function WidgetEditor() {
     // Whole section per device = the switches in Placement; an older choice made here can still be undone here.
     if (!oldHide?.hideMobile) keys.push("hideMobile");
     if (!oldHide?.hideDesktop) keys.push("hideDesktop");
+    // Max width (and its Position) where it changes nothing in this layout; a saved value keeps it, so it can be reset.
+    const maxwSaved = [oldHide, oldHide?.m, oldHide?.d].some((s) => s?.maxw !== undefined || s?.place !== undefined);
+    if (!maxwWorks && !maxwSaved) keys.push("maxw", "place");
+    // Colours that paint nothing in this layout ("Lines & borders" in a section without lines); a saved one stays.
+    for (const [name, key] of ROOT_COLOR_VARS) if (unusedColors.split(",").includes(name) && !isSaved(oldHide?.[key])) keys.push(key);
     return keys;
-  }, [ownStyle, defs, widget.type, settings.mode, oldHide?.hideMobile, oldHide?.hideDesktop]);
+  }, [ownStyle, defs, widget.type, settings.mode, oldHide, maxwWorks, unusedColors]);
   const changeDesign = (next: Design, label: string, key: string) => {
     setSettings((current) => ({ ...current, [DESIGN_KEY]: next }), `dz:${key}`);
     setGuideLine((last) =>

@@ -30,7 +30,9 @@ export interface DesignPart {
   /** The part's text as the preview shows it now (before any Design value): where Size / Line height start. */
   now?: { size?: number; lh?: number; ls?: number; lhOff?: boolean };
   /** Icons / photos inside the part, with their size in the preview now (px): adds Icon size / Photo height. */
-  media?: { icon?: number; photo?: number; cover?: number };
+  media?: { icon?: number; photo?: number; cover?: number; fit?: boolean; video?: boolean };
+  /** Measured: "Space between items" can't change anything (not a row/grid, or fewer than two items). */
+  gapOff?: boolean;
 }
 
 const ROOT = ":root";
@@ -484,8 +486,8 @@ function SectionControls({ style, set, hide }: { style: PartStyle; set: Set; hid
         <SliderControl label="Space inside, left & right" k="padX" value={style.padX} min={0} max={120} start={0} onChange={(v) => set("padX", v, "Section padding")} />
         {/* "Space between items" is set on the section's list part (user, 2026-12-26: this one didn't work); kept only to reset an old value. */}
         {style.itemGap !== undefined && <SliderControl label="Space between items (old, use the list part)" k="itemGap" value={style.itemGap} min={0} max={120} start={16} onChange={(v) => set("itemGap", v, "Space between items")} />}
-        <SliderControl label="Max width" k="maxw" value={style.maxw} min={240} max={1600} step={10} start={1200} onChange={(v) => set("maxw", v, "Max width")} />
-        <ChoiceControl
+        {!hide.has("maxw") && <SliderControl label="Max width" k="maxw" value={style.maxw} min={240} max={1600} step={10} start={1200} onChange={(v) => set("maxw", v, "Max width")} />}
+        {!hide.has("place") && <ChoiceControl
           label="Position"
           k="place" value={style.place}
           options={[
@@ -494,7 +496,7 @@ function SectionControls({ style, set, hide }: { style: PartStyle; set: Set; hid
             { value: "right", label: "Right" },
           ]}
           onChange={(v) => set("place", v, "Position")}
-        />
+        />}
       </Group>
       <Group title="Border & shadow" icon="layout-block">
         {!hide.has("radius") && <SliderControl label="Corner radius" k="radius" value={style.radius} min={0} max={48} start={0} onChange={(v) => set("radius", v, "Corner radius")} />}
@@ -745,7 +747,8 @@ export function DesignPanel({
                     (key === "isz" && part.media?.icon !== undefined) ||
                     (key === "imgh" && part.media?.photo !== undefined && part.kind !== "media") ||
                     (key === "h" && part.media?.cover !== undefined) ||
-                    (fields.has(key) && !movedKeys.has(key) && !(borderOff && BORDER_FIELDS.includes(key)) && !(key === "hide" && hideElsewhere.includes(part.selector))) || isSet(style[key]) || isSet(style.m?.[key]) || isSet(style.d?.[key]);
+                    // Fill / Fit only where the part is or holds a photo or video (not on drawn icons).
+                    (fields.has(key) && !(key === "fit" && !part.media?.fit) && !(key === "gap" && part.gapOff) && !movedKeys.has(key) && !(borderOff && BORDER_FIELDS.includes(key)) && !(key === "hide" && hideElsewhere.includes(part.selector))) || isSet(style[key]) || isSet(style.m?.[key]) || isSet(style.d?.[key]);
                   return group === "text" ? (
                     <TextControls key={group} style={shown} set={set} has={has} title={part.kind === "text" ? "Text" : "Label"} extra={movedControls(part, ["color"])} now={part.now} />
                   ) : group === "box" ? (
