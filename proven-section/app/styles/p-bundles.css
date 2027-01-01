@@ -18,8 +18,8 @@
 
 /* ---------- Gallery card stage: the widget on a white product-page card ---------- */
 .pvb-stage {
-  height: 380px;
-  padding: 46px 18px 0 !important;
+  height: 394px;
+  padding: 60px 18px 0 !important;
 }
 .pvb-gallery .chm-looks__grid--gallery {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));

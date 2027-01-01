@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { Link, redirect, useFetcher, useLoaderData, useNavigation } from "react-router";
 import { authenticate } from "../shopify.server";
@@ -127,17 +127,6 @@ const STATUS: Record<string, { label: string; tone?: "success" | "warning" | "in
   scheduled: { label: "Scheduled", tone: "info" },
   draft: { label: "Draft" },
 };
-
-function Sparkle({ className }: { className: string }) {
-  return (
-    <svg className={`chm-hero__sparkle ${className}`} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M12 1.5c.6 4.9 2.7 7.1 7.5 7.6v.1c-4.8.5-6.9 2.7-7.5 7.6h-.1c-.5-4.9-2.7-7.1-7.5-7.6v-.1C9.3 8.6 11.4 6.4 12 1.5Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
 
 function BundlesTable({ rows, overlaps, currency, moneyFormat, onAction, onDelete }: {
   rows: Row[];
@@ -297,7 +286,6 @@ function StartChoices({ pending, onTemplates, onBlank }: { pending: string; onTe
   );
 }
 
-const TINT: Record<BundleKind, string> = { tiers: "#2c8ae8", set: "#29845a", bxgy: "#e08a1e", box: "#8051ff" };
 function TemplateCard({ template, data, busy, disabled, onPreview, onUse }: {
   template: BundleTemplate;
   data: Data;
@@ -313,7 +301,6 @@ function TemplateCard({ template, data, busy, disabled, onPreview, onUse }: {
         <button
           type="button"
           className="chm-stage pvb-stage"
-          style={{ "--chm-stage-tint": template.bundle.design.accent ?? TINT[template.kind] } as CSSProperties}
           onClick={onPreview}
           aria-label={`Preview ${template.name}`}
         >
@@ -433,9 +420,6 @@ export default function BundlesHome() {
                 “Small step up”.
               </p>
               <div className="chm-hero__spot">
-                <Sparkle className="chm-hero__sparkle--a" />
-                <Sparkle className="chm-hero__sparkle--b" />
-                <Sparkle className="chm-hero__sparkle--c" />
                 <ElxBot pose="wave" size={120} />
               </div>
             </div>

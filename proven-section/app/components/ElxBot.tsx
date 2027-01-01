@@ -600,22 +600,6 @@ export function ElxBot({
   );
 }
 
-/** Little four-point stars twinkling around ELX. */
-function Sparkle({ className }: { className: string }) {
-  return (
-    <svg
-      className={`pv-elxbot-stage__sparkle ${className}`}
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-    >
-      <path
-        d="M12 1.5c.6 4.9 2.7 7.1 7.5 7.6v.1c-4.8.5-6.9 2.7-7.5 7.6h-.1c-.5-4.9-2.7-7.1-7.5-7.6v-.1C9.3 8.6 11.4 6.4 12 1.5Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
 /** One thing ELX says on the stage, and what it does meanwhile. */
 export interface ElxBotLine {
   text: ReactNode;
@@ -728,9 +712,6 @@ export function ElxBotStage({
         ))}
       </p>
       <div className="pv-elxbot-stage__spot">
-        <Sparkle className="pv-elxbot-stage__sparkle--a" />
-        <Sparkle className="pv-elxbot-stage__sparkle--b" />
-        <Sparkle className="pv-elxbot-stage__sparkle--c" />
         <div className="pv-elxbot-stage__bot">
           <ElxBot pose={current} size={128} className="pv-elxbot--hero" />
           <span className="pv-elxbot-stage__tools">

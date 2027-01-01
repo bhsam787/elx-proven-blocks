@@ -59,7 +59,7 @@
     const full = String(s.full_list || "").trim();
 
     if (!cards.length && !showFacts && !full)
-      return ctx.design || PS.preview ? `<p${k("empty")}>Add your ingredients or materials in the ELX - Proven Section app.</p>` : "";
+      return ctx.design || PS.preview ? `<p${k("empty")}>Add your ingredients or materials in the ELX: Sections, Cart & Bundles app.</p>` : "";
     const more = s.more_label || "Learn more";
     const card = (c, i) => {
       const id = `${root}-d${i}`;

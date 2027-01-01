@@ -1,9 +1,9 @@
-# App Store listing: ELX - Proven Section
+# App Store listing: ELX: Sections, Cart & Bundles
 
 **No statistics anywhere in the listing** (App Store requirements 4.3.3 and 4.3.4): no test counts, lifts, brand or section counts, in the text, the feature image or the screenshots. Numbers belong in the app and on our website.
 
 ## App name
-ELX - Proven Section
+ELX: Sections, Cart & Bundles
 
 ## Tagline (max 62 characters)
 Store sections that already won real A/B tests
@@ -12,7 +12,7 @@ Store sections that already won real A/B tests
 Add store sections that won real A/B tests. Customize them with a live preview, without code.
 
 ## Details (max 500 characters)
-Stop guessing what to put on your product page. ELX - Proven Section gives you patterns that won controlled A/B tests on live stores: delivery dates, fit meters, review highlights, guarantees and more. Each one shows the tests behind it. Make it yours in a visual editor with a live preview of your own products, then add it to any Online Store 2.0 theme: one block, one pasted ID. No code, no theme edits.
+Stop guessing what to put on your product page. ELX: Sections, Cart & Bundles gives you patterns that won controlled A/B tests on live stores: delivery dates, fit meters, review highlights, guarantees and more. Each one shows the tests behind it. Make it yours in a visual editor with a live preview of your own products, then add it to any Online Store 2.0 theme: one block, one pasted ID. No code, no theme edits.
 
 ## Features (max 80 characters each)
 - Sections backed by real winning A/B tests

@@ -101,9 +101,8 @@
 }
 .pv-gbar__item.is-on {
   border-color: transparent;
-  background: linear-gradient(100deg, #5b9a35, #8dc45c);
+  background: var(--pv-cta); /* the black of our buttons (user) */
   color: #fff;
-  box-shadow: 0 6px 16px -8px rgba(91, 154, 53, 0.45);
 }
 .pv-gbar__item.is-on .pv-gbar__icon {
   color: #fff;
@@ -114,7 +113,7 @@
 }
 .pv-gbar__item:focus-visible,
 .pv-gbar__arrow:focus-visible {
-  outline: 2px solid #7cb04f;
+  outline: 2px solid #005bd3;
   outline-offset: 2px;
 }
 .pv-gbar__arrow {

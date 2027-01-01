@@ -19,7 +19,7 @@
     html({ s, ctx, id: root }, PS) {
       const esc = PS.esc;
       const items = itemsOf(s);
-      if (!items.length) return ctx.design || PS.preview ? `<p class="ps-cir__empty">Add circles with a photo and a label in the ELX - Proven Section app.</p>` : "";
+      if (!items.length) return ctx.design || PS.preview ? `<p class="ps-cir__empty">Add circles with a photo and a label in the ELX: Sections, Cart & Bundles app.</p>` : "";
       const circle = (x) => {
         const tag = x.u ? "a" : "div";
         const face = x.img

@@ -47,7 +47,7 @@
     html({ s, ctx }, PS) {
       const esc = PS.esc;
       const tiles = tilesOf(s);
-      if (!tiles.length) return ctx.design || PS.preview ? `<p class="ps-bn__empty">Add 3 to 12 photos in the ${PS.preview ? "Content tab" : "ELX - Proven Section app"}.</p>` : "";
+      if (!tiles.length) return ctx.design || PS.preview ? `<p class="ps-bn__empty">Add 3 to 12 photos in the ${PS.preview ? "Content tab" : "ELX: Sections, Cart & Bundles app"}.</p>` : "";
       const caps = s.captions || "overlay";
       const letters = rowsOf(s, tiles.length).join("");
       const cdn = (u) => /cdn\.shopify|\/cdn\/shop\//.test(u);

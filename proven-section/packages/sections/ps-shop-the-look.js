@@ -6,7 +6,7 @@
   const NUMBERS = Array.from({ length: 12 }, (_, i) => i + 1);
   /** Placeholder text as wide as an average product name: it wraps where a name would. */
   const NAME = ("\u00a0".repeat(11) + " ").repeat(3);
-  const NOTE = '<p class="ps-lok__empty ps-muted">Shop the look: choose the products in the photo in the ELX - Proven Section app.</p>';
+  const NOTE = '<p class="ps-lok__empty ps-muted">Shop the look: choose the products in the photo in the ELX: Sections, Cart & Bundles app.</p>';
   const chosen = (s) => NUMBERS.filter((n) => s[`product_${n}`]);
   const isButton = (s) => s.mode === "button";
   const allButton = (s, total, PS, more = "") => {

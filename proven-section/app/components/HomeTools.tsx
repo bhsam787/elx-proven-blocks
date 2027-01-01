@@ -121,12 +121,12 @@ export function HomeTools({ tools, sections, proven, popular, winningTests, bloc
   );
 }
 
-/* Small drawings of each tool: grey shapes, the part that matters in the brand orange. */
+/* Small drawings of each tool: grey shapes, the part that matters in green. */
 const LINE = "#e3e3e3";
 const SOFT = "#f1f1f1";
 const DARK = "#303030";
-const HOT = "#fc4c02";
-const HOT_SOFT = "#fff1ec";
+const HOT = "#12805c";
+const HOT_SOFT = "#e9f7ef";
 
 const Picture = ({ children }: { children: ReactNode }) => <svg viewBox="0 0 320 132">{children}</svg>;
 const Bar = ({ x, y, w, h = 6, fill = LINE }: { x: number; y: number; w: number; h?: number; fill?: string }) => (
@@ -149,9 +149,9 @@ function SectionsPicture() {
       <Bar x={162} y={50} w={42} />
       <rect x={158} y={66} width={122} height={40} rx={9} fill={HOT_SOFT} stroke={HOT} strokeWidth={1.5} />
       <Tick x={172} y={78} />
-      <Bar x={184} y={75} w={78} fill="#f9b59c" />
+      <Bar x={184} y={75} w={78} fill="#a9dcc3" />
       <Tick x={172} y={95} />
-      <Bar x={184} y={92} w={58} fill="#f9b59c" />
+      <Bar x={184} y={92} w={58} fill="#a9dcc3" />
       <Bar x={162} y={116} w={88} h={20} fill={DARK} />
     </Picture>
   );
@@ -194,8 +194,8 @@ function BundlePicture() {
             {Array.from({ length: index + 1 }, (_, item) => (
               <rect key={item} x={x + 34 - (index * 13 + 16) / 2 + item * 13} y={42} width={16} height={22} rx={4} fill={picked ? HOT : "#c9c9c9"} stroke="#fff" strokeWidth={1.5} />
             ))}
-            <Bar x={x + 17} y={74} w={34} fill={picked ? "#f9b59c" : LINE} />
-            <Bar x={x + 23} y={86} w={22} h={5} fill={picked ? "#f9b59c" : LINE} />
+            <Bar x={x + 17} y={74} w={34} fill={picked ? "#a9dcc3" : LINE} />
+            <Bar x={x + 23} y={86} w={22} h={5} fill={picked ? "#a9dcc3" : LINE} />
           </g>
         );
       })}

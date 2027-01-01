@@ -96,12 +96,12 @@ export function Sparkline({ series, label }: { series: DailyPoint[]; label: stri
     <svg className="pv-an-spark" viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label={label}>
       <defs>
         <linearGradient id={`spark-${id}`} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#fc4c02" stopOpacity="0.22" />
-          <stop offset="1" stopColor="#fc4c02" stopOpacity="0" />
+          <stop offset="0" stopColor="#12805c" stopOpacity="0.22" />
+          <stop offset="1" stopColor="#12805c" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path d={`M0,${h} L${points.join(" L")} L${w},${h} Z`} fill={`url(#spark-${id})`} />
-      <polyline points={points.join(" ")} fill="none" stroke="#fc4c02" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
+      <polyline points={points.join(" ")} fill="none" stroke="#12805c" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }
@@ -245,8 +245,8 @@ export function TrendChart({
       <svg {...svg} viewBox={`0 0 ${width} ${height}`} height={height} aria-label={aria}>
         <defs>
           <linearGradient id="pv-an-area" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#fc4c02" stopOpacity="0.26" />
-            <stop offset="1" stopColor="#fc4c02" stopOpacity="0.02" />
+            <stop offset="0" stopColor="#12805c" stopOpacity="0.26" />
+            <stop offset="1" stopColor="#12805c" stopOpacity="0.02" />
           </linearGradient>
         </defs>
         {/* Revenue panel */}
@@ -265,7 +265,7 @@ export function TrendChart({
               d={`M${x(0)},${revTop + revH} L${line.join(" L")} L${x(n - 1)},${revTop + revH} Z`}
               fill="url(#pv-an-area)"
             />
-            <polyline points={line.join(" ")} fill="none" stroke="#fc4c02" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+            <polyline points={line.join(" ")} fill="none" stroke="#12805c" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
           </>
         )}
         {/* Orders panel */}
@@ -485,8 +485,8 @@ export function TestTrendChart({ days, tests, who = ["Shown", "Hidden"] }: {
       <svg {...svg} viewBox={`0 0 ${width} ${height}`} height={height} aria-label={aria}>
         <defs>
           <linearGradient id="pv-an-tarea" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#fc4c02" stopOpacity="0.22" />
-            <stop offset="1" stopColor="#fc4c02" stopOpacity="0.02" />
+            <stop offset="0" stopColor="#12805c" stopOpacity="0.22" />
+            <stop offset="1" stopColor="#12805c" stopOpacity="0.02" />
           </linearGradient>
         </defs>
         <text x={LEFT} y={12} className="pv-an-chart__panel">Bought, running total</text>
@@ -504,11 +504,11 @@ export function TestTrendChart({ days, tests, who = ["Shown", "Hidden"] }: {
               d={`M${x(firstShown)},${top + rateH} L${showLine.split(" ").join(" L")} L${x(n - 1)},${top + rateH} Z`}
               fill="url(#pv-an-tarea)"
             />
-            <polyline points={holdLine} fill="none" stroke="#64748b" strokeWidth="2" strokeDasharray="5 4" strokeLinejoin="round" strokeLinecap="round" />
-            <polyline points={showLine} fill="none" stroke="#fc4c02" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+            <polyline points={holdLine} fill="none" stroke="#8a8a8a" strokeWidth="2" strokeDasharray="5 4" strokeLinejoin="round" strokeLinecap="round" />
+            <polyline points={showLine} fill="none" stroke="#12805c" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
             {/* One day of data makes no line yet: a dot per group. */}
-            {firstShown === n - 1 && <circle cx={x(n - 1)} cy={yRate(last.show ?? 0)} r={4} fill="#fc4c02" />}
-            {last.hold !== null && !holdLine.includes(" ") && <circle cx={x(n - 1)} cy={yRate(last.hold)} r={4} fill="#64748b" />}
+            {firstShown === n - 1 && <circle cx={x(n - 1)} cy={yRate(last.show ?? 0)} r={4} fill="#12805c" />}
+            {last.hold !== null && !holdLine.includes(" ") && <circle cx={x(n - 1)} cy={yRate(last.hold)} r={4} fill="#8a8a8a" />}
           </>
         )}
         <text x={LEFT} y={ordTop - 10} className="pv-an-chart__panel">Orders</text>

@@ -1,4 +1,4 @@
-# ELX - Proven Section
+# ELX: Sections, Cart & Bundles
 
 A Shopify app by Echologyx. Merchants add store sections that already won real
 A/B tests. Every section in the library shows the tests behind it (wins,

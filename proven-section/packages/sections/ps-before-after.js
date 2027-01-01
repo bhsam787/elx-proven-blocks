@@ -29,7 +29,7 @@ function html({ s, ctx }, PS) {
   const esc = PS.esc;
   const { pairs, vert, start, hasText } = setup(s);
   const n = pairs.length;
-  if (!n) return ctx.design || PS.preview ? `<p class="ps-ba__empty">Add a before and an after photo in the ${PS.preview ? "Content tab" : "ELX - Proven Section app"}.</p>` : "";
+  if (!n) return ctx.design || PS.preview ? `<p class="ps-ba__empty">Add a before and an after photo in the ${PS.preview ? "Content tab" : "ELX: Sections, Cart & Bundles app"}.</p>` : "";
   const img = (u, k, alt) => `<img class="ps-ba__img ps-ba__img--${k}" src="${esc(PS.sized(u, 1200))}" alt="${esc(alt)}" width="1000" height="1250" loading="lazy" draggable="false">`;
   const label = (t, k) => (s.labels !== false && t ? `<span class="ps-ba__label ps-ba__label--${k}${covered(k, start) ? " is-off" : ""}" aria-hidden="true">${esc(t)}</span>` : "");
   const arrows = vert ? "M8 9.5 12 5.5l4 4M8 14.5l4 4 4-4" : "M9.5 8 5.5 12l4 4M14.5 8l4 4-4 4";

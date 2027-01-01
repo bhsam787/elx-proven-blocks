@@ -5,19 +5,19 @@
 
 .pv-csspage {
   --studio-bg: #f4f5f8;
-  --studio-glow-1: rgba(252, 76, 2, 0.08);
+  --studio-glow-1: rgba(18, 128, 92, 0.08);
   --studio-glow-2: rgba(255, 152, 0, 0.07);
   --studio-surface: rgba(255, 255, 255, 0.78);
   --studio-card: #ffffff;
-  --studio-border: rgba(15, 23, 42, 0.08);
-  --studio-text: #0f172a;
-  --studio-muted: #64748b;
-  --studio-soft: rgba(15, 23, 42, 0.05);
-  --studio-accent: #fc4c02;
-  --studio-accent-2: #ff6f43;
+  --studio-border: rgba(26, 26, 26, 0.08);
+  --studio-text: #303030;
+  --studio-muted: #616161;
+  --studio-soft: rgba(26, 26, 26, 0.05);
+  --studio-accent: #12805c;
+  --studio-accent-2: #4fb98a;
   --studio-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -8px rgba(15, 23, 42, 0.12);
-  --studio-dots: rgba(15, 23, 42, 0.07);
+    0 1px 2px rgba(26, 26, 26, 0.04), 0 12px 32px -8px rgba(26, 26, 26, 0.12);
+  --studio-dots: rgba(26, 26, 26, 0.07);
 
   display: flex;
   flex-direction: column;
@@ -49,15 +49,15 @@
 .pv-csspage:has(.pv-css--dark) {
   color-scheme: dark;
   --studio-bg: #0b0d12;
-  --studio-glow-1: rgba(252, 76, 2, 0.16);
+  --studio-glow-1: rgba(18, 128, 92, 0.16);
   --studio-glow-2: rgba(16, 185, 129, 0.1);
   --studio-surface: rgba(20, 23, 31, 0.72);
   --studio-card: #151821;
   --studio-border: rgba(255, 255, 255, 0.08);
   --studio-text: #e5e7eb;
-  --studio-muted: #94a3b8;
+  --studio-muted: #8a8a8a;
   --studio-soft: rgba(255, 255, 255, 0.06);
-  --studio-accent: #ff8965;
+  --studio-accent: #4fb98a;
   --studio-accent-2: #c084fc;
   --studio-shadow:
     0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -10px rgba(0, 0, 0, 0.6);
@@ -128,13 +128,13 @@
   min-height: 42px;
   padding: 0 10px 0 14px;
   background: #f6f7f9;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  border-bottom: 1px solid rgba(26, 26, 26, 0.06);
   font:
     12px/1 -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  color: #475569;
+  color: #616161;
 }
 .pv-css__window--dark .pv-css__tabbar {
   background: #181818;
@@ -166,9 +166,9 @@
   padding: 0 14px;
   border-radius: 8px 8px 0 0;
   background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(26, 26, 26, 0.06);
   border-bottom-color: #ffffff;
-  color: #0f172a;
+  color: #303030;
   font-weight: 500;
   margin-top: 8px;
 }
@@ -187,7 +187,7 @@
   font-size: 10px;
   font-weight: 800;
   color: #fff;
-  background: linear-gradient(135deg, #ff8965, #fc4c02);
+  background: linear-gradient(135deg, #4fb98a, #12805c);
 }
 .pv-css__actions {
   display: inline-flex;
@@ -282,7 +282,7 @@
   gap: 14px;
   min-height: 26px;
   padding: 0 12px;
-  background: linear-gradient(90deg, #0f172a, #1e293b);
+  background: linear-gradient(90deg, #303030, #303030);
   color: rgba(255, 255, 255, 0.95);
   font:
     12px/1 -apple-system,
@@ -350,7 +350,7 @@
   border: 1px solid var(--studio-border);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.3);
+  box-shadow: 0 6px 18px -10px rgba(26, 26, 26, 0.3);
 }
 .pv-css__modes::before {
   content: "";
@@ -518,7 +518,7 @@
 .pv-css__scope button[aria-checked="true"] {
   color: var(--studio-text);
   background: var(--studio-card);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 1px 3px rgba(26, 26, 26, 0.14);
 }
 .pv-css__scope button:disabled {
   opacity: 0.4;

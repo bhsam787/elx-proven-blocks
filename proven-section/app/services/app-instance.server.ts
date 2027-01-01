@@ -1,5 +1,5 @@
 /**
- * Which app this server runs as. The live app is "ELX - Proven Section"; a teammate may run the
+ * Which app this server runs as. The live app is "ELX: Sections, Cart & Bundles"; a teammate may run the
  * same code as a second dev app (e.g. "Sam") on the same store and the same database.
  *
  * Both apps would otherwise share one Session row (`offline_<shop>`): whichever app logged in

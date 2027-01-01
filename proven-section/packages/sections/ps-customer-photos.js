@@ -43,7 +43,7 @@
     const esc = PS.esc;
     const photos = photosOf(s);
     if (!photos.length)
-      return ctx.design || PS.preview ? `<p class="ps-ugc__empty">Add your customers' photos ${PS.preview ? "in the Content tab" : "(in the ELX - Proven Section app)"} to show them here.</p>` : "";
+      return ctx.design || PS.preview ? `<p class="ps-ugc__empty">Add your customers' photos ${PS.preview ? "in the Content tab" : "(in the ELX: Sections, Cart & Bundles app)"} to show them here.</p>` : "";
     const caption = (p) =>
       s.captions === "hidden" || (!p.quote && !p.name && !p.stars)
         ? ""

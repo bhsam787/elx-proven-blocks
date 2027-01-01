@@ -6,37 +6,16 @@
  */
 
 .chm-hero {
-  --chm-hero-ink: #1d2a14;
-  --chm-hero-green: #5b9a35;
-  --chm-hero-muted: #5b6455;
+  --chm-hero-ink: #303030;
+  --chm-hero-green: #616161;
+  --chm-hero-muted: #616161;
   position: relative;
   container-type: inline-size;
   overflow: hidden;
-  border: 1px solid rgba(29, 42, 20, 0.07);
+  border: 1px solid #e3e3e3;
   border-radius: 20px;
-  background:
-    radial-gradient(70% 90% at 100% 0%, #e3f3cf 0%, rgba(227, 243, 207, 0) 70%),
-    radial-gradient(60% 80% at 0% 100%, #fbf1e2 0%, rgba(251, 241, 226, 0) 70%),
-    linear-gradient(160deg, #ffffff 0%, #f7faf3 100%);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.8) inset,
-    0 1px 2px rgba(29, 42, 20, 0.06),
-    0 12px 32px -18px rgba(29, 42, 20, 0.28);
+  background: #fff;
   color: var(--chm-hero-ink);
-}
-/* A faint dotted texture, like fine paper. */
-.chm-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(
-    rgba(29, 42, 20, 0.07) 1px,
-    transparent 1px
-  );
-  background-size: 18px 18px;
-  -webkit-mask-image: linear-gradient(115deg, transparent 35%, #000 100%);
-  mask-image: linear-gradient(115deg, transparent 35%, #000 100%);
-  pointer-events: none;
 }
 
 .chm-hero__main {
@@ -45,7 +24,7 @@
   grid-template-columns: minmax(0, 1fr) 300px;
   align-items: center;
   gap: 24px;
-  padding: 32px 36px 24px;
+  padding: 16px 16px 16px 32px;
 }
 
 .chm-hero__copy {
@@ -59,10 +38,10 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 12px 5px 10px;
-  border: 1px solid rgba(91, 154, 53, 0.16);
+  padding: 0;
+  border: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.75);
+  background: none;
   color: var(--chm-hero-green);
   font-size: 12px;
   font-weight: 600;
@@ -73,8 +52,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #95bf47;
-  box-shadow: 0 0 0 3px rgba(149, 191, 71, 0.25);
+  background: #12805c;
+  box-shadow: 0 0 0 3px rgba(18, 128, 92, 0.18);
 }
 .chm-hero__title {
   margin: 2px 0 0;
@@ -85,12 +64,6 @@
   /* Even lines: never one word left alone on the second. */
   text-wrap: balance;
 }
-.chm-hero__brand {
-  background: linear-gradient(100deg, #5b9a35 0%, #8dc45c 55%, #95bf47 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 .chm-hero__lead {
   margin: 0;
   color: var(--chm-hero-muted);
@@ -98,21 +71,22 @@
   line-height: 1.6;
 }
 
-/* Chopi's stage: a soft glowing disc with sparkles, and its hello. */
+/* ELX's stage and its hello (the dots behind it: app.css). */
 .chm-hero__stage {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  padding: 16px 12px 8px;
 }
 .chm-hero__say {
   position: relative;
   max-width: 260px;
   margin: 0 0 6px;
   padding: 10px 14px;
-  border: 1px solid rgba(29, 42, 20, 0.08);
-  border-radius: 16px 16px 16px 16px;
-  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #cfe8da;
+  border-radius: 16px;
+  background: #fff;
   color: var(--chm-hero-muted);
   font-size: 12.5px;
   line-height: 1.45;
@@ -131,8 +105,8 @@
   left: 50%;
   width: 11px;
   height: 11px;
-  border-right: 1px solid rgba(29, 42, 20, 0.08);
-  border-bottom: 1px solid rgba(29, 42, 20, 0.08);
+  border-right: 1px solid #cfe8da;
+  border-bottom: 1px solid #cfe8da;
   background: #fff;
   transform: translateX(-50%) rotate(45deg);
 }
@@ -142,45 +116,6 @@
   place-items: center;
   width: 190px;
   height: 170px;
-}
-.chm-hero__spot::before {
-  content: "";
-  position: absolute;
-  inset: 18px 14px 0;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 50% 55%,
-    #ffffff 0%,
-    #eef7e3 45%,
-    rgba(214, 236, 190, 0) 72%
-  );
-}
-.chm-hero__sparkle {
-  position: absolute;
-  color: #95bf47;
-  animation: chm-hero-twinkle 2.4s ease-in-out infinite;
-}
-.chm-hero__sparkle--a {
-  top: 18px;
-  left: 18px;
-  width: 16px;
-  height: 16px;
-}
-.chm-hero__sparkle--b {
-  top: 40px;
-  right: 14px;
-  width: 11px;
-  height: 11px;
-  color: #f5b041;
-  animation-delay: 0.8s;
-}
-.chm-hero__sparkle--c {
-  bottom: 30px;
-  left: 30px;
-  width: 9px;
-  height: 9px;
-  color: #ff8fb3;
-  animation-delay: 1.5s;
 }
 
 
@@ -214,7 +149,7 @@
 }
 .chm-look__stage .chm-stage {
   /* Room above the phone for the ribbon. */
-  padding-top: 46px;
+  padding-top: 60px;
   border-radius: 0;
 }
 /* The phone, gently rising under the pointer. */
@@ -233,19 +168,12 @@
   white-space: nowrap;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.78);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background: #fff; /* no backdrop-filter: 16 of them left the whole gallery unpainted in Chrome */
   color: #303030;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.01em;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-}
-.chm-look__ribbon.is-new {
-  border-color: transparent;
-  background: linear-gradient(100deg, #5b9a35, #8dc45c);
-  color: #fff;
 }
 .chm-look__info {
   display: flex;
@@ -321,7 +249,7 @@
   border: 1.5px solid transparent;
   background:
     linear-gradient(#fff, #fff) padding-box,
-    linear-gradient(140deg, #95bf47, #5b9a35) border-box;
+    linear-gradient(140deg, #4fb98a, #12805c) border-box;
 }
 .chm-start__picture {
   display: grid;
@@ -330,9 +258,7 @@
   height: 132px;
   margin-bottom: 6px;
   border-radius: 14px;
-  background:
-    radial-gradient(70% 90% at 100% 0%, #e3f3cf 0%, rgba(227, 243, 207, 0) 70%),
-    linear-gradient(160deg, #fbfcf9, #f3f6ef);
+  background: #e9f7ef;
 }
 .chm-start__picture svg {
   width: 84px;
@@ -345,7 +271,7 @@
   font-weight: 650;
 }
 .chm-start__level--template {
-  background: linear-gradient(100deg, #5b9a35, #8dc45c);
+  background: #12805c;
   color: #fff;
 }
 .chm-start__level--blank {
@@ -390,13 +316,13 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #95bf47;
+  background: #12805c;
 }
 .chm-start__plan {
   /* Sits just above the button, at the same height in every card. */
   margin-top: auto;
   padding-top: 6px;
-  color: #5b9a35;
+  color: #12805c;
   font-size: 12px;
   font-weight: 600;
 }
@@ -448,7 +374,7 @@
   background: #fafafa;
 }
 .chm-filter:focus-visible {
-  outline: 2px solid #7cb04f;
+  outline: 2px solid #005bd3;
   outline-offset: 2px;
 }
 .chm-filter__count {
@@ -463,9 +389,8 @@
 }
 .chm-filter[aria-pressed="true"] {
   border-color: transparent;
-  background: linear-gradient(100deg, #5b9a35, #8dc45c);
+  background: var(--pv-cta); /* the black of our buttons (user) */
   color: #fff;
-  box-shadow: 0 6px 16px -8px rgba(91, 154, 53, 0.45);
 }
 .chm-filter[aria-pressed="true"] .chm-filter__count {
   background: rgba(255, 255, 255, 0.24);
@@ -478,7 +403,7 @@
   gap: 18px;
 }
 .chm-look__best {
-  color: #5b9a35;
+  color: #12805c;
   font-size: 12px;
   font-weight: 600;
 }
@@ -511,7 +436,7 @@
 }
 
 
-/* A soft backdrop tinted with the menu's accent color, phone centered. */
+/* The same grey stage as the section cards (user), phone centered. */
 .chm-stage {
   position: relative;
   display: flex;
@@ -520,16 +445,10 @@
   padding: 24px 16px 0;
   overflow: hidden;
   border-radius: 12px;
-  background:
-    radial-gradient(
-      120% 80% at 50% 0%,
-      color-mix(in srgb, var(--chm-stage-tint) 22%, transparent),
-      transparent 70%
-    ),
-    color-mix(in srgb, var(--chm-stage-tint) 7%, #f7f7f7);
+  background: #f7f7f7;
 }
 .chm-stage--large {
-  height: 470px;
+  height: 484px;
 }
 /* The phone runs off the bottom of the stage, like a product shot. */
 .chm-stage::after {
@@ -537,25 +456,10 @@
   position: absolute;
   inset: auto 0 0;
   height: 56px;
-  background: linear-gradient(
-    to top,
-    color-mix(in srgb, var(--chm-stage-tint) 7%, #f7f7f7),
-    transparent
-  );
+  background: linear-gradient(to top, #f7f7f7, transparent);
   pointer-events: none;
 }
 
-@keyframes chm-hero-twinkle {
-  0%,
-  100% {
-    opacity: 0.25;
-    transform: scale(0.7) rotate(0deg);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1) rotate(20deg);
-  }
-}
 @keyframes chm-hero-pop {
   from {
     opacity: 0;
@@ -577,7 +481,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chm-hero__sparkle,
   .chm-hero__say {
     animation: none;
   }
@@ -603,7 +506,7 @@ button.chm-stage {
   cursor: pointer;
 }
 button.chm-stage:focus-visible {
-  outline: 2px solid #7cb04f;
+  outline: 2px solid #005bd3;
   outline-offset: -2px;
 }
 /* The cart phone: same size as Chopi's (390px screen at 0.56). */
@@ -616,11 +519,11 @@ button.chm-stage:focus-visible {
     transform: translateY(-8px);
   }
 }
-/* Proven layouts: the ribbon shows the A/B win, in Chopi's "New" green. */
+/* Proven layouts: the ribbon shows the A/B win, in light mint (user: the deep green was too much). */
 .chm-look__ribbon.is-proven {
-  border-color: transparent;
-  background: linear-gradient(100deg, #5b9a35, #8dc45c);
-  color: #fff;
+  border-color: #c5ead4;
+  background: #dcf5e6;
+  color: #0b5c46;
 }
 
 /* A hovered card lifts a few px. This strip under it keeps the pointer on the card: without it,

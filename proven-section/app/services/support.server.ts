@@ -103,10 +103,10 @@ export async function submitSupport(input: SupportInput) {
     ];
     try {
       await mailer.sendMail({
-        from: `ELX - Proven Section <${from}>`,
+        from: { name: "ELX: Sections, Cart & Bundles", address: from },
         to: supportInbox()!,
         replyTo: input.email,
-        subject: `[Proven Section] Message from ${input.shop} · #${ref}`,
+        subject: `[ELX] Message from ${input.shop} · #${ref}`,
         text: `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${input.message}`,
         html: `<table cellpadding="4">${rows
           .map(([k, v]) => `<tr><td><b>${escapeHtml(k)}</b></td><td>${escapeHtml(v)}</td></tr>`)
@@ -116,11 +116,11 @@ export async function submitSupport(input: SupportInput) {
       // The merchant's copy; a failure here doesn't fail the request.
       mailer
         .sendMail({
-          from: `ELX - Proven Section <${from}>`,
+          from: { name: "ELX: Sections, Cart & Bundles", address: from },
           to: input.email,
           replyTo: supportInbox()!,
           subject: `We got your message (#${ref})`,
-          text: `Hi,\n\nThanks for reaching out. We got your message and will reply to this address within one business day.\n\nYour message:\n${input.message}\n\nThe ELX - Proven Section team at Echologyx`,
+          text: `Hi,\n\nThanks for reaching out. We got your message and will reply to this address within one business day.\n\nYour message:\n${input.message}\n\nThe ELX: Sections, Cart & Bundles team at Echologyx`,
         })
         .catch((error) => console.error("Support confirmation not sent", error));
       await mark(id, "sent", null);

@@ -477,7 +477,7 @@ function SupportForm({ email, shopName, inbox }: ReturnType<typeof useLoaderData
     shopify.toast.show("Message sent");
   }, [fetcher.state, result]);
 
-  const mailto = inbox ? `mailto:${inbox}?subject=${encodeURIComponent("[Proven Section] Question")}&body=${encodeURIComponent(message)}` : null;
+  const mailto = inbox ? `mailto:${inbox}?subject=${encodeURIComponent("[ELX] Question")}&body=${encodeURIComponent(message)}` : null;
 
   return (
     <div id="contact" className="pv-help-anchor">

@@ -35,7 +35,7 @@
     const esc = PS.esc;
     const items = itemsOf(s, PS);
     if (!items.length)
-      return ctx.design || PS.preview ? '<p class="ps-mq__empty">Add a few short lines (in the ELX - Proven Section app) to start the marquee.</p>' : "";
+      return ctx.design || PS.preview ? '<p class="ps-mq__empty">Add a few short lines (in the ELX: Sections, Cart & Bundles app) to start the marquee.</p>' : "";
     const SEP = {
       dot: '<span class="ps-mq__dot"></span>',
       star: svg(P.star, "ps-mq__sepicon", 1),

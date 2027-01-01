@@ -20,7 +20,7 @@
   };
   const chev = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const ARROW = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
-  const none = ({ s, ctx }, PS) => (ctx.design ? `<p${k("empty")}>No posts found in the blog “${PS.esc(handleOf(s))}”. Check the blog handle in the ELX - Proven Section app.</p>` : "");
+  const none = ({ s, ctx }, PS) => (ctx.design ? `<p${k("empty")}>No posts found in the blog “${PS.esc(handleOf(s))}”. Check the blog handle in the ELX: Sections, Cart & Bundles app.</p>` : "");
 
   const sized = (u) => {
     u = String(u || "").replace(/^\/\//, "https://");

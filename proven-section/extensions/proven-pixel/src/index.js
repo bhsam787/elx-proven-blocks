@@ -1,7 +1,7 @@
 import { register } from "@shopify/web-pixels-extension";
 
 /**
- * ELX - Proven Section pixel. Counts, per widget code, who saw a section,
+ * ELX: Sections, Cart & Bundles pixel. Counts, per widget code, who saw a section,
  * interacted, added to cart and bought (no personal data). Sections publish
  * `Shopify.analytics.publish("elx_section", { code, type, action, variant })`
  * (see proven-section/docs/ANALYTICS.md). The codes a visitor saw (or was held

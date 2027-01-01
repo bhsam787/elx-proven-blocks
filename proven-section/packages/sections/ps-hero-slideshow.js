@@ -30,7 +30,7 @@
   function html({ s, ctx, id: root }, PS) {
     const slides = slidesOf(s);
     const n = slides.length;
-    if (!n) return ctx.design || PS.preview ? `<p class="ps-hs__empty">Add a slide with a photo and a headline in the ELX - Proven Section app.</p>` : "";
+    if (!n) return ctx.design || PS.preview ? `<p class="ps-hs__empty">Add a slide with a photo and a headline in the ELX: Sections, Cart & Bundles app.</p>` : "";
     const esc = PS.esc;
     const cdn = (u) => /cdn\.shopify|\/cdn\/shop\//.test(u);
     const src = (u, w) => esc(PS.sized(u, w));

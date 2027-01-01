@@ -129,7 +129,7 @@ export function ReviewCard() {
   return (
     <section className="pv-review" aria-labelledby="pv-review-title">
       <div className="pv-review__copy">
-        <b id="pv-review-title">Enjoying ELX - Proven Section?</b>
+        <b id="pv-review-title">Enjoying ELX: Sections, Cart & Bundles?</b>
         <p>We&apos;d love to hear what you think. A quick review helps us improve and helps other stores find proven sections.</p>
         <s-button variant="primary" href={REVIEW_URL} target="_blank" icon="star" onClick={() => snooze(60)}>
           Leave a review

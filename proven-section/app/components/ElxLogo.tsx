@@ -1,5 +1,5 @@
 /**
- * The ELX - Proven Section logo. Same family as ELX Chatbot (orange tile, ELX
+ * The ELX: Sections, Cart & Bundles logo. Same family as ELX Chatbot (orange tile, ELX
  * wordmark). The mark is a store page in a rounded tile: the middle section is
  * highlighted and checked, a proven section on your page.
  */
@@ -29,7 +29,7 @@ export function ElxMark({ size = 28, inverted = false }: { size?: number; invert
 
 /** Mark + ELX wordmark + product name. */
 export function ElxLogo({ height = 26, inverted = false }: { height?: number; inverted?: boolean }) {
-  const ink = inverted ? "#ffffff" : "#0F172A";
+  const ink = inverted ? "#ffffff" : "#303030";
   return (
     <span className="pv-logo" style={{ height }}>
       <svg viewBox="0 0 94 24" height={height} width={(height * 94) / 24} role="img" aria-label="ELX">
@@ -38,8 +38,8 @@ export function ElxLogo({ height = 26, inverted = false }: { height?: number; in
           <path key={d.slice(0, 12)} d={d} fill={ink} />
         ))}
       </svg>
-      <span className="pv-logo__name" style={{ fontSize: height * 0.78 }}>
-        Proven Section
+      <span className="pv-logo__name" style={{ fontSize: `min(${height * 0.78}px, 3.8vw)` }}>
+        Sections, Cart &amp; Bundles
       </span>
     </span>
   );

@@ -117,18 +117,6 @@ type MaxModal = HTMLElement & { src?: string; show?: () => Promise<void>; hide?:
 const PREVIEW_MODAL = "cart-template-preview";
 type DrawerItem = Data["drawers"][number];
 
-/** A four-point sparkle on the hero stage (as in Chopi). */
-function Sparkle({ className }: { className: string }) {
-  return (
-    <svg className={`chm-hero__sparkle ${className}`} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M12 1.5c.6 4.9 2.7 7.1 7.5 7.6v.1c-4.8.5-6.9 2.7-7.5 7.6h-.1c-.5-4.9-2.7-7.1-7.5-7.6v-.1C9.3 8.6 11.4 6.4 12 1.5Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
 /** What the merchant sees in the theme editor: the switch, then Save. */
 function EmbedPicture() {
   return (
@@ -485,9 +473,6 @@ export default function CartHome() {
                 <strong>Hi, I&apos;m ELX!</strong> Not sure where to start? Pick a proven layout: each one won a real A/B test.
               </p>
               <div className="chm-hero__spot">
-                <Sparkle className="chm-hero__sparkle--a" />
-                <Sparkle className="chm-hero__sparkle--b" />
-                <Sparkle className="chm-hero__sparkle--c" />
                 <ElxBot pose="wave" size={120} />
               </div>
             </div>

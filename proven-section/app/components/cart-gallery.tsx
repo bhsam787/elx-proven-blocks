@@ -204,7 +204,6 @@ export function TemplateCard({
         <button
           type="button"
           className="chm-stage chm-stage--large"
-          style={{ "--chm-stage-tint": stageTint(item), paddingTop: 46 } as CSSProperties}
           onClick={onPreview}
           aria-label={`Preview ${item.name}`}
         >
@@ -247,7 +246,7 @@ export function TemplateCard({
 // ---------------------------------------------------------------------------
 
 // Chopi's phone: 60 × 108 in a 96 × 120 box (content between x 26–70).
-const PANEL = <rect x="18" y="6" width="60" height="108" rx="12" fill="#fff" stroke="#1d2a14" strokeWidth="2.5" />;
+const PANEL = <rect x="18" y="6" width="60" height="108" rx="12" fill="#fff" stroke="#303030" strokeWidth="2.5" />;
 
 /** A tiny phone with a cart drawer for each way to start. */
 const PICTURES: Record<"template" | "blank" | "canvas", ReactNode> = {
@@ -255,29 +254,29 @@ const PICTURES: Record<"template" | "blank" | "canvas", ReactNode> = {
   template: (
     <svg viewBox="0 0 96 120" aria-hidden="true">
       {PANEL}
-      <rect x="26" y="18" width="44" height="5" rx="2.5" fill="#e6efdc" />
-      <rect x="26" y="18" width="29" height="5" rx="2.5" fill="#5b9a35" />
+      <rect x="26" y="18" width="44" height="5" rx="2.5" fill="#dff3e8" />
+      <rect x="26" y="18" width="29" height="5" rx="2.5" fill="#12805c" />
       <rect x="26" y="30" width="13" height="13" rx="3" fill="#f9e2bf" />
-      <rect x="43" y="32" width="24" height="4" rx="2" fill="#1d2a14" />
+      <rect x="43" y="32" width="24" height="4" rx="2" fill="#303030" />
       <rect x="43" y="39" width="14" height="3" rx="1.5" fill="#c9c9c9" />
       <rect x="26" y="49" width="13" height="13" rx="3" fill="#d3e3f9" />
-      <rect x="43" y="51" width="20" height="4" rx="2" fill="#1d2a14" />
+      <rect x="43" y="51" width="20" height="4" rx="2" fill="#303030" />
       <rect x="43" y="58" width="12" height="3" rx="1.5" fill="#c9c9c9" />
-      <rect x="26" y="70" width="44" height="10" rx="3" fill="#d9eec2" />
+      <rect x="26" y="70" width="44" height="10" rx="3" fill="#c4ead6" />
       <rect x="26" y="86" width="44" height="4" rx="2" fill="#e3e3e3" />
-      <rect x="26" y="95" width="44" height="10" rx="5" fill="#1d2a14" />
+      <rect x="26" y="95" width="44" height="10" rx="5" fill="#303030" />
     </svg>
   ),
   // Empty slots and a plus: blocks are added one by one.
   blank: (
     <svg viewBox="0 0 96 120" aria-hidden="true">
       {PANEL}
-      <rect x="26" y="18" width="44" height="16" rx="4" fill="#f4f6f1" stroke="#b9c7ad" strokeDasharray="3 3" />
-      <rect x="26" y="40" width="44" height="16" rx="4" fill="#f4f6f1" stroke="#b9c7ad" strokeDasharray="3 3" />
-      <rect x="26" y="62" width="44" height="16" rx="4" fill="#f4f6f1" stroke="#b9c7ad" strokeDasharray="3 3" />
-      <circle cx="48" cy="88" r="6.5" fill="#5b9a35" />
+      <rect x="26" y="18" width="44" height="16" rx="4" fill="#f7f7f7" stroke="#b5b5b5" strokeDasharray="3 3" />
+      <rect x="26" y="40" width="44" height="16" rx="4" fill="#f7f7f7" stroke="#b5b5b5" strokeDasharray="3 3" />
+      <rect x="26" y="62" width="44" height="16" rx="4" fill="#f7f7f7" stroke="#b5b5b5" strokeDasharray="3 3" />
+      <circle cx="48" cy="88" r="6.5" fill="#12805c" />
       <path d="M48 84.5v7M44.5 88h7" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
-      <rect x="26" y="98" width="44" height="8" rx="4" fill="#1d2a14" />
+      <rect x="26" y="98" width="44" height="8" rx="4" fill="#303030" />
     </svg>
   ),
   // Free placement above the footer: shapes anywhere, one selected.
@@ -286,12 +285,12 @@ const PICTURES: Record<"template" | "blank" | "canvas", ReactNode> = {
       {PANEL}
       <circle cx="35" cy="28" r="8" fill="#f9d6e2" />
       <rect x="45" y="38" width="22" height="16" rx="4" fill="#d3e3f9" transform="rotate(-8 56 46)" />
-      <rect x="26" y="62" width="26" height="5" rx="2.5" fill="#1d2a14" />
+      <rect x="26" y="62" width="26" height="5" rx="2.5" fill="#303030" />
       <rect x="26" y="71" width="18" height="4" rx="2" fill="#c9c9c9" />
       <rect x="50" y="72" width="18" height="14" rx="3" fill="none" stroke="#3062d4" strokeWidth="1.5" />
       <rect x="48" y="70" width="4" height="4" rx="1" fill="#fff" stroke="#3062d4" strokeWidth="1.2" />
       <rect x="66" y="84" width="4" height="4" rx="1" fill="#fff" stroke="#3062d4" strokeWidth="1.2" />
-      <rect x="26" y="96" width="44" height="9" rx="4.5" fill="#1d2a14" />
+      <rect x="26" y="96" width="44" height="9" rx="4.5" fill="#303030" />
     </svg>
   ),
 };

@@ -51,5 +51,5 @@
 <p style="margin:12px 0;padding:12px 14px;border:1px dashed #b5b5b5;border-radius:10px;font:13px/1.45 system-ui,sans-serif;color:#555">{% if code != blank %}No active bundle with the ID “{{ code | escape }}”.{% else %}No active bundle for this product.{% endif %} Create one in ELX → Bundles.</p>
 {%- endif -%}
 {% schema %}
-{"name":"ELX Bundle","target":"section","settings":[{"type":"text","id":"bundle_id","label":"Bundle ID (optional)","info":"Leave blank to show the bundle set up for this product in the ELX - Proven Section app (Bundles). Or paste a bundle ID to show that one."}]}
+{"name":"ELX Bundle","target":"section","settings":[{"type":"text","id":"bundle_id","label":"Bundle ID (optional)","info":"Leave blank to show the bundle set up for this product in the ELX: Sections, Cart & Bundles app (Bundles). Or paste a bundle ID to show that one."}]}
 {% endschema %}

@@ -250,7 +250,7 @@ export default function Analytics() {
         )}
         {!tracksHere && !failed && (
           <s-banner tone="info" heading="Dev app: tracking is off here">
-            Only the main app, ELX - Proven Section, counts views and orders on this store, so nothing is counted twice. Merchants never see this note.
+            Only the main app, ELX: Sections, Cart & Bundles, counts views and orders on this store, so nothing is counted twice. Merchants never see this note.
           </s-banner>
         )}
         {tracksHere && pixel !== "active" && !failed && (

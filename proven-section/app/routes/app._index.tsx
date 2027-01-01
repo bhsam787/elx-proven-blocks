@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
 import type { LoaderFunctionArgs } from "react-router";
-import { Link, useLoaderData } from "react-router";
+import { useLoaderData } from "react-router";
 import { authenticate } from "../shopify.server";
 import { shopOverview } from "../services/shop-overview.server";
 import { previewError, storeContext } from "../services/preview.server";
@@ -11,10 +10,10 @@ import { libraryCard } from "../sections/cards.server";
 import { SectionCard } from "../sections/ui";
 import { ReviewCard, SupportHub } from "../components/HomeSupport";
 import { Icon } from "../components/Icon";
-import { ElxLogo, ElxMark } from "../components/ElxLogo";
+import { ElxLogo } from "../components/ElxLogo";
 import { ElxChatDemo } from "../components/ElxChatDemo";
 import { CountUp, WinTicker } from "../components/HeroMotion";
-import { ElxBotStage } from "../components/ElxBot";
+import { HomePodium } from "../components/HomePodium";
 import { useActiveBlocks } from "../components/useActiveBlocks";
 import { HomeTools } from "../components/HomeTools";
 import { ResultsCard, type HomeResults } from "../components/ResultsCard";
@@ -41,18 +40,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     const summary = await getAnalyticsSummary(id, "30d").catch(() => null);
     return summary?.hasData ? { revenue: summary.totals.revenue, orders: summary.totals.orders, views: summary.totals.views, currency: summary.currency } : null;
   };
-  const shopName = async (): Promise<string> => {
-    try {
-      const { data } = await (await admin.graphql(`#graphql
-        query HomeShop { shop { name } }`)).json();
-      return data?.shop?.name ?? "";
-    } catch {
-      return ""; // The greeting leaves the name out.
-    }
-  };
-  const [shop, name, proven, homeResults, tools] = await Promise.all([
+  const [shop, proven, homeResults, tools] = await Promise.all([
     overview,
-    shopName(),
     loadProof(),
     results(),
     overview.then(({ id }) => homeTools(id)),
@@ -86,7 +75,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     };
   });
   return {
-    shopName: name,
     inUse: shop.inUse,
     widgetCount: shop.widgets.length,
     trending,
@@ -94,15 +82,15 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     goals,
     tools,
     summary: proven.summary,
-    // The hero's "most proven": the sections with the most winning tests.
-    showcase: [...entries]
+    // The banner's podium: the three sections with the most winning tests.
+    podium: [...entries]
       .sort((a, b) => b.proof.wins - a.proof.wins)
       .slice(0, 3)
       .map((entry) => ({
         id: entry.id,
         name: entry.name,
+        tagline: entry.tagline,
         wins: entry.proof.wins,
-        brands: entry.proof.brands,
         median: entry.proof.medianLift,
       })),
     // The hero ticker: each section's best winning test, by industry only.
@@ -124,15 +112,6 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 
 export const clientLoader = rememberPage;
 
-function useGreeting() {
-  const [greeting, setGreeting] = useState("Hello");
-  useEffect(() => {
-    const hour = new Date().getHours();
-    setGreeting(hour < 5 ? "Good evening" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening");
-  }, []);
-  return greeting;
-}
-
 const GOAL_ICON: Record<string, "shield-check-mark" | "check-circle" | "clock" | "chart-line" | "search"> = {
   "Build trust": "shield-check-mark",
   "Remove doubt": "check-circle",
@@ -142,9 +121,8 @@ const GOAL_ICON: Record<string, "shield-check-mark" | "check-circle" | "clock" |
 };
 
 export default function Home() {
-  const { shopName, inUse, widgetCount, trending, leaders, goals, tools, summary, showcase, ticker, diagnostics, sectionCount, popularCount, results } =
+  const { inUse, widgetCount, trending, leaders, goals, tools, summary, podium, ticker, diagnostics, sectionCount, popularCount, results } =
     useLoaderData<typeof loader>();
-  const greeting = useGreeting();
   const blocks = useActiveBlocks();
   const hasWidget = widgetCount > 0;
   const onTheme = blocks.onTheme;
@@ -175,7 +153,7 @@ export default function Home() {
   const showSteps = !hasWidget || (blocks.state === "ready" && !onTheme);
 
   return (
-    <s-page heading="ELX - Proven Section" inlineSize="large">
+    <s-page heading="ELX: Sections, Cart & Bundles" inlineSize="large">
       <s-button slot="primary-action" variant="primary" href="/app/library">
         Browse sections
       </s-button>
@@ -189,19 +167,13 @@ export default function Home() {
           <div className="pv-hero2__main">
             <div className="pv-hero2__copy">
               <ElxLogo height={24} />
-              <span className="pv-hero2__hello">
-                <i aria-hidden="true" />
-                {greeting}
-                {shopName ? `, ${shopName}` : ""}
-              </span>
               <h2 id="pv-hero-title" className="pv-hero2__title">
-                Sell more with what <span>already won</span> real A/B tests
+                Sell more with <br />
+                proven sections
               </h2>
               <p className="pv-hero2__lead">
-                {summary.stores
-                  ? `Sections, a cart drawer and bundles, built on ${summary.winningTests} winning experiments for ${summary.brands} online brands, run by us and by stores using this app.`
-                  : `Sections, a cart drawer and bundles, built on ${summary.winningTests} winning experiments we ran for ${summary.brands} online brands.`}{" "}
-                Make them yours with a live preview, then add them to your theme in minutes.
+                Every one has already won A/B tests on real online stores. Pick one, see it with your own products, and add it
+                to your theme without code. You can build a cart drawer and bundles here too.
               </p>
               <div className="pv-hero2__actions">
                 <s-button variant="primary" href="/app/library" icon="arrow-right">
@@ -209,59 +181,8 @@ export default function Home() {
                 </s-button>
                 <s-button href="/app/widgets">My sections{widgetCount ? ` (${widgetCount})` : ""}</s-button>
               </div>
-              <ul className="pv-hero2__trust">
-                <li>
-                  <Icon name="check" size={14} /> Every Online Store 2.0 theme
-                </li>
-                <li>
-                  <Icon name="check" size={14} /> No code
-                </li>
-                <li>
-                  <Icon name="check" size={14} /> Your theme stays untouched
-                </li>
-              </ul>
             </div>
-            <div className="pv-hero2__stage">
-              <ElxBotStage
-                lines={[
-                  { text: "Every section here won a real A/B test. Pick one and I'll show you the proof!", pose: "wave" },
-                  ...(showcase[0]
-                    ? [
-                        {
-                          text: `${showcase[0].name} is our most proven: it won ${showcase[0].wins} tests for ${showcase[0].brands} brands.`,
-                          pose: "celebrate" as const,
-                        },
-                      ]
-                    : []),
-                  {
-                    text: `A typical winning test lifted revenue per visitor by ${pct(summary.medianLift)}.`,
-                    pose: "point",
-                  },
-                  {
-                    text: `${summary.winningTests} winning tests from ${summary.brands} brands in ${summary.industries}${summary.stores ? "+" : ""} industries. All anonymous.`,
-                    pose: "cheer",
-                  },
-                  { text: "I also do cart drawers and bundles now. Have a look right below!", pose: "cheer" },
-                  { text: "Not sure where to start? Pick a goal below and I'll show you what moved it.", pose: "think" },
-                  { text: "No code needed, and your theme stays untouched. Remove a section any time.", pose: "jump" },
-                ]}
-              />
-              {showcase.map((item, index) => (
-                <Link
-                  key={item.id}
-                  to={`/app/library/${item.id}`}
-                  className={`pv-hero2__chip pv-hero2__chip--${index + 1}`}
-                >
-                  <span className="pv-hero2__rank">{index + 1}</span>
-                  <span className="pv-hero2__win">
-                    <b>{item.name}</b>
-                    <small>
-                      Won {item.wins} tests · <em>{pct(item.median)}</em>
-                    </small>
-                  </span>
-                </Link>
-              ))}
-            </div>
+            <HomePodium items={podium} />
           </div>
           <dl className="pv-hero2__stats">
             <div>
@@ -291,18 +212,6 @@ export default function Home() {
             </div>
           </dl>
           <WinTicker items={ticker} format={(n) => pct(n)} />
-          <div className="pv-hero2__by">
-            <span className="pv-hero2__by-badge">
-              <ElxMark size={14} inverted />
-            </span>
-            <span>
-              Built by <strong>Echologyx</strong>, the A/B testing, CRO and Shopify team behind experiments for fashion,
-              beauty, home and nutrition brands.
-            </span>
-            <a href="https://echologyx.com" target="_blank" rel="noreferrer">
-              Meet Echologyx <Icon name="external" size={12} />
-            </a>
-          </div>
         </section>
       </div>
       <div className="pv-stack pv-home pv-home--body">

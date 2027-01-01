@@ -21,7 +21,7 @@
   function html({ s, ctx }, PS) {
     const esc = PS.esc;
     const reels = reelsOf(s);
-    if (!reels.length) return ctx.design || PS.preview ? `<p${k("empty")}>Add videos in the ${PS.preview ? "Content tab" : "ELX - Proven Section app"}.</p>` : "";
+    if (!reels.length) return ctx.design || PS.preview ? `<p${k("empty")}>Add videos in the ${PS.preview ? "Content tab" : "ELX: Sections, Cart & Bundles app"}.</p>` : "";
     const row = isRow(s);
     const cap = s.caption_position || "overlay";
     return `<div${k("wrap ps-surface")}>${

@@ -66,7 +66,7 @@ ${action || logo ? `<div class="ps-expert__foot">${action}${logo}</div>` : ""}
   }
   const note = ({ s, ctx }) =>
     isSample(s) && ctx.design
-      ? '<p class="ps-expert__note">Sample expert: shoppers won\'t see this until you enter a real expert in the ELX - Proven Section app.</p>'
+      ? '<p class="ps-expert__note">Sample expert: shoppers won\'t see this until you enter a real expert in the ELX: Sections, Cart & Bundles app.</p>'
       : "";
 
   (window.PSQ = window.PSQ || []).push([
