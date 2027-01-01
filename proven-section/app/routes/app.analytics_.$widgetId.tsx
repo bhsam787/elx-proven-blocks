@@ -153,7 +153,7 @@ export default function SectionAnalytics() {
             example={example}
             devices={
               devices && (
-                <DeviceCard report={devices} device={device} href={href} currency={summary.currency} used="Used it" from={summary.from} />
+                <DeviceCard report={devices} device={device} href={href} currency={summary.currency} used="Used it" from={summary.from} shoppers={device === "all" ? stats.totals.views : 0} />
               )
             }
           />
