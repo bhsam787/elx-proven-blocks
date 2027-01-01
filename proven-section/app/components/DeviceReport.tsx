@@ -110,6 +110,7 @@ export function DeviceCard({
   currency,
   used,
   from,
+  shoppers = 0,
 }: {
   report: DeviceReport;
   device: DeviceFilter;
@@ -117,6 +118,8 @@ export function DeviceCard({
   currency: string;
   used: string;
   from?: string;
+  /** Shoppers the page's totals counted in the period: when devices counted none, those came before device tracking. */
+  shoppers?: number;
 }) {
   const { limits } = usePlan();
   if (!limits.deviceReport)
@@ -206,7 +209,11 @@ export function DeviceCard({
           })}
         </div>
       ) : (
-        <p className="pv-an-none pv-an-none--soft">{report.since ? "No shopper saw this in the period, on any device we could count." : "No device numbers yet. They start with the next shopper who sees this."}</p>
+        <p className="pv-an-none pv-an-none--soft">{shoppers > 0
+            ? `The ${num(shoppers)} shoppers above were counted before device tracking began, so they can't be split by device. New shoppers show here.`
+            : report.since
+              ? "No shopper saw this in the period, on any device."
+              : "No device numbers yet. They start with the next shopper who sees this."}</p>
       )}
       {counted && note && <p className="pv-dev__note">{note}</p>}
     </s-section>

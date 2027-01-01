@@ -300,7 +300,7 @@ export default function Analytics() {
               device={device}
               devices={
                 devices && (
-                  <DeviceCard report={devices} device={device} href={href} currency={summary.currency} used="Used it" from={summary.from} />
+                  <DeviceCard report={devices} device={device} href={href} currency={summary.currency} used="Used it" from={summary.from} shoppers={device === "all" ? summary.widgets.reduce((sum, w) => sum + w.totals.views, 0) : 0} />
                 )
               }
             />
