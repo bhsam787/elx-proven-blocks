@@ -35,7 +35,15 @@ const LIST = [
 
 export type VideoId = (typeof LIST)[number]["id"];
 
-/** The videos that are on YouTube. */
-export const VIDEOS: readonly Video[] = (LIST as readonly Video[]).filter((video) => video.youtube);
+/**
+ * TEMPORARY, for demos: plays wherever a video has no YouTube id yet, so every video button shows.
+ * Set it to "" before merchants use the app; then only videos with their own id show.
+ */
+const SAMPLE_YOUTUBE = "aqz-KE-bpKQ";
+
+/** The videos that can be played. */
+export const VIDEOS: readonly Video[] = (LIST as readonly Video[])
+  .map((video) => ({ ...video, youtube: video.youtube || SAMPLE_YOUTUBE }))
+  .filter((video) => video.youtube);
 
 export const videoOf = (id: VideoId) => VIDEOS.find((video) => video.id === id);

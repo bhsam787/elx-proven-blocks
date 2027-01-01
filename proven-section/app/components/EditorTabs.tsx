@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 
 export type EditorTab = {
   value: string;
@@ -20,9 +20,12 @@ export function EditorTabs({
   tabs,
   onValue,
   plain = false,
+  end,
 }: {
   /** Text-only tabs without the hint line (section editor, design A: the hint is the tab's tooltip). */
   plain?: boolean;
+  /** Right end of the tab row: the open tab's video (`WatchTab`). */
+  end?: ReactNode;
   label: string;
   value: string;
   tabs: EditorTab[];
@@ -69,6 +72,7 @@ export function EditorTabs({
             );
           })}
         </div>
+        {end}
         {!plain && <p className="pve-tabs__hint" aria-live="polite">
           <b>{current.label}:</b> {current.hint}
         </p>}

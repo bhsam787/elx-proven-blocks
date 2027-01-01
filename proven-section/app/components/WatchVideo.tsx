@@ -29,13 +29,21 @@ export function WatchVideo({
   return slot ? button : <span className="pv-watch">{button}</span>;
 }
 
-/** Top of an editor tab: what the tab changes, and its video. */
-export function WatchRow({ id, text }: { id: VideoId; text: string }) {
-  if (!videoOf(id)) return null;
+/** Right end of an editor's tab row: the open tab's video, as an icon only when the row is narrow. */
+export function WatchTab({ id }: { id: VideoId }) {
+  const video = videoOf(id);
+  if (!video) return null;
+  const name = `Watch video: ${video.title}, ${video.length}`;
   return (
-    <div className="pv-watchrow">
-      <p>{text}</p>
-      <WatchVideo id={id} />
+    <div className="pve-tabs__end">
+      <span className="pve-tabs__watch is-wide">
+        <s-button variant="tertiary" icon="play-circle" accessibilityLabel={name} onClick={() => watch(id)}>
+          Watch video
+        </s-button>
+      </span>
+      <span className="pve-tabs__watch is-narrow" title={name}>
+        <s-button variant="tertiary" icon="play-circle" accessibilityLabel={name} onClick={() => watch(id)} />
+      </span>
     </div>
   );
 }

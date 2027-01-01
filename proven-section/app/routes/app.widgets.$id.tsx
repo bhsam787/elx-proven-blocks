@@ -49,7 +49,7 @@ import { DesignPicker } from "../widgets/DesignPicker";
 import { applyTemplate, designsFor } from "../widgets/templates";
 import { ignoredSettings } from "../widgets/ignoredSettings";
 import { defaultPreviewState, previewStatesFor } from "../widgets/previewStates";
-import { EditorTour, WatchRow } from "../components/WatchVideo";
+import { EditorTour, WatchTab } from "../components/WatchVideo";
 import type { VideoId } from "../data/videos";
 
 /** Sections that promise money off: the app's own discount applies it (needs a permission and the plan). */
@@ -1303,10 +1303,9 @@ function WidgetEditor() {
               (Polaris draws a section nested in a section without its own card). */}
           <div className="pve-settings pve-panel">
             <s-section padding="none" accessibilityLabel="Section settings">
-            <EditorTabs plain label="Editor" value={tab} onValue={(next) => setTab(next as typeof tab)} tabs={editorTabs} />
+            <EditorTabs plain label="Editor" value={tab} onValue={(next) => setTab(next as typeof tab)} tabs={editorTabs} end={<WatchTab id={tab === "design" && designScope !== "all" ? "devices" : TAB_VIDEO[tab]} />} />
             <div className="pve-panel__body">
             <EditorTour />
-            <WatchRow id={tab === "design" && designScope !== "all" ? "devices" : TAB_VIDEO[tab]} text={editorTabs.find((one) => one.value === tab)?.hint ?? ""} />
 
             {isRetired(widget.type) && (
               <div style={{ marginBlockEnd: 12 }}>
