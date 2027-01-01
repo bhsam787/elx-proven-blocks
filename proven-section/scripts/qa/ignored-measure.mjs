@@ -96,13 +96,14 @@ const MANUAL = {
   "benefit-checklist": { numbered: ["layout"], panel: ["layout"] },
   "bento-gallery": { film: ["pattern", "row_height", "header_align"], masonry: ["pattern", "row_height"], spotlight: ["pattern"] },
   "bestseller-badge": { ribbon: ["layout"] },
-  "blog-posts": { list: ["ratio", "card_style"], numbered: ["ratio", "card_style"], cover: ["card_style"] },
+  "addon-extras": { rail: ["layout"] },
+  "blog-posts": { list: ["ratio", "card_style"], numbered: ["ratio", "card_style"], cover: ["card_style", "layout"] },
   "complete-the-look": { board: ["layout"], bundle: ["layout"], editorial: ["layout"] },
   "delivery-promise": { ticket: ["layout"] },
   faq: { chat: ["item_style"], tiles: ["item_style"] },
   "feature-callouts": { diagram: ["layout"], overlay: ["layout"], row: ["layout"] },
   "hero-slideshow": { split: ["content_box"], overlap: ["position_1", "content_box"], caption: ["position_1"] },
-  "how-it-works": { zigzag: ["layout"], arrows: ["layout"] },
+  "how-it-works": { zigzag: ["layout"], arrows: ["layout"], panels: ["layout"] },
   ingredients: { index: ["layout"], mosaic: ["layout"], badges: ["layout", "media_style"] },
   "limited-edition": { bar: ["layout"] },
   "product-spotlight": { overlay: ["option_style", "image_ratio", "card_style"], centered: ["image_side"], compact: ["image_side"] },
@@ -115,7 +116,8 @@ const MANUAL = {
   "text-marquee": { ribbon: ["row2_style"], chips: ["row2_style"], capsule: ["row2_style"] },
   "video-spotlight": { overlay: ["layout"], cinema: ["layout"], reel: ["aspect"] },
   "whats-inside": { zigzag: ["layout"], unboxing: ["show_border"], packing: ["layout"] },
-  "why-loved": { bento: ["ratio"], split: ["layout", "ratio"], swipe: ["ratio"] },
+  "video-reels": { list: ["layout"], spotlight: ["layout"] },
+  "why-loved": { bento: ["ratio", "layout"], split: ["layout", "ratio"], swipe: ["ratio", "layout"] },
 };
 for (const [type, looks] of Object.entries(MANUAL))
   for (const [look, ids] of Object.entries(looks)) {

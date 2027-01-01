@@ -41,6 +41,11 @@ api_version = "2027-01"
   topics = [ "products/create", "products/update" ]
   uri = "/webhooks/products"
 
+  # Picked collections are saved by id: a changed handle publishes the sections again.
+  [[webhooks.subscriptions]]
+  topics = [ "collections/update" ]
+  uri = "/webhooks/collections"
+
 [build]
 include_config_on_deploy = true
 automatically_update_urls_on_dev = true

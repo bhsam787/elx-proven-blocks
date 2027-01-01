@@ -12,6 +12,7 @@ import { homeSpot, isDocked, ownPage, productSpot } from "../sections/spots.js";
 import { assetFile, defsDirs, EXTENSION_DIR, findFile, readAsset, snippetDirs } from "./files.server.js";
 import { usesPlaceholders } from "./placeholders.js";
 import { rootClass, withHtml } from "./prepare.server.js";
+import { flatRefs } from "../widgets/refs.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const BLOCK_FILE = path.join(EXTENSION_DIR, "blocks", "proven-section.liquid");
@@ -493,7 +494,8 @@ async function renderBlockHtml(handle, { settings = {}, context = sampleContext(
   const defaults = defaultSettings(defs);
   currentCurrency = context.shop?.currency ?? "EUR";
   const code = "PREVIEW";
-  const given = { ...defaults, ...settings };
+  // Picked products/collections are saved as objects: the section sees their handle or link.
+  const given = { ...defaults, ...flatRefs(settings) };
   const placeholders = !context.isSample && usesPlaceholders(handle, given, defs.settings ?? defs);
   const s = withSampleText(handle, withSampleMedia(handle, given, context, placeholders), context, defaults, placeholders);
   // What the storefront reads from the section's metafield.

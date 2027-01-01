@@ -27,6 +27,10 @@ export interface DesignPart {
   count: number;
   /** Whole settings shown in this part. `extra`: shown beside the part's own field (e.g. picked-state colour), not instead of it. */
   moved?: { name: string; key: StyleKey; extra?: boolean }[];
+  /** The part's text as the preview shows it now (before any Design value): where Size / Line height start. */
+  now?: { size?: number; lh?: number; ls?: number; lhOff?: boolean };
+  /** Icons / photos inside the part, with their size in the preview now (px): adds Icon size / Photo height. */
+  media?: { icon?: number; photo?: number; cover?: number };
 }
 
 const ROOT = ":root";
@@ -146,6 +150,9 @@ function ColorControl({ label, value, onChange }: { label: string; value?: Style
   );
 }
 
+/** Sliders whose "Auto" start is measured from the preview, so it is worth showing. */
+const SHOW_START = new Set<StyleKey>(["size", "lh", "ls", "isz", "imgh"]);
+
 function SliderControl({
   label,
   value,
@@ -154,6 +161,7 @@ function SliderControl({
   step = 1,
   unit = "px",
   start,
+  showStart,
   k,
   onChange,
 }: {
@@ -166,6 +174,8 @@ function SliderControl({
   unit?: string;
   /** Where the knob sits while the value is still "Auto". */
   start?: number;
+  /** Show "Auto · start" also for a key not in SHOW_START (the start was measured here). */
+  showStart?: boolean;
   onChange: (value: number | undefined) => void;
 }) {
   const { device, inherited } = useDeviceValue(k);
@@ -182,7 +192,7 @@ function SliderControl({
         step={step}
         muted={!set}
         unit={unit}
-        display={set || fromAll ? `${current}${unit}` : "Auto"}
+        display={set || fromAll ? `${current}${unit}` : start !== undefined && k && (showStart || SHOW_START.has(k)) ? `Auto · ${start}${unit}` : "Auto"}
         labelExtra={<RowLabel label="" set={set} device={device} onReset={() => onChange(undefined)} />}
         onValue={(next) => onChange(next)}
       />
@@ -287,14 +297,14 @@ const ALIGN = [
 ];
 
 /** A group shows only when one of its fields is relevant to the part. */
-function TextControls({ style, set, has, title = "Text", extra }: { style: PartStyle; set: Set; has: Has; title?: string; extra?: ReactNode }) {
+function TextControls({ style, set, has, title = "Text", extra, now }: { style: PartStyle; set: Set; has: Has; title?: string; extra?: ReactNode; now?: DesignPart["now"] }) {
   if (!extra && !(["font", "weight", "size", "color", "transform", "align", "ls", "lh", "italic"] as StyleKey[]).some(has)) return null;
   return (
     <Group title={title} icon="text">
       {extra}
       {has("font") && <SelectControl label="Font" value={style.font} options={FONTS} onChange={(v) => set("font", v, "Font")} />}
       {has("weight") && <SelectControl label="Weight" value={style.weight} options={WEIGHTS} onChange={(v) => set("weight", v, "Weight")} />}
-      {has("size") && <SliderControl label="Size" k="size" value={style.size} min={9} max={72} start={16} onChange={(v) => set("size", v, "Text size")} />}
+      {has("size") && <SliderControl label="Size" k="size" value={style.size} min={9} max={72} start={now?.size ?? 16} onChange={(v) => set("size", v, "Text size")} />}
       {has("color") && <ColorControl label="Color" value={style.color} onChange={(v) => set("color", v, "Text color")} />}
       {has("transform") && (
         <ChoiceControl
@@ -310,8 +320,8 @@ function TextControls({ style, set, has, title = "Text", extra }: { style: PartS
         />
       )}
       {has("align") && <ChoiceControl label="Align" k="align" value={style.align} options={ALIGN} onChange={(v) => set("align", v, "Text align")} />}
-      {has("ls") && <SliderControl label="Letter spacing" k="ls" value={style.ls} min={-0.05} max={0.3} step={0.01} unit="em" start={0} onChange={(v) => set("ls", v, "Letter spacing")} />}
-      {has("lh") && <SliderControl label="Line height" k="lh" value={style.lh} min={0.9} max={2.4} step={0.05} unit="" start={1.4} onChange={(v) => set("lh", v, "Line height")} />}
+      {has("ls") && <SliderControl label="Letter spacing" k="ls" value={style.ls} min={-0.05} max={0.3} step={0.01} unit="em" start={now?.ls ?? 0} onChange={(v) => set("ls", v, "Letter spacing")} />}
+      {has("lh") && (!now?.lhOff || (style.lh !== undefined && style.lh !== "")) && <SliderControl label="Line height" k="lh" value={style.lh} min={0.8} max={2.4} step={0.05} unit="" start={now?.lh ?? 1.4} onChange={(v) => set("lh", v, "Line height")} />}
       {has("italic") && (
         <div className="pvz-wide">
           <SwitchControl label="Italic" value={style.italic} onChange={(v) => set("italic", v, "Italic")} />
@@ -375,12 +385,26 @@ function BoxControls({ style, set, kind, has, extra, borderExtra, bwMin = 0 }: {
   );
 }
 
-function SizeControls({ style, set, has }: { style: PartStyle; set: Set; has: Has }) {
-  if (!(["w", "h", "fit", "color"] as StyleKey[]).some(has)) return null;
+function SizeControls({ style, set, has: partHas, media, kind }: { style: PartStyle; set: Set; has: Has; media?: DesignPart["media"]; kind: PartKind }) {
+  // Width, fit and icon colour belong to icon / photo parts; on other parts the group only sizes what is inside.
+  const has: Has = (key) => (kind === "media" || key === "isz" || key === "imgh" || key === "h") && partHas(key);
+  if (!(["w", "h", "fit", "color", "isz", "imgh"] as StyleKey[]).some(has)) return null;
+  // On a card whose photo fills it, Height is the card's height (labelled with the photo).
+  const own = kind === "media" && (["w", "h", "fit", "color"] as StyleKey[]).some(has);
+  const photos = has("imgh") || (kind !== "media" && has("h"));
+  const title = own ? "Size & color" : has("isz") && photos ? "Icons & photos" : has("isz") ? "Icon" : "Photo";
   return (
-    <Group title="Size & color" icon="image">
+    <Group title={title} icon="image">
+      {has("isz") && (
+        <SliderControl label={kind === "media" ? "Icon size" : "Icon size (inside)"} k="isz" value={style.isz} min={8} max={120} start={media?.icon ?? 20} onChange={(v) => set("isz", v, "Icon size")} />
+      )}
+      {has("imgh") && (
+        <SliderControl label="Photo height" k="imgh" value={style.imgh} min={24} max={720} start={media?.photo ?? 200} onChange={(v) => set("imgh", v, "Photo height")} />
+      )}
       {has("w") && <SliderControl label="Width" k="w" value={style.w} min={8} max={640} start={48} onChange={(v) => set("w", v, "Width")} />}
-      {has("h") && <SliderControl label="Height" k="h" value={style.h} min={8} max={640} start={48} onChange={(v) => set("h", v, "Height")} />}
+      {has("h") && (
+        <SliderControl label={kind === "media" ? "Height" : "Card height"} k="h" value={style.h} min={kind === "media" ? 8 : 60} max={kind === "media" ? 640 : 900} start={media?.cover ?? 48} showStart={media?.cover !== undefined} onChange={(v) => set("h", v, "Height")} />
+      )}
       {has("fit") && (
         <ChoiceControl
           label="Image fit"
@@ -716,10 +740,14 @@ export function DesignPanel({
                   // A moved "$" setting (Show border) sits beside the part's own field; only moved colours/radius replace it.
                   const movedKeys = new Set((part.moved ?? []).filter((item) => !item.extra && !item.name.startsWith("$")).map((item) => item.key));
                   // A saved value always shows, also when the field isn't one this part normally needs.
+                  // Icons and photos inside any part can be sized there (measured in the preview: part.media).
                   const has: Has = (key) =>
+                    (key === "isz" && part.media?.icon !== undefined) ||
+                    (key === "imgh" && part.media?.photo !== undefined && part.kind !== "media") ||
+                    (key === "h" && part.media?.cover !== undefined) ||
                     (fields.has(key) && !movedKeys.has(key) && !(borderOff && BORDER_FIELDS.includes(key)) && !(key === "hide" && hideElsewhere.includes(part.selector))) || isSet(style[key]) || isSet(style.m?.[key]) || isSet(style.d?.[key]);
                   return group === "text" ? (
-                    <TextControls key={group} style={shown} set={set} has={has} title={part.kind === "text" ? "Text" : "Label"} extra={movedControls(part, ["color"])} />
+                    <TextControls key={group} style={shown} set={set} has={has} title={part.kind === "text" ? "Text" : "Label"} extra={movedControls(part, ["color"])} now={part.now} />
                   ) : group === "box" ? (
                     <BoxControls
                         key={group}
@@ -733,7 +761,7 @@ export function DesignPanel({
                         borderExtra={movedControls(part, ["bc"], borderOff)}
                       />
                   ) : group === "size" ? (
-                    <SizeControls key={group} style={shown} set={set} has={has} />
+                    <SizeControls key={group} style={shown} set={set} has={has} media={part.media} kind={part.kind} />
                   ) : group === "hover" ? (
                     <HoverControls key={group} style={shown} set={set} has={has} />
                   ) : (

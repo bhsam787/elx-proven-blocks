@@ -101,8 +101,15 @@ export function DesignPicker({
           Reset to proven defaults
         </s-button>
       )}
-      <s-button slot="secondary-actions" variant="tertiary" commandFor={modalId} command="--show" accessibilityLabel={`See all ${designs.length} layouts large`}>
-        {`See all ${designs.length}`}
+      <s-button
+        slot="secondary-actions"
+        variant="secondary"
+        icon="maximize"
+        commandFor={modalId}
+        command="--show"
+        accessibilityLabel={`Compare all ${designs.length} layouts in large previews`}
+      >
+        {`Compare all ${designs.length}`}
       </s-button>
       {/* A compact strip of small thumbnails, so the settings start on the first screen (re-QA 21 Dec). */}
       <s-stack gap="small-200">
@@ -121,9 +128,9 @@ export function DesignPicker({
                 <span className="pve-dtile__stage">
                   <Preview html={thumbs?.[design.id]} loaded={!!thumbs} name={design.name} height={TILE_HEIGHT} />
                 </span>
-                <span className="pve-dtile__name">
+                <span className="pve-dtile__name" title={design.name}>
                   {isCurrent && <s-icon type="check-circle" size="small" />}
-                  {design.name}
+                  <span className="pve-dtile__label">{design.name}</span>
                 </span>
               </button>
             );
@@ -135,13 +142,15 @@ export function DesignPicker({
         <div className="pve-dmodal">
           {designs.map((design) => {
             const isCurrent = current === design.id;
+            const isPicked = (picked ?? current) === design.id;
             return (
-              // Clicking a card selects it (the border follows the click); "Use this layout" applies it and closes.
+              // Clicking anywhere on a card (preview included) selects it; "Use this layout" applies it and closes.
               // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
               <article
                 key={design.id}
-                className={`pve-dcard${(picked ?? current) === design.id ? " is-current" : ""}`}
+                className={`pve-dcard${isPicked ? " is-current" : ""}`}
                 onClick={() => setPicked(design.id)}
+                onDoubleClick={() => !isCurrent && apply(design, true)}
               >
                 <div className="pve-dcard__stage">
                   <Preview html={thumbs?.[design.id]} loaded={!!thumbs} name={design.name} height={230} />
@@ -154,8 +163,10 @@ export function DesignPicker({
                     </s-stack>
                     <s-text color="subdued">{design.blurb}</s-text>
                   </s-stack>
+                  {/* Only the selected card's button is black, so one action stands out instead of a row of them. */}
                   <s-button
-                    variant={isCurrent ? "secondary" : "primary"}
+                    variant={!isCurrent && isPicked ? "primary" : "secondary"}
+                    icon={isCurrent ? "check-circle" : undefined}
                     disabled={isCurrent || undefined}
                     onClick={(event: Event) => {
                       event.stopPropagation();
