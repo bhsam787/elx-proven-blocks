@@ -655,6 +655,7 @@ https://{shop}/admin/themes/current/editor?template=…&addAppBlockId={apiKey}/p
   - The name merchants see in Shopify comes from the Partner / Dev Dashboard and the App Store listing: the user changes it there. In an email `From`, pass the name as an object (it has a colon and a comma).
 - 2027-01-01: **By device card explains pre-tracking shoppers (user).** `DeviceCard` takes `shoppers` (the page's total views, only with no device filter); when devices counted nobody but the totals did, it says those shoppers came before device tracking instead of "No shopper saw this".
 - 2027-01-01: **Demo analytics for the presentation (user).** Money-Back Guarantee Seal GUA-XSCQ got 29 extra days (3 Dec 2026 to 1 Jan 2027, Dec 21 kept) in the shared DB: widget day + device rows, store day + device rows (~7,400 saw, 461 orders, $26.3k, 6.2% vs 2.1% without ELX). Added by increment; undo with `node <scratchpad>/demo/undo.mjs <scratchpad>/demo/seed-log.json` from proven-section/ (session scratchpad, copy kept in Downloads/elx-demo-data/). Remove after the presentation.
+- 2027-01-01: **"Tracking isn't set up yet" stuck after a dev server restart, fixed.** Two dev servers of the main app share the pixel; when the other one wrote its URL just after ours, ours believed the pixel was fine for 6 hours (`okAt` in pixel.server.ts). A stale URL now clears that, so the next app open repairs it.
 
 ## Open issues / next steps
 

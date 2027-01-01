@@ -78,6 +78,8 @@ export async function getPixelState(shopId: string): Promise<PixelState> {
       : "missing") as PixelStatus;
     // Active for an older app URL means events go nowhere: report it as missing.
     const stale = status === "active" && row.pixelEndpoint !== appEndpoint();
+    // Another server of this app took the pixel over after we set it: the next app open sets it again.
+    if (stale) okAt.delete(shopId);
     return {
       status: stale ? "missing" : status,
       endpoint: row.pixelEndpoint,
