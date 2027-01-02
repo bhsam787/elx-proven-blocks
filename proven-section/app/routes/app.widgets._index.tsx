@@ -473,6 +473,8 @@ export default function Widgets() {
             <FreeSlotsCard />
             {/* One row like the Library: search | type | status | sort (labels for screen readers only),
                 then the result line with Clear filters. */}
+            {/* Stays at the top while the list scrolls (user, 2027-01-02). */}
+            <div className="pvp-findbar">
             <s-section accessibilityLabel="Find a section">
               <s-stack gap="base">
                 <div className="pvp-find">
@@ -537,6 +539,7 @@ export default function Widgets() {
                 </s-stack>
               </s-stack>
             </s-section>
+            </div>
             <div className="pvp-results">
             {total === 0 ? (
               <s-section>

@@ -222,6 +222,7 @@ export default function Library() {
           {videoOf("choose") && <WatchVideo id="choose" label="How to choose" />}
         </PageHero>
 
+        <div className="pvp-findbar">
         <s-section accessibilityLabel="Filter sections">
           <s-stack gap="base">
             <s-query-container>
@@ -308,6 +309,7 @@ export default function Library() {
             </s-stack>
           </s-stack>
         </s-section>
+        </div>
 
         {shown.length ? (
           <div

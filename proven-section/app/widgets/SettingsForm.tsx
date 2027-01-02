@@ -142,10 +142,21 @@ const isHalf = (setting: SettingDef) => HALF.has(setting.type) && !isIconGrid(se
 
 /** Fields in a grid (two to a row where they're small). */
 export function FieldGrid({ defs, values, onChange }: { defs: SettingDef[]; values: Settings; onChange: (id: string, value: unknown) => void }) {
+  const shown = defs.filter((setting) => fieldApplies(setting, values));
+  // Pair small fields two to a row; one left without a partner takes the whole row (user, 2027-01-02: a lone
+  // switch in a half cell wrapped its text with an empty half beside it).
+  const half = new Set<number>();
+  for (let start = 0; start < shown.length; ) {
+    if (!isHalf(shown[start])) { start++; continue; }
+    let end = start;
+    while (end < shown.length && isHalf(shown[end])) end++;
+    for (let index = start; index < end - ((end - start) % 2); index++) half.add(index);
+    start = end;
+  }
   return (
     <div className="pve-fields">
-      {defs.filter((setting) => fieldApplies(setting, values)).map((setting, index) => (
-        <div key={setting.id ?? `p-${index}`} className={`pve-cell${isHalf(setting) ? " is-half" : ""}`}>
+      {shown.map((setting, index) => (
+        <div key={setting.id ?? `p-${index}`} className={`pve-cell${half.has(index) ? " is-half" : ""}`}>
           <Field setting={setting} value={setting.id ? values[setting.id] : undefined} onChange={(value) => setting.id && onChange(setting.id, value)} />
         </div>
       ))}

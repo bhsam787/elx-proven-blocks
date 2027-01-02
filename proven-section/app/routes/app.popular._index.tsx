@@ -250,6 +250,7 @@ export default function PopularSections() {
           </s-box>
         </s-section>
 
+        <div className="pvp-findbar">
         <s-section padding="base" accessibilityLabel="Filter sections">
           <s-stack gap="base">
             <s-query-container>
@@ -353,6 +354,7 @@ export default function PopularSections() {
             </s-stack>
           </s-stack>
         </s-section>
+        </div>
 
         {shown.length ? (
           <div

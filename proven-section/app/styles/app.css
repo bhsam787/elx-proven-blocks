@@ -2608,6 +2608,25 @@
 @media (max-width: 560px) {
   .pvp-find { grid-template-columns: minmax(0, 1fr); }
 }
+/* Filter cards (My sections, Library, Popular) stay at the top while the list scrolls. A page-colour band
+   above AND below the card, so cards slide away under the band instead of touching the card's edge
+   (user, 2027-01-02: "looks overlapped"); the negative margins keep the normal layout unchanged (the band
+   sits in the page gap). A soft shadow under the card separates it from what scrolls by. */
+.pvp-findbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  /* The band is a little wider than the column, so the borders and shadows of rows scrolling under it don't
+     peek out at its sides (user, 2027-01-02, My sections). */
+  padding: 12px 10px;
+  margin: -12px -10px;
+  background: #fff;
+}
+.pvp-findbar > s-section {
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.18);
+}
 /* My sections: result list */
 .pvp-results { display: grid; gap: 16px; }
 .pm-thumb__wait { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #f1f1f1, #f7f7f7, #f1f1f1); background-size: 200% 100%; animation: pm-thumb-wait 1.2s linear infinite; }

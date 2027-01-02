@@ -166,14 +166,14 @@
   padding: 4px 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  /* Same tinted pill as the "A/B winner" badge (user, 2027-01-02), in the palette's blue so winners still stand out. */
+  border: 1px solid #c3e0fb;
   border-radius: 999px;
-  background: #fff; /* no backdrop-filter: 16 of them left the whole gallery unpainted in Chrome */
-  color: #303030;
+  background: #dceeff; /* no backdrop-filter: 16 of them left the whole gallery unpainted in Chrome */
+  color: #00529b;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.01em;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 .chm-look__info {
   display: flex;
