@@ -27,6 +27,7 @@ import { getAnalyticsSummary } from "../services/analytics.server";
 import { filtersInBrowser, rememberPage } from "../utils/pageMemory";
 import { useSettled } from "../utils/useSettled";
 import { WatchVideo } from "../components/WatchVideo";
+import { StickyBar } from "../components/StickyBar";
 
 const PER_PAGE = 10;
 /** Filter value for "every section" (Polaris selects can't hold an empty value). */
@@ -474,7 +475,7 @@ export default function Widgets() {
             {/* One row like the Library: search | type | status | sort (labels for screen readers only),
                 then the result line with Clear filters. */}
             {/* Stays at the top while the list scrolls (user, 2027-01-02). */}
-            <div className="pvp-findbar">
+            <StickyBar>
             <s-section accessibilityLabel="Find a section">
               <s-stack gap="base">
                 <div className="pvp-find">
@@ -519,6 +520,7 @@ export default function Widgets() {
                     onValue={(value) => setFilter("sort", value)}
                   />
                 </div>
+                <div className="pvp-findbar__more">
                 <s-stack direction="inline" gap="small-200" alignItems="center">
                   <s-text color="subdued">
                     {filtered ? (
@@ -537,9 +539,10 @@ export default function Widgets() {
                     </s-button>
                   )}
                 </s-stack>
+                </div>
               </s-stack>
             </s-section>
-            </div>
+            </StickyBar>
             <div className="pvp-results">
             {total === 0 ? (
               <s-section>

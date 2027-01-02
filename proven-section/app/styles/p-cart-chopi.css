@@ -21,10 +21,10 @@
 .chm-hero__main {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
   align-items: center;
   gap: 24px;
-  padding: 16px 16px 16px 32px;
+  padding: 12px 20px 12px 32px;
 }
 
 .chm-hero__copy {
@@ -72,17 +72,19 @@
 }
 
 /* ELX's stage and its hello (the dots behind it: app.css). */
+/* Compact (user, 2027-01-02: the banner took too much space): ELX's hello sits BESIDE him, not above. */
 .chm-hero__stage {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 4px;
-  padding: 16px 12px 8px;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 8px 4px;
 }
 .chm-hero__say {
   position: relative;
-  max-width: 260px;
-  margin: 0 0 6px;
+  max-width: 250px;
+  margin: 0;
   padding: 10px 14px;
   border: 1px solid #cfe8da;
   border-radius: 16px;
@@ -90,7 +92,7 @@
   color: var(--chm-hero-muted);
   font-size: 12.5px;
   line-height: 1.45;
-  text-align: center;
+  text-align: left;
   box-shadow: 0 10px 24px -14px rgba(29, 42, 20, 0.35);
   animation: chm-hero-pop 0.6s cubic-bezier(0.34, 1.5, 0.5, 1) 0.3s both;
 }
@@ -101,21 +103,22 @@
 .chm-hero__say::after {
   content: "";
   position: absolute;
-  bottom: -6px;
-  left: 50%;
+  top: 50%;
+  right: -6px;
   width: 11px;
   height: 11px;
+  border-top: 1px solid #cfe8da;
   border-right: 1px solid #cfe8da;
-  border-bottom: 1px solid #cfe8da;
   background: #fff;
-  transform: translateX(-50%) rotate(45deg);
+  transform: translateY(-50%) rotate(45deg);
 }
 .chm-hero__spot {
   position: relative;
   display: grid;
   place-items: center;
-  width: 190px;
-  height: 170px;
+  flex: none;
+  width: 130px;
+  height: 140px;
 }
 
 
@@ -471,10 +474,11 @@
 @container (max-width: 720px) {
   .chm-hero__main {
     grid-template-columns: minmax(0, 1fr);
-    padding: 24px 20px 16px;
+    padding: 16px 20px;
   }
   .chm-hero__stage {
     order: -1;
+    justify-content: center;
   }
   .chm-hero__title {
     font-size: 25px;
@@ -573,5 +577,20 @@ button.chm-stage:focus-visible {
   }
   100% {
     opacity: 1;
+  }
+}
+
+/* Compact banner: the dots stay inside ELX's stage and fade out well before the card's edge
+   (user, 2027-01-02: they ran into the top-right border on the Cart drawer page). */
+.chm-hero .chm-hero__stage::before {
+  inset: 4px 8px 4px -180px;
+  -webkit-mask-image: radial-gradient(58% 62% at 66% 50%, #000, transparent);
+  mask-image: radial-gradient(58% 62% at 66% 50%, #000, transparent);
+}
+@container (max-width: 720px) {
+  .chm-hero .chm-hero__stage::before {
+    inset: 4px 0;
+    -webkit-mask-image: radial-gradient(55% 62% at 50% 50%, #000, transparent);
+    mask-image: radial-gradient(55% 62% at 50% 50%, #000, transparent);
   }
 }

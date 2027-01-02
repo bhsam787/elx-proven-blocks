@@ -27,6 +27,7 @@ import { ALL, useFieldValue } from "../components/useFieldValue";
 import { filtersInBrowser, rememberPage } from "../utils/pageMemory";
 import { WatchVideo } from "../components/WatchVideo";
 import { videoOf } from "../data/videos";
+import { StickyBar } from "../components/StickyBar";
 
 /** Filters live in the URL but the loader ignores them: a filter change needs no server round trip. */
 export const shouldRevalidate = filtersInBrowser;
@@ -222,7 +223,7 @@ export default function Library() {
           {videoOf("choose") && <WatchVideo id="choose" label="How to choose" />}
         </PageHero>
 
-        <div className="pvp-findbar">
+        <StickyBar>
         <s-section accessibilityLabel="Filter sections">
           <s-stack gap="base">
             <s-query-container>
@@ -268,6 +269,7 @@ export default function Library() {
               </s-grid>
             </s-query-container>
             <SegmentBar items={barItems} />
+            <div className="pvp-findbar__more">
             <s-stack
               direction="inline"
               gap="small-200"
@@ -307,9 +309,10 @@ export default function Library() {
                 </s-button-group>
               </s-stack>
             </s-stack>
+            </div>
           </s-stack>
         </s-section>
-        </div>
+        </StickyBar>
 
         {shown.length ? (
           <div

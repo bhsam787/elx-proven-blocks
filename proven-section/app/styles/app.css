@@ -1791,8 +1791,43 @@
   position: relative;
   z-index: 1;
   display: flex;
-  justify-content: center;
-  padding: 14px 12px 10px;
+  justify-content: flex-end;
+  padding: 8px 4px;
+}
+/* Compact banner, like Cart drawer / Bundles (user, 2027-01-02): ELX's hello sits BESIDE him, pointing at
+   him, his spot is smaller, and the dots stay inside the stage with room to the card's edge. */
+.pv-phero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  padding: 12px 20px 12px 32px;
+}
+.pv-phero .pv-elxbot-stage {
+  flex-direction: row;
+  gap: 14px;
+}
+.pv-phero .pv-elxbot-stage__say {
+  max-width: 250px;
+  margin: 0;
+  text-align: left;
+}
+.pv-phero .pv-elxbot-stage__say::after {
+  top: 50%;
+  right: -6px;
+  bottom: auto;
+  left: auto;
+  border-top: 1px solid #cfe8da;
+  border-bottom: 0;
+  border-radius: 0 2px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+.pv-phero .pv-elxbot-stage__spot {
+  flex: none;
+  width: 140px;
+  height: 148px;
+}
+.pv-phero .pv-phero__stage::before {
+  inset: 4px 8px 4px -180px;
+  -webkit-mask-image: radial-gradient(58% 62% at 66% 50%, #000, transparent);
+  mask-image: radial-gradient(58% 62% at 66% 50%, #000, transparent);
 }
 @media (max-width: 760px) {
   .pv-phero {
@@ -1802,6 +1837,12 @@
   }
   .pv-phero__stage {
     order: -1;
+    justify-content: center;
+  }
+  .pv-phero .pv-phero__stage::before {
+    inset: 4px 0;
+    -webkit-mask-image: radial-gradient(55% 62% at 50% 50%, #000, transparent);
+    mask-image: radial-gradient(55% 62% at 50% 50%, #000, transparent);
   }
 }
 
@@ -2627,6 +2668,13 @@
   border-radius: 12px;
   box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.18);
 }
+/* Stuck (StickyBar.tsx): the result line and Desktop / Mobile hide, so the bar stays small. */
+.pvp-findbar.is-stuck .pvp-findbar__more {
+  display: none;
+}
+/* No scroll anchoring on these pages: when the bar changes height the browser must not move the page. */
+html:has(.pvp-findbar),
+body:has(.pvp-findbar) { overflow-anchor: none; }
 /* My sections: result list */
 .pvp-results { display: grid; gap: 16px; }
 .pm-thumb__wait { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #f1f1f1, #f7f7f7, #f1f1f1); background-size: 200% 100%; animation: pm-thumb-wait 1.2s linear infinite; }
